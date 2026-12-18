@@ -7,6 +7,7 @@ import (
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
 )
 
 // TestMapClipPlanToOverlayPlan_CarriesSubtitleFontRef pins the typography
@@ -50,7 +51,7 @@ func TestSubtitleFontVocabularyMatchesKernel(t *testing.T) {
 			t.Errorf("kernel burnable family %q does not resolve in the renderer: %v", family, err)
 		}
 	}
-	for family := range fontAssetByFamily {
+	for _, family := range fontface.Families() {
 		if !scriptpkg.IsBurnableSubtitleFont(family) {
 			t.Errorf("renderer family %q is missing from BurnableSubtitleFontFamilies", family)
 		}

@@ -7,6 +7,8 @@ package script
 import (
 	"fmt"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
 )
 
 // ── the preset font must render the language it burns ────────────────
@@ -97,107 +99,30 @@ const (
 	SubtitleFontAssetAnton                 SubtitleFontAsset = "font-anton"
 	SubtitleFontAssetBebasNeue             SubtitleFontAsset = "font-bebas-neue"
 	SubtitleFontAssetRobotoBold            SubtitleFontAsset = "font-roboto-bold"
-	SubtitleFontAssetSFProDisplay          SubtitleFontAsset = "font-sf-pro-display"
 )
 
-// subtitleFontAssetByFamily maps a normalized family label to the real asset
-// file the renderer burns. It mirrors renderinggen.fontAssetByFamily and the
-// fontface registry, pinned by the cross-package parity test.
-var subtitleFontAssetByFamily = map[string]SubtitleFontAsset{
-	"montserrat":              SubtitleFontAssetMontserrat,
-	"montserrat bold":         SubtitleFontAssetMontserrat,
-	"montserrat_bold":         SubtitleFontAssetMontserrat,
-	"poppins":                 SubtitleFontAssetPoppins,
-	"poppins bold":            SubtitleFontAssetPoppins,
-	"poppins_bold":            SubtitleFontAssetPoppins,
-	"dejavu sans":             SubtitleFontAssetDejaVuSans,
-	"inter":                   SubtitleFontAssetInter,
-	"inter bold":              SubtitleFontAssetInterBold,
-	"manrope":                 SubtitleFontAssetManrope,
-	"dm sans":                 SubtitleFontAssetDMSans,
-	"dmsans":                  SubtitleFontAssetDMSans,
-	"instrument sans":         SubtitleFontAssetInstrumentSans,
-	"plus jakarta sans":       SubtitleFontAssetPlusJakartaSans,
-	"jakarta":                 SubtitleFontAssetPlusJakartaSans,
-	"sora":                    SubtitleFontAssetSora,
-	"space grotesk":           SubtitleFontAssetSpaceGrotesk,
-	"outfit":                  SubtitleFontAssetOutfit,
-	"urbanist":                SubtitleFontAssetUrbanist,
-	"bricolage grotesque":     SubtitleFontAssetBricolageGrotesque,
-	"oswald":                  SubtitleFontAssetOswald,
-	"oswald bold":             SubtitleFontAssetOswald,
-	"abril fatface":           SubtitleFontAssetAbrilFatface,
-	"playfair display":        SubtitleFontAssetPlayfairDisplayItalic,
-	"playfair display italic": SubtitleFontAssetPlayfairDisplayItalic,
-	"google sans":             SubtitleFontAssetGoogleSans,
-	"changa one":              SubtitleFontAssetChangaOne,
-	"dm serif display":        SubtitleFontAssetDMSerifDisplay,
-	"dm serif display italic": SubtitleFontAssetDMSerifDisplayItalic,
-	"impact":                  SubtitleFontAssetImpact,
-	"anton":                   SubtitleFontAssetAnton,
-	"bebas":                   SubtitleFontAssetBebasNeue,
-	"bebas neue":              SubtitleFontAssetBebasNeue,
-	"roboto":                  SubtitleFontAssetRobotoBold,
-	"roboto bold":             SubtitleFontAssetRobotoBold,
-	"sf pro display":          SubtitleFontAssetSFProDisplay,
-}
-
 // SubtitleFontAssetForStyle projects a subtitle style onto the font asset the
-// clip-render plan will burn for it. An empty or unknown style falls back to
-// the canonical default (Montserrat) only when no family was requested; an
-// unknown non-empty family is rejected earlier by the submit gate.
+// clip-render plan will burn for it. The lookup delegates to the single fontface
+// registry, so the style policy and the file/SHA registry cannot drift. An empty
+// style keeps the canonical default (Montserrat); an unknown non-empty family is
+// rejected earlier by the submit gate.
 func SubtitleFontAssetForStyle(style *VideoVisualStyleSpec) SubtitleFontAsset {
 	if style == nil || strings.TrimSpace(style.Font) == "" {
-		return SubtitleFontAssetMontserrat
+		return SubtitleFontAsset(fontface.DefaultID)
 	}
-	if asset, ok := subtitleFontAssetByFamily[normalizeSubtitleFontFamily(style.Font)]; ok {
-		return asset
+	if face, ok := fontface.LookupFamily(style.Font); ok {
+		return SubtitleFontAsset(face.ID)
 	}
 	if strings.Contains(strings.ToLower(style.Font), "poppins") {
 		return SubtitleFontAssetPoppins
 	}
-	return SubtitleFontAssetMontserrat
+	return SubtitleFontAsset(fontface.DefaultID)
 }
 
 // BurnableSubtitleFontFamilies is every family the clip renderer can resolve to
-// a shipped font file. It is the closed vocabulary the submit gate uses.
-// Legacy preset names (Impact, Anton, Bebas, Roboto) now resolve to their REAL
-// bundled faces instead of being projected onto Montserrat.
-var BurnableSubtitleFontFamilies = []string{
-	"abril fatface",
-	"anton",
-	"bebas",
-	"bebas neue",
-	"bricolage grotesque",
-	"changa one",
-	"dejavu sans",
-	"dm sans",
-	"dm serif display",
-	"dm serif display italic",
-	"dmsans",
-	"google sans",
-	"impact",
-	"instrument sans",
-	"inter",
-	"inter bold",
-	"jakarta",
-	"manrope",
-	"montserrat",
-	"montserrat bold",
-	"oswald",
-	"outfit",
-	"playfair display",
-	"playfair display italic",
-	"plus jakarta sans",
-	"poppins",
-	"poppins bold",
-	"roboto",
-	"roboto bold",
-	"sf pro display",
-	"sora",
-	"space grotesk",
-	"urbanist",
-}
+// a shipped font file. It is the closed vocabulary the submit gate uses,
+// derived from the single fontface registry.
+var BurnableSubtitleFontFamilies = fontface.Families()
 
 // IsBurnableSubtitleFont reports whether the renderer can resolve the family to
 // a shipped font file. An empty value keeps the preset default and is valid;
@@ -207,12 +132,7 @@ func IsBurnableSubtitleFont(font string) bool {
 	if family == "" {
 		return true
 	}
-	for _, supported := range BurnableSubtitleFontFamilies {
-		if family == supported {
-			return true
-		}
-	}
-	return false
+	return fontface.HasFamily(family)
 }
 
 // ValidateSubtitleFontResolvable is the submit gate for an explicitly chosen
@@ -232,41 +152,7 @@ func ValidateSubtitleFontResolvable(font string) error {
 // normalizeSubtitleFontFamily folds the separators payloads use for one face
 // (`inter_bold`, `inter-bold`, `Inter Bold`) onto the renderer's lookup key.
 func normalizeSubtitleFontFamily(font string) string {
-	folded := strings.ToLower(strings.TrimSpace(font))
-	folded = strings.NewReplacer("_", " ", "-", " ").Replace(folded)
-	return strings.Join(strings.Fields(folded), " ")
-}
-
-// subtitleFontScriptCoverage declares, per burnable font ASSET, the scripts its
-// glyphs cover. Verified against the real .ttf/.otf cmap tables by
-// subtitle_font_coverage_test.go.
-var subtitleFontScriptCoverage = map[SubtitleFontAsset]map[FontScript]bool{
-	SubtitleFontAssetMontserrat:            {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetPoppins:               {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetDejaVuSans:            {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetInter:                 {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetInterBold:             {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetManrope:               {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetDMSans:                {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetInstrumentSans:        {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetPlusJakartaSans:       {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetSora:                  {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetSpaceGrotesk:          {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetOutfit:                {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetUrbanist:              {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetBricolageGrotesque:    {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetOswald:                {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetAbrilFatface:          {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetPlayfairDisplayItalic: {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetGoogleSans:            {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetChangaOne:             {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetDMSerifDisplay:        {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetDMSerifDisplayItalic:  {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetImpact:                {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetAnton:                 {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetBebasNeue:             {ScriptLatin: true, ScriptCyrillic: false},
-	SubtitleFontAssetRobotoBold:            {ScriptLatin: true, ScriptCyrillic: true},
-	SubtitleFontAssetSFProDisplay:          {ScriptLatin: true, ScriptCyrillic: true},
+	return fontface.NormalizeName(font)
 }
 
 // subtitleFontsByScript is the preference order used to replace a font that
@@ -294,11 +180,11 @@ func LanguageFontScript(language string) FontScript {
 // a script.
 func FontCoversScript(font string, script FontScript) (covers bool, known bool) {
 	asset := SubtitleFontAssetForStyle(&VideoVisualStyleSpec{Font: font})
-	scripts, ok := subtitleFontScriptCoverage[asset]
+	face, ok := fontface.LookupID(string(asset))
 	if !ok {
 		return false, false
 	}
-	return scripts[script], true
+	return face.Scripts[fontface.Script(script)], true
 }
 
 // SubtitleStyleHash is the canonical ASS style id for a subtitle style: the

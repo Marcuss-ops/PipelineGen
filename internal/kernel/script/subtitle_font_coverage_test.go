@@ -5,6 +5,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
 )
 
 // ── the coverage table must match the shipped fonts ──────────────
@@ -26,49 +28,17 @@ func fontAssetPath(t *testing.T, name string) string {
 
 func TestSubtitleFontCoverageMatchesShippedFontFiles(t *testing.T) {
 	t.Parallel()
-	probes := map[FontScript][]rune{
-		ScriptLatin:    {'A', 'z', '0'},
-		ScriptCyrillic: {'А', 'я', 'Ы', 'ё'}, // U+0410 А, U+044F я, U+042B Ы, U+0451 ё
+	probes := map[fontface.Script][]rune{
+		fontface.ScriptLatin:    {'A', 'z', '0'},
+		fontface.ScriptCyrillic: {'А', 'я', 'Ы', 'ё'}, // U+0410 А, U+044F я, U+042B Ы, U+0451 ё
 	}
-	// Keyed by the ASSET (the file the render plan burns), not by a family
-	// label: the declared coverage must describe the glyphs that are actually
-	// rasterized.
-	assets := map[SubtitleFontAsset]string{
-		SubtitleFontAssetMontserrat:            "Montserrat-Bold.ttf",
-		SubtitleFontAssetPoppins:               "Poppins-Bold.ttf",
-		SubtitleFontAssetDejaVuSans:            "DejaVuSans.ttf",
-		SubtitleFontAssetInter:                 "Inter.ttf",
-		SubtitleFontAssetInterBold:             "Inter-Bold.ttf",
-		SubtitleFontAssetManrope:               "Manrope.ttf",
-		SubtitleFontAssetDMSans:                "DM-Sans.ttf",
-		SubtitleFontAssetInstrumentSans:        "Instrument-Sans.ttf",
-		SubtitleFontAssetPlusJakartaSans:       "Plus-Jakarta-Sans.ttf",
-		SubtitleFontAssetSora:                  "Sora.ttf",
-		SubtitleFontAssetSpaceGrotesk:          "Space-Grotesk.ttf",
-		SubtitleFontAssetOutfit:                "Outfit.ttf",
-		SubtitleFontAssetUrbanist:              "Urbanist.ttf",
-		SubtitleFontAssetBricolageGrotesque:    "Bricolage-Grotesque.ttf",
-		SubtitleFontAssetOswald:                "Oswald.ttf",
-		SubtitleFontAssetAbrilFatface:          "AbrilFatface-Regular.ttf",
-		SubtitleFontAssetPlayfairDisplayItalic: "PlayfairDisplay-Italic.ttf",
-		SubtitleFontAssetGoogleSans:            "Google-Sans.ttf",
-		SubtitleFontAssetChangaOne:             "Changa-One.ttf",
-		SubtitleFontAssetDMSerifDisplay:        "DM-Serif-Display.ttf",
-		SubtitleFontAssetDMSerifDisplayItalic:  "DM-Serif-Display-Italic.ttf",
-		SubtitleFontAssetImpact:                "Impact.ttf",
-		SubtitleFontAssetAnton:                 "Anton-Regular.ttf",
-		SubtitleFontAssetBebasNeue:             "BebasNeue-Regular.ttf",
-		SubtitleFontAssetRobotoBold:            "Roboto-Bold.ttf",
-		SubtitleFontAssetSFProDisplay:          "SF-Pro-Display-Regular.otf",
-	}
-	for declared, file := range assets {
-		data, err := os.ReadFile(fontAssetPath(t, file))
+	// The registry is the single source of truth: every face's declared script
+	// coverage must match its real cmap table.
+	for _, face := range fontface.All() {
+		path := filepath.Join("..", "..", "..", face.File)
+		data, err := os.ReadFile(path)
 		if err != nil {
-			t.Fatalf("read %s: %v", file, err)
-		}
-		table, ok := subtitleFontScriptCoverage[declared]
-		if !ok {
-			t.Fatalf("%s: no declared coverage", declared)
+			t.Fatalf("read %s (%s): %v", face.ID, face.File, err)
 		}
 		for script, runes := range probes {
 			missing := 0
@@ -78,9 +48,9 @@ func TestSubtitleFontCoverageMatchesShippedFontFiles(t *testing.T) {
 				}
 			}
 			actual := missing == 0
-			if table[script] != actual {
+			if face.Scripts[script] != actual {
 				t.Errorf("%s (%s): declared %s coverage = %v, but the font file has %d/%d probe runes",
-					declared, file, script, table[script], len(runes)-missing, len(runes))
+					face.ID, face.File, script, face.Scripts[script], len(runes)-missing, len(runes))
 			}
 		}
 	}
@@ -101,11 +71,11 @@ func TestSubtitleFontProjectionIsTotalAndDeclared(t *testing.T) {
 	for _, font := range []string{"", "Montserrat", "montserrat_bold", "Poppins", "Impact", "Anton", "Bebas Neue", "Roboto", "Inter"} {
 		style := &VideoVisualStyleSpec{Font: font}
 		asset := SubtitleFontAssetForStyle(style)
-		table, declared := subtitleFontScriptCoverage[asset]
+		face, declared := fontface.LookupID(string(asset))
 		if !declared {
 			t.Fatalf("font %q projects to asset %q with no declared coverage: a style could reach the renderer uncertified", font, asset)
 		}
-		if !table[ScriptLatin] {
+		if !face.Scripts[fontface.ScriptLatin] {
 			t.Fatalf("font %q projects to asset %q without Latin coverage: every shipped subtitle font covers Latin", font, asset)
 		}
 	}

@@ -1,6 +1,7 @@
 package texttracks
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 	"unicode/utf8"
@@ -46,6 +47,10 @@ func TestPixelLayoutNeverExceedsTwoRealLines(t *testing.T) {
 			}
 			if err := ValidateASSContent([]byte(content), 7000); err != nil {
 				t.Fatalf("%s %dx%d: validate: %v", font, canvas.Width, canvas.Height, err)
+			}
+			if !strings.Contains(content, "PlayResX: "+strconv.Itoa(canvas.Width)) ||
+				!strings.Contains(content, "PlayResY: "+strconv.Itoa(canvas.Height)) {
+				t.Fatalf("%s %dx%d: ASS header does not declare the real canvas", font, canvas.Width, canvas.Height)
 			}
 			layout := SubtitleLayout{CanvasWidth: canvas.Width, CanvasHeight: canvas.Height, FontFamily: font, FontSizePX: 54, MaxLines: 2}
 			rows, styleRow := parseASSRows(t, content)

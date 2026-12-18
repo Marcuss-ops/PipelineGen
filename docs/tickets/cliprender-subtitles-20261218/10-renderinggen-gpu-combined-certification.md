@@ -63,10 +63,9 @@ sbloccare il verticale in `clip.render` (vedi ticket 05 residui).
    - `destination.drive: "none"` per non spedire su Drive in prova.
 3. **Eseguire** con submit-and-poll; salvare job id, plan SHA, sha256 output.
 4. **Verifiche automatiche sull'output**:
-   - **frame**: estrarre frame campione con ffmpeg; contare le righe di testo
-     nella banda sottotitoli con OCR (tesseract) o ispezione visiva; devono
-     essere ≤2, bottom-center, nessuna sovrapposizione tra cue; colore bordo
-     nero 3 px e ombra 60% coerenti su sfondo chiaro e scuro;
+   - **frame**: estrarre frame campione con ffmpeg e verificare visivamente/geometricamente
+     che le righe siano ≤2, bottom-center, senza sovrapposizione tra cue; colore bordo
+     nero 3 px e ombra 60% coerenti su sfondo chiaro e scuro; (OCR burned-in NON richiesto);
    - **font**: confrontare il glifo/family renderizzato con il font scelto
      (hash registry) e verificare assenza di tofu;
    - **light leak**: nei frame finali (ultimi 900 ms) differenza luminosa
@@ -91,9 +90,7 @@ sbloccare il verticale in `clip.render` (vedi ticket 05 residui).
    `subtitle_frame_gate.go`; Chronon3D con i TTF copiati in `assets/fonts`.
 3. **Chronon3D side gate**: aggiungere controllo C++ ≤2 righe/box prima
    dell'encode (ticket 06).
-4. **Burned-in OCR**: opzionale ma richiesto dalla lista test; implementare in
-   RenderingGen se tesseract è nell'immagine worker (vedi ticket 06).
-5. **Preset riusabili per batch**: gli stili personalizzati sono già
+4. **Preset riusabili per batch**: gli stili personalizzati sono già
    trasportati nel payload e nella cache identity; per una riusabilità "per
    lotto" va confermato che il batch applichi lo stesso blocco style a tutte le
    clip (test payload batch con stesso preset e font diverso).

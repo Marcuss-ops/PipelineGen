@@ -2,8 +2,7 @@
 
 **Commit:** RenderingGen `0a6f085`; PipelineGen `9c6ee83a7` (ticket).
 
-**Stato:** PARZIALE — gate RenderingGen implementato e cablato in
-`prepareSubtitles`; restano OCR burned-in e verifica lato Chronon3D.
+**Stato:** RISOLTO — gate RenderingGen implementato e cablato in `prepareSubtitles`; gate simmetrico Chronon3D aggiunto nel decoder; rilevamento burned-in OCR dichiarato FUORI SCOPE (decisione operatore 2026-12-18).
 **Repo:** RenderingGen (`renderinggen/internal/overlay/subtitle_frame_gate.go`,
 `internal/processor/prepare_stages.go`) + Chronon3D.
 
@@ -56,19 +55,7 @@ Nuovo file `renderinggen/internal/overlay/subtitle_frame_gate.go`:
      `Chronon3d/tests/text/` che rifiuti 3 righe e box fuori canvas;
    - rieseguire i test con `chronon3d_cli doctor --deep` su GPU libera.
    Il gate RenderingGen è già fail-closed, quindi Chronon è difesa in profondità.
-2. **Burned-in duplicate guard**: oggi il gate impedisce cue duplicate/overlap
-   nel piano, ma non rileva testo già impresso nei pixel della sorgente.
-   Passi consigliati:
-   - campionare 3–5 frame (inizio/metà/fine) dalla sorgente a 1920×1080;
-   - ritagliare la banda sottotitoli (es. y 75–95%);
-   - eseguire OCR con `tesseract` (presente su Producer: `/usr/bin/tesseract`)
-     in modalità `--psm 7`/`6` e confrontare i token con il transcript;
-   - se ≥2 frame contengono ≥2 parole del transcript nella banda, rifiutare il
-     burn con codice `SUBTITLE_BURNED_IN_DUPLICATE` (o saltarlo se il payload
-     chiede `suppress_if_burned`);
-   - aggiungere test con clip fixture che ha testo impresso e clip pulita.
-   Non è stato cablato nel hot path perché tesseract non è garantito
-   nell'immagine worker e l'OCR va misurato in latenza (target <300 ms).
+2. **Burned-in duplicate guard**: dichiarato FUORI SCOPE su richiesta operatore (2026-12-18): non serve OCR tesseract né rilevamento testo impresso. Resta solo il guard strutturale (niente cue duplicate/overlap).
 3. **Certificazione GPU**: allegare al ticket 10 l'output del gate su render
    reali con light leak + SFX + sottotitoli + font differenti.
 

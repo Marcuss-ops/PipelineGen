@@ -153,15 +153,6 @@ func TestModernFontFleetIsRegisteredAndCertified(t *testing.T) {
 	}
 }
 
-func TestModernFontPathsMapToCanonicalRegistry(t *testing.T) {
-	for id, rel := range caprender.ModernFontPaths {
-		got, ok := canonicalFontAssetID(rel)
-		if !ok || got != id {
-			t.Errorf("modern font path %q maps to (%q, %v), want %q", rel, got, ok, id)
-		}
-	}
-}
-
 func TestRuntimeSelectedOverlayFontsHavePrefetchSources(t *testing.T) {
 	for family, want := range caprender.CanonicalFontAssetsByFamily {
 		fontID, ok := canonicalFontAssetID(want.Path)

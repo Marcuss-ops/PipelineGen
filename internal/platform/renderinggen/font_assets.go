@@ -51,7 +51,6 @@ const (
 	FontChangaOne             = "font-changa-one"
 	FontDMSerifDisplay        = "font-dm-serif-display"
 	FontDMSerifDisplayItalic  = "font-dm-serif-display-italic"
-	FontSFProDisplay          = "font-sf-pro-display"
 	// Real legacy display faces: previously projected onto Montserrat.
 	FontImpact     = "font-impact"
 	FontAnton      = "font-anton"

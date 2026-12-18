@@ -133,7 +133,7 @@ func CompileASSContentWithStyleAndCanvas(cues []detail.TimedCue, styleID string,
 		expanded = append(expanded, pieces...)
 	}
 	var sb strings.Builder
-	writeASSHeaderBlock(&sb)
+	writeASSHeaderBlock(&sb, canvas)
 	writeASSStyleBlockWithStyle(&sb, styleID, style)
 	sb.WriteString("[Events]\n")
 	sb.WriteString("Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
@@ -198,13 +198,16 @@ func resolveSubtitleLayout(styleID string, style *scriptpkg.VideoVisualStyleSpec
 // CompileASSContent and RepairASSContent both use it, so a repaired artifact
 // declares exactly the same playback resolution and script type as a generated
 // one.
-func writeASSHeaderBlock(sb *strings.Builder) {
+func writeASSHeaderBlock(sb *strings.Builder, canvas SubtitleCanvas) {
+	if canvas.Width <= 0 || canvas.Height <= 0 {
+		canvas = DefaultSubtitleCanvas()
+	}
 	sb.WriteString("[Script Info]\n")
 	sb.WriteString("Title: PipelineGen Auto Subtitles\n")
 	sb.WriteString("ScriptType: v4.00+\n")
 	sb.WriteString("WrapStyle: 0\n")
-	sb.WriteString("PlayResX: 1920\n")
-	sb.WriteString("PlayResY: 1080\n\n")
+	fmt.Fprintf(sb, "PlayResX: %d\n", canvas.Width)
+	fmt.Fprintf(sb, "PlayResY: %d\n\n", canvas.Height)
 }
 
 // writeASSStyleBlock writes the canonical [V4+ Styles] section for one style
@@ -337,35 +340,6 @@ func assColor(hex string) (string, bool) {
 		return "", false
 	}
 	return fmt.Sprintf("&H00%02X%02X%02X", b, g, r), true
-}
-
-// wrapASSTextBounded is the final on-screen guard for burned captions. The
-// short-form normalizer splits long cues before they reach the writer, but the
-// writer also serves lanes that never normalize (parsed VTT/SRT tracks, registry
-// hits, direct TimedCue callers). Rewrapping at a wider width keeps ALL words
-// while guaranteeing at most maxLines lines instead of letting a four-line wall
-// reach Chronon, whose subtitle box is sized for MaxShortFormLines.
-func wrapASSTextBounded(text string, maxRunes, maxLines int) string {
-	if maxLines <= 0 {
-		maxLines = MaxShortFormLines
-	}
-	if maxRunes <= 0 {
-		return text
-	}
-	width := maxRunes
-	limit := utf8.RuneCountInString(text)
-	for {
-		wrapped := wrapASSText(text, width)
-		if strings.Count(wrapped, `\N`)+1 <= maxLines {
-			return wrapped
-		}
-		// Widen one rune at a time. At width == limit wrapASSText returns the
-		// text unchanged (one line), so the loop always terminates.
-		if width >= limit {
-			return wrapped
-		}
-		width++
-	}
 }
 
 func wrapASSText(text string, maxRunes int) string {
@@ -640,7 +614,7 @@ func RepairASSContent(content []byte, styleID string) ([]byte, bool) {
 	}
 	if needHeader {
 		var out strings.Builder
-		writeASSHeaderBlock(&out)
+		writeASSHeaderBlock(&out, DefaultSubtitleCanvas())
 		out.Write(body)
 		body = []byte(out.String())
 	}

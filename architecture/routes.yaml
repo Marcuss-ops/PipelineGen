@@ -12,6 +12,9 @@ routes:
       path: /
       source: cmd/admin/gen_api_docs.go
     - method: GET
+      path: /api/admin/performance/failure-denominators
+      source: cmd/admin/gen_api_docs.go
+    - method: GET
       path: /api/capabilities
       source: cmd/admin/gen_api_docs.go
     - method: GET
@@ -52,6 +55,9 @@ routes:
       source: cmd/admin/gen_api_docs.go
     - method: GET
       path: /api/jobs/:id/stages
+      source: cmd/admin/gen_api_docs.go
+    - method: GET
+      path: /api/jobs/:id/status
       source: cmd/admin/gen_api_docs.go
     - method: GET
       path: /api/jobs/scheduled

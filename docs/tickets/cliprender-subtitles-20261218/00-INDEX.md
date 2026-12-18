@@ -13,7 +13,7 @@ finché manca la certificazione GPU combinata (ticket 10).
 | Ticket | Issue | Priorità | Stato | Oggetto |
 |---|---|---|---|---|
 | [05](05-subtitle-two-lines-pixel-layout.md) | PipelineGen #150 (CR-05) | P0 | RISOLTO lato Producer | Segmentazione a larghezza reale in pixel, max 2 righe, bottom-center, nessuna parola tagliata, nessuna sovrapposizione |
-| [06](06-subtitle-worker-frame-gate.md) | RenderingGen #7 (CR-06) | P0 | PARZIALE (gate RG fatto; Chronon3D/OCR residui) | Gate pre-NVENC su frame/righe/box/glici e una sola caption attiva |
+| [06](06-subtitle-worker-frame-gate.md) | RenderingGen #7 (CR-06) | P0 | RISOLTO (gate RG + Chronon3D; OCR fuori scope) | Gate pre-NVENC su frame/righe/box/glici e una sola caption attiva |
 | [07](07-subtitle-stroke-shadow-contract.md) | PipelineGen #151 (CR-07) | P0 | RISOLTO lato contratto (visual GPU da certificare in 10) | Contratto unico stroke 3px nero + shadow nero 60% blur 6 off 2/3; zeri espliciti rispettati |
 | [08](08-font-registry-no-substitution.md) | PipelineGen #147 | P0 | PARZIALE (registry+Producer+RG bundle fatti; deploy Chronon3D da certificare) | Registry unico font con file reale, peso, SHA-256, coverage glifi, nessuna sostituzione silenziosa |
 | [09](09-sfx-audio-sync-and-padding.md) | PipelineGen #148 | P0 | RISOLTO lato codice/test audio | SFX sincronizzati col light leak, padding audio corto, sorgente senza audio, nessun troncamento |
@@ -34,7 +34,7 @@ finché manca la certificazione GPU combinata (ticket 10).
 | 9 | SFX non ancorati al light leak | Foley al secondo 0 invece che sulla transizione (es. 7.1 s) | Campo `anchor` (`clip_start` / `light_leak_start`), auto-sync a `duration - leak.duration` quando `anchor` è omesso e `at_ms=0` | 09 |
 | 10 | Bundle font RenderingGen conteneva solo 14 famiglie; Chronon3D non aveva Anton/Bebas/Impact/Roboto | `materializeBuiltinFonts` falliva con "missing from the editorial_v1 bundle" | Copiati i TTF nel bundle RG e in `Chronon3d/assets/fonts`; `runtimeFontsByFamily` esteso; test duplicati verdi | 08 |
 | 11 | `clip.render` rifiuta output verticale (`width<=height`) | I test verticali non possono passare dal payload cliprender attuale | Layout testato a 1080×1920 in `texttracks`; supporto payload verticale resta fuori scope (regola esistente) | 05 |
-| 12 | Rilevamento sottotitoli impressi (burned-in) non esiste nel worker | Rischio duplicazione su clip già sottotitolate | Guard strutturale implementato (rifiuta cue duplicate/overlap); OCR tesseract non ancora nel gate | 06 |
+| 12 | Rilevamento sottotitoli impressi (burned-in) non esiste nel worker | Rischio duplicazione su clip già sottotitolate | Guard strutturale implementato (rifiuta cue duplicate/overlap); rilevamento OCR burned-in dichiarato FUORI SCOPE (non richiesto) | 06 |
 | 13 | GPU Vulkan non disponibile nel container RG: `VK_ERROR_INCOMPATIBLE_DRIVER (-9)`, 1.5/16 GB liberi | Nessun render combinato reale possibile ora | Procedura di certificazione pronta; serve GPU libera/driver o worker 57 | 10 |
 
 ## Evidenza comandi (working tree 2026-12-18)

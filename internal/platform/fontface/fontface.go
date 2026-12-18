@@ -16,6 +16,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 
@@ -87,30 +88,11 @@ var registry = []Face{
 	{ID: "font-anton", Family: "Anton", Weight: 400, SHA256: "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab", File: "assets/fonts/Anton-Regular.ttf", Scripts: map[Script]bool{ScriptLatin: true}},
 	{ID: "font-bebas-neue", Family: "Bebas Neue", Weight: 400, SHA256: "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73", File: "assets/fonts/BebasNeue-Regular.ttf", Aliases: []string{"Bebas"}, Scripts: map[Script]bool{ScriptLatin: true}},
 	{ID: "font-roboto-bold", Family: "Roboto", Weight: 700, SHA256: "61f89f8db49261c2f6106e8dccc35df7b2f7ed909020db40a3fc905e95f99334", File: "assets/fonts/Roboto-Bold.ttf", Aliases: []string{"Roboto Bold", "roboto_bold"}, Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display", Family: "SF Pro Display", Weight: 400, SHA256: "71a2162c852e87baa6440c983e406283391646778c8bc74e57b00613a3412f80", File: "assets/fonts/SF-Pro-Display-Regular.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-ultralight", Family: "SF Pro Display Ultralight", Weight: 100, SHA256: "bb2188be1b59521eebe3bdf5ae8e4035d35b89b4bdb070b6a4452731645454a0", File: "assets/fonts/SF-Pro-Display-Ultralight.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-ultralight-italic", Family: "SF Pro Display Ultralight Italic", Weight: 100, Italic: true, SHA256: "39e355a9ead10608f1d60e9b5236de1cd24a6ee9882398341244d97bbd5b99e5", File: "assets/fonts/SF-Pro-Display-UltralightItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-thin", Family: "SF Pro Display Thin", Weight: 200, SHA256: "618192aa9741cce204ca8f38ed1c923a35e3061496cab9fae580e4e7ef3daefc", File: "assets/fonts/SF-Pro-Display-Thin.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-thin-italic", Family: "SF Pro Display Thin Italic", Weight: 200, Italic: true, SHA256: "75134a2ad2c6e016b225078d00fd9c2eaed7bf5af950742ca6735a01f7015302", File: "assets/fonts/SF-Pro-Display-ThinItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-light", Family: "SF Pro Display Light", Weight: 300, SHA256: "a32100917fe2828bff593f5e946c2b97e53a0597b54b4c212484f7a214c53868", File: "assets/fonts/SF-Pro-Display-Light.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-light-italic", Family: "SF Pro Display Light Italic", Weight: 300, Italic: true, SHA256: "2f1425b4648b772af07cb996ec9ac80aec1e61db5a388f2d0f29ea21aaa49755", File: "assets/fonts/SF-Pro-Display-LightItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-regular-italic", Family: "SF Pro Display Regular Italic", Weight: 400, Italic: true, SHA256: "f52ec6b2889632cc2880fb1c6bd2794ada6ab7946e1f7c458abe0d59732c485c", File: "assets/fonts/SF-Pro-Display-RegularItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-medium", Family: "SF Pro Display Medium", Weight: 500, SHA256: "cbfd17919856efcedabdd73781dad2984326928ae7c9635bef6227b1a7d71d21", File: "assets/fonts/SF-Pro-Display-Medium.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-medium-italic", Family: "SF Pro Display Medium Italic", Weight: 500, Italic: true, SHA256: "976a99e5c5d80c2b60e880e1fbbc5792537f467013e4d113e222826d9786bad6", File: "assets/fonts/SF-Pro-Display-MediumItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-semibold", Family: "SF Pro Display Semibold", Weight: 600, SHA256: "53a55ec7e0a90c0e1980b9d95e3cb93851b4e473b575693813a1b150066661ff", File: "assets/fonts/SF-Pro-Display-Semibold.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-semibold-italic", Family: "SF Pro Display Semibold Italic", Weight: 600, Italic: true, SHA256: "4181aac0f0a4758e1c8fef0caeedebc1709319644043131556d68ef60621c4b7", File: "assets/fonts/SF-Pro-Display-SemiboldItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-bold", Family: "SF Pro Display Bold", Weight: 700, SHA256: "a981001f6d4e70292fd26fa8e05437c4a9f0f8c5981027ff0ceead01bb30311f", File: "assets/fonts/SF-Pro-Display-Bold.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-bold-italic", Family: "SF Pro Display Bold Italic", Weight: 700, Italic: true, SHA256: "5be77a9e7e02857913f509d33e151c64dad8d98a433751b73bcef4eb2a4c2617", File: "assets/fonts/SF-Pro-Display-BoldItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-heavy", Family: "SF Pro Display Heavy", Weight: 800, SHA256: "1a346f2afd5296905dcf2944ba2d489d8583faf887ef0acc30e71da644b55102", File: "assets/fonts/SF-Pro-Display-Heavy.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-heavy-italic", Family: "SF Pro Display Heavy Italic", Weight: 800, Italic: true, SHA256: "f7143bcd5352283896bb041fb478fe47dcfb1f0bd7cccd5bbdf932a3c1869596", File: "assets/fonts/SF-Pro-Display-HeavyItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-black", Family: "SF Pro Display Black", Weight: 900, SHA256: "eccd8347dba11c04134bb7abb597f69c061d17c99151c0ba2791d7ca4db45f73", File: "assets/fonts/SF-Pro-Display-Black.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
-	{ID: "font-sf-pro-display-black-italic", Family: "SF Pro Display Black Italic", Weight: 900, Italic: true, SHA256: "51ecfd9445e49b86495a62bf5dfcf7f6e6cacd64c4638a39f7d189fbf707b284", File: "assets/fonts/SF-Pro-Display-BlackItalic.otf", Scripts: map[Script]bool{ScriptLatin: true, ScriptCyrillic: true}},
 }
 
 var (
 	faceByID     = map[string]Face{}
 	faceByFamily = map[string]Face{}
-	faceByFile   = map[string]Face{}
 
 	rootMu  sync.Mutex
 	rootVal string
@@ -131,7 +113,6 @@ func init() {
 				faceByFamily[norm] = face
 			}
 		}
-		faceByFile[face.File] = face
 	}
 }
 
@@ -150,6 +131,37 @@ func All() []Face {
 	return out
 }
 
+// DefaultID is the canonical subtitle font face used when a payload does not
+// choose one.
+const DefaultID = "font-montserrat-bold"
+
+// Families returns every normalized family label and alias the registry can
+// resolve, sorted. This is the closed vocabulary downstream submit gates
+// publish; it is derived from Face entries so it cannot drift from the file
+// registry.
+func Families() []string {
+	seen := map[string]bool{}
+	for _, face := range registry {
+		for _, key := range append([]string{face.Family}, face.Aliases...) {
+			if norm := NormalizeName(key); norm != "" {
+				seen[norm] = true
+			}
+		}
+	}
+	out := make([]string, 0, len(seen))
+	for family := range seen {
+		out = append(out, family)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// HasFamily reports whether a family label or alias resolves to a shipped face.
+func HasFamily(family string) bool {
+	_, ok := LookupFamily(family)
+	return ok
+}
+
 // LookupID resolves a canonical font asset id.
 func LookupID(id string) (Face, bool) {
 	face, ok := faceByID[strings.TrimSpace(id)]
@@ -159,13 +171,6 @@ func LookupID(id string) (Face, bool) {
 // LookupFamily resolves a family label or alias to a shipped face.
 func LookupFamily(family string) (Face, bool) {
 	face, ok := faceByFamily[NormalizeName(family)]
-	return face, ok
-}
-
-// LookupFile resolves an asset-root-relative file path to its face.
-func LookupFile(rel string) (Face, bool) {
-	cleaned := strings.TrimSpace(filepath.Clean(rel))
-	face, ok := faceByFile[cleaned]
 	return face, ok
 }
 

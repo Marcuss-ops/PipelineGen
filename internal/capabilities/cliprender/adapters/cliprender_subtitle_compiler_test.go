@@ -20,7 +20,20 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/texttracks"
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
 )
+
+func fontfaceMeasure(text, family string, size float64) (float64, bool) {
+	face, ok := fontface.LookupFamily(family)
+	if !ok {
+		return 0, false
+	}
+	w, ok := fontface.MeasureLine(face.ID, size, text)
+	if !ok {
+		return 0, false
+	}
+	return w, true
+}
 
 type subtitleArtifactRepoStub struct {
 	current *detail.SubtitleArtifact
@@ -53,6 +66,55 @@ func subtitleTestInput(t *testing.T, mode string) cliprender.SubtitleCompileInpu
 		ClipDurationMS: 6500,
 		SourceSHA256:   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
 		OutputDir:      t.TempDir(),
+	}
+}
+
+func TestSubtitleCompiler_VerticalCanvasWrapsToItsOwnBox(t *testing.T) {
+	compiler := &ClipRenderSubtitleCompiler{}
+	in := subtitleTestInput(t, cliprender.SubtitlesModeBurn)
+	in.CanvasWidth, in.CanvasHeight = 1080, 1920
+	in.Cues = []cliprender.Cue{
+		{StartMs: 0, EndMs: 4000, Text: "Questa e una frase lunga per una clip verticale che deve stare in due righe reali"},
+	}
+	in.ClipDurationMS = 4000
+	out, err := compiler.Compile(context.Background(), in)
+	if err != nil {
+		t.Fatalf("Compile(vertical): %v", err)
+	}
+	content, err := os.ReadFile(out.LocalPath)
+	if err != nil {
+		t.Fatalf("read artifact: %v", err)
+	}
+	layout := texttracks.SubtitleLayout{CanvasWidth: 1080, CanvasHeight: 1920, SideMarginPX: 120, FontFamily: "Montserrat", FontSizePX: 58, MaxLines: 2}
+	if layout.BoxWidthPX() != 840 {
+		t.Fatalf("vertical box width = %.0f, want 840", layout.BoxWidthPX())
+	}
+	dialogues := 0
+	for _, line := range strings.Split(string(content), "\n") {
+		if !strings.HasPrefix(line, "Dialogue:") {
+			continue
+		}
+		dialogues++
+		fields := strings.SplitN(strings.TrimSpace(strings.TrimPrefix(line, "Dialogue:")), ",", 10)
+		if len(fields) < 10 {
+			t.Fatalf("malformed dialogue: %q", line)
+		}
+		lines := strings.Split(fields[9], `\N`)
+		if len(lines) > 2 {
+			t.Fatalf("vertical dialogue has %d lines: %q", len(lines), fields[9])
+		}
+		for _, text := range lines {
+			width, ok := fontfaceMeasure(text, "Montserrat", 58)
+			if !ok {
+				t.Fatalf("cannot measure %q", text)
+			}
+			if width > 840.5 {
+				t.Fatalf("vertical line %q width %.1f exceeds box 840", text, width)
+			}
+		}
+	}
+	if dialogues == 0 {
+		t.Fatal("vertical compile produced no dialogue")
 	}
 }
 

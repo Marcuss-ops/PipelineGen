@@ -97,3 +97,48 @@ func TestZeroGlyphsFailsClosedForMissingScript(t *testing.T) {
 		t.Fatalf("Roboto covers Cyrillic; unexpected missing runes %q", missing)
 	}
 }
+
+func TestSFProIsNotInTheBurnableRegistry(t *testing.T) {
+	for _, face := range All() {
+		if strings.Contains(strings.ToLower(face.ID), "sf-pro") ||
+			strings.Contains(strings.ToLower(face.Family), "sf pro") {
+			t.Fatalf("unlicensed SF Pro face %s must not be burnable", face.ID)
+		}
+	}
+	if _, ok := LookupFamily("SF Pro Display"); ok {
+		t.Fatal("SF Pro Display family must not resolve")
+	}
+}
+
+// TestBundlesParityAcrossProducerRenderingGenAndChronon3d pins the three font
+// bundles to the same bytes: every face the Producer can burn must be embedded
+// by RenderingGen and present in the Chronon3D asset bundle with the exact
+// SHA-256 the registry certifies.
+func TestBundlesParityAcrossProducerRenderingGenAndChronon3d(t *testing.T) {
+	root := filepath.Join("..", "..", "..", "..")
+	rgFonts := filepath.Join(root, "RenderingGen", "renderinggen", "assets", "fonts")
+	chrononFonts := filepath.Join(root, "Chronon3d", "assets", "fonts")
+	if _, err := os.Stat(rgFonts); err != nil {
+		t.Skipf("RenderingGen sibling checkout unavailable: %v", err)
+	}
+	if _, err := os.Stat(chrononFonts); err != nil {
+		t.Skipf("Chronon3d sibling checkout unavailable: %v", err)
+	}
+	for _, face := range All() {
+		name := filepath.Base(face.File)
+		for _, bundle := range []struct{ label, dir string }{
+			{"RenderingGen", rgFonts},
+			{"Chronon3d", chrononFonts},
+		} {
+			path := filepath.Join(bundle.dir, name)
+			data, err := os.ReadFile(path)
+			if err != nil {
+				t.Errorf("%s bundle is missing %s (%s): %v", bundle.label, name, face.ID, err)
+				continue
+			}
+			if got := sha256Hex(data); got != face.SHA256 {
+				t.Errorf("%s bundle %s SHA-256 = %s, registry certifies %s", bundle.label, name, got, face.SHA256)
+			}
+		}
+	}
+}

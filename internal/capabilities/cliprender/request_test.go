@@ -308,15 +308,16 @@ func TestValidate_OutputContract(t *testing.T) {
 	if _, err := NewContractResolver().Resolve(context.Background(), req); err != nil {
 		t.Fatalf("V2 24/1 must resolve: %v", err)
 	}
-	// Portrait and square outputs are intentionally removed from the
-	// YouTube clip contract.
-	for _, geometry := range [][2]int{{1080, 1920}, {1080, 1080}} {
+	// Portrait and square outputs are valid clip geometries: subtitle layout
+	// and the worker frame gate use the canvas dimensions, so vertical clips
+	// get their own safe box instead of a rejected request.
+	for _, geometry := range [][2]int{{1080, 1920}, {1080, 1080}, {1920, 1080}} {
 		req = &RenderRequest{SourceAssetID: "a", Output: &OutputSpec{
 			Width: geometry[0], Height: geometry[1], FPSNum: 24, FPSDen: 1,
 		}}
 		req.Normalize()
-		if err := req.Validate(); err == nil {
-			t.Errorf("vertical/square geometry %dx%d must be rejected", geometry[0], geometry[1])
+		if err := req.Validate(); err != nil {
+			t.Errorf("geometry %dx%d must validate: %v", geometry[0], geometry[1], err)
 		}
 	}
 }

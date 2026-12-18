@@ -62,7 +62,7 @@ fisso di caratteri (40) invece che dalla larghezza reale del font.
 | Nessuna parola tagliata o persa | `WrapToWidth` + ricostruzione parole | test confronto parole normalizzate prima/dopo |
 | Fail-closed su parola troppo larga | errore esplicito | `TestPixelLayoutFailsClosedOnUnbreakableOverwideWord` |
 | Supporto font e preset personalizzati | layout derivato da `FontFamily`/`FontSizePX` | test multi-font; preset testati in 07 |
-| Nessuna duplicazione su clip già sottotitolate | guard strutturale RG | ticket 06 (OCR residuo) |
+| Nessuna duplicazione su clip già sottotitolate | guard strutturale RG (no cue duplicate/overlap) | ticket 06; OCR burned-in fuori scope |
 
 ## Residui e passi per chiudere del tutto
 1. Il payload `clip.render` rifiuta ancora output verticale (`validateOutput`:

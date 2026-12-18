@@ -238,9 +238,9 @@ func validateOutputSpec(output *OutputSpec) error {
 	if output.Height < MinDimension || output.Height > MaxDimension {
 		return fmt.Errorf("%w: output.height must be within [%d,%d] (got %d)", ErrInvalidRequest, MinDimension, MaxDimension, output.Height)
 	}
-	if output.Width <= output.Height {
-		return fmt.Errorf("%w: vertical output is disabled; YouTube clips must be horizontal (width %d must be greater than height %d)", ErrInvalidRequest, output.Width, output.Height)
-	}
+	// Horizontal, vertical and square canvases are all valid clip geometries:
+	// the subtitle layout and frame gate derive their safe box from the
+	// declared width/height, so a 1080x1920 clip wraps to its own real box.
 	if output.FPSNum <= 0 || output.FPSDen <= 0 {
 		return fmt.Errorf("%w: output.fps_num/fps_den must be positive (got %d/%d)", ErrInvalidRequest, output.FPSNum, output.FPSDen)
 	}

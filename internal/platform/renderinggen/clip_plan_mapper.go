@@ -28,13 +28,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
-	"sort"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/texttracks"
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/fontface"
 )
 
 // SemanticSchema is the overlay-plan contract version owned by RenderingGen.
@@ -529,76 +529,26 @@ func watermarkFontAsset() (assetRef, error) {
 	return ResolveFontAsset(FontMontserratBold)
 }
 
-// fontAssetByFamily is the SINGLE mapping from the payload's font family to a
-// registered font asset. Only families with a checked-in asset are listed: a
-// miss is rejected instead of rendering a typography the payload did not ask
-// for or shipping a face the renderer cannot resolve.
-var fontAssetByFamily = map[string]string{
-	"poppins":                 FontPoppinsBold,
-	"poppins bold":            FontPoppinsBold,
-	"montserrat":              FontMontserratBold,
-	"montserrat bold":         FontMontserratBold,
-	"inter":                   FontInter,
-	"inter bold":              FontInterBold,
-	"manrope":                 FontManrope,
-	"dm sans":                 FontDMSans,
-	"dmsans":                  FontDMSans,
-	"instrument sans":         FontInstrumentSans,
-	"plus jakarta sans":       FontPlusJakartaSans,
-	"jakarta":                 FontPlusJakartaSans,
-	"sora":                    FontSora,
-	"space grotesk":           FontSpaceGrotesk,
-	"outfit":                  FontOutfit,
-	"urbanist":                FontUrbanist,
-	"bricolage grotesque":     FontBricolageGrotesque,
-	"playfair display":        FontPlayfairDisplayItalic,
-	"playfair display italic": FontPlayfairDisplayItalic,
-	"google sans":             FontGoogleSans,
-	"changa one":              FontChangaOne,
-	"dm serif display":        FontDMSerifDisplay,
-	"dm serif display italic": FontDMSerifDisplayItalic,
-	"sf pro display":          FontSFProDisplay,
-	"dejavu sans":             FontDejaVuSans,
-	"oswald":                  FontOswald,
-	"abril fatface":           FontAbrilFatface,
-	// Legacy subtitle presets now resolve to their REAL shipped faces. A
-	// family whose file is not bundled is rejected by fontAssetID instead of
-	// silently burning Montserrat under the requested name.
-	"impact":      FontImpact,
-	"anton":       FontAnton,
-	"bebas":       FontBebasNeue,
-	"bebas neue":  FontBebasNeue,
-	"roboto":      FontRobotoBold,
-	"roboto bold": FontRobotoBold,
-}
-
 // normalizeFontFamilyName folds the separators payloads use for the same face
 // (`inter_bold`, `inter-bold`, `Inter Bold`) onto one lookup key.
 func normalizeFontFamilyName(family string) string {
-	folded := strings.ToLower(strings.TrimSpace(family))
-	folded = strings.NewReplacer("_", " ", "-", " ").Replace(folded)
-	return strings.Join(strings.Fields(folded), " ")
+	return fontface.NormalizeName(family)
 }
 
 func fontAssetID(style *scriptpkg.VideoVisualStyleSpec) (string, error) {
 	if style == nil || strings.TrimSpace(style.Font) == "" {
-		return FontMontserratBold, nil
+		return fontface.DefaultID, nil
 	}
 	family := normalizeFontFamilyName(style.Font)
-	if id, ok := fontAssetByFamily[family]; ok {
-		return id, nil
+	if face, ok := fontface.LookupFamily(family); ok {
+		return face.ID, nil
 	}
 	// A legacy caller may append a suffix to a known Poppins style id. This is
 	// still an explicit family match, not a catch-all fallback.
 	if strings.Contains(family, "poppins") {
 		return FontPoppinsBold, nil
 	}
-	families := make([]string, 0, len(fontAssetByFamily))
-	for name := range fontAssetByFamily {
-		families = append(families, name)
-	}
-	sort.Strings(families)
-	return "", fmt.Errorf("unsupported clip font family %q (supported: %s)", style.Font, strings.Join(families, ", "))
+	return "", fmt.Errorf("unsupported clip font family %q (supported: %s)", style.Font, strings.Join(fontface.Families(), ", "))
 }
 
 func watermarkFontAssetForStyle(style *scriptpkg.VideoVisualStyleSpec) (assetRef, error) {
