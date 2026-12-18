@@ -1,6 +1,6 @@
 # 24 — [P0] Precedenza della classificazione errori remoti in `poll()`: stale prima di permanent-plan
 
-**Stato:** IMPLEMENTATO 2026-12-18 (lato Producer) — fix + 5 test di intersezione in `client_classification_precedence_test.go`; resta solo il canary su episodi reali. **Data:** 2026-12-18. **Owner tecnico:** PipelineGen. **Rilevato staticamente** su `internal/platform/remotejob/client.go` (ramo main, commit a5732619); nessuna occorrenza live ancora correlata.
+**Stato:** IMPLEMENTATO 2026-12-18 (lato Producer) — fix + 5 test di intersezione in `client_classification_precedence_test.go`; resta solo il canary su episodi reali. Issue GitHub: https://github.com/Marcuss-ops/PipelineGen/issues/152. **Data:** 2026-12-18. **Owner tecnico:** PipelineGen. **Rilevato staticamente** su `internal/platform/remotejob/client.go` (ramo main, commit a5732619); nessuna occorrenza live ancora correlata.
 
 > Fix applicato: in `poll()` il controllo `remotePermanentPreparationFailure` precede la finestra stale; la finestra stale applica `remoteTransientPreparationError` (filtro hint condiviso in `errors.go`). Test: `TestPollClassificationPrecedence` (5 casi: codice permanente in posture stale → InvalidPlanError; token in prosa → InvalidPlanError; testo transitorio → pending; errore generico → stale; codice permanente con render started → pending).
 
@@ -55,4 +55,4 @@ Revert del singolo commit; i due rami tornano all'ordine attuale. Nessuna migraz
 
 ## Tracciamento
 
-Ticket locale nuovo (non presente nell'indice dei 23). Da aprire su GitHub `Marcuss-ops/PipelineGen` con il testo di questa specifica. Correlati: #144 (riconciliazione lease/idempotenza), #140 (dry-run: riduce le occorrenze di errore permanente a valle, non sostituisce questa classificazione).
+Ticket originato in questo checkout, aperto su GitHub come https://github.com/Marcuss-ops/PipelineGen/issues/152 il 2026-12-18 con il testo di questa specifica. Correlati: #144 (riconciliazione lease/idempotenza), #140 (dry-run: riduce le occorrenze di errore permanente a valle, non sostituisce questa classificazione).

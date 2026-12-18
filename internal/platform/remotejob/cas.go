@@ -12,10 +12,9 @@ package remotejob
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"errors"
 	"fmt"
+	kgdigest "github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"io"
 	"net/http"
 	"net/url"
@@ -97,8 +96,7 @@ func (c *Client) PutBlob(ctx context.Context, sha string, sizeBytes int64, sourc
 	if int64(len(data)) != sizeBytes {
 		return fmt.Errorf("cas put %s: %w: read %d bytes, expected %d", sha, ErrCASChecksumMismatch, len(data), sizeBytes)
 	}
-	digest := sha256.Sum256(data)
-	if hex.EncodeToString(digest[:]) != sha {
+	if kgdigest.SHA256Bytes(data) != sha {
 		return fmt.Errorf("cas put %s: %w", sha, ErrCASChecksumMismatch)
 	}
 	path := "/api/v1/cas/blobs/" + url.PathEscape(sha)
