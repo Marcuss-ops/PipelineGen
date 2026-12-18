@@ -1,0 +1,132 @@
+{
+  "title": "Chronon3d RenderingGen fresh GPU canary",
+  "date_utc": "2026-12-18",
+  "job_id": "job_1797607470735688854_8e8dc585",
+  "idempotency_key": "chronon3d-gpu-fresh-longclips-nosubs-blackbg-blur25-20261218",
+  "status": "SUCCEEDED",
+  "payload_scope": {
+    "final_job": false,
+    "drive_publication": false,
+    "subtitles": false,
+    "overlay_background": "solid black",
+    "background_mode": "blur_source",
+    "blur_px": 25,
+    "bloom_radius": 20,
+    "render_concurrency": 3
+  },
+  "render_metrics": {
+    "expected": 5,
+    "successful": 5,
+    "failed": 0,
+    "wall_ms": 172040,
+    "work_ms": 657629,
+    "concurrency": 3,
+    "total_frames": 4080,
+    "aggregate_wall_fps": 23.72
+  },
+  "localized_renders": [
+    {
+      "asset_id": "yt_Kb-gzTMoTG8_71_103_v1",
+      "source": "fresh_gpu",
+      "duration_ms": 32000,
+      "frames": 768,
+      "render_wall_ms": 102101,
+      "wall_fps": 7.52,
+      "sha256": "69b3ea6334ed2404f80bdfb25ae86bf1c5b44a0ff89871b4620b84c37117de06",
+      "sha256_matches_file": true,
+      "full_decode_passed": true
+    },
+    {
+      "asset_id": "yt_VW1ENt8HNtE_26_60_v1",
+      "source": "fresh_gpu",
+      "duration_ms": 34000,
+      "frames": 816,
+      "render_wall_ms": 108764,
+      "wall_fps": 7.5,
+      "sha256": "183afea84bfd8ac9bf0c56a592a5edf33a76972d743564200a8822a2952c5823",
+      "sha256_matches_file": true,
+      "full_decode_passed": true
+    },
+    {
+      "asset_id": "yt_yzN_iub7JGo_2_36_v1",
+      "source": "fresh_gpu",
+      "duration_ms": 34000,
+      "frames": 816,
+      "render_wall_ms": 110198,
+      "wall_fps": 7.4,
+      "sha256": "37e8ddc13919fd2051ec4d3b39fb13fc7bda64061d1b817d8542c6205a87cab0",
+      "sha256_matches_file": true,
+      "full_decode_passed": true
+    },
+    {
+      "asset_id": "yt_AIc-V6pUPVA_1318_1352_v1",
+      "source": "fresh_gpu",
+      "duration_ms": 34000,
+      "frames": 816,
+      "render_wall_ms": 164527,
+      "wall_fps": 4.96,
+      "sha256": "32879416348663a4f3ae1d04440ec6247c239929be717543fb88b243a7f37eb2",
+      "sha256_matches_file": true,
+      "full_decode_passed": true
+    },
+    {
+      "asset_id": "yt_eaAHXmTPJEA_4_40_v1",
+      "source": "fresh_gpu",
+      "duration_ms": 36000,
+      "frames": 864,
+      "render_wall_ms": 172039,
+      "wall_fps": 5.02,
+      "sha256": "9897c65644eaa5826c3f67768932aa7b3fa17bb88bce174a40b38b71654915c2",
+      "sha256_matches_file": true,
+      "full_decode_passed": true
+    }
+  ],
+  "final_local_video": {
+    "duration_us": 41784000,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "size_bytes": 1901360,
+    "sha256": "26a96c8fe2e9f57aae0096e970020b19eea94f9a21b0d12d2a33ddd5032e8f8b",
+    "sha256_matches_file": true,
+    "full_decode_passed": true
+  },
+  "vram_monitor": {
+    "samples": 120,
+    "sample_start_utc": "2026-12-18T15:24:22Z",
+    "sample_end_utc": "2026-12-18T15:26:34Z",
+    "render_window_start_utc": "2026-12-18T15:24:52Z",
+    "render_window_end_utc": "2026-12-18T15:27:44Z",
+    "scope_note": "Samples cover the first 102 seconds of the 172-second fresh-render fanout. A separate fully sampled 5-clip fresh fanout with the same inputs and blur_px=24 ran 209 samples over 229 seconds.",
+    "observed_during_active_render": {
+      "chronon_daemon_pid_peaks_mib": {
+        "1222": 1661,
+        "1223": 1661,
+        "1224": 1661
+      },
+      "chronon_daemons_combined_peak_mib": 4949,
+      "gpu_total_memory_peak_mib": 5227,
+      "gpu_utilization_peak_percent": 35
+    }
+  },
+  "vram_monitor_full_span_comparison": {
+    "job_id": "job_1797606866352451862_67a9142b",
+    "render_fanout_completed": "5/5 localized renders; job later failed in COMPILING_AUDIO because the default Drive overlay background returned 404",
+    "samples": 209,
+    "sample_start_utc": "2026-12-18T15:14:20Z",
+    "sample_end_utc": "2026-12-18T15:18:09Z",
+    "active_sample_definition": "Chronon daemon memory combined > 3000 MiB",
+    "active_render_observed": {
+      "chronon_daemon_pid_peaks_mib": {
+        "1222": 1661,
+        "1223": 1949,
+        "1224": 1925
+      },
+      "chronon_daemons_combined_peak_mib": 5093,
+      "gpu_total_memory_peak_mib": 5227,
+      "gpu_utilization_peak_percent": 34
+    }
+  },
+  "quality_gate": "No aesthetic pixel-parity gate. All 5 localized outputs and the final local MP4 matched receipt SHA-256 and decoded fully at 1920x1080, 24 fps.",
+  "shader_changes": false
+}
