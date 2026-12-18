@@ -219,6 +219,29 @@ checkout. Su un retry immediato spariva.
 
 ## Stato gate e residui per i ticket GitHub
 
+### Aggiornamento 18/12 pomeriggio — iterazione sui residui
+
+- **Push RenderingGen completato**: `f0273bb` (inventory versionato) su origin/main.
+- **Push PipelineGen**: il gate fallisce solo perché la sessione di lavoro
+  parallela ha un file non ancora committato in `internal/app/wiring/`
+  (43 file vs baseline 42 nel tree di lavoro; nel tree committato il
+  conteggio è 42 = baseline). Retry loop attivo.
+- **Fix di ammissione mappe ru (#45/#32)** (`5cf5b9ca2`): causa radice del
+  fallimento `category_population: maps` su `ru` — il gate di grounding esigeva
+  il toponimo intero nel testo, ma il russo declina (canonical "Рим", testo
+  "в Риме"); ogni GPE russa era respinta come ungrounded. Ora
+  `containsGroundedPlaceNameForLanguage` accetta per `ru` la forma obliqua
+  (stesso set di suffissi del normalizzatore di query), con parola flessa
+  intera e stelo verbatim; nessun'altra lingua cambia comportamento.
+  Regression test `TestMultilangPlaceGroundingRegression`.
+- **Audit storia Git per #8 P0** (`gitleaks --all`, 8.279 commit): bersaglio
+  reale = `google-accounting/` (chiavi GCP in dump HTML, 3 commit maggio 2026,
+  directory rimossa dal tree ma viva in history); piano di purge documentato
+  su #8 in attesa di conferma (riscrittura irreversibile su repo condiviso).
+- **Stato P0 #45/#46 verificato su codice**: selezione sorgente sottotitoli,
+  handoff VRAM, stoplist pl/de, age fact non-fatale — tutti implementati
+  (commento su #45 con la tabella delle evidenze).
+
 Nota push (aggiornata): il push di PipelineGen è stato interrotto su
 richiesta esplicita dell'utente (“non mi interessa che pushiamo per ora”);
 i commit locali restano pronti (`a850db3d9`, `c63c85f78`, fixture). Il
