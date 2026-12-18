@@ -7,7 +7,11 @@ package renderinggen
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
+	"net/http"
+	"strings"
 
 	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	renderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
@@ -51,17 +55,59 @@ func New(baseURL string) *Client {
 }
 
 // Capabilities returns the union of features advertised by currently live
-// RenderingGen workers. It is used by producer preflights so a plan is checked
-// against the active renderer inventory before any expensive work starts.
+// RenderingGen workers. It accepts both the legacy []string payload (queue
+// v0.1.0) and the versioned InventoryDocument envelope ({"contract_version":1,
+// "capabilities":[...]}) emitted by newer RenderingGen queue builds.
 func (c *Client) Capabilities(ctx context.Context) ([]string, error) {
 	if c == nil || c.q == nil {
 		return nil, fmt.Errorf("renderinggen capabilities: client is not configured")
 	}
-	capabilities, err := c.q.Capabilities(ctx)
+	baseURL := strings.TrimRight(strings.TrimSpace(c.baseURL), "/")
+	if baseURL == "" {
+		capabilities, err := c.q.Capabilities(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("renderinggen capabilities: %w", err)
+		}
+		return capabilities, nil
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+"/capabilities", nil)
 	if err != nil {
 		return nil, fmt.Errorf("renderinggen capabilities: %w", err)
 	}
-	return capabilities, nil
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("renderinggen capabilities: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+		return nil, fmt.Errorf("renderinggen capabilities: queue capabilities: HTTP %d: %s", resp.StatusCode, strings.TrimSpace(string(raw)))
+	}
+	raw, err := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
+	if err != nil {
+		return nil, fmt.Errorf("renderinggen capabilities: queue capabilities read: %w", err)
+	}
+	trimmed := strings.TrimSpace(string(raw))
+	if strings.HasPrefix(trimmed, "[") {
+		var capabilities []string
+		if err := json.Unmarshal([]byte(trimmed), &capabilities); err != nil {
+			return nil, fmt.Errorf("renderinggen capabilities: queue capabilities decode: %w", err)
+		}
+		if capabilities == nil {
+			capabilities = []string{}
+		}
+		return capabilities, nil
+	}
+	var doc struct {
+		Capabilities []string `json:"capabilities"`
+	}
+	if err := json.Unmarshal([]byte(trimmed), &doc); err != nil {
+		return nil, fmt.Errorf("renderinggen capabilities: queue capabilities decode: %w", err)
+	}
+	if doc.Capabilities == nil {
+		return nil, fmt.Errorf("renderinggen capabilities: document has no capabilities field")
+	}
+	return doc.Capabilities, nil
 }
 
 // Submit enqueues a job. A 409 (job already exists) is surfaced as
