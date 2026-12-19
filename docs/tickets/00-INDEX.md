@@ -32,6 +32,7 @@ quando includono residui fuori da queste chiusure.
 | [ClipRender — sottotitoli/font/SFX/GPU](cliprender-subtitles-20261218/00-INDEX.md) | #05/#07/#09 risolti in codice; #06 gate Chronon compilato e testato; #08 parziale | #06 richiede certificazione GPU; #08 build/deploy; #10 batch GPU combinato non ancora eseguito. |
 | [Perf max-speed](perf-max-speed-audit-20261216/00-INDEX.md) | #02/#05/#06/#08 hanno fix/deploy; #01 e #04 parziali | Mancano canary e misure post-deploy; #03/#07/#09 e le consegne operative restano aperti. |
 | [Ticket prestazioni del 18/12](perf-forensic-20261218/README.md) | #24 implementato e testato lato Producer; #121 cablato localmente; parte dei fix #134–#146 è implementata | Canarie, benchmark, acceptance lato Master/Worker e verifiche sui subrepo restano aperti; #141 è escluso per decisione esplicita. Vedere lo stato per ticket nella README e nei file collegati. |
+| [Throughput Garlasco — parità slot](perf-garlasco-longform-20261209/07-pipelinegen-renderinggen-slot-parity.md) | **APERTO**: PipelineGen 3/3, RenderingGen 6 lane/6 socket sane | Allineare a 6/6 dopo il job Ep.04 attivo; verificare il canary Ep.05 e confrontare throughput/lane-wait |
 
 I cinque issue GitHub del progetto `Marcuss-ops/VeloxEditiingg` restano aperti:
 gli aggiornamenti del 19/12 sono nei rispettivi commenti. Sono issue umbrella;

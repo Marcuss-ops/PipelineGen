@@ -47,6 +47,7 @@ brucia un lavoro quasi finito.
 | 04 | [Igiene payload: force_refresh, concurrency, Drive](04-payload-force-refresh-concurrency-drive.md) | **P0** (solo payload) | Attese + Sovra-elaborazione | `force_refresh=true` (L5), `concurrency=1` (L65), `render_concurrency=1` (L1816) | CHIUSO (payload) |
 | 05 | [Osservabilità di `scene_ready_wait`](05-osservabilita-scene-ready-wait.md) | P2 | Attese (diagnosi) | Un solo heartbeat per tre barrier distinte | CHIUSO |
 | 06 | [Costo shader del blur e contesa CPU](06-blur-shader-e-contesa-cpu-embedding.md) | P2 | Sovra-elaborazione | `blur_px=28` full-frame + scanlines; `embedding_server` al 99% CPU | PARZIALE |
+| 07 | [Parità slot PipelineGen/RenderingGen](07-pipelinegen-renderinggen-slot-parity.md) | P1 | GPU sottoutilizzata | PipelineGen `/ready` 3/3; RenderingGen `/health` 6 lane e 6 socket sane | APERTO — applicare 6/6 dopo Ep.04 e misurare il canary Ep.05 |
 
 ## Ordine di esecuzione consigliato
 
