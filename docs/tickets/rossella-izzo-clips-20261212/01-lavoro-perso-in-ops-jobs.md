@@ -190,7 +190,14 @@ Separare «artefatti del payload» da «cartella di lavoro»:
 - [ ] La causa è documentata con l'output di `inotifywait`/`ausearch` oppure il watch resta attivo e il ticket resta APERTO con quella nota.
 - [x] La causa della terza occorrenza è documentata: cron `retention_ops_jobs.sh
       --apply` delle 04:15, con il log di `removed …` (§1.1).
-- [ ] Il cron retention non rimuove file **tracciati**: `git ls-files
-      --error-unmatch <dir> >/dev/null 2>&1 && continue`, oppure lo script è
-      sostituito da `bin/velox gc`. Prova: una esecuzione con
-      `git status --porcelain ops/jobs` vuoto prima e dopo.
+- [x] Il cron retention non rimuove file **tracciati**. **FATTO 2026-12-19**:
+      `/home/pierone/retention_ops_jobs.sh` riscritto con (1) guardia
+      `git -C "$REPO" ls-files -- "$path"` che salta sempre le directory con
+      file tracciati (voce di log `kept tracked <name>`), (2) quarantena
+      `mv` in `/home/pierone/retention_ops_jobs_quarantine/` invece di
+      `rm -rf`, con comando di restore loggato. Prova eseguita il
+      2026-12-19: esecuzione `--apply` con `git status --porcelain ops/jobs`
+      vuoto prima e dopo (0 righe), e esercizio positivo del guard con
+      `RETENTION_DAYS=-1 --apply` → `kept_tracked=128`, `candidates_removed=0`,
+      `git status --porcelain ops/jobs` invariato (0 righe prima e dopo).
+      Backup dello script precedente: `/home/pierone/retention_ops_jobs.sh.bak-20261219`.
