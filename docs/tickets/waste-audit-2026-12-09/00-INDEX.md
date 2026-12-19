@@ -29,7 +29,7 @@ più o che aveva una premessa falsa.
 | 5 | Objectstore: receipt autorevole al posto dei HEAD ridondanti | [05](05-objectstore-head-receipt.md) | **PARZIALE** — Fase D fatta (`0d21c73cf`) | HEAD pre-FINALIZE con semaforo 8 ed errore per ordine di input; receipt/lease fuori repo |
 | 6 | Separare identità fisica, di esecuzione e di consegna | [06](06-render-coalesce-identity.md) | **CHIUSO** — premessa falsa | `localized_render_reuse` + `RenderReuseKey`; il coalescer è solo in-process |
 | 7 | Una sola autorità per il profilo avcC fra i cinque componenti | [07](07-encoding-duplication-canonical-profile.md) | APERTO | cross-repo (RenderingGen, Chronon3d, worker) |
-| 8 | Ritirare il contratto legacy V2 | [08](08-legacy-v2-contract-retirement.md) | APERTO | `IsSupportedEnvelopeVersion` accetta ancora 2 |
+| 8 | Ritirare il contratto legacy V2 | [08](08-legacy-v2-contract-retirement.md) | **COMPLETATO** (`d12c782d1`, 2026-12-19) | Runtime accetta V3 soltanto; convertitore offline e test di rifiuto pubblicati |
 | 9 | Ritirare il resolver SQLite del media plane | [09](09-sqlite-media-resolver-retirement.md) | **FATTO per clip.render**; identità bloccata da P2-9 | `NewClipRenderMediaResolver` fail-closed; `current.yaml:83-86` deadline 2026-12-31 |
 | 10 | Polling compatto e backoff adattivo | [10](10-polling-compact-status.md) | **PREMESSA CORRETTA** — il backoff esiste già | `next *= 2` da `interval/8` a `interval`; `boundPollGap` 1 s su STARTED |
 | 11 | Contesa fra produzione e job di manutenzione | [11](11-background-contention.md) | APERTO | richiede misura live e gate di ammissione |
@@ -81,7 +81,7 @@ e 10 sono stati corretti di conseguenza.
 | Un oggetto nuovo costa un PUT e un receipt, non tre HEAD | ticket 05 | **PARZIALE** — Fase D fatta; receipt fuori repo |
 | Cambiare destinazione non rifà il render | ticket 06 | **PASS** — `GetByRender` e `localized_render_reuse` |
 | Un solo profilo avcC fra i cinque componenti | ticket 07 | APERTO |
-| Nessun payload V2 attivo | ticket 08 | APERTO |
+| Nessun payload V2 attivo | ticket 08 | **PASS lato contratto runtime**; i payload storici sotto `ops/jobs/` restano immutati e vanno convertiti prima di un replay |
 | Nessun resolver SQLite per clip.render | test ticket 09 + gate `percheck_sqlite_media_reader_ban` | **PASS** |
 | Nessun resolver SQLite di identità | ticket 09 §0.2 | **APERTO fino a P2-9** (deadline 2026-12-31) |
 | Il polling non moltiplica le richieste a stato invariato | test ticket 10 | **PASS** (backoff già presente) |

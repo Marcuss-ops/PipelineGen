@@ -32,7 +32,7 @@ Verifiche: ffprobe 66/66 entro ±0,25 s dal piano; `--verify-md5` su tutti gli u
 
 | # | Problema | Gravità | Stato |
 |---|---|---|---|
-| [01](01-lavoro-perso-in-ops-jobs.md) | La cartella di lavoro in `ops/jobs/` si svuota durante il run | **P0** (perdita dati) | PARZIALE — **terza occorrenza il 2026-12-13 04:15Z, causa nota**: cron `retention_ops_jobs.sh --apply` (2205 file, tutti in `HEAD`). Le due del 12-12 restano senza causa |
+| [01](01-lavoro-perso-in-ops-jobs.md) | La cartella di lavoro in `ops/jobs/` si svuota durante il run | **P0** (perdita dati) | **PARZIALE — guardia completata e provata il 2026-12-19**: retention salta i file tracciati e mette gli altri in quarantena. Le due perdite del 12-12 restano senza causa |
 | [02](02-youtube-video-id-soft-cancella-batch.md) | `youtube_video_id` nel manifest → dedupe sweeper soft-cancella 33 clip su 43 | **P0** | APERTO — causa individuata, fix in `youtube_clip_lister.go` |
 | [03](03-index-drive-clip-azzera-folder-path.md) | `index-drive-clip` azzera `folder_path` a ogni re-index | P1 | APERTO — workaround operativo (`folder-path-backfill`) già documentato |
 | [04](04-copyright-ignorato-in-silenzio.md) | `copyright` nel payload di `/api/clips/process` accettato e **ignorato** (falso verde) | **P1** (contenuto) | **CHIUSO** (2026-12-13) — pass-through fino al Rust, deploy Go+Rust, prove live; sostituzione Drive delle 23 clip: **23/23 fatte e verificate** |

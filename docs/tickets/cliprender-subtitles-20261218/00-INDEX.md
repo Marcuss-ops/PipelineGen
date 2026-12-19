@@ -13,11 +13,11 @@ finché manca la certificazione GPU combinata (ticket 10).
 | Ticket | Issue | Priorità | Stato | Oggetto |
 |---|---|---|---|---|
 | [05](05-subtitle-two-lines-pixel-layout.md) | PipelineGen #150 (CR-05) | P0 | RISOLTO lato Producer | Segmentazione a larghezza reale in pixel, max 2 righe, bottom-center, nessuna parola tagliata, nessuna sovrapposizione |
-| [06](06-subtitle-worker-frame-gate.md) | RenderingGen #7 (CR-06) | P0 | PARZIALE (gate RG verificato; Chronon3D gate da build/test) | Gate pre-NVENC su frame/righe/box/glici e una sola caption attiva |
+| [06](06-subtitle-worker-frame-gate.md) | RenderingGen #7 (CR-06) | P0 | PARZIALE (gate RG e Chronon3D compilati/testati il 19/12; certificazione GPU resta nel ticket 10) | Gate pre-NVENC su frame/righe/box/glici e una sola caption attiva |
 | [07](07-subtitle-stroke-shadow-contract.md) | PipelineGen #151 (CR-07) | P0 | RISOLTO lato contratto (visual GPU da certificare in 10) | Contratto unico stroke 3px nero + shadow nero 60% blur 6 off 2/3; zeri espliciti rispettati |
 | [08](08-font-registry-no-substitution.md) | PipelineGen #147 | P0 | PARZIALE (bundle Chronon3D staged; build/deploy da certificare) | Registry unico font con file reale, peso, SHA-256, coverage glifi, nessuna sostituzione silenziosa |
 | [09](09-sfx-audio-sync-and-padding.md) | PipelineGen #148 | P0 | RISOLTO lato codice/test audio | SFX sincronizzati col light leak, padding audio corto, sorgente senza audio, nessun troncamento |
-| [10](10-renderinggen-gpu-combined-certification.md) | RenderingGen #6 | P1 | PARZIALE (GPU libera; build e asset media da sbloccare) | Certificazione reale su GPU di tutte le feature insieme (frame + audio) |
+| [10](10-renderinggen-gpu-combined-certification.md) | RenderingGen #6 | P1 | IN CORSO (DB media e test C++ verdi; build Release e batch reale da finire) | Certificazione reale su GPU di tutte le feature insieme (frame + audio) |
 
 ## Problemi incontrati durante la wave (riepilogo e rimando)
 

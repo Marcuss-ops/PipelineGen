@@ -1,6 +1,24 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-17
+**Aggiornato:** 2026-12-19
+
+## Riconciliazione degli stati — 2026-12-19
+
+Questa sezione prevale sugli snapshot storici più sotto; gli stati di chiusura
+richiedono comunque la prova indicata nel ticket.
+
+| Wave / ticket | Stato verificato | Residuo |
+|---|---|---|
+| [Ritiro contratto V2](waste-audit-2026-12-09/08-legacy-v2-contract-retirement.md) | **COMPLETATO** in `d12c782d1`; convertitore offline, rifiuto runtime V2 e test pubblicati su `main` | Nessuno per questo ticket. Il ticket umbrella #8 resta aperto per sicurezza/history e altri workstream. |
+| [Risoluzione 2026-12-16](risoluzione-20261216/00-INDEX.md) | **#09 e #13 CHIUSI; #08 guardrail chiuso**; #02 infrastruttura 3/3 attiva, #14 implementato/testato su `main` | Restano #01, misure sotto carico #02, #03–07, residui follow-up #08, #10–12, deploy #14, #15 e certificazioni/live acceptance #16–21. |
+| [Rossella Izzo clips](rossella-izzo-clips-20261212/00-INDEX.md) | #01 **PARZIALE**: dal 19/12 la retention salta i file tracciati e mette gli altri in quarantena | Le due perdite del 12/12 non hanno ancora causa; #02, #03, #06, #07 e #09 restano aperti. |
+| [ClipRender — sottotitoli/font/SFX/GPU](cliprender-subtitles-20261218/00-INDEX.md) | #05/#07/#09 risolti in codice; #06 gate Chronon compilato e testato; #08 parziale | #06 richiede certificazione GPU; #08 build/deploy; #10 batch GPU combinato non ancora eseguito. |
+| [Perf max-speed](perf-max-speed-audit-20261216/00-INDEX.md) | #02/#05/#06/#08 hanno fix/deploy; #01 e #04 parziali | Mancano canary e misure post-deploy; #03/#07/#09 e le consegne operative restano aperti. |
+| [Ticket prestazioni del 18/12](perf-forensic-20261218/README.md) | #24 implementato e testato lato Producer; #121 cablato localmente; parte dei fix #134–#146 è implementata | Canarie, benchmark, acceptance lato Master/Worker e verifiche sui subrepo restano aperti; #141 è escluso per decisione esplicita. Vedere lo stato per ticket nella README e nei file collegati. |
+
+I cinque issue GitHub del progetto `Marcuss-ops/VeloxEditiingg` restano aperti:
+gli aggiornamenti del 19/12 sono nei rispettivi commenti. Sono issue umbrella;
+non sostituiscono i ticket operativi locali elencati qui.
 
 **Aggiornamento del 2026-12-18 — wave ClipRender (sottotitoli, font, SFX, GPU):**
 [cliprender-subtitles-20261218/00-INDEX.md](cliprender-subtitles-20261218/00-INDEX.md)
@@ -275,7 +293,7 @@ ticket le usano come riferimento (regola §5.4 di CHIUSURA). Sono
 | [belen-stefano-postmortem](belen-stefano-postmortem-20261211/00-INDEX.md) | 01–14 CHIUSO-CODICE | push, deploy 51/57, canary 3/3, misure live |
 | [2026-12-11-saucedat-stock](2026-12-11-saucedat-stock/00-INDEX.md) | 01–07 rollout | push `main`, build pulita, `/ready`, preflight e job controllato |
 | [sfx-20261212](sfx-20261212/00-INDEX.md) | 04, 06 | rebuild `chronon3d_cli`; guardia di deploy completa |
-| [rossella-izzo-clips-20261212](rossella-izzo-clips-20261212/00-INDEX.md) | 01–03, 06, 07, 09 (04, 05, 08 chiusi il 2026-12-13) | perdita dati in `ops/jobs` (**terza volta, causa nota**), soft-cancel YouTube, `folder_path`, admin env |
+| [rossella-izzo-clips-20261212](rossella-izzo-clips-20261212/00-INDEX.md) | 01 parziale al 19/12; 02, 03, 06, 07, 09 aperti (04, 05, 08 chiusi il 2026-12-13) | guardia retention su file tracciati corretta; due perdite del 12/12 ancora senza causa, più soft-cancel YouTube, `folder_path`, admin env, reindex ed errori transitori |
 | [effects-subs-plate-20261213](effects-subs-plate-20261213/00-INDEX.md) | tutti risolti (01–04) | soglie di percettibilità per ogni tipo, guardrail `EXTRACTION_HAS_NO_EFFECTS`, plate nel fingerprint; SSIM 0.9112 vs 1.0000 |
 
 ### Stato live al 2026-12-12 19:41Z (misurato)
@@ -345,7 +363,7 @@ fino alle 19:39Z) e il Producer gira `8317b62b7` con quei commit dentro. Restano
 | Entity-image runtime 2026-12-11 (12 ticket) | [entity-image-runtime-20261211/00-INDEX.md](entity-image-runtime-20261211/00-INDEX.md) | **wave 1 (01–05)**: **01** cache vuota che azzerava le entità (fix + 3 test); **02** cascata PERSON Commons/SearXNG; **03** filtro di riuso allineato e **3 falsi positivi Belén ritirati** (backup 521 MB, `integrity ok`); **04** decisione registrata, 312 non eseguita; **05** payload applicato. **wave 2 (06–12, analisi del 2026-12-11)**: **06 CHIUSO** (`207195c7a`), **07** linking prima del ritratto (niente `Domenica In portrait`), **08 CHIUSO** (`e61ad3498`, ritratti per scena + `runSeed`), **09 CHIUSO** (`059cb69aa`, CAS immutabile), **10** due finalità ritratto/contestuale, **11** gate di copertura e contatori, **12** runbook canary. Preflight ancora bloccato dai **21 errori PTS** dei clip stock: restano deploy, normalizzazione stock e canary |
 | Semantic benchmark 2026-12-12 (12 ticket) | [semantic-benchmark-20261212/00-INDEX.md](semantic-benchmark-20261212/00-INDEX.md) | **05/12 archiviati**: 01 preflight plate (12/12 verdi), 02 fallback pool, 08 report adapter, 09 scorer gold, 11 scene rifiutate. Motore 12/12 sul contratto, ma **persons 21/22, alias 44/77, falsi PERSON 4**; restano 03–07 sul motore BrainRust, 10 runner (job reale non eseguito) e 12 lint (codice chiuso, live da rifare). Verificate chiuse su `059cb69aa`: `required:false`, seed delle foto, immutabilità CAS |
 | SFX overlay 2026-12-12 | [sfx-20261212/00-INDEX.md](sfx-20261212/00-INDEX.md) | **01/02/03/05 archiviati**: 344/344 SFX con path locali, proiezione `READY`, `/ready` 200. Restano 04 (fix in Chronon3d, rebuild `chronon3d_cli` mancante) e 06 (stash di sessione, guardia di deploy parziale) |
-| Rossella Izzo clip 2026-12-12 | [rossella-izzo-clips-20261212/00-INDEX.md](rossella-izzo-clips-20261212/00-INDEX.md) | 6 ticket aperti: perdita dati in `ops/jobs` (P0), `youtube_video_id` soft-cancella 33/43 clip (P0), `folder_path` azzerato, cwd/env di `admin`, reindex, errori transitori. **04** (`copyright`), **05** (`admin` cwd/CAS) e **08** (cue duplicati) chiusi il 2026-12-13 con test verdi |
+| Rossella Izzo clip 2026-12-12 | [rossella-izzo-clips-20261212/00-INDEX.md](rossella-izzo-clips-20261212/00-INDEX.md) | **01 parziale**: guardia retention su tracciati provata il 19/12, restano senza causa due perdite del 12/12. **02, 03, 06, 07, 09 aperti**. **04** (`copyright`), **05** (`admin` cwd/CAS) e **08** (cue duplicati) chiusi il 2026-12-13 |
 | Effetti clip e plate sottotitoli 2026-12-13 | [effects-subs-plate-20261213/00-INDEX.md](effects-subs-plate-20261213/00-INDEX.md) | **tutti e 4 risolti nel codice**: **04** plate nel fingerprint di localizzazione (`internal/capabilities/localization/fingerprint.go`); **02** soglie `EFFECT_NEARLY_INVISIBLE` per ogni tipo + grid, con warning sui payload reali R24/R25/R26; **01** unità documentate e provate (SSIM 0.9112 con `fx-chromatic` amount 6; `amount 0.18` produce lo **stesso** asset del render senza effetto, `cliprender_89c1fd8afd31a539e5077b8c`); **03** confine `clips/process` documentato nei 6 README + guardrail `EXTRACTION_HAS_NO_EFFECTS` in `cmd/payloadlint`. Test rieseguiti il 2026-12-13 (5/5 ok). Restano le misure live sugli host: il deploy è registrato nella wave |
 | Stock SauceDatTV 2026-12-11 | [2026-12-11-saucedat-stock/00-INDEX.md](2026-12-11-saucedat-stock/00-INDEX.md) | 90 clip su Drive, 01–07 `CHIUSO-CODICE/TEST`; rollout aperto: push `main`, build pulita, `/ready`, preflight e job controllato |
 | Incidente 2026-12-10 | [incident-2026-12-10/00-INDEX.md](incident-2026-12-10/00-INDEX.md) | 01 e 02 chiusi; 03 aperto: il Worker 57 cancella i remote job in `asset_preparation` |
