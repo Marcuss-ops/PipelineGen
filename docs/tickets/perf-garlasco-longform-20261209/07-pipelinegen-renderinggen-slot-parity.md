@@ -43,6 +43,28 @@ La configurazione live del worker è già a `gpu_lanes: 6`, con sei socket
 distinte e sane. Il collo di bottiglia è dunque il limite d’ammissione del
 Producer, non l’assenza di daemon sul worker.
 
+## Canary 6/6 — misura preliminare del 19/12
+
+Ep.05 (`job_1797694639395639185_6a4175b5`, `final_job: true`) è stato avviato
+dopo l’allineamento a 6/6. Al controllo delle 15:55:40Z era ancora `RUNNING`,
+progress 72%, senza errori. Le misure disponibili:
+
+| Metrica | Ep.04 baseline 3/3 | Ep.05 canary 6/6 | Lettura |
+|---|---:|---:|---|
+| Throughput a regime | 1,80 clip/min | 14 eventi `localized render staged` tra 15:48:44Z e 15:55:42Z ≈ 2,0 eventi/min | Segnale preliminare di circa +11%; verificare il conteggio finale del job prima di concludere |
+| Burst breve | — | 5 eventi in 35 s ≈ 8,6/min | Non rappresenta il throughput sostenuto |
+| GPU core | 17% | 39% durante la finestra riportata; 26% alle 15:55:40Z | La GPU lavora di più, ma non è satura |
+| Lane wait | <10 ms; somma riportata 0,033 s su 295 job | media riportata 0,15 ms; somma 0,00177 s su 12 job media | La coda lane non è il collo di bottiglia osservato |
+| VRAM | 9.173–9.979 MiB | 9.527 MiB nella misura a regime; picco transitorio 14.034/16.376 MiB | Margine insufficiente per provare 8 lane in sicurezza |
+| Errori Vulkan/render | 0 | 0 | Nessuna regressione osservata finora |
+
+Un altro snapshot riportava 8/85 clip dopo circa 11,5 minuti: non coincide con
+il conteggio degli eventi di staging raccolti dal journal. I due conteggi
+usano fonti/intervalli diversi; il throughput sopra è quindi preliminare e
+non chiude il ticket. Il job va lasciato terminare e il numero di clip finali,
+la durata e la consegna Drive vanno verificati sul risultato terminale. Non
+alzare oltre 6 lane: il picco VRAM osservato è già 85,7% della scheda.
+
 Il payload Ep.04 ha anche `render_concurrency: 2`, ma non va usato come diagnosi
 primaria: per questi render, ogni chiamata Localize contiene un solo piano e
 quel valore non governa la concorrenza fra scene. La distinzione è documentata
