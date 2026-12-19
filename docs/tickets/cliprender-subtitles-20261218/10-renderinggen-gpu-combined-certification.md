@@ -11,6 +11,35 @@ prima del commit corrente. Il render raw Vulkan esplicito a 320×180 è passato
 `doctor --deep` salta il proprio smoke perché la build non include C ABI. La
 ricerca ANN per asset reali fallisce perché PostgreSQL su `127.0.0.1:16432`
 non è in ascolto. Nessun caso A–I è stato certificato.
+
+**Aggiornamento 2026-12-19 08:00–10:50Z — setup certificazione quasi completo:**
+- **Binario distribuito allineato:** `chronon3d_cli doctor --json` →
+  `capabilities.build_sha = f0f823f87a`, `build_type = Release` (il claim del
+  `build_sha` stale `f0afbaed3` è superato; il binario del 18/12 20:35 è
+  successivo al commit gate del 18/12 17:28).
+- **Blocco asset caduto:** PostgreSQL `127.0.0.1:16432` ora in ascolto;
+  `POST /api/media/search` restituisce clip `assembly_ready` con avcC
+  canonico `7201ce80…` (es. `yt_QhEQgGQ0Oco_1_14_v1`, `yt_cfgGqz6oO1w_780_790_v1`).
+- **Test C++ compilati e verdi** (`linux-video-test`, build 19/12):
+  `ctest -R chronon3d_c_abi_tests` 476/476 (incluso
+  `test_render_plan_decoder_validation.cpp` del gate),
+  `chronon3d_cli_tests` 274/274 e `test_surface_registry_zero_leak` verde.
+  Trovati e corretti due rossi pre-esistenti in Chronon3d (commit
+  `3b547fa984`): `span.font` mancante nel `content_fingerprint` (rischio di
+  cache che serve un piano rifontato) e test SFX/sidecar disallineati al
+  contratto corrente.
+- **Payload certificazione pronto:**
+  `ops/jobs/cliprender-gpu-cert-20261219/payload-batch.json` (20 item:
+  A Montserrat no-plate, B Anton+Bebas con plate, C Impact+Roboto Bold,
+  D Poppins con plate, E Inter Bold 1080×1920, F tutti i 12 light leak,
+  G 8 cue SFX con `anchor: light_leak_start`; `destination.drive: none`).
+  Casi H/I (audio 1s su video 3s, sorgente muta): nessuna sorgente muta in
+  libreria (ffprobe su 25 clip, tutte con audio AAC) — rimandati con nota;
+  il path mute/padding resta coperto dai test unitari del ticket 09.
+- **In corso:** rebuild del tree `linux-video-release` con il fix fingerprint
+  (riconfigurazione + vcpkg `linux-video-release` copiato dal test tree),
+  a `-j 1` per pressione memoria (2 job RUNNING e sessione parallela attiva).
+  Deploy e submit del batch dopo il drain dei job.
 **Repo:** RenderingGen (certificazione), PipelineGen (payload), Chronon3D
 (esecuzione GPU/NVENC). Nessuna modifica a Master 51 / Worker 57 richiesta.
 

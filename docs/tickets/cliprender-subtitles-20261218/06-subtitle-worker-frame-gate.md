@@ -2,7 +2,7 @@
 
 **Commit:** RenderingGen `0a6f085`; PipelineGen `9c6ee83a7` (ticket).
 
-**Stato:** PARZIALE — gate RenderingGen implementato e cablato in `prepareSubtitles`; gate simmetrico Chronon3D aggiunto nel decoder ma build/test/commit restano da verificare; rilevamento burned-in OCR dichiarato FUORI SCOPE (decisione operatore 2026-12-18).
+**Stato:** PARZIALE — gate RenderingGen implementato e cablato in `prepareSubtitles`; gate simmetrico Chronon3D **compilato e verde** (2026-12-19: `ctest -R chronon3d_c_abi_tests` 476/476 casi, incluso `test_render_plan_decoder_validation.cpp` del commit `f0f823f87a`; `chronon3d_cli_tests` 274/274 casi; gate osservato live nei log worker 2026-12-18 20:38 `lowered N ASS cues ... (gate: cues=29 max_lines=2 max_width=1211.6/1800px)`). Resta solo la certificazione GPU (ticket 10). Rilevamento burned-in OCR dichiarato FUORI SCOPE (decisione operatore 2026-12-18). **Evidenza build 2026-12-19:** `linux-video-test`: build `chronon3d_cli_tests` + `chronon3d_c_abi_tests` `-j 12` ok, ctest 100% passed.
 **Repo:** RenderingGen (`renderinggen/internal/overlay/subtitle_frame_gate.go`,
 `internal/processor/prepare_stages.go`) + Chronon3D.
 

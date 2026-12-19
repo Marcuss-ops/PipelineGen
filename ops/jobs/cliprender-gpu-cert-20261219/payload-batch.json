@@ -1,0 +1,953 @@
+{
+ "items": [
+  {
+   "source_asset_id": "yt_QhEQgGQ0Oco_1_14_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   }
+  },
+  {
+   "source_asset_id": "yt_cfgGqz6oO1w_780_790_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Anton",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     },
+     "background": {
+      "color": "#000000",
+      "opacity": 0.65,
+      "radius": 12,
+      "padding": [
+       14,
+       8
+      ]
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   }
+  },
+  {
+   "source_asset_id": "yt_cfgGqz6oO1w_780_790_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Bebas Neue",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     },
+     "background": {
+      "color": "#000000",
+      "opacity": 0.65,
+      "radius": 12,
+      "padding": [
+       14,
+       8
+      ]
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   }
+  },
+  {
+   "source_asset_id": "yt_AVcf0lcchlc_30_44_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Impact",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   }
+  },
+  {
+   "source_asset_id": "yt_AVcf0lcchlc_30_44_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Roboto Bold",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   }
+  },
+  {
+   "source_asset_id": "yt_cfgGqz6oO1w_468_482_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Poppins",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     },
+     "background": {
+      "color": "#000000",
+      "opacity": 0.65,
+      "radius": 12,
+      "padding": [
+       14,
+       8
+      ]
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   }
+  },
+  {
+   "source_asset_id": "yt_6Iga2w7i0EU_427_433_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Inter Bold",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_anamorphic_pass",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_bokeh_pass",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_corner_bloom",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_diagonal_sweep",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_dual_edge",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_edge_warm",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_film_burn",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_focus_glow",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_horizontal_sweep",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_prismatic",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_pulse",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": []
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_soft_flare",
+    "duration_ms": 900
+   }
+  },
+  {
+   "source_asset_id": "yt_F1kF03C-MP8_797_804_v1",
+   "transcript": {
+    "mode": "reuse",
+    "language": "it",
+    "persist": false
+   },
+   "subtitles": {
+    "enabled": true,
+    "mode": "burn",
+    "style": {
+     "font": "Montserrat",
+     "font_size_px": 58,
+     "color": "#FFFFFF",
+     "stroke": {
+      "color": "#000000",
+      "width": 3
+     },
+     "shadow": {
+      "color": "#000000",
+      "opacity": 0.6,
+      "blur_px": 6,
+      "offset_x": 2,
+      "offset_y": 3
+     }
+    }
+   },
+   "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 24,
+    "fps_den": 1
+   },
+   "audio": {
+    "mode": "copy_if_compatible",
+    "sound_effects": [
+     {
+      "asset_id": "1T7TJuqrwtvR3se1nlvY2k19lA5zAOODs",
+      "at_ms": 400,
+      "duration_ms": 300,
+      "gain_db": -6
+     },
+     {
+      "asset_id": "1NQyz3d5JPcLrA6NtM2TMIKdmlTKqepNg",
+      "at_ms": 800,
+      "duration_ms": 300,
+      "gain_db": -6
+     },
+     {
+      "asset_id": "1rNnmb3if98M3aSpj2O9EtuvSNJ4AdSen",
+      "at_ms": 1200,
+      "duration_ms": 300,
+      "gain_db": -6
+     },
+     {
+      "asset_id": "1hHMV6dc4yC2EsC5nTBg3mgqOtUAgw9t2",
+      "at_ms": 1600,
+      "duration_ms": 300,
+      "gain_db": -6
+     },
+     {
+      "asset_id": "1Fgr2jWQC1G6EHo-jhBAwjGtdcZo1PfaX",
+      "at_ms": 2000,
+      "duration_ms": 300,
+      "gain_db": -6
+     },
+     {
+      "asset_id": "1T7TJuqrwtvR3se1nlvY2k19lA5zAOODs",
+      "at_ms": 2400,
+      "duration_ms": 300,
+      "gain_db": -6
+     },
+     {
+      "asset_id": "1NQyz3d5JPcLrA6NtM2TMIKdmlTKqepNg",
+      "at_ms": 2800,
+      "duration_ms": 300,
+      "gain_db": -6
+     },
+     {
+      "asset_id": "1T7TJuqrwtvR3se1nlvY2k19lA5zAOODs",
+      "at_ms": 0,
+      "duration_ms": 300,
+      "gain_db": -6,
+      "anchor": "light_leak_start"
+     }
+    ]
+   },
+   "destination": {
+    "drive": "none"
+   },
+   "light_leak": {
+    "motion_id": "lightleak_soft_flare",
+    "duration_ms": 900
+   }
+  }
+ ]
+}

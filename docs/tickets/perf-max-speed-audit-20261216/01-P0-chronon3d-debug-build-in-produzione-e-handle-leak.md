@@ -136,7 +136,7 @@ Su 1.013 clip oggi = **~235 secondi** sprecati solo per serializzare JSON gigant
 - [x] `file /usr/local/bin/chronon3d_cli` e `chronon3d_cli --version` confermano `Release` (`--version` → `build=Release`, `doctor --json` → `build_type=Release`), dimensione `173.235.136 B` < 250 MB, SHA-256 `2c5624fe…`.
 - [x] Guard al boot di `renderinggen-worker` rifiuta binari `Debug` senza `RENDERINGGEN_ALLOW_DEBUG_CHRONON=1`; test Go focalizzati verdi e worker attivo con chronon Release.
 - [x] Stesso `plan.json` vecchio/nuovo Release: `mean_frame_ms` 17,07 → 11,02 ms (-35,4%), output bit-identico (PSNR `inf`) e stesso `avcC` (`extradata_size=60`). Confronto diretto col Debug non possibile (backup rimosso); baseline live Debug `p50=75,5 ms`.
-- [ ] `journalctl -u chronon3d` su 200+ frame consecutivi: `registry_live_handles` **costante**; fix e test sorgente presenti, logica verificata standalone (delta 0 su 50 frame), job reale 120 frame ok; `test_surface_registry_zero_leak` non compilato nel preset Release (`CHRONON3D_BUILD_TESTS=OFF`).
+- [ ] `journalctl -u chronon3d` su 200+ frame consecutivi: `registry_live_handles` **costante**; fix e test sorgente presenti, logica verificata standalone (delta 0 su 50 frame), job reale 120 frame ok; `test_surface_registry_zero_leak` **compilato e verde il 2026-12-19** nel tree `linux-video-test` (`chronon3d_cli_tests` 274/274 casi, ctest 100% passed; il preset Release resta `CHRONON3D_BUILD_TESTS=OFF` per scelta). Resta solo la verifica live su 200+ frame.
 - [x] `sidecar_write_ms` disattivato in prod (`chronon.report: false`).
 - [ ] Verifica live su batch di 10 clip reali: `mean_frame_ms` p50 sotto 35–40 ms e CPU ridotta; coda vuota al 20:00Z, da misurare al primo job reale.
 

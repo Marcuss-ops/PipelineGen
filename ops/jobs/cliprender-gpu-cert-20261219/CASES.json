@@ -1,0 +1,142 @@
+[
+ {
+  "index": 0,
+  "case": "A-montserrat-no-plate",
+  "asset": "yt_QhEQgGQ0Oco_1_14_v1",
+  "font": "Montserrat",
+  "leak": null
+ },
+ {
+  "index": 1,
+  "case": "B-anton-plate",
+  "asset": "yt_cfgGqz6oO1w_780_790_v1",
+  "font": "Anton",
+  "leak": null
+ },
+ {
+  "index": 2,
+  "case": "B-bebas-plate",
+  "asset": "yt_cfgGqz6oO1w_780_790_v1",
+  "font": "Bebas Neue",
+  "leak": null
+ },
+ {
+  "index": 3,
+  "case": "C-impact-no-plate",
+  "asset": "yt_AVcf0lcchlc_30_44_v1",
+  "font": "Impact",
+  "leak": null
+ },
+ {
+  "index": 4,
+  "case": "C-roboto-bold-no-plate",
+  "asset": "yt_AVcf0lcchlc_30_44_v1",
+  "font": "Roboto Bold",
+  "leak": null
+ },
+ {
+  "index": 5,
+  "case": "D-poppins-plate",
+  "asset": "yt_cfgGqz6oO1w_468_482_v1",
+  "font": "Poppins",
+  "leak": null
+ },
+ {
+  "index": 6,
+  "case": "E-inter-vertical",
+  "asset": "yt_6Iga2w7i0EU_427_433_v1",
+  "font": "Inter Bold",
+  "leak": null
+ },
+ {
+  "index": 7,
+  "case": "F-lightleak_anamorphic_pass",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_anamorphic_pass"
+ },
+ {
+  "index": 8,
+  "case": "F-lightleak_bokeh_pass",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_bokeh_pass"
+ },
+ {
+  "index": 9,
+  "case": "F-lightleak_corner_bloom",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_corner_bloom"
+ },
+ {
+  "index": 10,
+  "case": "F-lightleak_diagonal_sweep",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_diagonal_sweep"
+ },
+ {
+  "index": 11,
+  "case": "F-lightleak_dual_edge",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_dual_edge"
+ },
+ {
+  "index": 12,
+  "case": "F-lightleak_edge_warm",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_edge_warm"
+ },
+ {
+  "index": 13,
+  "case": "F-lightleak_film_burn",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_film_burn"
+ },
+ {
+  "index": 14,
+  "case": "F-lightleak_focus_glow",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_focus_glow"
+ },
+ {
+  "index": 15,
+  "case": "F-lightleak_horizontal_sweep",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_horizontal_sweep"
+ },
+ {
+  "index": 16,
+  "case": "F-lightleak_prismatic",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_prismatic"
+ },
+ {
+  "index": 17,
+  "case": "F-lightleak_pulse",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_pulse"
+ },
+ {
+  "index": 18,
+  "case": "F-lightleak_soft_flare",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_soft_flare"
+ },
+ {
+  "index": 19,
+  "case": "G-sfx-8-cues-leak-start",
+  "asset": "yt_F1kF03C-MP8_797_804_v1",
+  "font": "Montserrat",
+  "leak": "lightleak_soft_flare"
+ }
+]
