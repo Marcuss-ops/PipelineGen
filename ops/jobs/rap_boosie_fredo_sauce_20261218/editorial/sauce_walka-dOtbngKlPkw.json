@@ -1,0 +1,53 @@
+{
+  "group": "sauce_walka",
+  "video_url": "https://www.youtube.com/watch?v=dOtbngKlPkw",
+  "title": "Houston rapper Sauce Walka appears in federal court on sex trafficking charge",
+  "channel": "KHOU 11",
+  "celebrity": "Sauce Walka",
+  "editorial_topics": [
+    "Sauce Walka",
+    "human trafficking",
+    "FBI Houston",
+    "federal arrest",
+    "Fredo Bang"
+  ],
+  "speakers": [
+    "Sauce Walka",
+    "Fredo Bang"
+  ],
+  "mentioned_people": [
+    "Sauce Walka",
+    "Fredo Bang"
+  ],
+  "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
+  "subfolder_name": "20261218-clips-dOtbngKlPkw",
+  "max_clip": 14,
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:02",
+      "end": "00:14",
+      "topic": "New at noon, rapper Sauce Waka appeared in a Houston federal",
+      "vector_description": "new noon rapper sauce waka appeared houston federal courtroom today cameras allowed inside here's happened whose real name",
+      "summary": "New at noon, rapper Sauce Waka appeared in a Houston federal courtroom today. Cameras are not allowed inside, but here's what happened. Waka, whose real name is Albert Mundane, is facing one count of sex trafficking....",
+      "speakers": [
+        "Sauce Walka",
+        "Fredo Bang"
+      ]
+    },
+    {
+      "clip_id": 2,
+      "start": "00:16",
+      "end": "00:27",
+      "topic": "and told the judge he understood the charges and is right to remain",
+      "vector_description": "told judge understood charges remain silent mondane attorney country now detention hearing happen new year convicted faces years",
+      "summary": "and told the judge he understood the charges and is right to remain silent. Mondane has an attorney, but they are out of the country right now, so his detention hearing will happen in the new year. If convicted, he...",
+      "speakers": [
+        "Sauce Walka",
+        "Fredo Bang"
+      ]
+    }
+  ],
+  "hooks": [],
+  "micro_clips": []
+}

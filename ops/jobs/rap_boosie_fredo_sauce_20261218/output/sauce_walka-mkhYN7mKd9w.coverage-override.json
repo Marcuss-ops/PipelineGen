@@ -1,0 +1,26 @@
+{
+ "reason": "Official TV news and djvlad interview excerpts capped at 14s for copyright safety",
+ "date": "2026-12-18",
+ "video_id": "mkhYN7mKd9w",
+ "batch": "sauce_walka-mkhYN7mKd9w",
+ "report": {
+  "video_id": "mkhYN7mKd9w",
+  "duration_s": 86.6,
+  "clips": 5,
+  "hooks": 1,
+  "micros": 0,
+  "min_clips": 4,
+  "min_hooks": 1,
+  "min_micro": 1,
+  "bucket_min": null,
+  "buckets_covered": 0,
+  "min_buckets": 0,
+  "max_gap_min": 0.5,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "micro 0 < 1"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

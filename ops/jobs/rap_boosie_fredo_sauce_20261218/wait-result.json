@@ -1,0 +1,332 @@
+{
+ "status": "FAILED",
+ "elapsed_s": 1053.8,
+ "exit_code": 1,
+ "done": [
+  {
+   "name": "fredo_bang-EBiP6Buxq0I",
+   "job_id": "job_1797621733091458038_995ecbfe",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "fredo_bang-B0Y2v2zL8Xk",
+   "job_id": "job_1797621733074075802_6ae6ff1a",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "fredo_bang-eA1Ydcc7zUM",
+   "job_id": "job_1797621733113465071_3dd4cd64",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "fredo_bang-vcFKZVzgXv4",
+   "job_id": "job_1797621733121096169_e9cd49a4",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "sauce_walka-dOtbngKlPkw",
+   "job_id": "job_1797621733148569833_af476184",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "sauce_walka-OjMP_sCjq6M",
+   "job_id": "job_1797621733137502868_7bfd4330",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "sauce_walka-nfUh17LiT-0",
+   "job_id": "job_1797621733190219605_f25e8411",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  {
+   "name": "sauce_walka-rQ9GZ1wkp2k",
+   "job_id": "job_1797621733198432636_7e10df07",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "sauce_walka-mkhYN7mKd9w",
+   "job_id": "job_1797621733170615723_731e0d93",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 6,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 6,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "fredo_bang-B0Y2v2zL8Xk": {
+   "name": "fredo_bang-B0Y2v2zL8Xk",
+   "job_id": "job_1797621733074075802_6ae6ff1a",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "fredo_bang-EBiP6Buxq0I": {
+   "name": "fredo_bang-EBiP6Buxq0I",
+   "job_id": "job_1797621733091458038_995ecbfe",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "fredo_bang-eA1Ydcc7zUM": {
+   "name": "fredo_bang-eA1Ydcc7zUM",
+   "job_id": "job_1797621733113465071_3dd4cd64",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 10,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "fredo_bang-vcFKZVzgXv4": {
+   "name": "fredo_bang-vcFKZVzgXv4",
+   "job_id": "job_1797621733121096169_e9cd49a4",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "sauce_walka-OjMP_sCjq6M": {
+   "name": "sauce_walka-OjMP_sCjq6M",
+   "job_id": "job_1797621733137502868_7bfd4330",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 14,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "sauce_walka-dOtbngKlPkw": {
+   "name": "sauce_walka-dOtbngKlPkw",
+   "job_id": "job_1797621733148569833_af476184",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "sauce_walka-mkhYN7mKd9w": {
+   "name": "sauce_walka-mkhYN7mKd9w",
+   "job_id": "job_1797621733170615723_731e0d93",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 6,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 6,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "sauce_walka-nfUh17LiT-0": {
+   "name": "sauce_walka-nfUh17LiT-0",
+   "job_id": "job_1797621733190219605_f25e8411",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  "sauce_walka-rQ9GZ1wkp2k": {
+   "name": "sauce_walka-rQ9GZ1wkp2k",
+   "job_id": "job_1797621733198432636_7e10df07",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

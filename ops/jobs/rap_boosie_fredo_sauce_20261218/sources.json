@@ -1,0 +1,54 @@
+{
+  "fredo_bang": {
+    "celebrity": "Fredo Bang",
+    "channel": "djvlad",
+    "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+    "path": "Clips/Rap/Fredo Bang",
+    "copyright": true,
+    "max_clip": 14,
+    "expected_language": "en",
+    "urls": [
+      "https://www.youtube.com/watch?v=B0Y2v2zL8Xk",
+      "https://www.youtube.com/watch?v=vcFKZVzgXv4",
+      "https://www.youtube.com/watch?v=eA1Ydcc7zUM",
+      "https://www.youtube.com/watch?v=EBiP6Buxq0I"
+    ],
+    "titles": [
+      "Fredo Bang: Boosie & I Should Punch Each Other in the Mouth Before Things Escalate (Part 7)",
+      "Vlad Responds to Boosie Saying I Don't Give a Damn About the Black Community Supporting Me",
+      "Fredo Bang on Why Lil Durk Beat His Case But Yella Beezy Didn't (Part 10)",
+      "Fredo Bang Doesn't Think Killers Should Get Life, Only People Who Touch Kids (Part 11)"
+    ],
+    "channels": ["djvlad", "djvlad", "djvlad", "djvlad"],
+    "durations": [568, 804, 362, 321],
+    "appearances": ["Fredo Bang", "Boosie Badazz", "DJ Vlad"],
+    "editorial_topics": ["Fredo Bang", "Boosie Badazz", "VladTV", "Baton Rouge", "TBG"]
+  },
+  "sauce_walka": {
+    "celebrity": "Sauce Walka",
+    "channel": "Official News & Interviews",
+    "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
+    "path": "Clips/Rap/Sauca Walka",
+    "copyright": true,
+    "max_clip": 14,
+    "expected_language": "en",
+    "urls": [
+      "https://www.youtube.com/watch?v=nfUh17LiT-0",
+      "https://www.youtube.com/watch?v=rQ9GZ1wkp2k",
+      "https://www.youtube.com/watch?v=dOtbngKlPkw",
+      "https://www.youtube.com/watch?v=mkhYN7mKd9w",
+      "https://www.youtube.com/watch?v=OjMP_sCjq6M"
+    ],
+    "titles": [
+      "Fredo Bang on Sauce Walka Human Trafficking Arrest: He's Innocent Until Proven Guilty",
+      "Houston rapper Sauce Walka accused of pocketing nearly $1M from sex trafficking victim",
+      "Houston rapper Sauce Walka appears in federal court on sex trafficking charge",
+      "FBI Claims Sauce Walka Took Nearly $1M From Sex Trafficking Victim",
+      "Sauce Walka Gets Public Defender for His Federal Human Trafficking Case"
+    ],
+    "channels": ["djvlad", "KPRC 2 Click2Houston", "KHOU 11", "Complex News", "No Jumper Clips"],
+    "durations": [346, 133, 33, 85, 968],
+    "appearances": ["Sauce Walka", "Fredo Bang"],
+    "editorial_topics": ["Sauce Walka", "human trafficking", "FBI Houston", "federal arrest", "Fredo Bang"]
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "episode": 1,
+    "slug": "garlasco-upd-01-de-stefano-falsa-perizia",
+    "effect": [
+      {
+        "type": "vignette",
+        "amount": 0.22,
+        "radius": 0.8,
+        "softness": 0.55
+      }
+    ],
+    "segments": 88,
+    "clips": 87,
+    "clip_audio_min": 25.53,
+    "words": 2419,
+    "est_total_min": 40.7,
+    "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/garlasco_updates_serie5_20261218/payloads/garlasco-upd-01-de-stefano-falsa-perizia.generate.json"
+  },
+  {
+    "episode": 2,
+    "slug": "garlasco-upd-02-garofano-interrogatorio-pavia",
+    "effect": [
+      {
+        "type": "bloom",
+        "radius": 18,
+        "intensity": 0.42,
+        "threshold": 0.78
+      }
+    ],
+    "segments": 88,
+    "clips": 87,
+    "clip_audio_min": 25.27,
+    "words": 2388,
+    "est_total_min": 40.2,
+    "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/garlasco_updates_serie5_20261218/payloads/garlasco-upd-02-garofano-interrogatorio-pavia.generate.json"
+  },
+  {
+    "episode": 3,
+    "slug": "garlasco-upd-03-soldani-grassi-intercettazioni",
+    "effect": [
+      {
+        "type": "chromatic_aberration",
+        "amount": 3
+      }
+    ],
+    "segments": 84,
+    "clips": 83,
+    "clip_audio_min": 25.18,
+    "words": 2332,
+    "est_total_min": 39.8,
+    "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/garlasco_updates_serie5_20261218/payloads/garlasco-upd-03-soldani-grassi-intercettazioni.generate.json"
+  },
+  {
+    "episode": 4,
+    "slug": "garlasco-upd-04-impronta-33-udienza-2027",
+    "effect": [
+      {
+        "type": "scanlines",
+        "amount": 0.14,
+        "wavelength": 0.022
+      }
+    ],
+    "segments": 84,
+    "clips": 83,
+    "clip_audio_min": 25.08,
+    "words": 2331,
+    "est_total_min": 39.7,
+    "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/garlasco_updates_serie5_20261218/payloads/garlasco-upd-04-impronta-33-udienza-2027.generate.json"
+  },
+  {
+    "episode": 5,
+    "slug": "garlasco-upd-05-revisione-stasi-brescia-2027",
+    "effect": [
+      {
+        "type": "noise",
+        "amount": 0.04,
+        "size": 2,
+        "seed": 17,
+        "animated": true
+      }
+    ],
+    "segments": 86,
+    "clips": 85,
+    "clip_audio_min": 25.53,
+    "words": 2359,
+    "est_total_min": 40.3,
+    "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/garlasco_updates_serie5_20261218/payloads/garlasco-upd-05-revisione-stasi-brescia-2027.generate.json"
+  }
+]

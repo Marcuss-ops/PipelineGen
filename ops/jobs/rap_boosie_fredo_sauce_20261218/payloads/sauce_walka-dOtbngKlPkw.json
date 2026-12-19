@@ -1,0 +1,135 @@
+{
+ "url": "https://www.youtube.com/watch?v=dOtbngKlPkw",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1s5dNl6a5PvmtoKcWxtYqeorneTFGzJ6l",
+  "subfolder_name": "20261218-clips-dOtbngKlPkw",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:03",
+   "end": "00:14",
+   "name": "New at noon, rapper Sauce Waka appeared in a Houston federal",
+   "category": "interview",
+   "source_title": "Houston rapper Sauce Walka appears in federal court on sex trafficking charge",
+   "source_channel": "KHOU 11",
+   "summary": "New at noon, rapper Sauce Waka appeared in a Houston federal courtroom today. Cameras are not allowed inside, but here's what happened. Waka, whose real name is Albert Mundane, is facing one count of sex trafficking....",
+   "topics": [
+    "New at noon, rapper Sauce Waka appeared in a Houston federal",
+    "new",
+    "noon",
+    "rapper",
+    "sauce",
+    "waka",
+    "appeared",
+    "houston",
+    "federal",
+    "courtroom",
+    "today",
+    "cameras",
+    "allowed",
+    "inside",
+    "here's",
+    "happened",
+    "whose",
+    "real",
+    "name"
+   ],
+   "tags": [
+    "new",
+    "noon",
+    "rapper",
+    "sauce",
+    "waka",
+    "appeared",
+    "houston",
+    "federal",
+    "courtroom",
+    "today",
+    "cameras",
+    "allowed",
+    "inside",
+    "here's",
+    "happened",
+    "whose",
+    "real",
+    "name"
+   ],
+   "speakers": [
+    "Sauce Walka",
+    "Fredo Bang"
+   ],
+   "mentioned_people": [
+    "Sauce Walka",
+    "Fredo Bang"
+   ]
+  },
+  {
+   "start": "00:16",
+   "end": "00:27",
+   "name": "and told the judge he understood the charges and is right to remain",
+   "category": "interview",
+   "source_title": "Houston rapper Sauce Walka appears in federal court on sex trafficking charge",
+   "source_channel": "KHOU 11",
+   "summary": "and told the judge he understood the charges and is right to remain silent. Mondane has an attorney, but they are out of the country right now, so his detention hearing will happen in the new year. If convicted, he...",
+   "topics": [
+    "and told the judge he understood the charges and is right to remain",
+    "told",
+    "judge",
+    "understood",
+    "charges",
+    "remain",
+    "silent",
+    "mondane",
+    "attorney",
+    "country",
+    "now",
+    "detention",
+    "hearing",
+    "happen",
+    "new",
+    "year",
+    "convicted",
+    "faces",
+    "years"
+   ],
+   "tags": [
+    "told",
+    "judge",
+    "understood",
+    "charges",
+    "remain",
+    "silent",
+    "mondane",
+    "attorney",
+    "country",
+    "now",
+    "detention",
+    "hearing",
+    "happen",
+    "new",
+    "year",
+    "convicted",
+    "faces",
+    "years"
+   ],
+   "speakers": [
+    "Sauce Walka",
+    "Fredo Bang"
+   ],
+   "mentioned_people": [
+    "Sauce Walka",
+    "Fredo Bang"
+   ]
+  }
+ ]
+}
