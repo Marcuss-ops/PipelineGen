@@ -7,6 +7,23 @@
 Questa sezione prevale sugli snapshot storici più sotto; gli stati di chiusura
 richiedono comunque la prova indicata nel ticket.
 
+### Chiusi e rimossi dal lavoro attivo
+
+Questi ticket hanno evidenza di completamento. Sono chiusi nel registro locale;
+i documenti restano conservati come storico, non cancellati.
+
+| Wave / ticket | Esito | Evidenza |
+|---|---|---|
+| [Garlasco YouTube 2026-12-17](garlasco-youtube-new-20261217/00-INDEX.md) | **10/10 CHIUSI** | `90890c8cf`; batch 10/10, 82 segmenti, `issues=0` |
+| [Postmortem clip 2026-12-16](postmortem-sessione-20261216/00-INDEX.md) | **9/9 CHIUSI** | test tool/API e verifica Drive 181/181 + 65/65 |
+| [Audit sprechi 2026-12-09](waste-audit-2026-12-09/00-INDEX.md) | **#06, #08, #10, #14, #15 CHIUSI** | premessa falsa già verificata, contratto V2 ritirato, backoff presente, matrice audit e lavoro in HEAD |
+| [Risoluzione 2026-12-16](risoluzione-20261216/00-INDEX.md) | **#09 e #13 CHIUSI** | deploy retention verificato; deliverable `garlasco_only_08` v1 `SUCCEEDED` |
+| [ClipRender](cliprender-subtitles-20261218/00-INDEX.md) | **#05, #07, #09 CHIUSI lato codice/contratto** | fix e test Producer/audio; certificazione GPU combinata resta nel #10 |
+
+Le chiusure sopra rimuovono i ticket dal lavoro attivo, ma mantengono gli
+snapshot per audit e provenienza. Le issue GitHub umbrella restano aperte
+quando includono residui fuori da queste chiusure.
+
 | Wave / ticket | Stato verificato | Residuo |
 |---|---|---|
 | [Ritiro contratto V2](waste-audit-2026-12-09/08-legacy-v2-contract-retirement.md) | **COMPLETATO** in `d12c782d1`; convertitore offline, rifiuto runtime V2 e test pubblicati su `main` | Nessuno per questo ticket. Il ticket umbrella #8 resta aperto per sicurezza/history e altri workstream. |
