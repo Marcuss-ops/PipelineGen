@@ -308,7 +308,7 @@ EXAMPLES:
   velox up                        # Start everything
   velox doctor                    # Check health
   velox api GET /health           # Probe server
-  velox api POST /api/script/generate '{"version":2,...}'
+  velox api POST /api/script/generate '{"version":3,...}'
   velox query "SELECT id, name FROM media_assets LIMIT 5"
   velox env                       # Show resolved config
   velox down                      # Stop everything

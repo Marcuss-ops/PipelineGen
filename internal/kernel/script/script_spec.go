@@ -123,8 +123,11 @@ func (s ScriptSegment) Anchors() []string {
 // Each segment MUST have a non-empty Topic (validator enforces).
 // The engine prompt renders one block per segment in order.
 type ScriptSpec struct {
-	TargetWords    int    `json:"target_words,omitempty"`
-	Concurrency    int    `json:"concurrency,omitempty"`
+	TargetWords int `json:"target_words,omitempty"`
+	Concurrency int `json:"concurrency,omitempty"`
+	// VoiceoverGroup is populated internally from output.voiceover_group.
+	// The nested payload spelling is retained as a decode tombstone and is
+	// rejected by the canonical-owner gate.
 	VoiceoverGroup string `json:"voiceover_group,omitempty"`
 	// SingleScene requests one consolidated SpecScene in the generated
 	// output. It is useful for short single-segment documents where the
@@ -180,8 +183,10 @@ type ScriptSpec struct {
 	// part of the generation fingerprint so changes to the planner
 	// invalidate cached results.
 	PlannerVersion string `json:"planner_version,omitempty"`
-	ForceRefresh   bool   `json:"force_refresh,omitempty"`
-	UseMemory      bool   `json:"use_memory,omitempty"`
+	// ForceRefresh is populated internally from the envelope-level field. The
+	// nested payload spelling is retained as a decode tombstone and rejected.
+	ForceRefresh bool `json:"force_refresh,omitempty"`
+	UseMemory    bool `json:"use_memory,omitempty"`
 	// SkipQualityGate keeps the editorial quality metrics but prevents a
 	// request-scoped gate failure from blocking persistence. It is
 	// intentionally opt-in and never changes the default gate behavior.

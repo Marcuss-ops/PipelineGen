@@ -140,7 +140,7 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 }
 
 func declaresVoiceoverOnly(item *scriptpkg.GenerationItemV2) bool {
-	for _, raw := range []string{string(item.Audio.MixPolicy), string(item.Output.Audio.MixPolicy)} {
+	for _, raw := range []string{string(item.Audio.MixPolicy)} {
 		normalized := strings.ToLower(strings.TrimSpace(raw))
 		if normalized == "voiceover_only" || normalized == "voiceoveronly" {
 			return true

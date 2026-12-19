@@ -24,14 +24,19 @@ Any field rename or move MUST update this page in lockstep.
 
 | version | meaning |
 |---|---|
-| `2` (legacy) | the historical wire, still accepted in full. The duplicate spellings listed below are reconciled with `payloadlint` warnings, so every recorded job file and replay keeps working. |
-| `3` (canonical) | the same wire shape with **one owner per fact**: those duplicate keys are rejected with a `400` naming the JSON path and the surviving owner. |
+| `2` (retired) | historical payload format. Requests declaring V2 are rejected; convert an archived payload with `velox payload upgrade-v3` before resubmitting it. |
+| `3` (canonical) | the only accepted wire, with **one owner per fact**: retired duplicate keys are rejected with a `400` naming the JSON path and the surviving owner. |
 
-Any other value is rejected (`version must be 2 (legacy) or 3 (canonical)`).
-New payloads should declare `3`; the drift-free template is
+Any other value is rejected (`version must be 3 (canonical)`). New payloads
+must declare `3`; the drift-free template is
 `ops/jobs/canonical/script-generate-reference-v3-20261126.json`.
 
-Version 3 retires three V2 spellings. Each one carries a fact that another
+The offline converter reads a V2 JSON file and writes a separate V3 file. It
+preserves unrelated fields, removes retired spellings after moving their
+values to canonical owners, and refuses conflicting duplicate values. It
+never submits a job or overwrites its input.
+
+Version 3 retires six V2 spellings. Each one carries a fact that another
 block already owns authoritatively:
 
 | V2 key | version 3 owner | why |
@@ -218,9 +223,8 @@ delivery follow their own settings (`output.publish_final_audio_to_drive` and
 `output.publish_final_video_to_drive`, both local-only by default). `script_params.images_per_scene` and
 `media_plan.planner.max_images_per_scene` both stay because they are not the
 same fact (a cadence and a ceiling); `payloadlint` still reports them when they
-disagree. `map_animation` also stays accepted in both versions: it is the
-legacy composition vocabulary, not a duplicate of a single `map_presentation`
-field.
+disagree. `map_animation` remains accepted as a separate, restricted
+composition vocabulary in V3; envelope version 2 itself is retired.
 
 ## Nesting
 
@@ -233,7 +237,7 @@ rejected at ingress instead of silently doing nothing.
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "preset": "custom",
   "correlation_id": "optional-trace-id",
   "force_refresh": false,
@@ -251,10 +255,11 @@ rejected at ingress instead of silently doing nothing.
         "glow_color": "#000000",
         "stroke_size": 3
       },
-      "map_type": "chronon_editorial",
-      "map_camera_animation": "slow_approach",
-      "map_label_animation": "none",
-      "map_animation": "random",
+      "map_presentation": {
+        "style": "chronon_editorial",
+        "camera": "slow_approach",
+        "animation": "random"
+      },
       "animation_contract_version": 2,
       "animation_directives": [
         {"scope":"element","scene_ref":"scene-1","target":"important_phrase","mode":"exact","motion_id":"phrase_apple_clean_01_blur_soft_reveal"},
@@ -629,8 +634,9 @@ source window.
 own audio scene before any asset is resolved, so there is no catalog duration
 to borrow.
 
-- `version` is `2` (legacy) or `3` (canonical) — see
-  [Contract versions](#contract-versions). Any other value is rejected.
+- `version` must be `3` (canonical) — see
+  [Contract versions](#contract-versions). Historical V2 payloads must be
+  converted offline before use.
   `items` must contain **at least one** entry.
 - `preset` is one of `custom`, `with_images`, `full_media`, `catalog`,
   `search`, `batch`. An omitted/empty preset behaves like `custom`. Anything
@@ -643,7 +649,7 @@ to borrow.
 - Every per-item block (`source`, `script_params`, `output`,
   `audio`, `media_plan`, `overlay_background`, `overlay_style`,
   `map_type`, `map_camera_animation`, `map_label_animation`,
-  `map_animation`,
+  `map_presentation`, `map_animation`,
   `short_phrase_motion`,
   `image_motions`, `image_with_text_motions`, `entity_image_motions`,
   `phrase_motion_family`, `date_motion_family`, `animation_contract_version`,
@@ -838,7 +844,7 @@ fail validation.
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "items": [{
     "source": { "type": "text", "topic": "..." },
     "script_params": { "segments": [
@@ -1174,14 +1180,14 @@ contract.
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "items": [{ "source": { "type": "text", "topic": "..." }, "max_phrase_overlays": 12 }]
 }
 ```
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "items": [{
     "source": { "type": "clips", "clip_ids": ["clip-1"] },
     "phrase_motion_family": "modern_product_v1"
@@ -1224,7 +1230,7 @@ scene it cannot composite.
 
 ```json
 {
-  "version": 2,
+  "version": 3,
   "items": [{
     "source": { "type": "clips" },
     "script_params": { "segments": [{
@@ -1277,9 +1283,8 @@ preflight:
   portraits. (`explicit_only` is **not** a contradiction: it restricts inferred
   contextual queries, not the direct identity lane.)
 - `AUDIO_MODE_CONFLICT` — `items[].audio.mode` and
-  `items[].output.audio.mode` are both set; the runtime takes `item.audio` and
-  discards the other value without a trace. (Version 2 only: version 3 rejects
-  `output.audio` outright.)
+  `items[].output.audio.mode` both appeared in historical V2 payloads; V2 is
+  now rejected at decode and the converter refuses conflicting values.
 - `PHRASE_BUDGET_CLAMPED` — `max_phrase_overlays` above the hard limit is
   clamped in silence.
 - `IMAGES_PER_SCENE_CONFLICT` — `script_params.images_per_scene` disagrees with
@@ -1287,11 +1292,12 @@ preflight:
 - `TARGET_WORDS_MISMATCH` — `script_params.target_words` disagrees with the sum
   of the explicit segment targets.
 - `VOICEOVER_GROUP_CONFLICT` — `script_params.voiceover_group` and
-  `output.voiceover_group` disagree; the builder prefers one and drops the
-  other. (Version 2 only.)
+  `output.voiceover_group` disagreed in historical V2 payloads; V2 is now
+  rejected at decode and the converter refuses conflicting values.
 - `FORCE_REFRESH_DUPLICATE` (warning) — `script_params.force_refresh=true` does
   not bypass the idempotency store; only the envelope-level `force_refresh`
-  does. (Version 2 only: version 3 rejects the key.)
+  does. The nested spelling is rejected, and the converter moves it only when
+  it does not conflict with the envelope value.
 - `TARGET_WORDS_WIDE` (warning) — `target_words` is more than twice the words in
   the supplied segments.
 - `SEGMENT_BOUNDS_IMPOSSIBLE` — a segment declares `min_words > target_words`
@@ -1359,18 +1365,19 @@ preflight:
   clip-evidence plans (transcript-bound).
 
 ```bash
-go run ./cmd/payloadlint ../ops/jobs            # every recorded job envelope
-go run ./cmd/payloadlint -strict ../ops/jobs   # warnings fail too
-go run ./cmd/payloadlint ../ops/jobs/canonical # the reference payload
+go run ./cmd/payloadlint ../ops/jobs/canonical        # reference payloads
+go run ./cmd/payloadlint -strict ../ops/jobs/canonical # warnings fail too
 ```
 
 A `version: 3` body also runs the canonical-owner gate, the same one the
 endpoint applies: a V2-only duplicate key fails with its JSON path (for
-example `items[0].output.audio`) instead of the semantic warning version 2
-would print.
+example `items[0].output.audio`). Historical V2 bodies fail during strict
+decode and must be converted offline before linting or submission. The
+archived `ops/jobs/**` corpus deliberately retains those historical payloads;
+lint the canonical examples above or a separately converted copy.
 
 Exit code `1` means at least one error. The canonical, drift-free examples are
-`ops/jobs/canonical/script-generate-reference-20261126.json` (legacy) and
+`ops/jobs/canonical/script-generate-reference-20261126.json` (original) and
 `ops/jobs/canonical/script-generate-reference-v3-20261126.json` (canonical);
 both are asserted by `cmd/payloadlint`'s test suite when the outer workspace is
 present.
@@ -1396,11 +1403,11 @@ present.
 4. **`final_job_remote`.** Retired: `final_job=true` already hands the
    complete video to the Master, which owns the final render. Declaring only
    the removed duplicate is a `400`.
-5. **A V2 duplicate in a version-3 body.** `output.audio`,
+5. **A retired duplicate in a version-3 body.** `output.audio`,
    `script_params.force_refresh`, `script_params.voiceover_group`,
    `map_type`, `map_camera_animation` and `map_label_animation` are rejected
-   by path in version 3 (see [Contract versions](#contract-versions)); the
-   same body still decodes under `version: 2`.
+   by path in version 3 (see [Contract versions](#contract-versions)); a
+   `version: 2` body is rejected before field validation.
 
 ## Script overlap authorization and episode revision (tickets 13-14)
 

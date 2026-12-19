@@ -105,7 +105,8 @@ func cmdPreflight(args []string) int {
 	structuralErrors := envelopeErrors(env)
 	report.Errors = append(report.Errors, structuralErrors...)
 	// Version 3 refuses the V2-only duplicate spellings, exactly as the
-	// ingress does; version 2 keeps them readable for the recorded corpus.
+	// ingress does; version 2 is retired and historical payloads must first
+	// pass through `velox payload upgrade-v3`.
 	if reason := scriptpkg.RetiredContractFieldReason(payload, env.Version); reason != "" {
 		report.Errors = append(report.Errors, reason)
 		structuralErrors = append(structuralErrors, reason)

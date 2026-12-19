@@ -78,12 +78,12 @@ func runScriptMode(cfg *workerConfig) {
 // buildScriptPayload assembles the GenerationEnvelopeV2 payload and the
 // deterministic reqID for script mode.
 //
-// Payload — GenerationEnvelopeV2 canonical shape (version: 2).
+// Payload — canonical generation envelope (version: 3).
 // Source.type is one of: "text" (with the user's topic) or "clips"
 // (with the user's -clip-ids, validated in runScriptMode). Output flags
 // (generate_document, generate_scene_images, extract_entities)
 // declare what the engine emits; the legacy `sentences_per_image`
-// integer density is NOT a first-class V2 field — per-image density
+// integer density is not a first-class payload field — per-image density
 // is owned by the scene-synthesis postprocessor and tuned
 // post-submit. `script_params.target_words` controls narrative length.
 // See architecture/capability_inventory for the postprocessor chain.
@@ -95,7 +95,7 @@ func runScriptMode(cfg *workerConfig) {
 // middleware accepts up to 64 alphanumeric chars and 32 hex fits
 // comfortably with room for human prefixes.
 //
-// V2 contract: items[].id is the canonical idempotency anchor for the
+// Contract: items[].id is the canonical idempotency anchor for the
 // server-side (type, correlation_id) UNIQUE index; reqID is the
 // secondary job-creation anchor for cross-run dedup at the worker
 // layer. We derive reqID from `itemID + source_descriptor + language`
@@ -116,7 +116,7 @@ func runScriptMode(cfg *workerConfig) {
 func buildScriptPayload(cfg *workerConfig, parsedClipIDs []string) (map[string]any, string) {
 	itemID := fmt.Sprintf("integrate-%s", cfg.VideoName)
 	payload := map[string]any{
-		"version": 2,
+		"version": 3,
 		"preset":  "custom",
 		"items": []map[string]any{
 			{

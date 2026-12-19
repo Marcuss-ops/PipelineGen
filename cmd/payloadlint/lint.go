@@ -134,9 +134,9 @@ func checkEnvelope(raw []byte, mode string) (problems, warnings []string) {
 	if err != nil {
 		return []string{err.Error()}, nil
 	}
-	// Version 3 is the canonical wire: the V2-only duplicate spellings are
-	// rejected, exactly as the ingress does. Version 2 keeps them readable
-	// (with the semantic warnings below), so the recorded corpus stays valid.
+	// Version 3 is the only accepted wire. The V2-only duplicate spellings are
+	// rejected exactly as they are at ingress; historical payloads must be
+	// converted offline before they can pass this linter.
 	if reason := scriptpkg.RetiredContractFieldReason(raw, env.Version); reason != "" {
 		problems = append(problems, reason)
 	}

@@ -98,7 +98,7 @@ func TestGenerate_ValidationContract_EnvelopeRejectionPaths(t *testing.T) {
 			name:      "version_2_retired",
 			body:      `{"version":2,"preset":"custom","items":[{"source":{"type":"text","topic":"x"},"script_params":{"target_words":100}}]}`,
 			wantCode:  "INVALID_PAYLOAD",
-			errDetail: "envelope version 2 is retired",
+			errDetail: "version 2 is retired; run \"velox payload upgrade-v3\" and resubmit",
 		},
 		{
 			name:      "items_empty",

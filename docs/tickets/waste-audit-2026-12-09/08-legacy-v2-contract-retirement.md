@@ -48,7 +48,7 @@ Classificare:
 Prima di ritirare V2, aggiungere un comando una tantum (non nel runtime):
 
 ```bash
-go run ./cmd/velox payload-upgrade-v3 --in old.json --out new.json
+go run ./cmd/velox payload upgrade-v3 --in old.json --out new.json
 ```
 
 Regole:
@@ -65,7 +65,7 @@ Regole:
 1. `IsSupportedEnvelopeVersion` accetta solo 3.
 2. `RetiredContractFieldReason` resta per il messaggio utile.
 3. Il decoder strict rifiuta `version: 2` con:
-   `"version 2 is retired; run payload-upgrade-v3 and resubmit"`.
+   `version 2 is retired; run "velox payload upgrade-v3" and resubmit`.
 4. Rimuovere i rami di reinterpretazione V2 dal builder e dal resolver.
 5. Rimuovere i test che dipendono da V2, sostituendoli con test del
    convertitore e test di rifiuto.
@@ -91,7 +91,7 @@ Aggiornare `GUIDA-JOB-SCRIPT-GENERATE.md`,
 ```bash
 cd refactored
 go test ./internal/kernel/script/ ./internal/capabilities/script/ -count=1
-go run ./cmd/velox payload-upgrade-v3 --in <payload-v2>.json --out /tmp/v3.json
+go run ./cmd/velox payload upgrade-v3 --in <payload-v2>.json --out /tmp/v3.json
 go run ./cmd/velox preflight --payload /tmp/v3.json   # o l'endpoint equivalente
 ```
 

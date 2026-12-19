@@ -8,7 +8,7 @@ import (
 )
 
 func TestMargotRobbieFixtureHasTenDescriptionGroundedClips(t *testing.T) {
-	path := filepath.Join("..", "..", "..", "..", "tests", "fixtures", "script-generation", "margot-robbie-10-correct.json")
+	path := filepath.Join("..", "..", "..", "..", "tests", "fixtures", "script-generation", "v2", "margot-robbie-10-correct.json")
 	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("read Margot fixture: %v", err)

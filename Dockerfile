@@ -8,9 +8,6 @@
 #   3) worker-runtime  — background job executor (ffmpeg + yt-dlp + Python/Whisper).
 #   4) admin-runtime   — one-shot admin CLI (sqlite3 + jq + python3).
 #
-# Compatibility alias — `runtime` points to `server-runtime` so existing
-# deployment scripts that reference `--target runtime` continue to work.
-#
 # Each target copies only its own binary. No target contains the other
 # binaries. The server also verifies ffmpeg/ffprobe before opening a listener.
 
@@ -239,6 +236,3 @@ VOLUME ["/data"]
 WORKDIR /app
 
 ENTRYPOINT ["/usr/local/bin/pipelinegen-admin"]
-
-# ─── runtime (compatibility alias) ────────────────────────────────
-FROM server-runtime AS runtime

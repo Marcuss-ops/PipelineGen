@@ -88,6 +88,11 @@ items[1]:
 final_job (true = renderizza anche il video finale remoto)
 ```
 
+I nuovi job dichiarano `version: 3`, l'unico contratto accettato. I payload
+storici `version: 2` vanno convertiti in un file distinto prima del replay:
+`velox payload upgrade-v3 --in old.json --out new.json`. Il convertitore è
+offline, rifiuta valori duplicati in conflitto e non invia job.
+
 Nota: `animation_counts` e `max_phrase_overlays` sono **finestre di selezione e
 tetti**, non quote garantite; il budget frasi reale si misura da
 `phrase_overlay_budget` nel risultato (vedi §3.2).

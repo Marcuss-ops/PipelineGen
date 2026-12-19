@@ -17,7 +17,7 @@ func (e *GenerationEnvelopeV2) Validate() error {
 	if !IsSupportedEnvelopeVersion(e.Version) {
 		detail := "version must be 3 (canonical); got " + strconv.Itoa(e.Version)
 		if e.Version == 2 {
-			detail = "envelope version 2 is retired; migrate to version 3 (canonical); got 2"
+			detail = `version 2 is retired; run "velox payload upgrade-v3" and resubmit`
 		}
 		return &PlanInvalidError{Details: []string{detail}}
 	}
@@ -450,9 +450,6 @@ func validateFixedSections(item GenerationItemV2, ref string) []string {
 
 func validateAudioMode(item GenerationItemV2, ref string) []string {
 	mode := item.Audio.Mode
-	if mode == "" {
-		mode = item.Output.Audio.Mode
-	}
 	switch mode {
 	case "":
 		// The generation normalizer supplies COMBINED_TIMELINE when

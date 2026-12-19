@@ -237,19 +237,15 @@ type GenerationItemV2 struct {
 	// bullet). Entries are validated fail-closed at the compile boundary;
 	// omitting the block keeps the presentation defaults for every bullet.
 	EditorialBulletStyles []EditorialBulletStyle `json:"editorial_bullet_styles,omitempty"`
-	// MapType chooses the single basemap treatment used by runtime maps:
-	// satellite (default, the classic Python map), roadmap, terrain, or
-	// random (classic 3-style palette only). Empty means satellite.
-	// MapCameraAnimation currently allows only slow_approach for map arrival;
-	// empty/random resolves to that same registered runtime choice.
-	// MapLabelAnimation is fixed to none: the retained map compositions
-	// own their text; standalone map-label animation styles are retired.
-	// MapAnimation selects one of the native map compositions (the
-	// ChrononPlugin map catalog projection registered as map.composition).
+	// These three scalar fields are decode tombstones for retired V2 spellings.
+	// New map settings belong to MapPresentation; ingress rejects these keys
+	// with their concrete JSON path.
 	MapType            string `json:"map_type,omitempty"`
 	MapCameraAnimation string `json:"map_camera_animation,omitempty"`
 	MapLabelAnimation  string `json:"map_label_animation,omitempty"`
-	MapAnimation       string `json:"map_animation,omitempty"`
+	// MapAnimation is the restricted legacy composition vocabulary retained
+	// separately from the retired scalar basemap/camera/label fields.
+	MapAnimation string `json:"map_animation,omitempty"`
 	// MapPresentation is the ONE map configuration contract: minimal intent in,
 	// fully resolved presentation out (the registry and the animation selector
 	// resolve the rest). When present it replaces the four legacy map_* fields

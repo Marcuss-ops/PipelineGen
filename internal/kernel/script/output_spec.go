@@ -46,8 +46,9 @@ type OutputSpec struct {
 	// The former top-level compatibility spellings (output.watermark /
 	// output.subtitles) were removed — two spellings for one fact caused the
 	// watermark drift fixed in the visual-contract cleanup.
-	// Audio is the explicit audio execution mode. Empty preserves the
-	// legacy voiceover behavior and is resolved once at the capability edge.
+	// Audio is a decode tombstone for the retired `output.audio` spelling.
+	// Canonical audio intent lives on GenerationItem.Audio; this field is
+	// rejected at ingress and never read by runtime builders.
 	Audio AudioOutputConfig `json:"audio,omitempty"`
 	// TTSRate overrides the Edge TTS speaking rate for this generation item
 	// (for example "+10%"). Empty preserves the canonical script voiceover rate.

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "correlation_id": "certify-overlay-lane",
   "preset": "custom",
   "items": [
@@ -23,7 +23,6 @@
           "drive_subfolder_name": "certify-overlay-lane",
           "require_gpu": true
         },
-        "audio": {},
         "extract_entities": "enabled",
         "generate_metadata": "disabled",
         "save_to_db": true,

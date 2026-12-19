@@ -29,7 +29,7 @@ func TestValidateRejectsUnsupportedEnvelopeVersion(t *testing.T) {
 		version int
 		want    string
 	}{
-		{2, "envelope version 2 is retired; migrate to version 3"},
+		{2, `version 2 is retired; run "velox payload upgrade-v3" and resubmit`},
 		{0, "version must be 3"},
 		{1, "version must be 3"},
 		{4, "version must be 3"},

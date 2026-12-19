@@ -32,12 +32,14 @@ const defaultPayloadTemplate = "ops/jobs/_templates/payload.template.json"
 
 func cmdPayload(args []string) int {
 	if len(args) == 0 {
-		fmt.Fprintln(os.Stderr, "velox payload: expected a subcommand (render)")
+		fmt.Fprintln(os.Stderr, "velox payload: expected a subcommand (render, upgrade-v3)")
 		return exitUsage
 	}
 	switch args[0] {
 	case "render":
 		return cmdPayloadRender(args[1:])
+	case "upgrade-v3":
+		return cmdPayloadUpgradeV3(args[1:])
 	default:
 		fmt.Fprintf(os.Stderr, "velox payload: unknown subcommand %q\n", args[0])
 		return exitUsage

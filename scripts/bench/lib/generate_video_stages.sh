@@ -105,7 +105,7 @@ from time import time_ns
 
 topic = sys.argv[1]
 print(json.dumps({
-  "version": 2,
+  "version": 3,
   "preset": "custom",
   "force_refresh": True,
   "items": [{
@@ -127,7 +127,7 @@ PY
         else
             PAYLOAD=$(python3 - "$PAYLOAD_ARG" <<'PY'
 import json, sys
-print(json.dumps({"version": 2, "preset": "custom", "items": [{
+print(json.dumps({"version": 3, "preset": "custom", "items": [{
   "id": "bench-" + sys.argv[1], "title": "Benchmark: " + sys.argv[1], "language": "en",
   "source": {"type": "text", "topic": sys.argv[1]}, "script_params": {"target_words": 500},
   "output": {"generate_scene_images": False}

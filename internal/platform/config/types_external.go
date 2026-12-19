@@ -1,7 +1,6 @@
 package config
 
 import (
-	"os"
 	"path/filepath"
 	"strings"
 
@@ -102,9 +101,8 @@ type ExternalConfig struct {
 	// Default "node-scraper" relative to working dir.
 	NodeScraperDir string `yaml:"node_scraper_dir" env:"VELOX_NODE_SCRAPER_DIR" default:"node-scraper"`
 
-	// YouTube cookies + JS runtime for yt-dlp. The canonical deployment
-	// override is VELOX_YOUTUBE_COOKIES_FILE; ResolveYouTubeCookiesPath
-	// retains YT_COOKIES_PATH as a migration-only fallback.
+	// YouTube cookies + JS runtime for yt-dlp. VELOX_YOUTUBE_COOKIES_FILE is
+	// the only environment override for the configured cookie path.
 	YouTubeCookiesPath   string `yaml:"youtube_cookies_path" env:"VELOX_YOUTUBE_COOKIES_FILE" default:""`
 	YouTubeJSRuntimePath string `yaml:"youtube_js_runtime_path" env:"YT_JS_RUNTIME_PATH" default:"node"`
 
@@ -250,21 +248,12 @@ func (c *ExternalConfig) ResolvedFFprobePath() string {
 }
 
 // ResolveYouTubeCookiesPath returns the one canonical cookie path used by
-// every YouTube yt-dlp command. It never reads the cookie file. The
-// VELOX_YOUTUBE_COOKIES_FILE-backed field wins; YT_COOKIES_PATH is retained
-// only as a compatibility bridge for older deployments and is not a default
-// filename, so missing authentication remains visible instead of silently
-// targeting a repository-local cookie file.
+// every YouTube yt-dlp command. It never reads the cookie file.
 func (c *ExternalConfig) ResolveYouTubeCookiesPath() string {
-	if path := strings.TrimSpace(os.Getenv("VELOX_YOUTUBE_COOKIES_FILE")); path != "" {
-		return path
-	}
 	if c != nil {
-		if path := strings.TrimSpace(c.YouTubeCookiesPath); path != "" {
-			return path
-		}
+		return strings.TrimSpace(c.YouTubeCookiesPath)
 	}
-	return strings.TrimSpace(os.Getenv("YT_COOKIES_PATH"))
+	return ""
 }
 
 // ResolvedYtdlpPath returns the configured yt-dlp path, falling back to "yt-dlp" if empty.

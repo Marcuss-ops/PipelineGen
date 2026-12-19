@@ -668,23 +668,22 @@ func TestBuildGenerateRequest_MapsSegmentedBackgroundMusic(t *testing.T) {
 	}
 }
 
-// TestBuildGenerateRequest_AudioIntentFallsBackToOutputAudio certifies the
-// compat fallback: when the top-level audio intent block is absent, the
-// nested output.audio shape is used.
-func TestBuildGenerateRequest_AudioIntentFallsBackToOutputAudio(t *testing.T) {
+// TestBuildGenerateRequest_UsesCanonicalAudioIntent certifies that audio
+// intent is read from the single item-level audio block.
+func TestBuildGenerateRequest_UsesCanonicalAudioIntent(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"fallback","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true,"audio":{"mix_policy":"VOICEOVER_ONLY","background_music":[{"asset_id":"music_fb"}]}},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"canonical","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true},"audio":{"mode":"COMBINED_TIMELINE","mix_policy":"VOICEOVER_ONLY","background_music":[{"asset_id":"music"}]}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
-	got, err := BuildGenerateRequest(&env, "audio-intent-fallback-key")
+	got, err := BuildGenerateRequest(&env, "audio-intent-canonical-key")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got.MixPolicy != capabilityaudio.AudioMixPolicy("VOICEOVER_ONLY") {
-		t.Fatalf("fallback mix policy = %q, want VOICEOVER_ONLY", got.MixPolicy)
+		t.Fatalf("mix policy = %q, want VOICEOVER_ONLY", got.MixPolicy)
 	}
-	if len(got.BackgroundMusic) != 1 || got.BackgroundMusic[0].AssetID != "music_fb" {
-		t.Fatalf("fallback background_music = %+v", got.BackgroundMusic)
+	if len(got.BackgroundMusic) != 1 || got.BackgroundMusic[0].AssetID != "music" {
+		t.Fatalf("background_music = %+v", got.BackgroundMusic)
 	}
 }
 
@@ -751,23 +750,6 @@ func TestBuildGenerateRequest_PropagatesVoiceoverLanguageSelection(t *testing.T)
 	}
 	if len(got.Languages) != 2 || got.Languages[0] != "it" || got.Languages[1] != "de" {
 		t.Fatalf("translation languages = %v, voiceover selection must not narrow translations", got.Languages)
-	}
-}
-
-// TestBuildGenerateRequest_TimingFallsBackToOutputAudio certifies the
-// compat fallback: when the top-level audio.timing is absent, the nested
-// output.audio.timing shape is used.
-func TestBuildGenerateRequest_TimingFallsBackToOutputAudio(t *testing.T) {
-	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"timing","project":"test-project","language":"en","source":{"type":"text","topic":"topic"},"output":{"voiceover_enabled":true,"audio":{"timing":{"mode":"required","boundary":"word","formats":["json"]}}},"audio":{"mode":"COMBINED_TIMELINE"}}]}`), &env); err != nil {
-		t.Fatal(err)
-	}
-	got, err := BuildGenerateRequest(&env, "timing-fallback-key")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if got.Timing == nil || got.Timing.Mode != capabilityaudio.TimingRequired {
-		t.Fatalf("output.audio.timing must fall back into GenerateRequest.Timing, got %+v", got.Timing)
 	}
 }
 

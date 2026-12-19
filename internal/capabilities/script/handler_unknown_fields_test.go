@@ -76,7 +76,8 @@ func TestGenerate_RejectsV2AndV3DuplicateOwner(t *testing.T) {
 	router.ServeHTTP(w2, v2)
 
 	require.Equal(t, http.StatusBadRequest, w2.Code)
-	require.Contains(t, w2.Body.String(), "envelope version 2 is retired")
+	require.Contains(t, w2.Body.String(), "version 2 is retired")
+	require.Contains(t, w2.Body.String(), "payload upgrade-v3")
 	require.Equal(t, 0, submit.submitCount)
 }
 

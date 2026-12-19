@@ -103,7 +103,7 @@ func TestGenerationEnvelopeV2_DecodeRejectsInvalidVersionWithoutChangingContract
 		want string
 	}{
 		{`{"version":1,"items":[]}`, "version must be 3"},
-		{`{"version":2,"items":[]}`, "envelope version 2 is retired; migrate to version 3"},
+		{`{"version":2,"items":[]}`, `version 2 is retired; run "velox payload upgrade-v3" and resubmit`},
 	}
 	for _, tc := range cases {
 		_, err := DecodeEnvelopeV2(json.RawMessage(tc.raw))

@@ -108,11 +108,10 @@ func bindGenerateEnvelope(c *gin.Context, validator *gencore.PayloadValidator) (
 	}
 	env = *decoded
 
-	// Version 3 is the canonical wire: the V2-only duplicate spellings are
-	// rejected instead of being reinterpreted, so a payload can never carry a
-	// value the runtime silently discards. Version 2 keeps them readable, so
-	// the recorded job corpus still replays byte-identically. The rule lives in
-	// the kernel so payloadlint and velox preflight reach the same verdict.
+	// Version 3 is the only accepted wire. Its retired V2 spellings are rejected
+	// with their JSON path; historical V2 payloads must first pass through the
+	// offline `velox payload upgrade-v3` converter. The rule lives in the kernel
+	// so payloadlint and velox preflight reach the same verdict.
 	if reason := scriptpkg.RetiredContractFieldReason(body, env.Version); reason != "" {
 		c.JSON(http.StatusBadRequest, gin.H{"ok": false, "error": "invalid payload: " + reason})
 		return nil, false

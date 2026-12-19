@@ -37,6 +37,7 @@ Usage:
                  [--target-words N] [--overrides FILE] [--out FILE|DIR] [--json]
                  [--project P] [--stock-folder ID] [--drive-folder-id ID]
                  [--intro-clip-1 ID --intro-clip-2 ID --intro-clip-3 ID] [--outro-clip-1 ID]
+  velox payload upgrade-v3 --in FILE --out FILE
   velox batch init   --batch NAME --project P --count N [--path FILE]
   velox batch record --batch NAME --slot N --job ID --drive-file ID
                  --duration-s N --sha256 HEX [--title TITLE] [--path FILE]

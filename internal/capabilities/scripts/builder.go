@@ -241,6 +241,11 @@ func normalizeBuilderItem(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 		return scriptpkg.GenerationItemV2{}, fmt.Errorf("scriptgeneration: envelope has no items")
 	}
 	item := env.Items[0]
+	// Project canonical envelope/output owners into internal execution fields.
+	// The nested V2 spellings remain decode tombstones for actionable ingress
+	// errors, but they never select runtime behavior.
+	item.ScriptParams.ForceRefresh = env.ForceRefresh
+	item.ScriptParams.VoiceoverGroup = strings.TrimSpace(item.Output.VoiceoverGroup)
 	// A job that does not pin a motion seed still rotates its automatic
 	// animations. The idempotency key is the job identity: retries of the same
 	// job reuse it (so a replay is identical), while a new submission gets a
@@ -348,7 +353,7 @@ func buildBuilderSource(item scriptpkg.GenerationItemV2) contract.Source {
 }
 
 // builderAudioIntent is the validated audio projection consumed by the
-// request builder. It keeps the compat fallbacks in one place.
+// request builder.
 type builderAudioIntent struct {
 	mode                     audiocap.AudioMode
 	timing                   *audiocap.TimingRequest
@@ -363,44 +368,19 @@ type builderAudioIntent struct {
 	voiceoverLanguages       []contract.Language
 }
 
-// resolveBuilderAudio validates the audio mode and resolves the canonical
-// audio intent, including the nested output.audio compatibility fallbacks.
+// resolveBuilderAudio validates the canonical item.audio intent.
 func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.Language, sourceLang contract.Language) (bool, builderAudioIntent, error) {
 	audioModeInput := item.Audio.Mode
-	if audioModeInput == "" {
-		audioModeInput = item.Output.Audio.Mode
-	}
 	timing := item.Audio.Timing
-	if timing == nil {
-		timing = item.Output.Audio.Timing
-	}
 	mixPolicy := item.Audio.MixPolicy
-	if mixPolicy == "" {
-		mixPolicy = item.Output.Audio.MixPolicy
-	}
 	backgroundMusic := item.Audio.BackgroundMusic
-	if backgroundMusic == nil {
-		backgroundMusic = item.Output.Audio.BackgroundMusic
-	}
 	soundEffects := item.Audio.SoundEffects
-	if soundEffects == nil {
-		soundEffects = item.Output.Audio.SoundEffects
-	}
 	clipStartSoundEffects := item.Audio.ClipStartSoundEffects
-	if clipStartSoundEffects == nil {
-		clipStartSoundEffects = item.Output.Audio.ClipStartSoundEffects
-	}
 	overlayGroupSFX := item.Audio.OverlayGroupSFX
-	if overlayGroupSFX == nil {
-		overlayGroupSFX = item.Output.Audio.OverlayGroupSFX
-	}
 	voiceoverLanguages := item.Audio.VoiceoverLanguages
-	if voiceoverLanguages == nil {
-		voiceoverLanguages = item.Output.Audio.VoiceoverLanguages
-	}
-	randomSFXOnClipStart := item.Audio.RandomSFXOnClipStart || item.Output.Audio.RandomSFXOnClipStart
-	randomSFXOnImageOverlay := item.Audio.RandomSFXOnImageOverlay || item.Output.Audio.RandomSFXOnImageOverlay
-	randomSFXOnPhraseOverlay := item.Audio.RandomSFXOnPhraseOverlay || item.Output.Audio.RandomSFXOnPhraseOverlay
+	randomSFXOnClipStart := item.Audio.RandomSFXOnClipStart
+	randomSFXOnImageOverlay := item.Audio.RandomSFXOnImageOverlay
+	randomSFXOnPhraseOverlay := item.Audio.RandomSFXOnPhraseOverlay
 	hasAudioIntents := len(backgroundMusic) > 0 || len(soundEffects) > 0 || len(clipStartSoundEffects) > 0 ||
 		randomSFXOnClipStart || randomSFXOnImageOverlay || randomSFXOnPhraseOverlay || len(overlayGroupSFX) > 0
 	if strings.TrimSpace(audioModeInput) == "" && hasAudioIntents {
@@ -451,8 +431,7 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 	}, nil
 }
 
-// builderMapConfig is the resolved map presentation and its legacy
-// compatibility projection.
+// builderMapConfig is the resolved map presentation and composition.
 type builderMapConfig struct {
 	typ, camera, label, animation, level string
 	presentation                         *scriptpkg.MapPresentation
@@ -461,16 +440,12 @@ type builderMapConfig struct {
 // resolveBuilderMapConfig resolves the single map_presentation contract and
 // rejects mixed legacy spellings instead of guessing a winner.
 func resolveBuilderMapConfig(item scriptpkg.GenerationItemV2) (builderMapConfig, error) {
-	cfg := builderMapConfig{
-		typ: item.MapType, camera: item.MapCameraAnimation,
-		label: item.MapLabelAnimation, animation: item.MapAnimation,
-	}
+	cfg := builderMapConfig{animation: item.MapAnimation}
 	if item.MapPresentation == nil {
 		return cfg, nil
 	}
-	if strings.TrimSpace(cfg.typ) != "" || strings.TrimSpace(cfg.camera) != "" ||
-		strings.TrimSpace(cfg.label) != "" || strings.TrimSpace(cfg.animation) != "" {
-		return builderMapConfig{}, fmt.Errorf("scriptgeneration: map_presentation is the single map configuration contract; remove the legacy map_type/map_camera_animation/map_label_animation/map_animation fields")
+	if strings.TrimSpace(cfg.animation) != "" {
+		return builderMapConfig{}, fmt.Errorf("scriptgeneration: map_presentation and map_animation cannot both select a map composition")
 	}
 	spec := *item.MapPresentation
 	if err := resolveMapPresentationPresetSpec(&spec); err != nil {

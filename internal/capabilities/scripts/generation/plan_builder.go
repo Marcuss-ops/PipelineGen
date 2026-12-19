@@ -79,12 +79,6 @@ func BuildPlan(item scriptpkg.GenerationItemV2) scriptpkg.ResolvedGenerationPlan
 			}
 		}
 	}
-	if plan.AudioMode == "" {
-		plan.AudioMode = item.Output.Audio.Mode
-	}
-	if plan.Timing == nil {
-		plan.Timing = item.Output.Audio.Timing
-	}
 	if plan.VideoMetadata != nil {
 		if strings.TrimSpace(plan.VideoMetadata.Language) == "" {
 			plan.VideoMetadata.Language = plan.Language

@@ -103,14 +103,10 @@ func applyPublicationDefaults(item *scriptpkg.GenerationItemV2) {
 	if item.Output.VoiceoverEnabled != scriptpkg.ToggleDisabled {
 		item.Output.VoiceoverEnabled = scriptpkg.ToggleEnabled
 		mode := strings.TrimSpace(item.Audio.Mode)
-		if mode == "" {
-			mode = strings.TrimSpace(item.Output.Audio.Mode)
-		}
 		if mode == "" || mode == "NONE" {
 			mode = "COMBINED_TIMELINE"
 		}
 		item.Audio.Mode = mode
-		item.Output.Audio.Mode = mode
 	}
 }
 
@@ -219,9 +215,8 @@ func applyConfigDefaults(item *scriptpkg.GenerationItemV2, cfg NormalizationConf
 		item.ScriptParams.ImagesPerScene = cfg.DefaultImagesPerScene
 	}
 
-	// Resolve the voiceover capability once. Legacy payloads that only set a
-	// group/folder remain compatible, but routing is no longer reinterpreted
-	// by downstream processors. An explicit disabled toggle always wins.
+	// Resolve the voiceover capability once. An explicit disabled toggle
+	// always wins.
 	if item.Output.VoiceoverEnabled != scriptpkg.ToggleEnabled &&
 		item.Output.VoiceoverEnabled != scriptpkg.ToggleDisabled &&
 		(strings.TrimSpace(item.Output.VoiceoverGroup) != "" || strings.TrimSpace(item.Output.VoiceoverFolderID) != "") {

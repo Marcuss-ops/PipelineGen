@@ -17,7 +17,7 @@ import (
 // realShapePayload mirrors the observed production generate payload:
 // root final_job, per-item channel_id, output.render drive destination.
 const realShapePayload = `{
-  "version": 2,
+  "version": 3,
   "preset": "custom",
   "final_job": true,
   "items": [

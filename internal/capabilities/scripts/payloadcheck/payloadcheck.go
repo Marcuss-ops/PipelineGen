@@ -47,7 +47,7 @@ func SemanticWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 	}
 	var out []string
 	for i := range env.Items {
-		out = append(out, itemWarnings(&env.Items[i], i, env.ForceRefresh)...)
+		out = append(out, itemWarnings(&env.Items[i], i)...)
 	}
 	return out
 }
@@ -176,7 +176,7 @@ const (
 	defaultRenderConcurrency           = 2
 )
 
-func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefresh bool) []string {
+func itemWarnings(item *scriptpkg.GenerationItemV2, index int) []string {
 	if item == nil {
 		return nil
 	}
@@ -190,9 +190,6 @@ func itemWarnings(item *scriptpkg.GenerationItemV2, index int, envelopeForceRefr
 	}
 	if concurrency := item.Output.Render.RenderConcurrency; concurrency > 0 && concurrency < defaultRenderConcurrency {
 		out = append(out, fmt.Sprintf("%s: CONCURRENCY_PIN_BELOW_DEFAULT: output.render.render_concurrency=%d is below the runtime default %d; omit the pin to inherit the configured render width", ref, concurrency, defaultRenderConcurrency))
-	}
-	if item.ScriptParams.ForceRefresh && !envelopeForceRefresh {
-		out = append(out, ref+": FORCE_REFRESH_DUPLICATE: script_params.force_refresh does not bypass the idempotency store; set the envelope-level force_refresh instead")
 	}
 	if item.ScriptParams.TargetWords > 0 {
 		words := 0
@@ -346,19 +343,6 @@ func itemErrors(item *scriptpkg.GenerationItemV2, index int) []string {
 		out = append(out, ref+": IMAGE_SEARCH_DISABLED_WITH_ENTITY_IMAGES: media_plan.extraction.image_search_mode=disabled forbids every image search, but media_plan.extraction.entity_images.enabled=true requests portraits")
 	}
 
-	// audio.mode has one owner: item.audio. output.audio is the legacy
-	// fallback and must not be populated at the same time; the builder prefers
-	// item.audio, so a different value in output.audio is silently ignored.
-	itemAudio := strings.TrimSpace(item.Audio.Mode)
-	outputAudio := strings.TrimSpace(item.Output.Audio.Mode)
-	if itemAudio != "" && outputAudio != "" {
-		if strings.EqualFold(itemAudio, outputAudio) {
-			out = append(out, ref+": AUDIO_MODE_CONFLICT: audio.mode is set twice (item.audio.mode and output.audio.mode); keep only item.audio")
-		} else {
-			out = append(out, ref+": AUDIO_MODE_CONFLICT: audio.mode disagrees (item.audio.mode="+itemAudio+", output.audio.mode="+outputAudio+"); item.audio is authoritative")
-		}
-	}
-
 	// The runtime clamps an oversized phrase budget. A payload that asks for
 	// more than the hard limit is silently rewritten, so reject it instead.
 	if item.MaxPhraseOverlays > overlays.MaxPhraseOverlaysHardLimit {
@@ -418,15 +402,6 @@ func itemErrors(item *scriptpkg.GenerationItemV2, index int) []string {
 		if allExplicit && sum != item.ScriptParams.TargetWords {
 			out = append(out, fmt.Sprintf("%s: TARGET_WORDS_MISMATCH: script_params.target_words=%d disagrees with the sum of segment target_words=%d", ref, item.ScriptParams.TargetWords, sum))
 		}
-	}
-
-	// voiceover_group has two spellings. One non-empty value is the routing
-	// key; two different values would make the group depend on which block a
-	// consumer reads.
-	itemGroup := strings.TrimSpace(item.ScriptParams.VoiceoverGroup)
-	outputGroup := strings.TrimSpace(item.Output.VoiceoverGroup)
-	if itemGroup != "" && outputGroup != "" && itemGroup != outputGroup {
-		out = append(out, ref+": VOICEOVER_GROUP_CONFLICT: voiceover_group disagrees (script_params.voiceover_group="+itemGroup+", output.voiceover_group="+outputGroup+")")
 	}
 
 	return out
