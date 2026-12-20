@@ -41,8 +41,8 @@ func editorialPlan(clipCount int, clipUS int64, totalUS int64, epilogueUS int64)
 
 func TestValidateEditorialBudgetAcceptsUserRequestedLongform(t *testing.T) {
 	// 42 min total, 32 placements (reusing source IDs), 25:36 original audio,
-	// and an 8 min epilogue.
-	plan := editorialPlan(32, 48_000_000, 42*60_000_000, 8*60_000_000)
+	// and a 12 min epilogue.
+	plan := editorialPlan(32, 48_000_000, 42*60_000_000, 12*60_000_000)
 	metrics := MeasureEditorialBudget(plan)
 	if metrics.ClipPlacements != 32 {
 		t.Fatalf("placements = %d, want 32 even when source IDs repeat", metrics.ClipPlacements)
