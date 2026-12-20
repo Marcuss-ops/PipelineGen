@@ -2,6 +2,7 @@ package audio
 
 import (
 	"fmt"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"strings"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
@@ -27,6 +28,42 @@ type EditorialBudgetMetrics struct {
 	ClipPlacements      int
 	VoiceoverUS         int64
 	EpilogueVoiceoverUS int64
+}
+
+// EditorialBudgetError is a deterministic rejection of one compiled plan.
+// Code is stable for retry policy; Metrics and PlanSHA256 make the verdict
+// auditable without parsing provider text.
+type EditorialBudgetError struct {
+	FailureCode string
+	Metrics     EditorialBudgetMetrics
+	PlanSHA256  string
+	Minimum     int64
+	Maximum     int64
+}
+
+func (e *EditorialBudgetError) Error() string {
+	if e == nil {
+		return "editorial budget rejected"
+	}
+	switch e.FailureCode {
+	case "EDITORIAL_DURATION_OUT_OF_RANGE":
+		return fmt.Sprintf("EDITORIAL_DURATION_OUT_OF_RANGE measured %.1fs, want %.0f-%.0fs", float64(e.Metrics.TotalDurationUS)/1e6, float64(e.Minimum)/1e6, float64(e.Maximum)/1e6)
+	case "EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE":
+		return fmt.Sprintf("EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE measured original clip audio %.1fmin, want about 25-32min", float64(e.Metrics.OriginalClipAudioUS)/60e6)
+	case "EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN":
+		return fmt.Sprintf("EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN measured %d distinct clip placements, want at least %d", e.Metrics.ClipPlacements, EditorialMinPlacements)
+	case "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE":
+		return fmt.Sprintf("EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover %.1fmin, want 10-15min", float64(e.Metrics.EpilogueVoiceoverUS)/60e6)
+	default:
+		return "EDITORIAL_BUDGET_REJECTED"
+	}
+}
+
+func (e *EditorialBudgetError) Code() string {
+	if e == nil {
+		return "EDITORIAL_BUDGET_REJECTED"
+	}
+	return e.FailureCode
 }
 
 // MeasureEditorialBudget reads the compiled audio plan and returns the
@@ -81,23 +118,21 @@ func MeasureEditorialBudget(plan capabilityaudio.CompiledAudioPlan) EditorialBud
 // 10-15 minute final epilogue. Errors carry the measured numbers.
 func ValidateEditorialBudget(plan capabilityaudio.CompiledAudioPlan) error {
 	m := MeasureEditorialBudget(plan)
+	planDigest := strings.TrimSpace(plan.PlanSHA256)
+	if !digest.IsCanonicalSHA256(planDigest) {
+		planDigest = ""
+	}
 	if m.TotalDurationUS < EditorialMinDurationUS || m.TotalDurationUS > EditorialMaxDurationUS {
-		return fmt.Errorf("EDITORIAL_DURATION_OUT_OF_RANGE measured %.1fs, want %.0f-%.0fs",
-			float64(m.TotalDurationUS)/1e6,
-			float64(EditorialMinDurationUS)/1e6,
-			float64(EditorialMaxDurationUS)/1e6)
+		return &EditorialBudgetError{FailureCode: "EDITORIAL_DURATION_OUT_OF_RANGE", Metrics: m, PlanSHA256: planDigest, Minimum: EditorialMinDurationUS, Maximum: EditorialMaxDurationUS}
 	}
 	if m.OriginalClipAudioUS < EditorialMinClipAudioUS || m.OriginalClipAudioUS > EditorialMaxClipAudioUS {
-		return fmt.Errorf("EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE measured original clip audio %.1fmin, want about 25-32min",
-			float64(m.OriginalClipAudioUS)/60e6)
+		return &EditorialBudgetError{FailureCode: "EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE", Metrics: m, PlanSHA256: planDigest, Minimum: EditorialMinClipAudioUS, Maximum: EditorialMaxClipAudioUS}
 	}
 	if m.ClipPlacements < EditorialMinPlacements {
-		return fmt.Errorf("EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN measured %d distinct clip placements, want at least %d",
-			m.ClipPlacements, EditorialMinPlacements)
+		return &EditorialBudgetError{FailureCode: "EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN", Metrics: m, PlanSHA256: planDigest, Minimum: EditorialMinPlacements}
 	}
 	if m.EpilogueVoiceoverUS < EditorialMinEpilogueUS || m.EpilogueVoiceoverUS > EditorialMaxEpilogueUS {
-		return fmt.Errorf("EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover %.1fmin, want 10-15min",
-			float64(m.EpilogueVoiceoverUS)/60e6)
+		return &EditorialBudgetError{FailureCode: "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE", Metrics: m, PlanSHA256: planDigest, Minimum: EditorialMinEpilogueUS, Maximum: EditorialMaxEpilogueUS}
 	}
 	return nil
 }

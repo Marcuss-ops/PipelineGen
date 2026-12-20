@@ -94,6 +94,24 @@ func (r *Runner) sealFrameGateReceipt(ctx context.Context, input *LocalizedRende
 	return nil
 }
 
+// preflightLocalizedRenderWave seals every resolved placement before callers
+// dispatch any render goroutine. The per-enqueue check remains in place to
+// catch a certificate that changes after this wave gate, while this pass
+// prevents a late invalid placement from allowing earlier scenes to consume
+// render capacity.
+func (r *Runner) preflightLocalizedRenderWave(ctx context.Context, inputs []LocalizedRenderInput) ([]LocalizedRenderInput, error) {
+	sealed := append([]LocalizedRenderInput(nil), inputs...)
+	if r == nil || r.frameCertificateReader == nil {
+		return sealed, nil
+	}
+	for i := range sealed {
+		if err := r.sealFrameGateReceipt(ctx, &sealed[i]); err != nil {
+			return nil, fmt.Errorf("framegate gate2 wave: %w", err)
+		}
+	}
+	return sealed, nil
+}
+
 // enqueueLocalizedRenderDirect executes one render without coalescing.
 func (r *Runner) enqueueLocalizedRenderDirect(ctx context.Context, input LocalizedRenderInput) error {
 	if input.ResumeFrom != nil {

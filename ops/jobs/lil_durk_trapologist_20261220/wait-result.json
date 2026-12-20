@@ -1,0 +1,236 @@
+{
+ "status": "FAILED",
+ "elapsed_s": 1854.8,
+ "exit_code": 1,
+ "done": [
+  {
+   "name": "lil_durk-afQKtTm6yGc",
+   "job_id": "job_1797785544514936070_14629e66",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "lil_durk-kbEsGCbQGhM",
+   "job_id": "job_1797785548734985122_68b781ee",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  {
+   "name": "lil_durk-Szqm7V1Muwc",
+   "job_id": "job_1797785542475573242_bf389d6e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 19,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 19,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "lil_durk-nUsElRY2rYk",
+   "job_id": "job_1797785550765976728_ce789c47",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  {
+   "name": "lil_durk-b92PfcokiYI",
+   "job_id": "job_1797785546645199566_6967d08c",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "lil_durk-s9t4GPW1CFg",
+   "job_id": "job_1797785552795472965_a2ca1aa2",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "lil_durk-xZ1e-lF1ttg",
+   "job_id": "job_1797785554896039546_7e454da0",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 19,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 19,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "lil_durk-Szqm7V1Muwc": {
+   "name": "lil_durk-Szqm7V1Muwc",
+   "job_id": "job_1797785542475573242_bf389d6e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 19,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 19,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "lil_durk-afQKtTm6yGc": {
+   "name": "lil_durk-afQKtTm6yGc",
+   "job_id": "job_1797785544514936070_14629e66",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "lil_durk-b92PfcokiYI": {
+   "name": "lil_durk-b92PfcokiYI",
+   "job_id": "job_1797785546645199566_6967d08c",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "lil_durk-kbEsGCbQGhM": {
+   "name": "lil_durk-kbEsGCbQGhM",
+   "job_id": "job_1797785548734985122_68b781ee",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  "lil_durk-nUsElRY2rYk": {
+   "name": "lil_durk-nUsElRY2rYk",
+   "job_id": "job_1797785550765976728_ce789c47",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  "lil_durk-s9t4GPW1CFg": {
+   "name": "lil_durk-s9t4GPW1CFg",
+   "job_id": "job_1797785552795472965_a2ca1aa2",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "lil_durk-xZ1e-lF1ttg": {
+   "name": "lil_durk-xZ1e-lF1ttg",
+   "job_id": "job_1797785554896039546_7e454da0",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 19,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 19,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

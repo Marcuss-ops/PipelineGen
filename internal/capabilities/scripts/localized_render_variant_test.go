@@ -112,11 +112,14 @@ func TestPrepareLocalizedRenderInputDropsIncompatibleStagedResume(t *testing.T) 
 		RequiredExtradataSHA256: canonical,
 		MaxDurationMS:           2000,
 		ResumeFrom: &contract.LocalizedRenderResult{
+			SceneID: "scene-1", ClipID: "clip-1", Language: "es",
+			PlacementIndex: 0, SourceInUS: 0, SourceOutUS: 2_000_000,
 			ProfileID: kernelmedia.OverlayVideoOnlyProfileID, CopyEligible: true,
 			FirstFrameKeyframe: true, ClosedGOP: true, FrameCount: 48,
 			DurationMS: 2000, ExtradataSHA256: kernelmedia.NVENCVideoExtradataSHA256,
 		},
 	}
+	in.ResumeFrom.CheckpointFingerprint = localizedRenderCheckpointFingerprint(in)
 	r := &Runner{}
 	prepared, err := r.prepareLocalizedRenderInput(context.Background(), in, true)
 	if err != nil {
@@ -133,5 +136,15 @@ func TestPrepareLocalizedRenderInputDropsIncompatibleStagedResume(t *testing.T) 
 	}
 	if prepared.ResumeFrom == nil {
 		t.Fatal("a compatible staged resume was dropped")
+	}
+	stale := *in.ResumeFrom
+	stale.CheckpointFingerprint = strings.Repeat("f", 64)
+	in.ResumeFrom = &stale
+	prepared, err = r.prepareLocalizedRenderInput(context.Background(), in, true)
+	if err != nil {
+		t.Fatalf("prepare stale fingerprint: %v", err)
+	}
+	if prepared.ResumeFrom != nil {
+		t.Fatal("a staged render with a different fingerprint was reused")
 	}
 }

@@ -1,12 +1,29 @@
 package audio
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 )
+
+func TestValidateEditorialBudgetReturnsTypedPlanBoundError(t *testing.T) {
+	plan := editorialPlan(25, 60_000_000, EditorialMinDurationUS, 0)
+	plan.PlanSHA256 = strings.Repeat("a", 64)
+	err := ValidateEditorialBudget(plan)
+	var budgetErr *EditorialBudgetError
+	if !errors.As(err, &budgetErr) {
+		t.Fatalf("error = %T %v, want *EditorialBudgetError", err, err)
+	}
+	if budgetErr.Code() != "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE" || budgetErr.PlanSHA256 != plan.PlanSHA256 || budgetErr.Metrics.ClipPlacements != 25 {
+		t.Fatalf("typed editorial verdict = %+v", budgetErr)
+	}
+	if !strings.Contains(err.Error(), "measured final epilogue voiceover 0.0min") {
+		t.Fatalf("editorial error lost actionable measured text: %v", err)
+	}
+}
 
 func editorialPlan(clipCount int, clipUS int64, totalUS int64, epilogueUS int64) capabilityaudio.CompiledAudioPlan {
 	plan := capabilityaudio.CompiledAudioPlan{DurationUS: totalUS}

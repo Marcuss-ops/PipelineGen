@@ -1515,6 +1515,31 @@ func TestLocalizedRenderEnqueuer_SkipDrivePublicationRecoveryDoesNotUpload(t *te
 	}
 }
 
+func TestLocalizedRenderEnqueuer_RecoveryRejectsChangedBytesAtUploadBoundary(t *testing.T) {
+	l := &recordingLocalizer{}
+	a := newTestEnqueuerAdapter(l, &recordingTrackRepo{}, &recordingCueWriter{})
+	path := filepath.Join(t.TempDir(), "clip.mp4")
+	certified := []byte("certified render bytes")
+	if err := os.WriteFile(path, certified, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	sha := digest.SHA256Bytes(certified)
+	if err := os.WriteFile(path, []byte("mutated render bytes"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	in := testEnqueuerInput()
+	staged := scriptgeneration.LocalizedRenderResult{
+		SceneID: in.SceneID, Language: in.Language, ClipID: in.ClipID,
+		LocalPath: path, SHA256: sha, Status: string(localization.LocalizedClipRendered),
+	}
+	if err := a.UploadRendered(context.Background(), in, staged); err == nil || !strings.Contains(err.Error(), "sha256 mismatch") {
+		t.Fatalf("UploadRendered changed bytes error = %v, want checksum rejection", err)
+	}
+	if calls := l.uploadedFolderSnapshot(); len(calls) != 0 {
+		t.Fatalf("changed render bytes reached Drive: %v", calls)
+	}
+}
+
 // TestLocalizedRenderEnqueuer_SkipDrivePublicationCommitsObjectStoreLocation
 // pins the media-SSOT half: no Drive file exists, so the committed location is
 // the content address, never an empty google_drive row.

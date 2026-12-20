@@ -5,9 +5,11 @@ Argint 5, Villa Milano 5, Subway Attack 5).
 - Waits for any currently 'running' job (e.g. boosie-fredo-01-final-r2) to finish first.
 - Submits and polls remaining 'pending' payloads ONE AT A TIME via submit-and-poll.sh.
 - Persists live status, job_id, drive_link, and errors to queue_state.json.
-- Automatically retries transient errors once (stalled / 57P03 / timeout / ipc dial).
+- Reconciles retries through a stable idempotency key; ambiguous submissions are held.
 """
 import json
+import hashlib
+import fcntl
 import os
 import shutil
 import subprocess
@@ -20,9 +22,6 @@ ROOT = Path("/home/pierone/src/go-master/projects/Pyt/VeloxEditing")
 MANIFEST = ROOT / "refactored/ops/jobs/batch_20261219/queue_manifest.json"
 STATE = ROOT / "refactored/ops/jobs/batch_20261219/queue_state.json"
 SUBMIT_SCRIPT = ROOT / "refactored/scripts/submit-and-poll.sh"
-
-TRANSIENT_HINTS = ("stalled", "57p03", "recovery mode", "ipc dial", "no such file or directory", "provider_timeout", "connection refused")
-
 
 def now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -69,7 +68,13 @@ def wait_for_disk(min_free_gb: float = 18.0) -> None:
 
 
 def save_state(items: list) -> None:
-    STATE.write_text(json.dumps({"updated_at": now(), "items": items}, indent=2, ensure_ascii=False))
+    tmp = STATE.with_name(f"{STATE.name}.tmp.{os.getpid()}")
+    with tmp.open("w", encoding="utf-8") as f:
+        json.dump({"updated_at": now(), "items": items}, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, STATE)
 
 
 def load_items() -> list:
@@ -78,19 +83,46 @@ def load_items() -> list:
     return json.loads(MANIFEST.read_text())
 
 
-def run_submit_and_poll(payload_path: str, slug: str, attempt: int) -> tuple[int, dict]:
-    key = f"{slug}-v3-r{attempt}"
+def submission_identity(item: dict) -> tuple[str, str, str]:
+    """Bind project and key to one exact payload revision."""
+    payload_bytes = Path(item["payload"]).read_bytes()
+    payload = json.loads(payload_bytes)
+    projects = {str(row.get("project", "")).strip() for row in payload.get("items", []) if isinstance(row, dict)}
+    projects.discard("")
+    if len(projects) != 1:
+        raise ValueError(f"payload must contain exactly one project, found {sorted(projects)}")
+    payload_sha = hashlib.sha256(payload_bytes).hexdigest()
+    key = f"{item['slug']}-v3-{payload_sha[:24]}"
+    return next(iter(projects)), payload_sha, key
+
+
+def run_submit_and_poll(payload_path: str, slug: str) -> tuple[int, dict]:
+    project, payload_sha, key = submission_identity({"slug": slug, "payload": payload_path})
     log(f"SUBMIT {key} ({payload_path})")
+    manifest = STATE.parent / "manifests" / f"{slug}.json"
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    env["VELOX_MANIFEST"] = str(manifest)
     proc = subprocess.run(
-        [str(SUBMIT_SCRIPT), payload_path, key, key, "7200"],
+        [str(SUBMIT_SCRIPT), payload_path, project, key, "7200"],
         cwd=str(ROOT),
         capture_output=True,
         text=True,
+        env=env,
     )
-    out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    out = proc.stdout or ""
     info = {"exit_code": proc.returncode, "job_id": None, "status": "UNKNOWN", "drive_link": None, "error": None}
     for line in out.splitlines():
         ls = line.strip()
+        try:
+            row = json.loads(ls)
+        except json.JSONDecodeError:
+            row = None
+        if isinstance(row, dict):
+            for field in ("job_id", "status", "drive_link", "error"):
+                if row.get(field) is not None:
+                    info[field] = row[field]
+            continue
         if ls.startswith('"job_id":'):
             info["job_id"] = ls.split(":", 1)[1].strip().strip('",')
         elif ls.startswith('"status":'):
@@ -99,18 +131,29 @@ def run_submit_and_poll(payload_path: str, slug: str, attempt: int) -> tuple[int
             info["drive_link"] = ls.split(":", 1)[1].strip().strip('",')
         elif ls.startswith('"error":'):
             info["error"] = ls.split(":", 1)[1].strip().strip('",')[:300]
+    info.update({"project": project, "payload_sha256": payload_sha, "idempotency_key": key})
+    if proc.stderr and not info["error"]:
+        info["error"] = proc.stderr.strip()[-300:]
     if proc.returncode == 0 and info["status"] == "SUCCEEDED":
         return 0, info
     return proc.returncode or 1, info
 
 
 def main():
+    lock_path = STATE.with_suffix(STATE.suffix + ".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    lock = lock_path.open("a+")
+    fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
     items = load_items()
     tok = get_auth_token()
     log(f"Queue runner started with {len(items)} jobs.")
 
-    # Step 1: Finish any already-running job first
+    # Resume an active job only when its durable remote id is known. An
+    # id-less running row is ambiguous and must not be assigned a new key.
     for it in items:
+        if it.get("status") == "running" and not it.get("job_id"):
+            log(f"HOLD {it['slug']}: running without job_id; reconcile before retry")
+            continue
         if it.get("status") == "running" and it.get("job_id"):
             log(f"Waiting for running job {it['slug']} ({it['job_id']}) ...")
             d = poll_existing(it["job_id"], tok)
@@ -126,46 +169,41 @@ def main():
                 log(f"FAILED {it['slug']} -> {it['error']}")
             save_state(items)
 
-    # Step 2: Process pending queue sequentially
+    # Only explicit pending rows may create a first submission. Failed and
+    # cancelled rows require manual reconciliation; transient retries happen
+    # inside submit-and-poll with the same persisted idempotency key.
     for it in items:
-        if it.get("status") == "done":
-            continue
-        if it.get("status") == "failed" and it.get("retries", 0) >= 1:
+        if it.get("status") != "pending":
             continue
         wait_for_disk()
         slug = it["slug"]
         payload = it["payload"]
-        attempt = it.get("retries", 0) + 1
-        while attempt <= 2:
-            it["status"] = "running"
-            it["started_at"] = now()
-            it["retries"] = attempt
-            save_state(items)
-            rc, info = run_submit_and_poll(payload, slug, attempt)
-            it["job_id"] = info.get("job_id")
+        project, payload_sha, key = submission_identity(it)
+        it.update({"status": "running", "started_at": now(), "retries": 1,
+                   "project": project, "payload_sha256": payload_sha,
+                   "idempotency_key": key})
+        save_state(items)
+        rc, info = run_submit_and_poll(payload, slug)
+        it["job_id"] = info.get("job_id")
+        if rc == 0 and info.get("status") == "SUCCEEDED":
+            it["status"] = "done"
+            it["drive_link"] = info.get("drive_link")
+            it["error"] = None
             it["finished_at"] = now()
-            if rc == 0 and info.get("status") == "SUCCEEDED":
-                it["status"] = "done"
-                it["drive_link"] = info.get("drive_link")
-                it["error"] = None
-                save_state(items)
-                log(f"DONE {slug} -> {it.get('drive_link')}")
-                break
-            err = (info.get("error") or "").lower()
-            it["error"] = info.get("error") or f"exit={rc} status={info.get('status')}"
-            it["status"] = "failed"
             save_state(items)
-            log(f"FAILED {slug} (attempt {attempt}): {it['error']}")
-            if attempt < 2 and any(h in err for h in TRANSIENT_HINTS):
-                log(f"  transient error detected — retrying {slug} in 30s")
-                time.sleep(30)
-                attempt += 1
-                continue
-            break
+            log(f"DONE {slug} -> {it.get('drive_link')}")
+            continue
+        it["error"] = info.get("error") or f"exit={rc} status={info.get('status')}"
+        # Keep the known job attached for polling. If the response was lost,
+        # make the ambiguity explicit; only same-key reconciliation may resume.
+        it["status"] = "running" if it.get("job_id") else "uncertain"
+        save_state(items)
+        log(f"HOLD {slug}: {it['error']} (key={key}, job_id={it.get('job_id') or 'unknown'})")
 
     done = sum(1 for x in items if x.get("status") == "done")
     failed = sum(1 for x in items if x.get("status") == "failed")
     log(f"QUEUE FINISHED: {done} done, {failed} failed, {len(items)} total.")
+    lock.close()
 
 
 if __name__ == "__main__":

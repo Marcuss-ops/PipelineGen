@@ -88,5 +88,41 @@
   "requested_language": "en",
   "cached": false,
   "attempts": 1
+ },
+ {
+  "group": "lil_durk",
+  "url": "https://www.youtube.com/watch?v=b92PfcokiYI",
+  "title": "LIL Durk Realest Interview Ever. Last Interview on Off The Record w/ Akademiks.",
+  "video_id": "b92PfcokiYI",
+  "ok": true,
+  "language": "en",
+  "source_language": "en",
+  "source_type": "auto_caption",
+  "provenance": "auto_original",
+  "is_original": true,
+  "translated": false,
+  "provider": "yt-dlp:auto-fallback",
+  "cues": 4983,
+  "requested_language": "en",
+  "cached": false,
+  "attempts": 1
+ },
+ {
+  "group": "lil_durk",
+  "url": "https://www.youtube.com/watch?v=Szqm7V1Muwc",
+  "title": "THE DOWNLOAD: JUSTIN LABOY + YE",
+  "video_id": "Szqm7V1Muwc",
+  "ok": true,
+  "language": "en",
+  "source_language": "en",
+  "source_type": "auto_caption",
+  "provenance": "auto_original",
+  "is_original": true,
+  "translated": false,
+  "provider": "yt-dlp:auto-fallback",
+  "cues": 615,
+  "requested_language": "en",
+  "cached": false,
+  "attempts": 1
  }
 ]

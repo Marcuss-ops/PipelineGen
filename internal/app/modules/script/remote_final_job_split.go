@@ -10,6 +10,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"log"
 	"strings"
 	"time"
 
@@ -85,7 +87,7 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 	if workerID != "" {
 		handoff.Prepare.PlacementPinWorkerID = workerID
 	}
-	envelope, err := scriptgen.BuildFinalJobSplitEnvelopeV1(runID, handoff, handoff.Finalize)
+	envelope, err := scriptgen.BuildFinalJobSplitEnvelopeV1(runID, handoff, handoff.Finalize, plan)
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, splitPrepareNotSent(err)
 	}
@@ -98,11 +100,11 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 	if err := attachFinalJobDeliveryPlan(&envelope.Prepare, req, result, finalJobDriveDeliveryRequested(req), publishingTargets); err != nil {
 		return scriptgen.RemoteFinalJobResult{}, err
 	}
-	pre, baseFinalize, err := envelope.MasterPayloads()
+	pre, err := envelope.MasterPreparePayload()
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{}, splitPrepareNotSent(fmt.Errorf("serialize split final-job envelope: %w", err))
 	}
-	keepFinalJobEnvelopes(runID, pre, baseFinalize)
+	keepFinalJobEnvelope(runID, "prepare", pre)
 
 	prepareStarted := time.Now()
 	prepared, err := a.client.PrepareJob(ctx, pre)
@@ -134,12 +136,13 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 		}
 		return receipt, err
 	}
-	a.storeFinalJobSplitHandoff(prepared.JobID, handoff)
 	status := "PREPARED"
 	if remoteJobInFlight(prepared.Status) {
 		// An idempotent replay of a job that a previous attempt already
 		// finalized returns RUNNING: the next step is ATTACH, not FINALIZE.
 		status = prepared.Status
+	} else {
+		a.storeFinalJobSplitHandoff(prepared.JobID, handoff)
 	}
 	attempt := 1
 	if result != nil && result.RemoteFinalJob != nil && result.RemoteFinalJob.Attempt > 0 {
@@ -179,16 +182,20 @@ func (a *RemoteFinalJobAdapter) FinalizeFinalJobSource(ctx context.Context, jobI
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{JobID: id, Status: "PREPARED", ReportOwner: scriptgen.FinalJobReportOwner, Split: true}, err
 	}
-	payloadBuiltAt := time.Now()
-	envelope, err := scriptgen.BuildFinalJobSplitEnvelopeV1(runID, handoff, finalize)
+	plan, err := finalJobSplitPlan(handoff)
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{JobID: id, Status: "PREPARED", ReportOwner: scriptgen.FinalJobReportOwner, Split: true}, err
 	}
-	prepareMap, finalizeMap, err := envelope.MasterPayloads()
+	payloadBuiltAt := time.Now()
+	envelope, err := scriptgen.BuildFinalJobSplitEnvelopeV1(runID, handoff, finalize, plan)
+	if err != nil {
+		return scriptgen.RemoteFinalJobResult{JobID: id, Status: "PREPARED", ReportOwner: scriptgen.FinalJobReportOwner, Split: true}, err
+	}
+	finalizeMap, err := envelope.MasterFinalizePayload()
 	if err != nil {
 		return scriptgen.RemoteFinalJobResult{JobID: id, Status: "PREPARED", ReportOwner: scriptgen.FinalJobReportOwner, Split: true}, fmt.Errorf("serialize split FINALIZE: %w", err)
 	}
-	keepFinalJobEnvelopes(runID, prepareMap, finalizeMap)
+	keepFinalJobEnvelope(runID, "finalize", finalizeMap)
 	finalizeStarted := time.Now()
 	err = a.client.Finalize(ctx, id, finalizeMap)
 	timing := &scriptgen.RemoteFinalJobTiming{
@@ -203,6 +210,7 @@ func (a *RemoteFinalJobAdapter) FinalizeFinalJobSource(ctx context.Context, jobI
 		}
 		return receipt, err
 	}
+	a.releaseFinalJobSplitHandoff(id)
 	return scriptgen.RemoteFinalJobResult{JobID: id, Status: "RUNNING", ReportOwner: scriptgen.FinalJobReportOwner, Split: true, Timing: timing}, nil
 }
 
@@ -222,8 +230,13 @@ func finalJobSplitPlan(handoff scriptgen.FinalJobSourceHandoff) (scriptgen.Final
 		return scriptgen.FinalJobCompiledPlanV2{}, fmt.Errorf("split final-job PREPARE has no compiled plan")
 	}
 	var plan scriptgen.FinalJobCompiledPlanV2
-	if err := json.Unmarshal([]byte(handoff.Prepare.CompiledRenderPlanJSON), &plan); err != nil {
+	decoder := json.NewDecoder(strings.NewReader(handoff.Prepare.CompiledRenderPlanJSON))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&plan); err != nil {
 		return scriptgen.FinalJobCompiledPlanV2{}, fmt.Errorf("decode split final-job compiled plan: %w", err)
+	}
+	if err := decoder.Decode(new(any)); err != io.EOF {
+		return scriptgen.FinalJobCompiledPlanV2{}, fmt.Errorf("decode split final-job compiled plan: trailing JSON data")
 	}
 	return plan, nil
 }
@@ -233,11 +246,35 @@ func (a *RemoteFinalJobAdapter) storeFinalJobSplitHandoff(jobID string, handoff 
 	if a == nil || id == "" {
 		return
 	}
+	encoded, err := json.Marshal(handoff)
+	if err != nil || len(encoded) > 32<<20 {
+		return
+	}
 	a.splitMu.Lock()
 	if a.splitHandoffs == nil {
 		a.splitHandoffs = make(map[string]finalJobSplitCache)
 	}
-	a.splitHandoffs[id] = finalJobSplitCache{handoff: handoff}
+	if previous, ok := a.splitHandoffs[id]; ok {
+		a.splitCacheBytes -= previous.bytes
+	}
+	a.splitHandoffs[id] = finalJobSplitCache{handoff: handoff, bytes: int64(len(encoded)), created: time.Now()}
+	a.splitCacheBytes += int64(len(encoded))
+	for len(a.splitHandoffs) > 32 || a.splitCacheBytes > 128<<20 {
+		oldestID := ""
+		var oldest time.Time
+		for candidateID, candidate := range a.splitHandoffs {
+			if oldestID == "" || candidate.created.Before(oldest) {
+				oldestID, oldest = candidateID, candidate.created
+			}
+		}
+		if oldestID == "" {
+			break
+		}
+		a.splitCacheBytes -= a.splitHandoffs[oldestID].bytes
+		delete(a.splitHandoffs, oldestID)
+		a.splitCacheEvictions++
+	}
+	a.logSplitHandoffCacheStatsLocked("store")
 	a.splitMu.Unlock()
 }
 
@@ -246,7 +283,42 @@ func (a *RemoteFinalJobAdapter) finalJobSplitHandoff(jobID string) (scriptgen.Fi
 		return scriptgen.FinalJobSourceHandoff{}, false
 	}
 	a.splitMu.Lock()
-	defer a.splitMu.Unlock()
-	entry, ok := a.splitHandoffs[strings.TrimSpace(jobID)]
+	id := strings.TrimSpace(jobID)
+	entry, ok := a.splitHandoffs[id]
+	if ok && time.Since(entry.created) > 2*time.Hour {
+		a.splitCacheBytes -= entry.bytes
+		delete(a.splitHandoffs, id)
+		ok = false
+	}
+	if ok {
+		a.splitCacheHits++
+	} else {
+		a.splitCacheMisses++
+	}
+	a.logSplitHandoffCacheStatsLocked("lookup")
+	a.splitMu.Unlock()
 	return entry.handoff, ok
+}
+
+func (a *RemoteFinalJobAdapter) releaseFinalJobSplitHandoff(jobID string) {
+	if a == nil {
+		return
+	}
+	a.splitMu.Lock()
+	defer a.splitMu.Unlock()
+	id := strings.TrimSpace(jobID)
+	if entry, ok := a.splitHandoffs[id]; ok {
+		a.splitCacheBytes -= entry.bytes
+		delete(a.splitHandoffs, id)
+		a.splitCacheReleases++
+	}
+	a.logSplitHandoffCacheStatsLocked("release")
+}
+
+// logSplitHandoffCacheStatsLocked reports bounded, low-cardinality cache
+// health without attaching job identifiers to a metric-like log line.
+func (a *RemoteFinalJobAdapter) logSplitHandoffCacheStatsLocked(action string) {
+	log.Printf("final_job split handoff cache action=%s entries=%d bytes=%d hits=%d misses=%d evictions=%d releases=%d",
+		action, len(a.splitHandoffs), a.splitCacheBytes, a.splitCacheHits,
+		a.splitCacheMisses, a.splitCacheEvictions, a.splitCacheReleases)
 }

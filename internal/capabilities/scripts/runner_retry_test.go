@@ -18,9 +18,19 @@ import (
 	"testing"
 	"time"
 
+	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func TestDeriveErrorCodeEditorialTypedVerdictPrecedesVoiceoverHeuristic(t *testing.T) {
+	err := errors.Join(errors.New("voiceover provider wording"), &scriptaudio.EditorialBudgetError{
+		FailureCode: "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE",
+	})
+	if got := deriveErrorCode(err, StageCompilingAudio); got != "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE" {
+		t.Fatalf("deriveErrorCode = %q, want typed editorial code", got)
+	}
+}
 
 // TestRunner_TextGeneratorFails_RetryResumesFromCheckpoint covers
 // Verdetto scenario 2: TextGenerator returns an error on the

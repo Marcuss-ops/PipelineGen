@@ -10,6 +10,7 @@ package script
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -105,6 +106,35 @@ func TestImageEffectPreflightUsesLiveRendererCapabilities(t *testing.T) {
 	ready := splitTestAdapter(t, want)
 	if err := ready.CheckFinalJobCapabilities(context.Background(), request); err != nil {
 		t.Fatalf("supported image effect stack failed preflight: %v", err)
+	}
+}
+
+func TestFinalJobSplitHandoffCacheIsBoundedAndReleasable(t *testing.T) {
+	a := &RemoteFinalJobAdapter{}
+	for i := 0; i < 40; i++ {
+		a.storeFinalJobSplitHandoff(fmt.Sprintf("job-%02d", i), scriptgen.FinalJobSourceHandoff{})
+	}
+	a.splitMu.Lock()
+	entries, bytes, evictions := len(a.splitHandoffs), a.splitCacheBytes, a.splitCacheEvictions
+	a.splitMu.Unlock()
+	if entries > 32 || bytes > 128<<20 {
+		t.Fatalf("split handoff cache exceeded bounds: entries=%d bytes=%d", entries, bytes)
+	}
+	if evictions == 0 {
+		t.Fatal("bounded cache did not record its eviction count")
+	}
+	if _, ok := a.finalJobSplitHandoff("job-39"); !ok {
+		t.Fatal("newest split handoff was evicted")
+	}
+	a.releaseFinalJobSplitHandoff("job-39")
+	if _, ok := a.finalJobSplitHandoff("job-39"); ok {
+		t.Fatal("terminal split handoff was not released")
+	}
+	a.splitMu.Lock()
+	hits, misses, releases := a.splitCacheHits, a.splitCacheMisses, a.splitCacheReleases
+	a.splitMu.Unlock()
+	if hits == 0 || misses == 0 || releases != 1 {
+		t.Fatalf("cache counters hits=%d misses=%d releases=%d", hits, misses, releases)
 	}
 }
 

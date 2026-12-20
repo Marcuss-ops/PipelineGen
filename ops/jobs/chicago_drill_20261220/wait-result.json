@@ -1,0 +1,368 @@
+{
+ "status": "FAILED",
+ "elapsed_s": 3330.4,
+ "exit_code": 1,
+ "done": [
+  {
+   "name": "chicago_drill-1FbBN3BxjbM",
+   "job_id": "job_1797785557264664825_706fe4c6",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 1,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 1,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "chicago_drill-GeOKbVX2fEE",
+   "job_id": "job_1797785563345250717_167474b8",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  {
+   "name": "chicago_drill-3Um69_DEaac",
+   "job_id": "job_1797785559297105051_1ac81156",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "chicago_drill-D7RSWws77_Y",
+   "job_id": "job_1797785561314504232_ebfa8e23",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 4,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 4,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "chicago_drill-cYtySy5vY6g",
+   "job_id": "job_1797785571520143841_c467cb55",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  {
+   "name": "chicago_drill-kiarrGdZPZ0",
+   "job_id": "job_1797785573536012310_c3054183",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "chicago_drill-lwg82pJbvw0",
+   "job_id": "job_1797785575550146188_ba19c9e5",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  {
+   "name": "chicago_drill-TN8FUl2pXXI",
+   "job_id": "job_1797785565372367945_f65de4d8",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "chicago_drill-_AgeQY4lN9c",
+   "job_id": "job_1797785569500283237_e8ca1e14",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "chicago_drill-ydz-LhEGMJI",
+   "job_id": "job_1797785577568283652_d55d06fa",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "chicago_drill-VW1ENt8HNtE",
+   "job_id": "job_1797785567411137215_b78b043e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "chicago_drill-1FbBN3BxjbM": {
+   "name": "chicago_drill-1FbBN3BxjbM",
+   "job_id": "job_1797785557264664825_706fe4c6",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 1,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 1,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "chicago_drill-3Um69_DEaac": {
+   "name": "chicago_drill-3Um69_DEaac",
+   "job_id": "job_1797785559297105051_1ac81156",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "chicago_drill-D7RSWws77_Y": {
+   "name": "chicago_drill-D7RSWws77_Y",
+   "job_id": "job_1797785561314504232_ebfa8e23",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 4,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 4,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "chicago_drill-GeOKbVX2fEE": {
+   "name": "chicago_drill-GeOKbVX2fEE",
+   "job_id": "job_1797785563345250717_167474b8",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  "chicago_drill-TN8FUl2pXXI": {
+   "name": "chicago_drill-TN8FUl2pXXI",
+   "job_id": "job_1797785565372367945_f65de4d8",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "chicago_drill-VW1ENt8HNtE": {
+   "name": "chicago_drill-VW1ENt8HNtE",
+   "job_id": "job_1797785567411137215_b78b043e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "chicago_drill-_AgeQY4lN9c": {
+   "name": "chicago_drill-_AgeQY4lN9c",
+   "job_id": "job_1797785569500283237_e8ca1e14",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "chicago_drill-cYtySy5vY6g": {
+   "name": "chicago_drill-cYtySy5vY6g",
+   "job_id": "job_1797785571520143841_c467cb55",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  "chicago_drill-kiarrGdZPZ0": {
+   "name": "chicago_drill-kiarrGdZPZ0",
+   "job_id": "job_1797785573536012310_c3054183",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 2,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "chicago_drill-lwg82pJbvw0": {
+   "name": "chicago_drill-lwg82pJbvw0",
+   "job_id": "job_1797785575550146188_ba19c9e5",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  "chicago_drill-ydz-LhEGMJI": {
+   "name": "chicago_drill-ydz-LhEGMJI",
+   "job_id": "job_1797785577568283652_d55d06fa",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 31,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

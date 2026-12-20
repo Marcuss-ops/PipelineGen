@@ -66,9 +66,19 @@ func (r *Runner) prepareLocalizedRenderInput(ctx context.Context, in LocalizedRe
 	}
 
 	// A staged envelope result is the legacy recovery path and stays
-	// authoritative. It still receives the fingerprint so the writer records
-	// a v2 row after the upload.
+	// authoritative only when its saved input fingerprint still matches. The
+	// accepted result keeps the fingerprint so the writer records a current row
+	// after the upload.
 	if in.ResumeFrom != nil {
+		if !localizedRenderResumeWindowMatches(in, *in.ResumeFrom) {
+			in.ResumeFrom = nil
+			return in, nil
+		}
+		if strings.TrimSpace(in.ResumeFrom.CheckpointFingerprint) == "" ||
+			!strings.EqualFold(strings.TrimSpace(in.ResumeFrom.CheckpointFingerprint), fingerprint) {
+			in.ResumeFrom = nil
+			return in, nil
+		}
 		if reason := localizedRenderResumeVariantMiss(in, *in.ResumeFrom); reason != "" {
 			if r != nil && r.log != nil {
 				r.log.Warn("localized render staged result does not certify the required byte variant; regenerating this variant",
@@ -104,6 +114,13 @@ func (r *Runner) prepareLocalizedRenderInput(ctx context.Context, in LocalizedRe
 	return in, nil
 }
 
+func localizedRenderResumeWindowMatches(in LocalizedRenderInput, rendered contract.LocalizedRenderResult) bool {
+	startMS, endMS := localizedRenderEffectiveWindow(in)
+	return rendered.SceneID == in.SceneID && rendered.ClipID == in.ClipID &&
+		rendered.Language == in.Language && rendered.PlacementIndex == in.PlacementIndex &&
+		rendered.SourceInUS == startMS*1000 && rendered.SourceOutUS == endMS*1000
+}
+
 // localizedRenderSkipsDrive reports whether a localized render is consumed
 // only through the object store. A final job whose assets travel through
 // OBJECTSTORE_PUBLIC_URL never reads a Drive identity for its clips, so both
@@ -133,7 +150,8 @@ func attachLocalizedRenderCheckpointFingerprint(in LocalizedRenderInput, fingerp
 // missing artifact) invalidates the row; an unjudgeable artifact (verifier
 // error or not wired) returns nil WITHOUT deleting the row.
 func (r *Runner) loadLocalizedRenderCheckpoint(ctx context.Context, in LocalizedRenderInput, fingerprint string) (*contract.LocalizedRenderResult, error) {
-	key, err := ArtifactCheckpointKey(in.SceneID, in.ClipID, string(in.Language))
+	startMS, endMS := localizedRenderEffectiveWindow(in)
+	key, err := localizedRenderArtifactCheckpointKey(in.SceneID, in.ClipID, string(in.Language), in.PlacementIndex, startMS, endMS)
 	if err != nil {
 		return nil, fmt.Errorf("localized render resume: artifact checkpoint key: %w", err)
 	}
@@ -163,7 +181,7 @@ func (r *Runner) loadLocalizedRenderCheckpoint(ctx context.Context, in Localized
 		r.invalidateLocalizedRenderCheckpoint(ctx, in.RunID, key, "payload is not a localized render result")
 		return nil, nil
 	}
-	if payload.SceneID != in.SceneID || payload.ClipID != in.ClipID || payload.Language != in.Language {
+	if !localizedRenderResumeWindowMatches(in, payload) {
 		r.invalidateLocalizedRenderCheckpoint(ctx, in.RunID, key, "artifact identity does not match the requested unit")
 		return nil, nil
 	}
@@ -178,8 +196,8 @@ func (r *Runner) loadLocalizedRenderCheckpoint(ctx context.Context, in Localized
 
 	switch strings.ToUpper(strings.TrimSpace(payload.Status)) {
 	case "RENDERED":
-		if !localizedRenderStagedBytesStillMatch(payload) {
-			r.invalidateLocalizedRenderCheckpoint(ctx, in.RunID, key, "staged artifact bytes are missing or changed")
+		if !localizedRenderStagedFileAvailable(payload) {
+			r.invalidateLocalizedRenderCheckpoint(ctx, in.RunID, key, "staged artifact file is missing or empty")
 			return nil, nil
 		}
 	case "UPLOADED":
@@ -217,7 +235,10 @@ func (r *Runner) loadLocalizedRenderCheckpoint(ctx context.Context, in Localized
 	return &payload, nil
 }
 
-func localizedRenderStagedBytesStillMatch(rendered contract.LocalizedRenderResult) bool {
+// The recovery uploader owns the full digest check immediately before upload.
+// This checkpoint gate checks only file metadata so a resume does not read the
+// entire MP4 twice; the publisher still rejects bytes that differ from SHA256.
+func localizedRenderStagedFileAvailable(rendered contract.LocalizedRenderResult) bool {
 	path := strings.TrimSpace(rendered.LocalPath)
 	if path == "" {
 		return false
@@ -226,11 +247,7 @@ func localizedRenderStagedBytesStillMatch(rendered contract.LocalizedRenderResul
 	if err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
 		return false
 	}
-	sum, _, err := digest.SHA256File(path)
-	if err != nil {
-		return false
-	}
-	return strings.EqualFold(sum, rendered.SHA256)
+	return true
 }
 
 func (r *Runner) invalidateLocalizedRenderCheckpoint(ctx context.Context, runID, key, reason string) {

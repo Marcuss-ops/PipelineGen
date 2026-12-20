@@ -202,6 +202,12 @@ func (r *Runner) assembleSceneTextResult(ctx context.Context, runID string, req 
 		r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
 		return nil, false
 	}
+	if editorialErr := validateGeneratedEpilogueWordBudget(req, scenes); editorialErr != nil {
+		cause := fmt.Errorf("generated epilogue budget: %w", hb.annotate(editorialErr))
+		r.failExecutionStepBestEffort(ctx, exec, scriptStep, cause)
+		r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
+		return nil, false
+	}
 	if bindErr := applyDurableStockBindings(req, scenes); bindErr != nil {
 		cause := fmt.Errorf("durable stock binding failed: %w", hb.annotate(bindErr))
 		r.failExecutionStepBestEffort(ctx, exec, scriptStep, cause)

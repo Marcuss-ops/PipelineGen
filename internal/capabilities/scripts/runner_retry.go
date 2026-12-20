@@ -82,6 +82,10 @@ func deriveErrorCode(err error, stage Stage) string {
 	if errors.Is(err, scriptpkg.ErrWordBudgetExceeded) {
 		return "WORD_BUDGET_FAILED"
 	}
+	var editorial interface{ Code() string }
+	if errors.As(err, &editorial) && strings.HasPrefix(editorial.Code(), "EDITORIAL_") {
+		return editorial.Code()
+	}
 	// A total image-provider outage is a preflight verdict, distinct from the
 	// terminal certification failure. The stable code lets a retry bot wait
 	// for the cooldown instead of treating the run as unrenderable content.

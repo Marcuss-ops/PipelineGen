@@ -1,0 +1,28 @@
+{
+ "reason": "short o longform: copertura parziale dichiarata (short <60s o intervista lunga)",
+ "date": "2026-12-20",
+ "video_id": "1FbBN3BxjbM",
+ "batch": "chicago_drill-1FbBN3BxjbM",
+ "report": {
+  "video_id": "1FbBN3BxjbM",
+  "duration_s": 25.6,
+  "clips": 1,
+  "hooks": 0,
+  "micros": 0,
+  "min_clips": 4,
+  "min_hooks": 1,
+  "min_micro": 1,
+  "bucket_min": null,
+  "buckets_covered": 0,
+  "min_buckets": 0,
+  "max_gap_min": 0.2,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "clips 1 < 4",
+   "hooks 0 < 1",
+   "micro 0 < 1"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

@@ -87,6 +87,21 @@ func TestRunnerGate2RefusesMissingOrInvalidCertificateBeforeEnqueue(t *testing.T
 	}
 }
 
+func TestRunnerGate2WaveRejectsLateInvalidPlacementBeforeReturningAnyRenderInputs(t *testing.T) {
+	runner, _, _, _, _, _ := newTestRunner()
+	runner.SetFrameCertificateReader(testFrameCertificateReader{found: true, cert: framegate.MediaCertificate{
+		AssetID: "clip-frame", SHA256: strings.Repeat("a", 64), FPS: framegate.FPS{Num: 24, Den: 1}, FrameCount: 240, DurationMS: 10_000,
+	}})
+	inputs := []LocalizedRenderInput{
+		{RunID: "run-framegate", SceneID: "scene-1", ClipID: "clip-frame", ClipAssetID: "clip-frame", SourceInMS: 0, SourceOutMS: 5_000},
+		{RunID: "run-framegate", SceneID: "scene-2", ClipID: "clip-frame", ClipAssetID: "clip-frame", SourceInMS: 9_000, SourceOutMS: 11_000},
+	}
+	sealed, err := runner.preflightLocalizedRenderWave(context.Background(), inputs)
+	require.Error(t, err)
+	require.Nil(t, sealed, "the caller must not dispatch a partial wave")
+	require.Nil(t, inputs[0].FrameGateReceipt, "input snapshots are not partially mutated")
+}
+
 // recordingLocalizedRenderEnqueuer records every enqueued localized render in
 // submission order. err makes EnqueueLocalizedRender fail closed. When
 // producedVideo is non-nil, the enqueuer simulates a successful fan-out by

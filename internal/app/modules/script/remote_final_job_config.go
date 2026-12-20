@@ -364,8 +364,10 @@ type RemoteFinalJobAdapter struct {
 	// (which overlaps the overlay render) and the late FINALIZE (which carries
 	// the overlay projection). It is keyed by Master job id, so a resumed
 	// process can rebuild deterministically instead of trusting process state.
-	splitMu       sync.Mutex
-	splitHandoffs map[string]finalJobSplitCache
+	splitMu                                                                   sync.Mutex
+	splitHandoffs                                                             map[string]finalJobSplitCache
+	splitCacheBytes                                                           int64
+	splitCacheHits, splitCacheMisses, splitCacheEvictions, splitCacheReleases int64
 }
 
 // finalJobSplitCache is process-local: it makes the common path avoid a second
@@ -373,6 +375,8 @@ type RemoteFinalJobAdapter struct {
 // authority; a cache miss rebuilds the same deterministic base handoff.
 type finalJobSplitCache struct {
 	handoff scriptgen.FinalJobSourceHandoff
+	bytes   int64
+	created time.Time
 }
 
 type finalJobMediaPreflighter interface {

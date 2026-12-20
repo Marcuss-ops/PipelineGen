@@ -1,0 +1,58 @@
+{
+  "group": "chicago_drill",
+  "video_url": "https://www.youtube.com/watch?v=1FbBN3BxjbM",
+  "title": "Vlad Warned Q50 to Leave Chicago… Then Brought Up FBG Duck",
+  "channel": "Reality Check central news",
+  "celebrity": "Chicago Drill",
+  "editorial_topics": [
+    "Chicago drill",
+    "FBG Duck",
+    "King Von",
+    "BloodHound Q50",
+    "Tay Savage",
+    "Rico Recklezz",
+    "THF Bayzoo",
+    "O'Block"
+  ],
+  "speakers": [
+    "FBG Duck",
+    "LaSheena Weekly",
+    "Tay Savage",
+    "Rico Recklezz",
+    "Lil Scoom89",
+    "800 TJ",
+    "THF Bayzoo",
+    "BloodHound Q50",
+    "TK Kirkland"
+  ],
+  "mentioned_people": [
+    "FBG Duck",
+    "LaSheena Weekly",
+    "Tay Savage",
+    "Rico Recklezz",
+    "Lil Scoom89",
+    "800 TJ",
+    "THF Bayzoo",
+    "BloodHound Q50",
+    "TK Kirkland"
+  ],
+  "folder_id": "1HdFn0qghebKVLmnhY9rTwo_RIwLexNod",
+  "subfolder_name": "20261220-clips-1FbBN3BxjbM",
+  "max_clip": 14,
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:10",
+      "end": "00:23",
+      "topic": "know, your brother's just got killed, you've gotten stabbed.\" And",
+      "vector_description": "brother's killed you've gotten stabbed he's i'm good move i've interviewed point people rappers died violently vlad warned",
+      "summary": "know, your brother's just got killed, you've gotten stabbed.\" And he's like, \"No, I'm good. I'm good. I know how to move.\" I've interviewed at this point 21 people, 21 rappers who have all died violently. Vlad warned...",
+      "speakers": [
+        "FBG Duck",
+        "LaSheena Weekly"
+      ]
+    }
+  ],
+  "hooks": [],
+  "micro": []
+}

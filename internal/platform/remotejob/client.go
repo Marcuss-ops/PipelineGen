@@ -8,7 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"log"
 	"net"
 	"net/http"
 	"net/url"
@@ -278,7 +277,6 @@ func (c *Client) ready() error {
 
 const (
 	capabilityCacheTTL      = 60 * time.Second
-	capabilityStaleMaxAge   = 5 * time.Minute
 	capabilityProbeTimeout  = 4 * time.Second
 	capabilityProbeAttempts = 3
 )
@@ -320,11 +318,9 @@ func (c *Client) CheckCapabilities(ctx context.Context, required ...string) erro
 	return nil
 }
 
-// readCapabilityInventory returns the cached capability inventory, refreshing
-// it through singleflight when the 60s TTL expired. A transient transport
-// fault reuses the stale inventory (up to 5 minutes old); a persistent one
-// returns CapabilityProbeUnavailableError (retryable), never a deterministic
-// capability-missing verdict.
+// readCapabilityInventory returns a fresh cached capability inventory or
+// refreshes it through singleflight. An expired inventory is never used to
+// pass or fail the capability gate: probe failures remain retryable errors.
 func (c *Client) readCapabilityInventory(ctx context.Context) (Capabilities, error) {
 	c.capMu.Lock()
 	if c.capCache != nil && time.Since(c.capCachedAt) < capabilityCacheTTL {
@@ -341,16 +337,10 @@ func (c *Client) readCapabilityInventory(ctx context.Context) (Capabilities, err
 			c.capMu.Unlock()
 			return cached, nil
 		}
-		stale := c.capCache
-		staleAt := c.capCachedAt
 		c.capMu.Unlock()
 
 		response, fetchErr := c.fetchCapabilityInventory(ctx)
 		if fetchErr != nil {
-			if stale != nil && time.Since(staleAt) < capabilityStaleMaxAge {
-				log.Printf("WARN remotejob: using stale capability inventory (%s old): %v", time.Since(staleAt).Round(time.Second), fetchErr)
-				return *stale, nil
-			}
 			return Capabilities{}, fetchErr
 		}
 		c.capMu.Lock()
@@ -382,7 +372,7 @@ func (c *Client) fetchCapabilityInventory(ctx context.Context) (Capabilities, er
 			case <-timer.C:
 			}
 		}
-		probeCtx, cancel := context.WithTimeout(context.Background(), capabilityProbeTimeout)
+		probeCtx, cancel := context.WithTimeout(ctx, capabilityProbeTimeout)
 		req, reqErr := http.NewRequestWithContext(probeCtx, http.MethodGet, c.BaseURL+"/api/v1/jobs/capabilities", nil)
 		if reqErr != nil {
 			cancel()

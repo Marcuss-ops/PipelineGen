@@ -1,0 +1,149 @@
+{
+ "url": "https://www.youtube.com/watch?v=lwg82pJbvw0",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1HdFn0qghebKVLmnhY9rTwo_RIwLexNod",
+  "subfolder_name": "20261220-clips-lwg82pJbvw0",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:02",
+   "end": "00:14",
+   "name": "Rico reckas tried to warn Blood Hound Lil Jeff about what happens to",
+   "category": "interview",
+   "source_title": "Rico Recklezz Tried To Warn BH Lil Jeff💔 #bloodhoundliljeff #chiraq",
+   "source_channel": "V2 Centrall",
+   "summary": "Rico reckas tried to warn Blood Hound Lil Jeff about what happens to artists when they get big in Chicago he was going to really like get big and I told him like the song they made in studio that night when he was...",
+   "topics": [
+    "Rico reckas tried to warn Blood Hound Lil Jeff about what happens to",
+    "rico",
+    "reckas",
+    "tried",
+    "warn",
+    "blood",
+    "hound",
+    "lil",
+    "jeff",
+    "happens",
+    "artists",
+    "big",
+    "chicago",
+    "told",
+    "song",
+    "made",
+    "studio",
+    "night",
+    "i'm"
+   ],
+   "tags": [
+    "rico",
+    "reckas",
+    "tried",
+    "warn",
+    "blood",
+    "hound",
+    "lil",
+    "jeff",
+    "happens",
+    "artists",
+    "big",
+    "chicago",
+    "told",
+    "song",
+    "made",
+    "studio",
+    "night",
+    "i'm"
+   ],
+   "speakers": [
+    "FBG Duck",
+    "LaSheena Weekly"
+   ],
+   "mentioned_people": [
+    "FBG Duck",
+    "LaSheena Weekly",
+    "Tay Savage",
+    "Rico Recklezz",
+    "Lil Scoom89",
+    "800 TJ",
+    "THF Bayzoo",
+    "BloodHound Q50",
+    "TK Kirkland"
+   ]
+  },
+  {
+   "start": "00:19",
+   "end": "00:31",
+   "name": "you going to go with G herbo when you get back to Chicago gang you",
+   "category": "interview",
+   "source_title": "Rico Recklezz Tried To Warn BH Lil Jeff💔 #bloodhoundliljeff #chiraq",
+   "source_channel": "V2 Centrall",
+   "summary": "you going to go with G herbo when you get back to Chicago gang you going to be over famous gang they F to either put the police on you try to so just stay out here I got a spot out here we got we got studio just...",
+   "topics": [
+    "you going to go with G herbo when you get back to Chicago gang you",
+    "herbo",
+    "back",
+    "chicago",
+    "gang",
+    "over",
+    "famous",
+    "either",
+    "put",
+    "police",
+    "try",
+    "stay",
+    "spot",
+    "studio",
+    "chill",
+    "sign",
+    "deal",
+    "little",
+    "baby"
+   ],
+   "tags": [
+    "herbo",
+    "back",
+    "chicago",
+    "gang",
+    "over",
+    "famous",
+    "either",
+    "put",
+    "police",
+    "try",
+    "stay",
+    "spot",
+    "studio",
+    "chill",
+    "sign",
+    "deal",
+    "little",
+    "baby"
+   ],
+   "speakers": [
+    "FBG Duck",
+    "LaSheena Weekly"
+   ],
+   "mentioned_people": [
+    "FBG Duck",
+    "LaSheena Weekly",
+    "Tay Savage",
+    "Rico Recklezz",
+    "Lil Scoom89",
+    "800 TJ",
+    "THF Bayzoo",
+    "BloodHound Q50",
+    "TK Kirkland"
+   ]
+  }
+ ]
+}

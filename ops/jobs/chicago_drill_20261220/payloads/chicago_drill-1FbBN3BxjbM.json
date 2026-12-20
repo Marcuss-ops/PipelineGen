@@ -1,0 +1,84 @@
+{
+ "url": "https://www.youtube.com/watch?v=1FbBN3BxjbM",
+ "strategy": "verify",
+ "concurrency": 4,
+ "force_keyframes": true,
+ "keep_audio": true,
+ "destination": {
+  "folder_id": "1HdFn0qghebKVLmnhY9rTwo_RIwLexNod",
+  "subfolder_name": "20261220-clips-1FbBN3BxjbM",
+  "create_subfolder": true
+ },
+ "copyright": {
+  "zoom_percent": 5,
+  "mirror": true,
+  "old_tv_audio": true
+ },
+ "segments": [
+  {
+   "start": "00:10",
+   "end": "00:23",
+   "name": "know, your brother's just got killed, you've gotten stabbed.\" And",
+   "category": "interview",
+   "source_title": "Vlad Warned Q50 to Leave Chicago… Then Brought Up FBG Duck",
+   "source_channel": "Reality Check central news",
+   "summary": "know, your brother's just got killed, you've gotten stabbed.\" And he's like, \"No, I'm good. I'm good. I know how to move.\" I've interviewed at this point 21 people, 21 rappers who have all died violently. Vlad warned...",
+   "topics": [
+    "know, your brother's just got killed, you've gotten stabbed.\" And",
+    "brother's",
+    "killed",
+    "you've",
+    "gotten",
+    "stabbed",
+    "he's",
+    "i'm",
+    "good",
+    "move",
+    "i've",
+    "interviewed",
+    "point",
+    "people",
+    "rappers",
+    "died",
+    "violently",
+    "vlad",
+    "warned"
+   ],
+   "tags": [
+    "brother's",
+    "killed",
+    "you've",
+    "gotten",
+    "stabbed",
+    "he's",
+    "i'm",
+    "good",
+    "move",
+    "i've",
+    "interviewed",
+    "point",
+    "people",
+    "rappers",
+    "died",
+    "violently",
+    "vlad",
+    "warned"
+   ],
+   "speakers": [
+    "FBG Duck",
+    "LaSheena Weekly"
+   ],
+   "mentioned_people": [
+    "FBG Duck",
+    "LaSheena Weekly",
+    "Tay Savage",
+    "Rico Recklezz",
+    "Lil Scoom89",
+    "800 TJ",
+    "THF Bayzoo",
+    "BloodHound Q50",
+    "TK Kirkland"
+   ]
+  }
+ ]
+}

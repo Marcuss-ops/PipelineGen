@@ -1,0 +1,7148 @@
+{
+ "ok": true,
+ "jobs_total": 7,
+ "jobs_ok": 7,
+ "segments_total": 115,
+ "issues": [],
+ "jobs": {
+  "lil_durk-Szqm7V1Muwc": {
+   "job_id": "job_1797785542475573242_bf389d6e",
+   "video_id": "Szqm7V1Muwc",
+   "expected": 19,
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-Szqm7V1Muwc",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 19,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 19,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1JOWWYbuS-j4XoFWZ0muk5Uf5fEcN-eQf",
+   "drive_folder_path": "20261220-clips-Szqm7V1Muwc"
+  },
+  "lil_durk-afQKtTm6yGc": {
+   "job_id": "job_1797785544514936070_14629e66",
+   "video_id": "afQKtTm6yGc",
+   "expected": 12,
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-afQKtTm6yGc",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 12,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 12,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "12ani5lQbwtJ_O5Fkuzd1eD_geTjkxuQy",
+   "drive_folder_path": "20261220-clips-afQKtTm6yGc"
+  },
+  "lil_durk-b92PfcokiYI": {
+   "job_id": "job_1797785546645199566_6967d08c",
+   "video_id": "b92PfcokiYI",
+   "expected": 31,
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-b92PfcokiYI",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 31,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 31,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1Z9NUjL_zqn5XUzPVTYCwKUE7abSl2yuo",
+   "drive_folder_path": "20261220-clips-b92PfcokiYI"
+  },
+  "lil_durk-kbEsGCbQGhM": {
+   "job_id": "job_1797789036302002400_b461ff2a",
+   "video_id": "kbEsGCbQGhM",
+   "expected": 14,
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-kbEsGCbQGhM",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 14,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 14,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1Yy10TTO1Xn5mJjo6fDz7chjZpWbjCKrx",
+   "drive_folder_path": "20261220-clips-kbEsGCbQGhM"
+  },
+  "lil_durk-nUsElRY2rYk": {
+   "job_id": "job_1797787881620153530_cc16f7ee",
+   "video_id": "nUsElRY2rYk",
+   "expected": 8,
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-nUsElRY2rYk",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 8,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 8,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1KYvdiWQp7xjbLDRVG-DP0hqP1-lXRYS3",
+   "drive_folder_path": "20261220-clips-nUsElRY2rYk"
+  },
+  "lil_durk-s9t4GPW1CFg": {
+   "job_id": "job_1797785552795472965_a2ca1aa2",
+   "video_id": "s9t4GPW1CFg",
+   "expected": 12,
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-s9t4GPW1CFg",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 12,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 12,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1o0R9NbG3J68sQuDheu79XsK0h4-lyF1N",
+   "drive_folder_path": "20261220-clips-s9t4GPW1CFg"
+  },
+  "lil_durk-xZ1e-lF1ttg": {
+   "job_id": "job_1797785554896039546_7e454da0",
+   "video_id": "xZ1e-lF1ttg",
+   "expected": 19,
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-xZ1e-lF1ttg",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 19,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 19,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1s9v_qg_8wd4uB8WZTbO3c7bA0cf6ABaY",
+   "drive_folder_path": "20261220-clips-xZ1e-lF1ttg"
+  }
+ },
+ "folders": {
+  "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL|20261220-clips-Szqm7V1Muwc": {
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-Szqm7V1Muwc",
+   "drive_folder_id": "1JOWWYbuS-j4XoFWZ0muk5Uf5fEcN-eQf",
+   "expected": 19,
+   "inventory_scope": "full_folder",
+   "jobs": [
+    "lil_durk-Szqm7V1Muwc"
+   ],
+   "expected_keys": 19,
+   "search_count": 19,
+   "unique_assets": 19,
+   "duplicates": 0,
+   "assembly_ready": 19,
+   "search_indexed": 19,
+   "matched_keys": 19,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "per_video": {
+    "Szqm7V1Muwc": 19
+   }
+  },
+  "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL|20261220-clips-afQKtTm6yGc": {
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-afQKtTm6yGc",
+   "drive_folder_id": "12ani5lQbwtJ_O5Fkuzd1eD_geTjkxuQy",
+   "expected": 12,
+   "inventory_scope": "full_folder",
+   "jobs": [
+    "lil_durk-afQKtTm6yGc"
+   ],
+   "expected_keys": 12,
+   "search_count": 12,
+   "unique_assets": 12,
+   "duplicates": 0,
+   "assembly_ready": 12,
+   "search_indexed": 12,
+   "matched_keys": 12,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "per_video": {
+    "afQKtTm6yGc": 12
+   }
+  },
+  "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL|20261220-clips-b92PfcokiYI": {
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-b92PfcokiYI",
+   "drive_folder_id": "1Z9NUjL_zqn5XUzPVTYCwKUE7abSl2yuo",
+   "expected": 31,
+   "inventory_scope": "full_folder",
+   "jobs": [
+    "lil_durk-b92PfcokiYI"
+   ],
+   "expected_keys": 31,
+   "search_count": 31,
+   "unique_assets": 31,
+   "duplicates": 0,
+   "assembly_ready": 31,
+   "search_indexed": 31,
+   "matched_keys": 31,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "per_video": {
+    "b92PfcokiYI": 31
+   }
+  },
+  "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL|20261220-clips-kbEsGCbQGhM": {
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-kbEsGCbQGhM",
+   "drive_folder_id": "1Yy10TTO1Xn5mJjo6fDz7chjZpWbjCKrx",
+   "expected": 14,
+   "inventory_scope": "full_folder",
+   "jobs": [
+    "lil_durk-kbEsGCbQGhM"
+   ],
+   "expected_keys": 14,
+   "search_count": 14,
+   "unique_assets": 14,
+   "duplicates": 0,
+   "assembly_ready": 14,
+   "search_indexed": 14,
+   "matched_keys": 14,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "per_video": {
+    "kbEsGCbQGhM": 14
+   }
+  },
+  "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL|20261220-clips-nUsElRY2rYk": {
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-nUsElRY2rYk",
+   "drive_folder_id": "1KYvdiWQp7xjbLDRVG-DP0hqP1-lXRYS3",
+   "expected": 8,
+   "inventory_scope": "full_folder",
+   "jobs": [
+    "lil_durk-nUsElRY2rYk"
+   ],
+   "expected_keys": 8,
+   "search_count": 8,
+   "unique_assets": 8,
+   "duplicates": 0,
+   "assembly_ready": 8,
+   "search_indexed": 8,
+   "matched_keys": 8,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "per_video": {
+    "nUsElRY2rYk": 8
+   }
+  },
+  "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL|20261220-clips-s9t4GPW1CFg": {
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-s9t4GPW1CFg",
+   "drive_folder_id": "1o0R9NbG3J68sQuDheu79XsK0h4-lyF1N",
+   "expected": 12,
+   "inventory_scope": "full_folder",
+   "jobs": [
+    "lil_durk-s9t4GPW1CFg"
+   ],
+   "expected_keys": 12,
+   "search_count": 12,
+   "unique_assets": 12,
+   "duplicates": 0,
+   "assembly_ready": 12,
+   "search_indexed": 12,
+   "matched_keys": 12,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "per_video": {
+    "s9t4GPW1CFg": 12
+   }
+  },
+  "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL|20261220-clips-xZ1e-lF1ttg": {
+   "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+   "subfolder_name": "20261220-clips-xZ1e-lF1ttg",
+   "drive_folder_id": "1s9v_qg_8wd4uB8WZTbO3c7bA0cf6ABaY",
+   "expected": 19,
+   "inventory_scope": "full_folder",
+   "jobs": [
+    "lil_durk-xZ1e-lF1ttg"
+   ],
+   "expected_keys": 19,
+   "search_count": 19,
+   "unique_assets": 19,
+   "duplicates": 0,
+   "assembly_ready": 19,
+   "search_indexed": 19,
+   "matched_keys": 19,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "per_video": {
+    "xZ1e-lF1ttg": 19
+   }
+  }
+ },
+ "inventory": {
+  "Szqm7V1Muwc": {
+   "expected": 19,
+   "matched": 19,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "afQKtTm6yGc": {
+   "expected": 12,
+   "matched": 12,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "b92PfcokiYI": {
+   "expected": 31,
+   "matched": 31,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "kbEsGCbQGhM": {
+   "expected": 14,
+   "matched": 14,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "nUsElRY2rYk": {
+   "expected": 8,
+   "matched": 8,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "s9t4GPW1CFg": {
+   "expected": 12,
+   "matched": 12,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "xZ1e-lF1ttg": {
+   "expected": 19,
+   "matched": 19,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  }
+ },
+ "segments": [
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    238,
+    250
+   ],
+   "start": "03:58",
+   "end": "04:10",
+   "asset_id": "yt_Szqm7V1Muwc_238_250_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_238_250_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    270,
+    282
+   ],
+   "start": "04:30",
+   "end": "04:42",
+   "asset_id": "yt_Szqm7V1Muwc_270_282_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_270_282_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    287,
+    300
+   ],
+   "start": "04:47",
+   "end": "05:00",
+   "asset_id": "yt_Szqm7V1Muwc_287_300_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_287_300_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    472,
+    485
+   ],
+   "start": "07:52",
+   "end": "08:05",
+   "asset_id": "yt_Szqm7V1Muwc_472_485_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_472_485_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    577,
+    588
+   ],
+   "start": "09:37",
+   "end": "09:48",
+   "asset_id": "yt_Szqm7V1Muwc_577_588_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_577_588_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    618,
+    630
+   ],
+   "start": "10:18",
+   "end": "10:30",
+   "asset_id": "yt_Szqm7V1Muwc_618_630_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_618_630_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    716,
+    728
+   ],
+   "start": "11:56",
+   "end": "12:08",
+   "asset_id": "yt_Szqm7V1Muwc_716_728_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_716_728_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    895,
+    909
+   ],
+   "start": "14:55",
+   "end": "15:09",
+   "asset_id": "yt_Szqm7V1Muwc_895_909_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_895_909_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1078,
+    1089
+   ],
+   "start": "17:58",
+   "end": "18:09",
+   "asset_id": "yt_Szqm7V1Muwc_1078_1089_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1078_1089_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1122,
+    1134
+   ],
+   "start": "18:42",
+   "end": "18:54",
+   "asset_id": "yt_Szqm7V1Muwc_1122_1134_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1122_1134_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1292,
+    1304
+   ],
+   "start": "21:32",
+   "end": "21:44",
+   "asset_id": "yt_Szqm7V1Muwc_1292_1304_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1292_1304_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1435,
+    1446
+   ],
+   "start": "23:55",
+   "end": "24:06",
+   "asset_id": "yt_Szqm7V1Muwc_1435_1446_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1435_1446_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1449,
+    1460
+   ],
+   "start": "24:09",
+   "end": "24:20",
+   "asset_id": "yt_Szqm7V1Muwc_1449_1460_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1449_1460_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1597,
+    1609
+   ],
+   "start": "26:37",
+   "end": "26:49",
+   "asset_id": "yt_Szqm7V1Muwc_1597_1609_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1597_1609_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    169,
+    177
+   ],
+   "start": "02:49",
+   "end": "02:57",
+   "asset_id": "yt_Szqm7V1Muwc_169_177_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_169_177_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1136,
+    1148
+   ],
+   "start": "18:56",
+   "end": "19:08",
+   "asset_id": "yt_Szqm7V1Muwc_1136_1148_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1136_1148_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1585,
+    1594
+   ],
+   "start": "26:25",
+   "end": "26:34",
+   "asset_id": "yt_Szqm7V1Muwc_1585_1594_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1585_1594_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1094,
+    1104
+   ],
+   "start": "18:14",
+   "end": "18:24",
+   "asset_id": "yt_Szqm7V1Muwc_1094_1104_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1094_1104_v1"
+   }
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "video_id": "Szqm7V1Muwc",
+   "key": [
+    "Szqm7V1Muwc",
+    1611,
+    1619
+   ],
+   "start": "26:51",
+   "end": "26:59",
+   "asset_id": "yt_Szqm7V1Muwc_1611_1619_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Szqm7V1Muwc_1611_1619_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    7,
+    20
+   ],
+   "start": "00:07",
+   "end": "00:20",
+   "asset_id": "yt_afQKtTm6yGc_7_20_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_7_20_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    39,
+    51
+   ],
+   "start": "00:39",
+   "end": "00:51",
+   "asset_id": "yt_afQKtTm6yGc_39_51_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_39_51_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    99,
+    111
+   ],
+   "start": "01:39",
+   "end": "01:51",
+   "asset_id": "yt_afQKtTm6yGc_99_111_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_99_111_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    151,
+    162
+   ],
+   "start": "02:31",
+   "end": "02:42",
+   "asset_id": "yt_afQKtTm6yGc_151_162_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_151_162_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    223,
+    234
+   ],
+   "start": "03:43",
+   "end": "03:54",
+   "asset_id": "yt_afQKtTm6yGc_223_234_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_223_234_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    240,
+    253
+   ],
+   "start": "04:00",
+   "end": "04:13",
+   "asset_id": "yt_afQKtTm6yGc_240_253_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_240_253_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    273,
+    285
+   ],
+   "start": "04:33",
+   "end": "04:45",
+   "asset_id": "yt_afQKtTm6yGc_273_285_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_273_285_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    401,
+    412
+   ],
+   "start": "06:41",
+   "end": "06:52",
+   "asset_id": "yt_afQKtTm6yGc_401_412_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_401_412_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    124,
+    135
+   ],
+   "start": "02:04",
+   "end": "02:15",
+   "asset_id": "yt_afQKtTm6yGc_124_135_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_124_135_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    254,
+    265
+   ],
+   "start": "04:14",
+   "end": "04:25",
+   "asset_id": "yt_afQKtTm6yGc_254_265_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_254_265_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    172,
+    180
+   ],
+   "start": "02:52",
+   "end": "03:00",
+   "asset_id": "yt_afQKtTm6yGc_172_180_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_172_180_v1"
+   }
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "video_id": "afQKtTm6yGc",
+   "key": [
+    "afQKtTm6yGc",
+    309,
+    314
+   ],
+   "start": "05:09",
+   "end": "05:14",
+   "asset_id": "yt_afQKtTm6yGc_309_314_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_afQKtTm6yGc_309_314_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    70,
+    80
+   ],
+   "start": "01:10",
+   "end": "01:20",
+   "asset_id": "yt_b92PfcokiYI_70_80_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_70_80_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    2377,
+    2389
+   ],
+   "start": "39:37",
+   "end": "39:49",
+   "asset_id": "yt_b92PfcokiYI_2377_2389_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_2377_2389_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    3195,
+    3205
+   ],
+   "start": "53:15",
+   "end": "53:25",
+   "asset_id": "yt_b92PfcokiYI_3195_3205_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_3195_3205_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    3233,
+    3245
+   ],
+   "start": "53:53",
+   "end": "54:05",
+   "asset_id": "yt_b92PfcokiYI_3233_3245_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_3233_3245_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    3316,
+    3329
+   ],
+   "start": "55:16",
+   "end": "55:29",
+   "asset_id": "yt_b92PfcokiYI_3316_3329_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_3316_3329_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    3411,
+    3422
+   ],
+   "start": "56:51",
+   "end": "57:02",
+   "asset_id": "yt_b92PfcokiYI_3411_3422_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_3411_3422_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    3564,
+    3575
+   ],
+   "start": "59:24",
+   "end": "59:35",
+   "asset_id": "yt_b92PfcokiYI_3564_3575_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_3564_3575_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    4370,
+    4382
+   ],
+   "start": "72:50",
+   "end": "73:02",
+   "asset_id": "yt_b92PfcokiYI_4370_4382_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_4370_4382_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    4527,
+    4540
+   ],
+   "start": "75:27",
+   "end": "75:40",
+   "asset_id": "yt_b92PfcokiYI_4527_4540_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_4527_4540_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    4805,
+    4814
+   ],
+   "start": "80:05",
+   "end": "80:14",
+   "asset_id": "yt_b92PfcokiYI_4805_4814_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_4805_4814_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    4816,
+    4829
+   ],
+   "start": "80:16",
+   "end": "80:29",
+   "asset_id": "yt_b92PfcokiYI_4816_4829_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_4816_4829_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    4839,
+    4850
+   ],
+   "start": "80:39",
+   "end": "80:50",
+   "asset_id": "yt_b92PfcokiYI_4839_4850_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_4839_4850_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    6109,
+    6120
+   ],
+   "start": "101:49",
+   "end": "102:00",
+   "asset_id": "yt_b92PfcokiYI_6109_6120_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_6109_6120_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    6851,
+    6862
+   ],
+   "start": "114:11",
+   "end": "114:22",
+   "asset_id": "yt_b92PfcokiYI_6851_6862_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_6851_6862_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    8871,
+    8885
+   ],
+   "start": "147:51",
+   "end": "148:05",
+   "asset_id": "yt_b92PfcokiYI_8871_8885_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_8871_8885_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    8962,
+    8971
+   ],
+   "start": "149:22",
+   "end": "149:31",
+   "asset_id": "yt_b92PfcokiYI_8962_8971_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_8962_8971_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    10060,
+    10071
+   ],
+   "start": "167:40",
+   "end": "167:51",
+   "asset_id": "yt_b92PfcokiYI_10060_10071_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_10060_10071_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    10171,
+    10184
+   ],
+   "start": "169:31",
+   "end": "169:44",
+   "asset_id": "yt_b92PfcokiYI_10171_10184_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_10171_10184_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    10591,
+    10605
+   ],
+   "start": "176:31",
+   "end": "176:45",
+   "asset_id": "yt_b92PfcokiYI_10591_10605_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_10591_10605_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    10821,
+    10833
+   ],
+   "start": "180:21",
+   "end": "180:33",
+   "asset_id": "yt_b92PfcokiYI_10821_10833_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_10821_10833_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    11018,
+    11029
+   ],
+   "start": "183:38",
+   "end": "183:49",
+   "asset_id": "yt_b92PfcokiYI_11018_11029_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_11018_11029_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    11358,
+    11370
+   ],
+   "start": "189:18",
+   "end": "189:30",
+   "asset_id": "yt_b92PfcokiYI_11358_11370_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_11358_11370_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    11800,
+    11812
+   ],
+   "start": "196:40",
+   "end": "196:52",
+   "asset_id": "yt_b92PfcokiYI_11800_11812_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_11800_11812_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    12508,
+    12520
+   ],
+   "start": "208:28",
+   "end": "208:40",
+   "asset_id": "yt_b92PfcokiYI_12508_12520_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_12508_12520_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    4885,
+    4896
+   ],
+   "start": "81:25",
+   "end": "81:36",
+   "asset_id": "yt_b92PfcokiYI_4885_4896_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_4885_4896_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    7993,
+    8003
+   ],
+   "start": "133:13",
+   "end": "133:23",
+   "asset_id": "yt_b92PfcokiYI_7993_8003_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_7993_8003_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    10717,
+    10722
+   ],
+   "start": "178:37",
+   "end": "178:42",
+   "asset_id": "yt_b92PfcokiYI_10717_10722_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_10717_10722_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    12161,
+    12170
+   ],
+   "start": "202:41",
+   "end": "202:50",
+   "asset_id": "yt_b92PfcokiYI_12161_12170_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_12161_12170_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    8974,
+    8983
+   ],
+   "start": "149:34",
+   "end": "149:43",
+   "asset_id": "yt_b92PfcokiYI_8974_8983_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_8974_8983_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    10800,
+    10808
+   ],
+   "start": "180:00",
+   "end": "180:08",
+   "asset_id": "yt_b92PfcokiYI_10800_10808_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_10800_10808_v1"
+   }
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "video_id": "b92PfcokiYI",
+   "key": [
+    "b92PfcokiYI",
+    11894,
+    11905
+   ],
+   "start": "198:14",
+   "end": "198:25",
+   "asset_id": "yt_b92PfcokiYI_11894_11905_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_b92PfcokiYI_11894_11905_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    8,
+    18
+   ],
+   "start": "00:08",
+   "end": "00:18",
+   "asset_id": "yt_kbEsGCbQGhM_8_18_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_8_18_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    21,
+    32
+   ],
+   "start": "00:21",
+   "end": "00:32",
+   "asset_id": "yt_kbEsGCbQGhM_21_32_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_21_32_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    38,
+    51
+   ],
+   "start": "00:38",
+   "end": "00:51",
+   "asset_id": "yt_kbEsGCbQGhM_38_51_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_38_51_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    128,
+    136
+   ],
+   "start": "02:08",
+   "end": "02:16",
+   "asset_id": "yt_kbEsGCbQGhM_128_136_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_128_136_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    163,
+    171
+   ],
+   "start": "02:43",
+   "end": "02:51",
+   "asset_id": "yt_kbEsGCbQGhM_163_171_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_163_171_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    212,
+    221
+   ],
+   "start": "03:32",
+   "end": "03:41",
+   "asset_id": "yt_kbEsGCbQGhM_212_221_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_212_221_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    211,
+    221
+   ],
+   "start": "03:31",
+   "end": "03:41",
+   "asset_id": "yt_kbEsGCbQGhM_211_221_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_211_221_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    223,
+    235
+   ],
+   "start": "03:43",
+   "end": "03:55",
+   "asset_id": "yt_kbEsGCbQGhM_223_235_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_223_235_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    229,
+    240
+   ],
+   "start": "03:49",
+   "end": "04:00",
+   "asset_id": "yt_kbEsGCbQGhM_229_240_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_229_240_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    243,
+    253
+   ],
+   "start": "04:03",
+   "end": "04:13",
+   "asset_id": "yt_kbEsGCbQGhM_243_253_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_243_253_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    70,
+    81
+   ],
+   "start": "01:10",
+   "end": "01:21",
+   "asset_id": "yt_kbEsGCbQGhM_70_81_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_70_81_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    110,
+    120
+   ],
+   "start": "01:50",
+   "end": "02:00",
+   "asset_id": "yt_kbEsGCbQGhM_110_120_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_110_120_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    89,
+    98
+   ],
+   "start": "01:29",
+   "end": "01:38",
+   "asset_id": "yt_kbEsGCbQGhM_89_98_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_89_98_v1"
+   }
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "video_id": "kbEsGCbQGhM",
+   "key": [
+    "kbEsGCbQGhM",
+    191,
+    199
+   ],
+   "start": "03:11",
+   "end": "03:19",
+   "asset_id": "yt_kbEsGCbQGhM_191_199_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_kbEsGCbQGhM_191_199_v1"
+   }
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "video_id": "nUsElRY2rYk",
+   "key": [
+    "nUsElRY2rYk",
+    7,
+    19
+   ],
+   "start": "00:07",
+   "end": "00:19",
+   "asset_id": "yt_nUsElRY2rYk_7_19_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_nUsElRY2rYk_7_19_v1"
+   }
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "video_id": "nUsElRY2rYk",
+   "key": [
+    "nUsElRY2rYk",
+    29,
+    41
+   ],
+   "start": "00:29",
+   "end": "00:41",
+   "asset_id": "yt_nUsElRY2rYk_29_41_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_nUsElRY2rYk_29_41_v1"
+   }
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "video_id": "nUsElRY2rYk",
+   "key": [
+    "nUsElRY2rYk",
+    55,
+    67
+   ],
+   "start": "00:55",
+   "end": "01:07",
+   "asset_id": "yt_nUsElRY2rYk_55_67_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_nUsElRY2rYk_55_67_v1"
+   }
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "video_id": "nUsElRY2rYk",
+   "key": [
+    "nUsElRY2rYk",
+    80,
+    91
+   ],
+   "start": "01:20",
+   "end": "01:31",
+   "asset_id": "yt_nUsElRY2rYk_80_91_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_nUsElRY2rYk_80_91_v1"
+   }
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "video_id": "nUsElRY2rYk",
+   "key": [
+    "nUsElRY2rYk",
+    129,
+    140
+   ],
+   "start": "02:09",
+   "end": "02:20",
+   "asset_id": "yt_nUsElRY2rYk_129_140_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_nUsElRY2rYk_129_140_v1"
+   }
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "video_id": "nUsElRY2rYk",
+   "key": [
+    "nUsElRY2rYk",
+    42,
+    52
+   ],
+   "start": "00:42",
+   "end": "00:52",
+   "asset_id": "yt_nUsElRY2rYk_42_52_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_nUsElRY2rYk_42_52_v1"
+   }
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "video_id": "nUsElRY2rYk",
+   "key": [
+    "nUsElRY2rYk",
+    151,
+    159
+   ],
+   "start": "02:31",
+   "end": "02:39",
+   "asset_id": "yt_nUsElRY2rYk_151_159_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_nUsElRY2rYk_151_159_v1"
+   }
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "video_id": "nUsElRY2rYk",
+   "key": [
+    "nUsElRY2rYk",
+    112,
+    118
+   ],
+   "start": "01:52",
+   "end": "01:58",
+   "asset_id": "yt_nUsElRY2rYk_112_118_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_nUsElRY2rYk_112_118_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    19,
+    31
+   ],
+   "start": "00:19",
+   "end": "00:31",
+   "asset_id": "yt_s9t4GPW1CFg_19_31_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_19_31_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    40,
+    50
+   ],
+   "start": "00:40",
+   "end": "00:50",
+   "asset_id": "yt_s9t4GPW1CFg_40_50_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_40_50_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    64,
+    75
+   ],
+   "start": "01:04",
+   "end": "01:15",
+   "asset_id": "yt_s9t4GPW1CFg_64_75_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_64_75_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    77,
+    89
+   ],
+   "start": "01:17",
+   "end": "01:29",
+   "asset_id": "yt_s9t4GPW1CFg_77_89_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_77_89_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    132,
+    142
+   ],
+   "start": "02:12",
+   "end": "02:22",
+   "asset_id": "yt_s9t4GPW1CFg_132_142_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_132_142_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    151,
+    162
+   ],
+   "start": "02:31",
+   "end": "02:42",
+   "asset_id": "yt_s9t4GPW1CFg_151_162_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_151_162_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    180,
+    191
+   ],
+   "start": "03:00",
+   "end": "03:11",
+   "asset_id": "yt_s9t4GPW1CFg_180_191_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_180_191_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    203,
+    213
+   ],
+   "start": "03:23",
+   "end": "03:33",
+   "asset_id": "yt_s9t4GPW1CFg_203_213_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_203_213_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    104,
+    114
+   ],
+   "start": "01:44",
+   "end": "01:54",
+   "asset_id": "yt_s9t4GPW1CFg_104_114_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_104_114_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    167,
+    178
+   ],
+   "start": "02:47",
+   "end": "02:58",
+   "asset_id": "yt_s9t4GPW1CFg_167_178_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_167_178_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    117,
+    127
+   ],
+   "start": "01:57",
+   "end": "02:07",
+   "asset_id": "yt_s9t4GPW1CFg_117_127_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_117_127_v1"
+   }
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "video_id": "s9t4GPW1CFg",
+   "key": [
+    "s9t4GPW1CFg",
+    217,
+    223
+   ],
+   "start": "03:37",
+   "end": "03:43",
+   "asset_id": "yt_s9t4GPW1CFg_217_223_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_s9t4GPW1CFg_217_223_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    28,
+    39
+   ],
+   "start": "00:28",
+   "end": "00:39",
+   "asset_id": "yt_xZ1e-lF1ttg_28_39_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_28_39_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    49,
+    61
+   ],
+   "start": "00:49",
+   "end": "01:01",
+   "asset_id": "yt_xZ1e-lF1ttg_49_61_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_49_61_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    359,
+    371
+   ],
+   "start": "05:59",
+   "end": "06:11",
+   "asset_id": "yt_xZ1e-lF1ttg_359_371_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_359_371_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    426,
+    438
+   ],
+   "start": "07:06",
+   "end": "07:18",
+   "asset_id": "yt_xZ1e-lF1ttg_426_438_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_426_438_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    453,
+    465
+   ],
+   "start": "07:33",
+   "end": "07:45",
+   "asset_id": "yt_xZ1e-lF1ttg_453_465_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_453_465_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    661,
+    672
+   ],
+   "start": "11:01",
+   "end": "11:12",
+   "asset_id": "yt_xZ1e-lF1ttg_661_672_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_661_672_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    691,
+    704
+   ],
+   "start": "11:31",
+   "end": "11:44",
+   "asset_id": "yt_xZ1e-lF1ttg_691_704_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_691_704_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    727,
+    738
+   ],
+   "start": "12:07",
+   "end": "12:18",
+   "asset_id": "yt_xZ1e-lF1ttg_727_738_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_727_738_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    846,
+    857
+   ],
+   "start": "14:06",
+   "end": "14:17",
+   "asset_id": "yt_xZ1e-lF1ttg_846_857_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_846_857_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    1153,
+    1163
+   ],
+   "start": "19:13",
+   "end": "19:23",
+   "asset_id": "yt_xZ1e-lF1ttg_1153_1163_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_1153_1163_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    1190,
+    1202
+   ],
+   "start": "19:50",
+   "end": "20:02",
+   "asset_id": "yt_xZ1e-lF1ttg_1190_1202_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_1190_1202_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    1335,
+    1348
+   ],
+   "start": "22:15",
+   "end": "22:28",
+   "asset_id": "yt_xZ1e-lF1ttg_1335_1348_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_1335_1348_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    1520,
+    1530
+   ],
+   "start": "25:20",
+   "end": "25:30",
+   "asset_id": "yt_xZ1e-lF1ttg_1520_1530_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_1520_1530_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    1547,
+    1558
+   ],
+   "start": "25:47",
+   "end": "25:58",
+   "asset_id": "yt_xZ1e-lF1ttg_1547_1558_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_1547_1558_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    347,
+    356
+   ],
+   "start": "05:47",
+   "end": "05:56",
+   "asset_id": "yt_xZ1e-lF1ttg_347_356_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_347_356_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    621,
+    630
+   ],
+   "start": "10:21",
+   "end": "10:30",
+   "asset_id": "yt_xZ1e-lF1ttg_621_630_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_621_630_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    1421,
+    1429
+   ],
+   "start": "23:41",
+   "end": "23:49",
+   "asset_id": "yt_xZ1e-lF1ttg_1421_1429_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_1421_1429_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    88,
+    96
+   ],
+   "start": "01:28",
+   "end": "01:36",
+   "asset_id": "yt_xZ1e-lF1ttg_88_96_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_88_96_v1"
+   }
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "video_id": "xZ1e-lF1ttg",
+   "key": [
+    "xZ1e-lF1ttg",
+    924,
+    932
+   ],
+   "start": "15:24",
+   "end": "15:32",
+   "asset_id": "yt_xZ1e-lF1ttg_924_932_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "indeterminate",
+    "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_xZ1e-lF1ttg_924_932_v1"
+   }
+  }
+ ],
+ "copyright": [
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_238_250_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    238,
+    250
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_270_282_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    270,
+    282
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_287_300_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    287,
+    300
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_472_485_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    472,
+    485
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_577_588_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    577,
+    588
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_618_630_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    618,
+    630
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_716_728_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    716,
+    728
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_895_909_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    895,
+    909
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1078_1089_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1078,
+    1089
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1122_1134_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1122,
+    1134
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1292_1304_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1292,
+    1304
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1435_1446_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1435,
+    1446
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1449_1460_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1449,
+    1460
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1597_1609_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1597,
+    1609
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_169_177_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    169,
+    177
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1136_1148_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1136,
+    1148
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1585_1594_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1585,
+    1594
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1094_1104_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1094,
+    1104
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1611_1619_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1611,
+    1619
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_7_20_v1",
+   "key": [
+    "afQKtTm6yGc",
+    7,
+    20
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_39_51_v1",
+   "key": [
+    "afQKtTm6yGc",
+    39,
+    51
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_99_111_v1",
+   "key": [
+    "afQKtTm6yGc",
+    99,
+    111
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_151_162_v1",
+   "key": [
+    "afQKtTm6yGc",
+    151,
+    162
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_223_234_v1",
+   "key": [
+    "afQKtTm6yGc",
+    223,
+    234
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_240_253_v1",
+   "key": [
+    "afQKtTm6yGc",
+    240,
+    253
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_273_285_v1",
+   "key": [
+    "afQKtTm6yGc",
+    273,
+    285
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_401_412_v1",
+   "key": [
+    "afQKtTm6yGc",
+    401,
+    412
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_124_135_v1",
+   "key": [
+    "afQKtTm6yGc",
+    124,
+    135
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_254_265_v1",
+   "key": [
+    "afQKtTm6yGc",
+    254,
+    265
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_172_180_v1",
+   "key": [
+    "afQKtTm6yGc",
+    172,
+    180
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_309_314_v1",
+   "key": [
+    "afQKtTm6yGc",
+    309,
+    314
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_70_80_v1",
+   "key": [
+    "b92PfcokiYI",
+    70,
+    80
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_2377_2389_v1",
+   "key": [
+    "b92PfcokiYI",
+    2377,
+    2389
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3195_3205_v1",
+   "key": [
+    "b92PfcokiYI",
+    3195,
+    3205
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3233_3245_v1",
+   "key": [
+    "b92PfcokiYI",
+    3233,
+    3245
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3316_3329_v1",
+   "key": [
+    "b92PfcokiYI",
+    3316,
+    3329
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3411_3422_v1",
+   "key": [
+    "b92PfcokiYI",
+    3411,
+    3422
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3564_3575_v1",
+   "key": [
+    "b92PfcokiYI",
+    3564,
+    3575
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4370_4382_v1",
+   "key": [
+    "b92PfcokiYI",
+    4370,
+    4382
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4527_4540_v1",
+   "key": [
+    "b92PfcokiYI",
+    4527,
+    4540
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4805_4814_v1",
+   "key": [
+    "b92PfcokiYI",
+    4805,
+    4814
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4816_4829_v1",
+   "key": [
+    "b92PfcokiYI",
+    4816,
+    4829
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4839_4850_v1",
+   "key": [
+    "b92PfcokiYI",
+    4839,
+    4850
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_6109_6120_v1",
+   "key": [
+    "b92PfcokiYI",
+    6109,
+    6120
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_6851_6862_v1",
+   "key": [
+    "b92PfcokiYI",
+    6851,
+    6862
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_8871_8885_v1",
+   "key": [
+    "b92PfcokiYI",
+    8871,
+    8885
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_8962_8971_v1",
+   "key": [
+    "b92PfcokiYI",
+    8962,
+    8971
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10060_10071_v1",
+   "key": [
+    "b92PfcokiYI",
+    10060,
+    10071
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10171_10184_v1",
+   "key": [
+    "b92PfcokiYI",
+    10171,
+    10184
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10591_10605_v1",
+   "key": [
+    "b92PfcokiYI",
+    10591,
+    10605
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10821_10833_v1",
+   "key": [
+    "b92PfcokiYI",
+    10821,
+    10833
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_11018_11029_v1",
+   "key": [
+    "b92PfcokiYI",
+    11018,
+    11029
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_11358_11370_v1",
+   "key": [
+    "b92PfcokiYI",
+    11358,
+    11370
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_11800_11812_v1",
+   "key": [
+    "b92PfcokiYI",
+    11800,
+    11812
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_12508_12520_v1",
+   "key": [
+    "b92PfcokiYI",
+    12508,
+    12520
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4885_4896_v1",
+   "key": [
+    "b92PfcokiYI",
+    4885,
+    4896
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_7993_8003_v1",
+   "key": [
+    "b92PfcokiYI",
+    7993,
+    8003
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10717_10722_v1",
+   "key": [
+    "b92PfcokiYI",
+    10717,
+    10722
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_12161_12170_v1",
+   "key": [
+    "b92PfcokiYI",
+    12161,
+    12170
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_8974_8983_v1",
+   "key": [
+    "b92PfcokiYI",
+    8974,
+    8983
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10800_10808_v1",
+   "key": [
+    "b92PfcokiYI",
+    10800,
+    10808
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_11894_11905_v1",
+   "key": [
+    "b92PfcokiYI",
+    11894,
+    11905
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_8_18_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    8,
+    18
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_21_32_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    21,
+    32
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_38_51_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    38,
+    51
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_128_136_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    128,
+    136
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_163_171_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    163,
+    171
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_212_221_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    212,
+    221
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_211_221_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    211,
+    221
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_223_235_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    223,
+    235
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_229_240_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    229,
+    240
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_243_253_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    243,
+    253
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_70_81_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    70,
+    81
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_110_120_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    110,
+    120
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_89_98_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    89,
+    98
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_191_199_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    191,
+    199
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_7_19_v1",
+   "key": [
+    "nUsElRY2rYk",
+    7,
+    19
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_29_41_v1",
+   "key": [
+    "nUsElRY2rYk",
+    29,
+    41
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_55_67_v1",
+   "key": [
+    "nUsElRY2rYk",
+    55,
+    67
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_80_91_v1",
+   "key": [
+    "nUsElRY2rYk",
+    80,
+    91
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_129_140_v1",
+   "key": [
+    "nUsElRY2rYk",
+    129,
+    140
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_42_52_v1",
+   "key": [
+    "nUsElRY2rYk",
+    42,
+    52
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_151_159_v1",
+   "key": [
+    "nUsElRY2rYk",
+    151,
+    159
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_112_118_v1",
+   "key": [
+    "nUsElRY2rYk",
+    112,
+    118
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_19_31_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    19,
+    31
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_40_50_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    40,
+    50
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_64_75_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    64,
+    75
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_77_89_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    77,
+    89
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_132_142_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    132,
+    142
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_151_162_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    151,
+    162
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_180_191_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    180,
+    191
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_203_213_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    203,
+    213
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_104_114_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    104,
+    114
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_167_178_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    167,
+    178
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_117_127_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    117,
+    127
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_217_223_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    217,
+    223
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_28_39_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    28,
+    39
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_49_61_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    49,
+    61
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_359_371_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    359,
+    371
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_426_438_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    426,
+    438
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_453_465_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    453,
+    465
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_661_672_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    661,
+    672
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_691_704_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    691,
+    704
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_727_738_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    727,
+    738
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_846_857_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    846,
+    857
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1153_1163_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1153,
+    1163
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1190_1202_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1190,
+    1202
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1335_1348_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1335,
+    1348
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1520_1530_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1520,
+    1530
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1547_1558_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1547,
+    1558
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_347_356_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    347,
+    356
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_621_630_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    621,
+    630
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1421_1429_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1421,
+    1429
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_88_96_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    88,
+    96
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_924_932_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    924,
+    932
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  }
+ ],
+ "copyright_indeterminate": [
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_238_250_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    238,
+    250
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_270_282_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    270,
+    282
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_287_300_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    287,
+    300
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_472_485_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    472,
+    485
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_577_588_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    577,
+    588
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_618_630_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    618,
+    630
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_716_728_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    716,
+    728
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_895_909_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    895,
+    909
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1078_1089_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1078,
+    1089
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1122_1134_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1122,
+    1134
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1292_1304_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1292,
+    1304
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1435_1446_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1435,
+    1446
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1449_1460_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1449,
+    1460
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1597_1609_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1597,
+    1609
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_169_177_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    169,
+    177
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1136_1148_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1136,
+    1148
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1585_1594_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1585,
+    1594
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1094_1104_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1094,
+    1104
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-Szqm7V1Muwc",
+   "asset_id": "yt_Szqm7V1Muwc_1611_1619_v1",
+   "key": [
+    "Szqm7V1Muwc",
+    1611,
+    1619
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_7_20_v1",
+   "key": [
+    "afQKtTm6yGc",
+    7,
+    20
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_39_51_v1",
+   "key": [
+    "afQKtTm6yGc",
+    39,
+    51
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_99_111_v1",
+   "key": [
+    "afQKtTm6yGc",
+    99,
+    111
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_151_162_v1",
+   "key": [
+    "afQKtTm6yGc",
+    151,
+    162
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_223_234_v1",
+   "key": [
+    "afQKtTm6yGc",
+    223,
+    234
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_240_253_v1",
+   "key": [
+    "afQKtTm6yGc",
+    240,
+    253
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_273_285_v1",
+   "key": [
+    "afQKtTm6yGc",
+    273,
+    285
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_401_412_v1",
+   "key": [
+    "afQKtTm6yGc",
+    401,
+    412
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_124_135_v1",
+   "key": [
+    "afQKtTm6yGc",
+    124,
+    135
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_254_265_v1",
+   "key": [
+    "afQKtTm6yGc",
+    254,
+    265
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_172_180_v1",
+   "key": [
+    "afQKtTm6yGc",
+    172,
+    180
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-afQKtTm6yGc",
+   "asset_id": "yt_afQKtTm6yGc_309_314_v1",
+   "key": [
+    "afQKtTm6yGc",
+    309,
+    314
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_70_80_v1",
+   "key": [
+    "b92PfcokiYI",
+    70,
+    80
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_2377_2389_v1",
+   "key": [
+    "b92PfcokiYI",
+    2377,
+    2389
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3195_3205_v1",
+   "key": [
+    "b92PfcokiYI",
+    3195,
+    3205
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3233_3245_v1",
+   "key": [
+    "b92PfcokiYI",
+    3233,
+    3245
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3316_3329_v1",
+   "key": [
+    "b92PfcokiYI",
+    3316,
+    3329
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3411_3422_v1",
+   "key": [
+    "b92PfcokiYI",
+    3411,
+    3422
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_3564_3575_v1",
+   "key": [
+    "b92PfcokiYI",
+    3564,
+    3575
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4370_4382_v1",
+   "key": [
+    "b92PfcokiYI",
+    4370,
+    4382
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4527_4540_v1",
+   "key": [
+    "b92PfcokiYI",
+    4527,
+    4540
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4805_4814_v1",
+   "key": [
+    "b92PfcokiYI",
+    4805,
+    4814
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4816_4829_v1",
+   "key": [
+    "b92PfcokiYI",
+    4816,
+    4829
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4839_4850_v1",
+   "key": [
+    "b92PfcokiYI",
+    4839,
+    4850
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_6109_6120_v1",
+   "key": [
+    "b92PfcokiYI",
+    6109,
+    6120
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_6851_6862_v1",
+   "key": [
+    "b92PfcokiYI",
+    6851,
+    6862
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_8871_8885_v1",
+   "key": [
+    "b92PfcokiYI",
+    8871,
+    8885
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_8962_8971_v1",
+   "key": [
+    "b92PfcokiYI",
+    8962,
+    8971
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10060_10071_v1",
+   "key": [
+    "b92PfcokiYI",
+    10060,
+    10071
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10171_10184_v1",
+   "key": [
+    "b92PfcokiYI",
+    10171,
+    10184
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10591_10605_v1",
+   "key": [
+    "b92PfcokiYI",
+    10591,
+    10605
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10821_10833_v1",
+   "key": [
+    "b92PfcokiYI",
+    10821,
+    10833
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_11018_11029_v1",
+   "key": [
+    "b92PfcokiYI",
+    11018,
+    11029
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_11358_11370_v1",
+   "key": [
+    "b92PfcokiYI",
+    11358,
+    11370
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_11800_11812_v1",
+   "key": [
+    "b92PfcokiYI",
+    11800,
+    11812
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_12508_12520_v1",
+   "key": [
+    "b92PfcokiYI",
+    12508,
+    12520
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_4885_4896_v1",
+   "key": [
+    "b92PfcokiYI",
+    4885,
+    4896
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_7993_8003_v1",
+   "key": [
+    "b92PfcokiYI",
+    7993,
+    8003
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10717_10722_v1",
+   "key": [
+    "b92PfcokiYI",
+    10717,
+    10722
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_12161_12170_v1",
+   "key": [
+    "b92PfcokiYI",
+    12161,
+    12170
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_8974_8983_v1",
+   "key": [
+    "b92PfcokiYI",
+    8974,
+    8983
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_10800_10808_v1",
+   "key": [
+    "b92PfcokiYI",
+    10800,
+    10808
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-b92PfcokiYI",
+   "asset_id": "yt_b92PfcokiYI_11894_11905_v1",
+   "key": [
+    "b92PfcokiYI",
+    11894,
+    11905
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_8_18_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    8,
+    18
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_21_32_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    21,
+    32
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_38_51_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    38,
+    51
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_128_136_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    128,
+    136
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_163_171_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    163,
+    171
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_212_221_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    212,
+    221
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_211_221_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    211,
+    221
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_223_235_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    223,
+    235
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_229_240_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    229,
+    240
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_243_253_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    243,
+    253
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_70_81_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    70,
+    81
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_110_120_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    110,
+    120
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_89_98_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    89,
+    98
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-kbEsGCbQGhM",
+   "asset_id": "yt_kbEsGCbQGhM_191_199_v1",
+   "key": [
+    "kbEsGCbQGhM",
+    191,
+    199
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_7_19_v1",
+   "key": [
+    "nUsElRY2rYk",
+    7,
+    19
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_29_41_v1",
+   "key": [
+    "nUsElRY2rYk",
+    29,
+    41
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_55_67_v1",
+   "key": [
+    "nUsElRY2rYk",
+    55,
+    67
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_80_91_v1",
+   "key": [
+    "nUsElRY2rYk",
+    80,
+    91
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_129_140_v1",
+   "key": [
+    "nUsElRY2rYk",
+    129,
+    140
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_42_52_v1",
+   "key": [
+    "nUsElRY2rYk",
+    42,
+    52
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_151_159_v1",
+   "key": [
+    "nUsElRY2rYk",
+    151,
+    159
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-nUsElRY2rYk",
+   "asset_id": "yt_nUsElRY2rYk_112_118_v1",
+   "key": [
+    "nUsElRY2rYk",
+    112,
+    118
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_19_31_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    19,
+    31
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_40_50_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    40,
+    50
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_64_75_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    64,
+    75
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_77_89_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    77,
+    89
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_132_142_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    132,
+    142
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_151_162_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    151,
+    162
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_180_191_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    180,
+    191
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_203_213_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    203,
+    213
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_104_114_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    104,
+    114
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_167_178_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    167,
+    178
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_117_127_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    117,
+    127
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-s9t4GPW1CFg",
+   "asset_id": "yt_s9t4GPW1CFg_217_223_v1",
+   "key": [
+    "s9t4GPW1CFg",
+    217,
+    223
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_28_39_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    28,
+    39
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_49_61_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    49,
+    61
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_359_371_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    359,
+    371
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_426_438_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    426,
+    438
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_453_465_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    453,
+    465
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_661_672_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    661,
+    672
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_691_704_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    691,
+    704
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_727_738_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    727,
+    738
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_846_857_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    846,
+    857
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1153_1163_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1153,
+    1163
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1190_1202_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1190,
+    1202
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1335_1348_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1335,
+    1348
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1520_1530_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1520,
+    1530
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1547_1558_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1547,
+    1558
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_347_356_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    347,
+    356
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_621_630_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    621,
+    630
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_1421_1429_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    1421,
+    1429
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_88_96_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    88,
+    96
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  },
+  {
+   "job": "lil_durk-xZ1e-lF1ttg",
+   "asset_id": "yt_xZ1e-lF1ttg_924_932_v1",
+   "key": [
+    "xZ1e-lF1ttg",
+    924,
+    932
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "indeterminate",
+   "cause": "copyright_receipt assente nei metadati (legacy delivery-only audit)"
+  }
+ ],
+ "inventory_scope": "full_folder"
+}

@@ -538,6 +538,10 @@ func (a *RemoteFinalJobAdapter) AttachFinalJobForDelivery(ctx context.Context, j
 	attachStarted := time.Now()
 	remote, err := a.attachFinalJob(ctx, id, budget, req)
 	recordRemoteFinalJobWait(ctx, attachStarted)
+	switch strings.ToUpper(strings.TrimSpace(remote.Status)) {
+	case "SUCCEEDED", "FAILED", "CANCELLED", "CANCELED", "STALE":
+		a.releaseFinalJobSplitHandoff(id)
+	}
 	receipt, downloadErr := a.materializeFinalReceipt(ctx, req, finalJobResult(id, remote))
 	if downloadErr != nil {
 		return receipt, errors.Join(finalJobWaitError(err), downloadErr)
@@ -723,6 +727,44 @@ func finalJobWaitError(err error) error {
 // worker names a cache path on a machine this Producer cannot read, so the only
 // way to answer "which segment was that" is the plan that produced it. Off by
 // default: the envelopes carry script text and asset locators.
+func keepFinalJobEnvelope(runID, phase string, body map[string]any) {
+	dir := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_DUMP_DIR"))
+	if dir == "" {
+		return
+	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		log.Printf("final_job envelope dump dir %s: %v", dir, err)
+		return
+	}
+	raw, err := json.MarshalIndent(body, "", "  ")
+	if err != nil {
+		log.Printf("final_job envelope dump %s: %v", phase, err)
+		return
+	}
+	key, _ := body["idempotency_key"].(string)
+	key = strings.NewReplacer("/", "_", "\\", "_", "..", "_").Replace(strings.TrimSpace(key))
+	if key == "" {
+		key = "unknown-key"
+	}
+	path := filepath.Join(dir, runID+"-"+phase+"-"+key+".json")
+	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	if err != nil {
+		if !errors.Is(err, os.ErrExist) {
+			log.Printf("final_job envelope dump %s: %v", path, err)
+		}
+		return
+	}
+	if _, err := file.Write(raw); err != nil {
+		log.Printf("final_job envelope dump %s: %v", path, err)
+	}
+	if err := file.Close(); err != nil {
+		log.Printf("final_job envelope dump %s: %v", path, err)
+	}
+}
+
+// keepFinalJobEnvelopes is retained for the serial handoff, which records its
+// two payloads as one observation. Split PREPARE/FINALIZE uses the phase-local
+// append-only writer above so a later phase never rewrites PREPARE evidence.
 func keepFinalJobEnvelopes(runID string, prepare, finalize map[string]any) {
 	dir := strings.TrimSpace(knobs.String("VELOX_FINAL_JOB_DUMP_DIR"))
 	if dir == "" {

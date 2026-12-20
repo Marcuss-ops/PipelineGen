@@ -1,0 +1,70 @@
+{
+  "group": "chicago_drill",
+  "video_url": "https://www.youtube.com/watch?v=kiarrGdZPZ0",
+  "title": "T.K. Kirkland Says To Vlad Tv Everybody Has To Be Scared Of Something",
+  "channel": "Rich Motion",
+  "celebrity": "Chicago Drill",
+  "editorial_topics": [
+    "Chicago drill",
+    "FBG Duck",
+    "King Von",
+    "BloodHound Q50",
+    "Tay Savage",
+    "Rico Recklezz",
+    "THF Bayzoo",
+    "O'Block"
+  ],
+  "speakers": [
+    "FBG Duck",
+    "LaSheena Weekly",
+    "Tay Savage",
+    "Rico Recklezz",
+    "Lil Scoom89",
+    "800 TJ",
+    "THF Bayzoo",
+    "BloodHound Q50",
+    "TK Kirkland"
+  ],
+  "mentioned_people": [
+    "FBG Duck",
+    "LaSheena Weekly",
+    "Tay Savage",
+    "Rico Recklezz",
+    "Lil Scoom89",
+    "800 TJ",
+    "THF Bayzoo",
+    "BloodHound Q50",
+    "TK Kirkland"
+  ],
+  "folder_id": "1HdFn0qghebKVLmnhY9rTwo_RIwLexNod",
+  "subfolder_name": "20261220-clips-kiarrGdZPZ0",
+  "max_clip": 14,
+  "clips": [
+    {
+      "clip_id": 1,
+      "start": "00:02",
+      "end": "00:15",
+      "topic": "Bloodhound Q50, a rapper from Chicago, was murdered. 22 years old",
+      "vector_description": "bloodhound q50 rapper chicago murdered years old well interviewed year ago alright good kid prepared front cameras told",
+      "summary": "Bloodhound Q50, a rapper from Chicago, was murdered. 22 years old. Well, I interviewed him a year ago. Alright . Good kid, very well prepared in front of the cameras. And I told him in the interview, \"Hey, you...",
+      "speakers": [
+        "FBG Duck",
+        "LaSheena Weekly"
+      ]
+    },
+    {
+      "clip_id": 2,
+      "start": "00:19",
+      "end": "00:29",
+      "topic": "lose? Absolutely. Because that's just how this is , people. Yes",
+      "vector_description": "lose absolutely because that's people yes don't time waste never chicago drill fbg duck king von bloodhound q50 tay savage rico recklezz thf bayzoo o'block",
+      "summary": "lose? Absolutely. Because that's just how this is , people. Yes that's how it is. And you don't have time to waste because there are people who never get out of this.",
+      "speakers": [
+        "FBG Duck",
+        "LaSheena Weekly"
+      ]
+    }
+  ],
+  "hooks": [],
+  "micro": []
+}

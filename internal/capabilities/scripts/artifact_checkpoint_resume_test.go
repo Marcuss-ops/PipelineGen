@@ -59,7 +59,7 @@ func localizedResumeInput(runID, sceneID, clipID string, lang Language) Localize
 
 func localizedResumeCheckpoint(t *testing.T, in LocalizedRenderInput, rendered LocalizedRenderResult) ArtifactCheckpoint {
 	t.Helper()
-	key, err := ArtifactCheckpointKey(in.SceneID, in.ClipID, string(in.Language))
+	key, err := localizedRenderArtifactCheckpointKey(in.SceneID, in.ClipID, string(in.Language), in.PlacementIndex, in.SourceInMS, in.SourceOutMS)
 	require.NoError(t, err)
 	payload, err := json.Marshal(rendered)
 	require.NoError(t, err)
@@ -124,7 +124,7 @@ func TestLocalizedRenderCheckpointResumeSurvivesRunnerRestart(t *testing.T) {
 	err := first.enqueueLocalizedRender(ctx, in)
 	require.Error(t, err, "the simulated crash must fail the first attempt")
 
-	key, err := ArtifactCheckpointKey(in.SceneID, in.ClipID, string(in.Language))
+	key, err := localizedRenderArtifactCheckpointKey(in.SceneID, in.ClipID, string(in.Language), in.PlacementIndex, in.SourceInMS, in.SourceOutMS)
 	require.NoError(t, err)
 	checkpoint, err := artifactRepo.GetArtifactCheckpoint(ctx, in.RunID, ArtifactCheckpointLocalizedRender, key)
 	require.NoError(t, err)
@@ -241,10 +241,10 @@ func TestLocalizedRenderCheckpointResumeRejectsProcessorVersion(t *testing.T) {
 	require.Nil(t, stored)
 }
 
-// TestLocalizedRenderCheckpointResumeRejectsChangedStagedBytes proves a
-// checkpoint whose local file no longer matches its SHA is not uploaded as if
-// it were the certified render.
-func TestLocalizedRenderCheckpointResumeRejectsChangedStagedBytes(t *testing.T) {
+// TestLocalizedRenderCheckpointResumeDefersStagedHashToPublisher proves the
+// resume loader avoids a full MP4 read; the publisher performs the full hash
+// immediately before the upload boundary.
+func TestLocalizedRenderCheckpointResumeDefersStagedHashToPublisher(t *testing.T) {
 	ctx := context.Background()
 	runner, _, _, _, _, _ := newTestRunner()
 	artifactRepo := newMemoryArtifactCheckpointRepository()
@@ -259,8 +259,8 @@ func TestLocalizedRenderCheckpointResumeRejectsChangedStagedBytes(t *testing.T) 
 	require.NoError(t, artifactRepo.SaveArtifactCheckpoint(ctx, localizedResumeCheckpoint(t, in, rendered)))
 
 	require.NoError(t, runner.enqueueLocalizedRender(ctx, in))
-	require.Empty(t, enq.recovered)
-	require.Len(t, enq.snapshot(), 1)
+	require.Len(t, enq.recovered, 1)
+	require.Empty(t, enq.snapshot())
 }
 
 // TestLocalizedRenderCheckpointResumeVerifierMissExecutesAndInvalidates makes
@@ -334,4 +334,27 @@ func TestLocalizedRenderCheckpointResumeOffLeavesEnvelopePath(t *testing.T) {
 	stored, err := artifactRepo.GetArtifactCheckpoint(ctx, in.RunID, ArtifactCheckpointLocalizedRender, cp.Key)
 	require.NoError(t, err)
 	require.NotNil(t, stored, "resume-off must not mutate the store")
+}
+
+func TestLocalizedRenderCheckpointIdentityIncludesPlacementAndWindow(t *testing.T) {
+	base := localizedResumeInput("run-identity", "scene-1", "clip-1", "it")
+	base.PlacementIndex = 0
+	base.SourceInMS = 0
+	base.SourceOutMS = 5000
+	otherPlacement := base
+	otherPlacement.PlacementIndex = 1
+	otherWindow := base
+	otherWindow.SourceInMS = 5000
+	otherWindow.SourceOutMS = 10000
+
+	baseKey, err := localizedRenderArtifactCheckpointKey(base.SceneID, base.ClipID, string(base.Language), base.PlacementIndex, base.SourceInMS, base.SourceOutMS)
+	require.NoError(t, err)
+	placementKey, err := localizedRenderArtifactCheckpointKey(otherPlacement.SceneID, otherPlacement.ClipID, string(otherPlacement.Language), otherPlacement.PlacementIndex, otherPlacement.SourceInMS, otherPlacement.SourceOutMS)
+	require.NoError(t, err)
+	windowKey, err := localizedRenderArtifactCheckpointKey(otherWindow.SceneID, otherWindow.ClipID, string(otherWindow.Language), otherWindow.PlacementIndex, otherWindow.SourceInMS, otherWindow.SourceOutMS)
+	require.NoError(t, err)
+	require.NotEqual(t, baseKey, placementKey)
+	require.NotEqual(t, baseKey, windowKey)
+	require.NotEqual(t, localizedRenderCheckpointFingerprint(base), localizedRenderCheckpointFingerprint(otherWindow))
+	require.NotEqual(t, localizedRenderCheckpointFingerprint(base), localizedRenderCheckpointFingerprint(otherPlacement))
 }

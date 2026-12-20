@@ -1,0 +1,29 @@
+{
+ "reason": "longform/intervista completa: finestre euristiche (breve o sparse su video molto lungo)",
+ "date": "2026-12-20",
+ "video_id": "VW1ENt8HNtE",
+ "batch": "chicago_drill-VW1ENt8HNtE",
+ "report": {
+  "video_id": "VW1ENt8HNtE",
+  "duration_s": 11293.6,
+  "clips": 24,
+  "hooks": 4,
+  "micros": 3,
+  "min_clips": 30,
+  "min_hooks": 5,
+  "min_micro": 5,
+  "bucket_min": 20,
+  "buckets_covered": 10,
+  "min_buckets": 5,
+  "max_gap_min": 28.8,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "clips 24 < 30",
+   "hooks 4 < 5",
+   "micro 3 < 5",
+   "max_gap 28.8m > 25m"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

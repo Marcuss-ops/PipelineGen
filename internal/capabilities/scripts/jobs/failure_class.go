@@ -76,7 +76,7 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 	// retrying the same request cannot bring the word count inside its bounds.
 	// Without this case the code fell through to Unknown and consumed provider
 	// retries even though no provider call could change the measured text.
-	if code == "WORD_BUDGET_FAILED" {
+	if code == "WORD_BUDGET_FAILED" || strings.HasPrefix(code, "EDITORIAL_") {
 		return job.FailureDeterministic
 	}
 

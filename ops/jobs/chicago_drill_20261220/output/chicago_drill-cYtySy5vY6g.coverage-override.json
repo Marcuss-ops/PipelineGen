@@ -1,0 +1,28 @@
+{
+ "reason": "short: finestra corretta post-ffprobe",
+ "date": "2026-12-20",
+ "video_id": "cYtySy5vY6g",
+ "batch": "chicago_drill-cYtySy5vY6g",
+ "report": {
+  "video_id": "cYtySy5vY6g",
+  "duration_s": 39.0,
+  "clips": 2,
+  "hooks": 0,
+  "micros": 0,
+  "min_clips": 4,
+  "min_hooks": 1,
+  "min_micro": 1,
+  "bucket_min": null,
+  "buckets_covered": 0,
+  "min_buckets": 0,
+  "max_gap_min": 0.3,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "clips 2 < 4",
+   "hooks 0 < 1",
+   "micro 0 < 1"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

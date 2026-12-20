@@ -119,7 +119,7 @@ func TestLocalizedRenderDualWriteMatchesEnvelopeAtBothStages(t *testing.T) {
 	})
 	require.NoError(t, runner.recordLocalizedRenderReady(ctx, runID, exec, result, staged))
 
-	key, err := ArtifactCheckpointKey(staged.SceneID, staged.ClipID, string(staged.Language))
+	key, err := localizedRenderArtifactCheckpointKey(staged.SceneID, staged.ClipID, string(staged.Language), staged.PlacementIndex, staged.SourceInUS/1000, staged.SourceOutUS/1000)
 	require.NoError(t, err)
 	checkpoint, err := artifactRepo.GetArtifactCheckpoint(ctx, runID, ArtifactCheckpointLocalizedRender, key)
 	require.NoError(t, err)
@@ -197,7 +197,7 @@ func TestLocalizedRenderDualWriteUsesDurableRunIDNotJobID(t *testing.T) {
 	staged.CheckpointFingerprint = strings.Repeat("e", 64)
 	require.NoError(t, runner.recordLocalizedRenderReady(ctx, runID, exec, &GenerateResult{}, staged))
 
-	key, err := ArtifactCheckpointKey(staged.SceneID, staged.ClipID, string(staged.Language))
+	key, err := localizedRenderArtifactCheckpointKey(staged.SceneID, staged.ClipID, string(staged.Language), staged.PlacementIndex, staged.SourceInUS/1000, staged.SourceOutUS/1000)
 	require.NoError(t, err)
 	checkpoint, err := artifactRepo.GetArtifactCheckpoint(ctx, runID, ArtifactCheckpointLocalizedRender, key)
 	require.NoError(t, err)

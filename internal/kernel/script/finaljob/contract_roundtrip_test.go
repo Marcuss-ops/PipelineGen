@@ -94,6 +94,14 @@ func TestEnvelopeV1RoundTripKeepsPlanBytesAndHash(t *testing.T) {
 	if err != nil {
 		t.Fatalf("MasterPayloads: %v", err)
 	}
+	prepareOnly, err := envelope.MasterPreparePayload()
+	if err != nil || !reflect.DeepEqual(prepare, prepareOnly) {
+		t.Fatalf("MasterPreparePayload differs from combined adapter: err=%v", err)
+	}
+	finalizeOnly, err := envelope.MasterFinalizePayload()
+	if err != nil || !reflect.DeepEqual(finalize, finalizeOnly) {
+		t.Fatalf("MasterFinalizePayload differs from combined adapter: err=%v", err)
+	}
 	roundTrip, err := BuildEnvelope(envelope.RunID, prepare, finalize)
 	if err != nil {
 		t.Fatalf("BuildEnvelope: %v", err)

@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/subtitlegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
@@ -42,10 +43,9 @@ const (
 	ArtifactCheckpointCutoverEnv = "SCRIPT_ARTIFACT_CHECKPOINT_CUTOVER"
 
 	// localizedRenderCheckpointProcessorVersion identifies the code that
-	// produced the checkpoint body. v2 fingerprints the ENQUEUE inputs (the
-	// v1 fingerprint incorrectly included RenderJobID, an output). Rows from
-	// v1 are therefore not reusable and are fetched by the resumed unit.
-	localizedRenderCheckpointProcessorVersion = "localized-render/v2"
+	// produced the checkpoint body. v3 adds placement and effective-window
+	// inputs to v2's ENQUEUE fingerprint, so older rows are not reused.
+	localizedRenderCheckpointProcessorVersion = "localized-render/v3"
 )
 
 // SetArtifactCheckpointRepository wires the optional per-artifact store. Nil
@@ -114,7 +114,7 @@ func (r *Runner) saveLocalizedRenderArtifactCheckpoint(ctx context.Context, runI
 	if r == nil || !r.artifactCheckpointDualWrite || r.artifactCheckpoints == nil {
 		return nil
 	}
-	key, err := ArtifactCheckpointKey(rendered.SceneID, rendered.ClipID, string(rendered.Language))
+	key, err := localizedRenderArtifactCheckpointKey(rendered.SceneID, rendered.ClipID, string(rendered.Language), rendered.PlacementIndex, rendered.SourceInUS/1000, rendered.SourceOutUS/1000)
 	if err != nil {
 		return fmt.Errorf("localized render: artifact checkpoint key: %w", err)
 	}
@@ -161,6 +161,7 @@ func (r *Runner) saveLocalizedRenderArtifactCheckpoint(ctx context.Context, runI
 // "can this recorded artifact be reused for this unit?". That is why the
 // render job id cannot participate.
 func localizedRenderCheckpointFingerprint(in LocalizedRenderInput) string {
+	windowStartMS, windowEndMS, _ := subtitlegate.EffectiveWindow(in.SourceInMS, in.SourceOutMS, in.MaxDurationMS)
 	voiceover := struct {
 		ID       string  `json:"id"`
 		Duration float64 `json:"duration,omitempty"`
@@ -179,6 +180,10 @@ func localizedRenderCheckpointFingerprint(in LocalizedRenderInput) string {
 		ClipAssetID    string            `json:"clip_asset_id"`
 		ClipSHA256     string            `json:"clip_sha256"`
 		ClipDurationMS int64             `json:"clip_duration_ms"`
+		PlacementIndex int               `json:"placement_index"`
+		SourceInMS     int64             `json:"source_in_ms"`
+		SourceOutMS    int64             `json:"source_out_ms"`
+		MaxDurationMS  int64             `json:"max_duration_ms"`
 		Voiceover      struct {
 			ID       string  `json:"id"`
 			Duration float64 `json:"duration,omitempty"`
@@ -197,6 +202,10 @@ func localizedRenderCheckpointFingerprint(in LocalizedRenderInput) string {
 		ClipAssetID:             in.ClipAssetID,
 		ClipSHA256:              in.ClipSHA256,
 		ClipDurationMS:          in.ClipDurationMS,
+		PlacementIndex:          in.PlacementIndex,
+		SourceInMS:              windowStartMS,
+		SourceOutMS:             windowEndMS,
+		MaxDurationMS:           in.MaxDurationMS,
 		Voiceover:               voiceover,
 		Render:                  in.Render,
 		Overlays:                in.Overlays,
@@ -210,6 +219,16 @@ func localizedRenderCheckpointFingerprint(in LocalizedRenderInput) string {
 		return digest.SHA256Bytes([]byte(in.SceneID + "\x00" + in.ClipID + "\x00" + string(in.Language) + "\x00" + in.Text + "\x00" + in.SourceText))
 	}
 	return digest.SHA256Bytes(body)
+}
+
+func localizedRenderEffectiveWindow(in LocalizedRenderInput) (int64, int64) {
+	startMS, endMS, _ := subtitlegate.EffectiveWindow(in.SourceInMS, in.SourceOutMS, in.MaxDurationMS)
+	return startMS, endMS
+}
+
+func localizedRenderArtifactCheckpointKey(sceneID, clipID, language string, placement int, sourceInMS, sourceOutMS int64) (string, error) {
+	identity := fmt.Sprintf("placement-%d-window-%d-%d", placement, sourceInMS, sourceOutMS)
+	return ArtifactCheckpointKey(sceneID, clipID, language, identity)
 }
 
 // localizedRenderCheckpointURI prefers the durable object-store URL, then the

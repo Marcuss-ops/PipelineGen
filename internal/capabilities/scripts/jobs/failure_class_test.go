@@ -107,6 +107,13 @@ func TestClassifyRunFailure_MeasuredMessages(t *testing.T) {
 			want:    job.FailureDeterministic,
 		},
 		{
+			name:    "measured editorial budget rejection is deterministic",
+			stage:   "COMPILING_AUDIO",
+			code:    "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE",
+			message: "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover 0.0min, want 10-15min",
+			want:    job.FailureDeterministic,
+		},
+		{
 			name:    "unusable timed cues are a source defect, not a transient render failure",
 			stage:   "RENDERING_VIDEO",
 			code:    "RENDERING_FAILED",

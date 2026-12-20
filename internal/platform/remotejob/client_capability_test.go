@@ -163,3 +163,32 @@ func TestCheckCapabilitiesCachesInventory(t *testing.T) {
 		t.Fatalf("expected a single cached inventory request, got %d", calls.Load())
 	}
 }
+
+func TestCheckCapabilitiesDoesNotUseExpiredInventoryWhenRefreshFails(t *testing.T) {
+	var calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if calls.Add(1) == 1 {
+			_, _ = w.Write([]byte(`{"capabilities":["video_source_certification.v1"]}`))
+			return
+		}
+		http.Error(w, "worker inventory unavailable", http.StatusServiceUnavailable)
+	}))
+	defer server.Close()
+
+	client := New(server.URL, "test-token")
+	if err := client.CheckCapabilities(context.Background(), "video_source_certification.v1"); err != nil {
+		t.Fatalf("initial inventory: %v", err)
+	}
+	client.capMu.Lock()
+	client.capCachedAt = time.Now().Add(-2 * capabilityCacheTTL)
+	client.capMu.Unlock()
+
+	err := client.CheckCapabilities(context.Background(), "video_source_certification.v1")
+	var probe *CapabilityProbeUnavailableError
+	if !errors.As(err, &probe) || !probe.IsRetryable() {
+		t.Fatalf("expired inventory refresh error = %v, want retryable probe failure", err)
+	}
+	if got := calls.Load(); got != 1+capabilityProbeAttempts {
+		t.Fatalf("inventory requests = %d, want initial read plus %d refresh attempts", got, capabilityProbeAttempts)
+	}
+}

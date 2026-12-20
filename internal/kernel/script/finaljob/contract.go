@@ -529,6 +529,77 @@ func (e EnvelopeV1) MasterPayloads() (map[string]any, map[string]any, error) {
 	})
 }
 
+// MasterPreparePayload adapts only the PREPARE phase for the split transport.
+// It preserves strict envelope/plan validation and the legacy concrete number
+// types without allocating the FINALIZE transport map that this request will
+// not send.
+func (e EnvelopeV1) MasterPreparePayload() (map[string]any, error) {
+	if err := e.Validate(); err != nil {
+		return nil, err
+	}
+	raw, err := json.Marshal(e.Prepare)
+	if err != nil {
+		return nil, fmt.Errorf("encode final_job PREPARE: %w", err)
+	}
+	payload, err := decodeMasterPayload(raw)
+	if err != nil {
+		return nil, err
+	}
+	normalizeMasterPayloadNumbers(payload)
+	return payload, nil
+}
+
+// MasterFinalizePayload adapts only FINALIZE for the split transport, keeping
+// runtime assets and overlays typed until this exact serialization boundary.
+func (e EnvelopeV1) MasterFinalizePayload() (map[string]any, error) {
+	if err := e.Validate(); err != nil {
+		return nil, err
+	}
+	finalize := FinalizeEnvelopeV1{
+		IdempotencyKey: e.Finalize.IdempotencyKey,
+		RuntimeAssets:  e.Finalize.RuntimeAssets,
+		RuntimePayload: e.Finalize.RuntimePayload,
+	}
+	assets := make([]any, 0, len(finalize.RuntimeAssets))
+	for i, asset := range finalize.RuntimeAssets {
+		mapped, err := asset.Map()
+		if err != nil {
+			return nil, fmt.Errorf("encode final_job runtime asset %d: %w", i, err)
+		}
+		assets = append(assets, mapped)
+	}
+	overlays, err := decodeMasterValue(finalize.RuntimePayload.Overlays)
+	if err != nil {
+		return nil, fmt.Errorf("encode final_job overlays: %w", err)
+	}
+	runtimePayload := map[string]any{
+		"video_name":  finalize.RuntimePayload.VideoName,
+		"script_text": finalize.RuntimePayload.ScriptText,
+		"overlays":    overlays,
+	}
+	if finalize.RuntimePayload.OverlayManifest != nil {
+		manifest, err := decodeMasterValue(finalize.RuntimePayload.OverlayManifest)
+		if err != nil {
+			return nil, fmt.Errorf("encode final_job overlay manifest: %w", err)
+		}
+		runtimePayload["overlay_manifest"] = manifest
+	}
+	if audio := finalize.RuntimePayload.RuntimeAudio; audio != nil {
+		runtimePayload["runtime_audio"] = map[string]any{
+			"voiceover_asset_id":         audio.VoiceoverAssetID,
+			"voiceover_volume":           audio.VoiceoverVolume,
+			"voiceover_duration_seconds": audio.VoiceoverDurationSeconds,
+		}
+	}
+	normalizeMasterPayloadNumbers(runtimePayload)
+	normalizeOverlayPayloadNumberKinds(runtimePayload)
+	return map[string]any{
+		"idempotency_key": finalize.IdempotencyKey,
+		"runtime_assets":  assets,
+		"runtime_payload": runtimePayload,
+	}, nil
+}
+
 func decodeMasterPayload(raw []byte) (map[string]any, error) {
 	decoder := json.NewDecoder(bytes.NewReader(raw))
 	decoder.UseNumber()

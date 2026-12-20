@@ -320,6 +320,13 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, renderCtx context.
 	readyRenders := append([]LocalizedRenderInput(nil), pendingRenders...)
 	pendingRenders = nil
 	pendingMu.Unlock()
+	// Resolve and seal the entire post-TTS placement wave before starting any
+	// localized renderer. A bad final scene must not race with an earlier
+	// scene's GPU submit.
+	readyRenders, err = r.preflightLocalizedRenderWave(renderCtx, readyRenders)
+	if err != nil {
+		return results, err
+	}
 	for _, input := range readyRenders {
 		input := input
 		renderStartedOnce.Do(func() {

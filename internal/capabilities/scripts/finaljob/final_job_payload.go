@@ -62,18 +62,29 @@ func BuildFinalJobEnvelopeV1(ctx context.Context, runID string, req contract.Gen
 // BuildFinalJobSplitEnvelopeV1 validates a split handoff before either phase
 // crosses the Master boundary. The PREPARE plan stays the sealed base plan;
 // the FINALIZE document is the base payload plus the late overlay supplement.
-func BuildFinalJobSplitEnvelopeV1(runID string, source FinalJobSourceHandoff, finalize finaljob.FinalizeEnvelopeV1) (FinalJobEnvelopeV1, error) {
+func BuildFinalJobSplitEnvelopeV1(runID string, source FinalJobSourceHandoff, finalize finaljob.FinalizeEnvelopeV1, compiledPlan ...FinalJobCompiledPlanV2) (FinalJobEnvelopeV1, error) {
 	if strings.TrimSpace(runID) == "" {
 		return FinalJobEnvelopeV1{}, fmt.Errorf("final_job split envelope requires a run id")
 	}
 	var plan FinalJobCompiledPlanV2
-	decoder := json.NewDecoder(strings.NewReader(source.Prepare.CompiledRenderPlanJSON))
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&plan); err != nil {
-		return FinalJobEnvelopeV1{}, fmt.Errorf("final_job split compiled plan DTO: %w", err)
+	if len(compiledPlan) > 1 {
+		return FinalJobEnvelopeV1{}, fmt.Errorf("final_job split accepts at most one prevalidated compiled plan")
 	}
-	if err := decoder.Decode(new(any)); err != io.EOF {
-		return FinalJobEnvelopeV1{}, fmt.Errorf("final_job split compiled plan DTO: trailing JSON data")
+	if len(compiledPlan) == 1 {
+		plan = compiledPlan[0]
+		canonical, err := json.Marshal(plan)
+		if err != nil || string(canonical) != source.Prepare.CompiledRenderPlanJSON {
+			return FinalJobEnvelopeV1{}, fmt.Errorf("final_job split compiled plan differs from PREPARE bytes")
+		}
+	} else {
+		decoder := json.NewDecoder(strings.NewReader(source.Prepare.CompiledRenderPlanJSON))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&plan); err != nil {
+			return FinalJobEnvelopeV1{}, fmt.Errorf("final_job split compiled plan DTO: %w", err)
+		}
+		if err := decoder.Decode(new(any)); err != io.EOF {
+			return FinalJobEnvelopeV1{}, fmt.Errorf("final_job split compiled plan DTO: trailing JSON data")
+		}
 	}
 	envelope := FinalJobEnvelopeV1{
 		SchemaVersion: finaljob.EnvelopeSchemaV1,

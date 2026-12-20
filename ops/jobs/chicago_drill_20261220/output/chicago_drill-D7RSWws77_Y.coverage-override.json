@@ -1,0 +1,26 @@
+{
+ "reason": "short <60s: copertura parziale dichiarata",
+ "date": "2026-12-20",
+ "video_id": "D7RSWws77_Y",
+ "batch": "chicago_drill-D7RSWws77_Y",
+ "report": {
+  "video_id": "D7RSWws77_Y",
+  "duration_s": 54.4,
+  "clips": 2,
+  "hooks": 1,
+  "micros": 1,
+  "min_clips": 4,
+  "min_hooks": 1,
+  "min_micro": 1,
+  "bucket_min": null,
+  "buckets_covered": 0,
+  "min_buckets": 0,
+  "max_gap_min": 0.4,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "clips 2 < 4"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

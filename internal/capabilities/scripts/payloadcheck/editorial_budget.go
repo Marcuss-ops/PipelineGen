@@ -8,11 +8,6 @@ import (
 )
 
 const (
-	// Keep a substantial final closing section; certified audio duration
-	// remains the final authority at runtime. Word bounds are a coarse guard.
-	// The certified audio duration remains the final authority at runtime.
-	epilogueMinWords = 900
-	epilogueMaxWords = 1350
 	// Narrated bridge (raccordo) ceiling between original clips.
 	raccordoMaxWords = 45
 	// Minimum original-clip placements in a longform episode.
@@ -73,12 +68,12 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 		epilogueWords += declaredSegmentWords(seg)
 	}
 	switch {
-	case epilogueWords < epilogueMinWords:
+	case epilogueWords < scriptpkg.LongformEpilogueMinWords:
 		out = append(out, fmt.Sprintf("%s: EPILOGUE_WORD_BUDGET_MISSING epilogue %s declares %d words, want %d-%d",
-			ref, strings.Join(epilogueIDs, ","), epilogueWords, epilogueMinWords, epilogueMaxWords))
-	case epilogueWords > epilogueMaxWords:
+			ref, strings.Join(epilogueIDs, ","), epilogueWords, scriptpkg.LongformEpilogueMinWords, scriptpkg.LongformEpilogueMaxWords))
+	case epilogueWords > scriptpkg.LongformEpilogueMaxWords:
 		out = append(out, fmt.Sprintf("%s: EPILOGUE_WORD_BUDGET_EXCEEDED epilogue %s declares %d words, max %d",
-			ref, strings.Join(epilogueIDs, ","), epilogueWords, epilogueMaxWords))
+			ref, strings.Join(epilogueIDs, ","), epilogueWords, scriptpkg.LongformEpilogueMaxWords))
 	}
 
 	// Narrated bridges (raccordi) must stay short when the body alternates
