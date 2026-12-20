@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=n6T3XXUkZtI",
+ "title": "Delitto di Garlasco, le parole di Luciano Garofano - Patù, la passione delle idee 16/12/2026",
+ "channel": "Rai",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:15",
+   "end": "00:28",
+   "topic": "L'abbiamo desunto soltanto dal decreto di perquisizione",
+   "vector_description": "frattempo diffuso peraltro mediaticamente ricevuto sapete nessun avviso garanzia abbiamo desunto soltanto Garlasco Patu 16-12 parole Garofano Chiara Poggi Alberto Stasi",
+   "summary": "nel frattempo si era diffuso, peraltro mediaticamente, perché io non ho ricevuto eh come sapete, nessun avviso di garanzia. L'abbiamo desunto soltanto dal decreto di perquisizione…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:41",
+   "end": "00:55",
+   "topic": "Ho mai visto un accanimento mediatico così veicolato dalla dall'odio, dalla volgarità",
+   "vector_description": "mai visto accanimento mediatico così veicolato dall odio volgarità cattiveria base soltanto Garlasco Patu 16-12 parole Garofano Chiara Poggi Alberto Stasi",
+   "summary": "ho mai visto un accanimento mediatico così veicolato dalla dall'odio, dalla volgarità, dalla cattiveria sulla base soltanto di ipotesi che l'autorità giudiziaria valuterà, ma che"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:02",
+   "end": "01:16",
+   "topic": "Tenevo a chiarire la mia posizione visto che si erano diffuse delle situazioni non",
+   "vector_description": "sereno tenevo chiarire mia posizione visto diffuse situazioni chiare ricevuto ringrazio procura Garlasco Patu 16-12 parole Garofano Chiara Poggi Alberto Stasi",
+   "summary": "tenevo a chiarire la mia posizione visto che si erano diffuse delle situazioni non chiare. E quindi sono sereno, sono sereno di essere stato ricevuto e ringrazio la Procura della"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:19",
+   "end": "01:33",
+   "topic": "Io non avevo da nascondere nulla e non ho da nascondermi",
+   "vector_description": "ricordo nascondere riguardava cui tutti avete strumentalizzato miei presi esempio cose volevo Garlasco Patu 16-12 parole Garofano Chiara Poggi Alberto Stasi",
+   "summary": "che riguardava anche i \"non ricordo\", su cui tutti voi avete strumentalizzato perché i miei \"non ricordo\" sono stati presi ad esempio di cose che io volevo nascondere. Io non avevo da nascondere nulla e non ho da nascondermi."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:04",
+   "end": "00:17",
+   "topic": "Non c'erano domande",
+   "vector_description": "avvocato domande mio carra procura ritenuto elementi interrogarmi tenuto chiarire tutto già Garlasco Patu 16-12 parole Garofano Chiara Poggi Alberto Stasi hook",
+   "summary": "Non c'erano domande…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:26",
+   "end": "00:33",
+   "topic": "Chiarito tutto quello che, naturalmente è mia conoscenza, rispondendo che io e tutti i",
+   "vector_description": "chiarito tutto naturalmente mia conoscenza rispondendo tutti miei collaboratori abbiamo sempre lavorato Garlasco Patu 16-12 parole Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "chiarito tutto quello che, naturalmente è mia conoscenza, rispondendo che io e tutti i miei collaboratori abbiamo sempre lavorato onestamente; e colgo"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:55",
+   "end": "01:02",
+   "topic": "Giudiziaria valuterà, ma che mediaticamente per tutti voi sono diventate delle realtà",
+   "vector_description": "giudiziaria valuterà mediaticamente tutti diventate realtà veramente vergognoso oggi tenevo chiarire mia Garlasco Patu 16-12 parole Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "giudiziaria valuterà, ma che mediaticamente per tutti voi sono diventate delle realtà. Questo è veramente vergognoso. Quindi oggi ci tenevo a chiarire la mia posizione"
+  }
+ ]
+}

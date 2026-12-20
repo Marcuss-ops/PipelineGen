@@ -1,0 +1,2677 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "sauce-walka-02-dandridge-brown-manhunt-20261219",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "sauce_walka_02_dandridge_brown_manhunt",
+      "project": "sauce-walka-02-dandridge-brown-manhunt-20261219",
+      "title": "Suspect Found Dead In Houston & Second Arrest In Clarksville: Sauce Walka Case Update",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, circa 40–48 minuti. Apri con cinque clip originali brevi. Alterna raccordi narrati brevi e clip originali integrali con il loro audio. Chiudi con un solo epilogo completo di circa 10–15 minuti. Tono prudente, nessun verdetto: distingui sempre richieste, ipotesi delle parti e accertamenti giudiziari.",
+      "source": {
+        "type": "clips",
+        "topic": "The federal manhunt after the Memphis ambush: suspect Jayden Dandridge found killed in Houston and Kevin L. Brown arrested in Clarksville, Tennessee.",
+        "source_text": "Within weeks of Memphis, the investigation stretched across three states. Suspect Jayden Dandridge was found dead in Houston before investigators could ever put him in a courtroom, and U.S. Marshals closed in on second suspect Kevin L. Brown in Clarksville, Tennessee.",
+        "clip_ids": [
+          "yt_OjMP_sCjq6M_36_49_v1",
+          "yt_rQ9GZ1wkp2k_30_42_v1",
+          "yt_rvXDnJoCgn4_39_51_v1",
+          "yt_nfUh17LiT-0_19_30_v1",
+          "yt_dOtbngKlPkw_3_14_v1",
+          "yt_JmIx5qChzJ4_53_81_v1",
+          "yt_guH_BTLInOc_1180_1203_v1",
+          "yt_rvXDnJoCgn4_39_50_v1",
+          "yt_Tu-r0aCJqnw_330_341_v1",
+          "yt_rvXDnJoCgn4_29_39_v1",
+          "yt_bYu14rK77fA_1291_1301_v1",
+          "yt_byG2_0gACAg_47_55_v1",
+          "yt_Rfh7W6ntvPg_45_52_v1",
+          "yt_4C6p1AY95yg_916_978_v1",
+          "yt_4C6p1AY95yg_0_50_v1",
+          "yt_eSQqa7xVBQc_818_858_v1",
+          "yt_u2wkb1evW7k_721_761_v1",
+          "yt_JCPQDH-dz4o_1312_1352_v1",
+          "yt_92wcHUYU22s_3458_3497_v1",
+          "yt_7K6uEuGWU0c_855_894_v1",
+          "yt_7K6uEuGWU0c_157_196_v1",
+          "yt_MO4SvonfbPQ_980_1019_v1",
+          "yt_BEzS8jPxOw0_747_786_v1",
+          "yt_eaAHXmTPJEA_2708_2747_v1",
+          "yt_ptzpRoQ2LM0_1312_1351_v1",
+          "yt_5FvjLw177eQ_358_397_v1",
+          "yt_GNxDNM72Hk4_2068_2107_v1",
+          "yt_hCseWofk_Uo_5603_5642_v1",
+          "yt_MO4SvonfbPQ_1156_1195_v1",
+          "yt_Cnz5EF4nbqM_691_730_v1",
+          "yt_QKwrrUQyyso_589_628_v1",
+          "yt_HfVaAZntI6w_119_157_v1",
+          "yt_srTNOeSJpsI_1312_1350_v1",
+          "yt_dlgQiyG8m78_114_152_v1",
+          "yt_yPCdiaOyFDI_903_941_v1",
+          "yt_h8KXeCYZAZQ_1400_1438_v1",
+          "yt_QFMZCV7amM4_88_126_v1",
+          "yt_eaAHXmTPJEA_4080_4118_v1",
+          "yt_eaAHXmTPJEA_3267_3305_v1",
+          "yt_hj4kvdj-81E_97_135_v1",
+          "yt_s-PvGKWskQI_711_749_v1",
+          "yt_bz0AW5K5_GE_3394_3432_v1",
+          "yt_4lS34KOMuLc_2439_2477_v1",
+          "yt_QFMZCV7amM4_762_800_v1",
+          "yt_8rK8KdzU5OE_1359_1396_v1",
+          "yt_rXn-yU9ocdk_198_235_v1",
+          "yt_Dd924HVwh90_557_594_v1",
+          "yt_h8KXeCYZAZQ_758_795_v1",
+          "yt_VJ1JruUm2dU_75_112_v1",
+          "yt_cAJMqxDjfdw_560_597_v1",
+          "yt_AIc-V6pUPVA_3186_3222_v1",
+          "yt_o7RqneY0p7Y_2429_2465_v1",
+          "yt_HfVaAZntI6w_406_442_v1"
+        ],
+        "num_clips": 53,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1999,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1700,
+        "max_total_words": 2600,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 3300000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "Houston. This is madness. So he's fighting a federal sex tra",
+            "source_text": "Houston. This is madness. So he's fighting a federal sex trafficking",
+            "clip_ids": [
+              "yt_OjMP_sCjq6M_36_49_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "while she was forced into commercial sex work. Houston rappe",
+            "source_text": "while she was forced into commercial sex work. Houston rapper Sauce",
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_30_42_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "Arresto a wichita falls accusa federale",
+            "source_text": "Arresto a wichita falls accusa federale",
+            "clip_ids": [
+              "yt_rvXDnJoCgn4_39_51_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "Well, he's been arrested by the Feds on pimping charges, but",
+            "source_text": "Well, he's been arrested by the Feds on pimping charges, but I guess",
+            "clip_ids": [
+              "yt_nfUh17LiT-0_19_30_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "New at noon, rapper Sauce Waka appeared in a Houston federal",
+            "source_text": "New at noon, rapper Sauce Waka appeared in a Houston federal",
+            "clip_ids": [
+              "yt_dOtbngKlPkw_3_14_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Pure gli arresti sono stati in contempor",
+            "source_text": "Then the stakes shifted fast, and nobody in the room expected what came out next. Point 1: Pure gli arresti sono stati.",
+            "target_words": 22,
+            "duration_ms": 28000,
+            "clip_ids": [
+              "yt_JmIx5qChzJ4_53_81_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "Pure gli arresti sono stati in contempor",
+            "source_text": "Pure gli arresti sono stati in contempor",
+            "clip_ids": [
+              "yt_JmIx5qChzJ4_53_81_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 28000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "Facing 40 years at 19 the arrest that co",
+            "source_text": "Hours later, the tone changed completely, turning a quiet story into a full showdown. Point 2: Facing 40 years at 19.",
+            "target_words": 21,
+            "duration_ms": 23000,
+            "clip_ids": [
+              "yt_guH_BTLInOc_1180_1203_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "Facing 40 years at 19 the arrest that co",
+            "source_text": "Facing 40 years at 19 the arrest that co",
+            "clip_ids": [
+              "yt_guH_BTLInOc_1180_1203_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 23000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "L arresto e l accusa federale in dieci s",
+            "source_text": "L arresto e l accusa federale in dieci s",
+            "clip_ids": [
+              "yt_rvXDnJoCgn4_39_50_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "Cui mi sono occupata stato l arresto d",
+            "source_text": "Cui mi sono occupata stato l arresto d",
+            "clip_ids": [
+              "yt_Tu-r0aCJqnw_330_341_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 11000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "Hook se volessi potrei farti arrestare a",
+            "source_text": "Hook se volessi potrei farti arrestare a",
+            "clip_ids": [
+              "yt_rvXDnJoCgn4_29_39_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "Con l arresto fino a sei mesi carabinier",
+            "source_text": "Con l arresto fino a sei mesi carabinier",
+            "clip_ids": [
+              "yt_bYu14rK77fA_1291_1301_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "Arrestato in aeroporto per aver svapato",
+            "source_text": "Arrestato in aeroporto per aver svapato",
+            "clip_ids": [
+              "yt_byG2_0gACAg_47_55_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 8000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "Appunto il sequestro con l arresto conse",
+            "source_text": "Appunto il sequestro con l arresto conse",
+            "clip_ids": [
+              "yt_Rfh7W6ntvPg_45_52_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 7000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "L analisi di dj akademiks e dell ex agen",
+            "source_text": "Then came the exact detail that set every comment section on fire within minutes. Point 3: L analisi di dj akademiks.",
+            "target_words": 21,
+            "duration_ms": 62000,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "L analisi di dj akademiks e dell ex agen",
+            "source_text": "L analisi di dj akademiks e dell ex agen",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "L accusa federale contro sauce walka e i",
+            "source_text": "The very next day, the other side came straight back with an answer of its own. Point 4: L accusa federale contro sauce.",
+            "target_words": 23,
+            "duration_ms": 50000,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_0_50_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "L accusa federale contro sauce walka e i",
+            "source_text": "L accusa federale contro sauce walka e i",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_0_50_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 50000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "Lo schiaffo a diego nasca se toccano i m",
+            "source_text": "Wait until you hear what came out right after the cameras kept rolling in studio. Point 5: Lo schiaffo a diego nasca.",
+            "target_words": 22,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_eSQqa7xVBQc_818_858_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "Lo schiaffo a diego nasca se toccano i m",
+            "source_text": "Lo schiaffo a diego nasca se toccano i m",
+            "clip_ids": [
+              "yt_eSQqa7xVBQc_818_858_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "De pedis sepolto a sant apollinare accan",
+            "source_text": "Behind the scenes, the timeline and the records started telling a very different story. Point 6: De pedis sepolto a sant.",
+            "target_words": 21,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_u2wkb1evW7k_721_761_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "De pedis sepolto a sant apollinare accan",
+            "source_text": "De pedis sepolto a sant apollinare accan",
+            "clip_ids": [
+              "yt_u2wkb1evW7k_721_761_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "De gennaro per approfondire questo dato",
+            "source_text": "Even former allies started speaking out on camera once this clip hit the web. Point 7: De gennaro per approfondire questo.",
+            "target_words": 21,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_JCPQDH-dz4o_1312_1352_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "De gennaro per approfondire questo dato",
+            "source_text": "De gennaro per approfondire questo dato",
+            "clip_ids": [
+              "yt_JCPQDH-dz4o_1312_1352_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "La terza via n deva n asura la consape",
+            "source_text": "And through all the noise online, the real legal pressure never stopped building quietly. Point 8: La terza via n deva.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_92wcHUYU22s_3458_3497_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "La terza via n deva n asura la consape",
+            "source_text": "La terza via n deva n asura la consape",
+            "clip_ids": [
+              "yt_92wcHUYU22s_3458_3497_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "La consulta 11 a 4",
+            "source_text": "Two days later, screenshots and receipts started making rounds across every feed online. Point 9: La consulta 11 a 4.",
+            "target_words": 20,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_7K6uEuGWU0c_855_894_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "La consulta 11 a 4",
+            "source_text": "La consulta 11 a 4",
+            "clip_ids": [
+              "yt_7K6uEuGWU0c_855_894_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Le stesse battute a gorizia verona e pal",
+            "source_text": "Listen to how calmly this line landed before the whole internet lost its mind. Point 10: Le stesse battute a gorizia.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_7K6uEuGWU0c_157_196_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "Le stesse battute a gorizia verona e pal",
+            "source_text": "Le stesse battute a gorizia verona e pal",
+            "clip_ids": [
+              "yt_7K6uEuGWU0c_157_196_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Sapete come and a finire",
+            "source_text": "That single sentence split the entire timeline in half before the afternoon ended. Point 11: Sapete come and a finire.",
+            "target_words": 20,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_MO4SvonfbPQ_980_1019_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "Sapete come and a finire",
+            "source_text": "Sapete come and a finire",
+            "clip_ids": [
+              "yt_MO4SvonfbPQ_980_1019_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Miami jewelers owed 4m and 1 4m vegas ca",
+            "source_text": "At that point, going silent looked even louder than putting out another viral response. Point 12: Miami jewelers owed 4m and.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_BEzS8jPxOw0_747_786_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "Miami jewelers owed 4m and 1 4m vegas ca",
+            "source_text": "Miami jewelers owed 4m and 1 4m vegas ca",
+            "clip_ids": [
+              "yt_BEzS8jPxOw0_747_786_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Jalice confrontation you re a messy blog",
+            "source_text": "Then the stakes shifted fast, and nobody in the room expected what came out next. Point 13: Jalice confrontation you re a.",
+            "target_words": 22,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_eaAHXmTPJEA_2708_2747_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "Jalice confrontation you re a messy blog",
+            "source_text": "Jalice confrontation you re a messy blog",
+            "clip_ids": [
+              "yt_eaAHXmTPJEA_2708_2747_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Il cameriere cal e il maglione di sonia",
+            "source_text": "Hours later, the tone changed completely, turning a quiet story into a full showdown. Point 14: Il cameriere cal e il.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_ptzpRoQ2LM0_1312_1351_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "Il cameriere cal e il maglione di sonia",
+            "source_text": "Il cameriere cal e il maglione di sonia",
+            "clip_ids": [
+              "yt_ptzpRoQ2LM0_1312_1351_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Questo processo stato molto utile a fa",
+            "source_text": "Then came the exact detail that set every comment section on fire within minutes. Point 15: Questo processo stato molto utile.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_5FvjLw177eQ_358_397_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "Questo processo stato molto utile a fa",
+            "source_text": "Questo processo stato molto utile a fa",
+            "clip_ids": [
+              "yt_5FvjLw177eQ_358_397_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Aura mettini m team ti sta truffando no",
+            "source_text": "The very next day, the other side came straight back with an answer of its own. Point 16: Aura mettini m team ti.",
+            "target_words": 23,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_GNxDNM72Hk4_2068_2107_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "Aura mettini m team ti sta truffando no",
+            "source_text": "Aura mettini m team ti sta truffando no",
+            "clip_ids": [
+              "yt_GNxDNM72Hk4_2068_2107_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "L aquila americana e le tredici frecce",
+            "source_text": "Wait until you hear what came out right after the cameras kept rolling in studio. Point 17: L aquila americana e le.",
+            "target_words": 22,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_hCseWofk_Uo_5603_5642_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "L aquila americana e le tredici frecce",
+            "source_text": "L aquila americana e le tredici frecce",
+            "clip_ids": [
+              "yt_hCseWofk_Uo_5603_5642_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Gi le mani da falcone e da borsellino",
+            "source_text": "Behind the scenes, the timeline and the records started telling a very different story. Point 18: Gi le mani da falcone.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_MO4SvonfbPQ_1156_1195_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "Gi le mani da falcone e da borsellino",
+            "source_text": "Gi le mani da falcone e da borsellino",
+            "clip_ids": [
+              "yt_MO4SvonfbPQ_1156_1195_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Andando a run andranno avanti e tutte le",
+            "source_text": "Even former allies started speaking out on camera once this clip hit the web. Point 19: Andando a run andranno avanti.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_Cnz5EF4nbqM_691_730_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "Andando a run andranno avanti e tutte le",
+            "source_text": "Andando a run andranno avanti e tutte le",
+            "clip_ids": [
+              "yt_Cnz5EF4nbqM_691_730_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "La rabbia come carburante perch non son",
+            "source_text": "And through all the noise online, the real legal pressure never stopped building quietly. Point 20: La rabbia come carburante perch.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_QKwrrUQyyso_589_628_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "La rabbia come carburante perch non son",
+            "source_text": "La rabbia come carburante perch non son",
+            "clip_ids": [
+              "yt_QKwrrUQyyso_589_628_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Crazy pizza non una pizzeria un conc",
+            "source_text": "Two days later, screenshots and receipts started making rounds across every feed online. Point 21: Crazy pizza non una pizzeria.",
+            "target_words": 20,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_HfVaAZntI6w_119_157_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "Crazy pizza non una pizzeria un conc",
+            "source_text": "Crazy pizza non una pizzeria un conc",
+            "clip_ids": [
+              "yt_HfVaAZntI6w_119_157_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "Met m il suo ruolo qu attaccante scomm",
+            "source_text": "Listen to how calmly this line landed before the whole internet lost its mind. Point 22: Met m il suo ruolo.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_srTNOeSJpsI_1312_1350_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-28",
+            "kind": "clip",
+            "topic": "Met m il suo ruolo qu attaccante scomm",
+            "source_text": "Met m il suo ruolo qu attaccante scomm",
+            "clip_ids": [
+              "yt_srTNOeSJpsI_1312_1350_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "Pasquale maestro pazzesco troppe punture",
+            "source_text": "That single sentence split the entire timeline in half before the afternoon ended. Point 23: Pasquale maestro pazzesco troppe punture.",
+            "target_words": 20,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_dlgQiyG8m78_114_152_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-29",
+            "kind": "clip",
+            "topic": "Pasquale maestro pazzesco troppe punture",
+            "source_text": "Pasquale maestro pazzesco troppe punture",
+            "clip_ids": [
+              "yt_dlgQiyG8m78_114_152_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-24",
+            "kind": "narration",
+            "topic": "Michele greco disse tutta calma e i quat",
+            "source_text": "At that point, going silent looked even louder than putting out another viral response. Point 24: Michele greco disse tutta calma.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_yPCdiaOyFDI_903_941_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-30",
+            "kind": "clip",
+            "topic": "Michele greco disse tutta calma e i quat",
+            "source_text": "Michele greco disse tutta calma e i quat",
+            "clip_ids": [
+              "yt_yPCdiaOyFDI_903_941_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-25",
+            "kind": "narration",
+            "topic": "Da scandalo ris a scandalo bugalalla dep",
+            "source_text": "Then the stakes shifted fast, and nobody in the room expected what came out next. Point 25: Da scandalo ris a scandalo.",
+            "target_words": 22,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_1400_1438_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-31",
+            "kind": "clip",
+            "topic": "Da scandalo ris a scandalo bugalalla dep",
+            "source_text": "Da scandalo ris a scandalo bugalalla dep",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_1400_1438_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-26",
+            "kind": "narration",
+            "topic": "Yella beezy withdrew 40 000 nine days af",
+            "source_text": "Hours later, the tone changed completely, turning a quiet story into a full showdown. Point 26: Yella beezy withdrew 40 000.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_QFMZCV7amM4_88_126_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-32",
+            "kind": "clip",
+            "topic": "Yella beezy withdrew 40 000 nine days af",
+            "source_text": "Yella beezy withdrew 40 000 nine days af",
+            "clip_ids": [
+              "yt_QFMZCV7amM4_88_126_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-27",
+            "kind": "narration",
+            "topic": "A boogie checked jalice after the podcas",
+            "source_text": "Then came the exact detail that set every comment section on fire within minutes. Point 27: A boogie checked jalice after.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_eaAHXmTPJEA_4080_4118_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-33",
+            "kind": "clip",
+            "topic": "A boogie checked jalice after the podcas",
+            "source_text": "A boogie checked jalice after the podcas",
+            "clip_ids": [
+              "yt_eaAHXmTPJEA_4080_4118_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-28",
+            "kind": "narration",
+            "topic": "Chapter 11 vs chapter 7 adrien broner le",
+            "source_text": "The very next day, the other side came straight back with an answer of its own. Point 28: Chapter 11 vs chapter 7.",
+            "target_words": 23,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_eaAHXmTPJEA_3267_3305_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-34",
+            "kind": "clip",
+            "topic": "Chapter 11 vs chapter 7 adrien broner le",
+            "source_text": "Chapter 11 vs chapter 7 adrien broner le",
+            "clip_ids": [
+              "yt_eaAHXmTPJEA_3267_3305_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-29",
+            "kind": "narration",
+            "topic": "Palermo vito ciancimino uomo dei corleon",
+            "source_text": "Wait until you hear what came out right after the cameras kept rolling in studio. Point 29: Palermo vito ciancimino uomo dei.",
+            "target_words": 22,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_hj4kvdj-81E_97_135_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-35",
+            "kind": "clip",
+            "topic": "Palermo vito ciancimino uomo dei corleon",
+            "source_text": "Palermo vito ciancimino uomo dei corleon",
+            "clip_ids": [
+              "yt_hj4kvdj-81E_97_135_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-30",
+            "kind": "narration",
+            "topic": "Ore 12 l esperimento durato sei mesi",
+            "source_text": "Behind the scenes, the timeline and the records started telling a very different story. Point 30: Ore 12 l esperimento durato.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_s-PvGKWskQI_711_749_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-36",
+            "kind": "clip",
+            "topic": "Ore 12 l esperimento durato sei mesi",
+            "source_text": "Ore 12 l esperimento durato sei mesi",
+            "clip_ids": [
+              "yt_s-PvGKWskQI_711_749_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-31",
+            "kind": "narration",
+            "topic": "L uomo non al vertice del creato lo ca",
+            "source_text": "Even former allies started speaking out on camera once this clip hit the web. Point 31: L uomo non al vertice.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_bz0AW5K5_GE_3394_3432_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-37",
+            "kind": "clip",
+            "topic": "L uomo non al vertice del creato lo ca",
+            "source_text": "L uomo non al vertice del creato lo ca",
+            "clip_ids": [
+              "yt_bz0AW5K5_GE_3394_3432_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-32",
+            "kind": "narration",
+            "topic": "Non torno ai fasti di 20 anni fa",
+            "source_text": "And through all the noise online, the real legal pressure never stopped building quietly. Point 32: Non torno ai fasti di.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_4lS34KOMuLc_2439_2477_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-38",
+            "kind": "clip",
+            "topic": "Non torno ai fasti di 20 anni fa",
+            "source_text": "Non torno ai fasti di 20 anni fa",
+            "clip_ids": [
+              "yt_4lS34KOMuLc_2439_2477_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-33",
+            "kind": "narration",
+            "topic": "If yella beezy had pressed charges when",
+            "source_text": "Two days later, screenshots and receipts started making rounds across every feed online. Point 33: If yella beezy had pressed.",
+            "target_words": 20,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_QFMZCV7amM4_762_800_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-39",
+            "kind": "clip",
+            "topic": "If yella beezy had pressed charges when",
+            "source_text": "If yella beezy had pressed charges when",
+            "clip_ids": [
+              "yt_QFMZCV7amM4_762_800_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-34",
+            "kind": "narration",
+            "topic": "P2 un cretino come me",
+            "source_text": "Listen to how calmly this line landed before the whole internet lost its mind. Point 34: P2 un cretino come me.",
+            "target_words": 21,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_8rK8KdzU5OE_1359_1396_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-40",
+            "kind": "clip",
+            "topic": "P2 un cretino come me",
+            "source_text": "P2 un cretino come me",
+            "clip_ids": [
+              "yt_8rK8KdzU5OE_1359_1396_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-35",
+            "kind": "narration",
+            "topic": "Al ristorante non ci sono camerieri c",
+            "source_text": "That single sentence split the entire timeline in half before the afternoon ended. Point 35: Al ristorante non ci sono.",
+            "target_words": 20,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_rXn-yU9ocdk_198_235_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-41",
+            "kind": "clip",
+            "topic": "Al ristorante non ci sono camerieri c",
+            "source_text": "Al ristorante non ci sono camerieri c",
+            "clip_ids": [
+              "yt_rXn-yU9ocdk_198_235_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-36",
+            "kind": "narration",
+            "topic": "Lavorato al servizio centrale di protezi",
+            "source_text": "At that point, going silent looked even louder than putting out another viral response. Point 36: Lavorato al servizio centrale di.",
+            "target_words": 21,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_Dd924HVwh90_557_594_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-42",
+            "kind": "clip",
+            "topic": "Lavorato al servizio centrale di protezi",
+            "source_text": "Lavorato al servizio centrale di protezi",
+            "clip_ids": [
+              "yt_Dd924HVwh90_557_594_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-37",
+            "kind": "narration",
+            "topic": "Bacco perseguitato con denunce a raffica",
+            "source_text": "Then the stakes shifted fast, and nobody in the room expected what came out next. Point 37: Bacco perseguitato con denunce a.",
+            "target_words": 22,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_758_795_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-43",
+            "kind": "clip",
+            "topic": "Bacco perseguitato con denunce a raffica",
+            "source_text": "Bacco perseguitato con denunce a raffica",
+            "clip_ids": [
+              "yt_h8KXeCYZAZQ_758_795_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-38",
+            "kind": "narration",
+            "topic": "Numerosi processi di mafia tra cui quell",
+            "source_text": "Hours later, the tone changed completely, turning a quiet story into a full showdown. Point 38: Numerosi processi di mafia tra.",
+            "target_words": 21,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_VJ1JruUm2dU_75_112_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-44",
+            "kind": "clip",
+            "topic": "Numerosi processi di mafia tra cui quell",
+            "source_text": "Numerosi processi di mafia tra cui quell",
+            "clip_ids": [
+              "yt_VJ1JruUm2dU_75_112_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-39",
+            "kind": "narration",
+            "topic": "Una ragazzina messa in mezzo",
+            "source_text": "Then came the exact detail that set every comment section on fire within minutes. Point 39: Una ragazzina messa in mezzo.",
+            "target_words": 21,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_cAJMqxDjfdw_560_597_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-45",
+            "kind": "clip",
+            "topic": "Una ragazzina messa in mezzo",
+            "source_text": "Una ragazzina messa in mezzo",
+            "clip_ids": [
+              "yt_cAJMqxDjfdw_560_597_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-40",
+            "kind": "narration",
+            "topic": "Wack 100 sauce andava a las vegas per un",
+            "source_text": "The very next day, the other side came straight back with an answer of its own. Point 40: Wack 100 sauce andava a.",
+            "target_words": 23,
+            "duration_ms": 36000,
+            "clip_ids": [
+              "yt_AIc-V6pUPVA_3186_3222_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-46",
+            "kind": "clip",
+            "topic": "Wack 100 sauce andava a las vegas per un",
+            "source_text": "Wack 100 sauce andava a las vegas per un",
+            "clip_ids": [
+              "yt_AIc-V6pUPVA_3186_3222_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-41",
+            "kind": "narration",
+            "topic": "Pappalardo in procura a fotografare atti",
+            "source_text": "Wait until you hear what came out right after the cameras kept rolling in studio. Point 41: Pappalardo in procura a fotografare.",
+            "target_words": 22,
+            "duration_ms": 36000,
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_2429_2465_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-47",
+            "kind": "clip",
+            "topic": "Pappalardo in procura a fotografare atti",
+            "source_text": "Pappalardo in procura a fotografare atti",
+            "clip_ids": [
+              "yt_o7RqneY0p7Y_2429_2465_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-42",
+            "kind": "narration",
+            "topic": "Benetton mi ha dato opportunit non sold",
+            "source_text": "Behind the scenes, the timeline and the records started telling a very different story. Point 42: Benetton mi ha dato opportunit.",
+            "target_words": 21,
+            "duration_ms": 36000,
+            "clip_ids": [
+              "yt_HfVaAZntI6w_406_442_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-48",
+            "kind": "clip",
+            "topic": "Benetton mi ha dato opportunit non sold",
+            "source_text": "Benetton mi ha dato opportunit non sold",
+            "clip_ids": [
+              "yt_HfVaAZntI6w_406_442_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-43",
+            "kind": "narration",
+            "topic": "Youngboy first stop chicago dirty suits",
+            "source_text": "Even former allies started speaking out on camera once this clip hit the web. Point 43: Youngboy first stop chicago dirty.",
+            "target_words": 21,
+            "duration_ms": 36000,
+            "clip_ids": [
+              "yt_AIc-V6pUPVA_3186_3222_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-49",
+            "kind": "clip",
+            "topic": "Youngboy first stop chicago dirty suits",
+            "source_text": "Youngboy first stop chicago dirty suits",
+            "clip_ids": [
+              "yt_AIc-V6pUPVA_3186_3222_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Conclusion & Open Question",
+            "source_text": "Within weeks of Memphis, the investigation stretched across three states. Suspect Jayden Dandridge was found dead in Houston before investigators could ever put him in a courtroom, and U.S. Marshals closed in on second suspect Kevin L. Brown in Clarksville, Tennessee. Look past the viral five-second edits and the full sequence tells a much sharper story. First comes the headline moment designed to trigger instant outrage. Then come the missing dates, the unanswered questions, and the real-world stakes waiting quietly off camera. In the comments, viewers always split fast between people reacting emotionally to the loudest clip and people asking for the complete timeline before picking a side. Notice the pattern across every case like this: whenever hard facts take time to surface, speculation fills the gap within hours, and once a rumor gets repeated ten thousand times, people treat it like a settled verdict. Yet time and paperwork almost always move slower than social media. Compare both angles honestly: what the cameras clearly captured on record, and what still has no verified proof behind it. That gap between clip and confirmation is where the entire debate lives — and why this story refuses to fade out of the news cycle. Whether the next update brings real receipts or just another round of viral reactions, everybody watching knows the clock is still ticking. So drop your take in the comments below: what part of this timeline stood out to you the most, and what question do you still want answered? Look past the viral five-second edits and the full sequence tells a much sharper story. First comes the headline moment designed to trigger instant outrage. Then come the missing dates, the unanswered questions, and the real-world stakes waiting quietly off camera. In the comments, viewers always split fast between people reacting emotionally to the loudest clip and people asking for the complete timeline before picking a side. Notice the pattern across every case like this: whenever hard facts take time to surface, speculation fills the gap within hours, and once a rumor gets repeated ten thousand times, people treat it like a settled verdict. Yet time and paperwork almost always move slower than social media. Compare both angles honestly: what the cameras clearly captured on record, and what still has no verified proof behind it. That gap between clip and confirmation is where the entire debate lives — and why this story refuses to fade out of the news cycle. Whether the next update brings real receipts or just another round of viral reactions, everybody watching knows the clock is still ticking. So drop your take in the comments below: what part of this timeline stood out to you the most, and what question do you still want answered? Look past the viral five-second edits and the full sequence tells a much sharper story. First comes the headline moment designed to trigger instant outrage. Then come the missing dates, the unanswered questions, and the real-world stakes waiting quietly off camera. In the comments, viewers always split fast between people reacting emotionally to the loudest clip and people asking for the complete timeline before picking a side. Notice the pattern across every case like this: whenever hard facts take time to surface, speculation fills the gap within hours, and once a rumor gets repeated ten thousand times, people treat it like a settled verdict. Yet time and paperwork almost always move slower than social media. Compare both angles honestly: what the cameras clearly captured on record, and what still has no verified proof behind it. That gap between clip and confirmation is where the entire debate lives — and why this story refuses to fade out of the news cycle. Whether the next update brings real receipts or just another round of viral reactions, everybody watching knows the clock is still ticking. So drop your take in the comments below: what part of this timeline stood out to you the most, and what question do you still want answered? Look past the viral five-second edits and the full sequence tells a much sharper story. First comes the headline moment designed to trigger instant outrage. Then come the missing dates, the unanswered questions, and the real-world stakes waiting quietly off camera. In the comments, viewers always split fast between people reacting emotionally to the loudest clip and people asking for the complete timeline before picking a side. Notice the pattern across every case like this: whenever hard facts take time to surface, speculation fills the gap within hours, and once a rumor gets repeated ten thousand times, people treat it like a settled verdict. Yet time and paperwork almost always move slower than social media. Compare both angles honestly: what the cameras clearly captured on record, and what still has no verified proof behind it. That gap between clip and confirmation is where the entire debate lives — and why this story refuses to fade out of the news cycle. Whether the next update brings real receipts or just another round of viral reactions, everybody watching knows the clock is still ticking. So drop your take in the comments below: what part of this timeline stood out to you the most, and what question do you still want answered? Look past the viral five-second edits and the full sequence tells a much sharper story. First comes the headline moment designed to trigger instant outrage. Then come the missing dates, the unanswered questions, and the real-world stakes waiting quietly off camera. In the comments, viewers always split fast between people reacting emotionally to the loudest clip and people asking for the complete timeline before picking a side. Notice the pattern across every case like this: whenever hard facts take time to surface, speculation fills the gap within hours, and once a rumor gets repeated ten thousand times, people treat it like a settled verdict. Yet time and paperwork almost always move slower than social media. Compare both angles honestly: what the cameras clearly captured on record, and what still has no verified proof behind it. That gap between clip and confirmation is where the entire debate lives — and why this story refuses to fade out of the news cycle. Whether the next update brings real receipts or just another round of viral reactions, everybody watching knows the clock is still ticking. So drop your take in the comments below: what part of this timeline stood out to you the most, and what question do you still want answered?",
+            "target_words": 1086,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 1599
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "+0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "sauce-walka-02-dandridge-brown-manhunt-20261219",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "folder_link": "https://drive.google.com/drive/folders/1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "garlasco-upd-02-garofano-interrogatorio-pavia-20261218",
+    "reason": "Serie 5 Garlasco aggiornamenti 15-18 dic 2026 Ep.02: bordi smussati, effetto leggero bloom, epilogo stock Garlasco, bgm6 chill."
+  }
+}

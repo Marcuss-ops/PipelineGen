@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=bj2cijE3IEk",
+ "title": "Esclusiva: ecco le carte nel PC di De Gennaro. Al Tg1 i fogli dell’archivio rubato",
+ "channel": "Tg1",
+ "subject": "De Gennaro",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:41",
+   "topic": "Il magistrato era sospettato di essere il Corvo di Palermo",
+   "vector_description": "documento gennaro dell riservato intestato direzione investigativa antimafia datato dicembre firmato gianni gianni de gennaro de gennaro Tg1 carte nel PC mafia",
+   "summary": "Un documento riservato intestato Direzione Investigativa Antimafia datato 29 dicembre 1993, firmato Gianni De Gennaro, un dattiloscritto di alcune pagine con brevi note scritte a penna appunti sull'audizione di Pisa 21 settembre '89…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:45",
+   "end": "01:24",
+   "topic": "Documenti conservati per 40 anni, tantissimi ritagli di giornale, molti gli articoli",
+   "vector_description": "dai dell documenti mafia marito rubati incredibilmente dall auto servizio maurizio marchesani de gennaro Tg1 carte nel PC",
+   "summary": "marito, rubati incredibilmente dall'auto di servizio di Maurizio Marchesani e ritrovati dopo una settimana dai Carabinieri a Roma ai piedi dell'acquedotto Neroniano…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:49",
+   "end": "01:29",
+   "topic": "Carabinieri a Roma ai piedi dell'acquedotto Neroniano",
+   "vector_description": "dell documenti mafia indagini carabinieri roma piedi acquedotto neroniano conservati anni tantissimi de gennaro Tg1 carte nel PC",
+   "summary": "Carabinieri a Roma ai piedi dell'acquedotto Neroniano…"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:51",
+   "end": "01:31",
+   "topic": "Dell'acquedotto Neroniano",
+   "vector_description": "dell documenti mafia indagini acquedotto neroniano conservati anni tantissimi ritagli giornale molti de gennaro Tg1 carte nel PC",
+   "summary": "dell'acquedotto Neroniano…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:11",
+   "end": "01:26",
+   "topic": "Sulle lettere del Corvo che accusavano De Gennaro e Falcone di avere pilotato il",
+   "vector_description": "lettere corvo accusavano gennaro falcone pilotato ritorno armi killer pentito mafia poi de gennaro Tg1 carte nel PC hook",
+   "summary": "sulle lettere del Corvo che accusavano De Gennaro e Falcone di avere pilotato il ritorno in armi del killer pentito di mafia, poi vecchi rapporti, antiche relazioni, perizie e comunicazioni su quello che la Procura di Caltanissetta ritiene…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:02",
+   "end": "00:08",
+   "topic": "Un documento riservato intestato Direzione Investigativa Antimafia datato 29 dicembre",
+   "vector_description": "documento riservato intestato direzione investigativa antimafia datato dicembre firmato gianni gennaro dattiloscritto gianni de gennaro de gennaro Tg1 carte nel PC mafia micro",
+   "summary": "Un documento riservato intestato Direzione Investigativa Antimafia datato 29 dicembre 1993, firmato Gianni De Gennaro, un dattiloscritto di alcune"
+  }
+ ]
+}

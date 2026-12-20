@@ -1,0 +1,109 @@
+{
+ "group": "de_gennaro",
+ "video_url": "https://www.youtube.com/watch?v=IMdeqK2qQv8",
+ "title": "Il caso De Gennaro secondo Caselli - Patù, la passione delle idee 02/12/2026",
+ "channel": "Rai",
+ "celebrity": "De Gennaro",
+ "editorial_topics": [
+  "Caselli Patu"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Gianni De Gennaro",
+  "De Gennaro",
+  "Totò Riina",
+  "Salvatore Contorno",
+  "Paolo Borsellino"
+ ],
+ "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+ "subfolder_name": "20261219-clips-IMdeqK2qQv8",
+ "create_subfolder": false,
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:10",
+   "end": "00:49",
+   "topic": "In quell'anno conosce Gianni De Gennaro",
+   "vector_description": "gennaro gianni dottor caselli arriva procura palermo insedia stesso giorno cattura totò gianni de gennaro de gennaro totò riina Caselli Patu mafia",
+   "summary": "Dottor Caselli, nel 1993 lei arriva in procura a Palermo e si insedia lo stesso giorno della cattura di Totò Riina. In quell'anno conosce Gianni De Gennaro…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:13",
+   "end": "00:52",
+   "topic": "In quell'anno conosce Gianni De Gennaro (2)",
+   "vector_description": "gennaro gianni dottor caselli arriva procura palermo insedia stesso giorno cattura totò gianni de gennaro de gennaro totò riina Caselli Patu mafia",
+   "summary": "Dottor Caselli, nel 1993 lei arriva in procura a Palermo e si insedia lo stesso giorno della cattura di Totò Riina. In quell'anno conosce Gianni De Gennaro…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:04",
+   "end": "01:44",
+   "topic": "Decifrarle cercare di ricostruire è un esercizio impossibile",
+   "vector_description": "uomo impossibile mafia appalti tutto dato deve convivere chissà quanto questi sospetti De Gennaro Caselli Patu",
+   "summary": "allo Stato tutto quello che ha dato che deve convivere, chissà per quanto con questi sospetti infamanti. Ogni suicidio porta con sé non soltanto l'uomo l'uomo che realizza questo gesto tragico ma anche le sue motivazioni…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:52",
+   "end": "02:32",
+   "topic": "Fattuali che positivamente escludono che Borsellino stesse occupandosi di questo",
+   "vector_description": "gelli nardo credo tutti misteri indagini fattuali positivamente escludono borsellino stesse occupandosi de gennaro Caselli Patu mafia",
+   "summary": "fattuali che positivamente escludono che Borsellino stesse occupandosi di questo argomento. De Gennaro con la Genna Rossa non c'entra, credo…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "02:34",
+   "end": "02:44",
+   "topic": "Nardo ha fatto è stato utilissimo per l'Italia",
+   "vector_description": "nardo italia utilissimo gelli avesse ancora segreti credo De Gennaro Caselli Patu mafia",
+   "summary": "e Nardo ha fatto è stato utilissimo per l'Italia. l'Italia…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:10",
+   "end": "00:21",
+   "topic": "In quell'anno conosce Gianni De Gennaro (3)",
+   "vector_description": "dottor caselli arriva procura palermo insedia stesso giorno cattura totò riina quell gianni de gennaro de gennaro totò riina Caselli Patu mafia hook",
+   "summary": "Dottor Caselli, nel 1993 lei arriva in procura a Palermo e si insedia lo stesso giorno della cattura di Totò Riina. In quell'anno conosce Gianni De Gennaro…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "01:40",
+   "end": "01:55",
+   "topic": "Mafia-appalti sminuisce il valore di Falcone Borsellino",
+   "vector_description": "borsellino mafia appalti sminuisce valore falcone quantità elementi fattuali positivamente escludono stesse de gennaro Caselli Patu hook",
+   "summary": "mafia-appalti sminuisce il valore di Falcone Borsellino. Perché?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:36",
+   "end": "00:44",
+   "topic": "Che si doveva affrontare per interessi professionali reciproci",
+   "vector_description": "doveva affrontare interessi professionali reciproci tempo diventato amico saputo gianni gennaro indagato gianni de gennaro de gennaro Caselli Patu mafia micro",
+   "summary": "che si doveva affrontare per interessi professionali reciproci. Nel tempo è diventato un amico. Quando ha saputo che Gianni De Gennaro era indagato che cosa ha pensato?",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:58",
+   "end": "02:06",
+   "topic": "De Gennaro con la Genna Rossa non c'entra, credo",
+   "vector_description": "argomento gennaro genna rossa entra credo tutti schiarire voce altri misteri quelli de gennaro Caselli Patu mafia micro",
+   "summary": "argomento. De Gennaro con la Genna Rossa non c'entra, credo. E tutti gli [schiarire la voce] altri misteri sono quelli che conosciamo, ma",
+   "speakers": []
+  }
+ ]
+}

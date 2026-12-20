@@ -1,0 +1,2424 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "argint-03-psicologia-relazioni-rispetto-20261219",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "argint_03_psicologia_relazioni_rispetto",
+      "project": "argint-03-psicologia-relazioni-rispetto-20261219",
+      "title": "Riccardo Argint: Rispetto, Relazioni E Come Riconoscere Chi Ti Frena Davvero",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, circa 40–48 minuti. Apri con cinque clip originali brevi. Alterna raccordi narrati brevi e clip originali integrali con il loro audio. Chiudi con un solo epilogo completo di circa 10–15 minuti. Tono prudente, nessun verdetto: distingui sempre richieste, ipotesi delle parti e accertamenti giudiziari.",
+      "source": {
+        "type": "clips",
+        "topic": "Riccardo Argint analizza dinamiche umane, rispetto, confini personali e relazioni tossiche.",
+        "source_text": "Nel modo in cui parla di rispetto e relazioni, Riccardo Argint mette davanti a uno specchio le abitudini più diffuse: restare dove non si cresce, cercare conferme esterne e confondere l'abitudine con la lealtà.",
+        "clip_ids": [
+          "yt_92wcHUYU22s_627_635_v1",
+          "yt_SnmA2n8xkVQ_6875_6882_v1",
+          "yt_4C6p1AY95yg_1490_1507_v1",
+          "yt_70WYk7CAedw_6_21_v1",
+          "yt__L1Nv60gnJA_49_64_v1",
+          "yt_4C6p1AY95yg_376_471_v1",
+          "yt_4C6p1AY95yg_916_978_v1",
+          "yt_4C6p1AY95yg_300_362_v1",
+          "yt_77LGRC95aXA_6_46_v1",
+          "yt_JCPQDH-dz4o_1312_1352_v1",
+          "yt_DB45rwbWUGY_3580_3620_v1",
+          "yt_fHoSJjoheM8_250_290_v1",
+          "yt_Yzi7BYKL-sA_940_980_v1",
+          "yt_hCseWofk_Uo_496_536_v1",
+          "yt_lTkQscFN7Go_439_479_v1",
+          "yt_QKwrrUQyyso_1212_1252_v1",
+          "yt_vy7HVFYxKmo_655_695_v1",
+          "yt_uiQMlzO3rgM_6_45_v1",
+          "yt_0HFy4Oa5Q_s_4759_4798_v1",
+          "yt_JpiuR5YeGN4_315_354_v1",
+          "yt_SnmA2n8xkVQ_3282_3321_v1",
+          "yt_bz0AW5K5_GE_2678_2717_v1",
+          "yt_KngK1EkVVhA_613_652_v1",
+          "yt_lj6AtKVjhpk_1796_1835_v1",
+          "yt_QKwrrUQyyso_589_628_v1",
+          "yt_rXn-yU9ocdk_305_344_v1",
+          "yt_J6gAeCD5n7Y_201_240_v1",
+          "yt_ZeMal6pnR9s_3318_3357_v1",
+          "yt_F29wRDq068c_5_43_v1",
+          "yt_0V5zWwNjOd0_3005_3043_v1",
+          "yt_lTkQscFN7Go_1620_1658_v1",
+          "yt_arVmczOyLpU_2569_2607_v1",
+          "yt_bz0AW5K5_GE_3555_3593_v1",
+          "yt_a0ExxoWXCxU_736_774_v1",
+          "yt_Bl_FjEsekhs_3_41_v1",
+          "yt_QKwrrUQyyso_720_758_v1",
+          "yt_92wcHUYU22s_401_439_v1",
+          "yt_lTkQscFN7Go_2475_2513_v1",
+          "yt_mOGQFvmJseE_428_466_v1",
+          "yt_jRCrgo1Bh4c_2935_2973_v1",
+          "yt_b-Y54OWpqbY_1724_1761_v1",
+          "yt_cAJMqxDjfdw_633_670_v1",
+          "yt_arVmczOyLpU_1557_1594_v1",
+          "yt_9FHlllwVmaE_774_811_v1",
+          "yt_Dd924HVwh90_557_594_v1",
+          "yt_mOGQFvmJseE_1400_1437_v1"
+        ],
+        "num_clips": 46,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1896,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1700,
+        "max_total_words": 2600,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 3300000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "intro-clip-01",
+            "kind": "clip",
+            "topic": "Mente verde spirito rossa anima gialla o",
+            "source_text": "Mente verde spirito rossa anima gialla o",
+            "clip_ids": [
+              "yt_92wcHUYU22s_627_635_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 8000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-02",
+            "kind": "clip",
+            "topic": "Avrai finalmente la consapevolezza di s",
+            "source_text": "Avrai finalmente la consapevolezza di s",
+            "clip_ids": [
+              "yt_SnmA2n8xkVQ_6875_6882_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 7000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-03",
+            "kind": "clip",
+            "topic": "Metafora sul fallimento",
+            "source_text": "Metafora sul fallimento",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_1490_1507_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 17000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-04",
+            "kind": "clip",
+            "topic": "L ex perito francesco de stefano che nel",
+            "source_text": "L ex perito francesco de stefano che nel",
+            "clip_ids": [
+              "yt_70WYk7CAedw_6_21_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "intro-clip-05",
+            "kind": "clip",
+            "topic": "De gennaro era come un padre si dimostra",
+            "source_text": "De gennaro era come un padre si dimostra",
+            "clip_ids": [
+              "yt__L1Nv60gnJA_49_64_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 15000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Chirurgia estetica come investimento e s",
+            "source_text": "Poi il quadro cambia all'improvviso e nessuno si aspettava la mossa successiva. Punto 1: Chirurgia estetica come investimento e.",
+            "target_words": 19,
+            "duration_ms": 95000,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_376_471_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "Chirurgia estetica come investimento e s",
+            "source_text": "Chirurgia estetica come investimento e s",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_376_471_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 95000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "L analisi di dj akademiks e dell ex agen",
+            "source_text": "Poche ore dopo il tono diventa durissimo e la vicenda esplode davanti a tutti. Punto 2: L analisi di dj akademiks.",
+            "target_words": 21,
+            "duration_ms": 62000,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "L analisi di dj akademiks e dell ex agen",
+            "source_text": "L analisi di dj akademiks e dell ex agen",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_916_978_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Violenze fisiche strangolamento e minacc",
+            "source_text": "Qui arriva il dettaglio esatto che ha acceso i commenti nel giro di pochi minuti. Punto 3: Violenze fisiche strangolamento e minacc.",
+            "target_words": 22,
+            "duration_ms": 62000,
+            "clip_ids": [
+              "yt_4C6p1AY95yg_300_362_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "Violenze fisiche strangolamento e minacc",
+            "source_text": "Violenze fisiche strangolamento e minacc",
+            "clip_ids": [
+              "yt_4C6p1AY95yg_300_362_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 62000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "In ricordo di severino",
+            "source_text": "Il giorno dopo arriva la risposta diretta, punto per punto, senza giri di parole. Punto 4: In ricordo di severino.",
+            "target_words": 20,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_77LGRC95aXA_6_46_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "In ricordo di severino",
+            "source_text": "In ricordo di severino",
+            "clip_ids": [
+              "yt_77LGRC95aXA_6_46_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "De gennaro per approfondire questo dato",
+            "source_text": "Ascolta cosa emerge subito dopo quando le telecamere restano ancora accese in studio. Punto 5: De gennaro per approfondire questo.",
+            "target_words": 20,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_JCPQDH-dz4o_1312_1352_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "De gennaro per approfondire questo dato",
+            "source_text": "De gennaro per approfondire questo dato",
+            "clip_ids": [
+              "yt_JCPQDH-dz4o_1312_1352_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Lo escludiamo lo escludiamo",
+            "source_text": "Dietro le quinte le date e i fatti raccontano una storia molto diversa dalle voci. Punto 6: Lo escludiamo lo escludiamo.",
+            "target_words": 21,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_DB45rwbWUGY_3580_3620_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "Lo escludiamo lo escludiamo",
+            "source_text": "Lo escludiamo lo escludiamo",
+            "clip_ids": [
+              "yt_DB45rwbWUGY_3580_3620_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Civilt senza arte e simbologia",
+            "source_text": "A quel punto anche chi era rimasto in silenzio inizia a prendere posizione chiaramente. Punto 7: Civilt senza arte e simbologia.",
+            "target_words": 21,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_fHoSJjoheM8_250_290_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "Civilt senza arte e simbologia",
+            "source_text": "Civilt senza arte e simbologia",
+            "clip_ids": [
+              "yt_fHoSJjoheM8_250_290_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Miti epica e fantasia del tempo",
+            "source_text": "Mentre online cresce il rumore, la pressione reale continua a salire sotto traccia. Punto 8: Miti epica e fantasia del.",
+            "target_words": 20,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_Yzi7BYKL-sA_940_980_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "Miti epica e fantasia del tempo",
+            "source_text": "Miti epica e fantasia del tempo",
+            "clip_ids": [
+              "yt_Yzi7BYKL-sA_940_980_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Pitagora non ha inventato niente lo sape",
+            "source_text": "Nel giro di quarantotto ore iniziano a girare dettagli che cambiano ogni lettura. Punto 9: Pitagora non ha inventato niente.",
+            "target_words": 20,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_hCseWofk_Uo_496_536_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "Pitagora non ha inventato niente lo sape",
+            "source_text": "Pitagora non ha inventato niente lo sape",
+            "clip_ids": [
+              "yt_hCseWofk_Uo_496_536_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Siamo qui per studiare la dualit e la s",
+            "source_text": "Questa frase spacca in due il dibattito ancora prima che finisca la giornata. Punto 10: Siamo qui per studiare la.",
+            "target_words": 20,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_lTkQscFN7Go_439_479_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "Siamo qui per studiare la dualit e la s",
+            "source_text": "Siamo qui per studiare la dualit e la s",
+            "clip_ids": [
+              "yt_lTkQscFN7Go_439_479_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Il 50 del billionaire venduto per entrar",
+            "source_text": "Chi guarda con attenzione nota subito la contraddizione rispetto a quanto detto prima. Punto 11: Il 50 del billionaire venduto.",
+            "target_words": 20,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_QKwrrUQyyso_1212_1252_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "Il 50 del billionaire venduto per entrar",
+            "source_text": "Il 50 del billionaire venduto per entrar",
+            "clip_ids": [
+              "yt_QKwrrUQyyso_1212_1252_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Prelevare dalla borsa di borsellino l ag",
+            "source_text": "Da questo momento smette di essere solo una polemica e diventa un caso vero. Punto 12: Prelevare dalla borsa di borsellino.",
+            "target_words": 21,
+            "duration_ms": 40000,
+            "clip_ids": [
+              "yt_vy7HVFYxKmo_655_695_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "Prelevare dalla borsa di borsellino l ag",
+            "source_text": "Prelevare dalla borsa di borsellino l ag",
+            "clip_ids": [
+              "yt_vy7HVFYxKmo_655_695_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Angeli immortali senza memoria",
+            "source_text": "Poi il quadro cambia all'improvviso e nessuno si aspettava la mossa successiva. Punto 13: Angeli immortali senza memoria.",
+            "target_words": 18,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_uiQMlzO3rgM_6_45_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "Angeli immortali senza memoria",
+            "source_text": "Angeli immortali senza memoria",
+            "clip_ids": [
+              "yt_uiQMlzO3rgM_6_45_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Lo zaino e il topicida avvelenare giulia",
+            "source_text": "Poche ore dopo il tono diventa durissimo e la vicenda esplode davanti a tutti. Punto 14: Lo zaino e il topicida.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_0HFy4Oa5Q_s_4759_4798_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "Lo zaino e il topicida avvelenare giulia",
+            "source_text": "Lo zaino e il topicida avvelenare giulia",
+            "clip_ids": [
+              "yt_0HFy4Oa5Q_s_4759_4798_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Aristotele senza comunit o sei bestia o",
+            "source_text": "Qui arriva il dettaglio esatto che ha acceso i commenti nel giro di pochi minuti. Punto 15: Aristotele senza comunit o sei.",
+            "target_words": 22,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_JpiuR5YeGN4_315_354_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "Aristotele senza comunit o sei bestia o",
+            "source_text": "Aristotele senza comunit o sei bestia o",
+            "clip_ids": [
+              "yt_JpiuR5YeGN4_315_354_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Informazione coscienza e consapevolezza",
+            "source_text": "Il giorno dopo arriva la risposta diretta, punto per punto, senza giri di parole. Punto 16: Informazione coscienza e consapevolezza.",
+            "target_words": 20,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_SnmA2n8xkVQ_3282_3321_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "Informazione coscienza e consapevolezza",
+            "source_text": "Informazione coscienza e consapevolezza",
+            "clip_ids": [
+              "yt_SnmA2n8xkVQ_3282_3321_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Irrazionale bello dolore amore sogno t",
+            "source_text": "Ascolta cosa emerge subito dopo quando le telecamere restano ancora accese in studio. Punto 17: Irrazionale bello dolore amore sogno.",
+            "target_words": 20,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_bz0AW5K5_GE_2678_2717_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "Irrazionale bello dolore amore sogno t",
+            "source_text": "Irrazionale bello dolore amore sogno t",
+            "clip_ids": [
+              "yt_bz0AW5K5_GE_2678_2717_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "L ironia come antibiotico dell esistenza",
+            "source_text": "Dietro le quinte le date e i fatti raccontano una storia molto diversa dalle voci. Punto 18: L ironia come antibiotico dell.",
+            "target_words": 22,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_KngK1EkVVhA_613_652_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "L ironia come antibiotico dell esistenza",
+            "source_text": "L ironia come antibiotico dell esistenza",
+            "clip_ids": [
+              "yt_KngK1EkVVhA_613_652_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Conoscenza nascosta e letture letterali",
+            "source_text": "A quel punto anche chi era rimasto in silenzio inizia a prendere posizione chiaramente. Punto 19: Conoscenza nascosta e letture letterali.",
+            "target_words": 21,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_lj6AtKVjhpk_1796_1835_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "Conoscenza nascosta e letture letterali",
+            "source_text": "Conoscenza nascosta e letture letterali",
+            "clip_ids": [
+              "yt_lj6AtKVjhpk_1796_1835_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "La rabbia come carburante perch non son",
+            "source_text": "Mentre online cresce il rumore, la pressione reale continua a salire sotto traccia. Punto 20: La rabbia come carburante perch.",
+            "target_words": 20,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_QKwrrUQyyso_589_628_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "La rabbia come carburante perch non son",
+            "source_text": "La rabbia come carburante perch non son",
+            "clip_ids": [
+              "yt_QKwrrUQyyso_589_628_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Il primo billionaire lo facciamo per noi",
+            "source_text": "Nel giro di quarantotto ore iniziano a girare dettagli che cambiano ogni lettura. Punto 21: Il primo billionaire lo facciamo.",
+            "target_words": 20,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_rXn-yU9ocdk_305_344_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "Il primo billionaire lo facciamo per noi",
+            "source_text": "Il primo billionaire lo facciamo per noi",
+            "clip_ids": [
+              "yt_rXn-yU9ocdk_305_344_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "Amore e tradimento oggi",
+            "source_text": "Questa frase spacca in due il dibattito ancora prima che finisca la giornata. Punto 22: Amore e tradimento oggi.",
+            "target_words": 19,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_J6gAeCD5n7Y_201_240_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "Amore e tradimento oggi",
+            "source_text": "Amore e tradimento oggi",
+            "clip_ids": [
+              "yt_J6gAeCD5n7Y_201_240_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "Nevrosi conflitto psicosi disgregazi",
+            "source_text": "Chi guarda con attenzione nota subito la contraddizione rispetto a quanto detto prima. Punto 23: Nevrosi conflitto psicosi disgregazi.",
+            "target_words": 19,
+            "duration_ms": 39000,
+            "clip_ids": [
+              "yt_ZeMal6pnR9s_3318_3357_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "Nevrosi conflitto psicosi disgregazi",
+            "source_text": "Nevrosi conflitto psicosi disgregazi",
+            "clip_ids": [
+              "yt_ZeMal6pnR9s_3318_3357_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-24",
+            "kind": "narration",
+            "topic": "Buongiorno gherardo colombo come vuoi es",
+            "source_text": "Da questo momento smette di essere solo una polemica e diventa un caso vero. Punto 24: Buongiorno gherardo colombo come vuoi.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_F29wRDq068c_5_43_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "Buongiorno gherardo colombo come vuoi es",
+            "source_text": "Buongiorno gherardo colombo come vuoi es",
+            "clip_ids": [
+              "yt_F29wRDq068c_5_43_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-25",
+            "kind": "narration",
+            "topic": "Virdis sacchi e berlusconi",
+            "source_text": "Poi il quadro cambia all'improvviso e nessuno si aspettava la mossa successiva. Punto 25: Virdis sacchi e berlusconi.",
+            "target_words": 18,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_0V5zWwNjOd0_3005_3043_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "Virdis sacchi e berlusconi",
+            "source_text": "Virdis sacchi e berlusconi",
+            "clip_ids": [
+              "yt_0V5zWwNjOd0_3005_3043_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-26",
+            "kind": "narration",
+            "topic": "Esperimento bicchieri menta sensi ingann",
+            "source_text": "Poche ore dopo il tono diventa durissimo e la vicenda esplode davanti a tutti. Punto 26: Esperimento bicchieri menta sensi ingann.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_lTkQscFN7Go_1620_1658_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "Esperimento bicchieri menta sensi ingann",
+            "source_text": "Esperimento bicchieri menta sensi ingann",
+            "clip_ids": [
+              "yt_lTkQscFN7Go_1620_1658_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-27",
+            "kind": "narration",
+            "topic": "La tecnica razionalit massimo scopo m",
+            "source_text": "Qui arriva il dettaglio esatto che ha acceso i commenti nel giro di pochi minuti. Punto 27: La tecnica razionalit massimo scopo.",
+            "target_words": 22,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_arVmczOyLpU_2569_2607_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "La tecnica razionalit massimo scopo m",
+            "source_text": "La tecnica razionalit massimo scopo m",
+            "clip_ids": [
+              "yt_arVmczOyLpU_2569_2607_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-28",
+            "kind": "narration",
+            "topic": "Abbandoniamo la logica del nemico per la",
+            "source_text": "Il giorno dopo arriva la risposta diretta, punto per punto, senza giri di parole. Punto 28: Abbandoniamo la logica del nemico.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_bz0AW5K5_GE_3555_3593_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-28",
+            "kind": "clip",
+            "topic": "Abbandoniamo la logica del nemico per la",
+            "source_text": "Abbandoniamo la logica del nemico per la",
+            "clip_ids": [
+              "yt_bz0AW5K5_GE_3555_3593_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-29",
+            "kind": "narration",
+            "topic": "Due mesi di lavoro in un mese per i cons",
+            "source_text": "Ascolta cosa emerge subito dopo quando le telecamere restano ancora accese in studio. Punto 29: Due mesi di lavoro in.",
+            "target_words": 20,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_a0ExxoWXCxU_736_774_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-29",
+            "kind": "clip",
+            "topic": "Due mesi di lavoro in un mese per i cons",
+            "source_text": "Due mesi di lavoro in un mese per i cons",
+            "clip_ids": [
+              "yt_a0ExxoWXCxU_736_774_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-30",
+            "kind": "narration",
+            "topic": "Stato un lavoro investigativo particol",
+            "source_text": "Dietro le quinte le date e i fatti raccontano una storia molto diversa dalle voci. Punto 30: Stato un lavoro investigativo particol.",
+            "target_words": 22,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_Bl_FjEsekhs_3_41_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-30",
+            "kind": "clip",
+            "topic": "Stato un lavoro investigativo particol",
+            "source_text": "Stato un lavoro investigativo particol",
+            "clip_ids": [
+              "yt_Bl_FjEsekhs_3_41_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-31",
+            "kind": "narration",
+            "topic": "Il trattore di natale al fratello contad",
+            "source_text": "A quel punto anche chi era rimasto in silenzio inizia a prendere posizione chiaramente. Punto 31: Il trattore di natale al.",
+            "target_words": 21,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_QKwrrUQyyso_720_758_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-31",
+            "kind": "clip",
+            "topic": "Il trattore di natale al fratello contad",
+            "source_text": "Il trattore di natale al fratello contad",
+            "clip_ids": [
+              "yt_QKwrrUQyyso_720_758_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-32",
+            "kind": "narration",
+            "topic": "Lo psicodramma di moreno con i bambini",
+            "source_text": "Mentre online cresce il rumore, la pressione reale continua a salire sotto traccia. Punto 32: Lo psicodramma di moreno con.",
+            "target_words": 20,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_92wcHUYU22s_401_439_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-32",
+            "kind": "clip",
+            "topic": "Lo psicodramma di moreno con i bambini",
+            "source_text": "Lo psicodramma di moreno con i bambini",
+            "clip_ids": [
+              "yt_92wcHUYU22s_401_439_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-33",
+            "kind": "narration",
+            "topic": "Cervello a due lobi e corpo calloso visi",
+            "source_text": "Nel giro di quarantotto ore iniziano a girare dettagli che cambiano ogni lettura. Punto 33: Cervello a due lobi e.",
+            "target_words": 20,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_lTkQscFN7Go_2475_2513_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-33",
+            "kind": "clip",
+            "topic": "Cervello a due lobi e corpo calloso visi",
+            "source_text": "Cervello a due lobi e corpo calloso visi",
+            "clip_ids": [
+              "yt_lTkQscFN7Go_2475_2513_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-34",
+            "kind": "narration",
+            "topic": "Non un energy drink la bevanda alcolic",
+            "source_text": "Questa frase spacca in due il dibattito ancora prima che finisca la giornata. Punto 34: Non un energy drink la.",
+            "target_words": 20,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_mOGQFvmJseE_428_466_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-34",
+            "kind": "clip",
+            "topic": "Non un energy drink la bevanda alcolic",
+            "source_text": "Non un energy drink la bevanda alcolic",
+            "clip_ids": [
+              "yt_mOGQFvmJseE_428_466_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-35",
+            "kind": "narration",
+            "topic": "Passato male presente ricerca futuro sem",
+            "source_text": "Chi guarda con attenzione nota subito la contraddizione rispetto a quanto detto prima. Punto 35: Passato male presente ricerca futuro.",
+            "target_words": 20,
+            "duration_ms": 38000,
+            "clip_ids": [
+              "yt_jRCrgo1Bh4c_2935_2973_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-35",
+            "kind": "clip",
+            "topic": "Passato male presente ricerca futuro sem",
+            "source_text": "Passato male presente ricerca futuro sem",
+            "clip_ids": [
+              "yt_jRCrgo1Bh4c_2935_2973_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-36",
+            "kind": "narration",
+            "topic": "C_47 ebrei israeliani genocidio gaza sonda",
+            "source_text": "Da questo momento smette di essere solo una polemica e diventa un caso vero. Punto 36: C_47 ebrei israeliani genocidio gaza.",
+            "target_words": 21,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_b-Y54OWpqbY_1724_1761_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-36",
+            "kind": "clip",
+            "topic": "C_47 ebrei israeliani genocidio gaza sonda",
+            "source_text": "C_47 ebrei israeliani genocidio gaza sonda",
+            "clip_ids": [
+              "yt_b-Y54OWpqbY_1724_1761_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-37",
+            "kind": "narration",
+            "topic": "La barzelletta della giunta dell anm lei",
+            "source_text": "Poi il quadro cambia all'improvviso e nessuno si aspettava la mossa successiva. Punto 37: La barzelletta della giunta dell.",
+            "target_words": 19,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_cAJMqxDjfdw_633_670_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-37",
+            "kind": "clip",
+            "topic": "La barzelletta della giunta dell anm lei",
+            "source_text": "La barzelletta della giunta dell anm lei",
+            "clip_ids": [
+              "yt_cAJMqxDjfdw_633_670_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-38",
+            "kind": "narration",
+            "topic": "Beigbeder inquino l universo chi felic",
+            "source_text": "Poche ore dopo il tono diventa durissimo e la vicenda esplode davanti a tutti. Punto 38: Beigbeder inquino l universo chi.",
+            "target_words": 21,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_arVmczOyLpU_1557_1594_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-38",
+            "kind": "clip",
+            "topic": "Beigbeder inquino l universo chi felic",
+            "source_text": "Beigbeder inquino l universo chi felic",
+            "clip_ids": [
+              "yt_arVmczOyLpU_1557_1594_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-39",
+            "kind": "narration",
+            "topic": "Sconfitta strategica nato ucraina sventr",
+            "source_text": "Qui arriva il dettaglio esatto che ha acceso i commenti nel giro di pochi minuti. Punto 39: Sconfitta strategica nato ucraina sventr.",
+            "target_words": 22,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_9FHlllwVmaE_774_811_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-39",
+            "kind": "clip",
+            "topic": "Sconfitta strategica nato ucraina sventr",
+            "source_text": "Sconfitta strategica nato ucraina sventr",
+            "clip_ids": [
+              "yt_9FHlllwVmaE_774_811_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-40",
+            "kind": "narration",
+            "topic": "Lavorato al servizio centrale di protezi",
+            "source_text": "Il giorno dopo arriva la risposta diretta, punto per punto, senza giri di parole. Punto 40: Lavorato al servizio centrale di.",
+            "target_words": 21,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_Dd924HVwh90_557_594_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-40",
+            "kind": "clip",
+            "topic": "Lavorato al servizio centrale di protezi",
+            "source_text": "Lavorato al servizio centrale di protezi",
+            "clip_ids": [
+              "yt_Dd924HVwh90_557_594_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-41",
+            "kind": "narration",
+            "topic": "Non lavoro sul mio personal brand",
+            "source_text": "Ascolta cosa emerge subito dopo quando le telecamere restano ancora accese in studio. Punto 41: Non lavoro sul mio personal.",
+            "target_words": 20,
+            "duration_ms": 37000,
+            "clip_ids": [
+              "yt_mOGQFvmJseE_1400_1437_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-41",
+            "kind": "clip",
+            "topic": "Non lavoro sul mio personal brand",
+            "source_text": "Non lavoro sul mio personal brand",
+            "clip_ids": [
+              "yt_mOGQFvmJseE_1400_1437_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Conclusioni e domanda finale",
+            "source_text": "Nel modo in cui parla di rispetto e relazioni, Riccardo Argint mette davanti a uno specchio le abitudini più diffuse: restare dove non si cresce, cercare conferme esterne e confondere l'abitudine con la lealtà. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera.",
+            "target_words": 1059,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 1516
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "+10%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "argint-03-psicologia-relazioni-rispetto-20261219",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "vignette",
+              "amount": 0.18,
+              "radius": 0.85,
+              "softness": 0.6
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "folder_link": "https://drive.google.com/drive/folders/1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "mixed"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "garlasco-upd-02-garofano-interrogatorio-pavia-20261218",
+    "reason": "Serie 5 Garlasco aggiornamenti 15-18 dic 2026 Ep.02: bordi smussati, effetto leggero bloom, epilogo stock Garlasco, bgm6 chill."
+  }
+}

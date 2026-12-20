@@ -1,0 +1,81 @@
+{
+ "group": "de_gennaro",
+ "video_url": "https://www.youtube.com/watch?v=bj2cijE3IEk",
+ "title": "Esclusiva: ecco le carte nel PC di De Gennaro. Al Tg1 i fogli dell’archivio rubato",
+ "channel": "Tg1",
+ "celebrity": "De Gennaro",
+ "editorial_topics": [
+  "Tg1 carte nel PC"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Gianni De Gennaro",
+  "De Gennaro",
+  "Salvatore Contorno",
+  "Paolo Borsellino"
+ ],
+ "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+ "subfolder_name": "20261219-clips-bj2cijE3IEk",
+ "create_subfolder": false,
+ "max_clip": 60,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:16",
+   "end": "01:15",
+   "topic": "Appunti sull'audizione di Pisa 21 settembre '89",
+   "vector_description": "dell sull corvo dopo soprattutto gennaro dai documenti appunti audizione pisa settembre de gennaro Tg1 carte nel PC mafia",
+   "summary": "appunti sull'audizione di Pisa 21 settembre '89. Il magistrato era sospettato di essere il Corvo di Palermo…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:30",
+   "end": "01:29",
+   "topic": "Documenti conservati per 40 anni, tantissimi ritagli di giornale, molti gli articoli",
+   "vector_description": "dopo caltanissetta soprattutto gennaro dai dell documenti mafia indagini degli apparati sicurezza de gennaro Tg1 carte nel PC",
+   "summary": "degli apparati di sicurezza che dopo avere saputo di essere indagato a Caltanissetta e soprattutto di essere intercettato, avrebbe deciso di non farli trovare…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:32",
+   "end": "01:31",
+   "topic": "Documenti conservati per 40 anni, tantissimi ritagli di giornale, molti gli articoli (2)",
+   "vector_description": "caltanissetta soprattutto gennaro dai dell documenti mafia indagini saputo indagato intercettato avrebbe de gennaro Tg1 carte nel PC",
+   "summary": "avere saputo di essere indagato a Caltanissetta e soprattutto di essere intercettato, avrebbe deciso di non farli trovare…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:17",
+   "end": "01:31",
+   "topic": "Il ritorno in armi del killer pentito di mafia, poi vecchi rapporti, antiche relazioni",
+   "vector_description": "ritorno armi killer pentito mafia poi vecchi rapporti antiche relazioni perizie comunicazioni De Gennaro Tg1 carte nel PC",
+   "summary": "il ritorno in armi del killer pentito di mafia, poi vecchi rapporti, antiche relazioni, perizie e comunicazioni su quello che la Procura di Caltanissetta ritiene essere stato l'inizio della deriva investigativa, la genesi del depistaggio nelle indagini sulla strage",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:11",
+   "end": "01:26",
+   "topic": "Sulle lettere del Corvo che accusavano De Gennaro e Falcone di avere pilotato il",
+   "vector_description": "lettere corvo accusavano gennaro falcone pilotato ritorno armi killer pentito mafia poi de gennaro Tg1 carte nel PC hook",
+   "summary": "sulle lettere del Corvo che accusavano De Gennaro e Falcone di avere pilotato il ritorno in armi del killer pentito di mafia, poi vecchi rapporti, antiche relazioni, perizie e comunicazioni su quello che la Procura di Caltanissetta ritiene…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:02",
+   "end": "00:08",
+   "topic": "Un documento riservato intestato Direzione Investigativa Antimafia datato 29 dicembre",
+   "vector_description": "documento riservato intestato direzione investigativa antimafia datato dicembre firmato gianni gennaro dattiloscritto gianni de gennaro de gennaro Tg1 carte nel PC mafia micro",
+   "summary": "Un documento riservato intestato Direzione Investigativa Antimafia datato 29 dicembre 1993, firmato Gianni De Gennaro, un dattiloscritto di alcune",
+   "speakers": []
+  }
+ ]
+}

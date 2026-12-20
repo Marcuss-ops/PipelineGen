@@ -110,11 +110,11 @@
         "fallback_policy": "strict"
       },
       "script_params": {
-        "target_words": 2359,
+        "target_words": 1988,
         "segment_words": 150,
         "concurrency": 3,
-        "min_total_words": 2209,
-        "max_total_words": 2559,
+        "min_total_words": 1688,
+        "max_total_words": 2588,
         "min_duration_ms": 1800000,
         "max_duration_ms": 3300000,
         "source_text_verbatim": true,
@@ -131,7 +131,17 @@
             "no_voiceover": true,
             "duration_ms": 13000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
@@ -146,7 +156,17 @@
             "no_voiceover": true,
             "duration_ms": 11000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
@@ -161,7 +181,17 @@
             "no_voiceover": true,
             "duration_ms": 14000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
@@ -176,7 +206,17 @@
             "no_voiceover": true,
             "duration_ms": 13000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
@@ -191,20 +231,40 @@
             "no_voiceover": true,
             "duration_ms": 14000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-01",
             "kind": "narration",
-            "topic": "Raccordo: Revisione per alberto stasi della dottor",
-            "source_text": "Nel passaggio successivo restiamo sul caso Garlasco: Revisione per alberto stasi della dottor. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-            "target_words": 26,
+            "topic": "Lancio: Revisione per alberto stasi della dottor",
+            "source_text": "Ascolta bene questo passaggio: Revisione per alberto stasi della dottor. Qui contano i fatti, non le voci da studio.",
+            "target_words": 19,
             "clip_ids": [
               "yt_h8KXeCYZAZQ_1228_1252_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 24000
           },
@@ -220,20 +280,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-02",
             "kind": "narration",
-            "topic": "Raccordo: Coincidenza altamira sempio sentenza cas",
-            "source_text": "Questa sequenza entra su un punto chiave: Coincidenza altamira sempio sentenza cas. Le parole pronunciate vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
-            "target_words": 27,
+            "topic": "Lancio: Coincidenza altamira sempio sentenza cas",
+            "source_text": "Fermati un secondo qui: Coincidenza altamira sempio sentenza cas. È uno dei punti dove il vecchio racconto scricchiola.",
+            "target_words": 18,
             "clip_ids": [
               "yt_2AccDiqJTUM_110_144_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 34000
           },
@@ -249,20 +329,40 @@
             "no_voiceover": true,
             "duration_ms": 35000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-03",
             "kind": "narration",
-            "topic": "Raccordo: Sentenza n tantomeno un processo",
-            "source_text": "Prima della prossima clip fissiamo il contesto: Sentenza n tantomeno un processo. Teniamo sempre separati i procedimenti di Brescia, Milano e Pavia senza anticipare le decisioni dei giudici.",
-            "target_words": 28,
+            "topic": "Lancio: Sentenza n tantomeno un processo",
+            "source_text": "Mettiamolo nero su bianco: Sentenza n tantomeno un processo. Riascoltato oggi, pesa il doppio.",
+            "target_words": 14,
             "clip_ids": [
               "yt_D2Arcq3sZKw_5_27_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 22000
           },
@@ -278,20 +378,40 @@
             "no_voiceover": true,
             "duration_ms": 40000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-04",
             "kind": "narration",
-            "topic": "Raccordo: Le due richieste di revisione della cond",
-            "source_text": "L'estratto che segue riguarda direttamente questo passaggio: Le due richieste di revisione della cond. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
-            "target_words": 27,
+            "topic": "Lancio: Le due richieste di revisione della cond",
+            "source_text": "Entriamo dritto nel nodo: Le due richieste di revisione della cond. Chi archivia tutto troppo in fretta deve rispondere qui.",
+            "target_words": 20,
             "clip_ids": [
               "yt_HHf3cejWd4A_23_45_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 22000
           },
@@ -307,20 +427,40 @@
             "no_voiceover": true,
             "duration_ms": 39000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-05",
             "kind": "narration",
-            "topic": "Raccordo: Poi dopo 20 anni fanno il la revisione a",
-            "source_text": "Qui l'attenzione si sposta su un altro dettaglio della vicenda: Poi dopo 20 anni fanno il la revisione a. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
-            "target_words": 32,
+            "topic": "Lancio: Poi dopo 20 anni fanno il la revisione a",
+            "source_text": "Occhio a questo dettaglio: Poi dopo 20 anni fanno il la revisione a. Ogni parola sposta la partita tra Pavia e Brescia.",
+            "target_words": 22,
             "clip_ids": [
               "yt_rqBvN605vGU_48_70_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 22000
           },
@@ -336,20 +476,40 @@
             "no_voiceover": true,
             "duration_ms": 38000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-06",
             "kind": "narration",
-            "topic": "Raccordo: Scontrino sempio prova che aveva bisogno",
-            "source_text": "Nel passaggio successivo restiamo sul caso Garlasco: Scontrino sempio prova che aveva bisogno. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-            "target_words": 26,
+            "topic": "Lancio: Scontrino sempio prova che aveva bisogno",
+            "source_text": "Senti come cambia la temperatura: Scontrino sempio prova che aveva bisogno. È il cuore tecnico delle nuove indagini.",
+            "target_words": 18,
             "clip_ids": [
               "yt_XVcRtGfctOw_45_67_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 22000
           },
@@ -365,20 +525,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-07",
             "kind": "narration",
-            "topic": "Raccordo: Procura pavia non solo omicidio vuole ch",
-            "source_text": "Questa sequenza entra su un punto chiave: Procura pavia non solo omicidio vuole ch. Le parole pronunciate vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
-            "target_words": 29,
+            "topic": "Lancio: Procura pavia non solo omicidio vuole ch",
+            "source_text": "Confronto diretto: Procura pavia non solo omicidio vuole ch. Due versioni sullo stesso fascicolo, ma una sola regge in aula.",
+            "target_words": 20,
             "clip_ids": [
               "yt_qkp1IwW7vvQ_504_532_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 28000
           },
@@ -394,20 +574,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-08",
             "kind": "narration",
-            "topic": "Raccordo: La procura di pavia indaga anche sulla r",
-            "source_text": "Prima della prossima clip fissiamo il contesto: La procura di pavia indaga anche sulla r. Teniamo sempre separati i procedimenti di Brescia, Milano e Pavia senza anticipare le decisioni dei giudici.",
-            "target_words": 31,
+            "topic": "Lancio: La procura di pavia indaga anche sulla r",
+            "source_text": "Non perdere questo frammento: La procura di pavia indaga anche sulla r. Collega le scelte di ieri agli atti di oggi.",
+            "target_words": 21,
             "clip_ids": [
               "yt_3sd22hENcLE_4_35_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 31000
           },
@@ -423,20 +623,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-09",
             "kind": "narration",
-            "topic": "Raccordo: Chiesto alla cassazione nel 2013 che ven",
-            "source_text": "L'estratto che segue riguarda direttamente questo passaggio: Chiesto alla cassazione nel 2013 che ven. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
-            "target_words": 27,
+            "topic": "Lancio: Chiesto alla cassazione nel 2013 che ven",
+            "source_text": "Riascolta senza filtri: Chiesto alla cassazione nel 2013 che ven. È su snodi così che si decide la credibilità delle carte.",
+            "target_words": 21,
             "clip_ids": [
               "yt_JfytWNzrDCk_3_35_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 32000
           },
@@ -452,49 +672,89 @@
             "no_voiceover": true,
             "duration_ms": 33000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-10",
             "kind": "narration",
-            "topic": "Raccordo: Garlasco clip la sentenza secondo corona",
-            "source_text": "Qui l'attenzione si sposta su un altro dettaglio della vicenda: Garlasco clip la sentenza secondo corona. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
-            "target_words": 29,
+            "topic": "Lancio: De Stefano e il DNA non escluso su Stasi",
+            "source_text": "Entriamo dritto nel nodo: De Stefano e il DNA non escluso su Stasi. Ogni parola sposta la partita tra Pavia e Brescia.",
+            "target_words": 22,
             "clip_ids": [
-              "yt_qkp1IwW7vvQ_377_410_v1"
+              "yt_KY2REyCqGBI_1165_1202_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
-            "duration_ms": 33000
+            "duration_ms": 37000
           },
           {
             "id": "clip-10",
             "kind": "clip",
-            "topic": "Garlasco clip la sentenza secondo corona",
-            "source_text": "Garlasco clip la sentenza secondo corona",
+            "topic": "De Stefano e il DNA non escluso su Stasi",
+            "source_text": "De Stefano e il DNA non escluso su Stasi",
             "clip_ids": [
-              "yt_qkp1IwW7vvQ_495_540_v1"
+              "yt_KY2REyCqGBI_1165_1202_v1"
             ],
             "target_words": 0,
             "no_voiceover": true,
-            "duration_ms": 45000,
+            "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-11",
             "kind": "narration",
-            "topic": "Raccordo: La porta a soffietto luci forensi e macc",
-            "source_text": "Nel passaggio successivo restiamo sul caso Garlasco: La porta a soffietto luci forensi e macc. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-            "target_words": 28,
+            "topic": "Lancio: La porta a soffietto luci forensi e macc",
+            "source_text": "Prova del nove: La porta a soffietto luci forensi e macc. Chi ha studiato davvero Garlasco sa quanto conta.",
+            "target_words": 19,
             "clip_ids": [
               "yt_qkp1IwW7vvQ_1695_1740_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 45000
           },
@@ -510,20 +770,40 @@
             "no_voiceover": true,
             "duration_ms": 39000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-12",
             "kind": "narration",
-            "topic": "Raccordo: Bugalalla ho rotto il giocchino del circ",
-            "source_text": "Questa sequenza entra su un punto chiave: Bugalalla ho rotto il giocchino del circ. Le parole pronunciate vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
-            "target_words": 29,
+            "topic": "Lancio: Bugalalla ho rotto il giocchino del circ",
+            "source_text": "Qui non si fa sconto a nessuno: Bugalalla ho rotto il giocchino del circ. Passiamo subito alla clip.",
+            "target_words": 18,
             "clip_ids": [
               "yt_D2Arcq3sZKw_31_54_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 23000
           },
@@ -539,20 +819,40 @@
             "no_voiceover": true,
             "duration_ms": 39000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-13",
             "kind": "narration",
-            "topic": "Raccordo: Paolo manipolato denunciarmi domani a me",
-            "source_text": "Prima della prossima clip fissiamo il contesto: Paolo manipolato denunciarmi domani a me. Teniamo sempre separati i procedimenti di Brescia, Milano e Pavia senza anticipare le decisioni dei giudici.",
-            "target_words": 29,
+            "topic": "Lancio: Paolo manipolato denunciarmi domani a me",
+            "source_text": "Ascolta bene questo passaggio: Paolo manipolato denunciarmi domani a me. Qui contano i fatti, non le voci da studio.",
+            "target_words": 19,
             "clip_ids": [
               "yt_h8KXeCYZAZQ_140_163_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 23000
           },
@@ -568,20 +868,40 @@
             "no_voiceover": true,
             "duration_ms": 39000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-14",
             "kind": "narration",
-            "topic": "Raccordo: Rti mediaset rivendica due immagini yout",
-            "source_text": "L'estratto che segue riguarda direttamente questo passaggio: Rti mediaset rivendica due immagini yout. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
-            "target_words": 26,
+            "topic": "Lancio: Rti mediaset rivendica due immagini yout",
+            "source_text": "Fermati un secondo qui: Rti mediaset rivendica due immagini yout. È uno dei punti dove il vecchio racconto scricchiola.",
+            "target_words": 19,
             "clip_ids": [
               "yt_rqBvN605vGU_23_46_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 23000
           },
@@ -597,20 +917,40 @@
             "no_voiceover": true,
             "duration_ms": 39000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-15",
             "kind": "narration",
-            "topic": "Raccordo: Polveri dattiloscopiche e combur test ne",
-            "source_text": "Qui l'attenzione si sposta su un altro dettaglio della vicenda: Polveri dattiloscopiche e combur test ne. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
-            "target_words": 29,
+            "topic": "Lancio: Polveri dattiloscopiche e combur test ne",
+            "source_text": "Mettiamolo nero su bianco: Polveri dattiloscopiche e combur test ne. Riascoltato oggi, pesa il doppio.",
+            "target_words": 15,
             "clip_ids": [
               "yt_rqBvN605vGU_70_93_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 23000
           },
@@ -626,20 +966,40 @@
             "no_voiceover": true,
             "duration_ms": 38000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-16",
             "kind": "narration",
-            "topic": "Raccordo: Crittografia end to end aggirata su what",
-            "source_text": "Nel passaggio successivo restiamo sul caso Garlasco: Crittografia end to end aggirata su what. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-            "target_words": 27,
+            "topic": "Lancio: Crittografia end to end aggirata su what",
+            "source_text": "Entriamo dritto nel nodo: Crittografia end to end aggirata su what. Chi archivia tutto troppo in fretta deve rispondere qui.",
+            "target_words": 20,
             "clip_ids": [
               "yt_h8KXeCYZAZQ_653_677_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 24000
           },
@@ -655,20 +1015,40 @@
             "no_voiceover": true,
             "duration_ms": 38000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-17",
             "kind": "narration",
-            "topic": "Raccordo: La frase bugalalla crime deve essere fin",
-            "source_text": "Questa sequenza entra su un punto chiave: La frase bugalalla crime deve essere fin. Le parole pronunciate vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
-            "target_words": 29,
+            "topic": "Lancio: La frase bugalalla crime deve essere fin",
+            "source_text": "Occhio a questo dettaglio: La frase bugalalla crime deve essere fin. Ogni parola sposta la partita tra Pavia e Brescia.",
+            "target_words": 20,
             "clip_ids": [
               "yt_ZGvupSmNEww_81_105_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 24000
           },
@@ -684,20 +1064,40 @@
             "no_voiceover": true,
             "duration_ms": 38000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-18",
             "kind": "narration",
-            "topic": "Raccordo: Depistaggio per siamo tutti in pericolo",
-            "source_text": "Prima della prossima clip fissiamo il contesto: Depistaggio per siamo tutti in pericolo. Teniamo sempre separati i procedimenti di Brescia, Milano e Pavia senza anticipare le decisioni dei giudici.",
-            "target_words": 29,
+            "topic": "Lancio: Depistaggio per siamo tutti in pericolo",
+            "source_text": "Senti come cambia la temperatura: Depistaggio per siamo tutti in pericolo. È il cuore tecnico delle nuove indagini.",
+            "target_words": 18,
             "clip_ids": [
               "yt_ZGvupSmNEww_3_29_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 26000
           },
@@ -713,20 +1113,40 @@
             "no_voiceover": true,
             "duration_ms": 38000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-19",
             "kind": "narration",
-            "topic": "Raccordo: Le trasmissioni facevano da agenzia tra",
-            "source_text": "L'estratto che segue riguarda direttamente questo passaggio: Le trasmissioni facevano da agenzia tra. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
-            "target_words": 26,
+            "topic": "Lancio: Le trasmissioni facevano da agenzia tra",
+            "source_text": "Confronto diretto: Le trasmissioni facevano da agenzia tra. Due versioni sullo stesso fascicolo, ma una sola regge in aula.",
+            "target_words": 19,
             "clip_ids": [
               "yt_XVcRtGfctOw_21_42_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 21000
           },
@@ -742,20 +1162,40 @@
             "no_voiceover": true,
             "duration_ms": 38000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-20",
             "kind": "narration",
-            "topic": "Raccordo: Confronto in ufficio gli hai dato tu il",
-            "source_text": "Qui l'attenzione si sposta su un altro dettaglio della vicenda: Confronto in ufficio gli hai dato tu il. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
-            "target_words": 31,
+            "topic": "Lancio: Confronto in ufficio gli hai dato tu il",
+            "source_text": "Non perdere questo frammento: Confronto in ufficio gli hai dato tu il. Collega le scelte di ieri agli atti di oggi.",
+            "target_words": 21,
             "clip_ids": [
               "yt_zUQjfW4JPhs_3_27_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 24000
           },
@@ -771,20 +1211,40 @@
             "no_voiceover": true,
             "duration_ms": 38000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-21",
             "kind": "narration",
-            "topic": "Raccordo: Problemi di erezione mentre ride il cont",
-            "source_text": "Nel passaggio successivo restiamo sul caso Garlasco: Problemi di erezione mentre ride il cont. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-            "target_words": 27,
+            "topic": "Lancio: Problemi di erezione mentre ride il cont",
+            "source_text": "Riascolta senza filtri: Problemi di erezione mentre ride il cont. È su snodi così che si decide la credibilità delle carte.",
+            "target_words": 21,
             "clip_ids": [
               "yt_ZGvupSmNEww_29_55_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 26000
           },
@@ -800,20 +1260,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-22",
             "kind": "narration",
-            "topic": "Raccordo: Bugalalla ringrazia il pubblico siete la",
-            "source_text": "Questa sequenza entra su un punto chiave: Bugalalla ringrazia il pubblico siete la. Le parole pronunciate vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
-            "target_words": 28,
+            "topic": "Lancio: Bugalalla ringrazia il pubblico siete la",
+            "source_text": "Senti il peso di questa frase: Bugalalla ringrazia il pubblico siete la. Accanto ai verbali fa rumore.",
+            "target_words": 17,
             "clip_ids": [
               "yt_-7UEXYVauyo_1999_2027_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 28000
           },
@@ -829,20 +1309,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-23",
             "kind": "narration",
-            "topic": "Raccordo: Le incongruenze della relazione reale pr",
-            "source_text": "Prima della prossima clip fissiamo il contesto: Le incongruenze della relazione reale pr. Teniamo sempre separati i procedimenti di Brescia, Milano e Pavia senza anticipare le decisioni dei giudici.",
-            "target_words": 29,
+            "topic": "Lancio: Le incongruenze della relazione reale pr",
+            "source_text": "Prova del nove: Le incongruenze della relazione reale pr. Chi ha studiato davvero Garlasco sa quanto conta.",
+            "target_words": 17,
             "clip_ids": [
               "yt_SEe2YzbubDQ_1192_1220_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 28000
           },
@@ -858,20 +1358,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-24",
             "kind": "narration",
-            "topic": "Raccordo: Famiglia k pronta a dire tutto in procur",
-            "source_text": "L'estratto che segue riguarda direttamente questo passaggio: Famiglia k pronta a dire tutto in procur. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
-            "target_words": 28,
+            "topic": "Lancio: Famiglia k pronta a dire tutto in procur",
+            "source_text": "Qui non si fa sconto a nessuno: Famiglia k pronta a dire tutto in procur. Passiamo subito alla clip.",
+            "target_words": 19,
             "clip_ids": [
               "yt_h8KXeCYZAZQ_463_491_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 28000
           },
@@ -887,20 +1407,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-25",
             "kind": "narration",
-            "topic": "Raccordo: Paolo avvisato se ti ha detto racconta o",
-            "source_text": "Qui l'attenzione si sposta su un altro dettaglio della vicenda: Paolo avvisato se ti ha detto racconta o. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
-            "target_words": 31,
+            "topic": "Lancio: Paolo avvisato se ti ha detto racconta o",
+            "source_text": "Ascolta bene questo passaggio: Paolo avvisato se ti ha detto racconta o. Qui contano i fatti, non le voci da studio.",
+            "target_words": 21,
             "clip_ids": [
               "yt_gH37Fc4EBfE_59_88_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 29000
           },
@@ -916,20 +1456,40 @@
             "no_voiceover": true,
             "duration_ms": 37000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-26",
             "kind": "narration",
-            "topic": "Raccordo: Poggi dovranno restituire i 400 000 euro",
-            "source_text": "Nel passaggio successivo restiamo sul caso Garlasco: Poggi dovranno restituire i 400 000 euro. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-            "target_words": 27,
+            "topic": "Lancio: Poggi dovranno restituire i 400 000 euro",
+            "source_text": "Fermati un secondo qui: Poggi dovranno restituire i 400 000 euro. È uno dei punti dove il vecchio racconto scricchiola.",
+            "target_words": 20,
             "clip_ids": [
               "yt_DB45rwbWUGY_1722_1752_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 30000
           },
@@ -945,20 +1505,40 @@
             "no_voiceover": true,
             "duration_ms": 36000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-27",
             "kind": "narration",
-            "topic": "Raccordo: Assoluta certezza amore al capolinea s",
-            "source_text": "Questa sequenza entra su un punto chiave: Assoluta certezza amore al capolinea s. Le parole pronunciate vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
-            "target_words": 28,
+            "topic": "Lancio: Assoluta certezza amore al capolinea s",
+            "source_text": "Mettiamolo nero su bianco: Assoluta certezza amore al capolinea s. Riascoltato oggi, pesa il doppio.",
+            "target_words": 15,
             "clip_ids": [
               "yt_yzN_iub7JGo_439_470_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 31000
           },
@@ -974,20 +1554,40 @@
             "no_voiceover": true,
             "duration_ms": 36000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-28",
             "kind": "narration",
-            "topic": "Raccordo: Consulenti della difesa e parte civile r",
-            "source_text": "Prima della prossima clip fissiamo il contesto: Consulenti della difesa e parte civile r. Teniamo sempre separati i procedimenti di Brescia, Milano e Pavia senza anticipare le decisioni dei giudici.",
-            "target_words": 30,
+            "topic": "Lancio: Consulenti della difesa e parte civile r",
+            "source_text": "Entriamo dritto nel nodo: Consulenti della difesa e parte civile r. Chi archivia tutto troppo in fretta deve rispondere qui.",
+            "target_words": 20,
             "clip_ids": [
               "yt_jVZ43xiJD_k_67_98_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 31000
           },
@@ -1003,20 +1603,40 @@
             "no_voiceover": true,
             "duration_ms": 36000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-29",
             "kind": "narration",
-            "topic": "Raccordo: Difesa taccia i soldi sono andati tutti",
-            "source_text": "L'estratto che segue riguarda direttamente questo passaggio: Difesa taccia i soldi sono andati tutti. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
-            "target_words": 27,
+            "topic": "Lancio: Difesa taccia i soldi sono andati tutti",
+            "source_text": "Occhio a questo dettaglio: Difesa taccia i soldi sono andati tutti. Ogni parola sposta la partita tra Pavia e Brescia.",
+            "target_words": 20,
             "clip_ids": [
               "yt_2AccDiqJTUM_331_362_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 31000
           },
@@ -1032,20 +1652,40 @@
             "no_voiceover": true,
             "duration_ms": 36000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-30",
             "kind": "narration",
-            "topic": "Raccordo: Favola nera del litigio definita solenne",
-            "source_text": "Qui l'attenzione si sposta su un altro dettaglio della vicenda: Favola nera del litigio definita solenne. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
-            "target_words": 29,
+            "topic": "Lancio: Favola nera del litigio definita solenne",
+            "source_text": "Senti come cambia la temperatura: Favola nera del litigio definita solenne. È il cuore tecnico delle nuove indagini.",
+            "target_words": 18,
             "clip_ids": [
               "yt_DB45rwbWUGY_2445_2477_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 32000
           },
@@ -1061,20 +1701,40 @@
             "no_voiceover": true,
             "duration_ms": 36000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-31",
             "kind": "narration",
-            "topic": "Raccordo: Vendetta fredda attacchi di gallo dopo u",
-            "source_text": "Nel passaggio successivo restiamo sul caso Garlasco: Vendetta fredda attacchi di gallo dopo u. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-            "target_words": 27,
+            "topic": "Lancio: Vendetta fredda attacchi di gallo dopo u",
+            "source_text": "Confronto diretto: Vendetta fredda attacchi di gallo dopo u. Due versioni sullo stesso fascicolo, ma una sola regge in aula.",
+            "target_words": 20,
             "clip_ids": [
               "yt_x263oSGvb2k_90_122_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 32000
           },
@@ -1090,20 +1750,40 @@
             "no_voiceover": true,
             "duration_ms": 35000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-32",
             "kind": "narration",
-            "topic": "Raccordo: Ricostruzione di spoto sono andato con a",
-            "source_text": "Questa sequenza entra su un punto chiave: Ricostruzione di spoto sono andato con a. Le parole pronunciate vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
-            "target_words": 29,
+            "topic": "Lancio: Ricostruzione di spoto sono andato con a",
+            "source_text": "Non perdere questo frammento: Ricostruzione di spoto sono andato con a. Collega le scelte di ieri agli atti di oggi.",
+            "target_words": 20,
             "clip_ids": [
               "yt_pv8cHX1BgF4_3_35_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 32000
           },
@@ -1119,20 +1799,40 @@
             "no_voiceover": true,
             "duration_ms": 35000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-33",
             "kind": "narration",
-            "topic": "Raccordo: Gip trova inverosimili spiegazioni telef",
-            "source_text": "Prima della prossima clip fissiamo il contesto: Gip trova inverosimili spiegazioni telef. Teniamo sempre separati i procedimenti di Brescia, Milano e Pavia senza anticipare le decisioni dei giudici.",
-            "target_words": 28,
+            "topic": "Lancio: Gip trova inverosimili spiegazioni telef",
+            "source_text": "Riascolta senza filtri: Gip trova inverosimili spiegazioni telef. È su snodi così che si decide la credibilità delle carte.",
+            "target_words": 19,
             "clip_ids": [
               "yt_emoYCTfXshs_212_244_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 32000
           },
@@ -1148,20 +1848,40 @@
             "no_voiceover": true,
             "duration_ms": 35000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-34",
             "kind": "narration",
-            "topic": "Raccordo: Poi uscito esatto anche a lungo anche",
-            "source_text": "L'estratto che segue riguarda direttamente questo passaggio: Poi uscito esatto anche a lungo anche. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
-            "target_words": 27,
+            "topic": "Lancio: Poi uscito esatto anche a lungo anche",
+            "source_text": "Senti il peso di questa frase: Poi uscito esatto anche a lungo anche. Accanto ai verbali fa rumore.",
+            "target_words": 18,
             "clip_ids": [
               "yt_qiWBSgY1ZlU_1444_1476_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 32000
           },
@@ -1177,20 +1897,40 @@
             "no_voiceover": true,
             "duration_ms": 34000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-35",
             "kind": "narration",
-            "topic": "Raccordo: Se riesce a mettermi il contatto telefon",
-            "source_text": "Qui l'attenzione si sposta su un altro dettaglio della vicenda: Se riesce a mettermi il contatto telefon. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
-            "target_words": 30,
+            "topic": "Lancio: Se riesce a mettermi il contatto telefon",
+            "source_text": "Prova del nove: Se riesce a mettermi il contatto telefon. Chi ha studiato davvero Garlasco sa quanto conta.",
+            "target_words": 18,
             "clip_ids": [
               "yt_eWxxe_qs7mQ_230_262_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 32000
           },
@@ -1206,20 +1946,40 @@
             "no_voiceover": true,
             "duration_ms": 34000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-36",
             "kind": "narration",
-            "topic": "Raccordo: Andasse a chiedere il perch alla famigl",
-            "source_text": "Nel passaggio successivo restiamo sul caso Garlasco: Andasse a chiedere il perch alla famigl. Ascoltiamo l'estratto ricordando di distinguere sempre le dichiarazioni di parte dagli atti accertati.",
-            "target_words": 27,
+            "topic": "Lancio: Andasse a chiedere il perch alla famigl",
+            "source_text": "Qui non si fa sconto a nessuno: Andasse a chiedere il perch alla famigl. Passiamo subito alla clip.",
+            "target_words": 18,
             "clip_ids": [
               "yt_h8KXeCYZAZQ_2323_2355_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 32000
           },
@@ -1235,20 +1995,40 @@
             "no_voiceover": true,
             "duration_ms": 34000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-37",
             "kind": "narration",
-            "topic": "Raccordo: Tre esclusive super testimone brusca jin",
-            "source_text": "Questa sequenza entra su un punto chiave: Tre esclusive super testimone brusca jin. Le parole pronunciate vanno lette insieme ai verbali e nel rispetto della presunzione di innocenza.",
-            "target_words": 28,
+            "topic": "Lancio: Tre esclusive super testimone brusca jin",
+            "source_text": "Ascolta bene questo passaggio: Tre esclusive super testimone brusca jin. Qui contano i fatti, non le voci da studio.",
+            "target_words": 19,
             "clip_ids": [
               "yt_pv8cHX1BgF4_491_524_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 33000
           },
@@ -1264,20 +2044,40 @@
             "no_voiceover": true,
             "duration_ms": 34000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-38",
             "kind": "narration",
-            "topic": "Raccordo: Chiara riteneva che forse le cugine foss",
-            "source_text": "Prima della prossima clip fissiamo il contesto: Chiara riteneva che forse le cugine foss. Teniamo sempre separati i procedimenti di Brescia, Milano e Pavia senza anticipare le decisioni dei giudici.",
-            "target_words": 30,
+            "topic": "Lancio: Chiara riteneva che forse le cugine foss",
+            "source_text": "Fermati un secondo qui: Chiara riteneva che forse le cugine foss. È uno dei punti dove il vecchio racconto scricchiola.",
+            "target_words": 20,
             "clip_ids": [
               "yt_sNMLIvyLSWc_98_131_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 33000
           },
@@ -1293,20 +2093,40 @@
             "no_voiceover": true,
             "duration_ms": 33000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-39",
             "kind": "narration",
-            "topic": "Raccordo: Che svelavano oscure regie macchinazioni",
-            "source_text": "L'estratto che segue riguarda direttamente questo passaggio: Che svelavano oscure regie macchinazioni. È una ricostruzione espressa nel dibattito pubblico che va verificata sui documenti ufficiali.",
-            "target_words": 25,
+            "topic": "Lancio: Che svelavano oscure regie macchinazioni",
+            "source_text": "Mettiamolo nero su bianco: Che svelavano oscure regie macchinazioni. Riascoltato oggi, pesa il doppio.",
+            "target_words": 14,
             "clip_ids": [
               "yt_MF1K4_1iQss_128_161_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 33000
           },
@@ -1322,20 +2142,40 @@
             "no_voiceover": true,
             "duration_ms": 33000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
             "id": "cap-40",
             "kind": "narration",
-            "topic": "Raccordo: Poi vediamo cosa quindi avessi diciamo u",
-            "source_text": "Qui l'attenzione si sposta su un altro dettaglio della vicenda: Poi vediamo cosa quindi avessi diciamo u. Valutiamo ciò che viene sostenuto dai protagonisti rispetto a quanto risulta nelle carte.",
-            "target_words": 30,
+            "topic": "Lancio: Poi vediamo cosa quindi avessi diciamo u",
+            "source_text": "Entriamo dritto nel nodo: Poi vediamo cosa quindi avessi diciamo u. Chi archivia tutto troppo in fretta deve rispondere qui.",
+            "target_words": 20,
             "clip_ids": [
               "yt_5s69Sp0sD0U_272_305_v1"
             ],
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             },
             "duration_ms": 33000
           },
@@ -1351,7 +2191,17 @@
             "no_voiceover": true,
             "duration_ms": 33000,
             "overlay_categories": {
-              "phrases": "disabled"
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
             }
           },
           {
@@ -1361,7 +2211,20 @@
             "source_text": "Il nodo più delicato resta l’incastro tra due binari giudiziari distinti. Da un lato c’è la Corte d’Appello di Brescia, chiamata a valutare l’ammissibilità delle richieste di revisione depositate il 30 novembre 2026 dalla procuratrice generale di Milano Francesca Nanni e dalla difesa di Alberto Stasi. Dall’altro c’è il Tribunale di Pavia, con l’udienza preliminare per Andrea Sempio fissata al 25 febbraio 2027. Le decisioni sull’ammissibilità a Brescia e sul rinvio a giudizio a Pavia rispondono a criteri giuridici diversi: nessuna anticipazione di stampa sostituisce il giudizio delle corti.\n\nSiamo all’epilogo. Abbiamo seguito il metodo di lavoro del RIS, le carte del 2007 e alcuni passaggi che oggi tornano al centro del caso. Chiudiamo mettendo in fila ciò che è documentato, ciò che viene sostenuto dalle parti e ciò che ancora deve essere deciso da un giudice.\n\nIl punto di partenza resta il delitto di Chiara Poggi, avvenuto a Garlasco il 13 agosto 2007. Alberto Stasi è stato condannato in via definitiva a sedici anni dalla Cassazione il 12 dicembre 2015. Quella sentenza è tuttora efficace. Le richieste di revisione depositate anni dopo non la cancellano automaticamente e non equivalgono a un’assoluzione.\n\nIl 30 novembre 2026 la procuratrice generale di Milano Francesca Nanni ha depositato una propria richiesta di revisione, prospettando possibili nuovi elementi e l’ipotesi di un errore giudiziario. Nella stessa giornata anche i difensori di Stasi hanno presentato un’istanza. Le due domande sono distinte, benché chiedano entrambe di riconsiderare la condanna. Al 15 dicembre la Corte d’Appello di Brescia non ha ancora comunicato una decisione sull’ammissibilità e non risulta fissata un’udienza.\n\nLa prima questione per la Corte sarà processuale: verificare se le richieste superino la soglia di ammissibilità prevista per la revisione. Solo dopo un eventuale esito positivo si aprirebbe il giudizio sul merito. Ammettere una domanda non significa riconoscere che la condanna sia sbagliata; respingerla lascerebbe invece fermo il giudicato del 2015. È una distinzione semplice, ma essenziale quando si seguono titoli e anticipazioni.\n\nPer questa puntata il tema centrale è la documentazione tecnico-scientifica del 2007. La richiesta della Procura generale cita carte acquisite presso il RIS di Parma e ulteriori approfondimenti sui reperti. Nel dibattito si è parlato anche di appunti di lavoro collegati agli esami sui pedali della bicicletta di Stasi. La domanda concreta non si risolve nel dire che un documento esiste o che non compare in una relazione conclusiva: occorre ricostruire da quale reperto provenga, a quale analisi si riferisca, chi lo abbia redatto, in quale fase sia stato conservato e a chi sia stato trasmesso.\n\nUn risultato descritto come profilo umano e maschile, se richiamato in una nota o in un appunto, non identifica da solo una persona. Per arrivare a una conclusione occorre sapere che tipo di materiale è stato analizzato, se il segnale è riproducibile, quali controlli sono stati eseguiti, come sono stati trattati i campioni e quale interpretazione è compatibile con i dati grezzi. Sono passaggi diversi. Un risultato negativo per un test, un profilo biologico e l’attribuzione nominativa non sono sinonimi e non devono essere fusi nel racconto.\n\nQuesto è il motivo per cui contano i verbali, i tracciati strumentali e la catena di custodia. Per ogni reperto bisogna poter seguire una sequenza verificabile: prelievo, etichettatura, conservazione, analisi, controlli, relazione e comunicazione all’autorità giudiziaria. Se emerge uno scarto tra un foglio di lavoro e una relazione successiva, il compito dell’accertamento è stabilire che cosa rappresenti quello scarto e quale peso abbia. Il solo ritrovamento di una pagina non prova una condotta dolosa; allo stesso modo, l’assenza di una pagina da un fascicolo non basta da sola a dimostrare che un dato non sia mai stato conosciuto o trasmesso.\n\nNei filmati abbiamo ascoltato persone che discutono proprio questi passaggi. Luciano Garofano, ex comandante del RIS di Parma, ha sostenuto pubblicamente che alcune critiche al lavoro svolto allora sarebbero infondate e ha fornito la propria ricostruzione delle analisi. Altri interlocutori descrivono in modo diverso i doveri del reparto, il rapporto con il pubblico ministero e la documentazione degli esami. Sono dichiarazioni da attribuire a chi le pronuncia. La loro contrapposizione non è, da sola, una decisione tecnica o giudiziaria.\n\nIl coinvolgimento attuale di Garofano va raccontato con la stessa cautela. L’ANSA ha riferito che l’ex generale è indagato a Pavia per false dichiarazioni rese ai magistrati su circostanze legate agli esami del 2007. Il 9 dicembre si è presentato spontaneamente in Procura e, attraverso i suoi legali, si è detto estraneo alle contestazioni e disponibile a essere interrogato. L’interrogatorio, secondo quanto riportato, non era ancora stato fissato. L’iscrizione nel registro degli indagati non equivale a una colpevolezza; la sua versione difensiva non equivale a un proscioglimento. Saranno gli atti e le decisioni successive a chiarire il quadro.\n\nLa richiesta di revisione richiama anche elementi diversi dalle carte del RIS: la perizia sull’impronta palmare numero 33, i nuovi rilievi sui tessuti delle ferite e nello stomaco di Chiara Poggi e gli esami sui tappetini dell’auto di Stasi. Ogni capitolo ha una propria domanda tecnica e deve essere valutato insieme al resto del materiale, non isolato come una prova risolutiva. Per esempio, la presenza di un’impronta in un punto della casa non ne stabilisce da sola la data; la valutazione dipende dalla natura della traccia, dalla sua posizione, dalle modalità di rilevamento e dagli elementi che possono collegarla a un momento o a una persona.\n\nSull’impronta 33 le posizioni sono esplicite e divergenti. La Procura di Pavia l’ha associata ad Andrea Sempio. L’11 dicembre la difesa di Stasi ha sostenuto che i nuovi accertamenti la ricondurrebbero all’autore del delitto secondo la propria tesi e che non apparterrebbe a Stasi. Sempio ha dichiarato che potrebbe aver appoggiato la mano sul muro quando scendeva in cantina con Marco Poggi; gli atti richiamati dai media riferiscono inoltre che nel 2007 la traccia non fu giudicata insanguinata e che sul muro erano presenti altre impronte. Nessuno di questi punti va trasformato in una certezza ulteriore rispetto a ciò che la fonte effettivamente sostiene.\n\nÈ inoltre necessario tenere separati i procedimenti. A Pavia la Procura ha chiesto il rinvio a giudizio di Andrea Sempio, accusandolo dell’omicidio. L’udienza preliminare è fissata al 25 febbraio 2027. Il giudice dovrà valutare l’accusa e le richieste delle parti; al momento non c’è una condanna di Sempio per il delitto.\n\nUn altro fascicolo riguarda l’archiviazione del 2017. La Procura di Pavia ha iscritto sei persone nel registro degli indagati: Andrea Sempio, suo padre Giuseppe, l’ex luogotenente dei carabinieri Silvio Sapone e gli ex avvocati Federico Soldani, Simone Grassi e Massimo Lovati. Le ipotesi menzionate sono induzione indebita e false dichiarazioni; le ricostruzioni sugli eventuali pagamenti sono ipotesi investigative e devono essere attribuite all’accusa. Tutti gli indagati conservano la presunzione di innocenza.\n\nInfine, i prossimi passaggi vanno seguiti ciascuno nella propria sede. La Corte d’Appello di Brescia dovrà esaminare le richieste di revisione di Stasi e pronunciarsi sull’ammissibilità; l’udienza preliminare di Andrea Sempio è fissata a Pavia per il 25 febbraio 2027; il fascicolo relativo all’archiviazione del 2017 procede separatamente; e le verifiche sulle dichiarazioni e sul lavoro del RIS richiedono i rispettivi atti. Un aggiornamento in uno di questi procedimenti non anticipa automaticamente l’esito degli altri. Fino a quando gli organi competenti non decideranno, la ricostruzione corretta rimane quella che attribuisce ogni tesi alla sua fonte, segnala ciò che è ancora da verificare e non presenta un’ipotesi come un fatto accertato.",
             "target_words": 1229,
             "stock_folder_id": "1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
-            "stock_folder_link": "https://drive.google.com/drive/folders/1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw"
+            "stock_folder_link": "https://drive.google.com/drive/folders/1-dCccX7QOvaAl8Pk-CJgxfLxMSMk6WEw",
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
           }
         ]
       },

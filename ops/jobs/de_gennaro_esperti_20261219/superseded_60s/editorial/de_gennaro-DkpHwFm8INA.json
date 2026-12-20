@@ -1,0 +1,119 @@
+{
+ "group": "de_gennaro",
+ "video_url": "https://www.youtube.com/watch?v=DkpHwFm8INA",
+ "title": "\"Vogliono riscrivere la storia d'Italia\": il suicidio di Gianni De Gennaro - Il reportage",
+ "channel": "La7 Attualità",
+ "celebrity": "De Gennaro",
+ "editorial_topics": [
+  "suicidio reportage"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Gianni De Gennaro",
+  "De Gennaro",
+  "Salvatore Contorno",
+  "Totuccio Contorno",
+  "Paolo Borsellino",
+  "Tommaso Buscetta"
+ ],
+ "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+ "subfolder_name": "20261219-clips-DkpHwFm8INA",
+ "create_subfolder": false,
+ "max_clip": 60,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:53",
+   "end": "01:53",
+   "topic": "Un altro pezzo di storia da riscrivere",
+   "vector_description": "gennaro caltanissetta biglietto prima procura depistaggio aver pentito documenti hard disk contiene de gennaro suicidio reportage mafia",
+   "summary": "Un altro pezzo di storia da riscrivere. Hai fatto quello che la mafia non era riuscita a fare, scrive nel biglietto indirizzato a De Luca prima di uccidersi De Gennaro, l'indagatore indagato dalla procura di Caltanissetta per depistaggio…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "03:09",
+   "end": "04:09",
+   "topic": "Mi hanno fatto vedere pure le foto, solo che sono state segretate",
+   "vector_description": "barbera servizi scarantino falso pentito soprannome totuccio vedere pure foto solo segretate de gennaro salvatore contorno tommaso buscetta suicidio reportage mafia",
+   "summary": "Mi hanno fatto vedere pure le foto, solo che sono state segretate. Ah sì?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "05:34",
+   "end": "06:34",
+   "topic": "Quali erano i rapporti tra Gianni De Gennaro e Arnaldo Labarbera?",
+   "vector_description": "gennaro labarbera gianni rapporti arnaldo altro mentre capo polizia poi entra fatti gianni de gennaro de gennaro totuccio contorno suicidio reportage mafia",
+   "summary": "cosa c'entra però Gianni De Gennaro con i fatti e gli eventuali misfatti di Armando Labarbera intorno a Totuccio Contorno e a tutto il resto? Quali erano i rapporti tra Gianni De Gennaro e Arnaldo Labarbera?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "06:55",
+   "end": "07:55",
+   "topic": "Brutte, ma peggio mi sento",
+   "vector_description": "tutto inventare poi contorno distrutto polizia ispettore pacetto chiesto brutte peggio sento de gennaro suicidio reportage mafia",
+   "summary": "E brutte, ma peggio mi sento. Gianni gli fa inventare cosa?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "08:30",
+   "end": "09:30",
+   "topic": "Pacetto poi relazionava a De Gennaro",
+   "vector_description": "gennaro contorno avrei pensato pacetto poi relazionava rimasto sorpreso timore oggettivamente dimostra gianni de gennaro de gennaro totuccio contorno suicidio reportage mafia",
+   "summary": "Pacetto poi relazionava a De Gennaro. Sei rimasto sorpreso dal timore che De Gennaro oggettivamente dimostra rispetto alla possibilità che contorno parli?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "10:10",
+   "end": "11:10",
+   "topic": "Non è facile, non ne fa niente",
+   "vector_description": "qua ricorda qui servizio stiamo immagino gip contorno com mai facile niente de gennaro totuccio contorno suicidio reportage mafia",
+   "summary": "Com'è qua? Voi come mai qua?…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:00",
+   "end": "01:12",
+   "topic": "Cioè, questa è l'accusa, per aver indotto un pentito a non parlare",
+   "vector_description": "hai mafia riuscita scrive biglietto indirizzato luca prima uccidersi gennaro indagatore indagato de gennaro suicidio reportage hook",
+   "summary": "Hai fatto quello che la mafia non era riuscita a fare, scrive nel biglietto indirizzato a De Luca prima di uccidersi De Gennaro, l'indagatore indagato dalla procura di Caltanissetta per depistaggio…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "01:43",
+   "end": "01:54",
+   "topic": "Ora quell'hard disk confluirà nell'indagine di Caltanissetta",
+   "vector_description": "caltanissetta ora quell hard disk confluirà nell indagine procura indaga depistaggio via De Gennaro suicidio reportage mafia hook",
+   "summary": "Ora quell'hard disk confluirà nell'indagine di Caltanissetta. La procura di Caltanissetta indaga su il depistaggio di Via D'Amelio dove sparisce una borsa che contiene l'agenda di Borsellino…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "06:25",
+   "end": "06:34",
+   "topic": "Poi, morto Labarbera, De Gennaro assume nei servizi segreti sua figlia, Serena",
+   "vector_description": "labarbera poi morto gennaro assume servizi segreti figlia serena perquisita procura caltanissetta de gennaro suicidio reportage mafia micro",
+   "summary": "E poi, morto Labarbera, De Gennaro assume nei servizi segreti sua figlia, Serena Labarbera, anche lei perquisita alla procura di Caltanissetta che cerca di ritrovare l'agenda rossa di Borsellino.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "02:13",
+   "end": "02:21",
+   "topic": "È la figura chiave di questa storia",
+   "vector_description": "figura chiave storia lui riceve borsa paolo borsellino ancora fumante strage via paolo borsellino De Gennaro suicidio reportage mafia micro",
+   "summary": "è la figura chiave di questa storia. È lui che riceve la borsa di Paolo Borsellino, ancora fumante dalla strage di Via D'Amelio",
+   "speakers": []
+  }
+ ]
+}

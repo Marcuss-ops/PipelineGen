@@ -1,0 +1,165 @@
+{
+  "updated_at": "2026-12-20T08:36:50Z",
+  "items": [
+    {
+      "slug": "boosie-fredo-01-family-ban-tbg-chain",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/boosie_fredo_rapdaily_20261219/payloads/boosie-fredo-01-family-ban-tbg-chain.generate.json",
+      "status": "done",
+      "job_id": "job_1797706140096438760_ff02a71b",
+      "retries": 1,
+      "error": null,
+      "started_at": "2026-12-19T19:33:30Z",
+      "drive_file_id": "1GT4o3PzsumsHOtZtX4T7ImerbFwZW21t",
+      "drive_link": "https://drive.google.com/file/d/1GT4o3PzsumsHOtZtX4T7ImerbFwZW21t/view?usp=drivesdk"
+    },
+    {
+      "slug": "boosie-fredo-02-80k-loan-vladtv-war",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/boosie_fredo_rapdaily_20261219/payloads/boosie-fredo-02-80k-loan-vladtv-war.generate.json",
+      "status": "done",
+      "retries": 1,
+      "started_at": "2026-12-19T19:39:37Z",
+      "job_id": "job_1797709181567369372_fa2bb377",
+      "finished_at": "2026-12-19T20:24:02Z",
+      "drive_link": "https://drive.google.com/file/d/1jqaNeeW_4RCVP5VdGQVytQfZaSdWM8FI/view?usp=drivesdk",
+      "error": null
+    },
+    {
+      "slug": "boosie-fredo-03-gee-money-baton-rouge-legacy",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/boosie_fredo_rapdaily_20261219/payloads/boosie-fredo-03-gee-money-baton-rouge-legacy.generate.json",
+      "status": "done",
+      "retries": 1,
+      "started_at": "2026-12-19T20:24:02Z",
+      "job_id": "job_1797711846375025897_8405c390",
+      "finished_at": "2026-12-19T21:07:54Z",
+      "drive_link": "https://drive.google.com/file/d/1HevshxR8FgyuPuBELypCKn2e3CRtq3QL/view?usp=drivesdk",
+      "error": null
+    },
+    {
+      "slug": "sauce-walka-01-memphis-westin-ambush",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/sauce-walka-01-memphis-westin-ambush.generate.json",
+      "status": "failed",
+      "retries": 1,
+      "started_at": "2026-12-19T22:05:59Z",
+      "finished_at": "2026-12-19T22:09:00Z",
+      "job_id": "job_1797717963579135573_a4cfb003",
+      "error": "generate job handler: durable run failed: run=run_daedf4c2-4b10-419f-ba30-22923a28ad00 status=FAILED stage=RENDERING_VIDEO run attempt 91/3 code=LOCALIZED_RENDER_FAILED message=localized render failed\\nlocalized render scene cap-29 language en failed: LOCALIZED_RENDER_FAILED: localization: render: e"
+    },
+    {
+      "slug": "sauce-walka-02-dandridge-brown-manhunt",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/sauce-walka-02-dandridge-brown-manhunt.generate.json",
+      "status": "failed",
+      "retries": 2,
+      "started_at": "2026-12-20T07:32:29Z",
+      "finished_at": "2026-12-20T08:01:24Z",
+      "job_id": "job_1797751954257414947_daf82616",
+      "error": "generate job handler: durable run failed: run=run_cb5d505a-a08f-46e5-9060-7a363cfa86e6 status=FAILED stage=RENDERING_VIDEO run attempt 50/3 code=LOCALIZED_RENDER_FAILED message=localized render failed\\nfixed-media localized render scene clip-39 clip yt_QFMZCV7amM4_762_800_v1 language en failed: loca"
+    },
+    {
+      "slug": "sauce-walka-03-tsf-federal-pressure-raid",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/sauce-walka-03-tsf-federal-pressure-raid.generate.json",
+      "status": "failed",
+      "retries": 1,
+      "started_at": "2026-12-20T08:01:24Z",
+      "finished_at": "2026-12-20T08:36:50Z",
+      "job_id": "job_1797753688517945467_807dd1f7",
+      "error": "generate job handler: durable run failed: run=run_eaf6e279-c448-4823-829a-55d41a76af0d status=FAILED stage=RENDERING_VIDEO run attempt 31/3 code=LOCALIZED_RENDER_FAILED message=localized render failed\\nfixed-media localized render scene clip-44 clip yt_HfVaAZntI6w_406_442_v1 language en failed: loca"
+    },
+    {
+      "slug": "sauce-walka-04-akademiks-independence-2026",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/sauce-walka-04-akademiks-independence-2026.generate.json",
+      "status": "running",
+      "retries": 1,
+      "started_at": "2026-12-20T08:36:50Z"
+    },
+    {
+      "slug": "argint-01-saggezza-vita-reale",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/argint-01-saggezza-vita-reale.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "argint-02-soldi-lavoro-indipendenza",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/argint-02-soldi-lavoro-indipendenza.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "argint-03-psicologia-relazioni-rispetto",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/argint-03-psicologia-relazioni-rispetto.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "argint-04-disciplina-silenzio-focus",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/argint-04-disciplina-silenzio-focus.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "argint-05-sistema-liberta-critica",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/argint-05-sistema-liberta-critica.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "villa-milano-01-architettura-storia",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/villa-milano-01-architettura-storia.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "villa-milano-02-mercato-immobiliare-lusso",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/villa-milano-02-mercato-immobiliare-lusso.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "villa-milano-03-design-interni-dettagli",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/villa-milano-03-design-interni-dettagli.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "villa-milano-04-quartieri-esclusivi-lombardia",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/villa-milano-04-quartieri-esclusivi-lombardia.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "villa-milano-05-futuro-citta-investimenti",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/villa-milano-05-futuro-citta-investimenti.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "subway-attack-01-nyc-rush-hour-flashpoints",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/subway-attack-01-nyc-rush-hour-flashpoints.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "subway-attack-02-security-cameras-response",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/subway-attack-02-security-cameras-response.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "subway-attack-03-bystanders-heroism-tension",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/subway-attack-03-bystanders-heroism-tension.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "subway-attack-04-policy-mental-health-debate",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/subway-attack-04-policy-mental-health-debate.generate.json",
+      "status": "pending",
+      "retries": 0
+    },
+    {
+      "slug": "subway-attack-05-commuter-safety-survival-guide",
+      "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/subway-attack-05-commuter-safety-survival-guide.generate.json",
+      "status": "pending",
+      "retries": 0
+    }
+  ]
+}

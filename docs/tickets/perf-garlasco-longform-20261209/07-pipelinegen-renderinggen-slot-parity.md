@@ -162,3 +162,26 @@ fallisce o compaiono errori di memoria/Vulkan:
 
 Il rollback cambia solo l’ammissione del Producer; non riavvia né modifica i
 daemon Chronon o il Worker 57 remoto.
+
+## Evidenze canary applicate — 2026-12-19
+
+Modifica applicata su host 77 dopo la chiusura terminale `SUCCEEDED` di Ep.04:
+
+- Backup: `/etc/pipelinegen/pipelinegen.env.bak.20261219T153644Z`
+- `/etc/pipelinegen/pipelinegen.env`: `RENDERINGGEN_GPU_LANES=6`, `RENDERINGGEN_GPU_SLOTS=6`
+- `GET http://127.0.0.1:8000/ready` → `{"lanes": 6, "slots": 6, "parity_ok": true}`
+- `GET http://127.0.0.1:8085/health` → `gpu_lanes: 6`, `6/6` socket sane (`chronon3d`, `chronon3d-b..f`)
+- Payload canary Ep.05: `refactored/ops/jobs/garlasco_updates_serie5_20261218/payloads/garlasco-upd-05-revisione-stasi-brescia-2027.generate.json` (`sha256: 66bf955622a0639b6b3697a76771cde914e2eea41889a31e5504a7a6f9f7dcf3`)
+
+| Run | Parità | Job ID | Esito | Clip | `localized_render` | `clip/min` | GPU / Mem ctrl | Picco VRAM | `lane_wait` |
+|---|---|---|---|---:|---:|---:|---|---:|---|
+| Ep.04 baseline | `3/3` vs `6/6` | `job_1797691261661473478_1ce3c266` | `SUCCEEDED` (`av_delta_frames=0`) | `83` | `2768.466s` | `1.80` | `17%` / `6%`, `49.6 W` | `9.979 MiB` | `295` job, `sum=0.0325s` (`<10ms`) |
+| Ep.05 canary `r1` | `6/6` vs `6/6` | `job_1797694639395639185_6a4175b5` | `FAILED` (stallo isolato `clip-14` a `39/85`) | `39/85` | — | burst `~5.5` | `39%` / `16%`, `50.8 W` | `14.034 MiB` | `37` job, `0.15ms` media |
+| Ep.05 canary `r2` | `6/6` vs `6/6` | `job_1797696429467868162_d16b595a` | `FAILED` solo su Worker 57 (`ffprobe timeout`) | `85/85` | `2763.988s` | `1.85` | `31%` / `11%`, `50.9 W` | `10.069 MiB` | `118` job, `0.12ms` media |
+| Ep.05 canary `r3` | `6/6` vs `6/6` | `job_1797699968458855557_8ecd7f94` | `FAILED` solo su Worker 57 (`ffprobe timeout`) | `85/85` | `2789.638s` | `1.83` | `31%` / `11%` | `~10 GiB` | `207` job, `sum=0.0255s` (`0.12ms` media) |
+
+### Conclusione dai dati (punto 9)
+
+1. L’allineamento `6/6` è **sicuro e attivo**: l’ammissione oltre 3 funziona (207 campioni `lane_wait` con media `0.12ms`, zero errori di admission o Vulkan, picco VRAM `14.034/16.376 MiB` — **non alzare oltre 6 lane** sulla RTX A4000).
+2. Il throughput medio clip/min si è mosso solo da **`1.80` a `1.85` (`-2.5%` wall)** perché **`lane_wait` è trascurabile (`0.12ms`)**: il vero collo di bottiglia restante è dentro **`chronon3d`** (preparazione CPU, sincronizzazioni per-frame e shader) e nel cache-miss tra retry.
+3. I due fallimenti finali di Ep.05 (`job_a0c262208623d521`, `job_a20658fd6151e481`) non riguardano l’ammissione `6/6` ma un timeout `independent output ffprobe failed: ffprobe timeout: signal: killed` su **Worker 57** (`video.assemble.copy.v1@1`).

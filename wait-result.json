@@ -1,11 +1,49 @@
 {
  "status": "OK",
- "elapsed_s": 831.7,
+ "elapsed_s": 1264.8,
  "exit_code": 0,
  "done": [
   {
-   "name": "bugalalla--7UEXYVauyo",
-   "job_id": "job_1797536651800535972_7d8f5866",
+   "name": "garlasco-5mTDifNHBqM",
+   "job_id": "job_1797668474852956843_7131f21d",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-Ebq8OM03UQs",
+   "job_id": "job_1797668476865086276_363aed9f",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-GPdIulkvPTo",
+   "job_id": "job_1797668478881611852_bb8b0eff",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
@@ -23,18 +61,18 @@
    "error": ""
   },
   {
-   "name": "bugalalla-GNxDNM72Hk4",
-   "job_id": "job_1797536655825490003_cd8d77c1",
+   "name": "garlasco-JQcQsGYAkWI",
+   "job_id": "job_1797668480896819718_573e41c2",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 12,
+    "uploaded": 7,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 12,
+    "indexed": 7,
     "pending": 0,
     "failed": 0,
     "required": true
@@ -42,18 +80,18 @@
    "error": ""
   },
   {
-   "name": "bugalalla-DB45rwbWUGY",
-   "job_id": "job_1797536653814297125_14b20c57",
+   "name": "garlasco-YSSEx-9Zmeo",
+   "job_id": "job_1797668482910193427_c11cd100",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 12,
+    "uploaded": 9,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 12,
+    "indexed": 9,
     "pending": 0,
     "failed": 0,
     "required": true
@@ -61,18 +99,18 @@
    "error": ""
   },
   {
-   "name": "bugalalla-KY2REyCqGBI",
-   "job_id": "job_1797536657841004540_c0b25470",
+   "name": "garlasco-eiiI0Mfadvw",
+   "job_id": "job_1797668484953062288_855ae556",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 12,
+    "uploaded": 7,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 12,
+    "indexed": 7,
     "pending": 0,
     "failed": 0,
     "required": true
@@ -80,18 +118,18 @@
    "error": ""
   },
   {
-   "name": "bugalalla-SEe2YzbubDQ",
-   "job_id": "job_1797536659855288765_ca28c79e",
+   "name": "garlasco-2zR6T7tA0_k",
+   "job_id": "job_1797668472833090623_aeafcb06",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 17,
+    "uploaded": 7,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 17,
+    "indexed": 7,
     "pending": 0,
     "failed": 0,
     "required": true
@@ -99,18 +137,132 @@
    "error": ""
   },
   {
-   "name": "bugalalla-h8KXeCYZAZQ",
-   "job_id": "job_1797536661865929570_0a340279",
+   "name": "garlasco-f7eiAYfVgtI",
+   "job_id": "job_1797668486969935723_d0669f42",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 12,
+    "uploaded": 11,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 12,
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-jYlmNTO3dl4",
+   "job_id": "job_1797668488986265300_2861717a",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-kbjhBdsNkKE",
+   "job_id": "job_1797668491003986051_1c7c0e8b",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-n6T3XXUkZtI",
+   "job_id": "job_1797668493023889097_56766389",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-yGmiQweCXls",
+   "job_id": "job_1797668499098568751_080f25e5",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-xtW4k4GvJW0",
+   "job_id": "job_1797668497077267290_3f4d9384",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-pD6XHFkgaCQ",
+   "job_id": "job_1797668495053181202_39462a1f",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
     "pending": 0,
     "failed": 0,
     "required": true
@@ -120,9 +272,66 @@
  ],
  "pending": [],
  "jobs": {
-  "bugalalla--7UEXYVauyo": {
-   "name": "bugalalla--7UEXYVauyo",
-   "job_id": "job_1797536651800535972_7d8f5866",
+  "garlasco-2zR6T7tA0_k": {
+   "name": "garlasco-2zR6T7tA0_k",
+   "job_id": "job_1797668472833090623_aeafcb06",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-5mTDifNHBqM": {
+   "name": "garlasco-5mTDifNHBqM",
+   "job_id": "job_1797668474852956843_7131f21d",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-Ebq8OM03UQs": {
+   "name": "garlasco-Ebq8OM03UQs",
+   "job_id": "job_1797668476865086276_363aed9f",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-GPdIulkvPTo": {
+   "name": "garlasco-GPdIulkvPTo",
+   "job_id": "job_1797668478881611852_bb8b0eff",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
@@ -139,95 +348,190 @@
    },
    "error": ""
   },
-  "bugalalla-DB45rwbWUGY": {
-   "name": "bugalalla-DB45rwbWUGY",
-   "job_id": "job_1797536653814297125_14b20c57",
+  "garlasco-JQcQsGYAkWI": {
+   "name": "garlasco-JQcQsGYAkWI",
+   "job_id": "job_1797668480896819718_573e41c2",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 12,
+    "uploaded": 7,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 12,
+    "indexed": 7,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "error": ""
   },
-  "bugalalla-GNxDNM72Hk4": {
-   "name": "bugalalla-GNxDNM72Hk4",
-   "job_id": "job_1797536655825490003_cd8d77c1",
+  "garlasco-YSSEx-9Zmeo": {
+   "name": "garlasco-YSSEx-9Zmeo",
+   "job_id": "job_1797668482910193427_c11cd100",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 12,
+    "uploaded": 9,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 12,
+    "indexed": 9,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "error": ""
   },
-  "bugalalla-KY2REyCqGBI": {
-   "name": "bugalalla-KY2REyCqGBI",
-   "job_id": "job_1797536657841004540_c0b25470",
+  "garlasco-eiiI0Mfadvw": {
+   "name": "garlasco-eiiI0Mfadvw",
+   "job_id": "job_1797668484953062288_855ae556",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 12,
+    "uploaded": 7,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 12,
+    "indexed": 7,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "error": ""
   },
-  "bugalalla-SEe2YzbubDQ": {
-   "name": "bugalalla-SEe2YzbubDQ",
-   "job_id": "job_1797536659855288765_ca28c79e",
+  "garlasco-f7eiAYfVgtI": {
+   "name": "garlasco-f7eiAYfVgtI",
+   "job_id": "job_1797668486969935723_d0669f42",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 17,
+    "uploaded": 11,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 17,
+    "indexed": 11,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "error": ""
   },
-  "bugalalla-h8KXeCYZAZQ": {
-   "name": "bugalalla-h8KXeCYZAZQ",
-   "job_id": "job_1797536661865929570_0a340279",
+  "garlasco-jYlmNTO3dl4": {
+   "name": "garlasco-jYlmNTO3dl4",
+   "job_id": "job_1797668488986265300_2861717a",
    "status": "SUCCEEDED",
    "terminal": true,
    "drive": {
-    "uploaded": 12,
+    "uploaded": 7,
     "pending": 0,
     "failed": 0,
     "required": true
    },
    "index": {
-    "indexed": 12,
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-kbjhBdsNkKE": {
+   "name": "garlasco-kbjhBdsNkKE",
+   "job_id": "job_1797668491003986051_1c7c0e8b",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-n6T3XXUkZtI": {
+   "name": "garlasco-n6T3XXUkZtI",
+   "job_id": "job_1797668493023889097_56766389",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-pD6XHFkgaCQ": {
+   "name": "garlasco-pD6XHFkgaCQ",
+   "job_id": "job_1797668495053181202_39462a1f",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-xtW4k4GvJW0": {
+   "name": "garlasco-xtW4k4GvJW0",
+   "job_id": "job_1797668497077267290_3f4d9384",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-yGmiQweCXls": {
+   "name": "garlasco-yGmiQweCXls",
+   "job_id": "job_1797668499098568751_080f25e5",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
     "pending": 0,
     "failed": 0,
     "required": true

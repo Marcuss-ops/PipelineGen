@@ -1,0 +1,147 @@
+{
+ "group": "de_gennaro",
+ "video_url": "https://www.youtube.com/watch?v=gn7SO4Vxq4Y",
+ "title": "La borsa sparita di De Gennaro: carte bruciate e un furto mai denunciato",
+ "channel": "Silere non possum",
+ "celebrity": "De Gennaro",
+ "editorial_topics": [
+  "borsa sparita carte bruciate"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Gianni De Gennaro",
+  "De Gennaro",
+  "Salvatore Contorno",
+  "Nicola Gratteri",
+  "Giovanni Falcone",
+  "Paolo Borsellino",
+  "Tommaso Buscetta"
+ ],
+ "folder_id": "1QoYtmTOUHD0w7aLNDCx846StULFEHJDI",
+ "subfolder_name": "20261219-clips-gn7SO4Vxq4Y",
+ "create_subfolder": false,
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:19",
+   "end": "01:59",
+   "topic": "Che le sentenze indicano come il regista del depistaggio sulla strage di Via D'Amelio",
+   "vector_description": "amelio venaruzzo documenti sicurezza verbale sentenze indicano regista depistaggio strage via morto de gennaro paolo borsellino borsa sparita carte bruciate mafia",
+   "summary": "che le sentenze indicano come il regista del depistaggio sulla strage di Via D'Amelio. D'Amelio…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "03:27",
+   "end": "04:07",
+   "topic": "Scritto che quella sottrazione fu una delle prime mosse del depistaggio",
+   "vector_description": "familiari distanza scritto quella sottrazione prime mosse depistaggio dopo dichiarazioni lecce procura de gennaro borsa sparita carte bruciate mafia",
+   "summary": "scritto che quella sottrazione fu una delle prime mosse del depistaggio. Dopo le dichiarazioni di Lecce, la Procura di Caltanissetta va a cercare quei documenti dove il racconto diceva che fossero…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "06:56",
+   "end": "07:36",
+   "topic": "Recuperano una parte dei documenti soltanto quelli di carta",
+   "vector_description": "serve recuperano parte documenti soltanto quelli carta leggono scoprono degli argomenti conservati gianni de gennaro de gennaro salvatore contorno tommaso buscetta borsa sparita carte bruciate mafia",
+   "summary": "serve. serve…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "11:14",
+   "end": "11:54",
+   "topic": "Convocato Contorno fatto commesso dal 16 maggio 2025 con condotta in atto",
+   "vector_description": "condotta atto tutti tre aggravante aver convocato contorno commesso maggio terzo riguarda de gennaro borsa sparita carte bruciate mafia",
+   "summary": "convocato Contorno fatto commesso dal 16 maggio 2025 con condotta in atto. Il terzo riguarda De Gennaro, Donatella Peruzzi e ancora Carnicelli occultamento e distruzione di documenti fatti commessi in data prossima al settembre 2023 con condotta in atto…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "12:21",
+   "end": "13:01",
+   "topic": "Dentro ci sono 37 anni di storia italiana",
+   "vector_description": "falcone salvatore francesco italiana gruppo borsellino verso tre falsi pentiti vincenzo scarantino de gennaro salvatore contorno giovanni falcone borsa sparita carte bruciate mafia",
+   "summary": "dal gruppo Falcone e Borsellino verso tre falsi pentiti, Vincenzo Scarantino Salvatore Candura e Francesco Andriotta…",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "14:39",
+   "end": "15:19",
+   "topic": "Su quella parola c'è una contestazione",
+   "vector_description": "poi arriva contorno entrava niente quella parola contestazione stesso dialogo gennaro raccomanda de gennaro borsa sparita carte bruciate mafia",
+   "summary": "c'entrava niente. Su quella parola c'è una contestazione…",
+   "speakers": []
+  },
+  {
+   "clip_id": 7,
+   "start": "20:17",
+   "end": "20:56",
+   "topic": "Regia dietro le stragi del 1992",
+   "vector_description": "capo direttore giovanni vice dia polizia anni regia dietro stragi bisogna dire de gennaro giovanni falcone borsa sparita carte bruciate mafia",
+   "summary": "regia dietro le stragi del 1992. A questo A questo bisogna dire anche l'altra parte, perché esiste e è debole…",
+   "speakers": []
+  },
+  {
+   "clip_id": 8,
+   "start": "21:03",
+   "end": "21:43",
+   "topic": "C'è poi un fatto processuale e pesa",
+   "vector_description": "protezione poi processuale pesa richiesta arresto respinta nessuno degli indagati condannato due de gennaro borsa sparita carte bruciate mafia",
+   "summary": "sua protezione. C'è poi un fatto processuale e pesa…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:23",
+   "end": "01:36",
+   "topic": "Del depistaggio sulla strage di Via D'Amelio",
+   "vector_description": "amelio depistaggio strage via morto secondo racconto venaruzzo famiglia barbera documenti vedova de gennaro borsa sparita carte bruciate mafia hook",
+   "summary": "del depistaggio sulla strage di Via D'Amelio. D'Amelio…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "07:05",
+   "end": "07:17",
+   "topic": "Conservati con più cura da Gianni De Gennaro riguarda la gestione di un collaboratore",
+   "vector_description": "conservati cura gianni gennaro riguarda gestione collaboratore giustizia salvatore contorno secondo pentito gianni de gennaro de gennaro salvatore contorno tommaso buscetta borsa sparita carte bruciate mafia hook",
+   "summary": "conservati con più cura da Gianni De Gennaro riguarda la gestione di un collaboratore di giustizia, Salvatore Contorno, il secondo pentito di Cosa Nostra dopo Tommaso Buscetta.",
+   "speakers": []
+  },
+  {
+   "hook_id": 3,
+   "start": "01:34",
+   "end": "01:48",
+   "topic": "Venaruzzo mette a verbale che quei documenti potevano venire dalla borsa di Paolo",
+   "vector_description": "sicurezza giovanni gennaro capo polizia figlia venisse assunta servizi informazione venaruzzo mette de gennaro paolo borsellino borsa sparita carte bruciate mafia hook",
+   "summary": "su Giovanni De Gennaro, allora capo della polizia, perché la figlia venisse assunta nei servizi di informazione e sicurezza. sicurezza…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:16",
+   "end": "01:24",
+   "topic": "La Barbera è il poliziotto che nel 1992 guidava la squadra mobile di Palermo e che le",
+   "vector_description": "barbera poliziotto guidava squadra mobile palermo sentenze indicano regista depistaggio strage via De Gennaro borsa sparita carte bruciate mafia micro",
+   "summary": "La Barbera è il poliziotto che nel 1992 guidava la squadra mobile di Palermo e che le sentenze indicano come il regista del depistaggio sulla strage di Via D'Amelio.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "13:53",
+   "end": "13:59",
+   "topic": "Dirigente di polizia e per anni suo collaboratore",
+   "vector_description": "collaboratore dirigente polizia anni magistrato nicola gratteri altra persona pacetto arriva primo de gennaro nicola gratteri borsa sparita carte bruciate mafia micro",
+   "summary": "dirigente di polizia e per anni suo collaboratore. collaboratore. Non è il magistrato Nicola Gratteri, è un'altra persona. Pacetto arriva per primo. De Gennaro gli",
+   "speakers": []
+  }
+ ]
+}

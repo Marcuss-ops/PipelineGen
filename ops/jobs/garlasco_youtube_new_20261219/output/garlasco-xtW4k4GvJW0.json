@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=xtW4k4GvJW0",
+ "title": "Garlasco, ancora incongruenze sull'ora del delitto - Storie italiane 18/12/2026",
+ "channel": "Rai",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:20",
+   "end": "01:34",
+   "topic": "Che ci sia qualcuno che poi mi faccia un esposto al Consiglio dell'Ordine",
+   "vector_description": "qualcuno poi faccia esposto consiglio dell ordine preferisco fuori tanto qualcosa matura Garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi",
+   "summary": "che ci sia qualcuno che poi mi faccia un esposto al Consiglio dell'Ordine. Quindi eh preferisco essere fuori…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:40",
+   "end": "01:53",
+   "topic": "Sì, sì, buongiorno Eleonora",
+   "vector_description": "sostiene dichiarazioni signora buongiorno eleonora seguita capito qualcun altro Garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi",
+   "summary": "dichiarazioni? Signora?…"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:03",
+   "end": "04:17",
+   "topic": "C'era una persona indagando su Garlasco",
+   "vector_description": "garlasco avuto persona indagando incaricata controllare veniva scritto controllo bavaglio mai bavagli Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi",
+   "summary": "c'era una persona indagando su Garlasco. incaricata di controllare cosa veniva scritto su Garlasco…"
+  },
+  {
+   "clip_id": 4,
+   "start": "06:17",
+   "end": "06:30",
+   "topic": "Devo venire in vista in questo momento e basta",
+   "vector_description": "rispetto devo venire vista momento basta drensi vuole faccia chiaramente Garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi",
+   "summary": "devo venire in vista in questo momento e basta. Drensi…"
+  },
+  {
+   "clip_id": 5,
+   "start": "07:23",
+   "end": "07:36",
+   "topic": "Dall'altra parte, le chiedo, quella mattina del 13 agosto del 2007, che cosa si ricorda",
+   "vector_description": "dall altra parte chiedo quella mattina agosto ricorda testimonianza poi diventata fondamentale Garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi",
+   "summary": "Dall'altra parte, le chiedo, quella mattina del 13 agosto del 2007, che cosa si ricorda e perché la sua testimonianza poi è diventata fondamentale ed è stata inserita nella richiesta di revisione dell'Anna a- all'Anni."
+  },
+  {
+   "clip_id": 6,
+   "start": "08:24",
+   "end": "08:38",
+   "topic": "Chiesto scusa e basta",
+   "vector_description": "rispetto narrazione diciamo chiesto scusa basta ufficiale certo elementi invece può aggiungere Garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi",
+   "summary": "chiesto scusa e basta. Rispetto alla narrazione, diciamo ufficiale…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "05:52",
+   "end": "06:03",
+   "topic": "È un'accusa bella pesante però, eh!",
+   "vector_description": "piani alti accusa bella pesante sta accusando istituzioni ora riferisca son tanti Garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi hook",
+   "summary": "È un'accusa bella pesante però, eh! Che lei sta accusando delle istituzioni…"
+  },
+  {
+   "hook_id": 2,
+   "start": "04:58",
+   "end": "05:08",
+   "topic": "Chiedere a tutta questa gente è, ma mi dite di cosa avete paura?",
+   "vector_description": "paura chiedere tutta gente dite avete nessuno risponde lascia perplessa mai riferito Garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi hook",
+   "summary": "chiedere a tutta questa gente è, ma mi dite di cosa avete paura? Cioè, se è però nessuno risponde…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:30",
+   "end": "06:36",
+   "topic": "La rispetto e che, chiaramente il suo racconto non solo ci incuriosisce, ma ci fa anche",
+   "vector_description": "rispetto chiaramente racconto solo incuriosisce pensare qualcosa molto importante Garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi micro",
+   "summary": "la rispetto e che, chiaramente il suo racconto non solo ci incuriosisce, ma ci fa anche pensare che ci sia qualcosa di molto importante che"
+  },
+  {
+   "micro_id": 2,
+   "start": "03:39",
+   "end": "03:46",
+   "topic": "C'era una persona che controllava tutto quello che si scriveva su Garlasco Mmm",
+   "vector_description": "mmm persona controllava tutto scriveva garlasco Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi micro",
+   "summary": "c'era una persona che controllava tutto quello che si scriveva su Garlasco Mmm. nel 2021. Mmm. E"
+  },
+  {
+   "micro_id": 3,
+   "start": "03:16",
+   "end": "03:23",
+   "topic": "C'è sempre la sensazione su Garlasco che ci sia qualcosa che non sappiamo",
+   "vector_description": "settore sappiamo sempre sensazione garlasco qualcosa guarda posso dire Storie italiane 18-12 ora del delitto Chiara Poggi Alberto Stasi micro",
+   "summary": "settore. settore. Però c'è sempre la sensazione su Garlasco che ci sia qualcosa che non sappiamo. sappiamo. Guarda, io ti posso dire una cosa che"
+  }
+ ]
+}

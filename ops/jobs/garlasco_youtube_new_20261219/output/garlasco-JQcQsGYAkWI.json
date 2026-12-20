@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=JQcQsGYAkWI",
+ "title": "\"Sì, ho visto tutto\". Garlasco, 19 anni dopo c'è un testimone: ha deciso di parlare",
+ "channel": "The Social Post",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Sì, ho visto tutto",
+   "vector_description": "garlasco testimone visto tutto anni dopo deciso parlare parla possibile vicenda riguarda chiara poggi alberto stasi The Social Post testimone",
+   "summary": "Sì, ho visto tutto. Garlasco, 19 anni dopo c'è un testimone…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:34",
+   "end": "00:48",
+   "topic": "Viene uccisa nella sua casa di Garlasco",
+   "vector_description": "casa alberto tesi quel ora uccisa garlasco stasi all epoca fidanzato racconta alberto stasi The Social Post testimone Chiara Poggi",
+   "summary": "viene uccisa nella sua casa di Garlasco. Alberto Stasi, all'epoca il suo fidanzato, racconta di essere rimasto a casa sua a lavorare sulla tesi di laurea…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:10",
+   "end": "01:24",
+   "topic": "Fra il 14 e il 15 agosto",
+   "vector_description": "agosto queste ore riferisce segnalazione anonima arrivata all avvocato antonio rensis legali alberto stasi antonio de rensis Garlasco The Social Post testimone Chiara Poggi",
+   "summary": "fra il 14 e il 15 agosto. È a queste ore che si riferisce la segnalazione anonima arrivata all'avvocato Antonio De Rensis, uno dei legali di Alberto Stasi…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:58",
+   "end": "02:12",
+   "topic": "Ha escluso di aver portato via il computer di aver dato a qualcuno l'ordine di farlo",
+   "vector_description": "aver via vigevano escluso portato computer dato qualcuno ordine farlo stesso rensis chiara poggi alberto stasi Garlasco The Social Post testimone",
+   "summary": "Vigevano. Ha escluso di aver portato via il computer di aver dato a qualcuno l'ordine di farlo…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:25",
+   "end": "00:36",
+   "topic": "Allora perché a 19 anni di distanza è così importante sapere dove fosse quel computer?",
+   "vector_description": "anni distanza così importante sapere fosse quel computer capirlo conviene tenere mente alberto stasi Garlasco The Social Post testimone Chiara Poggi hook",
+   "summary": "E allora perché a 19 anni di distanza è così importante sapere dove fosse quel computer? Per capirlo, conviene tenere a mente tre date…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:15",
+   "end": "00:23",
+   "topic": "Avrebbe informazioni su dove si trovava quel portatile la notte prima di Ferragosto",
+   "vector_description": "avrebbe informazioni trovava quel portatile notte prima ferragosto chiara poggi già uccisa chiara poggi Garlasco The Social Post testimone Alberto Stasi micro",
+   "summary": "avrebbe informazioni su dove si trovava quel portatile la notte prima di Ferragosto. Chiara Poggi era già stata uccisa, la segnalazione non riguarda la scena del delitto."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:56",
+   "end": "01:03",
+   "topic": "Alberto consegna spontaneamente il computer ai Carabinieri",
+   "vector_description": "chiara alberto consegna spontaneamente computer carabinieri analisi successive emerge difficoltà operazioni fatte Garlasco The Social Post testimone Chiara Poggi Alberto Stasi micro",
+   "summary": "Chiara. Alberto consegna spontaneamente il computer ai Carabinieri. Nelle analisi successive emerge una difficoltà. Anche le operazioni fatte"
+  }
+ ]
+}

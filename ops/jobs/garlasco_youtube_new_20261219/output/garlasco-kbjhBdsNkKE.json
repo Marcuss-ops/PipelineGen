@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=kbjhBdsNkKE",
+ "title": "Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\"",
+ "channel": "Tg1",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "L'ho spaccato in una toaletta di Sambabila buttato nel water",
+   "vector_description": "prima perquisito novembre scorso vigevano legale andrea sempio federico soldani scelto cuore andrea sempio federico soldani Garlasco Tg1 intercettato ex avvocato Sempio Chiara Poggi Alberto Stasi",
+   "summary": "Prima di essere perquisito il 30 novembre scorso a Vigevano, l'ex legale di Andrea Sempio Federico Soldani aveva scelto il cuore di Milano per sbarazzarsi del suo telefonino. L'ho spaccato in una toaletta di Sambabila buttato nel water…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:21",
+   "end": "00:35",
+   "topic": "In un'altra intercettazione emersa ieri, Soldani e un altro ex legale di Andrea Sempio",
+   "vector_description": "segretaria andato denuncia aggiunge ultimo disarmante passaggio inchieste garlasco altra intercettazione emersa andrea sempio simone grassi Tg1 intercettato ex avvocato Sempio Chiara Poggi Alberto Stasi",
+   "summary": "a una segretaria. Sono andato anche a fare denuncia\", aggiunge l'ultimo disarmante passaggio dalle inchieste su Garlasco…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:44",
+   "end": "00:58",
+   "topic": "L'ipotesi della Procura di Pavia è che una parte dei soldi possa essere servita in",
+   "vector_description": "trio avvocati soldani grassi lovati davanti sostenuto aver percepito daio ipotesi procura Garlasco Tg1 intercettato ex avvocato Sempio Chiara Poggi Alberto Stasi",
+   "summary": "che il trio di avvocati soldani, grassi e Lovati davanti ai PM ha sostenuto di aver percepito daio. L'ipotesi della Procura di Pavia è che una parte dei soldi possa essere servita in realtà a favorire l'archiviazione per sempio"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:49",
+   "end": "01:02",
+   "topic": "Aver percepito daio",
+   "vector_description": "aver percepito daio ipotesi procura pavia parte soldi possa servita realtà favorire Garlasco Tg1 intercettato ex avvocato Sempio Chiara Poggi Alberto Stasi",
+   "summary": "aver percepito daio. L'ipotesi della Procura di Pavia è che una parte dei soldi possa essere servita in realtà a favorire l'archiviazione per sempio nell'inchiesta del 2017 soldani come mediatore contattati dal TG1 né lui né"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:33",
+   "end": "00:44",
+   "topic": "Legale di Andrea Sempio, Simone Grassi si sfogano dopo le perquisizioni di novembre",
+   "vector_description": "grassi legale andrea sempio simone sfogano dopo perquisizioni novembre infilati molto meno andrea sempio simone grassi Garlasco Tg1 intercettato ex avvocato Sempio Chiara Poggi Alberto Stasi hook",
+   "summary": "legale di Andrea Sempio, Simone Grassi si sfogano dopo le perquisizioni di novembre, dove ci hanno infilati per €5.000, molto meno dei 15.000 a testa che il trio di avvocati soldani, grassi"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:02",
+   "end": "01:07",
+   "topic": "Mediatore contattati dal TG1 né lui né il suo legale hanno rilasciato dichiarazioni",
+   "vector_description": "mediatore contattati tg1 lui legale rilasciato dichiarazioni devo scusare Garlasco Tg1 intercettato ex avvocato Sempio Chiara Poggi Alberto Stasi micro",
+   "summary": "mediatore contattati dal TG1 né lui né il suo legale hanno rilasciato dichiarazioni. Devo scusare."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:14",
+   "end": "00:21",
+   "topic": "Buttato nel water",
+   "vector_description": "buttato water poi uscito gettato cestino così intercettato studio soldani racconta segretaria Garlasco Tg1 intercettato ex avvocato Sempio Chiara Poggi Alberto Stasi micro",
+   "summary": "buttato nel water. Poi sono uscito e l'ho gettato in un cestino. Così intercettato in studio Soldani racconta a una segretaria. Sono andato anche a"
+  }
+ ]
+}

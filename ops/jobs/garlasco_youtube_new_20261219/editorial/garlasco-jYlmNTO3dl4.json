@@ -1,0 +1,88 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=jYlmNTO3dl4",
+ "title": "Garofano: \"A Garlasco c'erano 4 gatti e Stasi era il fidanzato\"",
+ "channel": "Fanpage.it",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Fanpage Garofano"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261219-clips-jYlmNTO3dl4",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:21",
+   "topic": "Forse allo stato delle cose, dice Alla fine a Garlasco c'erano quattro gatti",
+   "vector_description": "forse cose fine garlasco quattro gatti veramente dichiarazione imbarazzante dire difficile risolvere Fanpage Garofano Chiara Poggi Alberto Stasi",
+   "summary": "forse allo stato delle cose, dice Alla fine a Garlasco c'erano quattro gatti. Che è veramente una dichiarazione imbarazzante…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:23",
+   "end": "00:37",
+   "topic": "C'erano quattro gatti, chi vuoi che sia stato se non il fidanzato?",
+   "vector_description": "quattro gatti vuoi fidanzato facciamo processi sommari facevano tempo giustifica giustificare visione Garlasco Fanpage Garofano Chiara Poggi Alberto Stasi",
+   "summary": "C'erano quattro gatti, chi vuoi che sia stato se non il fidanzato? Eh, ma allora facciamo i processi sommari…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:40",
+   "end": "00:54",
+   "topic": "Non facciamo i processi",
+   "vector_description": "facciamo processi studi diciamo fenomeni criminali dire successive statistiche dato ragione fine Garlasco Fanpage Garofano Chiara Poggi Alberto Stasi",
+   "summary": "Tu che studi, diciamo, i fenomeni eh criminali, anche il dire le successive statistiche ci hanno dato ragione perché alla fine nella maggior parte dei casi le donne vengono uccise dai Allora non facciamo i processi. Allora non facciamo i processi…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "00:56",
+   "end": "01:10",
+   "topic": "In un'unica direzione, non lo puoi utilizzare come un mezzo di legittimazione per avere",
+   "vector_description": "sospetto puoi legittimo guardando statistica orientare poi usi indagare certo unica direzione Garlasco Fanpage Garofano Chiara Poggi Alberto Stasi",
+   "summary": "è il sospetto, è legittimo perché guardando la statistica, tu ti puoi orientare, ma se poi usi il sospetto per indagare Certo. in un'unica direzione, non lo puoi utilizzare come un mezzo di legittimazione per avere fatto un'indagine a senso unico…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:20",
+   "end": "00:25",
+   "topic": "Risolvere questo delitto",
+   "vector_description": "risolvere delitto quattro gatti vuoi fidanzato Garlasco Fanpage Garofano Chiara Poggi Alberto Stasi hook",
+   "summary": "risolvere questo delitto. C'erano quattro gatti, chi vuoi che sia stato se non il fidanzato?",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:02",
+   "end": "00:07",
+   "topic": "Voglio buttare subito una provocazione a terra",
+   "vector_description": "voglio buttare subito provocazione terra vai certo punto qualche giorno garofano intervista Garlasco Fanpage Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "Voglio buttare subito una provocazione a terra. Vai. A un certo punto, qualche giorno fa, Garofano, in un'intervista forse allo stato delle cose, dice Alla",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:08",
+   "end": "01:12",
+   "topic": "Legittimazione per avere fatto un'indagine a senso unico",
+   "vector_description": "legittimazione indagine senso unico Garlasco Fanpage Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "legittimazione per avere fatto un'indagine a senso unico. Questo",
+   "speakers": []
+  }
+ ]
+}

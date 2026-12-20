@@ -1,0 +1,89 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=yGmiQweCXls",
+ "title": "Indagati per falsa perizia su Garlasco: esaminò il DNA sulle unghie di Chiara",
+ "channel": "Tg1",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Tg1 indagati falsa perizia DNA"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Luciano Garofano"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261219-clips-yGmiQweCXls",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:15",
+   "topic": "De Stefano scrisse che non si poteva escludere che quel DNA appartenesse ad Alberto",
+   "vector_description": "stefano dna genetista forense indagato milano firmò perizia trovato unghie chiara poggi chiara poggi alberto stasi Garlasco Tg1 indagati falsa perizia DNA",
+   "summary": "De Stefano, genetista forense indagato a Milano, firmò la perizia del 2014 sul DNA trovato sulle unghie di Chiara Poggi. De Stefano scrisse che non si poteva escludere che quel DNA appartenesse ad Alberto Stasi…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:20",
+   "end": "00:34",
+   "topic": "Secondo la genetista Albani, i tratti dal DNA sulle unghie di Chiara, misto",
+   "vector_description": "albani anno dopo incidente probatorio nuova inchiesta delitto garlasco perizia consulente tribunale alberto stasi Tg1 indagati falsa perizia DNA Chiara Poggi",
+   "summary": "anno fa, dopo l'incidente probatorio della nuova inchiesta sul delitto di Garlasco e la perizia della consulente del tribunale Denis Albani, i difensori di Alberto Stasi hanno presentato un esposto su quella consulenza del 2014…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:42",
+   "end": "00:56",
+   "topic": "Invece riconducibile alla linea paterna di Andrea Sempio",
+   "vector_description": "invece riconducibile linea paterna andrea sempio sospetto perito stefano potesse giungere quelle andrea sempio Garlasco Tg1 indagati falsa perizia DNA Chiara Poggi Alberto Stasi",
+   "summary": "invece riconducibile alla linea paterna di Andrea Sempio. Il sospetto dei PM è che il perito De Stefano potesse giungere a quelle conclusioni già nel 2014…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "00:58",
+   "end": "01:07",
+   "topic": "Sentito l'ex comandante dei RIS Luciano Garofano",
+   "vector_description": "sentito comandante ris luciano garofano dopo notizia iscrizione registro degli indagati false luciano garofano Garlasco Tg1 indagati falsa perizia DNA Chiara Poggi Alberto Stasi",
+   "summary": "sentito l'ex comandante dei RIS Luciano Garofano. Dopo la notizia della sua iscrizione nel registro degli indagati per false informazioni ai PM, era stato proprio lui a chiedere di parlare con i magistrati.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:32",
+   "end": "00:44",
+   "topic": "Esposto su quella consulenza del 2014",
+   "vector_description": "dna esposto quella consulenza secondo genetista albani tratti unghie chiara misto parziale alberto stasi andrea sempio Garlasco Tg1 indagati falsa perizia DNA Chiara Poggi hook",
+   "summary": "esposto su quella consulenza del 2014. Secondo la genetista Albani, i tratti dal DNA sulle unghie di Chiara, misto parziale e non consolidato, è possibile escludere Alberto Stasi…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:13",
+   "end": "00:20",
+   "topic": "Appartenesse ad Alberto Stasi",
+   "vector_description": "appartenesse alberto stasi nominato tribunale milanese nell appello bis portò condanna fidanzato alberto stasi Garlasco Tg1 indagati falsa perizia DNA Chiara Poggi micro",
+   "summary": "appartenesse ad Alberto Stasi. Era stato nominato dal tribunale milanese nell'appello bis che portò alla condanna del fidanzato di Chiara a 16 anni. Un anno fa, dopo l'incidente probatorio",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:54",
+   "end": "01:00",
+   "topic": "Domani, invece, in procura a Pavia verrà sentito l'ex comandante dei RIS Luciano",
+   "vector_description": "domani invece procura pavia verrà sentito comandante ris luciano garofano dopo notizia luciano garofano Garlasco Tg1 indagati falsa perizia DNA Chiara Poggi Alberto Stasi micro",
+   "summary": "Domani, invece, in procura a Pavia verrà sentito l'ex comandante dei RIS Luciano Garofano. Dopo la notizia della sua",
+   "speakers": []
+  }
+ ]
+}

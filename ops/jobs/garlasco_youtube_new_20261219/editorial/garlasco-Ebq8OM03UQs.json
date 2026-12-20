@@ -1,0 +1,108 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=Ebq8OM03UQs",
+ "title": "Garlasco, Garofano in Procura: \"Ho sempre lavorato onestamente\" - Ore 14 del 18/12/2026",
+ "channel": "Rai",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Ore 14 18-12 Garofano in Procura"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Luciano Garofano",
+  "Alberto Marino",
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261219-clips-Ebq8OM03UQs",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:05",
+   "end": "00:19",
+   "topic": "Una giornata lunga, forse lunghissima, tesa, carica di una enorme pressione",
+   "vector_description": "aspettano decine giornata lunga forse lunghissima tesa carica enorme pressione favore fatemi luciano garofano Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi",
+   "summary": "Una giornata lunga, forse lunghissima, tesa, carica di una enorme pressione. Per favore, fatemi passare!…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:40",
+   "end": "00:54",
+   "topic": "Passano le ore, fuori si aspetta",
+   "vector_description": "vuole minuto passano ore fuori aspetta dentro nessun interrogatorio solo dichiarazioni spontanee alberto marino Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi",
+   "summary": "Passano le ore, fuori si aspetta. Dentro però nessun interrogatorio, ma solo dichiarazioni spontanee…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:31",
+   "end": "01:45",
+   "topic": "Ricordo sono stati presi ad esempio di cose che io volevo nascondere",
+   "vector_description": "nascondere nulla ricordo presi esempio cose volevo avevo ribadisce aver chiarito tutto Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi",
+   "summary": "ricordo sono stati presi ad esempio di cose che io volevo nascondere. Io non avevo da nascondere nulla e non ho da nascondere nulla…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "02:33",
+   "end": "02:47",
+   "topic": "Indagato per false dichiarazioni ai pubblici ministeri",
+   "vector_description": "indagato false dichiarazioni pubblici ministeri intanto quanto trapelato davanti agli inquirenti generale Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi",
+   "summary": "indagato per false dichiarazioni ai pubblici ministeri. Intanto però, da quanto trapelato, davanti agli inquirenti il generale avrebbe preso le distanze dal suo fedelissimo, accusato di aver occultato le analisi genetiche favorevoli a Stasi…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "02:55",
+   "end": "03:09",
+   "topic": "Davanti ai PM, aggiungendo anche il capitano che analizzò la bici di Stasi agiva in",
+   "vector_description": "versione davanti aggiungendo capitano analizzò bici stasi agiva autonomia stride quanto sempre Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi",
+   "summary": "davanti ai PM, aggiungendo anche il capitano che analizzò la bici di Stasi agiva in autonomia. Una versione che stride però con quanto aveva sempre sostenuto l'ex comandante dei RIS…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:09",
+   "end": "03:20",
+   "topic": "Garofano ha scaricato Marino",
+   "vector_description": "garofano scaricato marino soprattutto salvare stesso davvero capo reparto biologia ris agì Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi hook",
+   "summary": "Garofano ha scaricato Marino. Perché?…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "01:06",
+   "end": "01:16",
+   "topic": "Lo dica anche noi!",
+   "vector_description": "dica capito poi tocca lui procura ritenuto elementi interrogarmi chiarito tutto naturalmente Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi hook",
+   "summary": "Lo dica anche noi! Eh, capito?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:26",
+   "end": "02:33",
+   "topic": "Pure, perché le sue parole dovranno essere valutate dalla procura e resta il dato",
+   "vector_description": "pure sue parole dovranno valutate procura resta dato giudiziario generale indagato false Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi micro",
+   "summary": "pure, perché le sue parole dovranno essere valutate dalla procura e resta il dato giudiziario. L'ex generale è indagato per false dichiarazioni ai",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:21",
+   "end": "00:28",
+   "topic": "Rimaste sospese, i contatti da spiegare",
+   "vector_description": "rimaste sospese contatti spiegare garofano arriva taxi accompagnato dai suoi avvocati carra Garlasco Ore 14 18-12 Garofano in Procura Chiara Poggi Alberto Stasi micro",
+   "summary": "rimaste sospese, i contatti da spiegare. Garofano arriva in taxi accompagnato dai suoi avvocati, Carra e Stefani. La procura è blindata.",
+   "speakers": []
+  }
+ ]
+}

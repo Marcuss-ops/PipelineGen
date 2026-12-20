@@ -1,0 +1,89 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=2zR6T7tA0_k",
+ "title": "Garlasco, il perito di Stasi, Ugo Ricci: \"Risultati dell'ultima perizia categorici\"",
+ "channel": "La7 Attualità",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "La7 Attualita perito Ricci"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Denise Albani",
+  "Chiara Poggi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261219-clips-2zR6T7tA0_k",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:00",
+   "end": "00:11",
+   "topic": "Collega De Stefano, perito della Corte d'Assise d'Appello, sia stato indagato per falsa",
+   "vector_description": "collega stefano perito corte assise appello indagato falsa perizia Garlasco La7 Attualita perito Ricci Chiara Poggi Alberto Stasi",
+   "summary": "collega De Stefano, perito della Corte d'Assise d'Appello, sia stato indagato per falsa perizia.",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:58",
+   "end": "01:10",
+   "topic": "Effettuata da Denise Albani, nella quale perizia e i risultati sono categorici",
+   "vector_description": "effettuata denise albani perizia risultati categorici abbiamo esclusione alberto stasi donatore quelle alberto stasi denise albani Garlasco La7 Attualita perito Ricci Chiara Poggi",
+   "summary": "ed effettuata da Denise Albani, nella quale perizia e i risultati sono categorici. Abbiamo un'esclusione di Alberto Stasi, quale donatore di quelle tracce…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:43",
+   "end": "01:56",
+   "topic": "Le conclusioni della perizia De Stefano, dove diceva che Alberto Stasi non poteva",
+   "vector_description": "conclusioni perizia stefano diceva alberto stasi poteva escluso quelle dato valore quei alberto stasi Garlasco La7 Attualita perito Ricci Chiara Poggi",
+   "summary": "Le conclusioni della perizia De Stefano, dove diceva che Alberto Stasi non poteva essere escluso sono quelle che hanno non dato valore a quei risultati.",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "02:07",
+   "end": "02:17",
+   "topic": "Perché se nel 2014 quella perizia avesse detto che su quelle tracce c'erano DNA",
+   "vector_description": "dna quella perizia avesse quelle tracce maschili diversi alberto stasi poteva doveva alberto stasi Garlasco La7 Attualita perito Ricci Chiara Poggi",
+   "summary": "Perché se nel 2014 quella perizia avesse detto che su quelle tracce c'erano DNA maschili diversi dal DNA di Alberto Stasi che poteva e doveva essere escluso, probabilmente da lì a breve questo dato avrebbe avuto un grosso peso",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:56",
+   "end": "02:07",
+   "topic": "Sono quelle che hanno non dato valore a quei risultati",
+   "vector_description": "quelle dna dato valore quei risultati quella perizia avesse tracce maschili diversi alberto stasi Garlasco La7 Attualita perito Ricci Chiara Poggi hook",
+   "summary": "sono quelle che hanno non dato valore a quei risultati. Perché se nel 2014 quella perizia avesse detto che su quelle tracce c'erano DNA maschili diversi dal DNA di Alberto Stasi",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:49",
+   "end": "00:58",
+   "topic": "Perché quei dati siano stati rivalutati in una nuova perizia disposta dal giudice",
+   "vector_description": "perizia quei dati siano rivalutati nuova disposta giudice garlaschelli effettuata denise albani denise albani Garlasco La7 Attualita perito Ricci Chiara Poggi Alberto Stasi micro",
+   "summary": "perché quei dati siano stati rivalutati in una nuova perizia disposta dal giudice Garlaschelli ed effettuata da Denise Albani, nella quale perizia e i risultati sono categorici.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:25",
+   "end": "01:30",
+   "topic": "Qui mi viene da dire, meno male, il professor De Stefano ha conservato quei dati li ha",
+   "vector_description": "dato qui dire meno male professor stefano conservato quei dati inseriti perizia Garlasco La7 Attualita perito Ricci Chiara Poggi Alberto Stasi micro",
+   "summary": "Qui mi viene da dire, meno male, il professor De Stefano ha conservato quei dati li ha inseriti nella perizia e ha consentito negli anni di rileggerli…",
+   "speakers": []
+  }
+ ]
+}

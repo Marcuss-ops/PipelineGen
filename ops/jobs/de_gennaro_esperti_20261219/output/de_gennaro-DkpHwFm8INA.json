@@ -1,0 +1,92 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=DkpHwFm8INA",
+ "title": "\"Vogliono riscrivere la storia d'Italia\": il suicidio di Gianni De Gennaro - Il reportage",
+ "channel": "La7 Attualità",
+ "subject": "De Gennaro",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:43",
+   "end": "02:21",
+   "topic": "Ora quell'hard disk confluirà nell'indagine di Caltanissetta",
+   "vector_description": "caltanissetta via amelio borsa borsellino arnaldo labarbera ora quell hard disk confluirà gianni de gennaro de gennaro paolo borsellino suicidio reportage mafia",
+   "summary": "Ora quell'hard disk confluirà nell'indagine di Caltanissetta. La procura di Caltanissetta indaga su il depistaggio di Via D'Amelio dove sparisce una borsa che contiene l'agenda di Borsellino…"
+  },
+  {
+   "clip_id": 2,
+   "start": "03:30",
+   "end": "04:09",
+   "topic": "Al depistaggio più clamoroso e cialtronesco della storia d'Italia",
+   "vector_description": "falso pentito soprannome totuccio depistaggio clamoroso cialtronesco storia italia vincenzo scarantino inventa de gennaro salvatore contorno tommaso buscetta suicidio reportage mafia",
+   "summary": "e al depistaggio più clamoroso e cialtronesco della storia d'Italia. Vincenzo Scarantino è un falso pentito che inventa falso movente e falsi colpevoli sulle stragi…"
+  },
+  {
+   "clip_id": 3,
+   "start": "04:55",
+   "end": "05:34",
+   "topic": "Poi avverrebbe letteralmente un insabbiamento",
+   "vector_description": "poi labarbera sabbia avverrebbe letteralmente insabbiamento afferma collaboratore molto citato dall accusa gianni de gennaro de gennaro suicidio reportage mafia",
+   "summary": "Ma poi avverrebbe letteralmente un insabbiamento. Lo afferma un ex collaboratore di Labarbera molto citato dall'accusa di Caltavistetta, Gioacchino Genchi…"
+  },
+  {
+   "clip_id": 4,
+   "start": "06:05",
+   "end": "06:45",
+   "topic": "Arnaldo Labarbera fa una carriera importante",
+   "vector_description": "labarbera gennaro poi due arnaldo carriera importante diventa questore prima napoli roma de gennaro suicidio reportage mafia",
+   "summary": "Arnaldo Labarbera fa una carriera importante. Diventa questore, prima di Napoli e poi di Roma, quindi prefetto e infine capo della polizia di prevenzione durante il G8 di Genova…"
+  },
+  {
+   "clip_id": 5,
+   "start": "08:50",
+   "end": "09:30",
+   "topic": "Per trovare le prove che cercavano, anche senza magari l'esito",
+   "vector_description": "gennaro trovare prove cercavano senza magari esito avrei mai pensato potesse ostacolare de gennaro totuccio contorno suicidio reportage mafia",
+   "summary": "per trovare le prove che cercavano, anche senza magari l'esito. Ma non avrei mai pensato che De Gennaro potesse ostacolare l'attività dei procuratori di Caltanissetta…"
+  },
+  {
+   "clip_id": 6,
+   "start": "10:10",
+   "end": "10:49",
+   "topic": "Non è facile, non ne fa niente",
+   "vector_description": "qua qui servizio stiamo gip com mai facile niente immagino rapidità cui de gennaro totuccio contorno suicidio reportage mafia",
+   "summary": "Com'è qua? Voi come mai qua?…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:00",
+   "end": "01:12",
+   "topic": "Cioè, questa è l'accusa, per aver indotto un pentito a non parlare",
+   "vector_description": "hai mafia riuscita scrive biglietto indirizzato luca prima uccidersi gennaro indagatore indagato de gennaro suicidio reportage hook",
+   "summary": "Hai fatto quello che la mafia non era riuscita a fare, scrive nel biglietto indirizzato a De Luca prima di uccidersi De Gennaro, l'indagatore indagato dalla procura di Caltanissetta per depistaggio…"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:43",
+   "end": "01:54",
+   "topic": "Ora quell'hard disk confluirà nell'indagine di Caltanissetta (2)",
+   "vector_description": "caltanissetta ora quell hard disk confluirà nell indagine procura indaga depistaggio via De Gennaro suicidio reportage mafia hook",
+   "summary": "Ora quell'hard disk confluirà nell'indagine di Caltanissetta. La procura di Caltanissetta indaga su il depistaggio di Via D'Amelio dove sparisce una borsa che contiene l'agenda di Borsellino…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "06:25",
+   "end": "06:34",
+   "topic": "Poi, morto Labarbera, De Gennaro assume nei servizi segreti sua figlia, Serena",
+   "vector_description": "labarbera poi morto gennaro assume servizi segreti figlia serena perquisita procura caltanissetta de gennaro suicidio reportage mafia micro",
+   "summary": "E poi, morto Labarbera, De Gennaro assume nei servizi segreti sua figlia, Serena Labarbera, anche lei perquisita alla procura di Caltanissetta che cerca di ritrovare l'agenda rossa di Borsellino."
+  },
+  {
+   "micro_id": 2,
+   "start": "02:13",
+   "end": "02:21",
+   "topic": "È la figura chiave di questa storia",
+   "vector_description": "figura chiave storia lui riceve borsa paolo borsellino ancora fumante strage via paolo borsellino De Gennaro suicidio reportage mafia micro",
+   "summary": "è la figura chiave di questa storia. È lui che riceve la borsa di Paolo Borsellino, ancora fumante dalla strage di Via D'Amelio"
+  }
+ ]
+}

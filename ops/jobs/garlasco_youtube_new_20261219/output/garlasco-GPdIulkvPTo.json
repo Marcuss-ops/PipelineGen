@@ -1,0 +1,108 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=GPdIulkvPTo",
+ "title": "Garlasco, le parole dell'avvocato Bocellari  - Storie italiane 18/12/2026",
+ "channel": "Rai",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:15",
+   "end": "01:29",
+   "topic": "\"non ricordo\" sono stati presi ad esempio di cose che io volevo nascondere",
+   "vector_description": "nascondere nulla ricordo presi esempio cose volevo avevo chiesto aggressione mediatica assolutamente Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi",
+   "summary": "\"non ricordo\" sono stati presi ad esempio di cose che io volevo nascondere. Io non avevo da nascondere nulla e non ho da nascondere nulla…"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:36",
+   "end": "02:50",
+   "topic": "È stato opinionista in tantissime trasmissioni, no?",
+   "vector_description": "anni esposizione mediatica comunque diciamo dottor garofano personaggio pubblico tantissimi opinionista tantissime Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi",
+   "summary": "sua esposizione mediatica, perché comunque, diciamo, il dottor Garofano è un personaggio pubblico da tantissimi anni. anni…"
+  },
+  {
+   "clip_id": 3,
+   "start": "06:23",
+   "end": "06:37",
+   "topic": "Perché lo stesso, diciamo, fece il Dottor Capra: con una primissima dichiarazione",
+   "vector_description": "oppure insieme valutate solo marino rilevanti conoscenza stesso diciamo fece dottor capra Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi",
+   "summary": "insieme oppure le ha valutate solo Marino, non erano rilevanti oppure non erano a conoscenza, no?…"
+  },
+  {
+   "clip_id": 4,
+   "start": "07:23",
+   "end": "07:37",
+   "topic": "Trasmettere i dati, ad esempio di questa tabella",
+   "vector_description": "tabella gliel richiesta trasmettere dati esempio appena parlato corse negative vorrei parlare Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi",
+   "summary": "trasmettere i dati, ad esempio di questa tabella. Lei ha appena parlato delle corse negative, io vorrei parlare di questa tabella che proprio, non solo non ha trasmesso al tempo, ma quando poi gliel'hanno richiesta eh anzi gliel'hanno chiesta, non richiesta, lui"
+  },
+  {
+   "clip_id": 5,
+   "start": "11:28",
+   "end": "11:41",
+   "topic": "Del 19 settembre con esito positivo su DNA e sangue sui pedali",
+   "vector_description": "pedali sangue sui bicicletta settembre esito positivo dna guardate niente assolutamente nulla Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi",
+   "summary": "del 19 settembre con esito positivo su DNA e sangue sui pedali. Guardate…"
+  },
+  {
+   "clip_id": 6,
+   "start": "14:31",
+   "end": "14:44",
+   "topic": "Interrogatorio, secondo me",
+   "vector_description": "tutto interrogatorio secondo buscemi ritornasse indietro tempo avendo possibilità quelle corse negative Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi",
+   "summary": "interrogatorio, secondo me... non so se non so se la Buscemi, se ritornasse indietro nel tempo, avendo la possibilità di avere quelle corse negative, di avere quella tabella e tutto, e tutto il resto, insomma, forse"
+  },
+  {
+   "clip_id": 7,
+   "start": "16:51",
+   "end": "17:05",
+   "topic": "Che loro sapevano però, mi perdoni già nel 2007",
+   "vector_description": "tale informazione arrivata dottoressa muscio ben diversa quella oggi sappiamo sapevano perdoni Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi",
+   "summary": "da tale informazione che era arrivata alla dottoressa Muscio era ben diversa da quella che oggi eh sappiamo. E che loro sapevano però, mi perdoni già nel 2007…"
+  },
+  {
+   "clip_id": 8,
+   "start": "18:23",
+   "end": "18:36",
+   "topic": "Quindi è chiaro che non le ha avute",
+   "vector_description": "chiaro avute bisogna capire procura pavia interessa sentire dottoressa muscio magari dati Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi",
+   "summary": "e quindi è chiaro che non le ha avute. Quindi bisogna capire se alla Procura di Pavia interessa sentire la dottoressa Muscio, magari per dati circostanziali…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "16:09",
+   "end": "16:22",
+   "topic": "Nel momento in cui ti dicono c'è il sangue della tua fidanzata sui pedali e tu sai",
+   "vector_description": "rispondere motivo lui doveva dare spiegazione testa dell indagato nulla avvale facoltà Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi hook",
+   "summary": "motivo. Perché?…"
+  },
+  {
+   "hook_id": 2,
+   "start": "05:41",
+   "end": "05:51",
+   "topic": "Diciamo, ciascuno si difenda come meglio ritiene e che dica la propria verità",
+   "vector_description": "dichiarazioni parliamo diciamo ciascuno difenda meglio ritiene dica propria verità ricordo ero Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi hook",
+   "summary": "diciamo, ciascuno si difenda come meglio ritiene e che dica la propria verità. Io ricordo però delle dichiarazioni, ma perché c'ero io presente, delle dichiarazioni fatte dal Dottor Garofano solo sulle corse negative, eh…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "17:57",
+   "end": "18:04",
+   "topic": "Di accertare nel miglior modo possibile la verità",
+   "vector_description": "accertare miglior modo possibile verità ricordiamoci son passati quasi anni dall omicidio chiara poggi Garlasco Storie italiane 18-12 Bocellari Alberto Stasi micro",
+   "summary": "di accertare nel miglior modo possibile la verità. Ricordiamoci che son passati quasi 20 anni dall'omicidio di Chiara Poggi. Pensate a una procura a fare"
+  },
+  {
+   "micro_id": 2,
+   "start": "05:49",
+   "end": "05:56",
+   "topic": "Dichiarazioni fatte dal Dottor Garofano solo sulle corse negative, eh",
+   "vector_description": "parliamo solo corse negative dichiarazioni fatte dottor garofano resto dell opti bup Garlasco Storie italiane 18-12 Bocellari Chiara Poggi Alberto Stasi micro",
+   "summary": "dichiarazioni fatte dal Dottor Garofano solo sulle corse negative, eh. Quindi non parliamo del resto, non parliamo dell'Opti, non parliamo di BUP bis parliamo solo delle corse negative in"
+  }
+ ]
+}

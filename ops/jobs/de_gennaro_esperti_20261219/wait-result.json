@@ -1,0 +1,426 @@
+{
+ "status": "FAILED",
+ "elapsed_s": 2701.8,
+ "exit_code": 1,
+ "done": [
+  {
+   "name": "de_gennaro-DkpHwFm8INA",
+   "job_id": "job_1797674869602684135_02c98dca",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "delivery_failed: drive_failed=0 index_failed=4"
+  },
+  {
+   "name": "de_gennaro-9nFfnNAT0nQ",
+   "job_id": "job_1797674867586787178_ca7796c1",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "delivery_failed: drive_failed=0 index_failed=6"
+  },
+  {
+   "name": "de_gennaro-4yDAcjAaJCY",
+   "job_id": "job_1797674865570425692_29b731af",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-IDdam6rPvDA",
+   "job_id": "job_1797674871630409516_8eaffb2e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-IMdeqK2qQv8",
+   "job_id": "job_1797674873662363094_3d9c0173",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-MTr2-0rhF3s",
+   "job_id": "job_1797674875678525388_94dd6b74",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-XB7F2nWTIXM",
+   "job_id": "job_1797674877692167728_483aeda7",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-bj2cijE3IEk",
+   "job_id": "job_1797674881762267783_243f520e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 6,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 6,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-gn7SO4Vxq4Y",
+   "job_id": "job_1797674883777259549_e809ba89",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-i8GdWh0hz8Y",
+   "job_id": "job_1797674885807899785_e94a4322",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-bdcsvKwgsqs",
+   "job_id": "job_1797674879734678614_d6e76739",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 35,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 35,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "de_gennaro-pjoeCiQmkCo",
+   "job_id": "job_1797674887827938014_ad6ac423",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 35,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 35,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "de_gennaro-4yDAcjAaJCY": {
+   "name": "de_gennaro-4yDAcjAaJCY",
+   "job_id": "job_1797674865570425692_29b731af",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-9nFfnNAT0nQ": {
+   "name": "de_gennaro-9nFfnNAT0nQ",
+   "job_id": "job_1797674867586787178_ca7796c1",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "delivery_failed: drive_failed=0 index_failed=6"
+  },
+  "de_gennaro-DkpHwFm8INA": {
+   "name": "de_gennaro-DkpHwFm8INA",
+   "job_id": "job_1797674869602684135_02c98dca",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "delivery_failed: drive_failed=0 index_failed=4"
+  },
+  "de_gennaro-IDdam6rPvDA": {
+   "name": "de_gennaro-IDdam6rPvDA",
+   "job_id": "job_1797674871630409516_8eaffb2e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-IMdeqK2qQv8": {
+   "name": "de_gennaro-IMdeqK2qQv8",
+   "job_id": "job_1797674873662363094_3d9c0173",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-MTr2-0rhF3s": {
+   "name": "de_gennaro-MTr2-0rhF3s",
+   "job_id": "job_1797674875678525388_94dd6b74",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-XB7F2nWTIXM": {
+   "name": "de_gennaro-XB7F2nWTIXM",
+   "job_id": "job_1797674877692167728_483aeda7",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 18,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-bdcsvKwgsqs": {
+   "name": "de_gennaro-bdcsvKwgsqs",
+   "job_id": "job_1797674879734678614_d6e76739",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 35,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 35,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-bj2cijE3IEk": {
+   "name": "de_gennaro-bj2cijE3IEk",
+   "job_id": "job_1797674881762267783_243f520e",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 6,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 6,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-gn7SO4Vxq4Y": {
+   "name": "de_gennaro-gn7SO4Vxq4Y",
+   "job_id": "job_1797674883777259549_e809ba89",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-i8GdWh0hz8Y": {
+   "name": "de_gennaro-i8GdWh0hz8Y",
+   "job_id": "job_1797674885807899785_e94a4322",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "de_gennaro-pjoeCiQmkCo": {
+   "name": "de_gennaro-pjoeCiQmkCo",
+   "job_id": "job_1797674887827938014_ad6ac423",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 35,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 35,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

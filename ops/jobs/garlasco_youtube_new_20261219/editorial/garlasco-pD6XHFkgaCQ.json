@@ -1,0 +1,91 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=pD6XHFkgaCQ",
+ "title": "Delitto di Garlasco, alcune intercettazioni inguaiano gli ex legali di Andrea Sempio",
+ "channel": "Milano Pavia NEWS, l'informazione di MilanoPaviaTV",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "intercettazioni ex legali Sempio"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Andrea Sempio",
+  "Federico Soldani",
+  "Simone Grassi",
+  "Silvio Sapone",
+  "Alberto Stasi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261219-clips-pD6XHFkgaCQ",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Guarda dove ci siamo infilati per €5000 di EM, hanno detto i due subito dopo la",
+   "vector_description": "dichiarazione autoaccusatoria così pubblici ministeri pavia considerano intercettazione avvocati federico soldani simone chiara poggi andrea sempio federico soldani simone grassi Garlasco intercettazioni ex legali Sempio Alberto Stasi",
+   "summary": "Una dichiarazione autoaccusatoria, così i pubblici ministeri di Pavia considerano un'intercettazione tra gli avvocati Federico Soldani e Simone Grassi, che nel 2017 hanno difeso Andrea Sempio, indagato per la prima volta per l'omicidio di Chiara Poggi a Garlasco…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:32",
+   "end": "00:46",
+   "topic": "Martedì il giudice per le indagini",
+   "vector_description": "sempio sapone indagato silvio lui agevolare archiviazione posizione andrea volta padre base andrea sempio silvio sapone Garlasco intercettazioni ex legali Sempio Chiara Poggi Alberto Stasi",
+   "summary": "Silvio Sapone, anche lui indagato, per agevolare l'archiviazione della posizione di Andrea Sempio, che a sua volta ha indagato con il padre…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:54",
+   "end": "01:07",
+   "topic": "Dalle intercettazioni emerge anche che Soldani avrebbe distrutto il proprio telefono in",
+   "vector_description": "intercettazioni proprio sempio trasmissione canale mattino cinque anticipato alcune riguardano cellulari inquirenti Garlasco intercettazioni ex legali Sempio Chiara Poggi Alberto Stasi",
+   "summary": "Sempio, ma la trasmissione di Canale 5 Mattino Cinque ha anticipato alcune intercettazioni che riguardano proprio i cellulari e che per gli inquirenti sarebbero probanti…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:19",
+   "end": "01:33",
+   "topic": "Anche per falsità ideologica",
+   "vector_description": "intercettazione falsità ideologica questi particolari emergono studio dell avvocato soldani pomeriggio novembre Garlasco intercettazioni ex legali Sempio Chiara Poggi Alberto Stasi",
+   "summary": "anche per falsità ideologica. Questi particolari emergono da un'intercettazione nello studio dell'avvocato Soldani nel pomeriggio del 25 novembre tra il legale e la sua segretaria…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:19",
+   "end": "00:30",
+   "topic": "Di EM, hanno detto i due subito dopo la perquisizione del 30 novembre scorso",
+   "vector_description": "indagato due subito dopo perquisizione novembre scorso soldani induzione indebita corruzione mentre silvio sapone Garlasco intercettazioni ex legali Sempio Chiara Poggi Alberto Stasi hook",
+   "summary": "di EM, hanno detto i due subito dopo la perquisizione del 30 novembre scorso. Soldani è indagato per induzione indebita alla corruzione, mentre Grassi per false attestazioni ai pubblici ministeri…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:44",
+   "end": "00:50",
+   "topic": "Tempo tra Sempio, Soldani e Sapone",
+   "vector_description": "tempo sempio soldani sapone martedì giudice indagini preliminari deciderà richiesta annullamento sequestro Garlasco intercettazioni ex legali Sempio Chiara Poggi Alberto Stasi micro",
+   "summary": "tempo tra Sempio, Soldani e Sapone. Martedì il giudice per le indagini preliminari deciderà sulla richiesta di annullamento del sequestro dei dati dei",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:28",
+   "end": "00:34",
+   "topic": "L'accusa è quella di aver corrotto l'ufficiale dei Carabinieri Silvio Sapone, anche lui",
+   "vector_description": "ministeri accusa quella aver corrotto ufficiale carabinieri silvio sapone lui indagato agevolare silvio sapone Garlasco intercettazioni ex legali Sempio Chiara Poggi Alberto Stasi micro",
+   "summary": "ministeri. L'accusa è quella di aver corrotto l'ufficiale dei Carabinieri Silvio Sapone, anche lui indagato, per agevolare l'archiviazione della",
+   "speakers": []
+  }
+ ]
+}

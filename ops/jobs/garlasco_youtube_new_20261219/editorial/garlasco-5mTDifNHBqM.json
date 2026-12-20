@@ -1,0 +1,106 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=5mTDifNHBqM",
+ "title": "Garlasco, le ultime notizie con Carmelo Schininà: \"Si può escludere il DNA di Stasi\"",
+ "channel": "La7 Attualità",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "La7 Attualita ultime notizie"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Andrea Sempio",
+  "Chiara Poggi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261219-clips-5mTDifNHBqM",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:27",
+   "end": "01:41",
+   "topic": "Allora la procura vuole capire perché",
+   "vector_description": "stefano arrivano procura vuole capire qui iscrizione reato falsa perizia magistrati attraverso Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi",
+   "summary": "E allora la procura vuole capire perché. Da qui l'iscrizione di De Stefano nel reato di falsa perizia…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "02:50",
+   "end": "02:59",
+   "topic": "Sicuramente i magistrati hanno anche, questo lo possiamo dire, hanno anche valorizzato",
+   "vector_description": "sicuramente magistrati possiamo dire valorizzato verificato altre ipotesi reato avrebbero scartato quella andrea sempio Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi",
+   "summary": "Sicuramente i magistrati hanno anche, questo lo possiamo dire, hanno anche valorizzato, verificato altre ipotesi di reato che avrebbero scartato, come quella del depistaggio, a fronte di alcune dichiarazioni che lo stesso De Stefano aveva fornito nel 2017 all'allora…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "03:06",
+   "end": "03:18",
+   "topic": "Nella famosa inchiesta oggi sotto i riflettori della procura di Pavia",
+   "vector_description": "risulta famosa inchiesta oggi sotto riflettori procura pavia attenzione iscritto depistaggio almeno Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi",
+   "summary": "nella famosa inchiesta oggi sotto i riflettori della procura di Pavia. Quindi, attenzione, non risulta iscritto per depistaggio, almeno così non ci risulta, però si è verificata anche quella pista.",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "03:19",
+   "end": "03:27",
+   "topic": "Alla fine la pista che prevale, che prevalrebbe, a quanto ci risulta, perché la notizia",
+   "vector_description": "pista prevalrebbe fine prevale quanto risulta notizia freschissima pochissime ore sarebbe momento Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi",
+   "summary": "Alla fine la pista che prevale, che prevalrebbe, a quanto ci risulta, perché la notizia è freschissima di pochissime ore fa la pista che prevalrebbe sarebbe al momento appunto quella di falsa perizia, ma non è scuso che possa essere anche iscritto per altro.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "03:27",
+   "end": "03:38",
+   "topic": "Questo è il momento è tutto, ti ridò la linea",
+   "vector_description": "momento pista prevalrebbe sarebbe appunto quella falsa perizia scuso possa iscritto altro Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi",
+   "summary": "la pista che prevalrebbe sarebbe al momento appunto quella di falsa perizia, ma non è scuso che possa essere anche iscritto per altro. Questo è il momento è tutto, ti ridò la linea.",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:20",
+   "end": "01:27",
+   "topic": "Ora, sono dei tecnicismi",
+   "vector_description": "contestano falsa perizia poteva ora tecnicismi entrare dentro motivi cui complesso comprendere Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi hook",
+   "summary": "Ora, sono dei tecnicismi. Entrare dentro i motivi per cui contestano questa falsa perizia è un po' complesso anche da comprendere…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "02:59",
+   "end": "03:06",
+   "topic": "All'allora procuratore aggiunto Mario Venditti, quando iscrisse una prima volta e poi",
+   "vector_description": "all procuratore aggiunto mario venditti iscrisse prima volta poi archiviò andrea sempio andrea sempio Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi hook",
+   "summary": "all'allora procuratore aggiunto Mario Venditti, quando iscrisse una prima volta e poi archiviò Andrea Sempio nella famosa inchiesta oggi sotto i riflettori della procura di Pavia.",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "02:42",
+   "end": "02:50",
+   "topic": "Sicuramente l'ipotesi di falsa perizia è messa nero su bianco",
+   "vector_description": "sicuramente ipotesi falsa perizia messa nero bianco magistrati possiamo dire valorizzato verificato Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi micro",
+   "summary": "Sicuramente l'ipotesi di falsa perizia è messa nero su bianco. Sicuramente i magistrati hanno anche, questo lo possiamo dire, hanno anche valorizzato, verificato altre ipotesi di reato",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "02:32",
+   "end": "02:42",
+   "topic": "Allora, intanto posso dire anche un'altra cosa",
+   "vector_description": "chiaro intanto posso dire altra escluso professor stefano possa scritto forse altri Garlasco La7 Attualita ultime notizie Chiara Poggi Alberto Stasi micro",
+   "summary": "Allora, intanto posso dire anche un'altra cosa. Non è escluso che il professor De Stefano possa essere scritto forse anche per altri reati. Questo non è ancora chiaro, almeno a noi del telegiornale non c'è chiaro…",
+   "speakers": []
+  }
+ ]
+}
