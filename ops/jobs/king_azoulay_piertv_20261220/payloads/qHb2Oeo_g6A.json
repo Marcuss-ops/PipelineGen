@@ -1,0 +1,494 @@
+{
+  "url": "https://www.youtube.com/watch?v=qHb2Oeo_g6A",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:43",
+      "end": "02:17",
+      "name": "La conferenza inizia con il doppio rage quit e la promessa mancata",
+      "category": "news_clip",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Alla conferenza stampa Azoulay, che aveva promesso di giocare col cibo nel primo round e di mangiarlo nel secondo, esce di scena due volte per la rabbia e arriva anche la gaffe: secondo lui le donne sono statisticamente più violente degli uomini.",
+      "topics": [
+        "Alla conferenza stampa Azoulay, che aveva promesso di giocare col cibo nel primo round e di mangiarlo nel secondo, esce di scena due volte per la rabbia e arriva anche la gaffe: secondo lui le donne sono statisticamente più violente degli uomini."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Alla conferenza stampa Azoulay, che aveva promesso di giocare col cibo nel primo round e di mangiarlo nel secondo, esce di scena due volte per la rabbia e arriva anche la gaffe: secondo lui le donne sono statisticamente più violente degli uomini.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "conferenza stampa doppio rage quit promessa primo round gioco col cibo secondo round mangio donne violenza statistica",
+          "summary": "Alla conferenza stampa Azoulay, che aveva promesso di giocare col cibo nel primo round e di mangiarlo nel secondo, esce di scena due volte per la rabbia e arriva anche la gaffe: secondo lui le donne sono statisticamente più violente degli uomini.",
+          "description": "Alla conferenza stampa Azoulay, che aveva promesso di giocare col cibo nel primo round e di mangiarlo nel secondo, esce di scena due volte per la rabbia e arriva anche la gaffe: secondo lui le donne sono statisticamente più violente degli uomini."
+        }
+      ]
+    },
+    {
+      "start": "02:28",
+      "end": "03:55",
+      "name": "Banconote in mano alla platea e la frecciata di Marcon: la mamma ti ha dato soldi per il cibo",
+      "category": "news_clip",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Azoulay distribuisce banconote da 20 e persino da 100 dollari alla platea, finché Natan Marcon lo frena in diretta: smettila di dare soldi, la tua mamma ti ha dato i soldi per il cibo.",
+      "topics": [
+        "Azoulay distribuisce banconote da 20 e persino da 100 dollari alla platea, finché Natan Marcon lo frena in diretta: smettila di dare soldi, la tua mamma ti ha dato i soldi per il cibo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Azoulay distribuisce banconote da 20 e persino da 100 dollari alla platea, finché Natan Marcon lo frena in diretta: smettila di dare soldi, la tua mamma ti ha dato i soldi per il cibo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "banconote 20 dollari 100 dollari taglio capelli charity mamma soldi cibo peoples champ",
+          "summary": "Azoulay distribuisce banconote da 20 e persino da 100 dollari alla platea, finché Natan Marcon lo frena in diretta: smettila di dare soldi, la tua mamma ti ha dato i soldi per il cibo.",
+          "description": "Azoulay distribuisce banconote da 20 e persino da 100 dollari alla platea, finché Natan Marcon lo frena in diretta: smettila di dare soldi, la tua mamma ti ha dato i soldi per il cibo."
+        }
+      ]
+    },
+    {
+      "start": "04:18",
+      "end": "06:05",
+      "name": "Natan al microfono: Bendover ha bannato le mie parole, io ho una sorpresa per lui",
+      "category": "news_clip",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Marcon rivela al microfono che Azoulay lo ha vincolato a non parlare: ha cambiato atteggiamento da nemico ad amico e annuncia una sorpresa, la maglietta Queen Azule grape juice, mentre l'autore nota l'ipocrisia di chi si proclama difensore della free speech ma silenzia i critici.",
+      "topics": [
+        "Marcon rivela al microfono che Azoulay lo ha vincolato a non parlare: ha cambiato atteggiamento da nemico ad amico e annuncia una sorpresa, la maglietta Queen Azule grape juice, mentre l'autore nota l'ipocrisia di chi si proclama difensore della free speech ma silenzia i critici."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Marcon rivela al microfono che Azoulay lo ha vincolato a non parlare: ha cambiato atteggiamento da nemico ad amico e annuncia una sorpresa, la maglietta Queen Azule grape juice, mentre l'autore nota l'ipocrisia di chi si proclama difensore della free speech ma silenzia i critici.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "microfono banned my words sorpresa maglietta Queen Azule grape juice free speech ipocrisia silenzio critici",
+          "summary": "Marcon rivela al microfono che Azoulay lo ha vincolato a non parlare: ha cambiato atteggiamento da nemico ad amico e annuncia una sorpresa, la maglietta Queen Azule grape juice, mentre l'autore nota l'ipocrisia di chi si proclama difensore della free speech ma silenzia i critici.",
+          "description": "Marcon rivela al microfono che Azoulay lo ha vincolato a non parlare: ha cambiato atteggiamento da nemico ad amico e annuncia una sorpresa, la maglietta Queen Azule grape juice, mentre l'autore nota l'ipocrisia di chi si proclama difensore della free speech ma silenzia i critici."
+        }
+      ]
+    },
+    {
+      "start": "06:25",
+      "end": "08:20",
+      "name": "Face to face: la battuta del bacio, Rachel e David, e Azoulay esce di scena",
+      "category": "news_clip",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Al face to face Azoulay dice di temere un bacio, ma Marcon cita la madre Rachel e il padre David: Azoulay esplode, va in bestia trattenuto dalla sicurezza ed esce di scena per la prima volta.",
+      "topics": [
+        "Al face to face Azoulay dice di temere un bacio, ma Marcon cita la madre Rachel e il padre David: Azoulay esplode, va in bestia trattenuto dalla sicurezza ed esce di scena per la prima volta."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Al face to face Azoulay dice di temere un bacio, ma Marcon cita la madre Rachel e il padre David: Azoulay esplode, va in bestia trattenuto dalla sicurezza ed esce di scena per la prima volta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "face to face paura bacio madre Rachel padre David esplosione rage quit sicurezza",
+          "summary": "Al face to face Azoulay dice di temere un bacio, ma Marcon cita la madre Rachel e il padre David: Azoulay esplode, va in bestia trattenuto dalla sicurezza ed esce di scena per la prima volta.",
+          "description": "Al face to face Azoulay dice di temere un bacio, ma Marcon cita la madre Rachel e il padre David: Azoulay esplode, va in bestia trattenuto dalla sicurezza ed esce di scena per la prima volta."
+        }
+      ]
+    },
+    {
+      "start": "10:23",
+      "end": "11:36",
+      "name": "Lo sputo in faccia e la seconda uscita: un pestaggio verbale prima del match",
+      "category": "news_clip",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Marcon promette che dopo avergli spaccato la faccia sarà anche il suo pugile preferito, poi sputa in faccia ad Azoulay: ne segue la seconda uscita di scena, un vero pestaggio verbale prima dell'incontro.",
+      "topics": [
+        "Marcon promette che dopo avergli spaccato la faccia sarà anche il suo pugile preferito, poi sputa in faccia ad Azoulay: ne segue la seconda uscita di scena, un vero pestaggio verbale prima dell'incontro."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Marcon promette che dopo avergli spaccato la faccia sarà anche il suo pugile preferito, poi sputa in faccia ad Azoulay: ne segue la seconda uscita di scena, un vero pestaggio verbale prima dell'incontro.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "sputo faccia confronto altezza seconda uscita di scena pestaggio verbale prison Rachel",
+          "summary": "Marcon promette che dopo avergli spaccato la faccia sarà anche il suo pugile preferito, poi sputa in faccia ad Azoulay: ne segue la seconda uscita di scena, un vero pestaggio verbale prima dell'incontro.",
+          "description": "Marcon promette che dopo avergli spaccato la faccia sarà anche il suo pugile preferito, poi sputa in faccia ad Azoulay: ne segue la seconda uscita di scena, un vero pestaggio verbale prima dell'incontro."
+        }
+      ]
+    },
+    {
+      "start": "01:18",
+      "end": "01:30",
+      "name": "Hook: Azoulay: primo round gioco col cibo, secondo rou",
+      "category": "news_hook",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Azoulay: primo round gioco col cibo, secondo round lo mangio, alla fine sarà ko.",
+      "topics": [
+        "Azoulay: primo round gioco col cibo, secondo round lo mangio, alla fine sarà ko."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Azoulay: primo round gioco col cibo, secondo round lo mangio, alla fine sarà ko.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Azoulay: primo round gioco col cibo, secondo rou",
+          "summary": "Azoulay: primo round gioco col cibo, secondo round lo mangio, alla fine sarà ko.",
+          "description": "Azoulay: primo round gioco col cibo, secondo round lo mangio, alla fine sarà ko."
+        }
+      ]
+    },
+    {
+      "start": "08:28",
+      "end": "08:40",
+      "name": "Hook: Marcon: puoi bannarmi ma non banni le mie parole",
+      "category": "news_hook",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Marcon: puoi bannarmi ma non banni le mie parole, tutti conoscono la verità su di te.",
+      "topics": [
+        "Marcon: puoi bannarmi ma non banni le mie parole, tutti conoscono la verità su di te."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Marcon: puoi bannarmi ma non banni le mie parole, tutti conoscono la verità su di te.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Marcon: puoi bannarmi ma non banni le mie parole",
+          "summary": "Marcon: puoi bannarmi ma non banni le mie parole, tutti conoscono la verità su di te.",
+          "description": "Marcon: puoi bannarmi ma non banni le mie parole, tutti conoscono la verità su di te."
+        }
+      ]
+    },
+    {
+      "start": "10:11",
+      "end": "10:23",
+      "name": "Hook: Marcon: dopo che ti avrò spaccato la faccia, sar",
+      "category": "news_hook",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Marcon: dopo che ti avrò spaccato la faccia, sarò anche il tuo pugile preferito.",
+      "topics": [
+        "Marcon: dopo che ti avrò spaccato la faccia, sarò anche il tuo pugile preferito."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Marcon: dopo che ti avrò spaccato la faccia, sarò anche il tuo pugile preferito.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Marcon: dopo che ti avrò spaccato la faccia, sar",
+          "summary": "Marcon: dopo che ti avrò spaccato la faccia, sarò anche il tuo pugile preferito.",
+          "description": "Marcon: dopo che ti avrò spaccato la faccia, sarò anche il tuo pugile preferito."
+        }
+      ]
+    },
+    {
+      "start": "09:26",
+      "end": "09:36",
+      "name": "Hook: Azoulay: nessuno al mondo è ossessionato da me c",
+      "category": "news_hook",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Azoulay: nessuno al mondo è ossessionato da me come John Bravo, al punto che fa paura.",
+      "topics": [
+        "Azoulay: nessuno al mondo è ossessionato da me come John Bravo, al punto che fa paura."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Azoulay: nessuno al mondo è ossessionato da me come John Bravo, al punto che fa paura.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Azoulay: nessuno al mondo è ossessionato da me c",
+          "summary": "Azoulay: nessuno al mondo è ossessionato da me come John Bravo, al punto che fa paura.",
+          "description": "Azoulay: nessuno al mondo è ossessionato da me come John Bravo, al punto che fa paura."
+        }
+      ]
+    },
+    {
+      "start": "05:09",
+      "end": "05:18",
+      "name": "Micro: A me piace il succo d'arancia, sinceramente. Il tuo succo è",
+      "category": "news_micro",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "A me piace il succo d'arancia, sinceramente. Il tuo succo è quello d'uva.",
+      "topics": [
+        "A me piace il succo d'arancia, sinceramente. Il tuo succo è quello d'uva."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "A me piace il succo d'arancia, sinceramente. Il tuo succo è quello d'uva.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: A me piace il succo d'arancia, sinceramente. Il tuo succo è",
+          "summary": "A me piace il succo d'arancia, sinceramente. Il tuo succo è quello d'uva.",
+          "description": "A me piace il succo d'arancia, sinceramente. Il tuo succo è quello d'uva."
+        }
+      ]
+    },
+    {
+      "start": "03:41",
+      "end": "03:47",
+      "name": "Micro: Ben, smettila di dare soldi: la mamma ti ha dato soldi per i",
+      "category": "news_micro",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Ben, smettila di dare soldi: la mamma ti ha dato soldi per il cibo.",
+      "topics": [
+        "Ben, smettila di dare soldi: la mamma ti ha dato soldi per il cibo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Ben, smettila di dare soldi: la mamma ti ha dato soldi per il cibo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ben, smettila di dare soldi: la mamma ti ha dato soldi per i",
+          "summary": "Ben, smettila di dare soldi: la mamma ti ha dato soldi per il cibo.",
+          "description": "Ben, smettila di dare soldi: la mamma ti ha dato soldi per il cibo."
+        }
+      ]
+    },
+    {
+      "start": "02:11",
+      "end": "02:17",
+      "name": "Micro: Lo sapete che statisticamente le donne sono più violente deg",
+      "category": "news_micro",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Lo sapete che statisticamente le donne sono più violente degli uomini?",
+      "topics": [
+        "Lo sapete che statisticamente le donne sono più violente degli uomini?"
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Lo sapete che statisticamente le donne sono più violente degli uomini?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Lo sapete che statisticamente le donne sono più violente deg",
+          "summary": "Lo sapete che statisticamente le donne sono più violente degli uomini?",
+          "description": "Lo sapete che statisticamente le donne sono più violente degli uomini?"
+        }
+      ]
+    },
+    {
+      "start": "12:41",
+      "end": "12:49",
+      "name": "Micro: Io il succo d'arancia lo adoro, lui preferisce il succo d'uv",
+      "category": "news_micro",
+      "source_title": "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "source_channel": "daddywelz",
+      "summary": "Io il succo d'arancia lo adoro, lui preferisce il succo d'uva giovane, sinceramente.",
+      "topics": [
+        "Io il succo d'arancia lo adoro, lui preferisce il succo d'uva giovane, sinceramente."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "daddywelz"
+      ],
+      "hook": "Io il succo d'arancia lo adoro, lui preferisce il succo d'uva giovane, sinceramente.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Io il succo d'arancia lo adoro, lui preferisce il succo d'uv",
+          "summary": "Io il succo d'arancia lo adoro, lui preferisce il succo d'uva giovane, sinceramente.",
+          "description": "Io il succo d'arancia lo adoro, lui preferisce il succo d'uva giovane, sinceramente."
+        }
+      ]
+    }
+  ]
+}

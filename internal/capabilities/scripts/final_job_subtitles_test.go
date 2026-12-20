@@ -2,6 +2,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -44,7 +45,17 @@ func fixedSubtitleResult(scene Scene) *GenerateResult {
 // perClipSubtitleEnqueuer simulates the real adapter: the produced artifact
 // carries the identity of the clip that was requested.
 type perClipSubtitleEnqueuer struct {
-	inputs []LocalizedRenderInput
+	inputs           []LocalizedRenderInput
+	preflightInputs  []LocalizedRenderInput
+	preflightErrClip string
+}
+
+func (e *perClipSubtitleEnqueuer) PreflightLocalizedRender(_ context.Context, in LocalizedRenderInput) error {
+	e.preflightInputs = append(e.preflightInputs, in)
+	if in.ClipID == e.preflightErrClip {
+		return fmt.Errorf("SOURCE_SUBTITLES_OUT_OF_WINDOW")
+	}
+	return nil
 }
 
 func (e *perClipSubtitleEnqueuer) EnqueueLocalizedRender(_ context.Context, in LocalizedRenderInput) error {
@@ -102,6 +113,28 @@ func TestFinalJobFixedMediaSubtitlesRenderEveryClip(t *testing.T) {
 	}
 	if _, ok := certifiedLocalizedRenderForClip(result, "scene-intro", "intro-clip-1", "it"); !ok {
 		t.Fatal("the certified fixed-media render was not recorded")
+	}
+}
+
+func TestFinalJobFixedMediaSubtitleWavePreflightsAllClipsBeforeRendering(t *testing.T) {
+	runner, repo, _, _, _, _ := newTestRunner()
+	require.NoError(t, repo.Create(context.Background(), &GenerationRun{ID: "run-subtitles-preflight"}))
+	enqueuer := &perClipSubtitleEnqueuer{preflightErrClip: "intro-clip-2"}
+	runner.SetLocalizedRenderEnqueuer(enqueuer)
+	req := defaultTestRequest()
+	req.SourceLanguage = "it"
+	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
+	result := fixedSubtitleResult(fixedSubtitleScene())
+
+	err := runner.ensureFinalJobFixedMediaSubtitles(context.Background(), "run-subtitles-preflight", req, result)
+	if err == nil || !strings.Contains(err.Error(), "SOURCE_SUBTITLES_OUT_OF_WINDOW") {
+		t.Fatalf("preflight error = %v, want the second clip's subtitle-window refusal", err)
+	}
+	if len(enqueuer.preflightInputs) != 2 {
+		t.Fatalf("preflight calls = %d, want every clip checked before dispatch", len(enqueuer.preflightInputs))
+	}
+	if len(enqueuer.inputs) != 0 {
+		t.Fatalf("localized render calls = %d, want zero when a later window fails preflight", len(enqueuer.inputs))
 	}
 }
 

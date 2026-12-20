@@ -1,0 +1,457 @@
+{
+  "url": "https://www.youtube.com/watch?v=gsiA5RTUfDc",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:11",
+      "end": "01:09",
+      "name": "Lo sputo: al mio tempo prendevi una pietra in faccia e non uscivi camminando",
+      "category": "news_clip",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Azoulay racconta l'offesa: chi sputava in faccia a lui e ai suoi finiva col prendere una pietra e non usciva piu camminando; afferma che Marcon aveva promesso all'organizzazione di non farlo.",
+      "topics": [
+        "Azoulay racconta l'offesa: chi sputava in faccia a lui e ai suoi finiva col prendere una pietra e non usciva piu camminando; afferma che Marcon aveva promesso all'organizzazione di non farlo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Azoulay racconta l'offesa: chi sputava in faccia a lui e ai suoi finiva col prendere una pietra e non usciva piu camminando; afferma che Marcon aveva promesso all'organizzazione di non farlo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "sputo faccia pietra morto disrespect promessa precedente organizzazione",
+          "summary": "Azoulay racconta l'offesa: chi sputava in faccia a lui e ai suoi finiva col prendere una pietra e non usciva piu camminando; afferma che Marcon aveva promesso all'organizzazione di non farlo.",
+          "description": "Azoulay racconta l'offesa: chi sputava in faccia a lui e ai suoi finiva col prendere una pietra e non usciva piu camminando; afferma che Marcon aveva promesso all'organizzazione di non farlo."
+        }
+      ]
+    },
+    {
+      "start": "01:09",
+      "end": "03:11",
+      "name": "Il demone: dentro di me due persone, so uccidere e temo cosa potrei fare",
+      "category": "news_clip",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Il monologo piu inquietante: Azoulay dichiara di avere dentro il Ben gentile e un demone che non riconosce piu, che non sa limitarsi a picchiare perche sente di voler uccidere, e che teme quello che potrebbe fare dopo l'incontro.",
+      "topics": [
+        "Il monologo piu inquietante: Azoulay dichiara di avere dentro il Ben gentile e un demone che non riconosce piu, che non sa limitarsi a picchiare perche sente di voler uccidere, e che teme quello che potrebbe fare dopo l'incontro."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Il monologo piu inquietante: Azoulay dichiara di avere dentro il Ben gentile e un demone che non riconosce piu, che non sa limitarsi a picchiare perche sente di voler uccidere, e che teme quello che potrebbe fare dopo l'incontro.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "demone due persone kind Ben demon non riconosco uccidere paura famiglia esplosione mondo",
+          "summary": "Il monologo piu inquietante: Azoulay dichiara di avere dentro il Ben gentile e un demone che non riconosce piu, che non sa limitarsi a picchiare perche sente di voler uccidere, e che teme quello che potrebbe fare dopo l'incontro.",
+          "description": "Il monologo piu inquietante: Azoulay dichiara di avere dentro il Ben gentile e un demone che non riconosce piu, che non sa limitarsi a picchiare perche sente di voler uccidere, e che teme quello che potrebbe fare dopo l'incontro."
+        }
+      ]
+    },
+    {
+      "start": "03:15",
+      "end": "04:41",
+      "name": "Bare knuckle rifiutato, MMA rifiutata: due notti prima non si cambia disciplina",
+      "category": "news_clip",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Azoulay dice di aver accettato tutto per fargliela pagare: bare knuckle e MMA, ma Marcon ha rifiutato entrambe; due notti prima di un match non si cambia disciplina senza licenze, permessi e assicurazioni separate.",
+      "topics": [
+        "Azoulay dice di aver accettato tutto per fargliela pagare: bare knuckle e MMA, ma Marcon ha rifiutato entrambe; due notti prima di un match non si cambia disciplina senza licenze, permessi e assicurazioni separate."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Azoulay dice di aver accettato tutto per fargliela pagare: bare knuckle e MMA, ma Marcon ha rifiutato entrambe; due notti prima di un match non si cambia disciplina senza licenze, permessi e assicurazioni separate.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "bare knuckle rifiutato MMA rifiutata licenze permessi assicurazioni cambio disciplina due notti predatore preda",
+          "summary": "Azoulay dice di aver accettato tutto per fargliela pagare: bare knuckle e MMA, ma Marcon ha rifiutato entrambe; due notti prima di un match non si cambia disciplina senza licenze, permessi e assicurazioni separate.",
+          "description": "Azoulay dice di aver accettato tutto per fargliela pagare: bare knuckle e MMA, ma Marcon ha rifiutato entrambe; due notti prima di un match non si cambia disciplina senza licenze, permessi e assicurazioni separate."
+        }
+      ]
+    },
+    {
+      "start": "05:47",
+      "end": "09:07",
+      "name": "Mafie, gangster e la promessa: in meno di 30 secondi lo mando a terra",
+      "category": "news_clip",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Azoulay si presenta come gangster cresciuto tra mafie russa, armena e israeliana, dice che il gangster vero mantiene la parola senza contratti, tratta Marcon come un figliastro da educare e promette: in meno di 30 secondi sara a terra, o ko o addormentato.",
+      "topics": [
+        "Azoulay si presenta come gangster cresciuto tra mafie russa, armena e israeliana, dice che il gangster vero mantiene la parola senza contratti, tratta Marcon come un figliastro da educare e promette: in meno di 30 secondi sara a terra, o ko o addormentato."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Azoulay si presenta come gangster cresciuto tra mafie russa, armena e israeliana, dice che il gangster vero mantiene la parola senza contratti, tratta Marcon come un figliastro da educare e promette: in meno di 30 secondi sara a terra, o ko o addormentato.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "mafia russa armena israeliana gangster status parola predatore preda lezione figliastro previsione 30 secondi Shabbat Shalom",
+          "summary": "Azoulay si presenta come gangster cresciuto tra mafie russa, armena e israeliana, dice che il gangster vero mantiene la parola senza contratti, tratta Marcon come un figliastro da educare e promette: in meno di 30 secondi sara a terra, o ko o addormentato.",
+          "description": "Azoulay si presenta come gangster cresciuto tra mafie russa, armena e israeliana, dice che il gangster vero mantiene la parola senza contratti, tratta Marcon come un figliastro da educare e promette: in meno di 30 secondi sara a terra, o ko o addormentato."
+        }
+      ]
+    },
+    {
+      "start": "01:46",
+      "end": "02:00",
+      "name": "Hook: Non so solo picchiare: so uccidere. Dentro di me",
+      "category": "news_hook",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Non so solo picchiare: so uccidere. Dentro di me sento che voglio ucciderlo.",
+      "topics": [
+        "Non so solo picchiare: so uccidere. Dentro di me sento che voglio ucciderlo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Non so solo picchiare: so uccidere. Dentro di me sento che voglio ucciderlo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Non so solo picchiare: so uccidere. Dentro di me",
+          "summary": "Non so solo picchiare: so uccidere. Dentro di me sento che voglio ucciderlo.",
+          "description": "Non so solo picchiare: so uccidere. Dentro di me sento che voglio ucciderlo."
+        }
+      ]
+    },
+    {
+      "start": "08:45",
+      "end": "08:59",
+      "name": "Hook: In meno di 30 secondi sara a terra: o lo faccio",
+      "category": "news_hook",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "In meno di 30 secondi sara a terra: o lo faccio uscire di senno o lo addormento.",
+      "topics": [
+        "In meno di 30 secondi sara a terra: o lo faccio uscire di senno o lo addormento."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "In meno di 30 secondi sara a terra: o lo faccio uscire di senno o lo addormento.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: In meno di 30 secondi sara a terra: o lo faccio",
+          "summary": "In meno di 30 secondi sara a terra: o lo faccio uscire di senno o lo addormento.",
+          "description": "In meno di 30 secondi sara a terra: o lo faccio uscire di senno o lo addormento."
+        }
+      ]
+    },
+    {
+      "start": "06:57",
+      "end": "07:12",
+      "name": "Hook: E come un figliastro che nessuno voleva: adesso",
+      "category": "news_hook",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "E come un figliastro che nessuno voleva: adesso tocca a me dargli la lezione che il padre non gli ha dato.",
+      "topics": [
+        "E come un figliastro che nessuno voleva: adesso tocca a me dargli la lezione che il padre non gli ha dato."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "E come un figliastro che nessuno voleva: adesso tocca a me dargli la lezione che il padre non gli ha dato.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: E come un figliastro che nessuno voleva: adesso",
+          "summary": "E come un figliastro che nessuno voleva: adesso tocca a me dargli la lezione che il padre non gli ha dato.",
+          "description": "E come un figliastro che nessuno voleva: adesso tocca a me dargli la lezione che il padre non gli ha dato."
+        }
+      ]
+    },
+    {
+      "start": "05:59",
+      "end": "06:10",
+      "name": "Hook: Giravo con la mafia russa, con quella armena e c",
+      "category": "news_hook",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Giravo con la mafia russa, con quella armena e con quella israeliana.",
+      "topics": [
+        "Giravo con la mafia russa, con quella armena e con quella israeliana."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Giravo con la mafia russa, con quella armena e con quella israeliana.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Giravo con la mafia russa, con quella armena e c",
+          "summary": "Giravo con la mafia russa, con quella armena e con quella israeliana.",
+          "description": "Giravo con la mafia russa, con quella armena e con quella israeliana."
+        }
+      ]
+    },
+    {
+      "start": "09:01",
+      "end": "09:07",
+      "name": "Micro: Domani gli faremo Shabbat Shalom.",
+      "category": "news_micro",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Domani gli faremo Shabbat Shalom.",
+      "topics": [
+        "Domani gli faremo Shabbat Shalom."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Domani gli faremo Shabbat Shalom.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Domani gli faremo Shabbat Shalom.",
+          "summary": "Domani gli faremo Shabbat Shalom.",
+          "description": "Domani gli faremo Shabbat Shalom."
+        }
+      ]
+    },
+    {
+      "start": "04:27",
+      "end": "04:40",
+      "name": "Micro: Quando entro in una stanza senti l'energia: si vede chi e il",
+      "category": "news_micro",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Quando entro in una stanza senti l'energia: si vede chi e il predatore e chi e la preda.",
+      "topics": [
+        "Quando entro in una stanza senti l'energia: si vede chi e il predatore e chi e la preda."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Quando entro in una stanza senti l'energia: si vede chi e il predatore e chi e la preda.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Quando entro in una stanza senti l'energia: si vede chi e il",
+          "summary": "Quando entro in una stanza senti l'energia: si vede chi e il predatore e chi e la preda.",
+          "description": "Quando entro in una stanza senti l'energia: si vede chi e il predatore e chi e la preda."
+        }
+      ]
+    },
+    {
+      "start": "06:20",
+      "end": "06:26",
+      "name": "Micro: Sono un gangster: nato gangster, moriro gangster.",
+      "category": "news_micro",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Sono un gangster: nato gangster, moriro gangster.",
+      "topics": [
+        "Sono un gangster: nato gangster, moriro gangster."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Sono un gangster: nato gangster, moriro gangster.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Sono un gangster: nato gangster, moriro gangster.",
+          "summary": "Sono un gangster: nato gangster, moriro gangster.",
+          "description": "Sono un gangster: nato gangster, moriro gangster."
+        }
+      ]
+    },
+    {
+      "start": "08:11",
+      "end": "08:19",
+      "name": "Micro: Se tiri il primo colpo preparati: uno dei due stanotte non t",
+      "category": "news_micro",
+      "source_title": "KING AZOULAY ON FIGHTING NATAN MARCON",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Se tiri il primo colpo preparati: uno dei due stanotte non torna a casa.",
+      "topics": [
+        "Se tiri il primo colpo preparati: uno dei due stanotte non torna a casa."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Fred Beck",
+        "David Azoulay"
+      ],
+      "hook": "Se tiri il primo colpo preparati: uno dei due stanotte non torna a casa.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Se tiri il primo colpo preparati: uno dei due stanotte non t",
+          "summary": "Se tiri il primo colpo preparati: uno dei due stanotte non torna a casa.",
+          "description": "Se tiri il primo colpo preparati: uno dei due stanotte non torna a casa."
+        }
+      ]
+    }
+  ]
+}

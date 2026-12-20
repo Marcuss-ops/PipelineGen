@@ -1,0 +1,127 @@
+{
+ "group": "fredo_bang",
+ "video_url": "https://www.youtube.com/watch?v=uEi9H4iLiJo",
+ "title": "Fredo Bang on Rumor Vlad Contacting Marlo Mike for an Interview (Part 13)",
+ "channel": "djvlad",
+ "celebrity": "Fredo Bang",
+ "editorial_topics": [
+  "Vlad rumor Vlad contacting Marlo Mike"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Boosie",
+  "Fredo Bang",
+  "Vlad",
+  "Charleston White",
+  "Jay-Z"
+ ],
+ "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+ "folder_path": "Clips/Rap/Fredo Bang",
+ "subfolder_name": "20261220-clips-uEi9H4iLiJo",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:25",
+   "end": "01:39",
+   "topic": "He might want to deal with you",
+   "vector_description": "i'm maybe busi might deal busy yes punch face hey listen afraid boosie Fredo Bang Vlad rumor Vlad contacting Marlo Mike",
+   "summary": "he might want to deal with you. Maybe…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "02:31",
+   "end": "02:45",
+   "topic": "Yeah, man, listen, as soon as you threaten me, as soon as you threaten me publicly",
+   "vector_description": "yes soon threaten well listen publicly understand sorry certain basically everything life Fredo Bang Vlad rumor Vlad contacting Marlo Mike",
+   "summary": "Yes. Well, then…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "04:08",
+   "end": "04:22",
+   "topic": "You're kind of asking to go back to prison if you react like that to every, you know",
+   "vector_description": "every don't emotional maturity respond threats can't function normally society you're kind Fredo Bang Vlad rumor Vlad contacting Marlo Mike",
+   "summary": "And if you don't have the emotional maturity to not respond with threats, then you can't function normally in society. You're kind of asking to go back to prison if you react like that to every, you know, every",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "06:34",
+   "end": "06:48",
+   "topic": "It is impossible, simply impossible, to contact someone in prison",
+   "vector_description": "yes call impossible can't vlad it's true simply contact someone prison he's Fredo Bang Vlad rumor Vlad contacting Marlo Mike",
+   "summary": "It's just true. It is impossible, simply impossible, to contact someone in prison…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "08:20",
+   "end": "08:34",
+   "topic": "Dude, that's enough",
+   "vector_description": "lap that's enough calm stop pat head well listen fredo bang busi fredo bang vlad Vlad rumor Vlad contacting Marlo Mike",
+   "summary": "lap. Dude, that's enough…",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "10:30",
+   "end": "10:44",
+   "topic": "Trying to earn money to feed their family",
+   "vector_description": "trying earn money feed family don't care producer promoter whoever tell everyone Fredo Bang Vlad rumor Vlad contacting Marlo Mike",
+   "summary": "trying to earn money to feed their family. I don't care who it is: a producer, a promoter, or whoever…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "07:30",
+   "end": "07:40",
+   "topic": "Doing interviews with Charleston White",
+   "vector_description": "interviews yes charleston white lost million dollars didn't understand potential income tells charleston white Fredo Bang Vlad rumor Vlad contacting Marlo Mike hook",
+   "summary": "doing interviews with Charleston White. I lost about a million dollars…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "08:34",
+   "end": "08:43",
+   "topic": "Anyone who gives interviews to Vlad TV",
+   "vector_description": "happened anyone gives interviews vlad yes he's coming back business posted tweet Fredo Bang Vlad rumor Vlad contacting Marlo Mike hook",
+   "summary": "anyone who gives interviews to Vlad TV. Yes, but he's not coming back now…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "07:50",
+   "end": "07:57",
+   "topic": "He's been doing this his whole life",
+   "vector_description": "hides hands he's whole life never anything always involved people didn't vlad Fredo Bang Vlad rumor Vlad contacting Marlo Mike micro",
+   "summary": "hides his hands. He's been doing this his whole life . He never really did anything himself. He always involved other people. He didn't say: \"Yo, Vlad, I'll come and punch you in the face myself.\" I wouldn't care",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "06:46",
+   "end": "06:54",
+   "topic": "These bastards say Vlad, yes, Vlad is calling, he can call",
+   "vector_description": "vlad bastards yes calling call hello prison angola Fredo Bang Vlad rumor Vlad contacting Marlo Mike micro",
+   "summary": "these bastards say Vlad, yes, Vlad is calling, he can call. Hello, is this a prison? Is this Angola? How...",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "01:39",
+   "end": "01:44",
+   "topic": "Do you understand what I mean?",
+   "vector_description": "i'm understand boosie bash backyard parties Fredo Bang Vlad rumor Vlad contacting Marlo Mike micro",
+   "summary": "Do you understand what I mean? I'm not going to Boosie Bash. I'm not going to one of his backyard parties.",
+   "speakers": []
+  }
+ ]
+}

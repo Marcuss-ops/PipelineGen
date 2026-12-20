@@ -1,0 +1,68 @@
+{
+  "whack100_beef": {
+    "celebrity": "Wack 100",
+    "channel": "djvlad",
+    "folder_id": "12Xm2djLK3Tw5ZDuRJ2FEHPHXqQI5qMTn",
+    "path": "Clips/Rap/Whack 100",
+    "copyright": true,
+    "max_clip": 14,
+    "expected_language": "en",
+    "urls": [
+      "https://www.youtube.com/watch?v=nsBITDb1zHM",
+      "https://www.youtube.com/watch?v=4f_CyGuCL5E",
+      "https://www.youtube.com/watch?v=D7AbLKyqe5I",
+      "https://www.youtube.com/watch?v=Jso5WuwzblY",
+      "https://www.youtube.com/watch?v=d9MhuLPoXh0",
+      "https://www.youtube.com/watch?v=7xBSO5OpXXQ",
+      "https://www.youtube.com/watch?v=KywZ2LH_j90",
+      "https://www.youtube.com/watch?v=3bQXH0byGdE",
+      "https://www.youtube.com/watch?v=-XlJY3L6Gsc",
+      "https://www.youtube.com/watch?v=4rbsh0dM1sQ",
+      "https://www.youtube.com/watch?v=Orvix5I42q8"
+    ],
+    "titles": [
+      "Wack100 on Boosie & Vlad Beef (Part 4)",
+      "Boosie on Beef with Wack100 Over BG Snitch Accusation, Calling Wack a \"Clown\"",
+      "Wack100 on Boosie Getting Time Served for Gun Case, Found Guy Who Set Boosie Up",
+      "Wack100 on Boosie Pleading Guilty to Gun Case, Claims Someone Snitched on Him",
+      "Wack and Adam Agree: Boosie's Reputation is Done For After Snitching",
+      "Boosie Has Officially Been Exposed for Snitching! Adam & Wack React",
+      "This New Video of Boosie Snitching Will End his Career Forever",
+      "Wack100 on Boosie Calling Him a Clown, Releasing BG's Paperwork on Xmas",
+      "Wack100 Reacts to Boosie Questioning if He's \"Like That\"",
+      "Wack 100 Shows Loon the Deal Boosie Left Behind at VladTV - Its Up There!",
+      "Boosie Reacts to Wack 100 Threatening To Put Hands On Him \"Its Not Gone Be …\""
+    ],
+    "channels": [
+      "djvlad", "djvlad", "djvlad", "djvlad",
+      "No Jumper Clips", "No Jumper Clips", "No Jumper Clips", "No Jumper Clips", "No Jumper Clips",
+      "Its Up There Podcast", "ALL URBAN CENTRAL"
+    ],
+    "durations": [617, 325, 879, 266, 358, 603, 311, 632, 316, 654, 122],
+    "appearances": ["Wack 100", "Boosie Badazz"],
+    "editorial_topics": ["Wack 100", "Boosie Badazz", "BG snitch allegations", "VladTV", "gun case"]
+  },
+  "whack100_arrest": {
+    "celebrity": "Wack 100",
+    "channel": "ALL URBAN CENTRAL",
+    "folder_id": "12Xm2djLK3Tw5ZDuRJ2FEHPHXqQI5qMTn",
+    "path": "Clips/Rap/Whack 100",
+    "copyright": true,
+    "max_clip": 14,
+    "expected_language": "en",
+    "urls": [
+      "https://www.youtube.com/watch?v=UO0C00kni_E",
+      "https://www.youtube.com/watch?v=GekdGiRVSQQ",
+      "https://www.youtube.com/watch?v=DIgwNIKB7p0"
+    ],
+    "titles": [
+      "Aaron The Plumber RESPONDS To Wack 100 Being Arrested For Threatening To End His Career",
+      "Wack 100 ARRESTED After Making Thre*ts Against 'Celebrity' Online",
+      "Wack 100 arrested in Dekalb County for threatening Aaron the Plumber"
+    ],
+    "channels": ["ALL URBAN CENTRAL", "THE VILL", "Twinny Twin"],
+    "durations": [480, 480, 602],
+    "appearances": ["Wack 100", "Aaron the Plumber"],
+    "editorial_topics": ["Wack 100", "arrest", "DeKalb County", "Aaron the Plumber", "terroristic threats"]
+  }
+}

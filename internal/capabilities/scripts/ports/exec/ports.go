@@ -93,6 +93,13 @@ type LocalizedRenderEnqueuer interface {
 	EnqueueLocalizedRender(context.Context, LocalizedRenderInput) error
 }
 
+// LocalizedRenderPreflighter validates all plan-bound inputs for one render
+// without starting GPU work. Batch callers use it to reject a bad later
+// subtitle window before dispatching any render in the wave.
+type LocalizedRenderPreflighter interface {
+	PreflightLocalizedRender(context.Context, LocalizedRenderInput) error
+}
+
 // FrameCertificateReader resolves the current catalog evidence at enqueue
 // time, so a Gate1 verdict cannot authorize a changed or stale source.
 type FrameCertificateReader interface {

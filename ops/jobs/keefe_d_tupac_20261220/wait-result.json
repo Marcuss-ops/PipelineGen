@@ -1,0 +1,386 @@
+{
+ "status": "FAILED",
+ "elapsed_s": 1379.2,
+ "exit_code": 1,
+ "done": [
+  {
+   "name": "keefe_d-H_LE1x_v7fs",
+   "job_id": "job_1797783308223698191_e302b12b",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "extraction classified: youtube extraction: terminal failure — failure_details={\"classification\":\"youtube extraction: terminal failure\",\"error\":\"one or more segments failed\",\"failure_class\":\"terminal\",\"items\":[{\"name\":\"day after you got back from Vegas you met up with Zip in Los Angeles\",\"start\":\"00:09\",\"end\":\"00:22\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"You also mention in the book that that Zip was supposed to bring a\",\"start\":\"00:30\",\"end\":\"00:41\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"risked violating the terms of his probation because of that fight\",\"start\":\"02:48\",\"end\":\"03:01\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"replied I don t talk to him I m in charge here He said\",\"start\":\"04:21\",\"end\":\"04:32\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"probation Here he is in this video kicking Orlando kicking\",\"start\":\"05:33\",\"end\":\"05:45\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"Uh but he actually paid Orlando 60 000 to testify that Shug didn t\",\"start\":\"05:46\",\"end\":\"05:59\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"everyone you know what I mean They they they made the Bloods\",\"start\":\"06:07\",\"end\":\"06:19\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"crap So they kind of took over everything So that made us really\",\"start\":\"06:23\",\"end\":\"06:33\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"area Of course In Certosa Yes Of course And what was the\",\"start\":\"01:25\",\"end\":\"01:36\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"Of course Well your life has been turned upside down at this point\",\"start\":\"02:13\",\"end\":\"02:25\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"Yes I wish you could join the FBI could join the FBI They\",\"start\":\"01:54\",\"end\":\"02:03\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"he asked the guy to hang up and it turns out the Stanley brothers\",\"start\":\"03:56\",\"end\":\"04:06\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false}],\"stats\":{\"requested\":12,\"processed\":0,\"skipped\":0,\"failed\":12}}"
+  },
+  {
+   "name": "keefe_d-OogSGFkMZSw",
+   "job_id": "job_1797783310234090706_b573b398",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "extraction classified: youtube extraction: terminal failure — failure_details={\"classification\":\"youtube extraction: terminal failure\",\"error\":\"one or more segments failed\",\"failure_class\":\"terminal\",\"items\":[{\"name\":\"puffy haven t been arrested for conspiracy i mean he put a hit on\",\"start\":\"00:11\",\"end\":\"00:21\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"i mean he put a hit on tupac and shook i mean even if he wasn t\",\"start\":\"00:23\",\"end\":\"00:36\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"matter of fact they took down the green reaper right with the green\",\"start\":\"02:00\",\"end\":\"02:13\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"what up my might think but uh mike tyson used to hang with zil i m\",\"start\":\"02:51\",\"end\":\"03:03\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"dre orlando and terence brown how did teres brown pass away uh he\",\"start\":\"03:24\",\"end\":\"03:37\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"he had diabetic he run in his family and he had he went blind from\",\"start\":\"03:47\",\"end\":\"03:59\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"from us and they happened to see the dude at the car wash and they\",\"start\":\"04:19\",\"end\":\"04:32\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"cousins took like 70 people to jail then the next morning my\",\"start\":\"04:51\",\"end\":\"05:05\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"all this homie 48 people was going to jail they shredded the\",\"start\":\"00:58\",\"end\":\"01:10\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"i seen him uh at the mall at the fashion show out here in vegas it\",\"start\":\"02:34\",\"end\":\"02:45\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"30 during count time like man uh i need to talk to you again like\",\"start\":\"05:22\",\"end\":\"05:31\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"back to back whammy she got my whole crew to jail everybody 70\",\"start\":\"05:42\",\"end\":\"05:49\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false}],\"stats\":{\"requested\":12,\"processed\":0,\"skipped\":0,\"failed\":12}}"
+  },
+  {
+   "name": "keefe_d-HArWsoummwI",
+   "job_id": "job_1797783306213748110_24a5d7b3",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  {
+   "name": "keefe_d-9rRgWD04GwY",
+   "job_id": "job_1797783302192823704_09ce1006",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "keefe_d-FznaQn58oDA",
+   "job_id": "job_1797783304204157060_adfbf4de",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "keefe_d-SftAm5apmNE",
+   "job_id": "job_1797783312247894120_0f6f4055",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "keefe_d-XuQQRsFdE4I",
+   "job_id": "job_1797783314263537858_98055f30",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "keefe_d-f-SLuUxOorU",
+   "job_id": "job_1797783320301782895_3985663b",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  {
+   "name": "keefe_d-YoWqNUYbD7k",
+   "job_id": "job_1797783316277341515_5999926a",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "keefe_d-gwNi-e1CfHY",
+   "job_id": "job_1797783322315580837_83ab1302",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "keefe_d-x3uoB8zvLdI",
+   "job_id": "job_1797783324332009012_a79e7306",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "keefe_d-c95R5ytPvdY",
+   "job_id": "job_1797783318289448667_f4b7a843",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "keefe_d-9rRgWD04GwY": {
+   "name": "keefe_d-9rRgWD04GwY",
+   "job_id": "job_1797783302192823704_09ce1006",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "keefe_d-FznaQn58oDA": {
+   "name": "keefe_d-FznaQn58oDA",
+   "job_id": "job_1797783304204157060_adfbf4de",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "keefe_d-HArWsoummwI": {
+   "name": "keefe_d-HArWsoummwI",
+   "job_id": "job_1797783306213748110_24a5d7b3",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  "keefe_d-H_LE1x_v7fs": {
+   "name": "keefe_d-H_LE1x_v7fs",
+   "job_id": "job_1797783308223698191_e302b12b",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "extraction classified: youtube extraction: terminal failure — failure_details={\"classification\":\"youtube extraction: terminal failure\",\"error\":\"one or more segments failed\",\"failure_class\":\"terminal\",\"items\":[{\"name\":\"day after you got back from Vegas you met up with Zip in Los Angeles\",\"start\":\"00:09\",\"end\":\"00:22\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"You also mention in the book that that Zip was supposed to bring a\",\"start\":\"00:30\",\"end\":\"00:41\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"risked violating the terms of his probation because of that fight\",\"start\":\"02:48\",\"end\":\"03:01\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"replied I don t talk to him I m in charge here He said\",\"start\":\"04:21\",\"end\":\"04:32\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"probation Here he is in this video kicking Orlando kicking\",\"start\":\"05:33\",\"end\":\"05:45\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"Uh but he actually paid Orlando 60 000 to testify that Shug didn t\",\"start\":\"05:46\",\"end\":\"05:59\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"everyone you know what I mean They they they made the Bloods\",\"start\":\"06:07\",\"end\":\"06:19\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"crap So they kind of took over everything So that made us really\",\"start\":\"06:23\",\"end\":\"06:33\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"area Of course In Certosa Yes Of course And what was the\",\"start\":\"01:25\",\"end\":\"01:36\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"Of course Well your life has been turned upside down at this point\",\"start\":\"02:13\",\"end\":\"02:25\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"Yes I wish you could join the FBI could join the FBI They\",\"start\":\"01:54\",\"end\":\"02:03\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"he asked the guy to hang up and it turns out the Stanley brothers\",\"start\":\"03:56\",\"end\":\"04:06\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"1P1bEJbTgku1N7tlV7TLMjH_dlTqgTLB8\",\"drive_folder_path\":\"20261220-clips-H_LE1x_v7fs\",\"failure_code\":\"section_staging_failed\",\"retryable\":false}],\"stats\":{\"requested\":12,\"processed\":0,\"skipped\":0,\"failed\":12}}"
+  },
+  "keefe_d-OogSGFkMZSw": {
+   "name": "keefe_d-OogSGFkMZSw",
+   "job_id": "job_1797783310234090706_b573b398",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "extraction classified: youtube extraction: terminal failure — failure_details={\"classification\":\"youtube extraction: terminal failure\",\"error\":\"one or more segments failed\",\"failure_class\":\"terminal\",\"items\":[{\"name\":\"puffy haven t been arrested for conspiracy i mean he put a hit on\",\"start\":\"00:11\",\"end\":\"00:21\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"i mean he put a hit on tupac and shook i mean even if he wasn t\",\"start\":\"00:23\",\"end\":\"00:36\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"matter of fact they took down the green reaper right with the green\",\"start\":\"02:00\",\"end\":\"02:13\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"what up my might think but uh mike tyson used to hang with zil i m\",\"start\":\"02:51\",\"end\":\"03:03\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"dre orlando and terence brown how did teres brown pass away uh he\",\"start\":\"03:24\",\"end\":\"03:37\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"he had diabetic he run in his family and he had he went blind from\",\"start\":\"03:47\",\"end\":\"03:59\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"from us and they happened to see the dude at the car wash and they\",\"start\":\"04:19\",\"end\":\"04:32\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"cousins took like 70 people to jail then the next morning my\",\"start\":\"04:51\",\"end\":\"05:05\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"all this homie 48 people was going to jail they shredded the\",\"start\":\"00:58\",\"end\":\"01:10\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"i seen him uh at the mall at the fashion show out here in vegas it\",\"start\":\"02:34\",\"end\":\"02:45\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"30 during count time like man uh i need to talk to you again like\",\"start\":\"05:22\",\"end\":\"05:31\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false},{\"name\":\"back to back whammy she got my whole crew to jail everybody 70\",\"start\":\"05:42\",\"end\":\"05:49\",\"status\":\"failed\",\"error\":\"section_staging_failed: shared section stage failed; per-segment download suppressed to avoid multiplying source requests: acquisition: Prepare failed (network or filesystem layer): staging free-space probe failed for \\\"/var/tmp/pipelinegen/stock_pipeline_staging\\\": no such file or directory\",\"drive_folder_id\":\"15T92M3o-FnoDh95fuJp0cu8U9F8A6GA3\",\"drive_folder_path\":\"20261220-clips-OogSGFkMZSw\",\"failure_code\":\"section_staging_failed\",\"retryable\":false}],\"stats\":{\"requested\":12,\"processed\":0,\"skipped\":0,\"failed\":12}}"
+  },
+  "keefe_d-SftAm5apmNE": {
+   "name": "keefe_d-SftAm5apmNE",
+   "job_id": "job_1797783312247894120_0f6f4055",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "keefe_d-XuQQRsFdE4I": {
+   "name": "keefe_d-XuQQRsFdE4I",
+   "job_id": "job_1797783314263537858_98055f30",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "keefe_d-YoWqNUYbD7k": {
+   "name": "keefe_d-YoWqNUYbD7k",
+   "job_id": "job_1797783316277341515_5999926a",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "keefe_d-c95R5ytPvdY": {
+   "name": "keefe_d-c95R5ytPvdY",
+   "job_id": "job_1797783318289448667_f4b7a843",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "keefe_d-f-SLuUxOorU": {
+   "name": "keefe_d-f-SLuUxOorU",
+   "job_id": "job_1797783320301782895_3985663b",
+   "status": "FAILED",
+   "terminal": true,
+   "drive": {},
+   "index": {},
+   "error": "retry exhausted (2/2)"
+  },
+  "keefe_d-gwNi-e1CfHY": {
+   "name": "keefe_d-gwNi-e1CfHY",
+   "job_id": "job_1797783322315580837_83ab1302",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "keefe_d-x3uoB8zvLdI": {
+   "name": "keefe_d-x3uoB8zvLdI",
+   "job_id": "job_1797783324332009012_a79e7306",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 12,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

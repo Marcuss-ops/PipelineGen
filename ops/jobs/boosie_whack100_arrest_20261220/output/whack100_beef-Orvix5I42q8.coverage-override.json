@@ -1,0 +1,26 @@
+{
+ "reason": "Orvix5I42q8 dura 122s con 28 cue: nessuna finestra micro >=5s con >=8 parole disponibile; micro omesso per questo solo video",
+ "date": "2026-12-20",
+ "video_id": "Orvix5I42q8",
+ "batch": "whack100_beef-Orvix5I42q8",
+ "report": {
+  "video_id": "Orvix5I42q8",
+  "duration_s": 118.8,
+  "clips": 5,
+  "hooks": 2,
+  "micros": 0,
+  "min_clips": 4,
+  "min_hooks": 1,
+  "min_micro": 1,
+  "bucket_min": null,
+  "buckets_covered": 0,
+  "min_buckets": 0,
+  "max_gap_min": 0.5,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "micro 0 < 1"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

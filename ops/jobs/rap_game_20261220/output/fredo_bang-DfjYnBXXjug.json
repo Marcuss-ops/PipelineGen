@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=DfjYnBXXjug",
+ "title": "Fredo Bang: I Will Knock the Diabetes Out of Boosie! (Part 2)",
+ "channel": "djvlad",
+ "subject": "Fredo Bang",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:09",
+   "end": "00:23",
+   "topic": "So, Busi answered you and said: name three Frito songs",
+   "vector_description": "frito songs busi answered name three wait lay you're still continuing story Fredo Bang VladTV part 2 Frito knock diabetes out",
+   "summary": "So, Busi answered you and said: name three Frito songs. Oh, wait, not Frito songs, but Frito songs, as in Frito-Lay…"
+  },
+  {
+   "clip_id": 2,
+   "start": "02:10",
+   "end": "02:24",
+   "topic": "Yeah, it was a long time ago",
+   "vector_description": "recording time make friends hand long ago lot passed vlad responded video Fredo Bang VladTV part 2 Frito knock diabetes out",
+   "summary": "recording... recording…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:37",
+   "end": "02:51",
+   "topic": "Can deal with fists or with weapons",
+   "vector_description": "blogs deal fists weapons understand fight resolve somewhere else interview came saw Fredo Bang VladTV part 2 Frito knock diabetes out",
+   "summary": "can deal with fists or with weapons. Do you understand what I mean?…"
+  },
+  {
+   "clip_id": 4,
+   "start": "04:21",
+   "end": "04:35",
+   "topic": "When I was 16, I was already pushing 145",
+   "vector_description": "three pancakes that's tenth grade facts already pushing much don't remember exactly Fredo Bang VladTV part 2 Frito knock diabetes out",
+   "summary": "tenth grade. Facts…"
+  },
+  {
+   "clip_id": 5,
+   "start": "05:21",
+   "end": "05:35",
+   "topic": "Do you understand what I mean?",
+   "vector_description": "i'm person separate room beat everything that's heart comes understand trying nice Fredo Bang VladTV part 2 Frito knock diabetes out",
+   "summary": "person. We can we can go to a separate room and I can I could beat you until everything that's in your heart comes out…"
+  },
+  {
+   "clip_id": 6,
+   "start": "06:49",
+   "end": "07:03",
+   "topic": "Do you understand what I mean? (2)",
+   "vector_description": "brain gets confused mad can't formulate words fists clench punch damn face Fredo Bang VladTV part 2 Frito knock diabetes out",
+   "summary": "And then my brain gets confused, I get mad that I can't formulate words, then my fists clench and I just punch your damn face out, and then we'll deal with it later. Do you understand what I mean?…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:01",
+   "end": "03:11",
+   "topic": "I was already angry because I had",
+   "vector_description": "don't far rapper blogger last interview talk let's fight feel already angry Fredo Bang VladTV part 2 Frito knock diabetes out hook",
+   "summary": "got too far: any rapper or blogger, if you don't like what I said in the last interview, I don't want to talk about it. Let's just fight…"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:35",
+   "end": "00:45",
+   "topic": "You said you couldn't name any Frito songs",
+   "vector_description": "name correctly couldn't frito songs damn video club song playing understand i'm Fredo Bang VladTV part 2 Frito knock diabetes out hook",
+   "summary": "name correctly. And you said you couldn't name any Frito songs…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:37",
+   "end": "01:44",
+   "topic": "Bigger than Busey's",
+   "vector_description": "gates wayne don't bigger busey's else either besides guess artist louisiana Fredo Bang VladTV part 2 Frito knock diabetes out micro",
+   "summary": "bigger than Busey's. Gates, who else...Because Wayne, I don't think Wayne either. Besides Gates, in 2021, guess who was the only artist from Louisiana, I don't"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:21",
+   "end": "00:26",
+   "topic": "You're still continuing this Frito story, by the way",
+   "vector_description": "you're still continuing frito story way yes i'm lie sense kind trickery Fredo Bang VladTV part 2 Frito knock diabetes out micro",
+   "summary": "You're still continuing this Frito story, by the way. Yes, because I'm not going to lie, I really sense some kind of trickery here."
+  },
+  {
+   "micro_id": 3,
+   "start": "00:30",
+   "end": "00:37",
+   "topic": "You don't know how to pronounce my name because I",
+   "vector_description": "name don't pronounce understand recording pronouncing correctly couldn't frito songs damn Fredo Bang VladTV part 2 Frito knock diabetes out micro",
+   "summary": "you don't know how to pronounce my name because I... Do you understand what I mean? I have a recording of you actually pronouncing my name correctly. And you said you couldn't name any Frito songs. I have a damn"
+  }
+ ]
+}

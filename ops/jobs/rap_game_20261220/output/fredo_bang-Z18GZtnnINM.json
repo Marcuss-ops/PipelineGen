@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Z18GZtnnINM",
+ "title": "Fredo Bang: I Handle My Own Business, Boosie Needs a Manager (Part 5)",
+ "channel": "djvlad",
+ "subject": "Fredo Bang",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "Well, since our last interview you've released a bunch of projects",
+   "vector_description": "top apple released yes keep well since last interview you've bunch projects Fredo Bang VladTV part 5",
+   "summary": "Well, since our last interview you've released a bunch of projects. Yes…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:08",
+   "end": "01:22",
+   "topic": "My, uh, my contract with them is over",
+   "vector_description": "happened contract signed def jam comes music i'm involved probably understanding Fredo Bang VladTV part 5",
+   "summary": "Okay. So what happened?…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:50",
+   "end": "03:04",
+   "topic": "I need someone to get me advertising contracts or something like that, which I don't",
+   "vector_description": "need someone don't understand streams awards advertising contracts something yet concerts i'm Fredo Bang VladTV part 5",
+   "summary": "I need someone to get me advertising contracts or something like that, which I don't have yet. Do you understand what I mean?…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:25",
+   "end": "03:38",
+   "topic": "As for me, I can handle the flights myself",
+   "vector_description": "handle flights manage time travel i've booking shows years assistant Fredo Bang VladTV part 5",
+   "summary": "I mean? As for me, I can handle the flights myself…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:42",
+   "end": "04:56",
+   "topic": "No, I'm just saying he's gay",
+   "vector_description": "welcome gay i'm saying he's openly secret community yes exactly always trying Fredo Bang VladTV part 5",
+   "summary": "No, I'm just saying he's gay. He is openly gay…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "03:36",
+   "end": "03:47",
+   "topic": "I've been booking my own shows for years with my assistant and my booking manager",
+   "vector_description": "booking manager i've shows years assistant understand oversee affairs different countries don't Fredo Bang VladTV part 5 hook",
+   "summary": "I've been booking my own shows for years with my assistant and my booking manager. Do you understand what I mean?…"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:47",
+   "end": "00:57",
+   "topic": "Record out this year",
+   "vector_description": "year didn't release record gold records well fill action last time talked Fredo Bang VladTV part 5 hook",
+   "summary": "record out this year. He didn't release he didn't release any gold records this year…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:20",
+   "end": "00:27",
+   "topic": "Laugh Now, Cry Later",
+   "vector_description": "top apple creature music laugh cry later Fredo Bang VladTV part 5 micro",
+   "summary": "Creature Music. Top 10 Apple. Laugh Now, Cry Later. Top 10 Apple."
+  },
+  {
+   "micro_id": 2,
+   "start": "00:40",
+   "end": "00:47",
+   "topic": "I just want to say this because I know, I know, Bubba doesn't have a single record out",
+   "vector_description": "gold bubba doesn't single record year didn't release Fredo Bang VladTV part 5 micro",
+   "summary": "it is also gold. I just want to say this because I know, I know, Bubba doesn't have a single record out this year. He didn't release"
+  }
+ ]
+}

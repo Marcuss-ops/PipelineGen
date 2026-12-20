@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T08:36:50Z",
+  "updated_at": "2026-12-20T09:52:00Z",
   "items": [
     {
       "slug": "boosie-fredo-01-family-ban-tbg-chain",
@@ -10,7 +10,12 @@
       "error": null,
       "started_at": "2026-12-19T19:33:30Z",
       "drive_file_id": "1GT4o3PzsumsHOtZtX4T7ImerbFwZW21t",
-      "drive_link": "https://drive.google.com/file/d/1GT4o3PzsumsHOtZtX4T7ImerbFwZW21t/view?usp=drivesdk"
+      "drive_link": "https://drive.google.com/file/d/1GT4o3PzsumsHOtZtX4T7ImerbFwZW21t/view?usp=drivesdk",
+      "corrected_status": "done",
+      "corrected_job_id": "job_1797759131704770285_c51bc91e",
+      "corrected_drive_file_id": "16CJ-gaZmtrZYAF3Yxc92nKp5MrbX_Wmz",
+      "corrected_drive_link": "https://drive.google.com/file/d/16CJ-gaZmtrZYAF3Yxc92nKp5MrbX_Wmz/view?usp=drivesdk",
+      "stock_folder_id": "13WTrQ08LtF4du7LjjOTnU8PAHMTVF4Gb"
     },
     {
       "slug": "boosie-fredo-02-80k-loan-vladtv-war",
@@ -21,7 +26,12 @@
       "job_id": "job_1797709181567369372_fa2bb377",
       "finished_at": "2026-12-19T20:24:02Z",
       "drive_link": "https://drive.google.com/file/d/1jqaNeeW_4RCVP5VdGQVytQfZaSdWM8FI/view?usp=drivesdk",
-      "error": null
+      "error": null,
+      "corrected_status": "done",
+      "corrected_job_id": "job_1797759232569403383_93b355be",
+      "corrected_drive_file_id": "1LRm_6UJUsBwEpEVvkd90uDZowerSkFwi",
+      "corrected_drive_link": "https://drive.google.com/file/d/1LRm_6UJUsBwEpEVvkd90uDZowerSkFwi/view?usp=drivesdk",
+      "stock_folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB"
     },
     {
       "slug": "boosie-fredo-03-gee-money-baton-rouge-legacy",
@@ -32,7 +42,13 @@
       "job_id": "job_1797711846375025897_8405c390",
       "finished_at": "2026-12-19T21:07:54Z",
       "drive_link": "https://drive.google.com/file/d/1HevshxR8FgyuPuBELypCKn2e3CRtq3QL/view?usp=drivesdk",
-      "error": null
+      "error": null,
+      "corrected_status": "done",
+      "corrected_job_id": "job_1797760192521942024_0b2fd3ce",
+      "corrected_error": null,
+      "corrected_drive_file_id": "1K5bJwpWkVmchTYicQEzxDO1g1lvMzqab",
+      "corrected_drive_link": "https://drive.google.com/file/d/1K5bJwpWkVmchTYicQEzxDO1g1lvMzqab/view?usp=drivesdk",
+      "stock_folder_id": "1CtqQVGHcHljhLIDeaD6Zk3Ivxf1OSTia"
     },
     {
       "slug": "sauce-walka-01-memphis-westin-ambush",
@@ -67,9 +83,12 @@
     {
       "slug": "sauce-walka-04-akademiks-independence-2026",
       "payload": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/batch_20261219/payloads/sauce-walka-04-akademiks-independence-2026.generate.json",
-      "status": "running",
+      "status": "cancelled",
       "retries": 1,
-      "started_at": "2026-12-20T08:36:50Z"
+      "started_at": "2026-12-20T08:36:50Z",
+      "job_id": "job_1797755814809725801_191b98fd",
+      "finished_at": "2026-12-20T09:11:00Z",
+      "error": "Cancelled because the payload used Garlasco stock and unrelated source clips; corrected topic review required."
     },
     {
       "slug": "argint-01-saggezza-vita-reale",
@@ -161,5 +180,7 @@
       "status": "pending",
       "retries": 0
     }
-  ]
+  ],
+  "paused_for_topic_review": true,
+  "pause_reason": "Do not resume original payloads: source clip pools and stock bindings need topic-specific correction."
 }

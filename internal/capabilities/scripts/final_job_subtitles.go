@@ -53,6 +53,21 @@ func (r *Runner) ensureFinalJobFixedMediaSubtitles(ctx context.Context, runID st
 	if err != nil {
 		return fmt.Errorf("final_job subtitles: %w", err)
 	}
+	if len(jobs) == 0 {
+		return nil
+	}
+	if r.localizedRenderEnqueuer == nil {
+		return fmt.Errorf("final_job subtitles: localized renderer is not wired")
+	}
+	preflighter, ok := r.localizedRenderEnqueuer.(LocalizedRenderPreflighter)
+	if !ok {
+		return fmt.Errorf("final_job subtitles: localized renderer cannot preflight the complete subtitle wave (%T does not implement LocalizedRenderPreflighter)", r.localizedRenderEnqueuer)
+	}
+	type preparedSubtitleRender struct {
+		job   subtitles.Job
+		input LocalizedRenderInput
+	}
+	preparedJobs := make([]preparedSubtitleRender, 0, len(jobs))
 	for _, job := range jobs {
 		input := LocalizedRenderInput{
 			RunID:                   runID,
@@ -84,7 +99,18 @@ func (r *Runner) ensureFinalJobFixedMediaSubtitles(ctx context.Context, runID st
 		if err != nil {
 			return fmt.Errorf("final_job subtitles: prepare resume for scene %q clip %q: %w", job.Scene.ID, job.ClipID, err)
 		}
-		input = prepared
+		preparedJobs = append(preparedJobs, preparedSubtitleRender{job: job, input: prepared})
+	}
+	// Validate every effective source window before the first Localize call.
+	// Otherwise a bad final clip in the plan is discovered only after earlier
+	// clips have already spent GPU time.
+	for _, prepared := range preparedJobs {
+		if err := preflighter.PreflightLocalizedRender(ctx, prepared.input); err != nil {
+			return fmt.Errorf("final_job subtitles: preflight scene %q clip %q language %q: %w", prepared.job.Scene.ID, prepared.job.ClipID, prepared.job.Language, err)
+		}
+	}
+	for _, prepared := range preparedJobs {
+		job, input := prepared.job, prepared.input
 		if input.ResumeFrom != nil {
 			recovery, ok := r.localizedRenderEnqueuer.(LocalizedRenderRecoveryEnqueuer)
 			if !ok {

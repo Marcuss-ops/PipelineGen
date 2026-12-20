@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=eA1Ydcc7zUM",
+ "title": "Fredo Bang on Why Lil Durk Beat His Case But Yella Beezy Didn’t (Part 10)",
+ "channel": "djvlad",
+ "subject": "Lil Durk",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:22",
+   "end": "00:36",
+   "topic": "Life sentence without the possibility of parole",
+   "vector_description": "case life sentence without possibility parole lil durk won murder another rico lil durk ynw melly Fredo Bang on why Durk beat his case",
+   "summary": "life sentence without the possibility of parole . Lil Durk won his murder case, but he has another RICO case pending…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:00",
+   "end": "01:13",
+   "topic": "I somehow stick to minding my own business",
+   "vector_description": "don't somehow stick minding business look yella beezy case interviewed talked whole yella beezy Lil Durk Fredo Bang on why Durk beat his case",
+   "summary": "But I somehow stick to minding my own business. When you look at the Yella Beezy case, I interviewed him and he talked about this whole revenge situation…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:06",
+   "end": "02:19",
+   "topic": "The prosecution knows that the jury is not trained in law, right?",
+   "vector_description": "law prosecution knows jury trained you'll probably never hear prosecutor person guilty Lil Durk Fredo Bang on why Durk beat his case",
+   "summary": "The prosecution knows that the jury is not trained in law, right? So you'll probably never hear a prosecutor say that this person is guilty beyond a reasonable doubt, because that's the actual law…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:12",
+   "end": "03:26",
+   "topic": "It really made...I'm not going to lie honestly, I really didn't get it",
+   "vector_description": "that's made i'm lie honestly didn't depends conviction comes juries ultimately happened Lil Durk Fredo Bang on why Durk beat his case",
+   "summary": "It really made...I'm not going to lie honestly, I really didn't get it. But as I said, it all depends on conviction when it comes to juries and such…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:36",
+   "end": "04:49",
+   "topic": "They were able to piece these stories together",
+   "vector_description": "worker worked able piece stories together cases usually revolve around sucks angles yella beezy mo3 Lil Durk Fredo Bang on why Durk beat his case",
+   "summary": "OK. And they were able to piece these stories together…"
+  },
+  {
+   "clip_id": 6,
+   "start": "05:04",
+   "end": "05:18",
+   "topic": "You see how some people celebrate death",
+   "vector_description": "people see i've celebrate death celebrating freaks jail don't understand time prison Lil Durk Fredo Bang on why Durk beat his case",
+   "summary": "You see how some people celebrate death. You see some people celebrating that freaks are going to jail…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:12",
+   "end": "00:24",
+   "topic": "Convicted or are at the center of a lot of very serious cases",
+   "vector_description": "murder convicted center lot serious cases yella beezy found guilty contract received lil durk yella beezy Fredo Bang on why Durk beat his case hook",
+   "summary": "convicted or are at the center of a lot of very serious cases. Yella Beezy was just found guilty of contract murder…"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:34",
+   "end": "00:43",
+   "topic": "Melly, your boyfriend is facing charges of multiple murders",
+   "vector_description": "melly boyfriend facing charges multiple murders hip hop many prominent people currently Lil Durk Fredo Bang on why Durk beat his case hook",
+   "summary": "Melly, your boyfriend is facing charges of multiple murders. What do you think about hip-hop and how many prominent people are currently in prison?"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:55",
+   "end": "01:02",
+   "topic": "Release them all, especially the innocent ones you know what I mean?",
+   "vector_description": "release especially innocent ones somehow stick minding business look yella beezy case yella beezy Lil Durk Fredo Bang on why Durk beat his case micro",
+   "summary": "? But release them all, especially the innocent ones you know what I mean? But I somehow stick to minding my own business. When you look at the Yella Beezy case, I"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:29",
+   "end": "01:35",
+   "topic": "At the time he said this Mo3 was still alive",
+   "vector_description": "yes time mo3 still alive look interview used prosecutors case Lil Durk Fredo Bang on why Durk beat his case micro",
+   "summary": "Yes? And at the time he said this Mo3 was still alive. Yes. Yes. When you look at that interview and how it was used by prosecutors in the case"
+  },
+  {
+   "micro_id": 3,
+   "start": "04:49",
+   "end": "04:58",
+   "topic": "I worked with Yella Beezy, and, you know, I've seen people lose their lives, it affects",
+   "vector_description": "worked yella beezy i've seen people lose lives affects sides yella beezy Lil Durk Fredo Bang on why Durk beat his case micro",
+   "summary": "I worked with Yella Beezy, and, you know, I've seen people lose their lives, it affects both sides and all that."
+  }
+ ]
+}

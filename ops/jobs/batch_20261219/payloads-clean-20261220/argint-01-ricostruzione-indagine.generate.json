@@ -1,0 +1,2143 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "argint-01-ricostruzione-indagine-final-v15-20261220",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "argint_01_saggezza_vita_reale_final_v15_20261220",
+      "project": "argint-01-saggezza-vita-reale-20261219",
+      "title": "Riccardo Argint: la notte dell'omicidio, le accuse e i punti ancora da chiarire",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, circa 40–48 minuti. Apri con cinque clip originali brevi. Alterna raccordi narrati brevi e clip originali integrali con il loro audio. Chiudi con un solo epilogo completo di circa 10–15 minuti. Tono prudente, nessun verdetto: distingui sempre richieste, ipotesi delle parti e accertamenti giudiziari.",
+      "source": {
+        "type": "clips",
+        "topic": "Riccardo Argint: la notte dell'omicidio, le accuse e i punti ancora da chiarire",
+        "source_text": "Riccardo Argint, sedicenne, è morto dopo essere stato accoltellato a Milano l'8 dicembre 2026. Le fonti giornalistiche riportano l'indagine su David Gatti e Gennaro Tufano, le rispettive contestazioni e versioni difensive. I due sono indagati o accusati nel procedimento: non sono presentati qui come condannati.",
+        "clip_ids": [
+          "yt_OykoWBpNl8Y_3_10_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2075,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1975,
+        "max_total_words": 2175,
+        "min_duration_ms": 600000,
+        "max_duration_ms": 3000000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "clip-description-001",
+            "kind": "narration",
+            "topic": "È stato visto accasciarsi a terra in una pozza di sangue (5) / Vicino avrebbe sentito urla o rumori / Non hanno potuto far nulla / Il giorno dopo cosa rimane?",
+            "source_text": "Nel passaggio È stato visto accasciarsi a terra in una, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-002",
+            "kind": "narration",
+            "topic": "Da scrivere, invece siamo qui a piangerti, si legge in una lettera / Tutte le mattine a scuola molto spesso / Addosso gli sono stati trovati soldi e cellulare, remota quindi l'ipotesi di una rapina",
+            "source_text": "Nel passaggio Da scrivere, invece siamo qui a piangerti, si, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-003",
+            "kind": "narration",
+            "topic": "Punto eh di ragazzi che si prendevano a pietrate, ok? / Eh però, ecco, siamo arrivati a Ma chi erano queste persone? / Sono aggressioni a scopo di rapina? / Fatta neppure lui, non ci sono",
+            "source_text": "Nel passaggio Punto eh di ragazzi che si prendevano a, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-004",
+            "kind": "narration",
+            "topic": "A trovare sedicenne privo di sensi nella tarda serata di ieri, alcuni coetanei che (2) / Non ci sono testimoni dei fatti e sono in corso le indagini dei / Sono in corso le indagini dei Carabinieri per ricostruire quanto accaduto",
+            "source_text": "Nel passaggio A trovare sedicenne privo di sensi nella tarda, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-005",
+            "kind": "narration",
+            "topic": "Ciao Riccardo, il tuo futuro era ancora tutto / Piangerti, si legge in una lettera / Un amico con cui abbiamo passato tanti bei momenti, ecco / Addosso gli sono stati trovati soldi e cellulare, remota quindi l'ipotesi di una rapina",
+            "source_text": "Nel passaggio Ciao Riccardo, il tuo futuro era ancora tutto, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-006",
+            "kind": "narration",
+            "topic": "C'ho un figlio di 21 anni veniva viene qua spesso a giocare / Chi porta un fiore, chi stringe tra le mani una candela, lacrime e lumini / Quando torna, non può tornar da sola, non può uscir da sola (2) / Una zona residenziale vicino a Porta Genova, un",
+            "source_text": "Nel passaggio C'ho un figlio di 21 anni veniva viene, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-007",
+            "kind": "narration",
+            "topic": "Adesso, negli occhi di tutti, si legge sgomento e paura",
+            "source_text": "Nel passaggio Adesso, negli occhi di tutti, si legge sgomento, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-008",
+            "kind": "narration",
+            "topic": "Sono due i ragazzi indagati dalla Procura di Milano per l'omicidio di Riccardo Argenta (3) / Aver sferrato la coltellata mortale dopo una lite per motivi legati al piccolo spaccio / Riccardo era uscito di casa dicendo alla / Mentre si attendono gli esiti dell'autopsia disposta nei prossimi giorni",
+            "source_text": "Nel passaggio Sono due i ragazzi indagati dalla Procura di, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-009",
+            "kind": "narration",
+            "topic": "Sono stato io, l'ho fatto per difendermi (2) / Sarebbe cominciata una colluttazione poi la coltellata fatale al petto / L'agguato prosegue il viavai di amici / Abbiate più cura delle nostre vite e del nostro futuro",
+            "source_text": "Nel passaggio Sono stato io, l'ho fatto per difendermi (2), immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-010",
+            "kind": "narration",
+            "topic": "In questo momento si è in / Sferrare quella coltellata che ha ucciso Riccardo / Chiama infatti i suoi amici, chiede loro di poterlo accompagnare, ma riceve soltanto / Probabilmente è scaturita la lite",
+            "source_text": "Nel passaggio In questo momento si è in / Sferrare, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-011",
+            "kind": "narration",
+            "topic": "Si tratterebbe di un secondo",
+            "source_text": "Nel passaggio Si tratterebbe di un secondo, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 17,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-012",
+            "kind": "narration",
+            "topic": "Procura con il suo avvocato / Nel quadrante sud della città / Per il controllo del piccolo spaccio tra le panchine del parchetto / Nelle case popolari di via Solari, la pace nel quartiere era finita",
+            "source_text": "Nel passaggio Procura con il suo avvocato / Nel quadrante, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-013",
+            "kind": "narration",
+            "topic": "Dichiarazioni spontanee, accompagnato dal proprio avvocato, prima che i carabinieri / L'esecutore materiale dell'omicidio",
+            "source_text": "Nel passaggio Dichiarazioni spontanee, accompagnato dal proprio avvocato, prima che, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-014",
+            "kind": "narration",
+            "topic": "Sembra aver avuto effetti inibitori dal commettere reati / Aveva inviato un messaggio alle 19:01 dell'8 dicembre per avere conferma / Fa stava danneggiando un bar / Seminavano paura, tanto che c'è chi alla fine, per l'esasperazione, ha deciso di",
+            "source_text": "Nel passaggio Sembra aver avuto effetti inibitori dal commettere reati, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-015",
+            "kind": "narration",
+            "topic": "Come hai detto, però, mi trovo a Milano / Questi due ragazzi, tra l'altro, in queste ore sono in stato di fermo / Insomma, già nel mondo dello spaccio / Piazza di spaccio dove ci troviamo (2)",
+            "source_text": "Nel passaggio Come hai detto, però, mi trovo a Milano, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-016",
+            "kind": "narration",
+            "topic": "Ha confessato, è stato fermato e",
+            "source_text": "Nel passaggio Ha confessato, è stato fermato e, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 18,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-017",
+            "kind": "narration",
+            "topic": "Più grande la forza di dire grazie / Confessa e racconta di aver creduto di aver lacerato soltanto il giubbotto di Riccardo / Sono le dichiarazioni rese da Gennaro Tufano nel corso dell'interrogatorio di convalida / Nelle prossime ore si aspetta la convalida della misura cautelare",
+            "source_text": "Nel passaggio Più grande la forza di dire grazie, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 19,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-018",
+            "kind": "narration",
+            "topic": "Stupefacente senza pagarlo",
+            "source_text": "Nel passaggio Stupefacente senza pagarlo, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 15,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-019",
+            "kind": "narration",
+            "topic": "L'obiettivo era una minaccia o una rapina? / Sì, sì, sì, certo / Lui sapeva del coltello? / Questo incontro per cosa c'è stato?",
+            "source_text": "Nel passaggio L'obiettivo era una minaccia o una rapina?, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 19,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-020",
+            "kind": "narration",
+            "topic": "Mezzo che non era non era a Milano / Dicevamo che i Gatti che è andato ad",
+            "source_text": "Nel passaggio Mezzo che non era non era a Milano, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-021",
+            "kind": "narration",
+            "topic": "La legale ha precisato di non voler entrare nel merito dell'interrogatorio e / Nell'ordinanza emergono anche i dettagli del dopo delitto / Averla utilizzata per uccidere il ragazzo / Hashish e cocaina senza pagare per dargli una lezione",
+            "source_text": "Nel passaggio La legale ha precisato di non voler entrare, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-022",
+            "kind": "narration",
+            "topic": "Detto questo mi sento di dirvi solo una cosa e il mio / Avvocato, ma come / C'è una spiegazione a questa vicenda?",
+            "source_text": "Nel passaggio Detto questo mi sento di dirvi solo una, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-023",
+            "kind": "narration",
+            "topic": "Era quindi, scrive il pm, un programma criminoso rispetto al quale / Gatti ha incontrato in carcere il suo avvocato che lo descrive come molto provato / Aveva buttato il coltello in una cava / Presente sul posto, ma ha escluso in ogni modo di essere di aver voluto un evento del",
+            "source_text": "Nel passaggio Era quindi, scrive il pm, un programma criminoso, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-024",
+            "kind": "narration",
+            "topic": "Distrutti e devastati per un epilogo che nessuno immaginava / Anche l'avvocato Wilmer Perga, legale di Gennaro Tufano, ha descritto il proprio / La GIP di Milano Lorenza Pasquinelli ha convalidato il fermo di Gatti, accusato di",
+            "source_text": "Nel passaggio Distrutti e devastati per un epilogo che nessuno, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-025",
+            "kind": "narration",
+            "topic": "È un quartiere, per chi vive a Milano lo sa, residenziale, vivace e normalmente / Nella mattina di giovedì 10 dicembre arriva la svolta / Eh Il primo è che l'arma del delitto, che è il coltello non è ancora stata ritrovata e / Ragazzo di 16 anni cresciuto tra il liceo sportivo in Milan e il pianoforte finisce in",
+            "source_text": "Nel passaggio È un quartiere, per chi vive a Milano, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-026",
+            "kind": "narration",
+            "topic": "Dall'Istituto Minotauro nel giugno 2025 al teatro .0 del carcere Beccaria basata su 165 / Eccoci al grande protagonista silenzioso eh di questa vicenda, il coltello / Il reo confesso ha 21 anni / Materiale o morale causale alla persona",
+            "source_text": "Nel passaggio Dall'Istituto Minotauro nel giugno 2025 al teatro .0, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-027",
+            "kind": "narration",
+            "topic": "Omicidio commessi da minorenni a Milano sono passati da 5 a 24 casi nel giro di un / Infine, il riscontro del pronto soccorso milanese",
+            "source_text": "Nel passaggio Omicidio commessi da minorenni a Milano sono passati, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-028",
+            "kind": "narration",
+            "topic": "500 euro, una coltellata / Costituisce, ma la confessione non chiude il caso, apre le domande più scomode / Probabilmente un coltello, non c'è / Nel frattempo due giovani sono sotto esame in Via Moscova",
+            "source_text": "Nel passaggio 500 euro, una coltellata / Costituisce, ma la, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-029",
+            "kind": "narration",
+            "topic": "Per la procura c'è anche un concreto pericolo di fuga / Accertamenti biologici / Del fermo e il carcere, soprattutto per il pericolo di reiterazione del reato / Che ruolo ha avuto il secondo indagato?",
+            "source_text": "Nel passaggio Per la procura c'è anche un concreto pericolo, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-030",
+            "kind": "narration",
+            "topic": "Si chiama Riccardo Argint / Durante la notte Riccardo muore / Dezza, dove sono già presenti due ragazzi più grandi di lui / Riccardo, secondo la versione riferita da Gatti, avrebbe avuto un manganello",
+            "source_text": "Nel passaggio Si chiama Riccardo Argint / Durante la notte, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-031",
+            "kind": "narration",
+            "topic": "Dichiarazioni con le prove tecniche e testimoniali / Nella ricostruzione contenuta nell'ordinanza nell'ordinanza eh la GIP Lorenza / Però, i carabinieri eseguono nei suoi confronti un decreto di fermo / Recente, quello di domenica 13 dicembre",
+            "source_text": "Nel passaggio Dichiarazioni con le prove tecniche e testimoniali, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 19,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-032",
+            "kind": "narration",
+            "topic": "Intimidazione e sfruttamento",
+            "source_text": "Nel passaggio Intimidazione e sfruttamento, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 15,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-033",
+            "kind": "narration",
+            "topic": "Eder, Mek, Pallister / Negli ultimi mesi si era avvicinato alla boxe, secondo il giornale / La procura di Milano ha aperto un fascicolo per omicidio volontario / Dichiarazioni di oltre 20 persone, da tra amici, conoscenti e frequentatori della zona",
+            "source_text": "Nel passaggio Eder, Mek, Pallister / Negli ultimi mesi si, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-034",
+            "kind": "narration",
+            "topic": "A quel punto non risultava ancora un testimone oculare del colpo / Giustizia di Milano, accompagnato dall'avvocata Michela Claudia / PM Luisa Baima Bollone ha firmato il fermo con il visto del procuratore Marcello Viola / Televisive del pomeriggio era circolata anche la possibilità di un secondo fermo",
+            "source_text": "Nel passaggio A quel punto non risultava ancora un testimone, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-035",
+            "kind": "narration",
+            "topic": "Presente quando Riccardo è stato colpito",
+            "source_text": "Nel passaggio Presente quando Riccardo è stato colpito, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 18,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-036",
+            "kind": "narration",
+            "topic": "Il tema che oggi sceglie il Corriere / Il tema che oggi sceglie il Corriere della Sera per aprire è la vicenda di questo / Non è una città di quelle / Malviventi, perché i malviventi ci sono davvero",
+            "source_text": "Nel passaggio Il tema che oggi sceglie il Corriere, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 19,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-037",
+            "kind": "narration",
+            "topic": "Insomma, questa roba qui a Milano, in questa fase della Milano insomma, normale dei / Ammazzano con una coltellata, con una coltellata ti ammazzano a Milano / Coltellata ti ammazzano a Milano / Spacciare due questo ti porta a una cosa pazzesca come quella che abbiamo visto ieri a",
+            "source_text": "Nel passaggio Insomma, questa roba qui a Milano, in questa, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 20,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-038",
+            "kind": "narration",
+            "topic": "Quella che abbiamo visto ieri a Milano",
+            "source_text": "Nel passaggio Quella che abbiamo visto ieri a Milano, immagini e testimonianze aiutano a seguire la cronologia dei fatti.",
+            "target_words": 19,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale: Riccardo Argint: la notte dell'omicidio, le accuse e i punti ancora da chiarire",
+            "source_text": "La morte di Riccardo Argint, sedicenne accoltellato a Milano, non si può ridurre alle poche parole di un titolo o a una singola versione degli indagati. Le cronache hanno ricostruito il ritrovamento, l'indagine su David Gatti e il successivo fermo di Gennaro Tufano, ma le accuse devono ancora essere vagliate nel procedimento. In questa chiusura distinguiamo gli elementi riferiti dagli inquirenti dalle risposte delle difese e dalle domande che non hanno ancora una risposta pubblica. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Guardando oltre le clip brevi e i titoli urlati, la sequenza completa racconta una storia molto più netta. Prima arriva il momento costruito per accendere subito la reazione del pubblico. Poi emergono le date precise, i passaggi rimasti sospesi e le conseguenze concrete fuori dallo studio. Nei commenti il pubblico si divide sempre tra chi reagisce d'istinto alla frase più forte e chi chiede di vedere tutti gli atti e la cronologia intera prima di giudicare. Il meccanismo è sempre lo stesso: quando la conferma richiede tempo, le voci riempiono il vuoto in poche ore, e basta ripeterle abbastanza volte perché qualcuno le scambi per certezze. Eppure i fatti verificabili si muovono sempre più lentamente dei social. Confrontando entrambe le letture senza tifoserie, la linea resta chiara: da una parte ciò che risulta nero su bianco o in diretta, dall'altra tutto ciò che non ha ancora una prova solida. È proprio dentro questo spazio tra dichiarazione e riscontro che la vicenda continua a tenere alta l'attenzione. Finché non arriverà il prossimo aggiornamento ufficiale con nuovi elementi concreti, la discussione resta aperta. Scrivi nei commenti cosa ti ha colpito di più in questa ricostruzione e quale domanda, secondo te, non ha ancora ricevuto una risposta vera. Nel ricostruire la vicenda bisogna distinguere con precisione i ruoli e le versioni. Le cronache di questi giorni indicano David Gatti come il giovane che si è presentato agli inquirenti e che è accusato dell'accoltellamento; Gennaro Tufano è accusato di averlo accompagnato e di concorso nel delitto e nella rapina. Le contestazioni non sono sentenze. La procura ha sostenuto che Tufano sapesse che l'amico era armato; la difesa ha descritto un esito che il suo assistito non avrebbe voluto. Sono posizioni processuali diverse, e sarà il procedimento a stabilire quali fatti siano provati. Anche le parole riportate dagli interrogatori vanno collocate nel loro contesto. L'affermazione attribuita a Gatti sul giubbotto, come i passaggi sull'intenzione di intimidire, sono elementi di una ricostruzione investigativa e non spiegano da soli l'intera dinamica. Le clip giornalistiche aiutano a seguire le tappe: il ritrovamento di Riccardo, le indagini, la presentazione spontanea di un indagato, il fermo dell'altro e le valutazioni del giudice. Ogni passaggio aggiunge informazioni, ma non autorizza a riempire con supposizioni ciò che gli atti non chiariscono. Riccardo aveva sedici anni. Ridurlo a una sola etichetta, oppure usare dettagli sulla sua vita per suggerire che la violenza fosse inevitabile, confonde il contesto con la responsabilità. Le notizie su amicizie, denaro o frequentazioni possono essere rilevanti per capire le relazioni e il movente ipotizzato, ma non cancellano il fatto che un ragazzo è morto e che altri giovani affrontano accuse gravissime.",
+            "target_words": 1337,
+            "overlay_categories": {
+              "phrases": "enabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 1463
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "-25%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "argint-01-ricostruzione-indagine-final-v15-20261220",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 50000,
+          "clips": [
+            {
+              "asset_id": "yt_Gc5-cWVRwO0_4_19_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_-DBl-EFdoB8_320_335_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_OykoWBpNl8Y_122_136_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_s74W8XTuHQA_10_24_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_QZwqmrqwYYI_9_23_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "clip-description-001",
+            "mode": "manual",
+            "target_duration_ms": 46000,
+            "clips": [
+              {
+                "asset_id": "yt_OykoWBpNl8Y_3_10_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_56_69_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_168_180_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_191_205_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-002",
+            "mode": "manual",
+            "target_duration_ms": 40000,
+            "clips": [
+              {
+                "asset_id": "yt_s74W8XTuHQA_27_41_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_71_83_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-003",
+            "mode": "manual",
+            "target_duration_ms": 48000,
+            "clips": [
+              {
+                "asset_id": "yt_QZwqmrqwYYI_30_44_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_QZwqmrqwYYI_62_76_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_QZwqmrqwYYI_76_82_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_QZwqmrqwYYI_94_108_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-004",
+            "mode": "manual",
+            "target_duration_ms": 31000,
+            "clips": [
+              {
+                "asset_id": "yt_AH6f4zdvwSw_3_11_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_AH6f4zdvwSw_20_33_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_AH6f4zdvwSw_34_44_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-005",
+            "mode": "manual",
+            "target_duration_ms": 55000,
+            "clips": [
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_12_26_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_28_42_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_45_59_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_73_86_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-006",
+            "mode": "manual",
+            "target_duration_ms": 43000,
+            "clips": [
+              {
+                "asset_id": "yt_2oI7RL8N624_2_16_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_28_42_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_53_63_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_61_66_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-007",
+            "mode": "manual",
+            "target_duration_ms": 14000,
+            "clips": [
+              {
+                "asset_id": "yt_2oI7RL8N624_72_86_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-008",
+            "mode": "manual",
+            "target_duration_ms": 47000,
+            "clips": [
+              {
+                "asset_id": "yt_t1S6z1jSqHY_4_11_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_t1S6z1jSqHY_25_37_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_t1S6z1jSqHY_54_68_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_t1S6z1jSqHY_88_102_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-009",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_MERSAkzrB8Y_4_16_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_16_24_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_39_53_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_55_66_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-010",
+            "mode": "manual",
+            "target_duration_ms": 43000,
+            "clips": [
+              {
+                "asset_id": "yt_b5CIaevlmsg_13_22_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_b5CIaevlmsg_20_27_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_b5CIaevlmsg_39_53_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_b5CIaevlmsg_74_87_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-011",
+            "mode": "manual",
+            "target_duration_ms": 13000,
+            "clips": [
+              {
+                "asset_id": "yt_b5CIaevlmsg_89_102_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-012",
+            "mode": "manual",
+            "target_duration_ms": 50000,
+            "clips": [
+              {
+                "asset_id": "yt_3trnXjZqqLQ_17_30_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_32_44_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_52_66_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_68_79_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-013",
+            "mode": "manual",
+            "target_duration_ms": 25000,
+            "clips": [
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_27_41_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_43_54_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-014",
+            "mode": "manual",
+            "target_duration_ms": 54000,
+            "clips": [
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_16_30_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_34_47_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_49_63_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_66_79_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-015",
+            "mode": "manual",
+            "target_duration_ms": 46000,
+            "clips": [
+              {
+                "asset_id": "yt_5quWTY--32o_2_14_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_59_72_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_92_104_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_123_132_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-016",
+            "mode": "manual",
+            "target_duration_ms": 11000,
+            "clips": [
+              {
+                "asset_id": "yt_5quWTY--32o_132_143_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-017",
+            "mode": "manual",
+            "target_duration_ms": 54000,
+            "clips": [
+              {
+                "asset_id": "yt_LIi3P-8ocSI_10_24_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_58_71_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_149_162_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_174_188_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-018",
+            "mode": "manual",
+            "target_duration_ms": 14000,
+            "clips": [
+              {
+                "asset_id": "yt_LIi3P-8ocSI_230_244_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-019",
+            "mode": "manual",
+            "target_duration_ms": 56000,
+            "clips": [
+              {
+                "asset_id": "yt_LgpL082E5k8_46_60_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_LgpL082E5k8_81_95_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_LgpL082E5k8_134_148_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_LgpL082E5k8_177_191_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-020",
+            "mode": "manual",
+            "target_duration_ms": 21000,
+            "clips": [
+              {
+                "asset_id": "yt_LgpL082E5k8_191_198_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_LgpL082E5k8_209_223_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-021",
+            "mode": "manual",
+            "target_duration_ms": 56000,
+            "clips": [
+              {
+                "asset_id": "yt_fsKH2nZwHMo_12_26_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_fsKH2nZwHMo_47_61_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_fsKH2nZwHMo_71_85_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_fsKH2nZwHMo_91_105_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-022",
+            "mode": "manual",
+            "target_duration_ms": 30000,
+            "clips": [
+              {
+                "asset_id": "yt_zCVMjmFU3RA_2_9_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zCVMjmFU3RA_21_33_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_zCVMjmFU3RA_34_45_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-023",
+            "mode": "manual",
+            "target_duration_ms": 54000,
+            "clips": [
+              {
+                "asset_id": "yt_jGdDQNw8vD4_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_jGdDQNw8vD4_18_32_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_jGdDQNw8vD4_46_59_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_jGdDQNw8vD4_63_76_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-024",
+            "mode": "manual",
+            "target_duration_ms": 36000,
+            "clips": [
+              {
+                "asset_id": "yt_m2mrrwdnuaY_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_m2mrrwdnuaY_18_26_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_m2mrrwdnuaY_29_43_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-025",
+            "mode": "manual",
+            "target_duration_ms": 51000,
+            "clips": [
+              {
+                "asset_id": "yt_DZzTnQPDfQo_65_79_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_228_240_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_273_284_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_295_309_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-026",
+            "mode": "manual",
+            "target_duration_ms": 54000,
+            "clips": [
+              {
+                "asset_id": "yt_DZzTnQPDfQo_456_469_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_611_625_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_953_966_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_1032_1046_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-027",
+            "mode": "manual",
+            "target_duration_ms": 27000,
+            "clips": [
+              {
+                "asset_id": "yt_DZzTnQPDfQo_1289_1303_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_1449_1462_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-028",
+            "mode": "manual",
+            "target_duration_ms": 54000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_21_33_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_117_131_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_254_268_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-029",
+            "mode": "manual",
+            "target_duration_ms": 49000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_306_320_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_403_417_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_451_458_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_512_526_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-030",
+            "mode": "manual",
+            "target_duration_ms": 53000,
+            "clips": [
+              {
+                "asset_id": "yt_Xx11ZancfiU_19_32_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_51_63_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_184_198_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_248_262_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-031",
+            "mode": "manual",
+            "target_duration_ms": 53000,
+            "clips": [
+              {
+                "asset_id": "yt_Xx11ZancfiU_475_488_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_527_541_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_676_689_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_755_768_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-032",
+            "mode": "manual",
+            "target_duration_ms": 14000,
+            "clips": [
+              {
+                "asset_id": "yt_Xx11ZancfiU_881_895_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-033",
+            "mode": "manual",
+            "target_duration_ms": 55000,
+            "clips": [
+              {
+                "asset_id": "yt_kfg77u-yY_I_5_18_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_128_142_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_171_185_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_251_265_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-034",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_kfg77u-yY_I_293_303_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_303_314_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_332_345_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_356_367_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-035",
+            "mode": "manual",
+            "target_duration_ms": 14000,
+            "clips": [
+              {
+                "asset_id": "yt_kfg77u-yY_I_401_415_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-036",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_noBJODuQBho_3_13_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_13_27_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_31_45_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_49_56_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-037",
+            "mode": "manual",
+            "target_duration_ms": 37000,
+            "clips": [
+              {
+                "asset_id": "yt_noBJODuQBho_88_101_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_101_106_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_106_119_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_119_125_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-038",
+            "mode": "manual",
+            "target_duration_ms": 12000,
+            "clips": [
+              {
+                "asset_id": "yt_noBJODuQBho_125_137_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1"
+    }
+  ],
+  "allow_script_overlap": false
+}

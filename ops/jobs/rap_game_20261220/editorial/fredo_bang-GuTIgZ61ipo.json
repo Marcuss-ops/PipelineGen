@@ -1,0 +1,128 @@
+{
+ "group": "fredo_bang",
+ "video_url": "https://www.youtube.com/watch?v=GuTIgZ61ipo",
+ "title": "Fredo Bang: Boosie Told Concert Promotor to Take Me Off a Show or He Won't Perform (Part 1)",
+ "channel": "djvlad",
+ "celebrity": "Fredo Bang",
+ "editorial_topics": [
+  "VladTV part 1 Boosie pulled from show"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "The Game",
+  "Boosie",
+  "Fredo Bang",
+  "Lil Wayne",
+  "Vlad",
+  "J. Cole"
+ ],
+ "folder_id": "1vH3zt3V5cUBF6ezIdhz_AulDbbUtfRaD",
+ "folder_path": "Clips/Rap/Fredo Bang",
+ "subfolder_name": "20261220-clips-GuTIgZ61ipo",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:21",
+   "topic": "Fredo Bang, welcome back to Vlad TV",
+   "vector_description": "lot vlad time passed well let's fredo bang welcome back yes drama fredo bang VladTV part 1 Boosie pulled from show",
+   "summary": "Well, let's go. Fredo Bang, welcome back to Vlad TV…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:35",
+   "end": "01:49",
+   "topic": "When the poster came out, because we signed a contract, he told him that if I",
+   "vector_description": "told promoter basically list booked already paid poster came signed contract Fredo Bang VladTV part 1 Boosie pulled from show",
+   "summary": "And uh he basically told the promoter that if I was on the list because the promoter booked us both, but they already paid him. And when the poster came out, because we signed a contract, he told him that if I",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:48",
+   "end": "03:02",
+   "topic": "He was drunk at the game",
+   "vector_description": "drunk game busi didn't remember talking coming where busy stated verzuz lil the game lil wayne Fredo Bang VladTV part 1 Boosie pulled from show",
+   "summary": "he was drunk at the game. He said Busi said he didn't remember what we were talking about, so you know…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "03:47",
+   "end": "04:01",
+   "topic": "Or acknowledge the real truth in life",
+   "vector_description": "anything wayne verzuz can't gates acknowledge real truth life understand something beat Fredo Bang VladTV part 1 Boosie pulled from show",
+   "summary": "or acknowledge the real truth in life. Do you understand what I mean?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "04:22",
+   "end": "04:34",
+   "topic": "I am not a Marcher",
+   "vector_description": "wayne marcher lil you'd put against cole someone didn't record lil wayne j. cole Fredo Bang VladTV part 1 Boosie pulled from show",
+   "summary": ". I am not a Marcher…",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "05:31",
+   "end": "05:45",
+   "topic": "Another interview",
+   "vector_description": "era cds much another interview i'll n't recorded blank discs busy bigger fredo bang VladTV part 1 Boosie pulled from show",
+   "summary": "another interview. I'll say it again…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:51",
+   "end": "01:01",
+   "topic": "Family connection",
+   "vector_description": "family connection common phenomenon region understand small interviewed boosie mentioned name usually Fredo Bang VladTV part 1 Boosie pulled from show hook",
+   "summary": "family connection. But this is a common phenomenon in our region…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "02:15",
+   "end": "02:25",
+   "topic": "In an interview with him",
+   "vector_description": "care interview eventually confessed ahem yes boosie you're bill show he's getting Fredo Bang VladTV part 1 Boosie pulled from show hook",
+   "summary": "In an interview with him. He eventually confessed, but you know…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:59",
+   "end": "01:06",
+   "topic": "When I interviewed Boosie, when I mentioned your name, he usually said, \"I don't want",
+   "vector_description": "interviewed boosie mentioned name usually don't talk baton rouge moved another topic Fredo Bang VladTV part 1 Boosie pulled from show micro",
+   "summary": "Got it. And when I interviewed Boosie, when I mentioned your name, he usually said, \"I don't want to talk about Baton Rouge stuff.\" And we just moved on to another topic.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "03:00",
+   "end": "03:07",
+   "topic": "Busy stated that he could do “Verzuz” with Lil Wayne",
+   "vector_description": "lil wayne busey busy stated verzuz heard he's wins won't compete lil wayne Fredo Bang VladTV part 1 Boosie pulled from show micro",
+   "summary": "Busy stated that he could do “Verzuz” with Lil Wayne. And I think when Lil Wayne heard that, he's like, \"Yeah, man, Busey wins.\" \"I won't compete with Busey.\" He, he",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "04:32",
+   "end": "04:39",
+   "topic": "Cole or someone like that?",
+   "vector_description": "cole someone wayne didn't record platinum albums time among hip hop artists j. cole Fredo Bang VladTV part 1 Boosie pulled from show micro",
+   "summary": "dude like J. Cole or someone like that? Bro, Wayne had, didn't he have the record for the most platinum albums of his time among hip-hop artists?",
+   "speakers": []
+  }
+ ]
+}

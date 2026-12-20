@@ -1,0 +1,51 @@
+{
+ "rap": {
+  "query": "Gervonta Tank Davis",
+  "sort": "date",
+  "lang": "it",
+  "celebrity": "Gervonta Tank Davis",
+  "channel": "Fight Hub TV",
+  "channels": [
+   "Fight Hub TV",
+   "FightHype",
+   "ALL URBAN CENTRAL",
+   "Poetik Flakko",
+   "Armon Wiggins",
+   "Fannon International Boxing Channel"
+  ],
+  "folder_id": "",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=RDShSZDGM2o",
+   "https://www.youtube.com/watch?v=QPMLQ-afVEo",
+   "https://www.youtube.com/watch?v=EepRnWe88qY",
+   "https://www.youtube.com/watch?v=Oyr_LyhBqEg",
+   "https://www.youtube.com/watch?v=5FWnpZnxy0U",
+   "https://www.youtube.com/watch?v=IsmQ57H3Fts"
+  ],
+  "titles": [
+   "Gervonta Davis REACTS to Haney DESTROYING Liam Paro!",
+   "Gervonta Davis REACTS to Devin Haney DROPPING & DOMINATING Liam Paro",
+   "Gervonta Davis RESPONDS To Yaya Mayweather Saying They Dated When She Was 15",
+   "The Tank Davis PDF Allegations Are Horrifying",
+   "Gervonta Davis Trashes Nicki Minaj After Getting Exposed for liking Yaya Mayweather When she was 15",
+   "UPDATE! KEYSHAWN DAVIS REJECTS GERVONTA DAVIS FIGHT TALKS!  SAYS “I’M GOING TO 147!”"
+  ],
+  "durations": [
+   106,
+   175,
+   490,
+   950,
+   702,
+   489
+  ],
+  "upload_dates": [
+   "20261220",
+   "20261220",
+   "20261218",
+   "20261217",
+   "20261217",
+   "20261216"
+  ]
+ }
+}

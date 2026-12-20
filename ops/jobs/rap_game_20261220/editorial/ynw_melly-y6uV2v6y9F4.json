@@ -1,0 +1,168 @@
+{
+ "group": "ynw_melly",
+ "video_url": "https://www.youtube.com/watch?v=y6uV2v6y9F4",
+ "title": "YNW Melly Gets HUGE WIN After Lead Detective Gets GRILLED!",
+ "channel": "CUFBOYS",
+ "celebrity": "YNW Melly",
+ "editorial_topics": [
+  "huge win lead detective grilled"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "YNW Melly"
+ ],
+ "folder_id": "1H_7jp5Ecke_tuhzE470s5z46kooI-ovR",
+ "folder_path": "Clips/Rap/YNW Melly",
+ "subfolder_name": "20261220-clips-y6uV2v6y9F4",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:01",
+   "end": "00:15",
+   "topic": "He conducted the entire initial investigation that led to Mellie's arrest",
+   "vector_description": "defense attorneys chief detective moretti testifying hearing subpoenaed appear court conducted entire YNW Melly huge win lead detective grilled",
+   "summary": "So, Chief Detective Moretti is testifying at this hearing after defense attorneys subpoenaed him to appear in court. He conducted the entire initial investigation that led to Mellie's arrest…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "05:31",
+   "end": "05:45",
+   "topic": "Requested in these warrants already been seized correct?",
+   "vector_description": "requested warrants already seized correct knew judge murphy found didn't even good YNW Melly huge win lead detective grilled",
+   "summary": "requested in these warrants already been seized correct? You knew that Judge Murphy found that you didn't even have a good faith basis for obtaining most of this data…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "07:25",
+   "end": "07:39",
+   "topic": "When you were making this statement, you knew that there was a trial in this case",
+   "vector_description": "knew good faith madness making statement trial case yes many witnesses referred YNW Melly huge win lead detective grilled",
+   "summary": "good faith. This is madness…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "14:19",
+   "end": "14:33",
+   "topic": "You didn't actually have any evidence that there was a gang conflict between Mr",
+   "vector_description": "gang evidence expert didn't conflict dammons victims case came provided yes detective YNW Melly huge win lead detective grilled",
+   "summary": "But you didn't actually have any evidence that there was a gang conflict between Mr. Dammons and the victims in this case, did you ?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "16:04",
+   "end": "16:18",
+   "topic": "This isn't some random",
+   "vector_description": "background reason understand you're saying warrants time specific descriptive chose dates wanted YNW Melly huge win lead detective grilled",
+   "summary": "The reason is that...I understand what you're saying, but the warrants at that time were more specific, more descriptive . And, you know, we chose these dates because we wanted to get the background, these are murders in the family, so you need the background…",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "21:14",
+   "end": "21:28",
+   "topic": "That Dontavious Withers did not testify at trial",
+   "vector_description": "that's asking didn't mention dontavious withers testify trial someone summoned court found YNW Melly huge win lead detective grilled",
+   "summary": "that Dontavious Withers did not testify at trial. Also someone who could not be summoned to court or found…",
+   "speakers": []
+  },
+  {
+   "clip_id": 7,
+   "start": "23:30",
+   "end": "23:44",
+   "topic": "You didn't inform the judge that they didn't testify at the trial that had already",
+   "vector_description": "didn't inform judge testimonies testify trial already taken place evidence besides please YNW Melly huge win lead detective grilled",
+   "summary": ". But you didn't inform the judge that they didn't testify at the trial that had already taken place…",
+   "speakers": []
+  },
+  {
+   "clip_id": 8,
+   "start": "27:37",
+   "end": "27:51",
+   "topic": "Inform the judge of this",
+   "vector_description": "inform judge don't many questions thank cross examination continuing numerous witnesses told YNW Melly huge win lead detective grilled",
+   "summary": "inform the judge of this. I don't...you know…",
+   "speakers": []
+  },
+  {
+   "clip_id": 9,
+   "start": "29:50",
+   "end": "30:04",
+   "topic": "It was claimed that this was joint property",
+   "vector_description": "claimed aware learn first trial alleged phone belong dammons joint property experience YNW Melly huge win lead detective grilled",
+   "summary": "Right. Right…",
+   "speakers": []
+  },
+  {
+   "clip_id": 10,
+   "start": "35:18",
+   "end": "35:32",
+   "topic": "Supporting evidence to substantiate what I wrote in that statement",
+   "vector_description": "supporting evidence substantiate wrote statement good provide judge signed warrant will stick YNW Melly huge win lead detective grilled",
+   "summary": "supporting evidence to substantiate what I wrote in that statement. Good…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "21:01",
+   "end": "21:14",
+   "topic": "You don't actually say anything about there being a trial, right?",
+   "vector_description": "trial end witness don't anything statement mentioned mistrial declared will check never YNW Melly huge win lead detective grilled hook",
+   "summary": "witness at trial? No…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "01:57",
+   "end": "02:07",
+   "topic": "She wanted to start with that, Mrs",
+   "vector_description": "remember understand witness wanted start mrs buckley warrants didn't tell magistrate judge YNW Melly huge win lead detective grilled hook",
+   "summary": "I understand. He is a witness…",
+   "speakers": []
+  },
+  {
+   "hook_id": 3,
+   "start": "23:44",
+   "end": "23:58",
+   "topic": "Of these witnesses appeared in court, did you ?",
+   "vector_description": "witnesses appeared court used testimony people didn't even show trial disappeared regarding YNW Melly huge win lead detective grilled hook",
+   "summary": "of these witnesses appeared in court, did you ? No…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "23:23",
+   "end": "23:30",
+   "topic": "The evidence we used was sworn testimony",
+   "vector_description": "testimony evidence used sworn fact testify trial invalidate didn't inform judge YNW Melly huge win lead detective grilled micro",
+   "summary": "The evidence we used was sworn testimony. The fact that they did not testify at trial does not invalidate that testimony . . But you didn't inform the judge that",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "04:44",
+   "end": "04:51",
+   "topic": "Remember, his affidavits were very broad, even the appeals court said that was the case",
+   "vector_description": "case remember affidavits broad even appeals court new warrants YNW Melly huge win lead detective grilled micro",
+   "summary": "Right. Remember, his affidavits were very broad, even the appeals court said that was the case. case. And when you got the new warrants, you not",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "05:44",
+   "end": "05:51",
+   "topic": "We are not before a jury",
+   "vector_description": "jury will give witness leeway continue sir answer read judge murphy's order YNW Melly huge win lead detective grilled micro",
+   "summary": "We are not before a jury. I will give the witness some leeway. I think you should continue sir. You can answer. Did you read Judge Murphy's order?",
+   "speakers": []
+  }
+ ]
+}

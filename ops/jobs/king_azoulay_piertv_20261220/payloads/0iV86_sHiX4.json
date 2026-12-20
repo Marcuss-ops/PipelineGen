@@ -1,0 +1,433 @@
+{
+  "url": "https://www.youtube.com/watch?v=0iV86_sHiX4",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "02:47",
+      "end": "04:15",
+      "name": "La live col ragazzino: la chat nomina Jon Bravo e Azoulay vede un fantasma",
+      "category": "news_clip",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Azoulay va in live con un ragazzino innocente: basta che la chat nomini Jon Bravo, l'opponente di Marcon, e lui si altera visibilmente, accusando Bravo di voler fornire munizioni al suo avversario.",
+      "topics": [
+        "Azoulay va in live con un ragazzino innocente: basta che la chat nomini Jon Bravo, l'opponente di Marcon, e lui si altera visibilmente, accusando Bravo di voler fornire munizioni al suo avversario."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Azoulay va in live con un ragazzino innocente: basta che la chat nomini Jon Bravo, l'opponente di Marcon, e lui si altera visibilmente, accusando Bravo di voler fornire munizioni al suo avversario.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "live ragazzino chat impazzisce nomina Jon Bravo fantasma avversario Mark ammo ossessione",
+          "summary": "Azoulay va in live con un ragazzino innocente: basta che la chat nomini Jon Bravo, l'opponente di Marcon, e lui si altera visibilmente, accusando Bravo di voler fornire munizioni al suo avversario.",
+          "description": "Azoulay va in live con un ragazzino innocente: basta che la chat nomini Jon Bravo, l'opponente di Marcon, e lui si altera visibilmente, accusando Bravo di voler fornire munizioni al suo avversario."
+        }
+      ]
+    },
+    {
+      "start": "05:52",
+      "end": "07:04",
+      "name": "Il monologo dell'ascensione: odiato che un ebreo israeliano sia così potente",
+      "category": "news_clip",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Nella live Azoulay sostiene che Jon Bravo lo insulti perché non sopporta che un ebreo israeliano sia potente: qualunque cosa faccia, lui continua a salire, fino al monologo in cui si proclama un dio.",
+      "topics": [
+        "Nella live Azoulay sostiene che Jon Bravo lo insulti perché non sopporta che un ebreo israeliano sia potente: qualunque cosa faccia, lui continua a salire, fino al monologo in cui si proclama un dio."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Nella live Azoulay sostiene che Jon Bravo lo insulti perché non sopporta che un ebreo israeliano sia potente: qualunque cosa faccia, lui continua a salire, fino al monologo in cui si proclama un dio.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "monologo ascensione ebreo israeliano potente sharmuta continuo a salire dio fantasia",
+          "summary": "Nella live Azoulay sostiene che Jon Bravo lo insulti perché non sopporta che un ebreo israeliano sia potente: qualunque cosa faccia, lui continua a salire, fino al monologo in cui si proclama un dio.",
+          "description": "Nella live Azoulay sostiene che Jon Bravo lo insulti perché non sopporta che un ebreo israeliano sia potente: qualunque cosa faccia, lui continua a salire, fino al monologo in cui si proclama un dio."
+        }
+      ]
+    },
+    {
+      "start": "08:58",
+      "end": "12:58",
+      "name": "La bugia della casa bruciata a Calabasas smontata articolo per articolo",
+      "category": "news_clip",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo dimostra con annunci e articoli che la casa bruciata negli incendi di Calabasas del 2019 apparteneva a un noto artista skater: Azoulay si è solo fatto fotografare al demolimento col trattore, e la villa vale 2-2,4 milioni, non i 12 milioni vantati.",
+      "topics": [
+        "Jon Bravo dimostra con annunci e articoli che la casa bruciata negli incendi di Calabasas del 2019 apparteneva a un noto artista skater: Azoulay si è solo fatto fotografare al demolimento col trattore, e la villa vale 2-2,4 milioni, non i 12 milioni vantati."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo dimostra con annunci e articoli che la casa bruciata negli incendi di Calabasas del 2019 apparteneva a un noto artista skater: Azoulay si è solo fatto fotografare al demolimento col trattore, e la villa vale 2-2,4 milioni, non i 12 milioni vantati.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "bugia casa bruciata Calabasas 2019 incendi skater artist demolizione trattore valore 2 milioni 12 milioni 80 case",
+          "summary": "Jon Bravo dimostra con annunci e articoli che la casa bruciata negli incendi di Calabasas del 2019 apparteneva a un noto artista skater: Azoulay si è solo fatto fotografare al demolimento col trattore, e la villa vale 2-2,4 milioni, non i 12 milioni vantati.",
+          "description": "Jon Bravo dimostra con annunci e articoli che la casa bruciata negli incendi di Calabasas del 2019 apparteneva a un noto artista skater: Azoulay si è solo fatto fotografare al demolimento col trattore, e la villa vale 2-2,4 milioni, non i 12 milioni vantati."
+        }
+      ]
+    },
+    {
+      "start": "12:59",
+      "end": "14:19",
+      "name": "Chi è davvero ossessionato: 10 video in un anno e mezzo, quasi tutti demonetizzati",
+      "category": "news_clip",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo ribalta l'accusa di ossessione: in un anno e mezzo ha pubblicato 10 video su Azoulay, per lo più demonetizzati e tra i peggiori della sua pagina; è Azoulay che, al solo nominare Bravo, esplode per 30 minuti in diretta.",
+      "topics": [
+        "Jon Bravo ribalta l'accusa di ossessione: in un anno e mezzo ha pubblicato 10 video su Azoulay, per lo più demonetizzati e tra i peggiori della sua pagina; è Azoulay che, al solo nominare Bravo, esplode per 30 minuti in diretta."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo ribalta l'accusa di ossessione: in un anno e mezzo ha pubblicato 10 video su Azoulay, per lo più demonetizzati e tra i peggiori della sua pagina; è Azoulay che, al solo nominare Bravo, esplode per 30 minuti in diretta.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "ossessione inversione 10 video anno e mezzo demonetizzati visualizzazioni peggiori non dorme la notte prospera",
+          "summary": "Jon Bravo ribalta l'accusa di ossessione: in un anno e mezzo ha pubblicato 10 video su Azoulay, per lo più demonetizzati e tra i peggiori della sua pagina; è Azoulay che, al solo nominare Bravo, esplode per 30 minuti in diretta.",
+          "description": "Jon Bravo ribalta l'accusa di ossessione: in un anno e mezzo ha pubblicato 10 video su Azoulay, per lo più demonetizzati e tra i peggiori della sua pagina; è Azoulay che, al solo nominare Bravo, esplode per 30 minuti in diretta."
+        }
+      ]
+    },
+    {
+      "start": "06:32",
+      "end": "06:47",
+      "name": "Hook: Qualsiasi hit piece su di me mi rende solo più p",
+      "category": "news_hook",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Qualsiasi hit piece su di me mi rende solo più potente: mi fa sentire come un dio.",
+      "topics": [
+        "Qualsiasi hit piece su di me mi rende solo più potente: mi fa sentire come un dio."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Qualsiasi hit piece su di me mi rende solo più potente: mi fa sentire come un dio.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Qualsiasi hit piece su di me mi rende solo più p",
+          "summary": "Qualsiasi hit piece su di me mi rende solo più potente: mi fa sentire come un dio.",
+          "description": "Qualsiasi hit piece su di me mi rende solo più potente: mi fa sentire come un dio."
+        }
+      ]
+    },
+    {
+      "start": "08:37",
+      "end": "08:52",
+      "name": "Hook: Un uomo senza soldi è un uomo senza voce: quando",
+      "category": "news_hook",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Un uomo senza soldi è un uomo senza voce: quando la mia casa è bruciata l'ho ricostruita. Cash.",
+      "topics": [
+        "Un uomo senza soldi è un uomo senza voce: quando la mia casa è bruciata l'ho ricostruita. Cash."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Un uomo senza soldi è un uomo senza voce: quando la mia casa è bruciata l'ho ricostruita. Cash.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Un uomo senza soldi è un uomo senza voce: quando",
+          "summary": "Un uomo senza soldi è un uomo senza voce: quando la mia casa è bruciata l'ho ricostruita. Cash.",
+          "description": "Un uomo senza soldi è un uomo senza voce: quando la mia casa è bruciata l'ho ricostruita. Cash."
+        }
+      ]
+    },
+    {
+      "start": "12:43",
+      "end": "12:58",
+      "name": "Hook: Valgo oltre 100 milioni di dollari, ho 80 case e",
+      "category": "news_hook",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Valgo oltre 100 milioni di dollari, ho 80 case e una villa da 12 milioni: che diavolo stai dicendo?",
+      "topics": [
+        "Valgo oltre 100 milioni di dollari, ho 80 case e una villa da 12 milioni: che diavolo stai dicendo?"
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Valgo oltre 100 milioni di dollari, ho 80 case e una villa da 12 milioni: che diavolo stai dicendo?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Valgo oltre 100 milioni di dollari, ho 80 case e",
+          "summary": "Valgo oltre 100 milioni di dollari, ho 80 case e una villa da 12 milioni: che diavolo stai dicendo?",
+          "description": "Valgo oltre 100 milioni di dollari, ho 80 case e una villa da 12 milioni: che diavolo stai dicendo?"
+        }
+      ]
+    },
+    {
+      "start": "13:58",
+      "end": "14:13",
+      "name": "Hook: John Bravo non dorme la notte perché King Azoula",
+      "category": "news_hook",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "John Bravo non dorme la notte perché King Azoulay sta prosperando.",
+      "topics": [
+        "John Bravo non dorme la notte perché King Azoulay sta prosperando."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "John Bravo non dorme la notte perché King Azoulay sta prosperando.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: John Bravo non dorme la notte perché King Azoula",
+          "summary": "John Bravo non dorme la notte perché King Azoulay sta prosperando.",
+          "description": "John Bravo non dorme la notte perché King Azoulay sta prosperando."
+        }
+      ]
+    },
+    {
+      "start": "06:47",
+      "end": "07:02",
+      "name": "Micro: Sono il dio di Zulai, un dio fra questi umani: loro sono nul",
+      "category": "news_micro",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Sono il dio di Zulai, un dio fra questi umani: loro sono nullità, spazio sprecato.",
+      "topics": [
+        "Sono il dio di Zulai, un dio fra questi umani: loro sono nullità, spazio sprecato."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Sono il dio di Zulai, un dio fra questi umani: loro sono nullità, spazio sprecato.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Sono il dio di Zulai, un dio fra questi umani: loro sono nul",
+          "summary": "Sono il dio di Zulai, un dio fra questi umani: loro sono nullità, spazio sprecato.",
+          "description": "Sono il dio di Zulai, un dio fra questi umani: loro sono nullità, spazio sprecato."
+        }
+      ]
+    },
+    {
+      "start": "14:21",
+      "end": "14:36",
+      "name": "Micro: Gesù migliore di me? No. Non bevo, non fumo, non faccio male",
+      "category": "news_micro",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Gesù migliore di me? No. Non bevo, non fumo, non faccio male a nessuno: siamo uguali.",
+      "topics": [
+        "Gesù migliore di me? No. Non bevo, non fumo, non faccio male a nessuno: siamo uguali."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Gesù migliore di me? No. Non bevo, non fumo, non faccio male a nessuno: siamo uguali.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Gesù migliore di me? No. Non bevo, non fumo, non faccio male",
+          "summary": "Gesù migliore di me? No. Non bevo, non fumo, non faccio male a nessuno: siamo uguali.",
+          "description": "Gesù migliore di me? No. Non bevo, non fumo, non faccio male a nessuno: siamo uguali."
+        }
+      ]
+    },
+    {
+      "start": "01:58",
+      "end": "02:10",
+      "name": "Micro: Questo tizio, io sono la sua vita: lo nutro io, nutro i suoi",
+      "category": "news_micro",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Questo tizio, io sono la sua vita: lo nutro io, nutro i suoi figli futuri. È il più grande perdente del mondo.",
+      "topics": [
+        "Questo tizio, io sono la sua vita: lo nutro io, nutro i suoi figli futuri. È il più grande perdente del mondo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Questo tizio, io sono la sua vita: lo nutro io, nutro i suoi figli futuri. È il più grande perdente del mondo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Questo tizio, io sono la sua vita: lo nutro io, nutro i suoi",
+          "summary": "Questo tizio, io sono la sua vita: lo nutro io, nutro i suoi figli futuri. È il più grande perdente del mondo.",
+          "description": "Questo tizio, io sono la sua vita: lo nutro io, nutro i suoi figli futuri. È il più grande perdente del mondo."
+        }
+      ]
+    },
+    {
+      "start": "04:48",
+      "end": "04:57",
+      "name": "Micro: Ha cambiato nome perché odia il suo vero nome: si chiama Jon",
+      "category": "news_micro",
+      "source_title": "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Ha cambiato nome perché odia il suo vero nome: si chiama Jonathan Brody ma voleva farsi chiamare John Bravo.",
+      "topics": [
+        "Ha cambiato nome perché odia il suo vero nome: si chiama Jonathan Brody ma voleva farsi chiamare John Bravo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Jon Bravo"
+      ],
+      "hook": "Ha cambiato nome perché odia il suo vero nome: si chiama Jonathan Brody ma voleva farsi chiamare John Bravo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Ha cambiato nome perché odia il suo vero nome: si chiama Jon",
+          "summary": "Ha cambiato nome perché odia il suo vero nome: si chiama Jonathan Brody ma voleva farsi chiamare John Bravo.",
+          "description": "Ha cambiato nome perché odia il suo vero nome: si chiama Jonathan Brody ma voleva farsi chiamare John Bravo."
+        }
+      ]
+    }
+  ]
+}

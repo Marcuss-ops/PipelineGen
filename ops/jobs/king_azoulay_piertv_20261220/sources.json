@@ -1,0 +1,54 @@
+{
+  "king_azoulay": {
+    "celebrity": "King Azoulay",
+    "channel": "Jon Bravo Films",
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "path": "Clip/PierTv/King Azoulay",
+    "copyright": false,
+    "expected_language": "en",
+    "urls": [
+      "https://www.youtube.com/watch?v=Eey2rIj_OcA",
+      "https://www.youtube.com/watch?v=0iV86_sHiX4",
+      "https://www.youtube.com/watch?v=qHb2Oeo_g6A",
+      "https://www.youtube.com/watch?v=YbnvhkBfnGE",
+      "https://www.youtube.com/watch?v=pVyHaNQSPPQ",
+      "https://www.youtube.com/watch?v=gsiA5RTUfDc"
+    ],
+    "titles": [
+      "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "King Azoulay ATTACKED ME & NOW It's TIME for REVENGE!",
+      "King Azoulay Gets BRUTALLY DESTROYED at His Own Fight Press Conference",
+      "King Azoulay Got Absolutely HUMILIATED",
+      "“HE'S A F****** B****” NATAN MARCON ON FIGHTING KING AZOULAY",
+      "“I'M GONNA BEAT THE S*** OUTTA YOU” KING AZOULAY ON FIGHTING NATAN MARCON"
+    ],
+    "channels": [
+      "Jon Bravo Films",
+      "Jon Bravo Films",
+      "daddywelz",
+      "JD Delay",
+      "Fred Talks Fighting",
+      "Fred Talks Fighting"
+    ],
+    "durations": [
+      623,
+      886,
+      831,
+      828,
+      361,
+      647
+    ],
+    "appearances": [
+      "King Azoulay",
+      "Natan Marcon",
+      "Jon Bravo"
+    ],
+    "editorial_topics": [
+      "King Azoulay",
+      "Natan Marcon",
+      "Misfits Boxing",
+      "KO",
+      "press conference"
+    ]
+  }
+}

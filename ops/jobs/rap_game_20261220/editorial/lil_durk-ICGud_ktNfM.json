@@ -1,0 +1,87 @@
+{
+ "group": "lil_durk",
+ "video_url": "https://www.youtube.com/watch?v=ICGud_ktNfM",
+ "title": "Lil Durk's Bond: Why Is Sony Music Risking $1 Million? | Attorney Explains",
+ "channel": "Tab the Lawyer",
+ "celebrity": "Lil Durk",
+ "editorial_topics": [
+  "Tab the Lawyer Sony risking $1M bond"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Lil Durk"
+ ],
+ "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+ "folder_path": "Clips/Rap/Lil Durk",
+ "subfolder_name": "20261220-clips-ICGud_ktNfM",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Some of y'all can't even get your cousin to help you post bond",
+   "vector_description": "y'all can't even cousin help post bond lil durk reportedly sony music lil durk Tab the Lawyer Sony risking $1M bond",
+   "summary": "Some of y'all can't even get your cousin to help you post bond. But Lil Durk reportedly has Sony Music willing to provide a financial guarantee of up to $1 million…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:02",
+   "end": "01:16",
+   "topic": "Real, is legally enforceable, and satisfies all requirements",
+   "vector_description": "judge real legally enforceable satisfies requirements words can't walk federal court don't Lil Durk Tab the Lawyer Sony risking $1M bond",
+   "summary": "real, is legally enforceable, and satisfies all requirements. In other words, you can't just walk into a federal court and say, don't worry judge, I got them…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:29",
+   "end": "01:43",
+   "topic": "Why the details of Sony's proposed commitment are so very important",
+   "vector_description": "details sony's proposed commitment important however major record label willing provide financial lil durk Tab the Lawyer Sony risking $1M bond",
+   "summary": "why the details of Sony's proposed commitment are so very important. However, just because a major record label is willing to provide financial support does not automatically mean the judge must release Lil Durk…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:54",
+   "end": "02:08",
+   "topic": "Criminal justice system",
+   "vector_description": "criminal justice system feel wealthy celebrities access major corporations valuable assets financial Lil Durk Tab the Lawyer Sony risking $1M bond",
+   "summary": "criminal justice system. Do you feel wealthy celebrities with access to major corporations, valuable assets, and financial have an advantage over ordinary defendants when seeking pre-trial release?…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:14",
+   "end": "00:26",
+   "topic": "Now, how does that work?",
+   "vector_description": "proposed work i'm tab lawyer let explain part lil durk's release agreement lil durk Tab the Lawyer Sony risking $1M bond hook",
+   "summary": "Now, how does that work? I'm Tab the lawyer, and let me explain…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:43",
+   "end": "01:50",
+   "topic": "Judge must release Lil Durk",
+   "vector_description": "release judge must lil durk court still determine whether overall conditions adequately lil durk Tab the Lawyer Sony risking $1M bond micro",
+   "summary": "judge must release Lil Durk. The court still has to determine whether the overall release conditions adequately address the relevant risk. Now, this raises an interesting question about our",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:19",
+   "end": "01:27",
+   "topic": "Financial commitment could face financial consequences if the bond is forfeited",
+   "vector_description": "financial forfeited commitment face consequences bond instance run that's details sony's proposed Lil Durk Tab the Lawyer Sony risking $1M bond micro",
+   "summary": "financial commitment could face financial consequences if the bond is forfeited. forfeited. For instance, if they run. And that's why the details of Sony's proposed",
+   "speakers": []
+  }
+ ]
+}

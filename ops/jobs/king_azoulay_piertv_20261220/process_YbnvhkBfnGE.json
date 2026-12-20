@@ -1,0 +1,494 @@
+{
+  "url": "https://www.youtube.com/watch?v=YbnvhkBfnGE",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:02",
+      "end": "00:48",
+      "name": "Apertura: lo sputo, le reazioni e il re che si proclama dio",
+      "category": "news_clip",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "JD Delay apre con i momenti chiave: lo sputo di Marcon, la reazione su Instagram di Azoulay contro madre e padre dell'avversario, e il clip in cui si proclama re e a volte dio di Zulai.",
+      "topics": [
+        "JD Delay apre con i momenti chiave: lo sputo di Marcon, la reazione su Instagram di Azoulay contro madre e padre dell'avversario, e il clip in cui si proclama re e a volte dio di Zulai."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "JD Delay apre con i momenti chiave: lo sputo di Marcon, la reazione su Instagram di Azoulay contro madre e padre dell'avversario, e il clip in cui si proclama re e a volte dio di Zulai.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "apertura sputo reazione madre padre bad person jail dio di Zulai re",
+          "summary": "JD Delay apre con i momenti chiave: lo sputo di Marcon, la reazione su Instagram di Azoulay contro madre e padre dell'avversario, e il clip in cui si proclama re e a volte dio di Zulai.",
+          "description": "JD Delay apre con i momenti chiave: lo sputo di Marcon, la reazione su Instagram di Azoulay contro madre e padre dell'avversario, e il clip in cui si proclama re e a volte dio di Zulai."
+        }
+      ]
+    },
+    {
+      "start": "02:53",
+      "end": "03:45",
+      "name": "Chi e King Azuli: le accuse sulla ragazza 15enne e la prima umiliazione con Gypsy Crusader",
+      "category": "news_clip",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "JD Delay ricostruisce il passato di Azoulay secondo le accuse pubbliche: la vicenda della ragazza di 15 anni con il fratello e il cugino, e la prima sconfitta con Gypsy Crusader che lo perseguì come uno straccio per tutto l'incontro.",
+      "topics": [
+        "JD Delay ricostruisce il passato di Azoulay secondo le accuse pubbliche: la vicenda della ragazza di 15 anni con il fratello e il cugino, e la prima sconfitta con Gypsy Crusader che lo perseguì come uno straccio per tutto l'incontro."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "JD Delay ricostruisce il passato di Azoulay secondo le accuse pubbliche: la vicenda della ragazza di 15 anni con il fratello e il cugino, e la prima sconfitta con Gypsy Crusader che lo perseguì come uno straccio per tutto l'incontro.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "passato accuse ragazza 15 anni fratello cugino Gypsy Crusader primo incontro umiliazione tappeto",
+          "summary": "JD Delay ricostruisce il passato di Azoulay secondo le accuse pubbliche: la vicenda della ragazza di 15 anni con il fratello e il cugino, e la prima sconfitta con Gypsy Crusader che lo perseguì come uno straccio per tutto l'incontro.",
+          "description": "JD Delay ricostruisce il passato di Azoulay secondo le accuse pubbliche: la vicenda della ragazza di 15 anni con il fratello e il cugino, e la prima sconfitta con Gypsy Crusader che lo perseguì come uno straccio per tutto l'incontro."
+        }
+      ]
+    },
+    {
+      "start": "04:08",
+      "end": "05:33",
+      "name": "I documenti sul passato e il divieto di parlarne alla conferenza",
+      "category": "news_clip",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Secondo JD Delay, sul passato di Azoulay esistono documenti che gli avversari portano agli incontri: lo definisce l'Epstein di internet e denuncia che gli organizzatori vietano di leggere in conferenza il fascicolo sulla ragazza 15enne.",
+      "topics": [
+        "Secondo JD Delay, sul passato di Azoulay esistono documenti che gli avversari portano agli incontri: lo definisce l'Epstein di internet e denuncia che gli organizzatori vietano di leggere in conferenza il fascicolo sulla ragazza 15enne."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Secondo JD Delay, sul passato di Azoulay esistono documenti che gli avversari portano agli incontri: lo definisce l'Epstein di internet e denuncia che gli organizzatori vietano di leggere in conferenza il fascicolo sulla ragazza 15enne.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "documenti passato Epstein di internet lettera conferenza stampa divieto record penale 15enne organizzatori",
+          "summary": "Secondo JD Delay, sul passato di Azoulay esistono documenti che gli avversari portano agli incontri: lo definisce l'Epstein di internet e denuncia che gli organizzatori vietano di leggere in conferenza il fascicolo sulla ragazza 15enne.",
+          "description": "Secondo JD Delay, sul passato di Azoulay esistono documenti che gli avversari portano agli incontri: lo definisce l'Epstein di internet e denuncia che gli organizzatori vietano di leggere in conferenza il fascicolo sulla ragazza 15enne."
+        }
+      ]
+    },
+    {
+      "start": "07:47",
+      "end": "08:47",
+      "name": "Rachel: la mamma che lo sostiene, la casa di lei e i mille dollari al mese",
+      "category": "news_clip",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Marcon tocca il punto dolente citando la madre Rachel: sostiene che la madre lo ha sempre appoggiato anche durante i 30 giorni di detenzione, che vive ancora a casa sua e che riceve mille dollari al mese dalla mamma.",
+      "topics": [
+        "Marcon tocca il punto dolente citando la madre Rachel: sostiene che la madre lo ha sempre appoggiato anche durante i 30 giorni di detenzione, che vive ancora a casa sua e che riceve mille dollari al mese dalla mamma."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Marcon tocca il punto dolente citando la madre Rachel: sostiene che la madre lo ha sempre appoggiato anche durante i 30 giorni di detenzione, che vive ancora a casa sua e che riceve mille dollari al mese dalla mamma.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "madre Rachel sostegno casa mille dollari al mese indennita face to face minaccia bacio",
+          "summary": "Marcon tocca il punto dolente citando la madre Rachel: sostiene che la madre lo ha sempre appoggiato anche durante i 30 giorni di detenzione, che vive ancora a casa sua e che riceve mille dollari al mese dalla mamma.",
+          "description": "Marcon tocca il punto dolente citando la madre Rachel: sostiene che la madre lo ha sempre appoggiato anche durante i 30 giorni di detenzione, che vive ancora a casa sua e che riceve mille dollari al mese dalla mamma."
+        }
+      ]
+    },
+    {
+      "start": "09:54",
+      "end": "11:26",
+      "name": "Lo sputo e la vendetta promessa: cattiva persona, vai in prigione, voglio l'MMA",
+      "category": "news_clip",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Dopo lo sputo Marcon gli urla che è una cattiva persona e che deve andare in prigione per tutte le persone che ha ferito; Azoulay su Instagram chiede all'organizzazione un incontro MMA per fargliela pagare, definendolo walking dead.",
+      "topics": [
+        "Dopo lo sputo Marcon gli urla che è una cattiva persona e che deve andare in prigione per tutte le persone che ha ferito; Azoulay su Instagram chiede all'organizzazione un incontro MMA per fargliela pagare, definendolo walking dead."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Dopo lo sputo Marcon gli urla che è una cattiva persona e che deve andare in prigione per tutte le persone che ha ferito; Azoulay su Instagram chiede all'organizzazione un incontro MMA per fargliela pagare, definendolo walking dead.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "sputo faccia promessa cattiva persona prigione vendetta reazione Instagram MMA walking dead organizzazione disdetta",
+          "summary": "Dopo lo sputo Marcon gli urla che è una cattiva persona e che deve andare in prigione per tutte le persone che ha ferito; Azoulay su Instagram chiede all'organizzazione un incontro MMA per fargliela pagare, definendolo walking dead.",
+          "description": "Dopo lo sputo Marcon gli urla che è una cattiva persona e che deve andare in prigione per tutte le persone che ha ferito; Azoulay su Instagram chiede all'organizzazione un incontro MMA per fargliela pagare, definendolo walking dead."
+        }
+      ]
+    },
+    {
+      "start": "09:54",
+      "end": "10:05",
+      "name": "Hook: Aveva promesso di non toccarlo, ma non aveva det",
+      "category": "news_hook",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Aveva promesso di non toccarlo, ma non aveva detto nulla sullo sputare in quella faccia.",
+      "topics": [
+        "Aveva promesso di non toccarlo, ma non aveva detto nulla sullo sputare in quella faccia."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Aveva promesso di non toccarlo, ma non aveva detto nulla sullo sputare in quella faccia.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Aveva promesso di non toccarlo, ma non aveva det",
+          "summary": "Aveva promesso di non toccarlo, ma non aveva detto nulla sullo sputare in quella faccia.",
+          "description": "Aveva promesso di non toccarlo, ma non aveva detto nulla sullo sputare in quella faccia."
+        }
+      ]
+    },
+    {
+      "start": "10:44",
+      "end": "10:59",
+      "name": "Hook: Mi ha sputato in faccia, ha parlato di mia madre",
+      "category": "news_hook",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Mi ha sputato in faccia, ha parlato di mia madre e di mio padre: e il morto che cammina.",
+      "topics": [
+        "Mi ha sputato in faccia, ha parlato di mia madre e di mio padre: e il morto che cammina."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Mi ha sputato in faccia, ha parlato di mia madre e di mio padre: e il morto che cammina.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Mi ha sputato in faccia, ha parlato di mia madre",
+          "summary": "Mi ha sputato in faccia, ha parlato di mia madre e di mio padre: e il morto che cammina.",
+          "description": "Mi ha sputato in faccia, ha parlato di mia madre e di mio padre: e il morto che cammina."
+        }
+      ]
+    },
+    {
+      "start": "13:27",
+      "end": "13:42",
+      "name": "Hook: La tua vittima aveva solo 15 anni e non lascero",
+      "category": "news_hook",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "La tua vittima aveva solo 15 anni e non lascero che internet lo dimentichi.",
+      "topics": [
+        "La tua vittima aveva solo 15 anni e non lascero che internet lo dimentichi."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "La tua vittima aveva solo 15 anni e non lascero che internet lo dimentichi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: La tua vittima aveva solo 15 anni e non lascero",
+          "summary": "La tua vittima aveva solo 15 anni e non lascero che internet lo dimentichi.",
+          "description": "La tua vittima aveva solo 15 anni e non lascero che internet lo dimentichi."
+        }
+      ]
+    },
+    {
+      "start": "11:03",
+      "end": "11:17",
+      "name": "Hook: Ho chiesto all'organizzazione un incontro MMA: m",
+      "category": "news_hook",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Ho chiesto all'organizzazione un incontro MMA: mi deve pagare e paghera.",
+      "topics": [
+        "Ho chiesto all'organizzazione un incontro MMA: mi deve pagare e paghera."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Ho chiesto all'organizzazione un incontro MMA: mi deve pagare e paghera.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Ho chiesto all'organizzazione un incontro MMA: m",
+          "summary": "Ho chiesto all'organizzazione un incontro MMA: mi deve pagare e paghera.",
+          "description": "Ho chiesto all'organizzazione un incontro MMA: mi deve pagare e paghera."
+        }
+      ]
+    },
+    {
+      "start": "00:39",
+      "end": "00:48",
+      "name": "Micro: Sono il dio di Zulai, sono un dio: fra queste persone sono n",
+      "category": "news_micro",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Sono il dio di Zulai, sono un dio: fra queste persone sono nessuno, uno spreco di spazio.",
+      "topics": [
+        "Sono il dio di Zulai, sono un dio: fra queste persone sono nessuno, uno spreco di spazio."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Sono il dio di Zulai, sono un dio: fra queste persone sono nessuno, uno spreco di spazio.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Sono il dio di Zulai, sono un dio: fra queste persone sono n",
+          "summary": "Sono il dio di Zulai, sono un dio: fra queste persone sono nessuno, uno spreco di spazio.",
+          "description": "Sono il dio di Zulai, sono un dio: fra queste persone sono nessuno, uno spreco di spazio."
+        }
+      ]
+    },
+    {
+      "start": "08:03",
+      "end": "08:13",
+      "name": "Micro: Per 30 giorni e stato in prigione, vive ancora a casa della",
+      "category": "news_micro",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Per 30 giorni e stato in prigione, vive ancora a casa della mamma e riceve mille dollari al mese.",
+      "topics": [
+        "Per 30 giorni e stato in prigione, vive ancora a casa della mamma e riceve mille dollari al mese."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Per 30 giorni e stato in prigione, vive ancora a casa della mamma e riceve mille dollari al mese.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Per 30 giorni e stato in prigione, vive ancora a casa della",
+          "summary": "Per 30 giorni e stato in prigione, vive ancora a casa della mamma e riceve mille dollari al mese.",
+          "description": "Per 30 giorni e stato in prigione, vive ancora a casa della mamma e riceve mille dollari al mese."
+        }
+      ]
+    },
+    {
+      "start": "12:37",
+      "end": "12:51",
+      "name": "Micro: Perche queste compagnie proteggono questo uomo impedendo agl",
+      "category": "news_micro",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Perche queste compagnie proteggono questo uomo impedendo agli avversari di parlare di cosa e stato condannato?",
+      "topics": [
+        "Perche queste compagnie proteggono questo uomo impedendo agli avversari di parlare di cosa e stato condannato?"
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Perche queste compagnie proteggono questo uomo impedendo agli avversari di parlare di cosa e stato condannato?",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Perche queste compagnie proteggono questo uomo impedendo agl",
+          "summary": "Perche queste compagnie proteggono questo uomo impedendo agli avversari di parlare di cosa e stato condannato?",
+          "description": "Perche queste compagnie proteggono questo uomo impedendo agli avversari di parlare di cosa e stato condannato?"
+        }
+      ]
+    },
+    {
+      "start": "10:26",
+      "end": "10:38",
+      "name": "Micro: Sei una cattiva persona, vai in prigione: questo per tutte l",
+      "category": "news_micro",
+      "source_title": "King Azoulay Got Absolutely HUMILIATED",
+      "source_channel": "JD Delay",
+      "summary": "Sei una cattiva persona, vai in prigione: questo per tutte le persone che hai ferito.",
+      "topics": [
+        "Sei una cattiva persona, vai in prigione: questo per tutte le persone che hai ferito."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "JD Delay"
+      ],
+      "hook": "Sei una cattiva persona, vai in prigione: questo per tutte le persone che hai ferito.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Sei una cattiva persona, vai in prigione: questo per tutte l",
+          "summary": "Sei una cattiva persona, vai in prigione: questo per tutte le persone che hai ferito.",
+          "description": "Sei una cattiva persona, vai in prigione: questo per tutte le persone che hai ferito."
+        }
+      ]
+    }
+  ]
+}

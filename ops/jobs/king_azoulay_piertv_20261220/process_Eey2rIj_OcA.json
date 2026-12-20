@@ -1,0 +1,494 @@
+{
+  "url": "https://www.youtube.com/watch?v=Eey2rIj_OcA",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:03",
+      "end": "01:00",
+      "name": "Jon Bravo: Azoulay sputato, smascherato e picchiato da Marcon",
+      "category": "news_clip",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo apre con il resoconto dell'incontro: Natan Marcon ha sputato su Azoulay, l'ha smascherato davanti alla famiglia e l'ha ridotto con il naso fracassato nell'angolo del ring.",
+      "topics": [
+        "Jon Bravo apre con il resoconto dell'incontro: Natan Marcon ha sputato su Azoulay, l'ha smascherato davanti alla famiglia e l'ha ridotto con il naso fracassato nell'angolo del ring."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo apre con il resoconto dell'incontro: Natan Marcon ha sputato su Azoulay, l'ha smascherato davanti alla famiglia e l'ha ridotto con il naso fracassato nell'angolo del ring.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Jon Bravo apertura Azoulay sputato smascherato picchiato naso rotto Marcon",
+          "summary": "Jon Bravo apre con il resoconto dell'incontro: Natan Marcon ha sputato su Azoulay, l'ha smascherato davanti alla famiglia e l'ha ridotto con il naso fracassato nell'angolo del ring.",
+          "description": "Jon Bravo apre con il resoconto dell'incontro: Natan Marcon ha sputato su Azoulay, l'ha smascherato davanti alla famiglia e l'ha ridotto con il naso fracassato nell'angolo del ring."
+        }
+      ]
+    },
+    {
+      "start": "02:02",
+      "end": "03:51",
+      "name": "Il match: combo sul naso, falli sporchi e il fratello Dylan sul ring",
+      "category": "news_clip",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Al primo round Azoulay incassa la combo che gli frattura il naso, poi prova le vie sporche: gomitate, dita negli occhi e un timeout illegale; anche il fratello Dylan prova a intervenire senza successo.",
+      "topics": [
+        "Al primo round Azoulay incassa la combo che gli frattura il naso, poi prova le vie sporche: gomitate, dita negli occhi e un timeout illegale; anche il fratello Dylan prova a intervenire senza successo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Al primo round Azoulay incassa la combo che gli frattura il naso, poi prova le vie sporche: gomitate, dita negli occhi e un timeout illegale; anche il fratello Dylan prova a intervenire senza successo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "match combo uno due naso rotto falli sporchi occhiata gomitate timeout fratello Dylan ring",
+          "summary": "Al primo round Azoulay incassa la combo che gli frattura il naso, poi prova le vie sporche: gomitate, dita negli occhi e un timeout illegale; anche il fratello Dylan prova a intervenire senza successo.",
+          "description": "Al primo round Azoulay incassa la combo che gli frattura il naso, poi prova le vie sporche: gomitate, dita negli occhi e un timeout illegale; anche il fratello Dylan prova a intervenire senza successo."
+        }
+      ]
+    },
+    {
+      "start": "03:53",
+      "end": "05:26",
+      "name": "Le ultime 24 ore: regole cambiate ogni ora per paura del record di Marcon",
+      "category": "news_clip",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Prima dell'incontro Azoulay renegotia di continuo: scoperto che Marcon ha 20 combattimenti e non uno, prova a cambiare le regole ogni ora sperando che l'avversario si ritiri; Marcon accetta tutto e persino restituisce parte del pagamento.",
+      "topics": [
+        "Prima dell'incontro Azoulay renegotia di continuo: scoperto che Marcon ha 20 combattimenti e non uno, prova a cambiare le regole ogni ora sperando che l'avversario si ritiri; Marcon accetta tutto e persino restituisce parte del pagamento."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Prima dell'incontro Azoulay renegotia di continuo: scoperto che Marcon ha 20 combattimenti e non uno, prova a cambiare le regole ogni ora sperando che l'avversario si ritiri; Marcon accetta tutto e persino restituisce parte del pagamento.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "ultime 24 ore cambio regole ogni ora contratto record 20 combattimenti paura disdetta organizzazione",
+          "summary": "Prima dell'incontro Azoulay renegotia di continuo: scoperto che Marcon ha 20 combattimenti e non uno, prova a cambiare le regole ogni ora sperando che l'avversario si ritiri; Marcon accetta tutto e persino restituisce parte del pagamento.",
+          "description": "Prima dell'incontro Azoulay renegotia di continuo: scoperto che Marcon ha 20 combattimenti e non uno, prova a cambiare le regole ogni ora sperando che l'avversario si ritiri; Marcon accetta tutto e persino restituisce parte del pagamento."
+        }
+      ]
+    },
+    {
+      "start": "06:36",
+      "end": "07:56",
+      "name": "Dopo il KO: es soci, vittime e donne festeggiano ma temono la sua reazione",
+      "category": "news_clip",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Jon Bravo racconta che dopo il match il suo telefono è esploso: ex soci e vittime di Azoulay festeggiano, ma scrivono tutti la stessa cosa — conoscono quella faccia e temono che ora possa fare qualcosa di estremo.",
+      "topics": [
+        "Jon Bravo racconta che dopo il match il suo telefono è esploso: ex soci e vittime di Azoulay festeggiano, ma scrivono tutti la stessa cosa — conoscono quella faccia e temono che ora possa fare qualcosa di estremo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Jon Bravo racconta che dopo il match il suo telefono è esploso: ex soci e vittime di Azoulay festeggiano, ma scrivono tutti la stessa cosa — conoscono quella faccia e temono che ora possa fare qualcosa di estremo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "dopo KO telefono es soci vittime donne messaggi minacce preoccupazione reazione impazzire",
+          "summary": "Jon Bravo racconta che dopo il match il suo telefono è esploso: ex soci e vittime di Azoulay festeggiano, ma scrivono tutti la stessa cosa — conoscono quella faccia e temono che ora possa fare qualcosa di estremo.",
+          "description": "Jon Bravo racconta che dopo il match il suo telefono è esploso: ex soci e vittime di Azoulay festeggiano, ma scrivono tutti la stessa cosa — conoscono quella faccia e temono che ora possa fare qualcosa di estremo."
+        }
+      ]
+    },
+    {
+      "start": "08:34",
+      "end": "09:38",
+      "name": "Notte in ospedale per il naso rotto: fine della carriera da pugile?",
+      "category": "news_clip",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Secondo le fonti di Jon Bravo, Azoulay ha passato la notte in ospedale per il naso gravemente fratturato: avendo già subìto una rinoplastica, l'infortunio potrebbe chiudere la sua carriera pugilistica.",
+      "topics": [
+        "Secondo le fonti di Jon Bravo, Azoulay ha passato la notte in ospedale per il naso gravemente fratturato: avendo già subìto una rinoplastica, l'infortunio potrebbe chiudere la sua carriera pugilistica."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Secondo le fonti di Jon Bravo, Azoulay ha passato la notte in ospedale per il naso gravemente fratturato: avendo già subìto una rinoplastica, l'infortunio potrebbe chiudere la sua carriera pugilistica.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "ospedale notte naso rotto frattura rinoplastica fine carriera pugile fonti",
+          "summary": "Secondo le fonti di Jon Bravo, Azoulay ha passato la notte in ospedale per il naso gravemente fratturato: avendo già subìto una rinoplastica, l'infortunio potrebbe chiudere la sua carriera pugilistica.",
+          "description": "Secondo le fonti di Jon Bravo, Azoulay ha passato la notte in ospedale per il naso gravemente fratturato: avendo già subìto una rinoplastica, l'infortunio potrebbe chiudere la sua carriera pugilistica."
+        }
+      ]
+    },
+    {
+      "start": "04:27",
+      "end": "04:42",
+      "name": "Hook: Marcon: ha firmato il contratto, poi ha scoperto",
+      "category": "news_hook",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Marcon: ha firmato il contratto, poi ha scoperto che nel mio record non c'è 1 combattimento ma 20, e cambia le regole ogni ora.",
+      "topics": [
+        "Marcon: ha firmato il contratto, poi ha scoperto che nel mio record non c'è 1 combattimento ma 20, e cambia le regole ogni ora."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Marcon: ha firmato il contratto, poi ha scoperto che nel mio record non c'è 1 combattimento ma 20, e cambia le regole ogni ora.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Marcon: ha firmato il contratto, poi ha scoperto",
+          "summary": "Marcon: ha firmato il contratto, poi ha scoperto che nel mio record non c'è 1 combattimento ma 20, e cambia le regole ogni ora.",
+          "description": "Marcon: ha firmato il contratto, poi ha scoperto che nel mio record non c'è 1 combattimento ma 20, e cambia le regole ogni ora."
+        }
+      ]
+    },
+    {
+      "start": "05:58",
+      "end": "06:12",
+      "name": "Hook: Marcon: non mi interessano regole o soldi, è una",
+      "category": "news_hook",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Marcon: non mi interessano regole o soldi, è una persona cattiva che ha ferito tanta gente buona, voglio solo picchiarlo.",
+      "topics": [
+        "Marcon: non mi interessano regole o soldi, è una persona cattiva che ha ferito tanta gente buona, voglio solo picchiarlo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Marcon: non mi interessano regole o soldi, è una persona cattiva che ha ferito tanta gente buona, voglio solo picchiarlo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Marcon: non mi interessano regole o soldi, è una",
+          "summary": "Marcon: non mi interessano regole o soldi, è una persona cattiva che ha ferito tanta gente buona, voglio solo picchiarlo.",
+          "description": "Marcon: non mi interessano regole o soldi, è una persona cattiva che ha ferito tanta gente buona, voglio solo picchiarlo."
+        }
+      ]
+    },
+    {
+      "start": "07:46",
+      "end": "07:56",
+      "name": "Hook: Un'ex socia di Azoulay avverte: quella faccia l'",
+      "category": "news_hook",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Un'ex socia di Azoulay avverte: quella faccia l'ho già vista, ora impazzirà, sono preoccupata.",
+      "topics": [
+        "Un'ex socia di Azoulay avverte: quella faccia l'ho già vista, ora impazzirà, sono preoccupata."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Un'ex socia di Azoulay avverte: quella faccia l'ho già vista, ora impazzirà, sono preoccupata.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Un'ex socia di Azoulay avverte: quella faccia l'",
+          "summary": "Un'ex socia di Azoulay avverte: quella faccia l'ho già vista, ora impazzirà, sono preoccupata.",
+          "description": "Un'ex socia di Azoulay avverte: quella faccia l'ho già vista, ora impazzirà, sono preoccupata."
+        }
+      ]
+    },
+    {
+      "start": "09:57",
+      "end": "10:07",
+      "name": "Hook: Il padre David promette: domani lo picchia, lo m",
+      "category": "news_hook",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Il padre David promette: domani lo picchia, lo manda all'inferno e sarà l'ultima volta che combatte.",
+      "topics": [
+        "Il padre David promette: domani lo picchia, lo manda all'inferno e sarà l'ultima volta che combatte."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Il padre David promette: domani lo picchia, lo manda all'inferno e sarà l'ultima volta che combatte.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Il padre David promette: domani lo picchia, lo m",
+          "summary": "Il padre David promette: domani lo picchia, lo manda all'inferno e sarà l'ultima volta che combatte.",
+          "description": "Il padre David promette: domani lo picchia, lo manda all'inferno e sarà l'ultima volta che combatte."
+        }
+      ]
+    },
+    {
+      "start": "07:57",
+      "end": "08:12",
+      "name": "Micro: Dentro di me ci sono due persone: il Ben gentile e il demone",
+      "category": "news_micro",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Dentro di me ci sono due persone: il Ben gentile e il demone. Quando esce, non mi riconosco più.",
+      "topics": [
+        "Dentro di me ci sono due persone: il Ben gentile e il demone. Quando esce, non mi riconosco più."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Dentro di me ci sono due persone: il Ben gentile e il demone. Quando esce, non mi riconosco più.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Dentro di me ci sono due persone: il Ben gentile e il demone",
+          "summary": "Dentro di me ci sono due persone: il Ben gentile e il demone. Quando esce, non mi riconosco più.",
+          "description": "Dentro di me ci sono due persone: il Ben gentile e il demone. Quando esce, non mi riconosco più."
+        }
+      ]
+    },
+    {
+      "start": "08:40",
+      "end": "08:52",
+      "name": "Micro: Azoulay è stato in ospedale tutta la notte a cercare di sist",
+      "category": "news_micro",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Azoulay è stato in ospedale tutta la notte a cercare di sistemare un naso male rotto.",
+      "topics": [
+        "Azoulay è stato in ospedale tutta la notte a cercare di sistemare un naso male rotto."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Azoulay è stato in ospedale tutta la notte a cercare di sistemare un naso male rotto.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Azoulay è stato in ospedale tutta la notte a cercare di sist",
+          "summary": "Azoulay è stato in ospedale tutta la notte a cercare di sistemare un naso male rotto.",
+          "description": "Azoulay è stato in ospedale tutta la notte a cercare di sistemare un naso male rotto."
+        }
+      ]
+    },
+    {
+      "start": "00:52",
+      "end": "01:00",
+      "name": "Micro: Bendover ha bannato le mie parole, bannato tutto: non posso",
+      "category": "news_micro",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Bendover ha bannato le mie parole, bannato tutto: non posso parlarne, ma ho una sorpresa per Bendover.",
+      "topics": [
+        "Bendover ha bannato le mie parole, bannato tutto: non posso parlarne, ma ho una sorpresa per Bendover."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Bendover ha bannato le mie parole, bannato tutto: non posso parlarne, ma ho una sorpresa per Bendover.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Bendover ha bannato le mie parole, bannato tutto: non posso",
+          "summary": "Bendover ha bannato le mie parole, bannato tutto: non posso parlarne, ma ho una sorpresa per Bendover.",
+          "description": "Bendover ha bannato le mie parole, bannato tutto: non posso parlarne, ma ho una sorpresa per Bendover."
+        }
+      ]
+    },
+    {
+      "start": "01:49",
+      "end": "01:59",
+      "name": "Micro: Lui non è nessuno: torna da Rachel, torna dalla mamma, sei u",
+      "category": "news_micro",
+      "source_title": "King Azoulay RUSHED To HOSPITAL After Getting DESTROYED By Natan Marcon",
+      "source_channel": "Jon Bravo Films",
+      "summary": "Lui non è nessuno: torna da Rachel, torna dalla mamma, sei una persona cattiva.",
+      "topics": [
+        "Lui non è nessuno: torna da Rachel, torna dalla mamma, sei una persona cattiva."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "mentioned_people": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Jon Bravo"
+      ],
+      "hook": "Lui non è nessuno: torna da Rachel, torna dalla mamma, sei una persona cattiva.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Lui non è nessuno: torna da Rachel, torna dalla mamma, sei u",
+          "summary": "Lui non è nessuno: torna da Rachel, torna dalla mamma, sei una persona cattiva.",
+          "description": "Lui non è nessuno: torna da Rachel, torna dalla mamma, sei una persona cattiva."
+        }
+      ]
+    }
+  ]
+}

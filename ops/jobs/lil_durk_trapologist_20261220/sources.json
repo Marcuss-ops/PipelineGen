@@ -1,0 +1,55 @@
+{
+ "lil_durk": {
+  "celebrity": "Lil Durk",
+  "channel": "djvlad",
+  "folder_id": "1dpg3qWbpy7L5ZPGUQTkawOCt-eMj40xL",
+  "path": "Clips/Rap/Lil Durk",
+  "copyright": true,
+  "max_clip": 14,
+  "expected_language": "en",
+  "urls": [
+   "https://www.youtube.com/watch?v=nUsElRY2rYk",
+   "https://www.youtube.com/watch?v=s9t4GPW1CFg",
+   "https://www.youtube.com/watch?v=xZ1e-lF1ttg",
+   "https://www.youtube.com/watch?v=afQKtTm6yGc",
+   "https://www.youtube.com/watch?v=kbEsGCbQGhM"
+  ],
+  "titles": [
+   "The Game on Past Beef with Lil Durk (Part 31)",
+   "Lil Durk Explains How the Tyga Beef Began",
+   "Lil Durk on Beef with Game & Tyga, Nunu Killed After Signing to OTF (Unreleased Full Interview)",
+   "FBG Cash Claims Lil Durk Told Him to take a Photo at King Von's Mural",
+   "FBG Cash on Lil Durk Beef/ Taking A Pic In Front Of King Von's Mural/ NBA YoungBoy & Wooski"
+  ],
+  "channels": [
+   "djvlad",
+   "djvlad",
+   "djvlad",
+   "No Jumper Clips",
+   "Cam Capone News"
+  ],
+  "durations": [
+   160,
+   225,
+   1590,
+   420,
+   258
+  ],
+  "appearances": [
+   "Lil Durk",
+   "The Game",
+   "FBG Cash",
+   "Tyga",
+   "King Von"
+  ],
+  "editorial_topics": [
+   "Lil Durk",
+   "Tyga beef",
+   "The Game",
+   "FBG Cash",
+   "King Von mural",
+   "OTF",
+   "VladTV"
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "group": "yella_beezy",
+ "video_url": "https://www.youtube.com/watch?v=tUZhTkE65v4",
+ "title": "Wack100 on Yella Beezy Getting Life Without Parole for Mo3’s Murder (Part 11)",
+ "channel": "djvlad",
+ "celebrity": "Yella Beezy",
+ "editorial_topics": [
+  "Wack100 on life without parole"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Vlad",
+  "Yella Beezy",
+  "Mo3",
+  "Jose Bodega"
+ ],
+ "folder_id": "1kUJVzULZtQyjLBZ6QbE9w9RtGhqkAyBZ",
+ "folder_path": "Clips/Rap/YellaBezzy",
+ "subfolder_name": "20261220-clips-tUZhTkE65v4",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:18",
+   "topic": "We were both wrong",
+   "vector_description": "acquitted thought well there's yellow beezy found guilty aggravated murder sentenced life Yella Beezy Wack100 on life without parole",
+   "summary": "Well, there's also Yellow Beezy, who was found guilty of aggravated murder and sentenced to life in prison without parole. We were both wrong…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:16",
+   "end": "01:30",
+   "topic": "Let me share some details of this conversation",
+   "vector_description": "let share details conversation first beezy withdraw money usually large deposit deposits Yella Beezy Wack100 on life without parole",
+   "summary": "Okay. Okay…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:56",
+   "end": "03:09",
+   "topic": "Here is the statement from Cash App",
+   "vector_description": "money sent statement cash app vlad yes everyone will come report large Yella Beezy Wack100 on life without parole",
+   "summary": "sent him 2,000. Here is the statement from Cash App…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "04:12",
+   "end": "04:26",
+   "topic": "He had just been shot",
+   "vector_description": "mo3 still alive shot i'm talking open case didn't ask anything murder Yella Beezy Wack100 on life without parole",
+   "summary": "Okay? He had just been shot…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "05:20",
+   "end": "05:34",
+   "topic": "Yella Beezy was shot, the police arrived at the hospital",
+   "vector_description": "didn't yella beezy shot police arrived hospital asked passed give mo3 cooperating yella beezy Wack100 on life without parole",
+   "summary": "Yella Beezy was shot, the police arrived at the hospital. They asked who did it…",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "06:09",
+   "end": "06:23",
+   "topic": "Yellow Beezy has already collaborated",
+   "vector_description": "anything used yellow beezy already collaborated won't everything fall silent recording confirming mo3 Yella Beezy Wack100 on life without parole",
+   "summary": "do anything. Yellow Beezy has already collaborated…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "06:00",
+   "end": "06:10",
+   "topic": "Mo3 would have been arrested, but he would have continued his career",
+   "vector_description": "mo3 exhausted arrested continued career n't touch god police won't anything yellow Yella Beezy Wack100 on life without parole hook",
+   "summary": "exhausted. Mo3 would have been arrested, but he would have continued his career…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "05:49",
+   "end": "06:00",
+   "topic": "That's what I'm talking about",
+   "vector_description": "mo3 that's i'm talking matter stated press charges use against situation exhausted Yella Beezy Wack100 on life without parole hook",
+   "summary": "So that's what I'm talking about. No matter what he said, if he had stated, \" Mo3 did it, I want to press charges .\" And use it against him…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:56",
+   "end": "04:04",
+   "topic": "Vlad's fault?\" Yes",
+   "vector_description": "yes vlad's fault that's time asked question first didn't mo3 done vlad Yella Beezy Wack100 on life without parole micro",
+   "summary": "Vlad's fault?\" Yes. And that's the thing, right? At the time I asked the question, first of all I didn't know that Mo3 had done it. Yes",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "05:15",
+   "end": "05:22",
+   "topic": "He decided to act decisively",
+   "vector_description": "decided act decisively here's interesting point look situation yella beezy shot police yella beezy Wack100 on life without parole micro",
+   "summary": "But he decided to act decisively. But here's the more interesting point, right? If you look at this situation, after Yella Beezy was shot, the police",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "05:40",
+   "end": "05:47",
+   "topic": "They mentioned Mo3 and he confirmed it",
+   "vector_description": "mo3 mentioned confirmed didn't press charges Yella Beezy Wack100 on life without parole micro",
+   "summary": "he say Mo3? He said Mo3. They mentioned Mo3 and he confirmed it. Okay, but he didn't press charges",
+   "speakers": []
+  }
+ ]
+}

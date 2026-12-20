@@ -1,0 +1,51 @@
+{
+ "rap": {
+  "query": "Lil Durk bond",
+  "sort": "date",
+  "lang": "it",
+  "celebrity": "Lil Durk bond",
+  "channel": "B High Atl",
+  "channels": [
+   "B High Atl",
+   "TruthTeller Tv",
+   "Tab the Lawyer",
+   "Tab the Lawyer",
+   "Cam Capone News",
+   "Voirks"
+  ],
+  "folder_id": "",
+  "path": "",
+  "urls": [
+   "https://www.youtube.com/watch?v=tmZGzsi83so",
+   "https://www.youtube.com/watch?v=i0GdsGZ8ceY",
+   "https://www.youtube.com/watch?v=ICGud_ktNfM",
+   "https://www.youtube.com/watch?v=zdLrXbkFFkY",
+   "https://www.youtube.com/watch?v=S_3aNefUv4g",
+   "https://www.youtube.com/watch?v=VJiBFlW2G68"
+  ],
+  "titles": [
+   "Wicked: Why Is Lil Durk Still In Prison After Being Granted A Conditional Bond??",
+   "Lil Durk Bond DELAYED Until Next Year? (Rumors)!",
+   "Lil Durk's Bond: Why Is Sony Music Risking $1 Million? | Attorney Explains",
+   "Lil Durk's Bond: Could He Lose Everything? | Attorney Explains",
+   "Big Homie .CC On Lil Durk Getting A Conditional Bond: They Either Want Him Dead Or In A Cell",
+   "Lil Durk - Bond Granted (Music Video)"
+  ],
+  "durations": [
+   289,
+   538,
+   142,
+   145,
+   819,
+   145
+  ],
+  "upload_dates": [
+   "20261218",
+   "20261218",
+   "20261214",
+   "20261211",
+   "20261210",
+   "20261209"
+  ]
+ }
+}

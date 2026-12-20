@@ -20,6 +20,7 @@ type (
 	LocalizedRenderInput            = portexec.LocalizedRenderInput
 	LocalizedOverlayLineage         = portexec.LocalizedOverlayLineage
 	LocalizedRenderEnqueuer         = portexec.LocalizedRenderEnqueuer
+	LocalizedRenderPreflighter      = portexec.LocalizedRenderPreflighter
 	FrameCertificateReader          = portexec.FrameCertificateReader
 	LocalizedRenderRecoveryEnqueuer = portexec.LocalizedRenderRecoveryEnqueuer
 	CombinedAudioRenderer           = portexec.CombinedAudioRenderer

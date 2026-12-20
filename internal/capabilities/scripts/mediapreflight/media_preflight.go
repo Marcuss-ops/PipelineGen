@@ -340,55 +340,69 @@ func probeClipSubtitles(ctx context.Context, in MediaPreflightInput, collector *
 	// The declared media window is part of the subtitle contract. An explicit
 	// segment duration becomes a [0, duration_ms] window (ApplySegmentClipBindings
 	// projects duration_ms onto every bound clip); a fixed section keeps its
-	// source in/out. A clip with no declared window keeps the unbounded probe.
-	windows := make(map[string]FixedClipPreflight, len(in.FixedClips))
+	// source in/out. Keep every distinct effective window: a wide use of the same
+	// clip must not hide another placement whose cues all fall outside its cut.
+	windows := make(map[string][]FixedClipPreflight, len(in.FixedClips))
+	seenWindows := make(map[string]map[FixedClipPreflight]struct{}, len(in.FixedClips))
 	for _, fixed := range in.FixedClips {
 		if fixed.SourceOutMS <= fixed.SourceInMS {
 			continue
 		}
-		previous, ok := windows[fixed.ClipID]
-		// The WIDEST declared window wins: a clip used both for a short beat and
-		// for its whole body is usable if any of its windows has a cue.
-		if !ok || fixed.SourceOutMS-fixed.SourceInMS > previous.SourceOutMS-previous.SourceInMS {
-			windows[fixed.ClipID] = fixed
+		if seenWindows[fixed.ClipID] == nil {
+			seenWindows[fixed.ClipID] = make(map[FixedClipPreflight]struct{})
 		}
+		if _, duplicate := seenWindows[fixed.ClipID][fixed]; duplicate {
+			continue
+		}
+		seenWindows[fixed.ClipID][fixed] = struct{}{}
+		windows[fixed.ClipID] = append(windows[fixed.ClipID], fixed)
 	}
 	windowProber, windowAware := in.ClipSubtitleProber.(ClipWindowSubtitleProber)
-	seen := make(map[string]struct{}, len(in.ClipIDs)*len(in.SubtitleLanguages))
 	for _, id := range uniqueClipProbeIDs(in.ClipIDs) {
 		for _, rawLanguage := range in.SubtitleLanguages {
 			language := strings.TrimSpace(rawLanguage)
 			if language == "" {
 				continue
 			}
-			key := id + "\x00" + language
-			if _, ok := seen[key]; ok {
-				continue
-			}
-			seen[key] = struct{}{}
-			id, language := id, language
-			window, hasWindow := windows[id]
+			clipID, lang := id, language
 			if in.ClipSubtitleProber == nil {
 				collector.fail(PreflightFailure{
-					Category: "clip_subtitles", AssetID: id,
-					Detail: fmt.Sprintf("subtitle prober not wired — cannot verify timed %q subtitles", language),
+					Category: "clip_subtitles", AssetID: clipID,
+					Detail: fmt.Sprintf("subtitle prober not wired — cannot verify timed %q subtitles", lang),
 				})
 				continue
 			}
-			collector.goRun(func() {
-				var err error
-				if windowAware && hasWindow {
-					err = windowProber.ProbeClipSubtitleWindow(ctx, id, language, window.SourceInMS, window.SourceOutMS)
-				} else {
-					err = in.ClipSubtitleProber.ProbeClipSubtitle(ctx, id, language)
-				}
-				if err != nil {
-					detail := fmt.Sprintf("no burnable %q subtitles: %v", language, err)
-					if windowAware && hasWindow {
-						detail = fmt.Sprintf("no burnable %q subtitles in the %d–%d ms window: %v", language, window.SourceInMS, window.SourceOutMS, err)
+			declared := windows[clipID]
+			if len(declared) > 0 && !windowAware {
+				collector.fail(PreflightFailure{
+					Category: "clip_subtitles", AssetID: clipID,
+					Detail: fmt.Sprintf("window-aware subtitle prober not wired — cannot verify %d effective render window(s) for %q", len(declared), lang),
+				})
+				continue
+			}
+			probeWindow := func(window FixedClipPreflight) {
+				collector.goRun(func() {
+					err := windowProber.ProbeClipSubtitleWindow(ctx, clipID, lang, window.SourceInMS, window.SourceOutMS)
+					if err != nil {
+						collector.fail(PreflightFailure{
+							Category: "clip_subtitles", AssetID: clipID,
+							Detail: fmt.Sprintf("no burnable %q subtitles in the %d–%d ms window: %v", lang, window.SourceInMS, window.SourceOutMS, err),
+						})
 					}
+				})
+			}
+			if len(declared) > 0 {
+				for _, window := range declared {
+					probeWindow(window)
+				}
+				continue
+			}
+			collector.goRun(func() {
+				err := in.ClipSubtitleProber.ProbeClipSubtitle(ctx, clipID, lang)
+				if err != nil {
+					detail := fmt.Sprintf("no burnable %q subtitles: %v", lang, err)
 					collector.fail(PreflightFailure{
-						Category: "clip_subtitles", AssetID: id,
+						Category: "clip_subtitles", AssetID: clipID,
 						Detail: detail,
 					})
 				}

@@ -1,0 +1,869 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "boosie_fredo_02_80k_loan_vladtv_war_longform_20261220",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "boosie_fredo_02_80k_loan_vladtv_war_longform_20261220",
+      "project": "boosie-fredo-02-80k-loan-vladtv-war-longform-20261220",
+      "title": "The $80,000 Loan That Broke Boosie & Fredo Bang — VladTV, Receipts & Fallout",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Original long-form hip-hop news documentary with an energetic cold open, clear chronology, frequent concise resets, competing perspectives, evidence checks, and a restrained close. Use Rap Daily only as a high-level pacing and format reference; write original wording. Do not fabricate quotes, dates, receipts, motives, legal conclusions, or private conversations. Attribute allegations and recollections to the person or source that made them. Keep narration in English.",
+      "source": {
+        "type": "text",
+        "topic": "A source-led breakdown of the public dispute over an alleged $80,000 payment involving Boosie Badazz, Fredo Bang, and NBA YoungBoy's camp. The accounts differ: one side described a loan, while Fredo described booking-related money and pointed to a separate $40,000 wire and a Christmas toy-drive flyer. Treat all disputed claims as claims. Do not invent bank records, contracts, court findings, or the other party's confirmation. Explain what a wire transfer can and cannot establish by itself.",
+        "source_text": "A source-led breakdown of the public dispute over an alleged $80,000 payment involving Boosie Badazz, Fredo Bang, and NBA YoungBoy's camp. The accounts differ: one side described a loan, while Fredo described booking-related money and pointed to a separate $40,000 wire and a Christmas toy-drive flyer. Treat all disputed claims as claims. Do not invent bank records, contracts, court findings, or the other party's confirmation. Explain what a wire transfer can and cannot establish by itself."
+      },
+      "script_params": {
+        "target_words": 6400,
+        "segment_words": 270,
+        "concurrency": 3,
+        "min_total_words": 5900,
+        "max_total_words": 6800,
+        "min_duration_ms": 1500000,
+        "max_duration_ms": 2400000,
+        "source_text_verbatim": false,
+        "segments": [
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Cold open: one number",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Open with the disputed $80,000 figure. Set up the contrast between a loan allegation and Fredo Bang's booking-related explanation, without deciding which account is true.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "How the argument became public",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Introduce the public exchange among Boosie, Fredo, and VladTV. Use the supplied timeline only and avoid making up a precise release order if the sources do not establish it.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "The loan version",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Carefully explain the claim that money was lent. Attribute it to the speaker who made it and distinguish the claim from proof of a loan agreement.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "The booking version",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Explain Fredo's account that the money was tied to a booking or back-end arrangement and the toy-drive flyer. Attribute the account and do not infer the terms of a contract.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "The December dates",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Lay out the reported December 24, 2022 flyer and December 27 $40,000 wire. Clarify that a date and amount alone do not reveal the transfer's purpose.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Why the amounts matter",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Compare the $80,000 and $40,000 figures only as presented in the source material. Do not add amounts, recipients, or destinations absent from the record.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "What a wire can show",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Explain in accessible terms what a bank transfer record might establish—date, amount, sender, recipient—and what it cannot establish alone, such as the parties' agreement or purpose.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "The missing paperwork question",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Examine the public demand for receipts or documentation. Say whether the sources provide complete paperwork; do not claim documents exist or are missing unless the sources show that.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "VladTV enters the story",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Describe VladTV's role in amplifying and questioning the competing accounts. Separate Vlad's commentary from evidence about the payment.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Boosie's response and framing",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Present Boosie's public framing of the money dispute and his criticisms. Attribute each view; avoid repeating insults as narration.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Fredo's response and framing",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Present Fredo's explanation and his criticism of how the dispute was discussed. Keep the account attributed and note any unanswered questions.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "The rival-camp angle",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Explain why NBA YoungBoy's name became part of the story and how that changed the meaning of the payment for the audience. Do not imply YoungBoy confirmed the transaction.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "From money to loyalty",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Show how the dispute widened from accounting into questions of family, allegiance, and respect. Mark interpretation as analysis, not proof of motive.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "The six-hundred-thousand comparison",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: If the supplied materials mention Boosie's separate $600,000 lobbyist headline, explain that it is a separate matter and do not conflate it with this payment or imply legal equivalence.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Online reactions",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Describe how commentary channels and fans turned the disagreement into a public trial. Do not present audience claims as evidence.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "What can be checked",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Summarize which dates, statements, and figures are directly present in the source material and what independent records would be needed to settle the purpose of the payment.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "What remains unresolved",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Lay out the competing explanations and the missing context. State clearly that the supplied sources do not establish a final adjudication of the $80,000 dispute.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "The cost of public accounting",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Discuss the broader effects when artists litigate financial disagreements online: reputations, family ties, and business relationships. Keep these as general consequences, not confirmed outcomes.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Timeline recap",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: Recap the flyer, the reported wire, the competing descriptions, and the media exchange in chronological order where supported.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "Closing question",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nChapter focus: End by asking what evidence would actually settle whether the money was a loan or booking payment. Invite viewers to judge the documentation, not the loudest clip.",
+            "target_words": 270,
+            "duration_ms": 84000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Closing perspective and the unresolved question",
+            "source_text": "Write one substantial, spoken documentary chapter that develops this beat with a clear opening, useful context, a chronological or analytical progression, and a clean handoff to the next chapter. Use only the supplied source material for factual claims. Clearly attribute disputed accounts and memories; distinguish confirmed public events from interpretation. If the source does not establish a detail, say so or leave it out. Do not invent dialogue, dates, receipts, motives, legal outcomes, private conversations, or reactions. Avoid repeating earlier chapters, generic filler, sensational claims, and claims about criminal responsibility that the sources do not prove. Make the narration engaging through clear stakes, specific explanation, contrast between perspectives, and short transitions. Keep the wording original and natural for voiceover. Build depth through the people, timing, context, and stakes already named. Explain what evidence supports each statement, contrast perspectives fairly, and make the chapter understandable on its own before moving the timeline forward. Balance momentum with explanation. Do not copy exact phrasing from source materials. Do not use lists or headings in the spoken text.\nDeliver the final chapter as one coherent epilogue. Recap the central evidence, separate established facts from unresolved claims, and end with a thoughtful question for the audience. Do not add new facts, repeat earlier paragraphs, or use a generic call to action.",
+            "target_words": 1000,
+            "duration_ms": 400000,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "auto_beats": true
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "+0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "boosie-fredo-02-80k-loan-vladtv-war-20261219-corretto-v2-20261220-longform-v2-20261220",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": false,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "cap-01",
+            "segment_id": "cap-01",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-02",
+            "segment_id": "cap-02",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-03",
+            "segment_id": "cap-03",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-04",
+            "segment_id": "cap-04",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-05",
+            "segment_id": "cap-05",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-06",
+            "segment_id": "cap-06",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-07",
+            "segment_id": "cap-07",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-08",
+            "segment_id": "cap-08",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-09",
+            "segment_id": "cap-09",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-10",
+            "segment_id": "cap-10",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-11",
+            "segment_id": "cap-11",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-12",
+            "segment_id": "cap-12",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-13",
+            "segment_id": "cap-13",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-14",
+            "segment_id": "cap-14",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-15",
+            "segment_id": "cap-15",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-16",
+            "segment_id": "cap-16",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-17",
+            "segment_id": "cap-17",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-18",
+            "segment_id": "cap-18",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-19",
+            "segment_id": "cap-19",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-20",
+            "segment_id": "cap-20",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "folder_link": "https://drive.google.com/drive/folders/1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "stock_only",
+      "video_metadata": {
+        "language": "en",
+        "title": "The $80,000 Loan That Broke Boosie & Fredo Bang — VladTV, Receipts & Fallout",
+        "description": "Boosie called the $80,000 a loan; Fredo Bang described a different money story tied to a booking. Here is the timeline, the competing explanations, and what the public record still does not settle.",
+        "tags": [
+          "Boosie",
+          "Fredo Bang",
+          "Rap News",
+          "Baton Rouge",
+          "Hip Hop"
+        ]
+      }
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "pierone",
+    "reference": "boosie-fredo longform duration correction 2026-12-20",
+    "reason": "Rifacimento editoriale dei tre video Boosie/Fredo: script più lungo, fonti attribuite, stock folder tematico invariato; i precedenti output erano sotto la durata richiesta."
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "url": "https://www.youtube.com/watch?v=pVyHaNQSPPQ",
+  "strategy": "verify",
+  "concurrency": 3,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1RQRsDSOjyn1s1z5g8hTFBy1FOsgCOP38",
+    "create_subfolder": false
+  },
+  "segments": [
+    {
+      "start": "00:02",
+      "end": "01:06",
+      "name": "Perche lo sputo: non sputo sulla gente normale, guardate i video",
+      "category": "news_clip",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Marcon spiega a Fred Beck il motivo dello sputo: non sputare sulla gente normale, solo su di lui, ma dice di non poter raccontare il perche per i vincoli contrattuali e rimanda ai video di inchiesta su Azoulay.",
+      "topics": [
+        "Marcon spiega a Fred Beck il motivo dello sputo: non sputare sulla gente normale, solo su di lui, ma dice di non poter raccontare il perche per i vincoli contrattuali e rimanda ai video di inchiesta su Azoulay."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Marcon spiega a Fred Beck il motivo dello sputo: non sputare sulla gente normale, solo su di lui, ma dice di non poter raccontare il perche per i vincoli contrattuali e rimanda ai video di inchiesta su Azoulay.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "sputo faccia motivo disrespect video John Bravo silenzio contratto bannato",
+          "summary": "Marcon spiega a Fred Beck il motivo dello sputo: non sputare sulla gente normale, solo su di lui, ma dice di non poter raccontare il perche per i vincoli contrattuali e rimanda ai video di inchiesta su Azoulay.",
+          "description": "Marcon spiega a Fred Beck il motivo dello sputo: non sputare sulla gente normale, solo su di lui, ma dice di non poter raccontare il perche per i vincoli contrattuali e rimanda ai video di inchiesta su Azoulay."
+        }
+      ]
+    },
+    {
+      "start": "01:06",
+      "end": "02:14",
+      "name": "Vuole disdire l'incontro: cerca attenzione, non il fight, e ha paura del mio record",
+      "category": "news_clip",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Marcon accusa Azoulay di voler disdire l'incontro per fare visual: vuole le conferenze stampa e il clamore, non il ring; firma il contratto, studia il suo record, scopre i 20 combattimenti e inizia a spaventarsi.",
+      "topics": [
+        "Marcon accusa Azoulay di voler disdire l'incontro per fare visual: vuole le conferenze stampa e il clamore, non il ring; firma il contratto, studia il suo record, scopre i 20 combattimenti e inizia a spaventarsi."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Marcon accusa Azoulay di voler disdire l'incontro per fare visual: vuole le conferenze stampa e il clamore, non il ring; firma il contratto, studia il suo record, scopre i 20 combattimenti e inizia a spaventarsi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "disdetta attenzione conferenza stampa clown Eminem views record 20 combattimenti paura",
+          "summary": "Marcon accusa Azoulay di voler disdire l'incontro per fare visual: vuole le conferenze stampa e il clamore, non il ring; firma il contratto, studia il suo record, scopre i 20 combattimenti e inizia a spaventarsi.",
+          "description": "Marcon accusa Azoulay di voler disdire l'incontro per fare visual: vuole le conferenze stampa e il clamore, non il ring; firma il contratto, studia il suo record, scopre i 20 combattimenti e inizia a spaventarsi."
+        }
+      ]
+    },
+    {
+      "start": "02:14",
+      "end": "03:10",
+      "name": "Cambia le regole ogni ora: niente guanti, poi MMA, poi il peso",
+      "category": "news_clip",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Marcon elenca i ricatti regola per regola: prima senza guanti, poi vuole l'MMA, poi chiede che Marcon perda altri 25 chili dopo il weigh-in, e conclude: e un codardo che cerca qualsiasi scusa per non combattere.",
+      "topics": [
+        "Marcon elenca i ricatti regola per regola: prima senza guanti, poi vuole l'MMA, poi chiede che Marcon perda altri 25 chili dopo il weigh-in, e conclude: e un codardo che cerca qualsiasi scusa per non combattere."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Marcon elenca i ricatti regola per regola: prima senza guanti, poi vuole l'MMA, poi chiede che Marcon perda altri 25 chili dopo il weigh-in, e conclude: e un codardo che cerca qualsiasi scusa per non combattere.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "cambio regole ogni ora guanti MMA peso meno 25 chili bilanciamento codardo",
+          "summary": "Marcon elenca i ricatti regola per regola: prima senza guanti, poi vuole l'MMA, poi chiede che Marcon perda altri 25 chili dopo il weigh-in, e conclude: e un codardo che cerca qualsiasi scusa per non combattere.",
+          "description": "Marcon elenca i ricatti regola per regola: prima senza guanti, poi vuole l'MMA, poi chiede che Marcon perda altri 25 chili dopo il weigh-in, e conclude: e un codardo che cerca qualsiasi scusa per non combattere."
+        }
+      ]
+    },
+    {
+      "start": "03:30",
+      "end": "04:16",
+      "name": "Se il fight salta non e colpa mia: cercano avversari per lui, non per me",
+      "category": "news_clip",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Marcon garantisce al pubblico che un'eventuale disdetta non sarebbe sua colpa: lui vuole combattere e promuovere Misfits, ma l'organizzazione sta cercando un avversario sostitutivo per Azoulay, non per lui.",
+      "topics": [
+        "Marcon garantisce al pubblico che un'eventuale disdetta non sarebbe sua colpa: lui vuole combattere e promuovere Misfits, ma l'organizzazione sta cercando un avversario sostitutivo per Azoulay, non per lui."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_clip"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Marcon garantisce al pubblico che un'eventuale disdetta non sarebbe sua colpa: lui vuole combattere e promuovere Misfits, ma l'organizzazione sta cercando un avversario sostitutivo per Azoulay, non per lui.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "disdetta colpa organizzazione avversari ricerca promessa pubblico",
+          "summary": "Marcon garantisce al pubblico che un'eventuale disdetta non sarebbe sua colpa: lui vuole combattere e promuovere Misfits, ma l'organizzazione sta cercando un avversario sostitutivo per Azoulay, non per lui.",
+          "description": "Marcon garantisce al pubblico che un'eventuale disdetta non sarebbe sua colpa: lui vuole combattere e promuovere Misfits, ma l'organizzazione sta cercando un avversario sostitutivo per Azoulay, non per lui."
+        }
+      ]
+    },
+    {
+      "start": "01:27",
+      "end": "01:42",
+      "name": "Hook: E un codardo: vuole l'attenzione, non il combatt",
+      "category": "news_hook",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "E un codardo: vuole l'attenzione, non il combattimento, vuole fare il clown come Eminem.",
+      "topics": [
+        "E un codardo: vuole l'attenzione, non il combattimento, vuole fare il clown come Eminem."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "E un codardo: vuole l'attenzione, non il combattimento, vuole fare il clown come Eminem.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: E un codardo: vuole l'attenzione, non il combatt",
+          "summary": "E un codardo: vuole l'attenzione, non il combattimento, vuole fare il clown come Eminem.",
+          "description": "E un codardo: vuole l'attenzione, non il combattimento, vuole fare il clown come Eminem."
+        }
+      ]
+    },
+    {
+      "start": "02:02",
+      "end": "02:14",
+      "name": "Hook: Ha fatto ricerche su di me e visto che nel mio r",
+      "category": "news_hook",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Ha fatto ricerche su di me e visto che nel mio record non c'e 0-1, ci sono 20 combattimenti.",
+      "topics": [
+        "Ha fatto ricerche su di me e visto che nel mio record non c'e 0-1, ci sono 20 combattimenti."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Ha fatto ricerche su di me e visto che nel mio record non c'e 0-1, ci sono 20 combattimenti.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Ha fatto ricerche su di me e visto che nel mio r",
+          "summary": "Ha fatto ricerche su di me e visto che nel mio record non c'e 0-1, ci sono 20 combattimenti.",
+          "description": "Ha fatto ricerche su di me e visto che nel mio record non c'e 0-1, ci sono 20 combattimenti."
+        }
+      ]
+    },
+    {
+      "start": "05:34",
+      "end": "05:43",
+      "name": "Hook: Posso anche incontrarlo per strada e combattere",
+      "category": "news_hook",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Posso anche incontrarlo per strada e combattere li: non mi servono soldi.",
+      "topics": [
+        "Posso anche incontrarlo per strada e combattere li: non mi servono soldi."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_hook"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Posso anche incontrarlo per strada e combattere li: non mi servono soldi.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Hook: Posso anche incontrarlo per strada e combattere",
+          "summary": "Posso anche incontrarlo per strada e combattere li: non mi servono soldi.",
+          "description": "Posso anche incontrarlo per strada e combattere li: non mi servono soldi."
+        }
+      ]
+    },
+    {
+      "start": "04:36",
+      "end": "04:45",
+      "name": "Micro: Sono a prova di proiettile: non puo farmi del male e non vuo",
+      "category": "news_micro",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Sono a prova di proiettile: non puo farmi del male e non vuole, in fondo gli piaccio.",
+      "topics": [
+        "Sono a prova di proiettile: non puo farmi del male e non vuole, in fondo gli piaccio."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Sono a prova di proiettile: non puo farmi del male e non vuole, in fondo gli piaccio.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Sono a prova di proiettile: non puo farmi del male e non vuo",
+          "summary": "Sono a prova di proiettile: non puo farmi del male e non vuole, in fondo gli piaccio.",
+          "description": "Sono a prova di proiettile: non puo farmi del male e non vuole, in fondo gli piaccio."
+        }
+      ]
+    },
+    {
+      "start": "04:51",
+      "end": "05:02",
+      "name": "Micro: Non ho mai visto un pugile piu bello di Chase DeMoor: il mio",
+      "category": "news_micro",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Non ho mai visto un pugile piu bello di Chase DeMoor: il mio sogno e fare una foto con lui.",
+      "topics": [
+        "Non ho mai visto un pugile piu bello di Chase DeMoor: il mio sogno e fare una foto con lui."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Non ho mai visto un pugile piu bello di Chase DeMoor: il mio sogno e fare una foto con lui.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Non ho mai visto un pugile piu bello di Chase DeMoor: il mio",
+          "summary": "Non ho mai visto un pugile piu bello di Chase DeMoor: il mio sogno e fare una foto con lui.",
+          "description": "Non ho mai visto un pugile piu bello di Chase DeMoor: il mio sogno e fare una foto con lui."
+        }
+      ]
+    },
+    {
+      "start": "02:24",
+      "end": "02:36",
+      "name": "Micro: Vuole niente guanti? Sono d'accordo. Vuole l'MMA? Sono d'acc",
+      "category": "news_micro",
+      "source_title": "NATAN MARCON ON FIGHTING KING AZOULAY",
+      "source_channel": "Fred Talks Fighting",
+      "summary": "Vuole niente guanti? Sono d'accordo. Vuole l'MMA? Sono d'accordo. Poi cambia tutto di nuovo.",
+      "topics": [
+        "Vuole niente guanti? Sono d'accordo. Vuole l'MMA? Sono d'accordo. Poi cambia tutto di nuovo."
+      ],
+      "tags": [
+        "King Azoulay",
+        "Natan Marcon",
+        "Misfits Boxing",
+        "news_micro"
+      ],
+      "speakers": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "mentioned_people": [
+        "Natan Marcon",
+        "Fred Beck"
+      ],
+      "hook": "Vuole niente guanti? Sono d'accordo. Vuole l'MMA? Sono d'accordo. Poi cambia tutto di nuovo.",
+      "texts": [
+        {
+          "language_code": "it",
+          "title": "Micro: Vuole niente guanti? Sono d'accordo. Vuole l'MMA? Sono d'acc",
+          "summary": "Vuole niente guanti? Sono d'accordo. Vuole l'MMA? Sono d'accordo. Poi cambia tutto di nuovo.",
+          "description": "Vuole niente guanti? Sono d'accordo. Vuole l'MMA? Sono d'accordo. Poi cambia tutto di nuovo."
+        }
+      ]
+    }
+  ]
+}

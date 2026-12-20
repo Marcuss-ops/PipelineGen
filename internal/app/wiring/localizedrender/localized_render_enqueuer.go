@@ -61,6 +61,7 @@ type localizedSubtitleMaterializer interface {
 
 var _ localizedLocalizer = (*LocalizationService)(nil)
 var _ localizedArtifactUploader = (*LocalizationService)(nil)
+var _ scriptgeneration.LocalizedRenderPreflighter = (*localizedRenderEnqueuerAdapter)(nil)
 
 // LocalizedRenderEnqueuerConfig pins the deployment-scoped facts the adapter
 // needs to map a LocalizedRenderInput into a LocalizeInput. It is resolved at
@@ -187,6 +188,31 @@ func (a *localizedRenderEnqueuerAdapter) ReplaceTranscriptCues(ctx context.Conte
 		return fmt.Errorf("localized render: cue writer not wired")
 	}
 	return a.cues.ReplaceTranscriptCues(ctx, assetID, byLang)
+}
+
+// PreflightLocalizedRender builds and verifies the exact request that an
+// enqueue would use, but stops before LocalizationService.Localize. Batch
+// subtitle callers can preflight every window first, so an invalid later clip
+// cannot be discovered after an earlier clip has already started rendering.
+func (a *localizedRenderEnqueuerAdapter) PreflightLocalizedRender(ctx context.Context, in scriptgeneration.LocalizedRenderInput) error {
+	if a == nil || a.svc == nil {
+		return fmt.Errorf("localized render: localization service not wired for subtitle preflight")
+	}
+	assetID := strings.TrimSpace(in.ClipAssetID)
+	if assetID == "" {
+		assetID = strings.TrimSpace(in.ClipID)
+	}
+	if assetID == "" {
+		return nil
+	}
+	built, err := a.buildLocalizedRenderRequest(ctx, in)
+	if err != nil {
+		return fmt.Errorf("localized render preflight: scene %q clip %q: %w", in.SceneID, assetID, err)
+	}
+	if err := a.verifySubtitleCertificate(ctx, built, in.SceneID); err != nil {
+		return fmt.Errorf("localized render preflight: scene %q clip %q: %w", in.SceneID, assetID, err)
+	}
+	return nil
 }
 
 // EnqueueLocalizedRender persists the source transcript + translated subtitle
