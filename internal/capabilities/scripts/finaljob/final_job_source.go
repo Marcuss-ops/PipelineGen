@@ -312,8 +312,11 @@ func finalJobPostSegmentAudioScene(sceneID string, plans []mediadomain.PostSegme
 	}
 	postScene := contract.Scene{
 		ID: finalJobPostSegmentSceneID(sceneID), DurationUS: totalUS,
-		DurationMS:    (totalUS + 999) / 1000,
-		ExecutionMode: scriptpkg.SceneExecutionGenerated,
+		DurationMS: (totalUS + 999) / 1000,
+		// Every declared post-segment clip is its own localized render unit.
+		// Treat the coda as fixed media so the render fan-out preserves each
+		// source window and the final handoff can bind the exact certified clip.
+		ExecutionMode: scriptpkg.SceneExecutionFixedMedia,
 	}
 	var offsetUS int64
 	for _, clip := range clips {

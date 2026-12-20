@@ -9,8 +9,35 @@ import (
 	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/clips"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
+
+func TestAppendFinalJobPostSegmentScenesMakesCodaVisibleToRenderPhase(t *testing.T) {
+	position := 0
+	result := &contract.GenerateResult{Scenes: []contract.Scene{{
+		ID: "narration-01", Index: 0, DurationUS: 12_000_000,
+		Text: map[contract.Language]string{"it": "raccordo"},
+	}}}
+	req := contract.GenerateRequest{
+		FinalJob: true, SourceLanguage: "it",
+		MediaPlan: mediadomain.MediaPlanSpec{PostSegments: []mediadomain.PostSegmentVisualPlan{{
+			SegmentID: "narration-01",
+			VisualSlotPlan: mediadomain.VisualSlotPlan{Clips: []mediadomain.VisualClip{{
+				AssetID: "clip-a", StartMs: 1_000, DurationMs: 8_000, Position: &position,
+			}}},
+		}}},
+	}
+
+	appendFinalJobPostSegmentScenes(result, req)
+	if len(result.Scenes) != 2 || !result.Scenes[1].ExecutionMode.IsFixedMedia() {
+		t.Fatalf("render-phase scenes = %+v, want the fixed post-segment coda appended", result.Scenes)
+	}
+	appendFinalJobPostSegmentScenes(result, req)
+	if len(result.Scenes) != 2 {
+		t.Fatalf("second projection duplicated a post-segment render scene: %d scenes", len(result.Scenes))
+	}
+}
 
 func TestFinalJobAudioInputRecompilesFixedClipAudioPath(t *testing.T) {
 	const clipID = "intro-source-clip"

@@ -37,6 +37,11 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 			Operation: kernobs.OperationName("tts_publish_drain"), Items: int64(result.AudioMetrics.VoiceoverGenerated),
 		}, 0)
 	}
+	// Final-job post-segment scenes are part of the visual contract as well as
+	// the audio timeline. Materialize them before the fixed-media render pass
+	// below; adding them later in audioCompileInput made the final-job builder
+	// require certified clip renders that this run had never dispatched.
+	appendFinalJobPostSegmentScenes(result, req)
 	// A reused voiceover is already complete TTS work, but its visual still
 	// needs a localized render for this job. The normal render handoff happens
 	// immediately after fresh TTS; without this branch, cache hits (or a
@@ -175,6 +180,33 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 		return true
 	}
 	return r.finishLocalizedRenderJoin(ctx, join, false)
+}
+
+// appendFinalJobPostSegmentScenes adds the explicit clip-only coda scenes to
+// the live result before localized rendering starts. FinalJobAudioInput also
+// projects these scenes for audio compilation, but that happens after this
+// render phase and used to leave the handoff without the certified visuals it
+// requires.
+func appendFinalJobPostSegmentScenes(result *contract.GenerateResult, req contract.GenerateRequest) {
+	if result == nil || !req.FinalJob || len(req.MediaPlan.PostSegments) == 0 {
+		return
+	}
+	projected := finalJobAudioInput(*result, primaryVoiceoverLanguage(req), req.MediaPlan.PostSegments)
+	existing := make(map[string]struct{}, len(result.Scenes))
+	for _, scene := range result.Scenes {
+		existing[scene.ID] = struct{}{}
+	}
+	for _, scene := range projected.Scenes {
+		if !strings.HasPrefix(scene.ID, "finaljob-post-segment/") {
+			continue
+		}
+		if _, ok := existing[scene.ID]; ok {
+			continue
+		}
+		scene.Index = len(result.Scenes)
+		result.Scenes = append(result.Scenes, scene)
+		existing[scene.ID] = struct{}{}
+	}
 }
 
 // localizedRenderClock tracks the earliest localized render dispatch in one
