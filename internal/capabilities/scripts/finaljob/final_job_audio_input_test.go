@@ -63,3 +63,30 @@ func TestFinalJobPostSegmentCreatesOneFixedRenderUnitPerClip(t *testing.T) {
 		t.Fatalf("post-segment windows = %+v, want each declared source window preserved", units)
 	}
 }
+
+func TestFinalJobPostSegmentProjectionIsIdempotent(t *testing.T) {
+	position := 0
+	plan := mediadomain.PostSegmentVisualPlan{
+		SegmentID: "narration-01",
+		VisualSlotPlan: mediadomain.VisualSlotPlan{Clips: []mediadomain.VisualClip{{
+			AssetID: "clip-a", StartMs: 1_000, DurationMs: 8_000, Position: &position,
+		}}},
+	}
+	result := contract.GenerateResult{Scenes: []contract.Scene{{
+		ID: "narration-01", DurationUS: 12_000_000,
+		Text: map[contract.Language]string{"it": "raccordo"},
+	}}}
+
+	first := FinalJobAudioInput(result, "it", []mediadomain.PostSegmentVisualPlan{plan})
+	second := FinalJobAudioInput(first, "it", []mediadomain.PostSegmentVisualPlan{plan})
+	if len(second.Scenes) != 2 {
+		t.Fatalf("second projection has %d scenes, want narration plus one post-segment scene: %+v", len(second.Scenes), second.Scenes)
+	}
+	seen := make(map[string]struct{}, len(second.Scenes))
+	for _, scene := range second.Scenes {
+		if _, duplicate := seen[scene.ID]; duplicate {
+			t.Fatalf("second projection duplicated scene id %q", scene.ID)
+		}
+		seen[scene.ID] = struct{}{}
+	}
+}

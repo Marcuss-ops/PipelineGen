@@ -1,6 +1,6 @@
 # SG-04 — Condividere i controlli tra preflight, invio e rendering
 
-**Stato:** PARZIALE · il caso Villa dei post-segmenti è corretto in `1409a8baa`; parità complessiva preflight/submit ancora aperta
+**Stato:** PARZIALE · i due difetti di render dei post-segmenti sono corretti in `271026340`; la proiezione audio idempotente è verificata localmente, parità complessiva preflight/submit ancora aperta
 
 **Priorità:** P0
 

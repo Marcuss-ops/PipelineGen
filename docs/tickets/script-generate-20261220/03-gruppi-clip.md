@@ -1,6 +1,6 @@
 # SG-03 — Compilare gruppi di clip con audio e finestre indipendenti
 
-**Stato:** PARZIALE · render di ogni post-segmento implementato in `1409a8baa`; canarino Villa in corso
+**Stato:** PARZIALE · proiezione post-segmento e audio idempotente verificati localmente; serve un nuovo canarino
 
 **Priorità:** P0
 
@@ -13,6 +13,8 @@
 ## Problema e riproduzione
 
 Con 119 estratti, alternare una descrizione e un segmento per ogni clip superava il limite osservato di 100 segmenti. Il raggruppamento successivo ha prodotto un errore su clip-group-003, con 12.800 ms richiesti su una clip di 8.000 ms. Riprodurre la trasformazione che perde la finestra individuale confrontando dati in ingresso, scena e intento audio. Il log da solo non identifica il passaggio responsabile.
+
+Il canarino Villa v18 ha confermato le correzioni in `271026340` per ID checkpoint e policy audio, poi ha scoperto che l’audio compile riproiettava la scena post-segmento già presente nel risultato e generava un ID duplicato. `FinalJobAudioInput` ora salta gli ID già proiettati; i test completi dei pacchetti `scripts` e `finaljob` passano localmente. v18 è stato annullato; il prossimo canarino verificherà la consegna finale.
 
 ## Dove intervenire
 

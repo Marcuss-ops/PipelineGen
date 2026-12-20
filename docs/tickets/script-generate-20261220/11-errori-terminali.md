@@ -14,6 +14,8 @@
 
 Il job Villa risultava ancora in lavorazione al 70% quando i log riportavano cinque errori di accodamento dell’intro. La sessione è arrivata all’annullamento manuale. In altri casi un errore di budget è stato classificato come VOICEOVER_FAILED/provider. I riepiloghi con attempt 50/3 o 91/3 richiedono di distinguere tentativi, riprese e attese. Non dimostrano da soli altrettanti rendering completi.
 
+Il canarino Villa v18 ha riprodotto un altro caso: `AUDIO_COMPILE` è fallito con `duplicate scene id "finaljob-post-segment-clip-description-001"`, ma il job padre è rimasto `RUNNING` al 70% fino alla cancellazione via API. La proiezione doppia è corretta nel working tree e ha test di regressione; la propagazione terminale ai render già avviati resta aperta in questo ticket.
+
 ## Dove intervenire
 
 - [`runner_fixed_render.go`](../../../internal/capabilities/scripts/runner_fixed_render.go)

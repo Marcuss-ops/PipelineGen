@@ -48,6 +48,10 @@ Comandi di verifica dalla radice di PipelineGen dopo la modifica
 go test ./internal/capabilities/script ./internal/capabilities/scripts/finaljob ./internal/app/modules/script -count=1
 ```
 
+## Stato dell’implementazione
+
+La preflight costruisce la richiesta normalizzata e applica `FinalJobStockPoolFolder`, la stessa decisione usata dal prewarm e dal costruttore finale. Due pool distinti ora producono un errore nominando entrambi gli ID prima del TTS; più posizioni nella stessa cartella restano valide. Il fix e i test sono inclusi in `271026340`, distribuito con esito `MATCH`; `go test ./internal/capabilities/script -count=1` passa. Restano la verifica di contenuto del pool e il collaudo del worker.
+
 ## Criteri di chiusura
 
 - [ ] Nessun progetto eredita stock da un altro.
