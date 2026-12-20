@@ -175,12 +175,15 @@ func TestHTTPPreflightRejectsCuesOutsideWindow(t *testing.T) {
 	if !strings.Contains(rec.Body.String(), "SOURCE_SUBTITLES_OUT_OF_WINDOW") {
 		t.Fatalf("body=%s, want SOURCE_SUBTITLES_OUT_OF_WINDOW", rec.Body.String())
 	}
-	if len(prober.calls) != 1 || !prober.calls[0].Windowed {
-		t.Fatalf("calls=%+v, want one windowed probe", prober.calls)
+	if len(prober.calls) != 2 || !prober.calls[0].Windowed || !prober.calls[1].Windowed {
+		t.Fatalf("calls=%+v, want windowed probes for both placements", prober.calls)
 	}
-	// The widest binding wins: the 58s intro window, not the 14s segment.
-	if prober.calls[0].SourceIn != 390_000 || prober.calls[0].SourceOut != 448_000 {
-		t.Fatalf("window=%d–%d, want 390000–448000", prober.calls[0].SourceIn, prober.calls[0].SourceOut)
+	// Each binding keeps its own source window, including the shorter segment.
+	if prober.calls[0].SourceIn != 0 || prober.calls[0].SourceOut != 14_000 {
+		t.Fatalf("segment window=%d–%d, want 0–14000", prober.calls[0].SourceIn, prober.calls[0].SourceOut)
+	}
+	if prober.calls[1].SourceIn != 390_000 || prober.calls[1].SourceOut != 448_000 {
+		t.Fatalf("intro window=%d–%d, want 390000–448000", prober.calls[1].SourceIn, prober.calls[1].SourceOut)
 	}
 }
 

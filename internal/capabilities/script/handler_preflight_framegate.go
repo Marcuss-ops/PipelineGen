@@ -29,15 +29,21 @@ func (h *HandlerGenerate) collectPreflightFrameGate(ctx context.Context, env *sc
 		certs[req.ClipID] = framegate.MediaCertificate{AssetID: req.ClipID, SHA256: fact.ContentSHA256,
 			FPS: framegate.FPS{Num: fact.FPSNum, Den: fact.FPSDen}, FrameCount: fact.FrameCount,
 			DurationMS: fact.StreamDurationMS}
-		scenes := req.Scenes
-		if len(scenes) == 0 {
-			scenes = []string{req.ClipID}
+		windows := req.Windows
+		if len(windows) == 0 {
+			scenes := req.Scenes
+			if len(scenes) == 0 {
+				scenes = []string{req.ClipID}
+			}
+			for _, scene := range scenes {
+				windows = append(windows, scriptpkg.ClipRequirementWindow{SceneID: scene, StartMS: req.StartMS, DurationMS: req.DurationMS})
+			}
 		}
-		for _, scene := range scenes {
-			p := framegate.Placement{SceneID: scene, ClipID: req.ClipID, SourceInMS: req.StartMS}
-			if req.DurationMS > 0 {
-				p.SourceOutMS = req.StartMS + req.DurationMS
-				p.DurationMS = req.DurationMS
+		for _, window := range windows {
+			p := framegate.Placement{SceneID: window.SceneID, ClipID: req.ClipID, SourceInMS: window.StartMS}
+			if window.DurationMS > 0 {
+				p.SourceOutMS = window.StartMS + window.DurationMS
+				p.DurationMS = window.DurationMS
 				p.Resolved = true
 			} else {
 				p.TTSDependent = true

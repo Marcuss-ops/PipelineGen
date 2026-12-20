@@ -866,21 +866,34 @@ func (h *HandlerGenerate) collectPreflightSubtitles(ctx context.Context, reqs []
 				req.ClipID))
 			continue
 		}
-		for _, language := range languages {
-			var err error
-			if windowed, ok := h.preflightSubtitles.(scriptgen.ClipWindowSubtitleProber); ok && req.DurationMS > 0 {
-				err = windowed.ProbeClipSubtitleWindow(ctx, req.ClipID, language, req.StartMS, req.StartMS+req.DurationMS)
-			} else {
-				err = h.preflightSubtitles.ProbeClipSubtitle(ctx, req.ClipID, language)
-			}
-			if err == nil {
-				continue
-			}
-			if i < len(checks) {
-				checks[i].Problems = append(checks[i].Problems, err.Error())
-				checks[i].OK = false
-			} else {
-				report.Errors = append(report.Errors, "asset "+req.ClipID+": "+err.Error())
+		windows := req.Windows
+		if len(windows) == 0 && req.DurationMS > 0 {
+			windows = []scriptpkg.ClipRequirementWindow{{StartMS: req.StartMS, DurationMS: req.DurationMS}}
+		}
+		if len(windows) == 0 {
+			windows = []scriptpkg.ClipRequirementWindow{{}}
+		}
+		for _, window := range windows {
+			for _, language := range languages {
+				var err error
+				if windowed, ok := h.preflightSubtitles.(scriptgen.ClipWindowSubtitleProber); ok && window.DurationMS > 0 {
+					err = windowed.ProbeClipSubtitleWindow(ctx, req.ClipID, language, window.StartMS, window.StartMS+window.DurationMS)
+				} else {
+					err = h.preflightSubtitles.ProbeClipSubtitle(ctx, req.ClipID, language)
+				}
+				if err == nil {
+					continue
+				}
+				if i < len(checks) {
+					where := window.SceneID
+					if where != "" {
+						err = fmt.Errorf("scene %s: %w", where, err)
+					}
+					checks[i].Problems = append(checks[i].Problems, err.Error())
+					checks[i].OK = false
+				} else {
+					report.Errors = append(report.Errors, "asset "+req.ClipID+": "+err.Error())
+				}
 			}
 		}
 	}

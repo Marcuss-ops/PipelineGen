@@ -337,26 +337,25 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 	// a clip cut for 52,01 s and used as 53,01 s used to fail mid-render. The
 	// check only runs when the payload declares the window, so payloads that
 	// derive it from the asset are never judged against a guess.
-	if req.DurationMS >= 0 && fact.DurationMS > 0 {
-		// ONE rule for both directions (ticket 16, P0-2). The old check only
-		// refused overflow, so a full-clip window shorter than the physical clip
-		// (14s declared, 17s rendered) passed and the final job refused it after
-		// 90 renders. A genuine short trim must declare start_ms > 0.
-		if _, err := scriptpkg.ResolveClipPlaybackWindow(req.StartMS, req.DurationMS, fact.DurationMS); err != nil {
-			check.Problems = append(check.Problems, "CLIP_DURATION_MISMATCH: "+err.Error())
+	windows := req.Windows
+	if len(windows) == 0 && req.DurationMS > 0 {
+		windows = []scriptpkg.ClipRequirementWindow{{StartMS: req.StartMS, DurationMS: req.DurationMS}}
+	}
+	for _, window := range windows {
+		if fact.DurationMS <= 0 {
+			continue
 		}
-		// Bug B (2026-12-16): also compare on the frame grid. A container
-		// duration such as 14.791667s can pass the ±250ms ms tolerance while
-		// the file carries fewer frames; finaljob later dies with
-		// LOCAL_ENCODE_FORBIDDEN (window_past_source) after the full render.
+		if _, err := scriptpkg.ResolveClipPlaybackWindow(window.StartMS, window.DurationMS, fact.DurationMS); err != nil {
+			check.Problems = append(check.Problems, fmt.Sprintf("CLIP_DURATION_MISMATCH [%d,%d): %s", window.StartMS, window.StartMS+window.DurationMS, err.Error()))
+		}
 		if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
 			physicalMS := fact.StreamDurationMS
 			if physicalMS <= 0 {
 				physicalMS = fact.DurationMS
 			}
 			if physicalMS > 0 {
-				if err := validateRequestedFramesAgainstCatalog(req.StartMS, req.DurationMS, physicalMS); err != nil {
-					check.Problems = append(check.Problems, err.Error())
+				if err := validateRequestedFramesAgainstCatalog(window.StartMS, window.DurationMS, physicalMS); err != nil {
+					check.Problems = append(check.Problems, fmt.Sprintf("scene %s: %s", window.SceneID, err.Error()))
 				}
 			}
 		}
