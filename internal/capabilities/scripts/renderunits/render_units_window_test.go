@@ -64,6 +64,29 @@ func TestLocalizedRenderClipFieldsLeavesUnknownNarrationClipDurationZero(t *test
 	}
 }
 
+func TestLocalizedRenderUnitClipFieldsDoesNotTreatFixedWindowAsPhysicalDuration(t *testing.T) {
+	clip := &contract.ClipReference{ID: "villa-intro", SourceInMS: 1000, SourceOutMS: 11000}
+	scene := contract.Scene{
+		ID:            "scene-intro",
+		DurationMS:    10000,
+		Clip:          clip,
+		Clips:         []*contract.ClipReference{clip},
+		ExecutionMode: kernelscript.SceneExecutionFixedMedia,
+	}
+	unit := RenderUnitsForScene(scene)[0]
+
+	_, _, _, physical := LocalizedRenderUnitClipFields(unit)
+	if physical != 0 {
+		t.Fatalf("unmeasured physical clip duration = %dms, want 0 (window is 10000ms)", physical)
+	}
+
+	clip.DurationUS = 14_000_000
+	_, _, _, physical = LocalizedRenderUnitClipFields(unit)
+	if physical != 14_000 {
+		t.Fatalf("measured physical clip duration = %dms, want 14000ms", physical)
+	}
+}
+
 func TestTicket15EstimatedSceneWindowUsesPhysicalClipDuration(t *testing.T) {
 	// cap-06's 14.8s number was a speech estimate, not the physical source
 	// duration. The catalog certifies 35s and a 16s render request fits it.

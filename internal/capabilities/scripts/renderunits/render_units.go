@@ -320,27 +320,17 @@ func LocalizedRenderClipFields(scene contract.Scene) (clipID, assetID, sha256 st
 // render needs from one render unit. It mirrors LocalizedRenderClipFields but
 // works on the unit's exact clip so every fixed-section clip fans out with its
 // own identity. The clip ID doubles as the media asset id
-// (ClipReference.ID is the canonical asset identity) and duration is converted
-// to milliseconds with the same fallback chain as the scene-level helper.
+// (ClipReference.ID is the canonical asset identity). durationMS is physical
+// source duration only. SourceOutMS and scene.DurationMS describe editorial
+// windows and must never be promoted to a physical source length.
 func LocalizedRenderUnitClipFields(unit SceneRenderUnit) (clipID, assetID, sha256 string, durationMS int64) {
 	clip := unit.Clip
 	if clip == nil {
 		return "", "", "", 0
 	}
-	estimated := isEstimatedSourceWindow(unit.Scene, clip)
-	_, sourceOutMS, windowMS := LocalizedRenderUnitWindow(unit)
 	durationMS = clip.DurationUS / 1000
 	if durationMS <= 0 && clip.Duration > 0 {
 		durationMS = int64(clip.Duration * 1000)
-	}
-	if durationMS <= 0 && !estimated && sourceOutMS > clip.SourceInMS {
-		durationMS = sourceOutMS - clip.SourceInMS
-	}
-	if durationMS <= 0 && !estimated && windowMS > 0 {
-		durationMS = windowMS
-	}
-	if durationMS <= 0 && !estimated && (unit.Scene.NativeClip || unit.Scene.ExecutionMode.Normalize().IsFixedMedia()) && unit.Scene.DurationMS > 0 {
-		durationMS = unit.Scene.DurationMS
 	}
 	return clip.ID, clip.ID, clip.SHA256, durationMS
 }
