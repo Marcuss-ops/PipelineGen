@@ -22,8 +22,8 @@ if (( $# > 0 )); then
     arg="${args[$i]}"
     case "$arg" in
       --allow-server-revision|--allow-commit-drift) ALLOW_SERVER_REVISION=1 ;;
-      --await-delivery) AWAIT_DELIVERY=1 ;;
-      --no-await-delivery) AWAIT_DELIVERY=0 ;;
+      --await-delivery) VELOX_AWAIT_DELIVERY=1 ;;
+      --no-await-delivery) VELOX_AWAIT_DELIVERY=0 ;;
       --ack-previous-failure)
         (( i+1 < ${#args[@]} )) || { echo "--ack-previous-failure richiede un motivo" >&2; exit 2; }
         i=$((i+1))
@@ -558,8 +558,8 @@ run_submit_or_preflight() {
           exit 1
         fi
         if [[ "$AWAIT_DELIVERY" == "1" ]]; then
-          delivery_terminal=$(printf "%s" "$body" | jq -r ".result.delivery.terminal // .delivery.terminal // empty")
-          if [[ "$delivery_terminal" == "false" ]]; then
+          delivery_terminal=$(printf "%s" "$body" | jq -r "(.result.delivery // .delivery // {}) | if .terminal == false then 0 elif .terminal == true then 1 else -1 end")
+          if [[ "$delivery_terminal" == "0" ]]; then
             if (( waiting_for_delivery_reported == 0 )); then
               printf "job %s SUCCEEDED but delivery is still pending; waiting for Drive+index\\n" "$job_id" >&2
               waiting_for_delivery_reported=1
@@ -567,7 +567,7 @@ run_submit_or_preflight() {
             sleep "$6"
             continue
           fi
-          delivery_failed=$(printf "%s" "$body" | jq -r "((.result.delivery.drive.failed // 0) + (.result.delivery.index.failed // 0))")
+          delivery_failed=$(printf "%s" "$body" | jq -r "((.result.delivery // .delivery // {}).drive.failed // 0) + ((.result.delivery // .delivery // {}).index.failed // 0)")
           if [[ "$delivery_failed" =~ ^[0-9]+$ ]] && (( delivery_failed > 0 )); then
             printf "%s\\n" "$body" | jq --arg job_id "$job_id" "{job_id: \$job_id, status, delivery: (.result.delivery // .delivery), failure_class: \"delivery_failed\"}"
             exit 1

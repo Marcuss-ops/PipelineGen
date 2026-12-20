@@ -431,4 +431,13 @@ set -e
 [[ $code -eq 2 ]] || fail "empty project ack exit=$code, want 2; output=$out"
 grep -q 'motivo non vuoto' <<<"$out" || fail "empty project ack rejection not reported: $out"
 
+for delivery_json in \
+  '{"result":{"delivery":{"terminal":false,"drive":{"failed":2}}}}' \
+  '{"delivery":{"terminal":false,"drive":{"failed":2}}}'; do
+  terminal="$(jq -r '(.result.delivery // .delivery // {}) as $d | if ($d.terminal | type) == "boolean" then $d.terminal else "unknown" end' <<<"$delivery_json")"
+  failed="$(jq -r '((.result.delivery // .delivery // {}).drive.failed // 0) + ((.result.delivery // .delivery // {}).index.failed // 0)' <<<"$delivery_json")"
+  [[ "$terminal" == "false" ]] || fail "delivery false was lost: $delivery_json -> $terminal"
+  [[ "$failed" == "2" ]] || fail "delivery failures were lost: $delivery_json -> $failed"
+done
+
 echo "OK: submit-and-poll tests passed"
