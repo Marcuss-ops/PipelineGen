@@ -18,6 +18,9 @@ func TestAppendFinalJobPostSegmentScenesMakesCodaVisibleToRenderPhase(t *testing
 	result := &contract.GenerateResult{Scenes: []contract.Scene{{
 		ID: "narration-01", Index: 0, DurationUS: 12_000_000,
 		Text: map[contract.Language]string{"it": "raccordo"},
+	}, {
+		ID: "epilogo-finale", Index: 1, DurationUS: 600_000_000,
+		Text: map[contract.Language]string{"it": "epilogo"},
 	}}}
 	req := contract.GenerateRequest{
 		FinalJob: true, SourceLanguage: "it",
@@ -30,16 +33,21 @@ func TestAppendFinalJobPostSegmentScenesMakesCodaVisibleToRenderPhase(t *testing
 	}
 
 	appendFinalJobPostSegmentScenes(result, req)
-	if len(result.Scenes) != 2 || !result.Scenes[1].ExecutionMode.IsFixedMedia() ||
-		result.Scenes[1].FixedPlayback == nil || !result.Scenes[1].FixedPlayback.Valid() {
+	if len(result.Scenes) != 3 || result.Scenes[0].ID != "narration-01" ||
+		result.Scenes[1].ID != "finaljob-post-segment-narration-01" ||
+		result.Scenes[2].ID != "epilogo-finale" {
+		t.Fatalf("post-segment scene order = %+v, want narration, its coda, then final epilogue", result.Scenes)
+	}
+	if !result.Scenes[1].ExecutionMode.IsFixedMedia() || result.Scenes[1].FixedPlayback == nil || !result.Scenes[1].FixedPlayback.Valid() {
 		t.Fatalf("render-phase scenes = %+v, want the fixed post-segment coda appended", result.Scenes)
 	}
 	if _, err := ArtifactCheckpointKey(result.Scenes[1].ID, "clip-a", "it"); err != nil {
 		t.Fatalf("post-segment scene ID %q is not valid in durable render checkpoints: %v", result.Scenes[1].ID, err)
 	}
 	appendFinalJobPostSegmentScenes(result, req)
-	if len(result.Scenes) != 2 {
-		t.Fatalf("second projection duplicated a post-segment render scene: %d scenes", len(result.Scenes))
+	if len(result.Scenes) != 3 || result.Scenes[1].ID != "finaljob-post-segment-narration-01" ||
+		result.Scenes[2].ID != "epilogo-finale" {
+		t.Fatalf("second projection changed coda order or duplicated a scene: %+v", result.Scenes)
 	}
 }
 

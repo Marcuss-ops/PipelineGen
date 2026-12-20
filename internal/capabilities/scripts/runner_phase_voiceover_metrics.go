@@ -192,20 +192,52 @@ func appendFinalJobPostSegmentScenes(result *contract.GenerateResult, req contra
 		return
 	}
 	projected := finalJobAudioInput(*result, primaryVoiceoverLanguage(req), req.MediaPlan.PostSegments)
-	existing := make(map[string]struct{}, len(result.Scenes))
+	originalByID := make(map[string]contract.Scene, len(result.Scenes))
 	for _, scene := range result.Scenes {
-		existing[scene.ID] = struct{}{}
+		originalByID[scene.ID] = scene
 	}
+	ordered := make([]contract.Scene, 0, len(projected.Scenes))
+	seen := make(map[string]struct{}, len(projected.Scenes))
 	for _, scene := range projected.Scenes {
-		if !strings.HasPrefix(scene.ID, "finaljob-post-segment-") {
+		id := strings.TrimSpace(scene.ID)
+		if id == "" {
 			continue
 		}
-		if _, ok := existing[scene.ID]; ok {
+		if _, ok := seen[id]; ok {
 			continue
 		}
-		scene.Index = len(result.Scenes)
-		result.Scenes = append(result.Scenes, scene)
-		existing[scene.ID] = struct{}{}
+		seen[id] = struct{}{}
+		if strings.HasPrefix(id, "finaljob-post-segment-") {
+			// Keep each clip-only coda in the position projected by
+			// finalJobAudioInput, directly after its narration scene. Appending
+			// every coda to the end moved all original clip audio after the
+			// final epilogue, so the measured editorial gate saw a zero-minute
+			// epilogue and rejected otherwise complete longform audio.
+			ordered = append(ordered, scene)
+			continue
+		}
+		if original, ok := originalByID[id]; ok {
+			// Projection rewrites audio fields for compilation. The render phase
+			// needs the original base scene, so use projection for ordering only.
+			ordered = append(ordered, original)
+		} else {
+			ordered = append(ordered, scene)
+		}
+	}
+	for _, scene := range result.Scenes {
+		id := strings.TrimSpace(scene.ID)
+		if id == "" {
+			continue
+		}
+		if _, ok := seen[id]; ok {
+			continue
+		}
+		seen[id] = struct{}{}
+		ordered = append(ordered, scene)
+	}
+	result.Scenes = ordered
+	for i := range result.Scenes {
+		result.Scenes[i].Index = i
 	}
 }
 
