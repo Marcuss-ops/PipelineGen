@@ -100,6 +100,13 @@ func TestClassifyRunFailure_MeasuredMessages(t *testing.T) {
 			want:    job.FailureDeterministic,
 		},
 		{
+			name:    "word budget rejection is deterministic across durable retries",
+			stage:   "GENERATING_SCENE_TEXT",
+			code:    "WORD_BUDGET_FAILED",
+			message: "script word budget: scene-01 generated 214 words, allowed 120..180",
+			want:    job.FailureDeterministic,
+		},
+		{
 			name:    "unusable timed cues are a source defect, not a transient render failure",
 			stage:   "RENDERING_VIDEO",
 			code:    "RENDERING_FAILED",

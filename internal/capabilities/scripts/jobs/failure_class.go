@@ -71,6 +71,15 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		return job.FailureDeterministic
 	}
 
+	// Word-budget failures are emitted as a stable typed code by deriveErrorCode.
+	// The payload and generated text are already fixed for this durable run, so
+	// retrying the same request cannot bring the word count inside its bounds.
+	// Without this case the code fell through to Unknown and consumed provider
+	// retries even though no provider call could change the measured text.
+	if code == "WORD_BUDGET_FAILED" {
+		return job.FailureDeterministic
+	}
+
 	switch code {
 	case "EMPTY_RESULT", "SEMANTIC_CERTIFICATION_FAILED", "DOCUMENT_FAILED", "IMAGE_PREFLIGHT_FAILED":
 		// Certification/contract: the same inputs produce the same verdict.
