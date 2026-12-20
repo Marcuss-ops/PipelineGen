@@ -68,13 +68,13 @@ func TestValidateEditorialBudgetRejectsShortDuration(t *testing.T) {
 	}
 }
 
-func TestValidateEditorialBudgetRejectsEpilogueOutsideSixToNineMinutes(t *testing.T) {
+func TestValidateEditorialBudgetRejectsEpilogueOutsideTenToFifteenMinutes(t *testing.T) {
 	for _, tc := range []struct {
 		name string
 		epi  int64
 	}{
-		{name: "too short", epi: 5 * 60_000_000},
-		{name: "too long", epi: 10 * 60_000_000},
+		{name: "too short", epi: 9 * 60_000_000},
+		{name: "too long", epi: 16 * 60_000_000},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			plan := editorialPlan(32, 48_000_000, 42*60_000_000, tc.epi)

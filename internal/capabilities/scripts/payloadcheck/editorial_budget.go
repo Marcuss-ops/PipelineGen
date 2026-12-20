@@ -8,8 +8,8 @@ import (
 )
 
 const (
-	// Keep the closing section concise: about 6–9 minutes at the observed
-	// Italian TTS rate (~150 wpm). Certified audio duration remains final.
+	// Keep a substantial final closing section; certified audio duration
+	// remains the final authority at runtime. Word bounds are a coarse guard.
 	// The certified audio duration remains the final authority at runtime.
 	epilogueMinWords = 900
 	epilogueMaxWords = 1350
@@ -62,7 +62,7 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_MISSING longform requires min_duration_ms and max_duration_ms", ref))
 	}
 
-	// Epilogue aggregate budget (900-1350 words, ~6-9 minutes).
+	// Epilogue aggregate word budget (900-1350 words); runtime verifies duration.
 	epilogueWords := 0
 	epilogueIDs := make([]string, 0, 2)
 	for _, seg := range segments {
