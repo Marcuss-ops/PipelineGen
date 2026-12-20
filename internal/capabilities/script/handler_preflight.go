@@ -544,6 +544,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	h.collectPreflightAssets(ctx, reqs, &report)
 	h.collectPreflightFrameGate(ctx, env, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
+	collectFinalJobStockPoolIdentity(env, &report)
 	collectSceneVisualCoverage(env, &report)
 	h.collectPreflightPublishing(ctx, env, &report)
 	h.collectPreflightDriveFolders(ctx, env, &report)

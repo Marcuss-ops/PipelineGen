@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strings"
 
+	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
@@ -40,6 +41,25 @@ func (h *HandlerGenerate) collectPreflightStock(ctx context.Context, env *script
 			}
 			report.Errors = append(report.Errors, "stock "+stockCheckLabel(check)+": "+strings.Join(check.Problems, "; "))
 		}
+	}
+}
+
+// collectFinalJobStockPoolIdentity applies the same single-pool decision used
+// by prewarm and final-job construction while the request is still at the
+// preflight boundary. Multiple folders are a payload defect; discovering them
+// after TTS and rendering only makes the operator pay for an impossible handoff.
+func collectFinalJobStockPoolIdentity(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
+	if env == nil || report == nil || !env.FinalJob {
+		return
+	}
+	req, err := scriptgen.BuildGenerateRequest(env, "preflight")
+	if err != nil {
+		// Contract validation already reports malformed input. Avoid adding a
+		// second, less actionable error for the same invalid envelope.
+		return
+	}
+	if _, err := scriptgen.FinalJobStockPoolFolder(req); err != nil {
+		report.Errors = append(report.Errors, "stock pool: "+err.Error())
 	}
 }
 

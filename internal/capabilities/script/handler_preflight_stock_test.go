@@ -415,3 +415,44 @@ func TestAmbiguousStockBindingNamesTheRemedy(t *testing.T) {
 		t.Fatalf("problem %q asks to remove the recommended asset_id", problem)
 	}
 }
+
+func TestFinalJobPreflightRejectsMultipleStockPoolFolders(t *testing.T) {
+	env := &scriptpkg.GenerationEnvelopeV2{
+		Version: 3, FinalJob: true,
+		Items: []scriptpkg.GenerationItemV2{{
+			ID: "episode-1", Project: "episode-1", Title: "Topic", Language: "en",
+			MediaMode: scriptpkg.MediaModeStockOnly,
+			Source:    scriptpkg.SourceSpec{Type: scriptpkg.SourceText, Topic: "Topic", SourceText: "Episode text."},
+			Output: scriptpkg.OutputSpec{StockBindings: []scriptpkg.StockBindingInput{
+				{SegmentID: "segment-1", FolderID: "pool-a"},
+				{SegmentID: "segment-2", FolderID: "pool-b"},
+			}},
+		}},
+	}
+	report := preflightReport{}
+	collectFinalJobStockPoolIdentity(env, &report)
+	if len(report.Errors) != 1 || !strings.Contains(report.Errors[0], "multiple stock folders") ||
+		!strings.Contains(report.Errors[0], "pool-a") || !strings.Contains(report.Errors[0], "pool-b") {
+		t.Fatalf("errors = %v, want both conflicting pool IDs before submit", report.Errors)
+	}
+}
+
+func TestFinalJobPreflightAllowsRepeatedPlacementsInOneStockPool(t *testing.T) {
+	env := &scriptpkg.GenerationEnvelopeV2{
+		Version: 3, FinalJob: true,
+		Items: []scriptpkg.GenerationItemV2{{
+			ID: "episode-1", Project: "episode-1", Title: "Topic", Language: "en",
+			MediaMode: scriptpkg.MediaModeStockOnly,
+			Source:    scriptpkg.SourceSpec{Type: scriptpkg.SourceText, Topic: "Topic", SourceText: "Episode text."},
+			Output: scriptpkg.OutputSpec{StockBindings: []scriptpkg.StockBindingInput{
+				{SegmentID: "segment-1", FolderID: "pool-a"},
+				{SegmentID: "segment-2", FolderID: "pool-a"},
+			}},
+		}},
+	}
+	report := preflightReport{}
+	collectFinalJobStockPoolIdentity(env, &report)
+	if len(report.Errors) != 0 {
+		t.Fatalf("errors = %v, want repeated placements in one pool accepted", report.Errors)
+	}
+}
