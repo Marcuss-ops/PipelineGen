@@ -1,6 +1,14 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-19
+**Aggiornato:** 2026-12-20
+
+## Script Generate — 2026-12-20
+
+[Blocchi dei video finali, diagnosi e verifiche di chiusura](script-generate-20261220/00-INDEX.md)
+— **18 aperti** (9 P0, 8 P1, 1 P2). Prima di riattivare il batch verificare
+[i payload ancora in coda](script-generate-20261220/13-coda.md). Per Villa Milano
+partire dalla [durata delle intro](script-generate-20261220/01-durata-sorgente.md).
+La serie copre anche fonti, stock, preflight, TTS, ripresa, release e consegna Drive.
 
 ## Riconciliazione degli stati — 2026-12-19
 

@@ -1,0 +1,54 @@
+# SG-11 — Fermare i job con errori deterministici e mostrare la causa
+
+**Stato:** PARZIALE · `WORD_BUDGET_FAILED` ora è deterministico in `927380f47`; concorrenza render e conteggio retry ancora aperti
+
+**Priorità:** P0
+
+**Area:** Runner e osservabilità
+
+**Dipendenze per la chiusura:** nessuna
+
+[Indice della serie](00-INDEX.md) · Sessione, righe 22545–22555, 43801, 45833 e 48177–49035
+
+## Problema e riproduzione
+
+Il job Villa risultava ancora in lavorazione al 70% quando i log riportavano cinque errori di accodamento dell’intro. La sessione è arrivata all’annullamento manuale. In altri casi un errore di budget è stato classificato come VOICEOVER_FAILED/provider. I riepiloghi con attempt 50/3 o 91/3 richiedono di distinguere tentativi, riprese e attese. Non dimostrano da soli altrettanti rendering completi.
+
+## Dove intervenire
+
+- [`runner_fixed_render.go`](../../../internal/capabilities/scripts/runner_fixed_render.go)
+- [`scene_ready_coordinator.go`](../../../internal/capabilities/scripts/scene_ready_coordinator.go)
+- [`runner_retry.go`](../../../internal/capabilities/scripts/runner_retry.go)
+- [`failure_class.go`](../../../internal/capabilities/scripts/jobs/failure_class.go)
+- [`generation_handler.go`](../../../internal/capabilities/scripts/jobs/generation_handler.go)
+
+## Soluzione passo per passo
+
+1. Riprodurre un errore di accodamento immediato con cinque intro, callback concorrenti e una voce ancora attiva. Tracciare il primo errore dal sink OnFailed alle barriere del coordinatore e al record durevole. Misurare quando il padre conosce l’esito.
+
+2. Trasportare la causa tipizzata e il contesto della posizione attraverso gli involucri di errore. Aggiornare deriveErrorCode e classifyRunFailure per distinguere finestra impossibile, budget violato, dipendenza assente, errore remoto transitorio e annullamento.
+
+3. Al primo errore definitivo impedire nuovi invii del tentativo, annullare il lavoro dipendente tramite il contesto e raccogliere le goroutine già partite. Assicurare un solo esito per posizione. Conservare il primo errore utile anche se giungono cancellazioni successive.
+
+4. Persistire esito, fase, codice e messaggio prima di notificare il padre. Mostrare nel polling quante unità sono riuscite, fallite e ancora attive. Rendere distinguibile l’attesa legittima di un figlio da una fase ferma.
+
+5. Contare separatamente esecuzioni effettive, riprese del runner e attese. Applicare il limite di retry ai soli errori recuperabili. Per esiti remoti incerti riconciliare prima il job già inviato.
+
+## Prove da aggiungere
+
+- Simulare cinque errori simultanei, fallimento del primo invio, callback tardiva e annullamento utente. Verificare assenza di attese residue e doppie transizioni terminali.
+- Provare 50 attese senza lavoro effettivo e un errore di budget. Nessuno deve apparire come un guasto intermittente del provider.
+- Simulare un timeout recuperabile seguito da successo, misurando i tentativi con un orologio finto.
+
+Comandi di verifica dalla radice di PipelineGen dopo la modifica
+
+```bash
+go test ./internal/capabilities/scripts/jobs -count=1
+go test -race ./internal/capabilities/scripts -run 'SceneReady|FixedMedia|Retry|Failure' -count=1
+```
+
+## Criteri di chiusura
+
+- [ ] Un rifiuto deterministico arriva al padre senza intervento manuale né un nuovo tentativo uguale.
+- [ ] Le attese non consumano il contatore degli errori e il riepilogo è interpretabile.
+- [ ] Il test concorrente termina entro la scadenza della fixture e passa con il rilevatore di race.
