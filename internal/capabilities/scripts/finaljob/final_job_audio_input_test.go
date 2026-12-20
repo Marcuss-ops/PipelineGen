@@ -52,6 +52,9 @@ func TestFinalJobPostSegmentCreatesOneFixedRenderUnitPerClip(t *testing.T) {
 	if !post.ExecutionMode.IsFixedMedia() {
 		t.Fatalf("post-segment execution mode = %q, want fixed media for render fan-out", post.ExecutionMode)
 	}
+	if post.FixedPlayback == nil || !post.FixedPlayback.Valid() || post.FixedPlayback.AudioMode != scriptpkg.FixedPlaybackOriginalClip {
+		t.Fatalf("post-segment playback = %+v, want a valid original-clip policy for audio preparation", post.FixedPlayback)
+	}
 	units := renderunits.RenderUnitsForScene(post)
 	if len(units) != 2 || units[0].Clip.ID != "clip-a" || units[0].ClipIndex != 0 || units[1].Clip.ID != "clip-b" || units[1].ClipIndex != 1 {
 		t.Fatalf("post-segment render units = %+v, want both clips in declared order", units)

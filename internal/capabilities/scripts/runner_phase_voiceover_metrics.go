@@ -197,7 +197,7 @@ func appendFinalJobPostSegmentScenes(result *contract.GenerateResult, req contra
 		existing[scene.ID] = struct{}{}
 	}
 	for _, scene := range projected.Scenes {
-		if !strings.HasPrefix(scene.ID, "finaljob-post-segment/") {
+		if !strings.HasPrefix(scene.ID, "finaljob-post-segment-") {
 			continue
 		}
 		if _, ok := existing[scene.ID]; ok {

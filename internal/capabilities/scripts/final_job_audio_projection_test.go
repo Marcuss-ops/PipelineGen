@@ -30,8 +30,12 @@ func TestAppendFinalJobPostSegmentScenesMakesCodaVisibleToRenderPhase(t *testing
 	}
 
 	appendFinalJobPostSegmentScenes(result, req)
-	if len(result.Scenes) != 2 || !result.Scenes[1].ExecutionMode.IsFixedMedia() {
+	if len(result.Scenes) != 2 || !result.Scenes[1].ExecutionMode.IsFixedMedia() ||
+		result.Scenes[1].FixedPlayback == nil || !result.Scenes[1].FixedPlayback.Valid() {
 		t.Fatalf("render-phase scenes = %+v, want the fixed post-segment coda appended", result.Scenes)
+	}
+	if _, err := ArtifactCheckpointKey(result.Scenes[1].ID, "clip-a", "it"); err != nil {
+		t.Fatalf("post-segment scene ID %q is not valid in durable render checkpoints: %v", result.Scenes[1].ID, err)
 	}
 	appendFinalJobPostSegmentScenes(result, req)
 	if len(result.Scenes) != 2 {

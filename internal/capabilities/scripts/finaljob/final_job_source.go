@@ -258,7 +258,9 @@ func FinalJobAudioInput(result contract.GenerateResult, language contract.Langua
 	return result
 }
 
-const finalJobPostSegmentScenePrefix = "finaljob-post-segment/"
+// Keep the synthetic scene identity within the durable artifact-key grammar:
+// slashes are path separators and cannot be embedded in one checkpoint key.
+const finalJobPostSegmentScenePrefix = "finaljob-post-segment-"
 
 func finalJobPostSegmentSceneID(sceneID string) string {
 	return finalJobPostSegmentScenePrefix + strings.TrimSpace(sceneID)
@@ -317,6 +319,7 @@ func finalJobPostSegmentAudioScene(sceneID string, plans []mediadomain.PostSegme
 		// Treat the coda as fixed media so the render fan-out preserves each
 		// source window and the final handoff can bind the exact certified clip.
 		ExecutionMode: scriptpkg.SceneExecutionFixedMedia,
+		FixedPlayback: &scriptpkg.FixedPlaybackPolicy{AudioMode: scriptpkg.FixedPlaybackOriginalClip},
 	}
 	var offsetUS int64
 	for _, clip := range clips {

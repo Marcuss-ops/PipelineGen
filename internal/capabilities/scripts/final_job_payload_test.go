@@ -1490,7 +1490,7 @@ func TestBuildFinalJobPayloadsPlacesPostSegmentAtSceneEnd(t *testing.T) {
 				// narration scene, so scene-1 keeps 3 of its 5 seconds.
 				Segments: []capabilityaudio.TimelineSegment{
 					{ID: "scene-1", DurationUS: 3_000_000},
-					{ID: "finaljob-post-segment/scene-1", DurationUS: 2_000_000,
+					{ID: "finaljob-post-segment-scene-1", DurationUS: 2_000_000,
 						AudioIntents: []capabilityaudio.AudioIntent{{
 							Mode: capabilityaudio.AudioClip, ClipAssetID: "post-clip",
 							SourceDurationUS: 2_000_000, TimelineDurationUS: 2_000_000,
