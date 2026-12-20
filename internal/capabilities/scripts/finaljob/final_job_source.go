@@ -328,7 +328,11 @@ func finalJobPostSegmentAudioScene(sceneID string, plans []mediadomain.PostSegme
 			TimelineOffsetUS: offsetUS, TimelineDurationUS: durationUS,
 			UseOriginalAudio: true, ProtectedOriginalAudio: clip.Locked,
 		})
-		clipRef := &contract.ClipReference{ID: id, AudioAssetID: id, SourceInMS: clip.StartMs, SourceOutMS: clip.StartMs + clip.DurationMs, DurationUS: clip.DurationMs * 1000}
+		// DurationMs is this placement's requested playback span, not a
+		// measurement of the underlying media file. Keep it out of DurationUS,
+		// which downstream localized-render validation interprets as physical
+		// source duration.
+		clipRef := &contract.ClipReference{ID: id, AudioAssetID: id, SourceInMS: clip.StartMs, SourceOutMS: clip.StartMs + clip.DurationMs}
 		postScene.Clips = append(postScene.Clips, clipRef)
 		if postScene.Clip == nil {
 			postScene.Clip = clipRef
