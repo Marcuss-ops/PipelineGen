@@ -1,0 +1,22 @@
+# Verifica di script.generate del 20 dicembre 2026
+
+Esame statico su PipelineGen fe8e781 e simulazione isolata del runner batch. Nessun accesso ai processi attivi. [Registro incidenti esistente](00-INDEX.md).
+
+- [P0 — Invii duplicati durante ripresa e timeout](19-reinvio-batch.md)
+- [P0 — Evitare retry del piano audio respinto per budget editoriale](20-errori-budget.md)
+- [P0 — Identità della finestra nei checkpoint dei render](21-identita-render.md)
+- [P2 — Ridurre conversioni duplicate di PREPARE e FINALIZE](22-handoff-split.md)
+- [P1 — Limitare la memoria dei piani split e preservare la ripresa](23-cache-handoff.md)
+- [P2 — Doppia lettura completa del file nel recupero verso Drive](24-letture-render.md)
+
+## Versioni e verifica di rilascio
+- [PipelineGen fe8e781](https://github.com/Marcuss-ops/PipelineGen/commit/fe8e78138edc152eb7a069bb88a61ea390cc53f0)
+- [BrainRust e4069f3](https://github.com/Marcuss-ops/BrainRust/commit/e4069f3b27380766ed18f879a4943e4c8149e4fd)
+- [RenderingGen 9e41137](https://github.com/Marcuss-ops/RenderingGen/commit/9e41137880f68730a051f7be0c485efc5b4d7775)
+- [Chronon3d 3b547fa](https://github.com/Marcuss-ops/Chronon3d/commit/3b547fa984df3729bfb24f42323db493ce326f62)
+- [VeloxEditing 89704cf](https://github.com/Marcuss-ops/VeloxEditing/commit/89704cfe10e25ca6ac3022f1e15f0676fe0dd4d2)
+
+VeloxEditing 89704cf fissa refactored a 4f1b13a. Prima del canarino confrontare SHA del binario, checkout e gitlink. Verificare inclusione dei fix 927380f, 132d529 e fe8e781. Aggiornare il riferimento solo dopo test integrati. La versione installata resta da accertare.
+
+## Prova conclusiva
+Usare un episodio con due finestre della stessa clip, post-segmenti ed epilogo. Ripetere dopo arresto controllato prima di upload e dopo PREPARE. Correlare per episodio, revisione, run, unità e digest i contatori di chiamate effettive a generazione testo, TTS, render, upload, creazione remota e consegna. Separare le notifiche riprodotte, le attese e gli hit di cache. Per una ripresa con artefatti validi attendersi zero nuove produzioni delle unità completate e una sola consegna. Verificare anche la variante con cambio di una singola finestra.
