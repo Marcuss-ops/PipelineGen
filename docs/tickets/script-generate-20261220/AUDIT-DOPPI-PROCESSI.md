@@ -20,3 +20,10 @@ VeloxEditing 89704cf fissa refactored a 4f1b13a. Prima del canarino confrontare 
 
 ## Prova conclusiva
 Usare un episodio con due finestre della stessa clip, post-segmenti ed epilogo. Ripetere dopo arresto controllato prima di upload e dopo PREPARE. Correlare per episodio, revisione, run, unità e digest i contatori di chiamate effettive a generazione testo, TTS, render, upload, creazione remota e consegna. Separare le notifiche riprodotte, le attese e gli hit di cache. Per una ripresa con artefatti validi attendersi zero nuove produzioni delle unità completate e una sola consegna. Verificare anche la variante con cambio di una singola finestra.
+
+## Verifica del 21 dicembre 2026
+
+- [SG-25 · P0 · Verificare le finestre sui file effettivi](25-durate-localizzate.md)
+- [SG-26 · P0 · Verificare la copertura dell’epilogo per lingua](26-epilogo-lingua.md)
+- [SG-27 · P1 · Limiti di script.generate e configurazione effettiva](27-limiti-generatore.md)
+- [SG-28 · P0 · Contare una volta il fallimento di un tentativo con più render](28-contatore-run.md)
