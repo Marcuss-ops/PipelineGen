@@ -152,7 +152,10 @@ Correzioni e migliorie successive
   `duration + 1s` leggendo la duration già nella metadata cache, prima di
   avviare yt-dlp/ffmpeg. Durata assente/non affidabile → non si rifiuta nulla
   (resta il gate ffprobe post-taglio). Test: `TestDownload_RejectsSectionPastSourceEOF`,
-  `TestDownload_AllowsSectionAtPublishedEOF`.
+  `TestDownload_AllowsSectionAtPublishedEOF`. Canarino live
+  `job_1797866215528815908_814a6afc` (finestra `*99:00:00-99:00:10` su un video
+  di 6346 s): terminato in **84 ms**, `retryable=false`, 0 retry, 0 processi
+  yt-dlp/ffmpeg avviati.
 - **Coverage mirror corretta**: `coveredSeconds()` unisce gli intervalli
   sovrapposti prima di confrontarli con la soglia 50%; sommarli poteva
   autorizzare un full-source non conveniente. Test:
