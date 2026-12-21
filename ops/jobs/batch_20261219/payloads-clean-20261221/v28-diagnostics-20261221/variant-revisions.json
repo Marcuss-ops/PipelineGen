@@ -1,0 +1,41 @@
+{
+  "note": "Found in V28 durable checkpoint localized_renders and RenderingGen asset cache manifests; full SHA-256 is the asset object key.",
+  "revisions": {
+    "8222b77cd4e3f2a1": {
+      "scene_id": "finaljob-post-segment-clip-description-001",
+      "language": "it",
+      "clip_id": "yt_NvN20PiwvMo_44_58_v1",
+      "render_job_id": "yt_NvN20PiwvMo_44_58_v1:it:overlay-v7:8222b77cd4e3f2a1:ass:70e94fe0d847dec7",
+      "asset_id": "cliprender_f04bab8b8ed82ecd193de114",
+      "sha256": "f04bab8b8ed82ecd193de11457ec9cedd90906b37b7b0dfd0a3ed3a4c6e5e9e1",
+      "storage_key": "f04bab8b8ed82ecd193de11457ec9cedd90906b37b7b0dfd0a3ed3a4c6e5e9e1",
+      "size_bytes": 2053997,
+      "duration_ms": 7000,
+      "duration_us": 7000000,
+      "frame_count": 168,
+      "source_in_us": 1000,
+      "source_out_us": 7001000,
+      "local_path": "/var/tmp/pipelinegen/localization/yt_NvN20PiwvMo_44_58_v1.it.mp4",
+      "artifact_url": "http://localhost:9000/objects/f04bab8b8ed82ecd193de11457ec9cedd90906b37b7b0dfd0a3ed3a4c6e5e9e1",
+      "status": "RENDERED"
+    },
+    "e7f0b38d7f89d1ed": {
+      "scene_id": "finaljob-post-segment-epilogo-finale",
+      "language": "it",
+      "clip_id": "yt_NvN20PiwvMo_44_58_v1",
+      "render_job_id": "yt_NvN20PiwvMo_44_58_v1:it:overlay-v7:e7f0b38d7f89d1ed:ass:4efbeacd0e71c0c3",
+      "asset_id": "cliprender_5ffef3ae70d136bef041fc25",
+      "sha256": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+      "storage_key": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+      "size_bytes": 4071805,
+      "duration_ms": 14000,
+      "duration_us": 14000000,
+      "frame_count": 336,
+      "source_in_us": null,
+      "source_out_us": 14000000,
+      "local_path": "/var/tmp/pipelinegen/localization/yt_NvN20PiwvMo_44_58_v1.it.mp4",
+      "artifact_url": "http://localhost:9000/objects/5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+      "status": "RENDERED"
+    }
+  }
+}

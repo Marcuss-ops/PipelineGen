@@ -1,0 +1,55 @@
+{
+  "plan_sha256_meta": "e294e8d4f9d7da151afebfe4437e08e763a6a25990820a8ece349af0c405f39c",
+  "plan_sha256_recomputed": "e294e8d4f9d7da151afebfe4437e08e763a6a25990820a8ece349af0c405f39c",
+  "segments": 309,
+  "assets": 172,
+  "duration_us": 2669174000,
+  "segment_0211": {
+    "segment_id": "segment-0211",
+    "asset_id": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+    "sha256": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+    "timeline_start_frame": 32611,
+    "frame_count": 336,
+    "source_in_us": 0,
+    "source_duration_us": 14000000
+  },
+  "segment_0211_asset": {
+    "asset_id": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+    "sha256": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+    "size_bytes": 4071805,
+    "duration_us": 14000000,
+    "frame_count": 336,
+    "width": 1920,
+    "height": 1080,
+    "profile_id": "VELOX_ASSEMBLY_READY_V1"
+  },
+  "key_assets": {
+    "clip_description_001_position_segment_0005": {
+      "segment_id": "segment-0005",
+      "asset_id": "f04bab8b8ed82ecd193de11457ec9cedd90906b37b7b0dfd0a3ed3a4c6e5e9e1",
+      "sha256": "f04bab8b8ed82ecd193de11457ec9cedd90906b37b7b0dfd0a3ed3a4c6e5e9e1",
+      "timeline_start_frame": 1200,
+      "frame_count": 168,
+      "source_in_us": 0,
+      "source_duration_us": 7000000
+    },
+    "epilogo_finale_position_segment_0211": {
+      "segment_id": "segment-0211",
+      "asset_id": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+      "sha256": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+      "timeline_start_frame": 32611,
+      "frame_count": 336,
+      "source_in_us": 0,
+      "source_duration_us": 14000000
+    },
+    "post_epilogo_336f_segment_0262": {
+      "segment_id": "segment-0262",
+      "asset_id": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+      "sha256": "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367",
+      "timeline_start_frame": 49493,
+      "frame_count": 336,
+      "source_in_us": 0,
+      "source_duration_us": 14000000
+    }
+  }
+}

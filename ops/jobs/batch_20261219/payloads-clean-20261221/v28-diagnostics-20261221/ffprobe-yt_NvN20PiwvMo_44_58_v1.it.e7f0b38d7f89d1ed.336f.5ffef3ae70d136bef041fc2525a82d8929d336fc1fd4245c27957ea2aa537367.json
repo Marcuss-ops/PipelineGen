@@ -1,0 +1,15 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "avg_frame_rate": "24/1",
+            "duration": "14.000000",
+            "nb_read_frames": "336"
+        }
+    ]
+}
