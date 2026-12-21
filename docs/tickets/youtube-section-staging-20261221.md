@@ -199,6 +199,19 @@ state eseguite perché la coda aveva 5–6 job `RUNNING` di altri workstream e
 un drain sicuro non era disponibile. La configurazione di produzione resta
 quindi sui default 15 s / 4 (nessun ENV impostato).
 
+## Chiusura canary non terminati — 21/12 18:56Z
+
+I canary `probe=true`/`register=false` non potevano diventare `SUCCEEDED`:
+la barriera di delivery attendeva uno stato dell'indice che quei job non
+creano (ticket 24), generando deferral infiniti (`d569317a`: 118
+`job_deferred`, 1.204 eventi). Fix `77ee35eeb`:
+`skipDeliveryBarrier = req.Probe || (req.Register != nil && !*req.Register)`
+con test di regressione. Dopo il deploy, i 3 canary risottomessi
+(`ccea3496`, `061513ff`, `2d39a33f`) sono tutti `SUCCEEDED` con 8–12 eventi e
+zero deferral, senza scrivere in Drive o nell'indice. Il segmento 56–96 s
+che era fallito nel canary cold verifica 40,000 s / 19 MB. Mappa completa dei
+vecchi job: `ops/jobs/rai_garlasco_20261221/CANARY-RESOLUTION.md`.
+
 ## Deploy / rollback
 
 - Richiede ricompilazione di `bin/pipelinegen` e riavvio in drain (non

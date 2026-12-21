@@ -8,7 +8,7 @@
 riconsegnati e verificati (`issues=0`, copyright 52/52 verified); ticket 5/5 chiusi, replace con canary live. Vedi anche il
 [changelog del 21/12](../changelog/2026-12-21.md), il [ticket staging/mirror](youtube-section-staging-20261221.md)
 (mirror attivo, matrice knob 9/9) e il [benchmark NVENC](perf_recent_jobs_20261205/05-youtube-ingest-latency.md)
-(decisione: mantenere `p6`).
+(decisione: mantenere `p6`) e la [risoluzione canary](../../ops/jobs/rai_garlasco_20261221/CANARY-RESOLUTION.md) (8 job chiusi, 3 risottomessi con successo).
 
 ## Script Generate — 2026-12-20
 
