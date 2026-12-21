@@ -17,7 +17,10 @@ func main() {
 	ctx := context.Background()
 	_ = ctx
 	db, err := openPG(ctx, dsn)
-	if err != nil { fmt.Println("OPEN-ERR:", err); os.Exit(1) }
+	if err != nil {
+		fmt.Println("OPEN-ERR:", err)
+		os.Exit(1)
+	}
 	defer db.Close()
 
 	ids := []string{
@@ -43,13 +46,17 @@ func main() {
 
 func openPG(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
 	cfg, err := pgxpool.ParseConfig(dsn)
-	if err != nil { return nil, err }
+	if err != nil {
+		return nil, err
+	}
 	return pgxpool.NewWithConfig(ctx, cfg)
 }
 
 func readDSN() string {
 	b, err := os.ReadFile(".env")
-	if err != nil { panic(err) }
+	if err != nil {
+		panic(err)
+	}
 	for _, line := range strings.Split(string(b), "\n") {
 		if strings.HasPrefix(line, "PIPELINEGEN_MEDIA_POSTGRES_DSN=") {
 			return strings.TrimPrefix(line, "PIPELINEGEN_MEDIA_POSTGRES_DSN=")

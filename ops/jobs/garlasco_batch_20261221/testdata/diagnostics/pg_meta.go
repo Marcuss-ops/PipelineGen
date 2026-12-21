@@ -26,7 +26,10 @@ func main() {
 
 	for _, v := range os.Args[1:] {
 		rows, err := pool.Query(ctx, `SELECT id, COALESCE(metadata_json,'') FROM media_assets WHERE id LIKE 'yt_'||$1||'_%' ORDER BY id LIMIT 2`, v)
-		if err != nil { fmt.Println(v, "ERR", err); continue }
+		if err != nil {
+			fmt.Println(v, "ERR", err)
+			continue
+		}
 		for rows.Next() {
 			var id, mj string
 			_ = rows.Scan(&id, &mj)
@@ -34,7 +37,9 @@ func main() {
 			_ = json.Unmarshal([]byte(mj), &m)
 			et, _ := m["embedding_text"].(string)
 			tr, _ := m["clean_transcript"].(string)
-			if tr == "" { tr, _ = m["transcript"].(string) }
+			if tr == "" {
+				tr, _ = m["transcript"].(string)
+			}
 			fmt.Printf("%s | embedding_text_len=%d transcript_len=%d | et_head=%.70q\n", id, len(et), len(tr), et)
 		}
 		rows.Close()

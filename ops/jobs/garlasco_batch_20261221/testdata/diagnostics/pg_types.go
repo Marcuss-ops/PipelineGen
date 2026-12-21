@@ -25,7 +25,10 @@ func main() {
 
 	for _, v := range os.Args[1:] {
 		rows, err := pool.Query(ctx, `SELECT e.embedding_type, COUNT(*) FROM media_embeddings e WHERE e.asset_id LIKE 'yt_'||$1||'_%' GROUP BY e.embedding_type ORDER BY 1`, v)
-		if err != nil { fmt.Println(v, "ERR", err); continue }
+		if err != nil {
+			fmt.Println(v, "ERR", err)
+			continue
+		}
 		types := []string{}
 		for rows.Next() {
 			var t string

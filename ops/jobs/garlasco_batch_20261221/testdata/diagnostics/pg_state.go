@@ -25,7 +25,10 @@ func main() {
 
 	for _, v := range os.Args[1:] {
 		rows, err := pool.Query(ctx, `SELECT id, index_state, lifecycle_state, COALESCE(left(search_terms,60),'-'), COALESCE(language,'-'), COALESCE(original_language,'-') FROM media_assets WHERE id LIKE 'yt_'||$1||'_%' ORDER BY id LIMIT 3`, v)
-		if err != nil { fmt.Println(v, "ERR", err); continue }
+		if err != nil {
+			fmt.Println(v, "ERR", err)
+			continue
+		}
 		for rows.Next() {
 			var id, ist, lc, st, lg, olg string
 			_ = rows.Scan(&id, &ist, &lc, &st, &lg, &olg)
