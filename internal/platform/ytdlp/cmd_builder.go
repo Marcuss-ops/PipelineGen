@@ -299,17 +299,68 @@ func concurrentFragmentsArg(envKey string, fallback int) []string {
 // downloader owns the fetch. Zero regression surface by construction.
 const EnvHWAccel = "PIPELINEGEN_YTDLP_HWACCEL"
 
-// SectionHWAccelDownloaderArgs returns the --downloader-args pair that moves
-// a yt-dlp-internal ffmpeg decode leg onto the GPU. Nil when disabled.
-func (b *CommandBuilder) SectionHWAccelDownloaderArgs() []string {
+// EnvSectionHTTPChunkBytes is the operator knob for the ffmpeg HTTP request
+// chunk size used by time-windowed downloads (PIPELINEGEN_YTDLP_SECTION_HTTP_CHUNK_BYTES).
+const EnvSectionHTTPChunkBytes = "PIPELINEGEN_YTDLP_SECTION_HTTP_CHUNK_BYTES"
+
+// defaultSectionHTTPChunkBytes is the bounded Range size ffmpeg asks for.
+//
+// Why 4 MiB (measured against googlevideo 2026-12-21): Googlevideo throttles
+// an HTTP response larger than a few MiB — and every open-ended Range
+// ("bytes=0-", which is what ffmpeg sends on its own) — to roughly the
+// stream's playback bitrate (~155 KiB/s for a 1080p DASH file). A bounded
+// Range at or below ~5 MiB is served at full speed (5-9 MiB/s measured).
+// ffmpeg's -request_size splits the input into bounded Range requests, which
+// turned a 40s section fetch from 25s/23s into 0.5-0.7s with byte-identical
+// output. 4 MiB stays under the threshold with margin.
+const defaultSectionHTTPChunkBytes = 4 << 20
+
+// sectionHTTPChunkBytes resolves the bounded HTTP Range size for ffmpeg
+// section downloads. Unset/invalid keeps the 4 MiB default; an explicit
+// "off"/"0"/"disabled" returns 0 and omits the Range flags entirely (rollback
+// switch for an ffmpeg build that predates -request_size, e.g. 7.0.2-static).
+func sectionHTTPChunkBytes() int {
+	raw := strings.TrimSpace(os.Getenv(EnvSectionHTTPChunkBytes))
+	if raw == "" {
+		return defaultSectionHTTPChunkBytes
+	}
+	switch strings.ToLower(raw) {
+	case "off", "0", "disabled":
+		return 0
+	}
+	if parsed, err := strconv.Atoi(raw); err == nil && parsed > 0 {
+		return parsed
+	}
+	return defaultSectionHTTPChunkBytes
+}
+
+// SectionInputDownloaderArgs returns the --downloader-args pair for the INPUT
+// side of a yt-dlp-driven ffmpeg section fetch:
+//
+//   - --hwaccel <method> when enabled (GPU input decode; inert on the native
+//     downloader, decisive when ffmpeg owns the fetch)
+//   - -request_size <bytes> with -multiple_requests 1 so ffmpeg splits the
+//     fetch into bounded Range requests instead of an open-ended stream the
+//     CDN throttles to realtime (see defaultSectionHTTPChunkBytes)
+//
+// Always returns a pair: the Range flags apply even when hwaccel is disabled,
+// because the throttle is a property of the CDN, not of the decoder.
+func (b *CommandBuilder) SectionInputDownloaderArgs() []string {
+	parts := make([]string, 0, 6)
 	method := strings.TrimSpace(os.Getenv(EnvHWAccel))
 	if method == "" {
 		method = "auto"
 	}
-	if strings.EqualFold(method, "off") {
+	if !strings.EqualFold(method, "off") {
+		parts = append(parts, "-hwaccel", method)
+	}
+	if chunk := sectionHTTPChunkBytes(); chunk > 0 {
+		parts = append(parts, "-request_size", strconv.Itoa(chunk), "-multiple_requests", "1")
+	}
+	if len(parts) == 0 {
 		return nil
 	}
-	return []string{"--downloader-args", "ffmpeg_i:-hwaccel " + method}
+	return []string{"--downloader-args", "ffmpeg_i:" + strings.Join(parts, " ")}
 }
 
 // FormatArg returns the -f format string for YouTube downloads when addFormat

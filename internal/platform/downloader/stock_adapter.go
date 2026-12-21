@@ -46,6 +46,9 @@ func (a *StockDownloaderAdapter) Download(ctx context.Context, req *stockpipelin
 		MergeFormat:      req.MergeFormat,
 		NoPlaylist:       req.NoPlaylist,
 		UseCookies:       req.UseCookies,
+		// Sectioned stock windows of one source reuse the per-video metadata
+		// extraction instead of re-paying ~9s per window.
+		ReuseSectionMetadata: len(req.DownloadSections) > 0,
 	}
 
 	if err := a.inner.Download(ctx, dlReq); err != nil {

@@ -462,10 +462,17 @@ type ProcessSegmentCommand struct {
 	// PreDownloadedPath — i.e. the staged block's start. The pipeline seeks at
 	// (segment absolute start - PreDownloadedOffsetSec) inside that file, so the
 	// value is only meaningful together with PreDownloadedPath and MUST be 0
-	// when it is empty. It is exact because every staged block is downloaded
-	// with ForceKeyframes=true (the file starts at the requested timestamp, not
-	// at the keyframe before it).
+	// when it is empty. It is exact because a staged block's presentation
+	// timeline starts at the requested timestamp: a stream-copied section hides
+	// its keyframe pre-roll behind the MP4 edit list, and a force-keyframed one
+	// starts on an IDR at t=0.
 	PreDownloadedOffsetSec float64
+	// PreDownloadedStreamCopied is true when the staged block was fetched with
+	// ForceKeyframes=false (stream copy). The file presents t=0 at the requested
+	// start, but its container carries a hidden keyframe pre-roll that the
+	// accurate-seek canonical render trims; a -c copy cut would emit it instead,
+	// so copy-mode eligibility must be denied for such a source.
+	PreDownloadedStreamCopied bool
 	// RequireAllLanguagesBeforeVideo is the per-job override propagated from
 	// ExtractRequest. nil preserves the process-wide policy.
 	RequireAllLanguagesBeforeVideo *bool

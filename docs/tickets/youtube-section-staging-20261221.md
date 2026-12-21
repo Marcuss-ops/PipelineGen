@@ -1,0 +1,141 @@
+# YouTube `youtube.section_staging` — causa misurata e fix (2026-12-21)
+
+**Area:** `internal/platform/ytdlp/cmd_builder.go`,
+`internal/platform/downloader/downloader_ytdlp.go`,
+`internal/platform/downloader/youtube_info_cache.go`,
+`internal/capabilities/youtube/usecase/extraction_staging.go`
+
+**Stato:** implementato e verificato con test unitari + misura CLI sul binario
+yt-dlp/ffmpeg di produzione. **Non ancora deployato** (richiede build + drain).
+
+## Perché i job erano lenti
+
+Misura del 21/12 sul job `job_1797852237309793437_b86116c0` (Igor Sibaldi,
+14 segmenti → 13 blocchi, video 94 min):
+
+| Fase | Tempo |
+|---|---|
+| `youtube.section_staging` (13 blocchi, concorrenza 4) | ~800 s |
+| ultimo taglio locale | ~50 s |
+| `post_writer_finalize` | ~7 ms |
+
+Le cause, misurate sul host con gli stessi argomenti di produzione:
+
+1. **Throttling googlevideo su Range aperte.** `curl` con
+   `Range: bytes=0-` (e `0-20000000`) viene servito a ~155 KiB/s; un Range
+   **limitato** (`0-5000000`) viene servito a **5–9 MiB/s**. ffmpeg usa di
+   default Range aperte: un blocco da 40 s (~6 MiB, itag 137+140) impiegava
+   **22–25 s**.
+2. **`--force-keyframes-at-cuts` = doppio encode.** Per garantire l'offset
+   esatto, yt-dlp invocava ffmpeg con libx264 su tutto il blocco: **~200
+   CPU-secondi per blocco da 40 s a 1080p** (poi il cutter canonico ricodifica
+   di nuovo il clip). Con `ForceKeyframes=true` il singolo blocco costava 33 s
+   wall (25 s ffmpeg + ~7 s estrazione).
+3. **Estrazione yt-dlp ripetuta per ogni blocco.** Webpage + JS challenge
+   (node) + player API costano **~9 s per invocazione**; un job con 13 blocchi
+   ripagava la stessa estrazione della stessa sorgente 13 volte, occupando lo
+   slot globale (`youtube_global_concurrency: 6`) quindi generando anche
+   contesa/attesa tra job paralleli.
+
+Verifiche fatte con ffmpeg di produzione (`/usr/local/bin/ffmpeg` 7.0.2) e
+ffmpeg-nvenc 8.1.4:
+
+- `yt-dlp --download-sections` senza `--force-keyframes-at-cuts` scrive un MP4
+  con il pre-roll keyframe nascosto dietro l'edit list: la **presentation
+  timeline** ha `t=0` esattamente al secondo richiesto (frame a t=0 e t=10
+  confrontati via SSIM: 1.000 contro il riferimento; il keyframe precedente
+  darebbe 0.857). Quindi `segmentStart - blockStart` resta corretto.
+- dalla stessa fonte: 40 s di sezione passano da **~25 s a 0.5–1 s** con
+  `-request_size 4MiB -multiple_requests 1`; il file è byte-identico (md5
+  uguale).
+- con `--load-info-json` (estrazione fatta una volta per video) un blocco
+  sectioned passa da **~9.9 s a ~1.9 s**.
+- caveat: `-c copy` (CutCopy) su un blocco stream-copiato emette il pre-roll
+  nascosto. Per questi blocchi il cutter **deve** rendere (accurata seek +
+  encode canonico), quindi `PreDownloadedStreamCopied` forza
+  `CutModeNormalize`.
+
+## Modifiche
+
+- `ytdlp.CommandBuilder.SectionInputDownloaderArgs`: unisce `-hwaccel` a
+  `-request_size 4194304 -multiple_requests 1` (override con
+  `PIPELINEGEN_YTDLP_SECTION_HTTP_CHUNK_BYTES`).
+- `extraction_staging.go`: `ForceKeyframes: false` per i blocchi sectioned +
+  flag `StreamCopied` propagato fino a `ProcessSegmentCommand`.
+- `resolveSegmentCutModePolicy`: nega il CutCopy per blocchi stream-copiati
+  (resta un solo encode canonico per clip).
+- `youtube_info_cache.go`: cache metadata per video (TTL 20 min, single-flight
+  per video, file `--dump-json` in `$TMPDIR/pipelinegen-ytdlp-info`), usata
+  dalle fetch sectioned che passano `ReuseSectionMetadata` (stager YouTube).
+  Su qualunque errore del download con cache: invalidazione + retry con
+  estrazione live e ladder player-client completo.
+- Test: `TestSectionInputDownloaderArgs`,
+  `TestResolveSegmentCutMode_StreamCopiedStageNeverCopies`,
+  `TestDownload_SectionReusesCachedMetadata`,
+  `TestDownload_SectionWithoutOptInSkipsMetadataCache`, più aggiornamento dei
+  vincoli di staging.
+
+## Verifica
+
+```
+go build ./...
+go test ./internal/platform/ytdlp/... ./internal/platform/downloader/... \
+  ./internal/capabilities/youtube/... ./internal/app/wiring/...
+```
+
+Tutti verdi (il solo fail estraneo è
+`internal/app/wiring/localizedrender` da modifiche in corso non correlate).
+
+Prova end-to-end del vero `YTDLPDownloader` (video `-Iq5-75IHP0`, tre blocchi
+da 40 s in punti diversi, `ForceKeyframes=false`, `ReuseSectionMetadata=true`,
+ffmpeg di produzione, 2026-12-21):
+
+| Blocco | Sezione | Wall | Byte |
+|---|---|---|---|
+| block1 | `*00:40:00-00:40:40` | 9.05 s (include l'estrazione metadata) | 4.15 MB |
+| block2 | `*01:00:00-01:00:40` | 3.88 s (cache hit) | 5.51 MB |
+| block3 | `*01:20:00-01:20:40` | 2.08 s (cache hit) | 2.59 MB |
+
+Contro ~25-33 s per blocco prima del fix.
+
+## Secondo giro: cache su disco, fallback, mirror, knob
+
+- **Cache metadata su disco riusata fredda**: se il file
+  `$TMPDIR/pipelinegen-ytdlp-info/<hash>.json` esiste ed è dentro il TTL (20
+  min), viene riusato anche dopo un restart (`TMPDIR=/var/tmp/pipelinegen` è
+  persistente) senza ripagare l'estrazione. Sweep best-effort dei file oltre
+  3×TTL.
+- **Cache metadata attiva anche fuori dallo stager**: `ReuseSectionMetadata`
+  ora è true anche in `stock_adapter.go` (finestre stock dello stesso video),
+  `processor_download.go` e nel fallback per-segmento di
+  `videomuscles/youtube_pipeline.go`.
+- **Mirror full-source: gate di convenienza + log.** Verificato sul processo
+  live (PID 419812) che `PIPELINEGEN_YTDLP_MIRROR_ROOT` è impostato a
+  `/var/cache/pipelinegen/ytdlp-mirror`, ma la directory non esiste e
+  `/var/cache/pipelinegen` è `root:root 0755`: il servizio (`pierone`) non
+  può crearla, `mirrorRoot()` ritornava `ok=false` in silenzio (mirror di
+  fatto OFF). Ora il fallimento logga una volta sola. Inoltre un fetch
+  full-source **a freddo** per richieste multi-blocco parte solo se le
+  finestre richieste coprono ≥50% della durata del video
+  (`mirrorColdCoverageThreshold`), letta dalla cache metadata: con il nuovo
+  downloader a Range limitate, 14 clip sparse su 94 min (~10%) costano ~60 MB
+  e ~20 s, mentre un full-source da 1.4 GB sarebbe molto più lento. Le
+  entry già calde restano sempre servite dal mirror.
+- **Knob env per il benchmark di produzione** (senza rebuild):
+  `PIPELINEGEN_YOUTUBE_SECTION_BLOCK_GAP_SECONDS` (default 15) e
+  `PIPELINEGEN_YOUTUBE_SECTION_STAGE_CONCURRENCY` (default 4); valori
+  assenti/invalidi tornano ai default.
+- Test aggiunti: `TestEnsureYouTubeInfoReusesFreshDiskEntryAcrossRestart`,
+  `TestSectionStagingEnvKnobs`, `TestFullSourceMirrorAllowedByVideoBlockCount`
+  esteso con la copertura.
+
+## Deploy / rollback
+
+- Richiede ricompilazione di `bin/pipelinegen` e riavvio in drain (non
+  `--force`).
+- Rollback: `ForceKeyframes: true` in `extraction_staging.go` ripristina il
+  comportamento precedente; `ReuseSectionMetadata=false` disattiva la cache
+  metadata; `PIPELINEGEN_YTDLP_SECTION_HTTP_CHUNK_BYTES=off` toglie
+  `-request_size` (necessario solo se il muxer ffmpeg di yt-dlp è < 8.1.4:
+  il 7.0.2 non conosce l'opzione; in produzione il drop-in
+  `50-stock-toolchain.conf` punta già a `bin/ffmpeg-nvenc/ffmpeg` 8.1.4).

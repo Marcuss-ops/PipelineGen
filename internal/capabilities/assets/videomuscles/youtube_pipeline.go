@@ -138,14 +138,15 @@ func (p *Pipeline) sectionDownloadTimeout() time.Duration {
 // hardcoded value here would silently cap the largest downloadable window.
 func (p *Pipeline) buildYouTubeSectionDownloadRequest(req YouTubeCutRequest, outputPath, section string, useCookies bool) *coredl.DownloadRequest {
 	return &coredl.DownloadRequest{
-		URL:                 req.URL,
-		OutputPath:          outputPath,
-		MergeFormat:         "mp4",
-		DownloadSections:    []string{section},
-		ReturnSourceWindows: true,
-		ForceKeyframes:      false,
-		UseCookies:          useCookies,
-		Timeout:             p.sectionDownloadTimeout(),
+		URL:                  req.URL,
+		OutputPath:           outputPath,
+		MergeFormat:          "mp4",
+		DownloadSections:     []string{section},
+		ReturnSourceWindows:  true,
+		ForceKeyframes:       false,
+		UseCookies:           useCookies,
+		ReuseSectionMetadata: true,
+		Timeout:              p.sectionDownloadTimeout(),
 	}
 }
 

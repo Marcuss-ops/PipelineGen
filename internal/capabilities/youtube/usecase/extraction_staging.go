@@ -18,11 +18,22 @@
 //
 // Why the block boundaries are exact source timestamps: the local cut subtracts
 // the block start from an absolute segment timestamp, which is only correct if
-// the staged file starts EXACTLY at the block start. yt-dlp snaps a plain
-// section download to the keyframe at or before the start (up to one GOP of
-// padding), which would shift every clip earlier, so every block is staged with
-// ForceKeyframes=true — the same choice the stock sections_only path makes for
-// the same reason (stockIngestPreparer.Prepare).
+// the staged file's PRESENTATION timeline starts exactly at the block start.
+// yt-dlp stream-copies a plain section from the keyframe at or before the start
+// (up to one GOP of padding), and its MP4 muxer hides that pre-roll behind the
+// edit list so t=0 still presents the requested second (verified against the
+// canonical ffmpeg 7.0.2 cutter). ForceKeyframes=true would also guarantee that
+// timeline, but only by re-encoding the entire block with libx264 at staging
+// time (~200 CPU-seconds per 40s 1080p block, measured 2026-12-21) for the
+// canonical cutter to render it a second time. Staging therefore stream-copies
+// and marks the block StreamCopied so the cutter renders (never -c copy, which
+// would emit the hidden pre-roll).
+//
+// Network note (2026-12-21): googlevideo throttles any single open-ended HTTP
+// response to ~1x playback bitrate (~155 KiB/s for 1080p DASH). ffmpeg's own
+// default Range is open-ended, which made one 40s block take ~25s. The
+// downloader passes -request_size (4 MiB) so ffmpeg fetches in bounded Ranges
+// (~5-9 MiB/s measured) and the same block lands in ~0.5-1s.
 //
 // Concurrency contract: ExtractionService is a SHARED service across concurrent
 // Extract() requests, so the staged receipts must never live on the service
@@ -42,7 +53,9 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -82,7 +95,36 @@ const (
 	// literal value, kept so a composition that does not configure the knob
 	// behaves exactly as before.
 	sectionStageDownloadTimeout = 12 * time.Minute
+
+	// EnvSectionBlockGapSeconds / EnvSectionStageConcurrency expose the two
+	// staging tuning knobs (15s merge tolerance and 4 parallel blocks) to the
+	// deployment without a rebuild, so the tolerance/concurrency matrix can be
+	// benchmarked in production. Unset/invalid keeps the defaults below.
+	EnvSectionBlockGapSeconds  = "PIPELINEGEN_YOUTUBE_SECTION_BLOCK_GAP_SECONDS"
+	EnvSectionStageConcurrency = "PIPELINEGEN_YOUTUBE_SECTION_STAGE_CONCURRENCY"
 )
+
+// sectionBlockGapTolerance resolves the merge tolerance (seconds) from the
+// environment, falling back to sectionBlockGapToleranceSec.
+func sectionBlockGapTolerance() float64 {
+	if raw := strings.TrimSpace(os.Getenv(EnvSectionBlockGapSeconds)); raw != "" {
+		if parsed, err := strconv.ParseFloat(raw, 64); err == nil && parsed >= 0 {
+			return parsed
+		}
+	}
+	return sectionBlockGapToleranceSec
+}
+
+// sectionStageConcurrencyLimit resolves the per-request block concurrency from
+// the environment, falling back to sectionStageConcurrency.
+func sectionStageConcurrencyLimit() int {
+	if raw := strings.TrimSpace(os.Getenv(EnvSectionStageConcurrency)); raw != "" {
+		if parsed, err := strconv.Atoi(raw); err == nil && parsed > 0 {
+			return parsed
+		}
+	}
+	return sectionStageConcurrency
+}
 
 // sectionBlock is one merged, contiguous download window plus the segments it
 // covers. StartSec/EndSec are ABSOLUTE source seconds; the staged file for this
@@ -101,6 +143,14 @@ type stagedSection struct {
 	Path         string
 	Facts        *mediaexec.MediaFacts
 	CleanupToken string
+	// StreamCopied is true when the block was fetched with ForceKeyframes=false:
+	// yt-dlp stream-copies from the keyframe at or before Block.StartSec and the
+	// MP4 muxer hides the pre-roll behind the presentation timeline (edit list),
+	// so t=0 of the file still IS Block.StartSec — verified with the canonical
+	// ffmpeg 7.0.2 cutter. The accurate-seek canonical render trims the hidden
+	// pre-roll; a stream copy (CutCopy) would emit it instead, so consumers of a
+	// StreamCopied block must render (CutModeNormalize), never cut-copy.
+	StreamCopied bool
 	// WholeSource is true when the staged bytes are the COMPLETE raw source
 	// (acquisition reported a certified SourceWindow) instead of the block.
 	// It is not cosmetic: a whole source maps segment seconds to the SAME
@@ -139,9 +189,10 @@ func sectionStagingRetryable(err error) bool {
 // The zero value means "no staged section for this segment", which every
 // consumer MUST treat as "fall back to the per-segment yt-dlp path".
 type segmentSource struct {
-	Path      string
-	OffsetSec float64
-	Facts     *mediaexec.MediaFacts
+	Path         string
+	OffsetSec    float64
+	Facts        *mediaexec.MediaFacts
+	StreamCopied bool
 }
 
 // FullSourceStager exposes the acquisition stager that stages source windows,
@@ -231,7 +282,7 @@ func sectionBlocksForSegmentIndexes(segments []youtubetypes.Segment, indexes []i
 	blocks := make([]sectionBlock, 0, len(windows))
 	for _, w := range windows {
 		last := len(blocks) - 1
-		if last >= 0 && w.start <= blocks[last].EndSec+sectionBlockGapToleranceSec {
+		if last >= 0 && w.start <= blocks[last].EndSec+sectionBlockGapTolerance() {
 			if w.end > blocks[last].EndSec {
 				blocks[last].EndSec = w.end
 			}
@@ -328,7 +379,7 @@ func (s *ExtractionService) stageSectionBlocksStreaming(
 		sectionTimeout = time.Duration(s.cfg.SectionDownloadTimeoutSeconds) * time.Second
 	}
 
-	concurrency := sectionStageConcurrency
+	concurrency := sectionStageConcurrencyLimit()
 	if concurrency > len(blocks) {
 		concurrency = len(blocks)
 	}
@@ -356,16 +407,20 @@ func (s *ExtractionService) stageSectionBlocksStreaming(
 			defer func() { <-sem }()
 
 			section := sectionDownloadString(block.StartSec, block.EndSec)
-			// ForceKeyframes is REQUIRED, not a preference: the local cut
-			// subtracts this block's start from an absolute segment timestamp,
-			// which only holds when the staged file starts exactly there (see
-			// the package doc). It is also what the stock sections_only path
-			// does, and the key is derived over the same SourceRef triple, so a
-			// re-run of the same window is a cache hit instead of a re-download.
+			// Stream-copy the section (ForceKeyframes=false) instead of forcing
+			// keyframes: --force-keyframes-at-cuts makes yt-dlp re-encode the
+			// whole block with libx264 (~200 CPU-seconds per 40s 1080p block at
+			// default settings) only for the canonical cutter to render it again.
+			// With stream copy the muxer keeps the requested second as the
+			// presentation origin (the keyframe pre-roll is hidden behind the MP4
+			// edit list), so t=0 of the staged file is still block.StartSec and
+			// the block-relative seek model is unchanged. Consumers are told it
+			// was stream-copied so they render instead of cut-copying the
+			// hidden pre-roll.
 			source := acquisition.SourceRef{
 				URL:             url,
 				DownloadSection: section,
-				ForceKeyframes:  true,
+				ForceKeyframes:  false,
 				MergeFormat:     "mp4",
 				PolicyVersion:   ProcessSegmentPolicyVersion,
 			}
@@ -405,11 +460,13 @@ func (s *ExtractionService) stageSectionBlocksStreaming(
 			// The acquisition layer certifies a SourceWindow ONLY when the staged
 			// bytes are the whole source (mirror hit). Without it the file starts at
 			// the block, and consumers must seek block-relative instead.
+			streamCopied := prepareCtx.SourceWindow == nil && !source.ForceKeyframes
 			ready := &stagedSection{
 				Block:        block,
 				Path:         prepareCtx.LocalPath,
 				Facts:        facts,
 				CleanupToken: prepareCtx.CleanupToken,
+				StreamCopied: streamCopied,
 				WholeSource:  prepareCtx.SourceWindow != nil,
 			}
 			staged[i] = ready
@@ -421,6 +478,7 @@ func (s *ExtractionService) stageSectionBlocksStreaming(
 					zap.String("local_path", prepareCtx.LocalPath),
 					zap.Int64("size_bytes", prepareCtx.SizeBytes),
 					zap.Int("segments", len(block.SegmentIndexes)),
+					zap.Bool("stream_copied", streamCopied),
 					// whole_source=true means the block was served by the full-source
 					// mirror: no block encode happened and segments seek absolutely.
 					zap.Bool("whole_source", prepareCtx.SourceWindow != nil))
@@ -451,16 +509,17 @@ func segmentSourcesFromStaged(segmentCount int, staged []stagedSection) []segmen
 				continue
 			}
 			// Whole source: t=0 of the file is t=0 of the video, so the segment is
-			// cut at its ABSOLUTE second. Block file: it starts at the block, so the
-			// seek is relative to the block start.
+			// cut at its ABSOLUTE second. Block file: presentation t=0 is the block
+			// start, so the seek is relative to the block start.
 			offsetSec := sec.Block.StartSec
 			if sec.WholeSource {
 				offsetSec = 0
 			}
 			sources[idx] = segmentSource{
-				Path:      sec.Path,
-				OffsetSec: offsetSec,
-				Facts:     sec.Facts,
+				Path:         sec.Path,
+				OffsetSec:    offsetSec,
+				Facts:        sec.Facts,
+				StreamCopied: sec.StreamCopied,
 			}
 		}
 	}

@@ -60,13 +60,14 @@ func TestSectionConcurrentFragmentsArgFallsBackToGenericKnob(t *testing.T) {
 	}
 }
 
-func TestSectionHWAccelDownloaderArgs(t *testing.T) {
+func TestSectionInputDownloaderArgs(t *testing.T) {
 	b := &CommandBuilder{}
 
-	t.Run("default auto on the input side", func(t *testing.T) {
+	t.Run("default auto hwaccel plus bounded HTTP range", func(t *testing.T) {
 		t.Setenv(EnvHWAccel, "")
-		got := b.SectionHWAccelDownloaderArgs()
-		want := []string{"--downloader-args", "ffmpeg_i:-hwaccel auto"}
+		t.Setenv(EnvSectionHTTPChunkBytes, "")
+		got := b.SectionInputDownloaderArgs()
+		want := []string{"--downloader-args", "ffmpeg_i:-hwaccel auto -request_size 4194304 -multiple_requests 1"}
 		if !reflect.DeepEqual(got, want) {
 			t.Fatalf("got %v, want %v", got, want)
 		}
@@ -74,16 +75,43 @@ func TestSectionHWAccelDownloaderArgs(t *testing.T) {
 
 	t.Run("explicit cuda passthrough", func(t *testing.T) {
 		t.Setenv(EnvHWAccel, "cuda")
-		got := b.SectionHWAccelDownloaderArgs()
-		if !reflect.DeepEqual(got, []string{"--downloader-args", "ffmpeg_i:-hwaccel cuda"}) {
+		t.Setenv(EnvSectionHTTPChunkBytes, "")
+		got := b.SectionInputDownloaderArgs()
+		want := []string{"--downloader-args", "ffmpeg_i:-hwaccel cuda -request_size 4194304 -multiple_requests 1"}
+		if !reflect.DeepEqual(got, want) {
 			t.Fatalf("got %v", got)
 		}
 	})
 
-	t.Run("off disables", func(t *testing.T) {
+	t.Run("off disables hwaccel but keeps the range flags", func(t *testing.T) {
 		t.Setenv(EnvHWAccel, "off")
-		if got := b.SectionHWAccelDownloaderArgs(); got != nil {
-			t.Fatalf("off must return nil, got %v", got)
+		t.Setenv(EnvSectionHTTPChunkBytes, "")
+		got := b.SectionInputDownloaderArgs()
+		want := []string{"--downloader-args", "ffmpeg_i:-request_size 4194304 -multiple_requests 1"}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("got %v, want %v", got, want)
+		}
+	})
+
+	t.Run("chunk size env override and invalid fallback", func(t *testing.T) {
+		t.Setenv(EnvHWAccel, "off")
+		t.Setenv(EnvSectionHTTPChunkBytes, "2097152")
+		if got := b.SectionInputDownloaderArgs(); !strings.Contains(got[1], "-request_size 2097152") {
+			t.Fatalf("override: got %v", got)
+		}
+		t.Setenv(EnvSectionHTTPChunkBytes, "garbage")
+		if got := b.SectionInputDownloaderArgs(); !strings.Contains(got[1], "-request_size 4194304") {
+			t.Fatalf("garbage fallback: got %v", got)
+		}
+	})
+
+	t.Run("off keeps hwaccel only (rollback for ffmpeg without request_size)", func(t *testing.T) {
+		t.Setenv(EnvHWAccel, "cuda")
+		t.Setenv(EnvSectionHTTPChunkBytes, "off")
+		got := b.SectionInputDownloaderArgs()
+		want := []string{"--downloader-args", "ffmpeg_i:-hwaccel cuda"}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("got %v, want %v", got, want)
 		}
 	})
 }

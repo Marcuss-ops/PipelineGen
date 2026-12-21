@@ -202,6 +202,9 @@ func buildYouTubeSourceStager(cfg *config.Config, log *zap.Logger) appacq.Source
 		if req.Source.DownloadSection != "" {
 			dlReq.DownloadSections = []string{req.Source.DownloadSection}
 			dlReq.ForceKeyframes = req.Source.ForceKeyframes
+			// Every block of this video can reuse one yt-dlp metadata extraction
+			// instead of re-paying the ~9s JS-challenge/player-API cost per block.
+			dlReq.ReuseSectionMetadata = true
 			// Ask the downloader for the certified source window: a mirror hit
 			// then returns the WHOLE raw source (no block re-encode) and the
 			// window that says which absolute seconds were requested.

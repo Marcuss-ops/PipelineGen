@@ -336,6 +336,12 @@ type DownloadRequest struct {
 	// extraction; the configured player-client ladder still applies. Leave
 	// false for public videos so account cookies are not sent unnecessarily.
 	UseCookies bool
+	// ReuseSectionMetadata opts a time-windowed YouTube fetch into the
+	// process-local metadata cache (short TTL, invalidated on failure), so the
+	// many blocks of one extraction share a single yt-dlp extraction instead of
+	// paying the ~9s JS-challenge/player-API cost per block. Off by default so
+	// callers that count invocations or test raw yt-dlp argv are unaffected.
+	ReuseSectionMetadata bool
 }
 
 // DownloadedSegment represents a successfully downloaded segment.

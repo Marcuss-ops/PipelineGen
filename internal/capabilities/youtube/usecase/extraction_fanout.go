@@ -80,7 +80,7 @@ func (s *ExtractionService) extractFanOut(
 			zap.Int("cache_hits", cacheHits),
 			zap.Int("segments_to_stage", len(missingIndexes)),
 			zap.Int("blocks", len(blocks)),
-			zap.Int("merge_gap_tolerance_seconds", sectionBlockGapToleranceSec))
+			zap.Float64("merge_gap_tolerance_seconds", sectionBlockGapTolerance()))
 	}
 	segmentReady := make([]chan stagedBlockOutcome, len(segments))
 	covered := make([]bool, len(segments))
@@ -105,7 +105,12 @@ func (s *ExtractionService) extractFanOut(
 			if section.WholeSource {
 				offset = 0
 			}
-			outcome.Source = segmentSource{Path: section.Path, OffsetSec: offset, Facts: section.Facts}
+			outcome.Source = segmentSource{
+				Path:         section.Path,
+				OffsetSec:    offset,
+				Facts:        section.Facts,
+				StreamCopied: section.StreamCopied,
+			}
 		}
 		for _, index := range block.SegmentIndexes {
 			if index < 0 || index >= len(segmentReady) || cachedSegments[index] {
@@ -189,6 +194,7 @@ func (s *ExtractionService) extractFanOut(
 				// was cut from. Facts were probed once per block, never per segment.
 				cmd.PreDownloadedPath = outcome.Source.Path
 				cmd.PreDownloadedOffsetSec = outcome.Source.OffsetSec
+				cmd.PreDownloadedStreamCopied = outcome.Source.StreamCopied
 				cmd.SourceFacts = outcome.Source.Facts
 				res, execErr := s.processSeg.Execute(fanoutCtx, cmd)
 				if execErr != nil {

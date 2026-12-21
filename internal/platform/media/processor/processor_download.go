@@ -71,6 +71,7 @@ func (p *Processor) downloadStep(ctx context.Context, input *detail.ProcessInput
 		dlReq.Format = ytdlp.DefaultYouTubeSectionFormatSelectors
 		dlReq.MergeFormat = "mp4"
 		dlReq.NoPlaylist = true
+		dlReq.ReuseSectionMetadata = true
 	}
 
 	p.log.Info("downloading asset with yt-dlp", zap.String("id", input.ID), zap.String("url", input.SourceURL), zap.Strings("sections", input.DownloadSections))

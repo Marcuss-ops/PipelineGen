@@ -7,6 +7,7 @@ package downloader
 import (
 	"context"
 	"fmt"
+	"log"
 	"net/url"
 	"os"
 	"os/exec"
@@ -122,6 +123,23 @@ func (d *YTDLPDownloader) download(ctx context.Context, req *DownloadRequest, tr
 		}
 	}
 
+	// Sectioned YouTube fetches resolve the video's metadata ONCE per video
+	// (short-TTL cache) and pass --load-info-json to each block download: a
+	// sectioned invocation otherwise pays the ~9s extraction (JS challenge,
+	// player API) for every single block of the same video.
+	loadInfoPath := ""
+	infoKey := ""
+	if req.ReuseSectionMetadata && len(req.DownloadSections) > 0 && isYouTubeURL(req.URL) {
+		infoKey = youtubeInfoKey(req.URL, req.UseCookies)
+		if infoKey != "" {
+			if cached, infoErr := d.ensureYouTubeInfo(ctx, req); infoErr == nil {
+				loadInfoPath = cached
+			} else {
+				log.Printf("downloader: YouTube metadata cache unavailable for %s, using live extraction: %v", req.URL, infoErr)
+			}
+		}
+	}
+
 	// buildArgs is called once per player-client attempt so the fallback
 	// loop can re-run a bot-checked download with an alternate client
 	// without duplicating the command construction.
@@ -195,9 +213,10 @@ func (d *YTDLPDownloader) download(ctx context.Context, req *DownloadRequest, tr
 			if req.ForceKeyframes {
 				args = append(args, "--force-keyframes-at-cuts")
 			}
-			// GPU input decode (ffmpeg_i: phase — inert on the native
-			// downloader, valid placement when ffmpeg owns the fetch).
-			args = append(args, d.cmdBuilder.SectionHWAccelDownloaderArgs()...)
+			// GPU input decode + bounded HTTP Range chunking (ffmpeg_i: phase —
+			// inert on the native downloader, valid placement when ffmpeg owns
+			// the fetch).
+			args = append(args, d.cmdBuilder.SectionInputDownloaderArgs()...)
 			if req.StreamCopy && !req.ForceKeyframes {
 				args = append(args, "--downloader-args", "ffmpeg:-c copy")
 			}
@@ -212,18 +231,37 @@ func (d *YTDLPDownloader) download(ctx context.Context, req *DownloadRequest, tr
 			args = append(args, d.youtubeSleepIntervalArgs(req.URL)...)
 		}
 
-		args = append(args, req.URL)
+		if loadInfoPath != "" {
+			args = append(args, "--load-info-json", loadInfoPath)
+		} else {
+			args = append(args, req.URL)
+		}
 		return args
 	}
 
 	timeout := d.effectiveDownloadTimeout(req.Timeout)
+	opts := process.Options{
+		Timeout:        timeout,
+		CombinedOutput: true,
+	}
+	runAttempt := func() (*process.Result, error) {
+		if loadInfoPath != "" {
+			// Cached metadata already names the formats: a player-client fallback
+			// cannot change them (it would just retry the same expired URLs). One
+			// failure invalidates the cache and re-runs the full live ladder below.
+			clients := d.ytdlpClients()
+			return d.runYouTube(ctx, req.URL, buildArgs(clients[0]), opts)
+		}
+		return d.runWithClientFallback(ctx, req.URL, opts, buildArgs)
+	}
 
-	_, err := d.runWithTransportRetrySectioned(ctx, req.URL, len(req.DownloadSections) > 0, func() (*process.Result, error) {
-		return d.runWithClientFallback(ctx, req.URL, process.Options{
-			Timeout:        timeout,
-			CombinedOutput: true,
-		}, buildArgs)
-	})
+	_, err := d.runWithTransportRetrySectioned(ctx, req.URL, len(req.DownloadSections) > 0, runAttempt)
+	if err != nil && loadInfoPath != "" {
+		log.Printf("downloader: section fetch with cached metadata failed for %s, retrying with live extraction: %v", req.URL, err)
+		d.invalidateYouTubeInfo(infoKey, loadInfoPath)
+		loadInfoPath = ""
+		_, err = d.runWithTransportRetrySectioned(ctx, req.URL, len(req.DownloadSections) > 0, runAttempt)
+	}
 	if err != nil {
 		return err
 	}
@@ -328,7 +366,7 @@ func (d *YTDLPDownloader) DownloadRange(ctx context.Context, req *DownloadReques
 		if req.ForceKeyframes {
 			args = append(args, "--force-keyframes-at-cuts")
 		}
-		args = append(args, d.cmdBuilder.SectionHWAccelDownloaderArgs()...)
+		args = append(args, d.cmdBuilder.SectionInputDownloaderArgs()...)
 		args = append(args, "-o", outputTemplate)
 
 		args = append(args, d.youtubeSectionSleepIntervalArgs()...)
@@ -473,7 +511,7 @@ func (d *YTDLPDownloader) DownloadSections(ctx context.Context, req *DownloadReq
 				if req.ForceKeyframes {
 					args = append(args, "--force-keyframes-at-cuts")
 				}
-				args = append(args, d.cmdBuilder.SectionHWAccelDownloaderArgs()...)
+				args = append(args, d.cmdBuilder.SectionInputDownloaderArgs()...)
 				args = append(args, "-o", outputTemplate)
 
 				args = append(args, d.youtubeSectionSleepIntervalArgs()...)

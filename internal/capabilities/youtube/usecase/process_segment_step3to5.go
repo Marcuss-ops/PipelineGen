@@ -107,6 +107,12 @@ func resolveSegmentCutModePolicy(
 	if cmd.PreDownloadedPath == "" || cmd.SourceFacts == nil {
 		return mediaexec.CutModeNormalize
 	}
+	if cmd.PreDownloadedStreamCopied {
+		// Stream-copied section: the container keeps a hidden keyframe pre-roll
+		// (negative PTS behind the MP4 edit list). The accurate-seek render trims
+		// it; a -c copy cut would emit the extra pre-roll and shift the clip.
+		return mediaexec.CutModeNormalize
+	}
 	return mediaexec.ResolveCutMode(mediaexec.CutEligibilityInput{
 		Source:         *cmd.SourceFacts,
 		Target:         profile,

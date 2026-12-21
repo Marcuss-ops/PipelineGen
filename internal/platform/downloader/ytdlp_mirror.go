@@ -28,6 +28,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -103,10 +104,17 @@ func (d *YTDLPDownloader) mirrorRoot() (string, bool) {
 		return "", false
 	}
 	if err := os.MkdirAll(root, 0o755); err != nil {
+		mirrorRootWarnOnce.Do(func() {
+			log.Printf("downloader: YouTube mirror disabled: cannot create %s: %v", root, err)
+		})
 		return "", false
 	}
 	return root, true
 }
+
+// mirrorRootWarnOnce logs the unusable-root failure once per process instead
+// of on every section of every job.
+var mirrorRootWarnOnce sync.Once
 
 // mirrorKey hashes the source identity: video ID + format signature. The
 // format signature covers the canonical format argument, the caller's format

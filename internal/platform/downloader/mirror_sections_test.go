@@ -97,20 +97,25 @@ func TestParseSectionRange(t *testing.T) {
 
 func TestFullSourceMirrorAllowedByVideoBlockCount(t *testing.T) {
 	cases := []struct {
-		blocks int
-		warm   bool
-		want   bool
+		blocks   int
+		warm     bool
+		coverage float64
+		want     bool
 	}{
-		{0, false, true}, // legacy caller: no declared block count
-		{0, true, true},
-		{1, false, false}, // cold one block is cheaper as a single network section
-		{1, true, true},   // hot one block costs no network and drops the re-encode
-		{2, false, true},
-		{10, true, true},
+		{0, false, 0, true}, // legacy caller: no declared block count
+		{0, true, 0, true},
+		{1, false, 0, false},   // cold one block is cheaper as a single network section
+		{1, true, 0, true},     // hot one block costs no network and drops the re-encode
+		{2, false, 0, false},   // sparse cold windows: sections are cheaper
+		{2, false, 0.4, false}, // still below the coverage threshold
+		{2, false, 0.5, true},  // dense windows justify one full-source fetch
+		{10, false, 0.9, true},
+		{10, true, 0, true},
 	}
 	for _, tc := range cases {
-		if got := fullSourceMirrorAllowed(tc.blocks, tc.warm); got != tc.want {
-			t.Fatalf("fullSourceMirrorAllowed(%d, warm=%v) = %v, want %v", tc.blocks, tc.warm, got, tc.want)
+		if got := fullSourceMirrorAllowed(tc.blocks, tc.warm, tc.coverage); got != tc.want {
+			t.Fatalf("fullSourceMirrorAllowed(%d, warm=%v, coverage=%v) = %v, want %v",
+				tc.blocks, tc.warm, tc.coverage, got, tc.want)
 		}
 	}
 }

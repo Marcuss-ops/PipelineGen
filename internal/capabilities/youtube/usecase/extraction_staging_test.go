@@ -377,8 +377,8 @@ func TestStageSectionBlocks_StagesOneDownloadPerBlockWithExactOffsets(t *testing
 	}
 
 	for _, req := range stager.recordedPrepares() {
-		if !req.Source.ForceKeyframes {
-			t.Errorf("section %q staged without ForceKeyframes: the staged file would start at the keyframe BEFORE the block and every local seek would land early", req.Source.DownloadSection)
+		if req.Source.ForceKeyframes {
+			t.Errorf("section %q staged WITH ForceKeyframes: yt-dlp would re-encode the whole block at staging time; stream copy keeps the block timeline exact via the MP4 edit list", req.Source.DownloadSection)
 		}
 		if req.Source.MergeFormat != "mp4" {
 			t.Errorf("section %q MergeFormat = %q, want mp4", req.Source.DownloadSection, req.Source.MergeFormat)
@@ -400,7 +400,13 @@ func TestStageSectionBlocks_StagesOneDownloadPerBlockWithExactOffsets(t *testing
 		t.Fatal("both blocks derived the SAME idempotency key; the staged windows would collide")
 	}
 
+	if !staged[0].StreamCopied || !staged[1].StreamCopied {
+		t.Fatal("stream-copied staged blocks must be marked StreamCopied so the cutter renders instead of cut-copying the hidden pre-roll")
+	}
 	sources := segmentSourcesFromStaged(len(segments), staged)
+	if source := sources[0]; !source.StreamCopied {
+		t.Fatal("segmentSourcesFromStaged must propagate StreamCopied")
+	}
 	if sources[0].OffsetSec != 0 || sources[1].OffsetSec != 0 {
 		t.Fatalf("segments of the first block must keep offset 0, got %v/%v", sources[0].OffsetSec, sources[1].OffsetSec)
 	}
@@ -695,7 +701,26 @@ func TestStageSectionBlocks_SourceChangeUsesDifferentCacheKey(t *testing.T) {
 	if acquisition.DeriveIdempotencyKey(first.Source) == acquisition.DeriveIdempotencyKey(second.Source) {
 		t.Fatal("same window on a different source must not share a staging cache key")
 	}
-	if !first.Source.ForceKeyframes || !second.Source.ForceKeyframes {
-		t.Fatal("staged sections must always force keyframes for block-relative cuts")
+	if first.Source.ForceKeyframes || second.Source.ForceKeyframes {
+		t.Fatal("staged sections must stream-copy (ForceKeyframes=false) so staging never re-encodes the block")
+	}
+}
+
+func TestSectionStagingEnvKnobs(t *testing.T) {
+	t.Setenv(EnvSectionBlockGapSeconds, "30")
+	t.Setenv(EnvSectionStageConcurrency, "2")
+	if got := sectionBlockGapTolerance(); got != 30 {
+		t.Fatalf("gap tolerance override = %v, want 30", got)
+	}
+	if got := sectionStageConcurrencyLimit(); got != 2 {
+		t.Fatalf("stage concurrency override = %d, want 2", got)
+	}
+	t.Setenv(EnvSectionBlockGapSeconds, "garbage")
+	t.Setenv(EnvSectionStageConcurrency, "0")
+	if got := sectionBlockGapTolerance(); got != sectionBlockGapToleranceSec {
+		t.Fatalf("invalid gap tolerance must fall back to %v, got %v", sectionBlockGapToleranceSec, got)
+	}
+	if got := sectionStageConcurrencyLimit(); got != sectionStageConcurrency {
+		t.Fatalf("invalid stage concurrency must fall back to %d, got %d", sectionStageConcurrency, got)
 	}
 }

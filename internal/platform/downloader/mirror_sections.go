@@ -349,19 +349,73 @@ func (d *YTDLPDownloader) cutSectionLocal(ctx context.Context, srcPath, destPath
 	return nil
 }
 
-// fullSourceMirrorAllowed gates the full-source section mirror. A single-block
-// video is already one sectioned yt-dlp call, so fetching its full source to
-// cut that one window locally is a pessimization — unless the entry is already
-// warm (warmEntry): then the source costs no network at all and cutting
-// locally still removes the yt-dlp-side re-encode, which is exactly what a
-// repeated single-window job (a re-run, a one-clip batch) pays today.
-// 0 is the legacy "caller did not declare a block count" value and keeps the
-// historical mirror behavior.
-func fullSourceMirrorAllowed(videoBlockCount int, warmEntry bool) bool {
-	if videoBlockCount == 1 {
-		return warmEntry
+// mirrorColdCoverageThreshold is the share of the source that the requested
+// windows must cover before a COLD (not yet mirrored) full-source fetch is
+// worth its bytes. Measured 2026-12-21: with the bounded-Range section
+// downloader one 40s 1080p block costs ~2s and ~5 MB, so a 94-minute video
+// with 14 sparse clips (~10% coverage, ~60 MB of sections) is several times
+// faster as sections than as a ~1.4 GB full-source fetch. Dense clips on a
+// short source (e.g. ten 30s clips out of a 5-minute video) are the case where
+// one full-source download wins.
+const mirrorColdCoverageThreshold = 0.5
+
+// fullSourceMirrorAllowed gates the full-source section mirror.
+//   - warmEntry: a cached source costs no network at all, so always allowed.
+//   - videoBlockCount == 1: a cold one-block request is one sectioned yt-dlp
+//     call, cheaper than fetching the whole source to cut that one window.
+//   - videoBlockCount == 0: legacy "caller did not declare a block count"
+//     value; keeps the historical mirror behavior.
+//   - multi-block cold: only when the requested windows cover at least
+//     mirrorColdCoverageThreshold of the source (coverageFraction, 0 when the
+//     duration is unknown -> conservative no).
+func fullSourceMirrorAllowed(videoBlockCount int, warmEntry bool, coverageFraction float64) bool {
+	if warmEntry {
+		return true
 	}
-	return true
+	if videoBlockCount == 1 {
+		return false
+	}
+	if videoBlockCount == 0 {
+		return true
+	}
+	return coverageFraction >= mirrorColdCoverageThreshold
+}
+
+// fullSourceMirrorCoverage returns the fraction of the source covered by the
+// requested ranges, reading the duration from the cached yt-dlp metadata. It
+// returns 0 when the metadata/duration is unavailable, which keeps a cold
+// full-source fetch off (conservative: sections are cheap after 2026-12-21).
+// ensureYouTubeInfo is the same short-TTL cache the section path uses next, so
+// resolving metadata here is not an extra extraction for the request.
+func (d *YTDLPDownloader) fullSourceMirrorCoverage(ctx context.Context, req *DownloadRequest, ranges []sectionRange) float64 {
+	if d == nil || req == nil || !req.ReuseSectionMetadata || len(ranges) == 0 {
+		return 0
+	}
+	infoPath, err := d.ensureYouTubeInfo(ctx, req)
+	if err != nil {
+		return 0
+	}
+	raw, err := os.ReadFile(infoPath)
+	if err != nil {
+		return 0
+	}
+	var meta struct {
+		Duration float64 `json:"duration"`
+	}
+	if json.Unmarshal(raw, &meta) != nil || meta.Duration <= 0 {
+		return 0
+	}
+	var requested float64
+	for _, r := range ranges {
+		if r.end > r.start {
+			requested += r.end - r.start
+		}
+	}
+	frac := requested / meta.Duration
+	if frac > 1 {
+		frac = 1
+	}
+	return frac
 }
 
 // mirrorFullSourceWarmAt reports whether key already has a usable full-source
@@ -387,13 +441,11 @@ func (d *YTDLPDownloader) tryDownloadSectionsViaMirror(ctx context.Context, req 
 	if mergeFormat == "" {
 		mergeFormat = "mp4"
 	}
-	warm := false
-	if root, ok := d.mirrorRoot(); ok {
-		warm = mirrorFullSourceWarmAt(root, mirrorKey(videoID, d.fullSourceFormatSignature(req.Format, mergeFormat)))
-	}
-	if !fullSourceMirrorAllowed(req.VideoBlockCount, warm) {
+	root, available := d.mirrorRoot()
+	if !available {
 		return false, nil
 	}
+	warm := mirrorFullSourceWarmAt(root, mirrorKey(videoID, d.fullSourceFormatSignature(req.Format, mergeFormat)))
 	ranges := make([]sectionRange, len(req.DownloadSections))
 	for i, s := range req.DownloadSections {
 		r, ok := parseSectionRange(s)
@@ -401,6 +453,13 @@ func (d *YTDLPDownloader) tryDownloadSectionsViaMirror(ctx context.Context, req 
 			return false, nil
 		}
 		ranges[i] = r
+	}
+	coverage := 0.0
+	if !warm && req.VideoBlockCount > 1 {
+		coverage = d.fullSourceMirrorCoverage(ctx, req, ranges)
+	}
+	if !fullSourceMirrorAllowed(req.VideoBlockCount, warm, coverage) {
+		return false, nil
 	}
 	src, err := d.ensureFullSourceCached(ctx, req.URL, videoID, req.Format, mergeFormat, req.UseCookies, d.effectiveDownloadTimeout(req.Timeout))
 	if err != nil {
@@ -439,9 +498,7 @@ func (d *YTDLPDownloader) sourceWindowsViaMirror(ctx context.Context, req *Downl
 		return nil, false
 	}
 	key := mirrorKey(videoID, d.fullSourceFormatSignature(req.Format, mergeFormat))
-	if !fullSourceMirrorAllowed(req.VideoBlockCount, mirrorFullSourceWarmAt(root, key)) {
-		return nil, false
-	}
+	warm := mirrorFullSourceWarmAt(root, key)
 	ranges := make([]sectionRange, len(req.DownloadSections))
 	for i, section := range req.DownloadSections {
 		r, ok := parseSectionRange(section)
@@ -449,6 +506,13 @@ func (d *YTDLPDownloader) sourceWindowsViaMirror(ctx context.Context, req *Downl
 			return nil, false
 		}
 		ranges[i] = r
+	}
+	coverage := 0.0
+	if !warm && req.VideoBlockCount > 1 {
+		coverage = d.fullSourceMirrorCoverage(ctx, req, ranges)
+	}
+	if !fullSourceMirrorAllowed(req.VideoBlockCount, warm, coverage) {
+		return nil, false
 	}
 	source, err := d.ensureFullSourceCached(ctx, req.URL, videoID, req.Format, mergeFormat, req.UseCookies, d.effectiveDownloadTimeout(req.Timeout))
 	if err != nil {

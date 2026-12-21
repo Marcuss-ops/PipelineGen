@@ -196,3 +196,30 @@ func TestResolveSegmentCutModePolicy_FallbackOnUnprovenInputs(t *testing.T) {
 		})
 	}
 }
+
+// TestResolveSegmentCutMode_StreamCopiedStageNeverCopies pins the stream-copied
+// staged section guard: a section fetched with ForceKeyframes=false carries the
+// keyframe pre-roll behind the MP4 edit list, so t=0 presents the requested
+// start but a -c copy cut would emit the pre-roll (wrong first seconds and
+// longer duration). The canonical accurate-seek render trims it, so the
+// resolver must deny copy mode for every segment of a stream-copied block.
+func TestResolveSegmentCutMode_StreamCopiedStageNeverCopies(t *testing.T) {
+	facts := canonicalStagedFacts()
+	target := mediaexec.VideoProfile{}.WithDefaults()
+	cmd := youtubetypes.ProcessSegmentCommand{
+		PreDownloadedPath:         "/tmp/staged.mp4",
+		PreDownloadedOffsetSec:    600,
+		PreDownloadedStreamCopied: true,
+		SourceFacts:               &facts,
+	}
+	if got := resolveSegmentCutMode(cmd, target, 600, 630, true); got != mediaexec.CutModeNormalize {
+		t.Fatalf("stream-copied origin segment = %q, want %q", got, mediaexec.CutModeNormalize)
+	}
+	// Control: the same command without the stream-copied marker stays
+	// copy-eligible (force-keyframed stage with an IDR at its t=0).
+	control := cmd
+	control.PreDownloadedStreamCopied = false
+	if got := resolveSegmentCutMode(control, target, 600, 630, true); got != mediaexec.CutModeCopy {
+		t.Fatalf("force-keyframed origin segment = %q, want %q", got, mediaexec.CutModeCopy)
+	}
+}
