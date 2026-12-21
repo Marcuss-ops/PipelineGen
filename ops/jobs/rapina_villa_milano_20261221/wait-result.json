@@ -1,0 +1,162 @@
+{
+ "status": "OK",
+ "elapsed_s": 435.9,
+ "exit_code": 0,
+ "done": [
+  {
+   "name": "rapina_villa_milano-19adRCC03i0",
+   "job_id": "job_1797874332309338462_dec0adf1",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "rapina_villa_milano-zy3MKoD4ECA",
+   "job_id": "job_1797874338384137167_e4b80bca",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "rapina_villa_milano-YClHv0iDBIM",
+   "job_id": "job_1797874336365366952_b54cea7c",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "rapina_villa_milano-7pVMy2EuX0k",
+   "job_id": "job_1797874334350503542_81c17ff9",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 28,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 28,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "rapina_villa_milano-19adRCC03i0": {
+   "name": "rapina_villa_milano-19adRCC03i0",
+   "job_id": "job_1797874332309338462_dec0adf1",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "rapina_villa_milano-7pVMy2EuX0k": {
+   "name": "rapina_villa_milano-7pVMy2EuX0k",
+   "job_id": "job_1797874334350503542_81c17ff9",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 28,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 28,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "rapina_villa_milano-YClHv0iDBIM": {
+   "name": "rapina_villa_milano-YClHv0iDBIM",
+   "job_id": "job_1797874336365366952_b54cea7c",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 13,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "rapina_villa_milano-zy3MKoD4ECA": {
+   "name": "rapina_villa_milano-zy3MKoD4ECA",
+   "job_id": "job_1797874338384137167_e4b80bca",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 9,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}
