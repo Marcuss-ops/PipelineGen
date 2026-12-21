@@ -10,6 +10,8 @@ riconsegnati e verificati (`issues=0`, copyright 52/52 verified); ticket 5/5 chi
 (mirror attivo, matrice knob 9/9) e il [benchmark NVENC](perf_recent_jobs_20261205/05-youtube-ingest-latency.md)
 (decisione: mantenere `p6`) e la [risoluzione canary](../../ops/jobs/rai_garlasco_20261221/CANARY-RESOLUTION.md) (8 job chiusi, 3 risottomessi con successo).
 
+[Garlasco — prima onda nuovi video](../../ops/jobs/garlasco_new_20261221_late/REPORT.md) — 20 video nuovi, 158 clip via `clips.process`, 20/20 job SUCCEEDED, Drive/indice/copyright 158/158 verificati; restano 20 video della seconda onda.
+
 ## Script Generate — 2026-12-20
 
 [Blocchi dei video finali, diagnosi e verifiche di chiusura](script-generate-20261220/00-INDEX.md)
