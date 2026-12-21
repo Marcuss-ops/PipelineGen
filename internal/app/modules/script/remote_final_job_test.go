@@ -166,6 +166,45 @@ func TestRemoteJobInFlightDistinguishesPreparedPendingFromDispatched(t *testing.
 	}
 }
 
+// TestRemotePrepareDispositionMatrix pins SG-44: direct and split adapters
+// consume this one decision, so a replayed PREPARE can never fall through
+// to FINALIZE on a job that is already running, finished, or dead.
+func TestRemotePrepareDispositionMatrix(t *testing.T) {
+	cases := []struct {
+		status string
+		want   remotePrepareDisposition
+	}{
+		{"", remotePrepareFinalize},
+		{"PREPARED", remotePrepareFinalize},
+		{"PENDING", remotePrepareFinalize},
+		{"PREPARING", remotePrepareFinalize},
+		{"ACCEPTED", remotePrepareFinalize},
+		{"RUNNING", remotePrepareAttach},
+		{"QUEUED", remotePrepareAttach},
+		{"RENDERING", remotePrepareAttach},
+		{" running ", remotePrepareAttach},
+		{"SUCCEEDED", remotePrepareSucceeded},
+		{"SUCCESS", remotePrepareSucceeded},
+		{"COMPLETED", remotePrepareSucceeded},
+		{"succeeded", remotePrepareSucceeded},
+		{"FAILED", remotePrepareTerminal},
+		{"CANCELLED", remotePrepareTerminal},
+		{"CANCELED", remotePrepareTerminal},
+		{"REJECTED", remotePrepareTerminal},
+		{"STALE", remotePrepareTerminal},
+	}
+	for _, tc := range cases {
+		t.Run(tc.status, func(t *testing.T) {
+			if got := remotePrepareDispositionFor(tc.status); got != tc.want {
+				t.Fatalf("remotePrepareDispositionFor(%q) = %d, want %d", tc.status, got, tc.want)
+			}
+			if got, want := remoteJobInFlight(tc.status), tc.want == remotePrepareAttach; got != want {
+				t.Fatalf("remoteJobInFlight(%q) = %t, want %t (disposition consistency)", tc.status, got, want)
+			}
+		})
+	}
+}
+
 // finalJobMasterStub answers status reads for one job; every read is counted so
 // a test can tell "stopped at the budget" from "waited the poll timeout".
 func finalJobMasterStub(t *testing.T, status string, body string) (*httptest.Server, *int) {

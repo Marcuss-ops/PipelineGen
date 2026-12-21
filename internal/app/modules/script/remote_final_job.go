@@ -399,13 +399,23 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		}
 		return scriptgen.RemoteFinalJobResult{}, err
 	}
-	if remoteJobInFlight(prepared.Status) {
+	switch remotePrepareDispositionFor(prepared.Status) {
+	case remotePrepareAttach:
 		// The idempotent PREPARE replayed a job that is already leased and
 		// running. Finalizing it is forbidden (and would fail with
 		// job_already_leased); handing the handle back lets the next attempt
 		// attach to the render that already exists.
 		return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: prepared.Status, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()},
 			fmt.Errorf("remote job %s is already leased and %s: %w", prepared.JobID, prepared.Status, scriptgen.ErrFinalJobPending)
+	case remotePrepareSucceeded:
+		// Replay of a finished job: never FINALIZE it again. Hand back the
+		// canonical SUCCEEDED receipt so the next attempt archives/attaches
+		// the completed render instead of asking for a second one.
+		return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: "SUCCEEDED", ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()},
+			fmt.Errorf("remote job %s already succeeded (%s): %w", prepared.JobID, prepared.Status, scriptgen.ErrFinalJobPending)
+	case remotePrepareTerminal:
+		return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: prepared.Status, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()},
+			fmt.Errorf("remote preparation %s is %s and must be replaced: %w", prepared.JobID, prepared.Status, scriptgen.ErrFinalJobStaleReceipt)
 	}
 	if err := a.client.Finalize(ctx, prepared.JobID, finalize); err != nil {
 		err = finalJobCapabilityError(err)
@@ -490,15 +500,41 @@ func staleReceiptStatus(remoteStatus string) string {
 	}
 }
 
+// remotePrepareDisposition is the single post-PREPARE decision shared by
+// the direct and split adapters (SG-44). An idempotent PREPARE replay can
+// report any lifecycle state of the job the previous attempt created;
+// only a not-yet-finalized preparation may proceed to FINALIZE. In-flight
+// jobs attach, succeeded jobs are verified/archived, and terminal jobs
+// must be replaced — finalizing any of those would either fail on the
+// Master or, worse, pay for a second render of the same plan.
+type remotePrepareDisposition int
+
+const (
+	remotePrepareFinalize remotePrepareDisposition = iota
+	remotePrepareAttach
+	remotePrepareSucceeded
+	remotePrepareTerminal
+)
+
+func remotePrepareDispositionFor(status string) remotePrepareDisposition {
+	switch strings.ToUpper(strings.TrimSpace(status)) {
+	case "RUNNING", "QUEUED", "RENDERING":
+		return remotePrepareAttach
+	case "SUCCEEDED", "SUCCESS", "COMPLETED":
+		return remotePrepareSucceeded
+	case "FAILED", "CANCELLED", "CANCELED", "REJECTED", "STALE":
+		return remotePrepareTerminal
+	default:
+		// PREPARED, PENDING, PREPARING, empty and unrecognized non-terminal
+		// states of a fresh preparation: FINALIZE is the next step.
+		return remotePrepareFinalize
+	}
+}
+
 // remoteJobInFlight reports a Master status that means the job is already
 // leased and progressing — a status that must be resumed, never re-finalized.
 func remoteJobInFlight(status string) bool {
-	switch strings.ToUpper(strings.TrimSpace(status)) {
-	case "RUNNING", "QUEUED", "RENDERING":
-		return true
-	default:
-		return false
-	}
+	return remotePrepareDispositionFor(status) == remotePrepareAttach
 }
 
 // AttachFinalJob waits on a job a previous attempt already submitted: the poll

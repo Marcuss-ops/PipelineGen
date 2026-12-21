@@ -137,11 +137,20 @@ func (a *RemoteFinalJobAdapter) PrepareFinalJobSource(ctx context.Context, runID
 		return receipt, err
 	}
 	status := "PREPARED"
-	if remoteJobInFlight(prepared.Status) {
+	switch remotePrepareDispositionFor(prepared.Status) {
+	case remotePrepareAttach:
 		// An idempotent replay of a job that a previous attempt already
 		// finalized returns RUNNING: the next step is ATTACH, not FINALIZE.
 		status = prepared.Status
-	} else {
+	case remotePrepareSucceeded:
+		// Replay of a finished job: report SUCCEEDED and store no handoff,
+		// so the caller archives the completed render instead of sending a
+		// FINALIZE the Master must refuse (or a second render it must pay for).
+		status = "SUCCEEDED"
+	case remotePrepareTerminal:
+		return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: prepared.Status, ReportOwner: scriptgen.FinalJobReportOwner, Split: true, Timing: timing},
+			fmt.Errorf("remote split preparation %s is %s and must be replaced: %w", prepared.JobID, prepared.Status, scriptgen.ErrFinalJobStaleReceipt)
+	default:
 		a.storeFinalJobSplitHandoff(prepared.JobID, handoff)
 	}
 	attempt := 1
