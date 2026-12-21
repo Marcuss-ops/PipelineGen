@@ -125,6 +125,14 @@ func (g *scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clip
 	if localPath != "" && strings.EqualFold(strings.TrimSpace(inspection.MediaType), "video") {
 		physical, probeErr := g.probeLocalVideo(ctx, localPath)
 		if probeErr != nil {
+			// A catalog can retain a local location after cache cleanup while the
+			// same certified bytes remain on Drive. Treat only a missing local
+			// path as a remote-only asset; malformed or unreadable local bytes
+			// still fail certification. The renderer will materialize and verify
+			// the Drive copy before it uses it.
+			if os.IsNotExist(probeErr) && inspection.HasDriveFile && driveLink != "" {
+				return fact, true, nil
+			}
 			return fact, true, fmt.Errorf("local media certificate for %s: %w", clipID, probeErr)
 		}
 		fact.LocalFileSHA256 = physical.sha256

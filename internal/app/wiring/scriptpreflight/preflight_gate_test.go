@@ -2,6 +2,7 @@ package scriptpreflight
 
 import (
 	"context"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -121,6 +122,29 @@ func TestScriptAssetPreflightGateDriveLocationUsesAccessURLWithoutMetadata(t *te
 	}
 	if fact.DriveLink != "https://drive.google.com/file/d/drive-only/view" || fact.LocalPath != "" {
 		t.Fatalf("drive-only projection = %+v", fact)
+	}
+}
+
+func TestScriptAssetPreflightGateFallsBackToDriveWhenLocalCacheWasRemoved(t *testing.T) {
+	inspection := &operator.AssetInspection{
+		AssetInventoryItem: operator.AssetInventoryItem{
+			ID: "clip-removed-local", MediaType: "video", LifecycleState: "ACTIVE", AssetState: "READY",
+			DurationMS: 14_000, HasDriveFile: true,
+		},
+		Locations: []*asset.Location{
+			{LocationKind: asset.LocationKindLocal, URI: filepath.Join(t.TempDir(), "removed.mp4")},
+			{LocationKind: asset.LocationKindDrive, AccessURL: "https://drive.google.com/file/d/drive-copy/view"},
+		},
+		Metadata: map[string]any{
+			"video_probe": "ffprobe", "video_frame_count": "336", "video_fps": "24/1", "video_stream_duration_ms": "14000",
+		},
+	}
+	fact, found, err := (&scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-removed-local")
+	if err != nil || !found {
+		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
+	}
+	if fact.DriveLink != "https://drive.google.com/file/d/drive-copy/view" || fact.LocalFileSHA256 != "" {
+		t.Fatalf("Drive fallback projection = %+v", fact)
 	}
 }
 
