@@ -99,10 +99,11 @@ func effectiveItemLanguages(item *scriptpkg.GenerationItemV2) []string {
 		if language == "" {
 			continue
 		}
-		if _, exists := seen[language]; exists {
+		key := strings.ToLower(language)
+		if _, exists := seen[key]; exists {
 			continue
 		}
-		seen[language] = struct{}{}
+		seen[key] = struct{}{}
 		languages = append(languages, language)
 	}
 	if len(languages) == 0 {

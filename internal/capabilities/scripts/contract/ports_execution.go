@@ -95,11 +95,14 @@ type LocalizedRenderResult struct {
 }
 
 type LocalizedRenderFailure struct {
-	SceneID   string   `json:"scene_id"`
-	Language  Language `json:"language"`
-	ClipID    string   `json:"clip_id,omitempty"`
-	ErrorCode string   `json:"error_code"`
-	Error     string   `json:"error"`
+	SceneID        string   `json:"scene_id"`
+	Language       Language `json:"language"`
+	ClipID         string   `json:"clip_id,omitempty"`
+	PlacementIndex int      `json:"placement_index,omitempty"`
+	SourceInUS     int64    `json:"source_in_us,omitempty"`
+	SourceOutUS    int64    `json:"source_out_us,omitempty"`
+	ErrorCode      string   `json:"error_code"`
+	Error          string   `json:"error"`
 }
 
 // AudioAssetSource and ClipAudioAssetSource are owned by contracts/audio;

@@ -572,10 +572,7 @@ func FixedMediaRenderUnits(req contract.GenerateRequest, scenes []contract.Scene
 }
 
 func RecordRenderStageProgress(result *contract.GenerateResult, rendered contract.LocalizedRenderResult) {
-	unit := strings.TrimSpace(rendered.VariantKey)
-	if unit == "" {
-		unit = RenderUnitKeyWithWindow(rendered.SceneID, rendered.ClipID, rendered.PlacementIndex, rendered.SourceInUS/1000, rendered.SourceOutUS/1000)
-	}
+	unit := LocalizedRenderIdentityForResult(rendered).String()
 	RecordRenderStageStatusForUnit(result, unit, rendered.Language, job.StageCompleted, "")
 }
 
@@ -587,7 +584,8 @@ func RecordRenderStageFailure(result *contract.GenerateResult, failure contract.
 	if message == "" {
 		message = strings.TrimSpace(failure.ErrorCode)
 	}
-	RecordRenderStageStatus(result, failure.SceneID, failure.ClipID, string(failure.Language), job.StageFailed, message)
+	identity := LocalizedRenderIdentityForFailure(failure)
+	RecordRenderStageStatusForUnit(result, identity.String(), failure.Language, job.StageFailed, message)
 }
 
 // RecordRenderStageStatus is the single writer of the render stage entry.

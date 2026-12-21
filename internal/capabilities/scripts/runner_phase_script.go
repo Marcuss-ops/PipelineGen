@@ -434,7 +434,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 								ClipDurationMS: clipDurationMS, Render: sceneRenderSpec(req, scene),
 								SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 								MaxDurationMS: timeline.NarratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
-								ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),
+								ResumeFrom:    r.stagedLocalizedRenderForPlacement(result, scene.ID, lang, clipID, unit.ClipIndex, sourceInMS*1000, sourceOutMS*1000),
 								OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 									return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)
 								},
@@ -510,7 +510,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 							SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 							FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
 							MaxDurationMS: timeline.NarratedRenderUnitWindowMS(scene, len(RenderUnitsForScene(scene))),
-							ResumeFrom:    r.stagedLocalizedRender(result, scene.ID, lang, clipID),
+							ResumeFrom:    r.stagedLocalizedRenderForPlacement(result, scene.ID, lang, clipID, unit.ClipIndex, sourceInMS*1000, sourceOutMS*1000),
 							OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 								return r.recordLocalizedRenderReady(ctx, runID, exec, result, rendered)
 							},

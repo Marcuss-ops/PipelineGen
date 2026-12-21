@@ -6,10 +6,10 @@ package subtitles
 
 import (
 	"fmt"
-	"sort"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -26,7 +26,7 @@ type Source struct {
 type Port interface {
 	FixedMediaNeedsRender(req contract.GenerateRequest, scene contract.Scene) bool
 	CaptionText(req contract.GenerateRequest, scene contract.Scene) string
-	CertifiedLocalRender(sceneID, clipID, language string) bool
+	CertifiedLocalRender(sceneID, clipID, language string, placementIndex int, sourceInUS, sourceOutUS int64) bool
 }
 
 // Job is one fixed-media subtitle render the caller must execute.
@@ -39,6 +39,9 @@ type Job struct {
 	ClipAssetID    string
 	ClipSHA256     string
 	ClipDurationMS int64
+	PlacementIndex int
+	SourceInUS     int64
+	SourceOutUS    int64
 }
 
 // BuildPlan resolves the language and enumerates the uncertified fixed-media
@@ -62,108 +65,78 @@ func BuildPlan(req contract.GenerateRequest, source Source, port Port) ([]Job, e
 	if !needsRender {
 		return nil, nil
 	}
-	language, err := renderLanguage(req, source.LocalizedRenders)
+	if len(req.Languages) > 1 {
+		return nil, fmt.Errorf("subtitle render plan requires one output language per invocation; got %d targets", len(req.Languages))
+	}
+	languages, err := renderLanguages(req, source.LocalizedRenders)
 	if err != nil {
 		return nil, fmt.Errorf("resolve render language: %w", err)
 	}
-	if language == "" {
-		language = strings.TrimSpace(string(req.SourceLanguage))
+	if len(languages) == 0 {
+		return nil, nil
 	}
-	if language == "" {
+	jobs := make([]Job, 0, len(source.Scenes)*len(languages))
+	for _, lang := range languages {
 		for _, scene := range source.Scenes {
 			if !port.FixedMediaNeedsRender(req, scene) {
 				continue
 			}
-			for lang := range scene.Text {
-				if strings.TrimSpace(scene.Text[lang]) != "" {
-					language = strings.TrimSpace(string(lang))
-					break
+			for _, unit := range renderunits.RenderUnitsForScene(scene) {
+				if unit.Clip == nil || strings.TrimSpace(unit.Clip.ID) == "" {
+					continue
 				}
+				sourceInMS, sourceOutMS, _ := renderunits.LocalizedRenderUnitWindow(unit)
+				sourceInUS, sourceOutUS := sourceInMS*1000, sourceOutMS*1000
+				if port.CertifiedLocalRender(scene.ID, unit.Clip.ID, string(lang), unit.ClipIndex, sourceInUS, sourceOutUS) {
+					continue
+				}
+				clipID, clipAssetID, clipSHA256, clipDurationMS := renderunits.LocalizedRenderUnitClipFields(unit)
+				jobs = append(jobs, Job{
+					Scene:          scene,
+					Language:       lang,
+					Text:           renderunits.FixedCaptionText(scene, req.SourceLanguage, lang),
+					SourceText:     strings.TrimSpace(scene.Text[req.SourceLanguage]),
+					ClipID:         clipID,
+					ClipAssetID:    clipAssetID,
+					ClipSHA256:     clipSHA256,
+					ClipDurationMS: clipDurationMS,
+					PlacementIndex: unit.ClipIndex,
+					SourceInUS:     sourceInUS,
+					SourceOutUS:    sourceOutUS,
+				})
 			}
-			if language != "" {
-				break
-			}
-		}
-	}
-	if language == "" {
-		return nil, nil
-	}
-	lang := contract.Language(language)
-	jobs := make([]Job, 0, len(source.Scenes))
-	for _, scene := range source.Scenes {
-		if !port.FixedMediaNeedsRender(req, scene) {
-			continue
-		}
-		for _, unit := range renderunits.RenderUnitsForScene(scene) {
-			if unit.Clip == nil || strings.TrimSpace(unit.Clip.ID) == "" {
-				continue
-			}
-			if port.CertifiedLocalRender(scene.ID, unit.Clip.ID, language) {
-				continue
-			}
-			clipID, clipAssetID, clipSHA256, clipDurationMS := renderunits.LocalizedRenderUnitClipFields(unit)
-			jobs = append(jobs, Job{
-				Scene:          scene,
-				Language:       lang,
-				Text:           renderunits.FixedCaptionText(scene, req.SourceLanguage, lang),
-				SourceText:     strings.TrimSpace(scene.Text[req.SourceLanguage]),
-				ClipID:         clipID,
-				ClipAssetID:    clipAssetID,
-				ClipSHA256:     clipSHA256,
-				ClipDurationMS: clipDurationMS,
-			})
 		}
 	}
 	return jobs, nil
 }
 
-// renderLanguage mirrors FinalJobRenderLanguage: an existing target render
-// wins, a singleton target is authoritative before any render exists, then the
-// source language, then the only rendered language. An ambiguous matrix fails
-// closed instead of burning the wrong language into an intro/outro.
-func renderLanguage(req contract.GenerateRequest, renders []contract.LocalizedRenderResult) (string, error) {
-	for _, target := range req.Languages {
-		preferred := strings.TrimSpace(string(target))
-		if preferred == "" {
+func renderLanguages(req contract.GenerateRequest, renders []contract.LocalizedRenderResult) ([]contract.Language, error) {
+	candidates := make([]contract.Language, 0, len(renders))
+	for _, rendered := range renders {
+		if !finaljob.LocalizedRenderIsCertifiedClip(rendered) {
 			continue
 		}
-		for _, rendered := range renders {
-			if strings.EqualFold(strings.TrimSpace(string(rendered.Language)), preferred) {
-				return strings.TrimSpace(string(rendered.Language)), nil
+		candidates = append(candidates, rendered.Language)
+	}
+	var languages []contract.Language
+	if len(req.Languages) > 0 {
+		for _, target := range req.Languages {
+			if strings.TrimSpace(string(target)) == "" {
+				continue
 			}
-		}
-	}
-	if len(req.Languages) == 1 {
-		if target := strings.TrimSpace(string(req.Languages[0])); target != "" {
-			return target, nil
-		}
-	}
-	if len(renders) == 0 {
-		return "", nil
-	}
-	preferred := strings.TrimSpace(string(req.SourceLanguage))
-	if preferred != "" {
-		for _, rendered := range renders {
-			if strings.EqualFold(strings.TrimSpace(string(rendered.Language)), preferred) {
-				return strings.TrimSpace(string(rendered.Language)), nil
+			resolved, err := renderunits.ResolveOutputLanguage(target, "", candidates)
+			if err != nil {
+				return nil, err
 			}
+			return []contract.Language{resolved}, nil
 		}
 	}
-	languages := make(map[string]struct{}, len(renders))
-	for _, rendered := range renders {
-		if language := strings.TrimSpace(string(rendered.Language)); language != "" {
-			languages[language] = struct{}{}
-		}
+	resolved, err := renderunits.ResolveOutputLanguage("", req.SourceLanguage, candidates)
+	if err != nil {
+		return nil, err
 	}
-	if len(languages) == 1 {
-		for language := range languages {
-			return language, nil
-		}
+	if strings.TrimSpace(string(resolved)) != "" {
+		languages = append(languages, resolved)
 	}
-	available := make([]string, 0, len(languages))
-	for language := range languages {
-		available = append(available, language)
-	}
-	sort.Strings(available)
-	return "", fmt.Errorf("no certified render for source language %q and the run produced %d render languages (%s)", preferred, len(available), strings.Join(available, ", "))
+	return languages, nil
 }

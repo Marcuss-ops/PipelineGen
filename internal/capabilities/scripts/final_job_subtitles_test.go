@@ -89,6 +89,7 @@ func TestFinalJobFixedMediaSubtitlesRenderEveryClip(t *testing.T) {
 	runner.SetLocalizedRenderEnqueuer(enqueuer)
 	req := defaultTestRequest()
 	req.SourceLanguage = "it"
+	req.Languages = []Language{"it"}
 	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	scene := fixedSubtitleScene()
 	result := fixedSubtitleResult(scene)
@@ -123,6 +124,7 @@ func TestFinalJobFixedMediaSubtitleWavePreflightsAllClipsBeforeRendering(t *test
 	runner.SetLocalizedRenderEnqueuer(enqueuer)
 	req := defaultTestRequest()
 	req.SourceLanguage = "it"
+	req.Languages = []Language{"it"}
 	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	result := fixedSubtitleResult(fixedSubtitleScene())
 
@@ -148,6 +150,7 @@ func TestFinalJobFixedMediaSubtitlesDoNotRequireDisplayText(t *testing.T) {
 	runner.SetLocalizedRenderEnqueuer(enqueuer)
 	req := defaultTestRequest()
 	req.SourceLanguage = "en"
+	req.Languages = []Language{"en"}
 	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	scene := fixedSubtitleScene()
 	scene.Text = map[Language]string{"en": ""}
@@ -179,6 +182,7 @@ func TestFinalJobFixedMediaSubtitlesSkipAlreadyCertifiedClip(t *testing.T) {
 	runner.SetLocalizedRenderEnqueuer(enqueuer)
 	req := defaultTestRequest()
 	req.SourceLanguage = "it"
+	req.Languages = []Language{"it"}
 	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	result := fixedSubtitleResult(fixedSubtitleScene())
 	existing := certifiedSubtitleRender("scene-intro", "intro-clip-1")
@@ -193,9 +197,9 @@ func TestFinalJobFixedMediaSubtitlesSkipAlreadyCertifiedClip(t *testing.T) {
 	}
 }
 
-// TestFinalJobFixedMediaSubtitlesUseTheRunRenderLanguage prevents a late
-// source-language render from silently switching the whole remote video away
-// from the language the run already certified.
+// TestFinalJobFixedMediaSubtitlesUseExplicitTargetBeforeSource prevents a
+// late source-language render from silently switching an explicitly targeted
+// output to a different language.
 func TestFinalJobFixedMediaSubtitlesUseTheRunRenderLanguage(t *testing.T) {
 	runner, repo, _, _, _, _ := newTestRunner()
 	require.NoError(t, repo.Create(context.Background(), &GenerationRun{ID: "run-subtitles"}))
@@ -203,6 +207,7 @@ func TestFinalJobFixedMediaSubtitlesUseTheRunRenderLanguage(t *testing.T) {
 	runner.SetLocalizedRenderEnqueuer(enqueuer)
 	req := defaultTestRequest()
 	req.SourceLanguage = "en"
+	req.Languages = []Language{"it"}
 	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	scene := fixedSubtitleScene()
 	scene.Text = map[Language]string{"en": "Opening", "it": "Apertura"}
@@ -255,6 +260,7 @@ func TestSubmitFinalJobBurnsSubtitlesBeforeHandoff(t *testing.T) {
 	req := defaultTestRequest()
 	req.FinalJob = true
 	req.SourceLanguage = "it"
+	req.Languages = []Language{"it"}
 	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	result := fixedSubtitleResult(fixedSubtitleScene())
 
@@ -298,6 +304,7 @@ func TestFinalJobFixedMediaSubtitlesFailClosedWithoutRenderer(t *testing.T) {
 	runner, _, _, _, _, _ := newTestRunner()
 	req := defaultTestRequest()
 	req.SourceLanguage = "it"
+	req.Languages = []Language{"it"}
 	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
 	result := fixedSubtitleResult(fixedSubtitleScene())
 

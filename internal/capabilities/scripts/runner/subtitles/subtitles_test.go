@@ -13,7 +13,19 @@ type fakePort struct {
 
 func (fakePort) FixedMediaNeedsRender(contract.GenerateRequest, contract.Scene) bool { return true }
 func (fakePort) CaptionText(contract.GenerateRequest, contract.Scene) string         { return "caption" }
-func (f fakePort) CertifiedLocalRender(string, string, string) bool                  { return f.certified }
+func (f fakePort) CertifiedLocalRender(string, string, string, int, int64, int64) bool {
+	return f.certified
+}
+
+type placementPort struct{ certifiedIndex int }
+
+func (placementPort) FixedMediaNeedsRender(contract.GenerateRequest, contract.Scene) bool {
+	return true
+}
+func (placementPort) CaptionText(contract.GenerateRequest, contract.Scene) string { return "caption" }
+func (p placementPort) CertifiedLocalRender(_ string, _ string, _ string, index int, _, _ int64) bool {
+	return index == p.certifiedIndex
+}
 
 func subtitleRequest() contract.GenerateRequest {
 	return contract.GenerateRequest{
@@ -70,5 +82,38 @@ func TestBuildPlanSkipsCertifiedUnit(t *testing.T) {
 	}
 	if len(jobs) != 0 {
 		t.Fatalf("certified unit produced %d jobs", len(jobs))
+	}
+}
+
+func TestBuildPlanRequiresOneTargetPerOutput(t *testing.T) {
+	req := subtitleRequest()
+	req.Languages = []contract.Language{"it", "en"}
+	_, err := BuildPlan(req, Source{
+		Scenes:    []contract.Scene{subtitleScene()},
+		Subtitles: req.Render.Subtitles,
+	}, fakePort{})
+	if err == nil {
+		t.Fatal("multiple output targets must be resolved in separate plans")
+	}
+}
+
+func TestBuildPlanKeepsDistinctWindowsForRepeatedClipPlacements(t *testing.T) {
+	req := subtitleRequest()
+	scene := subtitleScene()
+	scene.ExecutionMode = scriptpkg.SceneExecutionFixedMedia
+	scene.Clips = []*contract.ClipReference{
+		{ID: "clip-1", SourceInMS: 0, SourceOutMS: 2_000, DurationUS: 2_000_000},
+		{ID: "clip-1", SourceInMS: 2_000, SourceOutMS: 4_000, DurationUS: 2_000_000},
+	}
+	scene.Clip = nil
+	jobs, err := BuildPlan(req, Source{Scenes: []contract.Scene{scene}, Subtitles: req.Render.Subtitles}, placementPort{certifiedIndex: 0})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(jobs) != 1 {
+		t.Fatalf("jobs=%+v; want only the uncertified second placement", jobs)
+	}
+	if jobs[0].PlacementIndex != 1 || jobs[0].SourceInUS != 2_000_000 || jobs[0].SourceOutUS != 4_000_000 {
+		t.Fatalf("job identity=%+v", jobs[0])
 	}
 }

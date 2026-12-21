@@ -91,7 +91,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 				// are already produced; re-dispatching them pays Chronon twice
 				// for one certified MP4 (and violated the exact render set:
 				// successful > expected).
-				if r.localizedRenderProduced(result, scene.ID, lang, clipID) {
+				if r.localizedRenderProducedForPlacement(result, scene.ID, lang, clipID, unit.ClipIndex, sourceInMS*1000, sourceOutMS*1000) {
 					continue
 				}
 				text := strings.TrimSpace(scene.Text[lang])
@@ -117,7 +117,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 						SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
 						FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
 						MaxDurationMS: maxDurationMS,
-						ResumeFrom:    r.stagedLocalizedRender(result, sceneID, lang, clipID),
+						ResumeFrom:    r.stagedLocalizedRenderForPlacement(result, sceneID, lang, clipID, placementIndex, sourceInMS*1000, sourceOutMS*1000),
 						OnRenderReady: func(rendered contract.LocalizedRenderResult) error {
 							return r.recordLocalizedRenderReady(renderCtx, runID, exec, result, rendered)
 						},

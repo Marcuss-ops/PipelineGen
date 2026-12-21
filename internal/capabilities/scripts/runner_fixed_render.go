@@ -91,6 +91,7 @@ func (r *Runner) launchFixedMediaRenders(
 					if sink.OnFailed != nil {
 						_ = sink.OnFailed(contract.LocalizedRenderFailure{
 							SceneID: scene.ID, Language: lang, ClipID: clipID,
+							PlacementIndex: unit.ClipIndex, SourceInUS: sourceInMS * 1000, SourceOutUS: sourceOutMS * 1000,
 							ErrorCode: "LOCALIZED_RENDER_ENQUEUE_FAILED", Error: err.Error(),
 						})
 					}

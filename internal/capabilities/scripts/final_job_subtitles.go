@@ -11,6 +11,8 @@ import (
 	"fmt"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner/subtitles"
 	"go.uber.org/zap"
 )
@@ -28,8 +30,8 @@ func (p finalJobSubtitlePort) CaptionText(req contract.GenerateRequest, scene co
 	return localizedRenderCaptionText(req, scene)
 }
 
-func (p finalJobSubtitlePort) CertifiedLocalRender(sceneID, clipID, language string) bool {
-	_, ok := certifiedLocalizedRenderForClip(p.result, sceneID, clipID, language)
+func (p finalJobSubtitlePort) CertifiedLocalRender(sceneID, clipID, language string, placementIndex int, sourceInUS, sourceOutUS int64) bool {
+	_, ok := finaljob.CertifiedLocalizedRenderForPlacement(p.result, sceneID, clipID, language, placementIndex, sourceInUS, sourceOutUS)
 	return ok
 }
 
@@ -83,6 +85,9 @@ func (r *Runner) ensureFinalJobFixedMediaSubtitles(ctx context.Context, runID st
 			ClipAssetID:             job.ClipAssetID,
 			ClipSHA256:              job.ClipSHA256,
 			ClipDurationMS:          job.ClipDurationMS,
+			PlacementIndex:          job.PlacementIndex,
+			SourceInMS:              job.SourceInUS / 1000,
+			SourceOutMS:             job.SourceOutUS / 1000,
 			Render:                  sceneRenderSpec(req, job.Scene),
 			FixedMedia:              true,
 			RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
@@ -92,7 +97,7 @@ func (r *Runner) ensureFinalJobFixedMediaSubtitles(ctx context.Context, runID st
 		}
 		// The in-memory envelope wins; the checkpoint is the fallback. Both
 		// paths receive the v2 input fingerprint before publishing.
-		if staged := r.stagedLocalizedRender(result, job.Scene.ID, job.Language, job.ClipID); staged != nil {
+		if staged := r.stagedLocalizedRenderForPlacement(result, job.Scene.ID, job.Language, job.ClipID, job.PlacementIndex, job.SourceInUS, job.SourceOutUS); staged != nil {
 			input.ResumeFrom = staged
 		}
 		prepared, err := r.prepareLocalizedRenderInput(ctx, input, true)
@@ -144,7 +149,7 @@ func (r *Runner) recordFinalJobFixedMediaRender(ctx context.Context, runID strin
 	}
 	r.localizedRenderMu.Lock()
 	for _, existing := range result.LocalizedRenders {
-		if existing.SceneID == rendered.SceneID && existing.ClipID == rendered.ClipID && existing.Language == rendered.Language {
+		if renderunits.LocalizedRenderIdentityForResult(existing) == renderunits.LocalizedRenderIdentityForResult(rendered) {
 			r.localizedRenderMu.Unlock()
 			return nil
 		}

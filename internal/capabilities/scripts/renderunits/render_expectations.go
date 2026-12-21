@@ -3,12 +3,62 @@ package renderunits
 import (
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
+
+// ResolveOutputLanguage chooses one stable output language from the explicit
+// output target, source language and available candidates. Target and source
+// values are authoritative before render receipts exist; candidates are only
+// a fallback when both are absent.
+func ResolveOutputLanguage(target, source contract.Language, candidates []contract.Language) (contract.Language, error) {
+	if value := strings.TrimSpace(string(target)); value != "" {
+		return contract.Language(value), nil
+	}
+	if value := strings.TrimSpace(string(source)); value != "" {
+		return contract.Language(value), nil
+	}
+	orderedCandidates := make([]string, 0, len(candidates))
+	for _, candidate := range candidates {
+		value := strings.TrimSpace(string(candidate))
+		if value == "" {
+			continue
+		}
+		orderedCandidates = append(orderedCandidates, value)
+	}
+	sort.Slice(orderedCandidates, func(i, j int) bool {
+		left, right := strings.ToLower(orderedCandidates[i]), strings.ToLower(orderedCandidates[j])
+		if left != right {
+			return left < right
+		}
+		return orderedCandidates[i] < orderedCandidates[j]
+	})
+	byNormalized := make(map[string]contract.Language, len(orderedCandidates))
+	for _, candidate := range orderedCandidates {
+		normalized := strings.ToLower(candidate)
+		if _, exists := byNormalized[normalized]; !exists {
+			byNormalized[normalized] = contract.Language(candidate)
+		}
+	}
+	if len(byNormalized) == 1 {
+		for _, value := range byNormalized {
+			return value, nil
+		}
+	}
+	available := make([]string, 0, len(byNormalized))
+	for normalized := range byNormalized {
+		available = append(available, normalized)
+	}
+	sort.Strings(available)
+	if len(available) == 0 {
+		return "", nil
+	}
+	return "", fmt.Errorf("output language is ambiguous: no target or source language and candidates are %s", strings.Join(available, ", "))
+}
 
 // ErrRendererNotWired is returned when a render-enabled request reaches the
 // localized render fan-out without a configured enqueuer. The absent
@@ -54,26 +104,48 @@ func RenderSetSatisfiesExpectation(expected, successful, failed int) bool {
 	return successful == expected && failed == 0
 }
 
-// RenderIdentityKey is the artifact identity of one localized render unit:
-// language, scene and clip. It is distinct from RenderUnitKey, which names a
-// stage observation (scene/clip) because the observation carries the language
-// in its own field. A fixed intro/outro can fan out several source clips under
-// the same scene and language, so the clip id is part of this identity.
-func RenderIdentityKey(sceneID string, language contract.Language, clipID string) string {
-	return string(language) + "\x00" + sceneID + "\x00" + clipID
+// LocalizedRenderIdentity is the canonical identity shared by artifact
+// receipts, resume skips, deduplication and failures. Source windows stay in
+// microseconds so identity never depends on lossy millisecond conversion.
+type LocalizedRenderIdentity struct {
+	SceneID        string
+	Language       string
+	ClipID         string
+	PlacementIndex int
+	SourceInUS     int64
+	SourceOutUS    int64
 }
 
-// DedupeLocalizedRenders keeps the newest receipt per render-unit identity
-// (language, scene, clip) while preserving first-seen ordering, which is also
-// the order used to assemble the final timeline.
+func LocalizedRenderIdentityForResult(rendered contract.LocalizedRenderResult) LocalizedRenderIdentity {
+	return LocalizedRenderIdentity{SceneID: strings.TrimSpace(rendered.SceneID), Language: strings.ToLower(strings.TrimSpace(string(rendered.Language))),
+		ClipID: strings.TrimSpace(rendered.ClipID), PlacementIndex: rendered.PlacementIndex,
+		SourceInUS: rendered.SourceInUS, SourceOutUS: rendered.SourceOutUS}
+}
+
+func LocalizedRenderIdentityForFailure(failure contract.LocalizedRenderFailure) LocalizedRenderIdentity {
+	return LocalizedRenderIdentity{SceneID: strings.TrimSpace(failure.SceneID), Language: strings.ToLower(strings.TrimSpace(string(failure.Language))),
+		ClipID: strings.TrimSpace(failure.ClipID), PlacementIndex: failure.PlacementIndex,
+		SourceInUS: failure.SourceInUS, SourceOutUS: failure.SourceOutUS}
+}
+
+// String is a stable, versioned representation for durable stage keys and
+// diagnostics. The typed value remains the identity used by in-memory sets.
+func (identity LocalizedRenderIdentity) String() string {
+	return fmt.Sprintf("render-v2/%s/%s/%s/placement/%d/in-us/%d/out-us/%d", identity.SceneID, identity.Language, identity.ClipID,
+		identity.PlacementIndex, identity.SourceInUS, identity.SourceOutUS)
+}
+
+// DedupeLocalizedRenders keeps the newest receipt per exact render-unit
+// identity while preserving first-seen ordering, which is also the order used
+// to assemble the final timeline.
 func DedupeLocalizedRenders(renders []contract.LocalizedRenderResult) []contract.LocalizedRenderResult {
 	if len(renders) < 2 {
 		return renders
 	}
 	unique := make([]contract.LocalizedRenderResult, 0, len(renders))
-	indices := make(map[string]int, len(renders))
+	indices := make(map[LocalizedRenderIdentity]int, len(renders))
 	for _, rendered := range renders {
-		key := RenderIdentityKey(rendered.SceneID, rendered.Language, rendered.ClipID)
+		key := LocalizedRenderIdentityForResult(rendered)
 		if index, ok := indices[key]; ok {
 			unique[index] = rendered
 			continue
@@ -96,14 +168,14 @@ func PruneCertifiedRenderFailures(renders []contract.LocalizedRenderResult, fail
 	if len(failures) == 0 {
 		return failures
 	}
-	certified := make(map[string]struct{}, len(renders))
+	certified := make(map[LocalizedRenderIdentity]struct{}, len(renders))
 	for _, rendered := range renders {
-		certified[RenderIdentityKey(rendered.SceneID, rendered.Language, rendered.ClipID)] = struct{}{}
+		certified[LocalizedRenderIdentityForResult(rendered)] = struct{}{}
 	}
 	pruned := make([]contract.LocalizedRenderFailure, 0, len(failures))
-	indices := make(map[string]int, len(failures))
+	indices := make(map[LocalizedRenderIdentity]int, len(failures))
 	for _, failure := range failures {
-		key := RenderIdentityKey(failure.SceneID, failure.Language, failure.ClipID)
+		key := LocalizedRenderIdentityForFailure(failure)
 		if _, ok := certified[key]; ok {
 			continue
 		}
@@ -147,7 +219,7 @@ func RenderFailureIDs(failures []contract.LocalizedRenderFailure) string {
 			parts = append(parts, fmt.Sprintf("... (%d more)", len(failures)-limit))
 			break
 		}
-		parts = append(parts, fmt.Sprintf("%s/%s/%s", failure.SceneID, failure.Language, failure.ClipID))
+		parts = append(parts, LocalizedRenderIdentityForFailure(failure).String())
 	}
 	return strings.Join(parts, ",")
 }

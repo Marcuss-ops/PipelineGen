@@ -3,69 +3,36 @@ package finaljob
 import (
 	"context"
 	"fmt"
-	"sort"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 )
 
 func FinalJobRenderLanguage(req contract.GenerateRequest, result *contract.GenerateResult) (string, error) {
-	if result == nil {
-		return "", nil
+	if len(req.Languages) > 1 {
+		return "", fmt.Errorf("final_job requires one output language per plan; got %d targets", len(req.Languages))
 	}
-	// A final job with an explicit target language must use that language for
-	// fixed-media subtitles and localized clip assets. The source render remains
-	// available for source-only jobs, but must not override the requested target.
-	for _, target := range req.Languages {
-		preferred := strings.TrimSpace(string(target))
-		if preferred == "" {
-			continue
-		}
-		for _, rendered := range result.LocalizedRenders {
-			if strings.EqualFold(strings.TrimSpace(string(rendered.Language)), preferred) {
-				return strings.TrimSpace(string(rendered.Language)), nil
-			}
-		}
-	}
-	// Fixed-media subtitle renders are created after this choice. A singleton
-	// target is therefore authoritative even when no localized clip render
-	// exists yet; falling back to the source here burns the wrong language into
-	// stock intros/outros.
+	var target contract.Language
 	if len(req.Languages) == 1 {
-		if target := strings.TrimSpace(string(req.Languages[0])); target != "" {
-			return target, nil
-		}
+		target = req.Languages[0]
 	}
-	if len(result.LocalizedRenders) == 0 {
-		return "", nil
-	}
-	preferred := strings.TrimSpace(string(req.SourceLanguage))
-	if preferred != "" {
+	var candidates []contract.Language
+	if result != nil {
 		for _, rendered := range result.LocalizedRenders {
-			if strings.EqualFold(strings.TrimSpace(string(rendered.Language)), preferred) {
-				return strings.TrimSpace(string(rendered.Language)), nil
+			if !LocalizedRenderIsCertifiedClip(rendered) {
+				continue
 			}
+			candidates = append(candidates, rendered.Language)
 		}
 	}
-	languages := make(map[string]struct{}, len(result.LocalizedRenders))
-	for _, rendered := range result.LocalizedRenders {
-		if language := strings.TrimSpace(string(rendered.Language)); language != "" {
-			languages[language] = struct{}{}
-		}
+	resolved, err := renderunits.ResolveOutputLanguage(target, req.SourceLanguage, candidates)
+	if err != nil {
+		return "", fmt.Errorf("no unambiguous final-job render language: %w", err)
 	}
-	if len(languages) == 1 {
-		for language := range languages {
-			return language, nil
-		}
-	}
-	available := make([]string, 0, len(languages))
-	for language := range languages {
-		available = append(available, language)
-	}
-	sort.Strings(available)
-	return "", fmt.Errorf("no certified render for source language %q and the run produced %d render languages (%s)", preferred, len(available), strings.Join(available, ", "))
+	return strings.TrimSpace(string(resolved)), nil
 }
 
 // certifiedLocalizedRendersForScene returns the certified renders of one scene

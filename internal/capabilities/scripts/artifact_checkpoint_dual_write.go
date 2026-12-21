@@ -45,7 +45,7 @@ const (
 	// localizedRenderCheckpointProcessorVersion identifies the code that
 	// produced the checkpoint body. v3 adds placement and effective-window
 	// inputs to v2's ENQUEUE fingerprint, so older rows are not reused.
-	localizedRenderCheckpointProcessorVersion = "localized-render/v3"
+	localizedRenderCheckpointProcessorVersion = "localized-render/v4-placement-us"
 )
 
 // SetArtifactCheckpointRepository wires the optional per-artifact store. Nil

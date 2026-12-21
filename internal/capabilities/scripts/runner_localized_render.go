@@ -7,6 +7,7 @@ import (
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	"go.uber.org/zap"
 )
@@ -39,6 +40,7 @@ func (r *Runner) enqueueLocalizedRender(ctx context.Context, input LocalizedRend
 		return err
 	}
 	input = prepared
+	input = bindLocalizedRenderIdentity(input)
 	// Cross-scene coalescing: two narrated scenes on the same clip and
 	// language (no burned subtitles) share one render at the larger window.
 	// The coalescer fans the artifact out to each scene; non-coalescable
@@ -47,6 +49,32 @@ func (r *Runner) enqueueLocalizedRender(ctx context.Context, input LocalizedRend
 		return coalescer.enqueue(ctx, input)
 	}
 	return r.enqueueLocalizedRenderDirect(ctx, input)
+}
+
+func bindLocalizedRenderIdentity(in LocalizedRenderInput) LocalizedRenderInput {
+	startMS, endMS := localizedRenderEffectiveWindow(in)
+	if sink := in.OnRenderReady; sink != nil {
+		in.OnRenderReady = func(rendered contract.LocalizedRenderResult) error {
+			rendered.SceneID, rendered.SceneIndex, rendered.Language, rendered.ClipID = in.SceneID, in.SceneIndex, in.Language, in.ClipID
+			rendered.PlacementIndex, rendered.SourceInUS, rendered.SourceOutUS = in.PlacementIndex, startMS*1000, endMS*1000
+			return sink(rendered)
+		}
+	}
+	if sink := in.OnRendered; sink != nil {
+		in.OnRendered = func(rendered contract.LocalizedRenderResult) error {
+			rendered.SceneID, rendered.SceneIndex, rendered.Language, rendered.ClipID = in.SceneID, in.SceneIndex, in.Language, in.ClipID
+			rendered.PlacementIndex, rendered.SourceInUS, rendered.SourceOutUS = in.PlacementIndex, startMS*1000, endMS*1000
+			return sink(rendered)
+		}
+	}
+	if sink := in.OnFailed; sink != nil {
+		in.OnFailed = func(failure contract.LocalizedRenderFailure) error {
+			failure.SceneID, failure.Language, failure.ClipID = in.SceneID, in.Language, in.ClipID
+			failure.PlacementIndex, failure.SourceInUS, failure.SourceOutUS = in.PlacementIndex, startMS*1000, endMS*1000
+			return sink(failure)
+		}
+	}
+	return in
 }
 
 func (r *Runner) sealFrameGateReceipt(ctx context.Context, input *LocalizedRenderInput) error {
@@ -126,15 +154,17 @@ func (r *Runner) enqueueLocalizedRenderDirect(ctx context.Context, input Localiz
 // service; the remote final worker only assembles and publishes the timeline.
 const sceneRenderDispatchSealed = false
 
-func (r *Runner) stagedLocalizedRender(result *contract.GenerateResult, sceneID string, lang contract.Language, clipID string) *contract.LocalizedRenderResult {
+func (r *Runner) stagedLocalizedRenderForPlacement(result *contract.GenerateResult, sceneID string, lang contract.Language, clipID string, placementIndex int, sourceInUS, sourceOutUS int64) *contract.LocalizedRenderResult {
 	if result == nil {
 		return nil
 	}
+	identity := renderunits.LocalizedRenderIdentity{SceneID: strings.TrimSpace(sceneID), Language: strings.ToLower(strings.TrimSpace(string(lang))),
+		ClipID: strings.TrimSpace(clipID), PlacementIndex: placementIndex, SourceInUS: sourceInUS, SourceOutUS: sourceOutUS}
 	r.localizedRenderMu.Lock()
 	defer r.localizedRenderMu.Unlock()
 	for i := range result.LocalizedRenderStaged {
 		v := &result.LocalizedRenderStaged[i]
-		if v.SceneID == sceneID && v.Language == lang && v.ClipID == clipID && strings.EqualFold(v.Status, "RENDERED") {
+		if strings.EqualFold(v.Status, "RENDERED") && renderunits.LocalizedRenderIdentityForResult(*v) == identity {
 			copy := *v
 			return &copy
 		}
@@ -151,7 +181,7 @@ func (r *Runner) recordLocalizedRenderReady(ctx context.Context, runID string, e
 	found := false
 	for i := range result.LocalizedRenderStaged {
 		v := &result.LocalizedRenderStaged[i]
-		if v.SceneID == rendered.SceneID && v.Language == rendered.Language && v.ClipID == rendered.ClipID {
+		if renderunits.LocalizedRenderIdentityForResult(*v) == renderunits.LocalizedRenderIdentityForResult(rendered) {
 			*v = rendered
 			found = true
 			break
@@ -188,18 +218,16 @@ func (r *Runner) recordLocalizedRenderReady(ctx context.Context, runID string, e
 	return nil
 }
 
-// localizedRenderProduced reports whether this (scene, language, clip) unit is
-// already certified on the run result. The streaming coordinator and the
-// voiceover backfill are two owners of the same render matrix; this predicate
-// is how the later one knows the MP4 exists instead of asking Chronon again.
-func (r *Runner) localizedRenderProduced(result *contract.GenerateResult, sceneID string, lang contract.Language, clipID string) bool {
+func (r *Runner) localizedRenderProducedForPlacement(result *contract.GenerateResult, sceneID string, lang contract.Language, clipID string, placementIndex int, sourceInUS, sourceOutUS int64) bool {
 	if result == nil {
 		return false
 	}
+	identity := renderunits.LocalizedRenderIdentity{SceneID: strings.TrimSpace(sceneID), Language: strings.ToLower(strings.TrimSpace(string(lang))),
+		ClipID: strings.TrimSpace(clipID), PlacementIndex: placementIndex, SourceInUS: sourceInUS, SourceOutUS: sourceOutUS}
 	r.localizedRenderMu.Lock()
 	defer r.localizedRenderMu.Unlock()
 	for _, rendered := range result.LocalizedRenders {
-		if rendered.SceneID == sceneID && rendered.Language == lang && rendered.ClipID == clipID {
+		if renderunits.LocalizedRenderIdentityForResult(rendered) == identity {
 			return true
 		}
 	}
@@ -245,7 +273,7 @@ func (r *Runner) recordLocalizedRender(ctx context.Context, runID string, exec E
 		replaced := false
 		for i := range result.LocalizedRenders {
 			existing := result.LocalizedRenders[i]
-			if existing.SceneID == rendered.SceneID && existing.ClipID == rendered.ClipID && existing.Language == rendered.Language {
+			if renderunits.LocalizedRenderIdentityForResult(existing) == renderunits.LocalizedRenderIdentityForResult(rendered) {
 				result.LocalizedRenders[i] = rendered
 				replaced = true
 				break
@@ -300,7 +328,7 @@ func removeStagedLocalizedRenderLocked(result *contract.GenerateResult, rendered
 	}
 	for i := range result.LocalizedRenderStaged {
 		v := result.LocalizedRenderStaged[i]
-		if v.SceneID == rendered.SceneID && v.Language == rendered.Language && v.ClipID == rendered.ClipID {
+		if renderunits.LocalizedRenderIdentityForResult(v) == renderunits.LocalizedRenderIdentityForResult(rendered) {
 			result.LocalizedRenderStaged = append(result.LocalizedRenderStaged[:i], result.LocalizedRenderStaged[i+1:]...)
 			return
 		}
