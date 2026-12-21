@@ -116,6 +116,11 @@ type LocalizedRenderIdentity struct {
 	SourceOutUS    int64
 }
 
+func LocalizedRenderIdentityForPlacement(sceneID string, language contract.Language, clipID string, placementIndex int, sourceInUS, sourceOutUS int64) LocalizedRenderIdentity {
+	return LocalizedRenderIdentity{SceneID: strings.TrimSpace(sceneID), Language: strings.ToLower(strings.TrimSpace(string(language))),
+		ClipID: strings.TrimSpace(clipID), PlacementIndex: placementIndex, SourceInUS: sourceInUS, SourceOutUS: sourceOutUS}
+}
+
 func LocalizedRenderIdentityForResult(rendered contract.LocalizedRenderResult) LocalizedRenderIdentity {
 	return LocalizedRenderIdentity{SceneID: strings.TrimSpace(rendered.SceneID), Language: strings.ToLower(strings.TrimSpace(string(rendered.Language))),
 		ClipID: strings.TrimSpace(rendered.ClipID), PlacementIndex: rendered.PlacementIndex,
@@ -126,6 +131,47 @@ func LocalizedRenderIdentityForFailure(failure contract.LocalizedRenderFailure) 
 	return LocalizedRenderIdentity{SceneID: strings.TrimSpace(failure.SceneID), Language: strings.ToLower(strings.TrimSpace(string(failure.Language))),
 		ClipID: strings.TrimSpace(failure.ClipID), PlacementIndex: failure.PlacementIndex,
 		SourceInUS: failure.SourceInUS, SourceOutUS: failure.SourceOutUS}
+}
+
+func BindLocalizedRenderResult(sink func(contract.LocalizedRenderResult) error, identity LocalizedRenderIdentity, sceneIndex int) func(contract.LocalizedRenderResult) error {
+	if sink == nil {
+		return nil
+	}
+	return func(rendered contract.LocalizedRenderResult) error {
+		rendered.SceneID, rendered.SceneIndex, rendered.Language, rendered.ClipID = identity.SceneID, sceneIndex, contract.Language(identity.Language), identity.ClipID
+		rendered.PlacementIndex, rendered.SourceInUS, rendered.SourceOutUS = identity.PlacementIndex, identity.SourceInUS, identity.SourceOutUS
+		return sink(rendered)
+	}
+}
+
+func BindLocalizedRenderFailure(sink func(contract.LocalizedRenderFailure) error, identity LocalizedRenderIdentity) func(contract.LocalizedRenderFailure) error {
+	if sink == nil {
+		return nil
+	}
+	return func(failure contract.LocalizedRenderFailure) error {
+		failure.SceneID, failure.Language, failure.ClipID = identity.SceneID, contract.Language(identity.Language), identity.ClipID
+		failure.PlacementIndex, failure.SourceInUS, failure.SourceOutUS = identity.PlacementIndex, identity.SourceInUS, identity.SourceOutUS
+		return sink(failure)
+	}
+}
+
+func FindStagedLocalizedRender(renders []contract.LocalizedRenderResult, identity LocalizedRenderIdentity) *contract.LocalizedRenderResult {
+	for i := range renders {
+		if strings.EqualFold(renders[i].Status, "RENDERED") && LocalizedRenderIdentityForResult(renders[i]) == identity {
+			copy := renders[i]
+			return &copy
+		}
+	}
+	return nil
+}
+
+func HasLocalizedRender(renders []contract.LocalizedRenderResult, identity LocalizedRenderIdentity) bool {
+	for _, rendered := range renders {
+		if LocalizedRenderIdentityForResult(rendered) == identity {
+			return true
+		}
+	}
+	return false
 }
 
 // String is a stable, versioned representation for durable stage keys and

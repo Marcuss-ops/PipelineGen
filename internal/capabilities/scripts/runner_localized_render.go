@@ -13,11 +13,8 @@ import (
 )
 
 // enqueueLocalizedRender emits one localized render for a ready (scene,
-// language) unit. A voiceover is required only for the voiceover-driven path;
-// explicit clip renders are also valid with audio.mode=NONE. Callers build
-// the input with the values they already hold (under the per-unit lock when
-// the unit's maps are shared across workers) so this helper performs no map
-// reads of its own.
+// language) unit. Callers build the input under the per-unit lock when needed;
+// this helper performs no map reads.
 func (r *Runner) enqueueLocalizedRender(ctx context.Context, input LocalizedRenderInput) error {
 	if r == nil {
 		return fmt.Errorf("localized render: runner is nil")
@@ -53,27 +50,10 @@ func (r *Runner) enqueueLocalizedRender(ctx context.Context, input LocalizedRend
 
 func bindLocalizedRenderIdentity(in LocalizedRenderInput) LocalizedRenderInput {
 	startMS, endMS := localizedRenderEffectiveWindow(in)
-	if sink := in.OnRenderReady; sink != nil {
-		in.OnRenderReady = func(rendered contract.LocalizedRenderResult) error {
-			rendered.SceneID, rendered.SceneIndex, rendered.Language, rendered.ClipID = in.SceneID, in.SceneIndex, in.Language, in.ClipID
-			rendered.PlacementIndex, rendered.SourceInUS, rendered.SourceOutUS = in.PlacementIndex, startMS*1000, endMS*1000
-			return sink(rendered)
-		}
-	}
-	if sink := in.OnRendered; sink != nil {
-		in.OnRendered = func(rendered contract.LocalizedRenderResult) error {
-			rendered.SceneID, rendered.SceneIndex, rendered.Language, rendered.ClipID = in.SceneID, in.SceneIndex, in.Language, in.ClipID
-			rendered.PlacementIndex, rendered.SourceInUS, rendered.SourceOutUS = in.PlacementIndex, startMS*1000, endMS*1000
-			return sink(rendered)
-		}
-	}
-	if sink := in.OnFailed; sink != nil {
-		in.OnFailed = func(failure contract.LocalizedRenderFailure) error {
-			failure.SceneID, failure.Language, failure.ClipID = in.SceneID, in.Language, in.ClipID
-			failure.PlacementIndex, failure.SourceInUS, failure.SourceOutUS = in.PlacementIndex, startMS*1000, endMS*1000
-			return sink(failure)
-		}
-	}
+	identity := renderunits.LocalizedRenderIdentityForPlacement(in.SceneID, in.Language, in.ClipID, in.PlacementIndex, startMS*1000, endMS*1000)
+	in.OnRenderReady = renderunits.BindLocalizedRenderResult(in.OnRenderReady, identity, in.SceneIndex)
+	in.OnRendered = renderunits.BindLocalizedRenderResult(in.OnRendered, identity, in.SceneIndex)
+	in.OnFailed = renderunits.BindLocalizedRenderFailure(in.OnFailed, identity)
 	return in
 }
 
@@ -150,26 +130,17 @@ func (r *Runner) enqueueLocalizedRenderDirect(ctx context.Context, input Localiz
 	return r.localizedRenderEnqueuer.EnqueueLocalizedRender(ctx, input)
 }
 
-// Scene clips are rendered locally through the Chronon-backed localization
-// service; the remote final worker only assembles and publishes the timeline.
+// Chronon renders locally; the remote final worker assembles and publishes.
 const sceneRenderDispatchSealed = false
 
 func (r *Runner) stagedLocalizedRenderForPlacement(result *contract.GenerateResult, sceneID string, lang contract.Language, clipID string, placementIndex int, sourceInUS, sourceOutUS int64) *contract.LocalizedRenderResult {
 	if result == nil {
 		return nil
 	}
-	identity := renderunits.LocalizedRenderIdentity{SceneID: strings.TrimSpace(sceneID), Language: strings.ToLower(strings.TrimSpace(string(lang))),
-		ClipID: strings.TrimSpace(clipID), PlacementIndex: placementIndex, SourceInUS: sourceInUS, SourceOutUS: sourceOutUS}
+	identity := renderunits.LocalizedRenderIdentityForPlacement(sceneID, lang, clipID, placementIndex, sourceInUS, sourceOutUS)
 	r.localizedRenderMu.Lock()
 	defer r.localizedRenderMu.Unlock()
-	for i := range result.LocalizedRenderStaged {
-		v := &result.LocalizedRenderStaged[i]
-		if strings.EqualFold(v.Status, "RENDERED") && renderunits.LocalizedRenderIdentityForResult(*v) == identity {
-			copy := *v
-			return &copy
-		}
-	}
-	return nil
+	return renderunits.FindStagedLocalizedRender(result.LocalizedRenderStaged, identity)
 }
 
 func (r *Runner) recordLocalizedRenderReady(ctx context.Context, runID string, exec ExecutionContext, result *contract.GenerateResult, rendered contract.LocalizedRenderResult) error {
@@ -222,16 +193,10 @@ func (r *Runner) localizedRenderProducedForPlacement(result *contract.GenerateRe
 	if result == nil {
 		return false
 	}
-	identity := renderunits.LocalizedRenderIdentity{SceneID: strings.TrimSpace(sceneID), Language: strings.ToLower(strings.TrimSpace(string(lang))),
-		ClipID: strings.TrimSpace(clipID), PlacementIndex: placementIndex, SourceInUS: sourceInUS, SourceOutUS: sourceOutUS}
+	identity := renderunits.LocalizedRenderIdentityForPlacement(sceneID, lang, clipID, placementIndex, sourceInUS, sourceOutUS)
 	r.localizedRenderMu.Lock()
 	defer r.localizedRenderMu.Unlock()
-	for _, rendered := range result.LocalizedRenders {
-		if renderunits.LocalizedRenderIdentityForResult(rendered) == identity {
-			return true
-		}
-	}
-	return false
+	return renderunits.HasLocalizedRender(result.LocalizedRenders, identity)
 }
 
 // localizedRenderProgressLocked returns the number of certified render units
