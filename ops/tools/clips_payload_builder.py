@@ -528,7 +528,7 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
                 end = max(0.0, end)
             if end - start < MIN_S:
                 if duration > 0:
-                    end = min(duration, start + MIN_S)
+                    end = min(eof_limit, start + MIN_S)
                     if end - start < MIN_S:
                         start = max(0.0, end - MIN_S)
                 else:
@@ -544,6 +544,8 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
                 end = max(inner) if inner else min(start + limit, float(cap_r))
                 trimmed = True
             end = round_end_down(end, start, limit)
+            if duration > 0 and sec(mmss(end)) > eof_limit:
+                end = eof_limit
             start_fmt, end_fmt = mmss(start), mmss(end)
             dur_r = sec(end_fmt) - sec(start_fmt)
             if sec(end_fmt) > source_duration:

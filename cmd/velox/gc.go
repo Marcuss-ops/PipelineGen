@@ -148,7 +148,14 @@ func cmdGC(args []string) int {
 		// Final MP4s downloaded from the Master for post_writer_finalize. They
 		// live outside <data> and were never collected (7,5 GB on 2026-12-02).
 		// VELOX_GC_VAR_TMP_DIR overrides the location; "-" disables it.
-		{name: "var-tmp-final", path: varTmpScratchDir(), enabled: varTmpScratchDir() != "", prefix: "pipelinegen-final-"},
+		// skip: la root di staging degli acquisition worker vive qui accanto ma
+		// non e' un residuo: Prepare/Release la ricreano per stage ID e una
+		// rimozione a job attivi e' stata la causa del 'staging free-space probe
+		// failed: no such file or directory' del 2026-12-20 (ticket RJ-02).
+		// Difesa in profondita': anche un futuro target non prefix-scoped non
+		// dovra' mai toccarla.
+		{name: "var-tmp-final", path: varTmpScratchDir(), enabled: varTmpScratchDir() != "", prefix: "pipelinegen-final-",
+			skip: map[string]bool{"stock_pipeline_staging": true}},
 	}
 	// The CAS is a cache of rendered bytes: an old entry may still be the
 	// only copy a future run reuses, so deleting it is opt-in. It is also
