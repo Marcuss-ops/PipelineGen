@@ -19,7 +19,7 @@ func canaryEditorialItem(clipCount int, clipDurationMS int64, epilogueWords int)
 	segments = append(segments, scriptpkg.ScriptSegment{ID: "epilogo-finale", Kind: "narration", SourceText: strings.Repeat("epilogo ", epilogueWords), TargetWords: epilogueWords})
 	return &scriptpkg.GenerationItemV2{
 		Audio:        scriptpkg.AudioOutputConfig{MixPolicy: kernelaudio.MixVoiceoverOnly},
-		ScriptParams: scriptpkg.ScriptSpec{MinDurationMS: 35 * 60_000, MaxDurationMS: 50 * 60_000, Segments: segments},
+		ScriptParams: scriptpkg.ScriptSpec{MinDurationMS: 35 * 60_000, MaxDurationMS: 45 * 60_000, Segments: segments},
 	}
 }
 

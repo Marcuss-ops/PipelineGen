@@ -114,8 +114,8 @@ func MeasureEditorialBudget(plan capabilityaudio.CompiledAudioPlan) EditorialBud
 }
 
 // ValidateEditorialBudget rejects a compiled plan outside the supported
-// 15-minute to 3-hour range. Clip audio, placement count, and epilogue bounds
-// scale with the measured runtime instead of imposing one longform template.
+// 30-to-45-minute range. Clip audio, placement count, and epilogue bounds scale
+// with the measured runtime instead of imposing one longform template.
 func ValidateEditorialBudget(plan capabilityaudio.CompiledAudioPlan) error {
 	m := MeasureEditorialBudget(plan)
 	planDigest := strings.TrimSpace(plan.PlanSHA256)

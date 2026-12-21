@@ -7,23 +7,22 @@ const (
 	LongformEpilogueMinWords = 900
 	LongformEpilogueMaxWords = 1350
 
-	EditorialMinDurationMS = int64(15 * 60_000)
-	EditorialMaxDurationMS = int64(3 * 60 * 60_000)
+	EditorialMinDurationMS = int64(30 * 60_000)
+	EditorialMaxDurationMS = int64(45 * 60_000)
 
 	editorialClipAudioMinPercent    = int64(50)
 	editorialClipAudioMaxPercent    = int64(64)
 	editorialClipPlacementEveryMS   = int64(2 * 60_000)
 	editorialEpilogueMinPercent     = int64(20)
-	editorialEpilogueMaxPercent     = int64(30)
+	editorialEpilogueMaxPercent     = int64(35)
 	editorialEpilogueMinCapMS       = int64(10 * 60_000)
 	editorialEpilogueMaxCapMS       = int64(15 * 60_000)
 	editorialEpilogueWordsPerMinute = int64(90)
 )
 
 // EditorialBudgetBounds derives the measured editorial checks from the
-// requested run duration. This keeps a 15 minute episode from inheriting
-// 25 minute clip-audio and 10 minute epilogue floors, while still scaling the
-// checks for episodes up to three hours.
+// requested 30-to-45-minute run duration so shorter episodes do not inherit
+// oversized clip-audio and epilogue floors from a fixed longform template.
 type EditorialBudgetBounds struct {
 	MinDurationMS     int64
 	MaxDurationMS     int64

@@ -179,7 +179,7 @@ and localized render lower bound. Batch builders must submit their completed
 payload to this endpoint and use these returned values; a generator-side
 default such as 100 segments does not override the server's active cap.
 
-Final-video duration contracts support 15 minutes through 3 hours. The
+Final-video duration contracts target 30 to 45 minutes. The
 preflight reports each item's active minimum and maximum duration, original
 clip-audio share, placement count, and epilogue duration/word bounds. Those
 editorial checks scale with the requested range; a short episode no longer

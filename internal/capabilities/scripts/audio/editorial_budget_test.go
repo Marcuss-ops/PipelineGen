@@ -10,7 +10,7 @@ import (
 )
 
 func TestValidateEditorialBudgetReturnsTypedPlanBoundError(t *testing.T) {
-	plan := editorialPlan(25, 18_000_000, EditorialMinDurationUS, 0)
+	plan := editorialPlan(25, 40_000_000, EditorialMinDurationUS, 0)
 	plan.PlanSHA256 = strings.Repeat("a", 64)
 	err := ValidateEditorialBudget(plan)
 	var budgetErr *EditorialBudgetError
@@ -90,8 +90,8 @@ func TestValidateEditorialBudgetRejectsEpilogueOutsideTenToFifteenMinutes(t *tes
 		name string
 		epi  int64
 	}{
-		{name: "too short", epi: 8 * 60_000_000},
-		{name: "too long", epi: 13 * 60_000_000},
+		{name: "too short", epi: 5 * 60_000_000},
+		{name: "too long", epi: 15 * 60_000_000},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			plan := editorialPlan(32, 48_000_000, 42*60_000_000, tc.epi)

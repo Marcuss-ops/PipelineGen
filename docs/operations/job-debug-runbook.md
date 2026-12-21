@@ -518,7 +518,8 @@ mechanism from the JOB-level deferral in §11: here the run fails with
 - The wait is handed back **at most once per run** when the operator configures
   a positive `VELOX_FINAL_JOB_ATTACH_SECONDS`. The default is `0`, so the first
   wait blocks through the remote client's full five-hour poll deadline. That
-  gives a three-hour render time to finish and join back to its parent job.
+  gives a 30-to-45-minute video and its render/delivery overhead time to finish
+  and join back to its parent job.
 - A positive attach value opts into a bounded first wait and a resumable retry;
   later waits use the full five-hour poll deadline. Set it only when the
   deployment needs the local worker released while the Master continues work.

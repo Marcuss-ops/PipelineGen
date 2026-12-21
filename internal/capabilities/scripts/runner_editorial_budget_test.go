@@ -9,7 +9,7 @@ import (
 )
 
 func TestValidateGeneratedEpilogueWordBudgetUsesFinalClosingText(t *testing.T) {
-	req := GenerateRequest{SourceLanguage: "it", ScriptParams: scriptpkg.ScriptSpec{MinDurationMS: 35 * 60_000, MaxDurationMS: 50 * 60_000}}
+	req := GenerateRequest{SourceLanguage: "it", ScriptParams: scriptpkg.ScriptSpec{MinDurationMS: 30 * 60_000, MaxDurationMS: 45 * 60_000}}
 	closing := contract.Scene{ID: "outro-final", Role: scriptpkg.SceneRoleClosing, Text: map[contract.Language]string{"it": strings.TrimSpace(strings.Repeat("parola ", scriptpkg.LongformEpilogueMaxWords+1))}}
 	err := validateGeneratedEpilogueWordBudget(req, []contract.Scene{closing})
 	if err == nil || !strings.Contains(err.Error(), "EPILOGUE_WORD_BUDGET_EXCEEDED") {

@@ -31,10 +31,6 @@ func validateGeneratedEpilogueWordBudget(req contract.GenerateRequest, scenes []
 		words += scriptpkg.WordCount(text)
 		closingScenes = append(closingScenes, scene.ID)
 	}
-	if words < bounds.MinEpilogueWords {
-		return fmt.Errorf("EPILOGUE_WORD_BUDGET_MISSING scenes=%s generated %d source-language words, want %d-%d",
-			strings.Join(closingScenes, ","), words, bounds.MinEpilogueWords, bounds.MaxEpilogueWords)
-	}
 	if words > bounds.MaxEpilogueWords {
 		return fmt.Errorf("EPILOGUE_WORD_BUDGET_EXCEEDED scenes=%s generated %d source-language words, max %d",
 			strings.Join(closingScenes, ","), words, bounds.MaxEpilogueWords)

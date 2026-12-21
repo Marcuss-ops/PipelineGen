@@ -10,8 +10,8 @@ import (
 const (
 	// RaccordoMaxWords is the narrated bridge ceiling between original clips.
 	RaccordoMaxWords = 45
-	// A final video is checked against a duration contract from 15 minutes to
-	// three hours; the per-item editorial sub-budgets scale with that contract.
+	// Final videos use a 30-to-45-minute duration contract; editorial
+	// sub-budgets scale with the requested range.
 	LongformMinDurationMS     = scriptpkg.EditorialMinDurationMS
 	LongformMaxDurationMS     = scriptpkg.EditorialMaxDurationMS
 	MinLongformClipPlacements = 8
@@ -53,10 +53,10 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_MISSING longform requires min_duration_ms and max_duration_ms", ref))
 	}
 	if spec.MinDurationMS > 0 && spec.MinDurationMS < LongformMinDurationMS {
-		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_BELOW_MINIMUM min_duration_ms=%d, minimum is %d (15 minutes)", ref, spec.MinDurationMS, LongformMinDurationMS))
+		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_BELOW_MINIMUM min_duration_ms=%d, minimum is %d (30 minutes)", ref, spec.MinDurationMS, LongformMinDurationMS))
 	}
 	if spec.MinDurationMS > LongformMaxDurationMS || spec.MaxDurationMS > LongformMaxDurationMS {
-		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_ABOVE_MAXIMUM min_duration_ms=%d max_duration_ms=%d, maximum is %d (3 hours)", ref, spec.MinDurationMS, spec.MaxDurationMS, LongformMaxDurationMS))
+		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_ABOVE_MAXIMUM min_duration_ms=%d max_duration_ms=%d, maximum is %d (45 minutes)", ref, spec.MinDurationMS, spec.MaxDurationMS, LongformMaxDurationMS))
 	}
 
 	// Epilogue word limits scale with the requested duration; runtime verifies
