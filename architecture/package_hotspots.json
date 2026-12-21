@@ -64,10 +64,10 @@
     },
     {
       "path": "internal/capabilities/scripts",
-      "max_loc": 19536,
+      "max_loc": 19569,
       "owner": "scripts capability (root facade)",
       "deadline": "2027-03-31",
-      "note": "2026-12-12 re-ratchet to the measured 19,487 production LOC after the semantic preflight probe, the memoized background availability gate wiring and the shared editing-assets availability predicate landed. Owner and deadline unchanged; further root growth still hard-fails. 2026-12-20 re-ratchet to the measured 19,536 production LOC after the finaljob post-segment ordering editorial-budget lane (runner_editorial_budget.go and the payloadcheck/kernel policy support). Owner and deadline unchanged; further root growth still hard-fails."
+      "note": "2026-12-12 re-ratchet to the measured 19,487 production LOC after the semantic preflight probe, the memoized background availability gate wiring and the shared editing-assets availability predicate landed. Owner and deadline unchanged; further root growth still hard-fails. 2026-12-20 re-ratchet to the measured 19,536 production LOC after the finaljob post-segment ordering editorial-budget lane (runner_editorial_budget.go and the payloadcheck/kernel policy support). 2026-12-20 (second ratchet): the epilogue preflight coverage report (handler_preflight_epilogue.go) and the shared epilogue identity export moved the measured root to 19,569 production LOC at the same 68-file baseline. Owner and deadline unchanged; further root growth still hard-fails."
     },
     {
       "path": "internal/platform/postgres/media",
