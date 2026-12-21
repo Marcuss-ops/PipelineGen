@@ -74,7 +74,7 @@ func TestPayloadRenderWritesContentAddressedValidatedFile(t *testing.T) {
 }
 
 // TestCanonicalLongformTemplate is the ticket-12 acceptance check for the
-// canonical 27-33 minute stock-pool payload: it must render, pass the same
+// canonical 30-45 minute stock-pool payload: it must render, pass the same
 // ingress validation/lint the submit path uses, and estimate inside its own
 // declared duration band without overrides.
 func TestCanonicalLongformTemplate(t *testing.T) {

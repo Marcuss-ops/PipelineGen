@@ -15,8 +15,8 @@
         "source_text": {{json .source_text}}
       },
       "script_params": {
-        "min_duration_ms": 1620000,
-        "max_duration_ms": 1980000,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 2700000,
         "segments": [
           {
             "id": "scene-1-apertura",
