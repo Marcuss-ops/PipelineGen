@@ -54,6 +54,47 @@ func (s *Service) FindActiveByKey(ctx context.Context, activeKey string) (*job.J
 	return s.repo.FindActiveByKey(ctx, activeKey)
 }
 
+// idempotencyLookupFinder is the narrow admin-lookup port (SG-46)
+// resolved against the wired broker by type assertion, mirroring
+// GetStatus above: brokers without it fail the lookup closed instead of
+// silently degrading to a full scan.
+type idempotencyLookupFinder interface {
+	FindByIdempotencyKey(ctx context.Context, idempotencyKey string) (*job.Job, error)
+	FindByCorrelationID(ctx context.Context, correlationID string) (*job.Job, error)
+}
+
+func (s *Service) idempotencyFinder() (idempotencyLookupFinder, error) {
+	if s == nil || s.repo == nil {
+		return nil, fmt.Errorf("jobs: idempotency lookup: repo not wired")
+	}
+	finder, ok := s.repo.(idempotencyLookupFinder)
+	if !ok {
+		return nil, fmt.Errorf("jobs: idempotency lookup: broker %T does not implement FindByIdempotencyKey/FindByCorrelationID", s.repo)
+	}
+	return finder, nil
+}
+
+// FindByIdempotencyKey resolves a producer idempotency key to its most
+// recent job for the admin lookup surface (SG-46). Returns (nil, nil)
+// when the key is unknown.
+func (s *Service) FindByIdempotencyKey(ctx context.Context, idempotencyKey string) (*job.Job, error) {
+	finder, err := s.idempotencyFinder()
+	if err != nil {
+		return nil, err
+	}
+	return finder.FindByIdempotencyKey(ctx, idempotencyKey)
+}
+
+// FindByCorrelationID resolves a correlation id to its most recent job
+// for the admin lookup surface (SG-46). Returns (nil, nil) when unknown.
+func (s *Service) FindByCorrelationID(ctx context.Context, correlationID string) (*job.Job, error) {
+	finder, err := s.idempotencyFinder()
+	if err != nil {
+		return nil, err
+	}
+	return finder.FindByCorrelationID(ctx, correlationID)
+}
+
 func (s *Service) List(ctx context.Context, filter job.Filter) ([]job.Job, error) {
 	return s.repo.List(ctx, filter)
 }

@@ -66,6 +66,10 @@ func (h *JobsHandler) RegisterRoutes(r *gin.RouterGroup) {
 	r.POST("", h.Enqueue)
 	r.GET("", h.List)
 	r.GET("/stats", h.Stats)
+	// SG-46 reconciliation lookup by producer-stable keys. Registered
+	// before /:id so the static segments win.
+	r.GET("/by-idempotency-key/:key", h.GetByIdempotencyKey)
+	r.GET("/by-correlation/:correlation_id", h.GetByCorrelationID)
 	r.GET("/:id", h.Get)
 	r.GET("/:id/status", h.GetStatus)
 	r.GET("/:id/full", h.GetFull)

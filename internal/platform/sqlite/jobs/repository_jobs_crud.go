@@ -613,3 +613,51 @@ func (r *SQLiteStore) FindByClientAndIdempotencyKey(ctx context.Context, clientI
 	}
 	return j, nil
 }
+
+// FindByIdempotencyKey returns the most recent job carrying the given
+// idempotency_key regardless of client. Used ONLY by the admin lookup
+// surface (SG-46): the admin token is already a privileged principal, and
+// a producer reconciling a lost submit response holds exactly this key.
+// The M2M submit path keeps using the client-scoped finder above.
+//
+// Returns (nil, nil) when the key is empty or unknown.
+func (r *SQLiteStore) FindByIdempotencyKey(ctx context.Context, idempotencyKey string) (*job.Job, error) {
+	if idempotencyKey == "" {
+		return nil, nil
+	}
+	query := `SELECT ` + jobColumns + ` FROM jobs WHERE idempotency_key = ? ORDER BY created_at DESC, id DESC LIMIT 1`
+	j := &job.Job{}
+	if err := scanJobColumns(r.db.QueryRowContext(ctx, query, idempotencyKey), j); err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("failed to find job by idempotency_key: %w", err)
+	}
+	if err := r.hydrateJob(ctx, j); err != nil {
+		return nil, fmt.Errorf("failed to hydrate job by idempotency_key: %w", err)
+	}
+	return j, nil
+}
+
+// FindByCorrelationID returns the most recent job carrying the given
+// correlation_id regardless of client. Admin lookup surface only (SG-46),
+// same rationale as FindByIdempotencyKey.
+//
+// Returns (nil, nil) when the correlation id is empty or unknown.
+func (r *SQLiteStore) FindByCorrelationID(ctx context.Context, correlationID string) (*job.Job, error) {
+	if correlationID == "" {
+		return nil, nil
+	}
+	query := `SELECT ` + jobColumns + ` FROM jobs WHERE correlation_id = ? ORDER BY created_at DESC, id DESC LIMIT 1`
+	j := &job.Job{}
+	if err := scanJobColumns(r.db.QueryRowContext(ctx, query, correlationID), j); err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("failed to find job by correlation_id: %w", err)
+	}
+	if err := r.hydrateJob(ctx, j); err != nil {
+		return nil, fmt.Errorf("failed to hydrate job by correlation_id: %w", err)
+	}
+	return j, nil
+}
