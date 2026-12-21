@@ -29,8 +29,12 @@ import (
 type YTDLPDownloader struct {
 	path        string
 	cookiesPath string
-	cmdBuilder  *ytdlp.CommandBuilder
-	verifier    *ytdlp.OutputVerifier
+	// tempPath is the configured StorageConfig.TempPath() root. Short-lived
+	// cross-process caches (yt-dlp info JSON) must live under this operator-
+	// controlled root, never under a raw os.TempDir() call.
+	tempPath   string
+	cmdBuilder *ytdlp.CommandBuilder
+	verifier   *ytdlp.OutputVerifier
 	// ytMinSleepSeconds / ytMaxSleepSeconds pace YouTube downloads
 	// (August 2026 rate-limit recovery). Production defaults 2/5; zero keeps
 	// the legacy disabled path for manually-assembled test configs.
@@ -270,6 +274,7 @@ func NewYTDLP(cfg *config.Config) *YTDLPDownloader {
 	return &YTDLPDownloader{
 		path:               path,
 		cookiesPath:        cookiesPath,
+		tempPath:           cfg.Storage.TempPath(),
 		cmdBuilder:         ytdlp.NewCommandBuilder(cfg),
 		verifier:           &ytdlp.OutputVerifier{},
 		videoPolicy:        cfg.Video.EncoderPolicy(),

@@ -13,6 +13,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/process"
 )
 
@@ -60,9 +61,19 @@ func youtubeInfoKey(url string, useCookies bool) string {
 	return fmt.Sprintf("%s|cookies=%t", id, useCookies)
 }
 
-func youtubeInfoCachePath(key string) string {
+// youtubeInfoCachePath resolves the metadata cache under the configured
+// StorageConfig.TempPath(), never under a raw os.TempDir() call. Manually
+// assembled downloaders (test fixtures) get the canonical default temp root.
+func (d *YTDLPDownloader) youtubeInfoCachePath(key string) string {
 	sum := sha256.Sum256([]byte(key))
-	return filepath.Join(os.TempDir(), youtubeInfoCacheDirName, hex.EncodeToString(sum[:16])+".json")
+	tempRoot := ""
+	if d != nil {
+		tempRoot = d.tempPath
+	}
+	if tempRoot == "" {
+		tempRoot = config.StorageConfig{}.TempPath()
+	}
+	return filepath.Join(tempRoot, youtubeInfoCacheDirName, hex.EncodeToString(sum[:16])+".json")
 }
 
 func youtubeInfoLock(key string) func() {
@@ -85,7 +96,7 @@ func (d *YTDLPDownloader) ensureYouTubeInfo(ctx context.Context, req *DownloadRe
 	unlock := youtubeInfoLock(key)
 	defer unlock()
 
-	dest := youtubeInfoCachePath(key)
+	dest := d.youtubeInfoCachePath(key)
 	youtubeInfoMu.Lock()
 	entry, ok := youtubeInfoCache[key]
 	youtubeInfoMu.Unlock()
@@ -94,8 +105,8 @@ func (d *YTDLPDownloader) ensureYouTubeInfo(ctx context.Context, req *DownloadRe
 			return entry.path, nil
 		}
 	}
-	// The entry may survive a process restart (TMPDIR is persistent in
-	// production). Reuse a file still inside the TTL instead of paying the ~9s
+	// The entry may survive a process restart (the configured temp root is
+	// persistent in production). Reuse a file still inside the TTL instead of paying the ~9s
 	// extraction again just because this process's in-memory map is cold.
 	if info, statErr := os.Stat(dest); statErr == nil && info.Size() > 0 {
 		if age := time.Since(info.ModTime()); age >= 0 && age < youtubeInfoTTL {
@@ -179,7 +190,7 @@ func (d *YTDLPDownloader) invalidateYouTubeInfo(key, path string) {
 
 // sweepYouTubeInfoCacheDir removes metadata files left behind by earlier
 // videos/restarts once they are far past the TTL. Entries are ~1 MiB each and
-// TMPDIR may be a persistent directory (/var/tmp/pipelinegen), so without a
+// the configured temp root may be persistent, so without a
 // sweep the cache would grow one file per video forever. Best-effort: any
 // readdir/remove error is ignored (the cache still works).
 func sweepYouTubeInfoCacheDir(dir string) {

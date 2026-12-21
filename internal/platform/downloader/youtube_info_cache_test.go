@@ -24,6 +24,14 @@ func resetYouTubeInfoCacheForTest(t *testing.T) {
 	youtubeInfoMu.Unlock()
 }
 
+// newInfoCacheTestDownloaderCfg isolates the yt-dlp metadata cache under a
+// configured StorageConfig.TempPath(), matching production construction.
+func newInfoCacheTestDownloaderCfg(t *testing.T, runner ProcessRunner) *YTDLPDownloader {
+	t.Helper()
+	cfg := &ytcfg.Config{Storage: ytcfg.StorageConfig{DataDir: t.TempDir(), TempDir: "tmp"}}
+	return newTestDownloaderCfg(t, cfg, runner)
+}
+
 func sectionArgvHas(argv []string, want string) bool {
 	for _, a := range argv {
 		if a == want {
@@ -41,7 +49,6 @@ func sectionArgvHas(argv []string, want string) bool {
 func TestDownload_SectionReusesCachedMetadata(t *testing.T) {
 	setupTestAllowlist(t)
 	resetYouTubeInfoCacheForTest(t)
-	t.Setenv("TMPDIR", t.TempDir())
 	t.Setenv(EnvYTDLPMirrorRoot, "off")
 	t.Setenv(EnvYTDLPMirrorSections, "off")
 
@@ -56,7 +63,7 @@ func TestDownload_SectionReusesCachedMetadata(t *testing.T) {
 		{result: &process.Result{ExitCode: 0, Stdout: infoJSON}},     // next download re-extracts
 		{result: &process.Result{ExitCode: 0}},
 	}}
-	d := newTestDownloaderCfg(t, &ytcfg.Config{}, runner)
+	d := newInfoCacheTestDownloaderCfg(t, runner)
 
 	workDir := t.TempDir()
 	sectionDownload := func(name string) error {
@@ -101,12 +108,11 @@ func TestDownload_SectionReusesCachedMetadata(t *testing.T) {
 func TestDownload_SectionWithoutOptInSkipsMetadataCache(t *testing.T) {
 	setupTestAllowlist(t)
 	resetYouTubeInfoCacheForTest(t)
-	t.Setenv("TMPDIR", t.TempDir())
 	t.Setenv(EnvYTDLPMirrorRoot, "off")
 	t.Setenv(EnvYTDLPMirrorSections, "off")
 
 	runner := &scriptedRunner{script: []scriptedCall{{result: &process.Result{ExitCode: 0}}}}
-	d := newTestDownloaderCfg(t, &ytcfg.Config{}, runner)
+	d := newInfoCacheTestDownloaderCfg(t, runner)
 	out := filepath.Join(t.TempDir(), "clip.mp4")
 	writeDummyOutputFile(t, out)
 
@@ -121,24 +127,21 @@ func TestDownload_SectionWithoutOptInSkipsMetadataCache(t *testing.T) {
 }
 
 // TestEnsureYouTubeInfoReusesFreshDiskEntryAcrossRestart pins the disk-level
-// reuse: a fresh info JSON from an earlier process (TMPDIR persists in
-// production) is returned without running yt-dlp again just because the
-// in-memory map is cold.
+// reuse: a fresh info JSON from an earlier process (the configured temp root
+// persists in production) is returned without running yt-dlp again just because
+// the in-memory map is cold.
 func TestEnsureYouTubeInfoReusesFreshDiskEntryAcrossRestart(t *testing.T) {
 	setupTestAllowlist(t)
 	resetYouTubeInfoCacheForTest(t)
-	tmp := t.TempDir()
-	t.Setenv("TMPDIR", tmp)
 
 	const url = "https://www.youtube.com/watch?v=diskInfo01"
 	key := youtubeInfoKey(url, false)
 	require.NotEmpty(t, key)
-	dest := youtubeInfoCachePath(key)
+	runner := &scriptedRunner{}
+	d := newInfoCacheTestDownloaderCfg(t, runner)
+	dest := d.youtubeInfoCachePath(key)
 	require.NoError(t, os.MkdirAll(filepath.Dir(dest), 0o750))
 	require.NoError(t, os.WriteFile(dest, []byte(`{"id":"diskInfo01","duration":120,"formats":[{"format_id":"137"}]}`), 0o640))
-
-	runner := &scriptedRunner{}
-	d := newTestDownloaderCfg(t, &ytcfg.Config{}, runner)
 	got, err := d.ensureYouTubeInfo(context.Background(), &DownloadRequest{URL: url})
 	require.NoError(t, err)
 	require.Equal(t, dest, got)
@@ -151,7 +154,6 @@ func TestEnsureYouTubeInfoReusesFreshDiskEntryAcrossRestart(t *testing.T) {
 func TestDownload_RejectsSectionPastSourceEOF(t *testing.T) {
 	setupTestAllowlist(t)
 	resetYouTubeInfoCacheForTest(t)
-	t.Setenv("TMPDIR", t.TempDir())
 	t.Setenv(EnvYTDLPMirrorRoot, "off")
 	t.Setenv(EnvYTDLPMirrorSections, "off")
 
@@ -160,7 +162,7 @@ func TestDownload_RejectsSectionPastSourceEOF(t *testing.T) {
 	runner := &scriptedRunner{script: []scriptedCall{
 		{result: &process.Result{ExitCode: 0, Stdout: infoJSON}},
 	}}
-	d := newTestDownloaderCfg(t, &ytcfg.Config{}, runner)
+	d := newInfoCacheTestDownloaderCfg(t, runner)
 
 	err := d.Download(context.Background(), &DownloadRequest{
 		URL:                  url,
@@ -181,7 +183,6 @@ func TestDownload_RejectsSectionPastSourceEOF(t *testing.T) {
 func TestDownload_AllowsSectionAtPublishedEOF(t *testing.T) {
 	setupTestAllowlist(t)
 	resetYouTubeInfoCacheForTest(t)
-	t.Setenv("TMPDIR", t.TempDir())
 	t.Setenv(EnvYTDLPMirrorRoot, "off")
 	t.Setenv(EnvYTDLPMirrorSections, "off")
 
@@ -191,7 +192,7 @@ func TestDownload_AllowsSectionAtPublishedEOF(t *testing.T) {
 		{result: &process.Result{ExitCode: 0, Stdout: infoJSON}},
 		{result: &process.Result{ExitCode: 0}},
 	}}
-	d := newTestDownloaderCfg(t, &ytcfg.Config{}, runner)
+	d := newInfoCacheTestDownloaderCfg(t, runner)
 	out := filepath.Join(t.TempDir(), "clip.mp4")
 	writeDummyOutputFile(t, out)
 
