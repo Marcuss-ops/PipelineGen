@@ -149,6 +149,10 @@ func isEpilogueSegment(seg scriptpkg.ScriptSegment) bool {
 	return strings.Contains(identity, "epilog") || strings.Contains(identity, "outro")
 }
 
+// IsEpilogueSegment reports whether a segment is the episode's concluding
+// epilogue, for preflight checks that must run before the generation pipeline.
+func IsEpilogueSegment(seg scriptpkg.ScriptSegment) bool { return isEpilogueSegment(seg) }
+
 func isIntroSegment(seg scriptpkg.ScriptSegment) bool {
 	return strings.Contains(strings.ToLower(seg.ID+" "+seg.Kind), "intro")
 }

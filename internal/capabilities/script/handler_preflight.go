@@ -367,11 +367,12 @@ type preflightReport struct {
 	// EffectiveTTSRate and TTSRateSource make the narration speed auditable
 	// before any audio is synthesized: "mixed" means items requested different
 	// rates and the per-item values stay authoritative.
-	EffectiveTTSRate string                    `json:"effective_tts_rate,omitempty"`
-	TTSRateSource    string                    `json:"tts_rate_source,omitempty"`
-	Limits           *effectiveGeneratorLimits `json:"effective_limits,omitempty"`
-	Assets           []assetPreflightCheck     `json:"assets,omitempty"`
-	FrameGate        *framegate.Report         `json:"framegate,omitempty"`
+	EffectiveTTSRate string                     `json:"effective_tts_rate,omitempty"`
+	TTSRateSource    string                     `json:"tts_rate_source,omitempty"`
+	Limits           *effectiveGeneratorLimits  `json:"effective_limits,omitempty"`
+	Assets           []assetPreflightCheck      `json:"assets,omitempty"`
+	EpilogueCoverage []epilogueLanguageCoverage `json:"epilogue_coverage,omitempty"`
+	FrameGate        *framegate.Report          `json:"framegate,omitempty"`
 	// StockRefs counts the declared stock sources, Stock carries the verdict of
 	// each one. A payload with stock but no wired reader is unverified, never ok.
 	StockRefs int                   `json:"stock_refs"`
@@ -566,6 +567,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	h.collectPreflightAssets(ctx, reqs, &report)
 	h.collectPreflightFrameGate(ctx, env, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
+	collectEpilogueLanguageCoverage(env, &report)
 	collectFinalJobStockPoolIdentity(env, &report)
 	collectSceneVisualCoverage(env, &report)
 	h.collectPreflightPublishing(ctx, env, &report)

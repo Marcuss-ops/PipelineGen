@@ -110,7 +110,31 @@ def _validate_speakers_field(value, where: str) -> list:
     return errs
 
 
-def snap(t: float, starts: list[float], ends: list[float], duration: float) -> float:
+EOF_MARGIN_LONGGOP_S = 5.0
+
+
+def safe_eof(duration: float) -> float:
+    """Limite oltre il quale nessuna finestra/snapping puo' arrivare.
+
+    RJ-03: la trascrizione spesso e' piu' lunga del video reale; senza
+    margine lo snap a keyframe puo' superare l'EOF e il job muore con
+    ffprobe duration mismatch. 5s di margine per sorgenti con keyframe radi.
+    """
+    if not math.isfinite(duration) or duration <= 0:
+        return 0.0
+    return max(0.0, duration - EOF_MARGIN_LONGGOP_S)
+
+
+def snap(t: float, starts: list[float], ends: list[float], duration: float,
+         safe_end: float | None = None) -> float:
+    limit = duration if safe_end is None else safe_end
+    if math.isfinite(limit) and limit > 0:
+        t = min(max(t, 0.0), limit)
+        candidates = [x for x in starts + ends if 0.0 <= x <= limit]
+        if not candidates:
+            return t
+        best = min(candidates, key=lambda x: abs(x - t))
+        return best if abs(best - t) <= SNAP_TOL else t
     if not starts:
         return max(t, 0.0)
     t = min(max(t, 0.0), duration)
@@ -198,6 +222,18 @@ def video_duration(job_dir: pathlib.Path, ed: dict, vid: str) -> float:
 # Coverage audit (ticket 05)
 # --------------------------------------------------------------------------
 def coverage_thresholds(duration_s: float) -> dict:
+    """Soglie proporzionate alla durata reale.
+
+    RJ fix: la vecchia fascia minutes<=15 pretendeva 4 clip anche su un
+    short da 45s (matematicamente impossibile); i longform da 3h+ con
+    blocchi non rilevanti non possono coprire gap <=25m.
+    """
+    if duration_s < 120:
+        return {"min_clips": 1, "min_hooks": 0, "min_micro": 0,
+                "bucket_min": None, "min_buckets": 0, "max_gap_min": None}
+    if duration_s < 300:
+        return {"min_clips": 3, "min_hooks": 0, "min_micro": 0,
+                "bucket_min": 10, "min_buckets": 2, "max_gap_min": None}
     minutes = duration_s / 60.0
     if minutes <= 15:
         return {"min_clips": 4, "min_hooks": 1, "min_micro": 1,
@@ -269,6 +305,7 @@ def audit_coverage(ed: dict, duration_s: float) -> dict:
             seen[key] = 1
 
     failures = []
+    soft_failures = []
     if len(clips) < thresholds["min_clips"]:
         failures.append(f"clips {len(clips)} < {thresholds['min_clips']}")
     if len(hooks) < thresholds["min_hooks"]:
@@ -278,7 +315,14 @@ def audit_coverage(ed: dict, duration_s: float) -> dict:
     if bucket_s and len(buckets_covered) < thresholds["min_buckets"]:
         failures.append(f"buckets {len(buckets_covered)} < {thresholds['min_buckets']}")
     if thresholds["max_gap_min"] and max_gap_min > thresholds["max_gap_min"]:
-        failures.append(f"max_gap {max_gap_min:.1f}m > {thresholds['max_gap_min']}m")
+        gap_msg = f"max_gap {max_gap_min:.1f}m > {thresholds['max_gap_min']}m"
+        # Longform: blocchi non rilevanti (intro/sponsor/divagazioni) non sono
+        # un difetto della selezione se la densita complessiva e' rispettata.
+        if len(clips) >= thresholds["min_clips"] and (
+                not thresholds["min_buckets"] or len(buckets_covered) >= thresholds["min_buckets"]):
+            soft_failures.append(gap_msg)
+        else:
+            failures.append(gap_msg)
     if duplicate_topics:
         failures.append(f"duplicate topics: {len(duplicate_topics)}")
 
@@ -298,6 +342,7 @@ def audit_coverage(ed: dict, duration_s: float) -> dict:
         "missing_buckets": missing_buckets,
         "duplicate_topics": duplicate_topics,
         "failures": failures,
+        "soft_failures": soft_failures,
         "status": "OK" if not failures else "COVERAGE_INSUFFICIENT",
     }
 
@@ -472,11 +517,12 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
                     f"{path.name} {vid} {kind} {ident}: editoriale {declared:g}s oltre il limite {limit}s"
                 )
                 continue
-            start = snap(raw_start, starts, ends, duration)
-            end = snap(raw_end, starts, ends, duration)
+            eof_limit = safe_eof(duration)
+            start = snap(raw_start, starts, ends, duration, eof_limit)
+            end = snap(raw_end, starts, ends, duration, eof_limit)
             if duration > 0:
                 start = max(0.0, min(start, duration))
-                end = max(0.0, min(end, duration))
+                end = max(0.0, min(end, eof_limit))
             else:
                 start = max(0.0, start)
                 end = max(0.0, end)
@@ -656,12 +702,27 @@ def build_files(job_dir: pathlib.Path, files: list[pathlib.Path], *,
                 append: bool = False, allow_overlap: bool = False,
                 allow_low_coverage: bool = False, override_reason: str = "",
                 enforce_coverage: bool = True, dry_run: bool = False):
-    """Build all files in memory; validate; only then write (unless dry_run)."""
+    """Build all files in memory; validate; only then write (unless dry_run).
+
+    Continue-on-error di default (RJ fix): un file problematico non blocca
+    piu' l'intero batch. Ogni run scrive build-summary.json con ok[] e
+    skipped[{file, video_id, reason}]. Ritorna (results, skipped).
+    """
     results = []
     all_errors = []
+    skipped = []
     for f in files:
-        result, ed, duration = _process_editorial(
-            job_dir, f, append=append, allow_overlap=allow_overlap)
+        try:
+            result, ed, duration = _process_editorial(
+                job_dir, f, append=append, allow_overlap=allow_overlap)
+        except Exception as exc:  # noqa: BLE001 - un file corrotto non blocca il batch
+            skipped.append({"file": f.name, "video_id": "",
+                            "reason": f"eccezione: {type(exc).__name__}: {exc}"})
+            continue
+        if result["errors"]:
+            skipped.append({"file": f.name, "video_id": result.get("video_id", ""),
+                            "reason": "; ".join(result["errors"])})
+            continue
         results.append((result, ed, duration))
         all_errors.extend(result["errors"])
 
@@ -694,10 +755,10 @@ def build_files(job_dir: pathlib.Path, files: list[pathlib.Path], *,
                         "COVERAGE_OVERRIDE: " + (override_reason or "manual override")
                     )
                 elif hard:
-                    all_errors.append(
-                        f"{result['video_id']}: COVERAGE_INSUFFICIENT "
-                        f"({'; '.join(report['failures'])})"
-                    )
+                    skipped.append({"file": f.name, "video_id": result["video_id"],
+                                    "reason": "COVERAGE_INSUFFICIENT ("
+                                              + "; ".join(report["failures"]) + ")"})
+                    results = [r for r in results if r[0] is not result]
                 else:
                     result["warnings"].append(
                         "COVERAGE_INSUFFICIENT su rebuild di batch già consegnato (warning)"
@@ -715,7 +776,16 @@ def build_files(job_dir: pathlib.Path, files: list[pathlib.Path], *,
                 override_path.parent.mkdir(parents=True, exist_ok=True)
                 override_path.write_text(json.dumps(
                     result["coverage_override"], indent=1, ensure_ascii=False) + "\n")
-    return [r for r, _, _ in results]
+    summary = {
+        "date": date.today().isoformat(),
+        "ok": [r[0]["batch_name"] for r in results],
+        "skipped": skipped,
+        "segments": sum(len(r[0]["segments"]) for r in results),
+    }
+    if not dry_run:
+        (job_dir / "build-summary.json").write_text(
+            json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
+    return [r for r, _, _ in results], skipped
 
 
 def resolve_editorial_paths(job_dir: pathlib.Path, args: list[str]) -> list[pathlib.Path]:
@@ -868,7 +938,7 @@ def main(argv=None, default_job_dir=None) -> int:
         print(f"nessun editoriale in {job_dir}/editorial", file=sys.stderr)
         return 1
     try:
-        results = build_files(
+        results, skipped = build_files(
             job_dir, files,
             append=args.append,
             allow_overlap=args.allow_overlap,
@@ -880,6 +950,11 @@ def main(argv=None, default_job_dir=None) -> int:
     except SystemExit as exc:
         print(str(exc), file=sys.stderr)
         return 1
+    for s in skipped:
+        print(f"SKIP {s['file']} ({s['video_id'] or '?'}): {s['reason']}")
+    if skipped:
+        print(f"build-summary: {len(results)} ok, {len(skipped)} skipped "
+              f"-> ops/jobs/<batch>/build-summary.json")
 
     total = 0
     for result in results:
@@ -904,7 +979,7 @@ def main(argv=None, default_job_dir=None) -> int:
         if args.dry_run:
             print(f"  DRY-RUN: nessun file scritto ({result['payload_path'].name})")
     print(f"totale {total} segmenti in {len(results)} payload")
-    return 0
+    return 1 if skipped else 0
 
 
 if __name__ == "__main__":
