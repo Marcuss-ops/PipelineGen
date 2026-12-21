@@ -568,6 +568,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	h.collectPreflightFrameGate(ctx, env, reqs, &report)
 	h.collectPreflightStock(ctx, env, &report)
 	collectEpilogueLanguageCoverage(env, &report)
+	collectFinalVideoObjectStoreGate(env, &report)
 	collectFinalJobStockPoolIdentity(env, &report)
 	collectSceneVisualCoverage(env, &report)
 	h.collectPreflightPublishing(ctx, env, &report)
