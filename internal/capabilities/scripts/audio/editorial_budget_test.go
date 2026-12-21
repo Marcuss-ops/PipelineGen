@@ -25,6 +25,15 @@ func TestValidateEditorialBudgetReturnsTypedPlanBoundError(t *testing.T) {
 	}
 }
 
+func TestEditorialBudgetGateDefaultsToWarningAndAllowsPayloadStrictOverride(t *testing.T) {
+	if EditorialBudgetGateIsStrict("") {
+		t.Fatal("default editorial budget policy must be warn")
+	}
+	if !EditorialBudgetGateIsStrict(" STRICT ") {
+		t.Fatal("strict payload policy must enforce the editorial budget")
+	}
+}
+
 func editorialPlan(clipCount int, clipUS int64, totalUS int64, epilogueUS int64) capabilityaudio.CompiledAudioPlan {
 	plan := capabilityaudio.CompiledAudioPlan{DurationUS: totalUS}
 	clipEvents := make([]capabilityaudio.AudioEvent, 0, clipCount)

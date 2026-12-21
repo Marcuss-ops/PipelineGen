@@ -15,6 +15,7 @@ package payloadcheck
 
 import (
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
@@ -82,7 +83,9 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		// while a new job must not omit or contradict the contract it will be
 		// judged against.
 		out = append(out, durationContractErrors(ref, item.ScriptParams)...)
-		out = append(out, editorialBudgetErrors(item, ref)...)
+		if editorialBudgetIsStrict(item) {
+			out = append(out, editorialBudgetErrors(item, ref)...)
+		}
 		out = append(out, subtitleFontErrors(item, ref)...)
 		out = append(out, mediaModeImageErrors(item, ref)...)
 		// Static entity-image contradictions must fail at SUBMIT, not after
@@ -156,6 +159,16 @@ func SubmissionWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 	}
 	var out []string
 	out = append(out, sceneVisualSourceWarnings(env)...)
+	for i := range env.Items {
+		if editorialBudgetIsStrict(&env.Items[i]) {
+			continue
+		}
+		ref := strings.TrimSpace(env.Items[i].ID)
+		if ref == "" {
+			ref = fmt.Sprintf("items[%d]", i)
+		}
+		out = append(out, editorialBudgetErrors(&env.Items[i], ref)...)
+	}
 	for _, warning := range SemanticWarnings(env) {
 		if _, ok := blocked[warning]; ok {
 			continue
@@ -163,6 +176,26 @@ func SubmissionWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 		out = append(out, warning)
 	}
 	return out
+}
+
+func editorialBudgetIsStrict(item *scriptpkg.GenerationItemV2) bool {
+	if item != nil {
+		policy := strings.ToLower(strings.TrimSpace(item.EditorialGatePolicy))
+		if policy == "strict" {
+			return true
+		}
+		if policy != "" && policy != "warn" && policy != "repair_then_warn" {
+			return true
+		}
+	}
+	for _, key := range []string{"PIPELINEGEN_EDITORIAL_GATE_POLICY", "VELOX_EDITORIAL_GATE_POLICY"} {
+		policy := strings.ToLower(strings.TrimSpace(os.Getenv(key)))
+		if policy == "" {
+			continue
+		}
+		return policy == "strict"
+	}
+	return false
 }
 
 // Runtime pool defaults a payload pin can silently narrow. They mirror

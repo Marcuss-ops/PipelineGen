@@ -2,12 +2,33 @@ package audio
 
 import (
 	"fmt"
+	"os"
 	"strings"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
+
+// EditorialBudgetGateIsStrict reports whether the per-item override or the
+// process policy asks the measured editorial budget to fail closed. Editorial
+// budget findings are advisory by default.
+func EditorialBudgetGateIsStrict(override string) bool {
+	if strings.EqualFold(strings.TrimSpace(override), "strict") {
+		return true
+	}
+	for _, key := range []string{"PIPELINEGEN_EDITORIAL_GATE_POLICY", "VELOX_EDITORIAL_GATE_POLICY"} {
+		value := strings.TrimSpace(os.Getenv(key))
+		if value == "" {
+			continue
+		}
+		return strings.EqualFold(value, "strict")
+	}
+	if value := strings.ToLower(strings.TrimSpace(override)); value != "" && value != "warn" && value != "repair_then_warn" {
+		return true
+	}
+	return false
+}
 
 const (
 	EditorialMinDurationUS  = scriptpkg.EditorialMinDurationMS * 1_000

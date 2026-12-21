@@ -39,3 +39,26 @@ func TestEditorialBudgetRejectsShortClipAudioAndEpilogue(t *testing.T) {
 		}
 	}
 }
+
+func TestEditorialBudgetFindingsAreWarningsUnlessStrictIsRequested(t *testing.T) {
+	item := canaryEditorialItem(25, 30_000, 500)
+	env := &scriptpkg.GenerationEnvelopeV2{Items: []scriptpkg.GenerationItemV2{*item}}
+	containsEditorial := func(findings []string) bool {
+		for _, finding := range findings {
+			if strings.Contains(finding, "CLIP_AUDIO_BUDGET_SHORTFALL") || strings.Contains(finding, "EPILOGUE_WORD_BUDGET_MISSING") {
+				return true
+			}
+		}
+		return false
+	}
+	if containsEditorial(SubmissionErrors(env)) {
+		t.Fatal("default editorial budget findings must not reject the payload")
+	}
+	if !containsEditorial(SubmissionWarnings(env)) {
+		t.Fatal("default editorial budget findings must be reported as warnings")
+	}
+	env.Items[0].EditorialGatePolicy = "strict"
+	if !containsEditorial(SubmissionErrors(env)) {
+		t.Fatal("strict editorial budget findings must reject the payload")
+	}
+}

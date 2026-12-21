@@ -302,10 +302,14 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 		// existing acceptance surface.
 		if canonicalTimeline.DurationUS >= EditorialMinDurationUS {
 			if err := ValidateEditorialBudget(compiledAudioPlan); err != nil {
-				cause := fmt.Errorf("editorial budget certification failed: %w", err)
-				r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
-				r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
-				return false
+				if scriptaudio.EditorialBudgetGateIsStrict(req.EditorialGatePolicy) {
+					cause := fmt.Errorf("editorial budget certification failed: %w", err)
+					r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
+					r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
+					return false
+				}
+				r.log.Warn("editorial budget outside requested range; continuing with rendered output",
+					zap.String("run_id", runID), zap.Error(err))
 			}
 		}
 	}

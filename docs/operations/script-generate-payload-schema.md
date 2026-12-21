@@ -1171,7 +1171,12 @@ job. `strict` and `repair_then_warn` upgrade the server's warning policy;
 `repair_then_warn` runs the same deterministic gap repair as `strict` but
 publishes the residual violations instead of aborting the render. A per-job
 value can never weaken an operator-enforced `strict` policy. Invalid values fail
-closed as strict.
+closed as strict. The same policy applies to editorial duration, original-clip
+audio share, clip placement count, epilogue duration, and declared epilogue or
+bridge word budgets: `warn` (the default) reports them in preflight/runtime
+warnings and continues, while `strict` blocks the payload or compiled plan.
+Technical media checks such as missing files, invalid windows, and failed
+certificates remain fail-closed under either policy.
 
 `max_overlays_per_scene` caps selected overlay items in each scene before
 composition. For example, `2` retains at most two items per scene. Nearby
