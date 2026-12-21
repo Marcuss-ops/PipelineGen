@@ -8,7 +8,7 @@ import (
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
-const longformEditorialThresholdMS = int64(35 * 60_000)
+const longformEditorialThresholdMS = scriptpkg.EditorialMinDurationMS
 
 // validateGeneratedEpilogueWordBudget applies the payload's longform policy
 // to the final source-language text. Preflight can only inspect declared
@@ -17,6 +17,7 @@ func validateGeneratedEpilogueWordBudget(req contract.GenerateRequest, scenes []
 	if req.ScriptParams.MinDurationMS < longformEditorialThresholdMS && req.ScriptParams.MaxDurationMS < longformEditorialThresholdMS {
 		return nil
 	}
+	bounds := scriptpkg.EditorialBudgetForRange(req.ScriptParams.MinDurationMS, req.ScriptParams.MaxDurationMS)
 	var words int
 	var closingScenes []string
 	for _, scene := range scenes {
@@ -30,9 +31,13 @@ func validateGeneratedEpilogueWordBudget(req contract.GenerateRequest, scenes []
 		words += scriptpkg.WordCount(text)
 		closingScenes = append(closingScenes, scene.ID)
 	}
-	if words > scriptpkg.LongformEpilogueMaxWords {
+	if words < bounds.MinEpilogueWords {
+		return fmt.Errorf("EPILOGUE_WORD_BUDGET_MISSING scenes=%s generated %d source-language words, want %d-%d",
+			strings.Join(closingScenes, ","), words, bounds.MinEpilogueWords, bounds.MaxEpilogueWords)
+	}
+	if words > bounds.MaxEpilogueWords {
 		return fmt.Errorf("EPILOGUE_WORD_BUDGET_EXCEEDED scenes=%s generated %d source-language words, max %d",
-			strings.Join(closingScenes, ","), words, scriptpkg.LongformEpilogueMaxWords)
+			strings.Join(closingScenes, ","), words, bounds.MaxEpilogueWords)
 	}
 	return nil
 }

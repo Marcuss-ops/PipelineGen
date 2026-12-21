@@ -2,20 +2,21 @@ package audio
 
 import (
 	"fmt"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"strings"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 const (
-	EditorialMinDurationUS  = int64(35 * 60 * 1_000_000)
-	EditorialMaxDurationUS  = int64(50 * 60 * 1_000_000)
-	EditorialMinClipAudioUS = int64(25 * 60 * 1_000_000)
-	EditorialMaxClipAudioUS = int64(32 * 60 * 1_000_000)
-	EditorialMinPlacements  = 25
-	EditorialMinEpilogueUS  = int64(10 * 60 * 1_000_000)
-	EditorialMaxEpilogueUS  = int64(15 * 60 * 1_000_000)
+	EditorialMinDurationUS  = scriptpkg.EditorialMinDurationMS * 1_000
+	EditorialMaxDurationUS  = scriptpkg.EditorialMaxDurationMS * 1_000
+	EditorialMinClipAudioUS = EditorialMinDurationUS / 2
+	EditorialMaxClipAudioUS = EditorialMaxDurationUS * 64 / 100
+	EditorialMinPlacements  = 8
+	EditorialMinEpilogueUS  = 3 * 60 * 1_000_000
+	EditorialMaxEpilogueUS  = 15 * 60 * 1_000_000
 )
 
 // EditorialBudgetMetrics holds the measured numbers used by
@@ -49,11 +50,11 @@ func (e *EditorialBudgetError) Error() string {
 	case "EDITORIAL_DURATION_OUT_OF_RANGE":
 		return fmt.Sprintf("EDITORIAL_DURATION_OUT_OF_RANGE measured %.1fs, want %.0f-%.0fs", float64(e.Metrics.TotalDurationUS)/1e6, float64(e.Minimum)/1e6, float64(e.Maximum)/1e6)
 	case "EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE":
-		return fmt.Sprintf("EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE measured original clip audio %.1fmin, want about 25-32min", float64(e.Metrics.OriginalClipAudioUS)/60e6)
+		return fmt.Sprintf("EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE measured original clip audio %.1fmin, want %.1f-%.1fmin for this duration", float64(e.Metrics.OriginalClipAudioUS)/60e6, float64(e.Minimum)/60e6, float64(e.Maximum)/60e6)
 	case "EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN":
-		return fmt.Sprintf("EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN measured %d distinct clip placements, want at least %d", e.Metrics.ClipPlacements, EditorialMinPlacements)
+		return fmt.Sprintf("EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN measured %d distinct clip placements, want at least %d for this duration", e.Metrics.ClipPlacements, e.Minimum)
 	case "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE":
-		return fmt.Sprintf("EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover %.1fmin, want 10-15min", float64(e.Metrics.EpilogueVoiceoverUS)/60e6)
+		return fmt.Sprintf("EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover %.1fmin, want %.1f-%.1fmin for this duration", float64(e.Metrics.EpilogueVoiceoverUS)/60e6, float64(e.Minimum)/60e6, float64(e.Maximum)/60e6)
 	default:
 		return "EDITORIAL_BUDGET_REJECTED"
 	}
@@ -112,10 +113,9 @@ func MeasureEditorialBudget(plan capabilityaudio.CompiledAudioPlan) EditorialBud
 	return metrics
 }
 
-// ValidateEditorialBudget rejects a compiled longform plan that violates the
-// measured editorial contract requested for the longform: 35-50 minutes total,
-// about 25-30 minutes of original clip audio, at least 25 placements, and a
-// 10-15 minute final epilogue. Errors carry the measured numbers.
+// ValidateEditorialBudget rejects a compiled plan outside the supported
+// 15-minute to 3-hour range. Clip audio, placement count, and epilogue bounds
+// scale with the measured runtime instead of imposing one longform template.
 func ValidateEditorialBudget(plan capabilityaudio.CompiledAudioPlan) error {
 	m := MeasureEditorialBudget(plan)
 	planDigest := strings.TrimSpace(plan.PlanSHA256)
@@ -125,14 +125,19 @@ func ValidateEditorialBudget(plan capabilityaudio.CompiledAudioPlan) error {
 	if m.TotalDurationUS < EditorialMinDurationUS || m.TotalDurationUS > EditorialMaxDurationUS {
 		return &EditorialBudgetError{FailureCode: "EDITORIAL_DURATION_OUT_OF_RANGE", Metrics: m, PlanSHA256: planDigest, Minimum: EditorialMinDurationUS, Maximum: EditorialMaxDurationUS}
 	}
-	if m.OriginalClipAudioUS < EditorialMinClipAudioUS || m.OriginalClipAudioUS > EditorialMaxClipAudioUS {
-		return &EditorialBudgetError{FailureCode: "EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE", Metrics: m, PlanSHA256: planDigest, Minimum: EditorialMinClipAudioUS, Maximum: EditorialMaxClipAudioUS}
+	bounds := scriptpkg.EditorialBudgetForRange(m.TotalDurationUS/1_000, m.TotalDurationUS/1_000)
+	minClipAudioUS := bounds.MinClipAudioMS * 1_000
+	maxClipAudioUS := bounds.MaxClipAudioMS * 1_000
+	if m.OriginalClipAudioUS < minClipAudioUS || m.OriginalClipAudioUS > maxClipAudioUS {
+		return &EditorialBudgetError{FailureCode: "EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE", Metrics: m, PlanSHA256: planDigest, Minimum: minClipAudioUS, Maximum: maxClipAudioUS}
 	}
-	if m.ClipPlacements < EditorialMinPlacements {
-		return &EditorialBudgetError{FailureCode: "EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN", Metrics: m, PlanSHA256: planDigest, Minimum: EditorialMinPlacements}
+	if m.ClipPlacements < bounds.MinClipPlacements {
+		return &EditorialBudgetError{FailureCode: "EDITORIAL_CLIP_PLACEMENTS_BELOW_MIN", Metrics: m, PlanSHA256: planDigest, Minimum: int64(bounds.MinClipPlacements)}
 	}
-	if m.EpilogueVoiceoverUS < EditorialMinEpilogueUS || m.EpilogueVoiceoverUS > EditorialMaxEpilogueUS {
-		return &EditorialBudgetError{FailureCode: "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE", Metrics: m, PlanSHA256: planDigest, Minimum: EditorialMinEpilogueUS, Maximum: EditorialMaxEpilogueUS}
+	minEpilogueUS := bounds.MinEpilogueMS * 1_000
+	maxEpilogueUS := bounds.MaxEpilogueMS * 1_000
+	if m.EpilogueVoiceoverUS < minEpilogueUS || m.EpilogueVoiceoverUS > maxEpilogueUS {
+		return &EditorialBudgetError{FailureCode: "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE", Metrics: m, PlanSHA256: planDigest, Minimum: minEpilogueUS, Maximum: maxEpilogueUS}
 	}
 	return nil
 }

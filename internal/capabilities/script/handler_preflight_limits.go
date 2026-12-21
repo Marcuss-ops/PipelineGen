@@ -25,8 +25,10 @@ type effectiveGeneratorLimits struct {
 	LongformEpilogueMaxDurationSeconds int64                         `json:"longform_epilogue_max_duration_seconds"`
 	LongformRaccordoMaxWords           int                           `json:"longform_raccordo_max_words"`
 	LongformMinDurationMS              int64                         `json:"longform_min_duration_ms"`
+	LongformMaxDurationMS              int64                         `json:"longform_max_duration_ms"`
 	LongformMinClipPlacements          int                           `json:"longform_min_clip_placements"`
 	LongformMinClipAudioMS             int64                         `json:"longform_min_clip_audio_ms"`
+	LongformMaxClipAudioMS             int64                         `json:"longform_max_clip_audio_ms"`
 	ClipDurationToleranceMS            int64                         `json:"clip_duration_tolerance_ms"`
 	Items                              []itemEffectiveGeneratorLimit `json:"items,omitempty"`
 }
@@ -38,6 +40,15 @@ type itemEffectiveGeneratorLimit struct {
 	SegmentsRemaining            int      `json:"segments_remaining,omitempty"`
 	DeclaredClipPlacements       int      `json:"declared_clip_placements"`
 	DeclaredLocalizedClipRenders int      `json:"declared_localized_clip_renders"`
+	MinDurationMS                int64    `json:"min_duration_ms,omitempty"`
+	MaxDurationMS                int64    `json:"max_duration_ms,omitempty"`
+	MinClipAudioMS               int64    `json:"min_clip_audio_ms,omitempty"`
+	MaxClipAudioMS               int64    `json:"max_clip_audio_ms,omitempty"`
+	MinClipPlacements            int      `json:"min_clip_placements,omitempty"`
+	MinEpilogueDurationSeconds   int64    `json:"min_epilogue_duration_seconds,omitempty"`
+	MaxEpilogueDurationSeconds   int64    `json:"max_epilogue_duration_seconds,omitempty"`
+	MinEpilogueWords             int      `json:"min_epilogue_words,omitempty"`
+	MaxEpilogueWords             int      `json:"max_epilogue_words,omitempty"`
 }
 
 func collectEffectiveGeneratorLimits(env *scriptpkg.GenerationEnvelopeV2, validator *gencore.PayloadValidator) *effectiveGeneratorLimits {
@@ -56,8 +67,10 @@ func collectEffectiveGeneratorLimits(env *scriptpkg.GenerationEnvelopeV2, valida
 		LongformEpilogueMaxDurationSeconds: scriptaudio.EditorialMaxEpilogueUS / 1_000_000,
 		LongformRaccordoMaxWords:           payloadcheck.RaccordoMaxWords,
 		LongformMinDurationMS:              payloadcheck.LongformMinDurationMS,
+		LongformMaxDurationMS:              payloadcheck.LongformMaxDurationMS,
 		LongformMinClipPlacements:          payloadcheck.MinLongformClipPlacements,
 		LongformMinClipAudioMS:             payloadcheck.MinOriginalClipAudioMS,
+		LongformMaxClipAudioMS:             scriptpkg.EditorialBudgetForRange(scriptpkg.EditorialMinDurationMS, scriptpkg.EditorialMaxDurationMS).MaxClipAudioMS,
 		ClipDurationToleranceMS:            scriptpkg.ClipDurationToleranceMS,
 	}
 	if env == nil {
@@ -70,6 +83,10 @@ func collectEffectiveGeneratorLimits(env *scriptpkg.GenerationEnvelopeV2, valida
 			itemID = "items[" + strconv.Itoa(index) + "]"
 		}
 		languages := effectiveItemLanguages(item)
+		var budget scriptpkg.EditorialBudgetBounds
+		if item.ScriptParams.MinDurationMS > 0 && item.ScriptParams.MaxDurationMS > 0 {
+			budget = scriptpkg.EditorialBudgetForRange(item.ScriptParams.MinDurationMS, item.ScriptParams.MaxDurationMS)
+		}
 		placements := len(item.Source.ClipIDs)
 		for _, segment := range item.ScriptParams.Segments {
 			placements += len(segment.ClipIDs)
@@ -83,6 +100,12 @@ func collectEffectiveGeneratorLimits(env *scriptpkg.GenerationEnvelopeV2, valida
 			ItemID: itemID, Languages: languages,
 			DeclaredSegments: len(item.ScriptParams.Segments), SegmentsRemaining: remaining,
 			DeclaredClipPlacements: placements, DeclaredLocalizedClipRenders: localizedRenders,
+			MinDurationMS: budget.MinDurationMS, MaxDurationMS: budget.MaxDurationMS,
+			MinClipAudioMS: budget.MinClipAudioMS, MaxClipAudioMS: budget.MaxClipAudioMS,
+			MinClipPlacements:          budget.MinClipPlacements,
+			MinEpilogueDurationSeconds: budget.MinEpilogueMS / 1000,
+			MaxEpilogueDurationSeconds: budget.MaxEpilogueMS / 1000,
+			MinEpilogueWords:           budget.MinEpilogueWords, MaxEpilogueWords: budget.MaxEpilogueWords,
 		})
 	}
 	return report

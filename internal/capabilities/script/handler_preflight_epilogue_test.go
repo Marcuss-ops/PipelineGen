@@ -34,7 +34,7 @@ func TestEpilogueCoverageReportsShortBoundSource(t *testing.T) {
 	}}}
 	report := preflightReport{Assets: []assetPreflightCheck{{ClipID: "epilogue-source", DurationMS: 62_000}}}
 	collectEpilogueLanguageCoverage(env, &report)
-	if len(report.EpilogueCoverage) != 1 || report.EpilogueCoverage[0].Status != "coverage_short" || report.EpilogueCoverage[0].MissingDurationMS != 538_000 {
+	if len(report.EpilogueCoverage) != 1 || report.EpilogueCoverage[0].Status != "coverage_short" || report.EpilogueCoverage[0].MissingDurationMS != 358_000 {
 		t.Fatalf("coverage=%+v", report.EpilogueCoverage)
 	}
 	if len(report.Errors) != 1 || !strings.Contains(report.Errors[0], "EPILOGUE_VISUAL_COVERAGE_SHORT") {

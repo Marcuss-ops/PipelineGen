@@ -110,7 +110,7 @@ func TestClassifyRunFailure_MeasuredMessages(t *testing.T) {
 			name:    "measured editorial budget rejection is deterministic",
 			stage:   "COMPILING_AUDIO",
 			code:    "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE",
-			message: "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover 0.0min, want 10-15min",
+			message: "EDITORIAL_EPILOGUE_DURATION_OUT_OF_RANGE measured final epilogue voiceover 0.0min, want 3.0-4.5min for this duration",
 			want:    job.FailureDeterministic,
 		},
 		{

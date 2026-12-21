@@ -156,10 +156,10 @@ var registry = []Knob{
 		Description:    "Relocates the per-run final-audio cache.",
 	},
 	{
-		Name: "VELOX_FINAL_JOB_ATTACH_SECONDS", Kind: KindEnv, Default: "3000",
+		Name: "VELOX_FINAL_JOB_ATTACH_SECONDS", Kind: KindEnv, Default: "0",
 		Owner:          "internal/app/modules/script/remote_final_job_config.go",
-		SafeProduction: "3000",
-		Description:    "Maximum seconds a script.generate attempt stays attached to the remote render (0 disables the hand-off wait).",
+		SafeProduction: "0",
+		Description:    "Maximum seconds for the first bounded wait on a remote render (0 waits for the remote client poll deadline).",
 	},
 	{
 		Name: "VELOX_FINAL_JOB_COPY_CERTIFIED_WINDOWS", Kind: KindEnv, Default: "1",

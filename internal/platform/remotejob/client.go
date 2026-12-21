@@ -221,7 +221,7 @@ type workerTimingWire struct {
 }
 
 func New(baseURL, token string) *Client {
-	return &Client{BaseURL: strings.TrimRight(strings.TrimSpace(baseURL), "/"), Token: strings.TrimSpace(token), HTTP: &http.Client{Timeout: 5 * time.Minute}, PollInterval: 3 * time.Second, PollLongWait: 25 * time.Second, PollTimeout: 2 * time.Hour}
+	return &Client{BaseURL: strings.TrimRight(strings.TrimSpace(baseURL), "/"), Token: strings.TrimSpace(token), HTTP: &http.Client{Timeout: 5 * time.Minute}, PollInterval: 3 * time.Second, PollLongWait: 25 * time.Second, PollTimeout: 5 * time.Hour}
 }
 
 func ReadTokenFile(path string) (string, error) {

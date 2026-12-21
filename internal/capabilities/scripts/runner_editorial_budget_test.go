@@ -18,7 +18,7 @@ func TestValidateGeneratedEpilogueWordBudgetUsesFinalClosingText(t *testing.T) {
 }
 
 func TestValidateGeneratedEpilogueWordBudgetIgnoresBodyAndShortform(t *testing.T) {
-	req := GenerateRequest{SourceLanguage: "it", ScriptParams: scriptpkg.ScriptSpec{MinDurationMS: 10 * 60_000, MaxDurationMS: 20 * 60_000}}
+	req := GenerateRequest{SourceLanguage: "it", ScriptParams: scriptpkg.ScriptSpec{MinDurationMS: 10 * 60_000, MaxDurationMS: 14 * 60_000}}
 	tooLong := strings.TrimSpace(strings.Repeat("parola ", scriptpkg.LongformEpilogueMaxWords+1))
 	scenes := []contract.Scene{{ID: "body", Role: scriptpkg.SceneRoleBody, Text: map[contract.Language]string{"it": tooLong}}}
 	if err := validateGeneratedEpilogueWordBudget(req, scenes); err != nil {

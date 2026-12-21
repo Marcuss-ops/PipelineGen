@@ -75,10 +75,10 @@ knobs:
     description: "Relocates the per-run final-audio cache."
   VELOX_FINAL_JOB_ATTACH_SECONDS:
     kind: env
-    default: "3000"
-    safe_production: "3000"
+    default: "0"
+    safe_production: "0"
     owner: "internal/app/modules/script/remote_final_job_config.go"
-    description: "Maximum seconds a script.generate attempt stays attached to the remote render (0 disables the hand-off wait)."
+    description: "Maximum seconds for the first bounded wait on a remote render (0 waits for the remote client poll deadline)."
   VELOX_FINAL_JOB_COPY_CERTIFIED_WINDOWS:
     kind: env
     default: "1"

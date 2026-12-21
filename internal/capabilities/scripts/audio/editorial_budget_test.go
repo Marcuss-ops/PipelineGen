@@ -10,7 +10,7 @@ import (
 )
 
 func TestValidateEditorialBudgetReturnsTypedPlanBoundError(t *testing.T) {
-	plan := editorialPlan(25, 60_000_000, EditorialMinDurationUS, 0)
+	plan := editorialPlan(25, 18_000_000, EditorialMinDurationUS, 0)
 	plan.PlanSHA256 = strings.Repeat("a", 64)
 	err := ValidateEditorialBudget(plan)
 	var budgetErr *EditorialBudgetError
@@ -70,7 +70,7 @@ func TestValidateEditorialBudgetAcceptsUserRequestedLongform(t *testing.T) {
 }
 
 func TestValidateEditorialBudgetRejectsInsufficientOriginalClipAudio(t *testing.T) {
-	plan := editorialPlan(32, 40_000_000, 42*60_000_000, 12*60_000_000)
+	plan := editorialPlan(32, 39_000_000, 42*60_000_000, 12*60_000_000)
 	err := ValidateEditorialBudget(plan)
 	if err == nil || !strings.Contains(err.Error(), "EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE") {
 		t.Fatalf("err = %v, want EDITORIAL_CLIP_AUDIO_OUT_OF_RANGE", err)
@@ -78,7 +78,7 @@ func TestValidateEditorialBudgetRejectsInsufficientOriginalClipAudio(t *testing.
 }
 
 func TestValidateEditorialBudgetRejectsShortDuration(t *testing.T) {
-	plan := editorialPlan(32, 48_000_000, 30*60_000_000, 12*60_000_000)
+	plan := editorialPlan(1, 20_000_000, 10*60_000_000, 3*60_000_000)
 	err := ValidateEditorialBudget(plan)
 	if err == nil || !strings.Contains(err.Error(), "EDITORIAL_DURATION_OUT_OF_RANGE") {
 		t.Fatalf("err = %v, want EDITORIAL_DURATION_OUT_OF_RANGE", err)
@@ -90,8 +90,8 @@ func TestValidateEditorialBudgetRejectsEpilogueOutsideTenToFifteenMinutes(t *tes
 		name string
 		epi  int64
 	}{
-		{name: "too short", epi: 9 * 60_000_000},
-		{name: "too long", epi: 16 * 60_000_000},
+		{name: "too short", epi: 8 * 60_000_000},
+		{name: "too long", epi: 13 * 60_000_000},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			plan := editorialPlan(32, 48_000_000, 42*60_000_000, tc.epi)

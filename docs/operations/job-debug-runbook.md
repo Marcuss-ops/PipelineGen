@@ -515,20 +515,15 @@ mechanism from the JOB-level deferral in §11: here the run fails with
   `error_code = REMOTE_RENDER_PENDING` and a scheduled retry.
 - The attempt that follows **attaches** to that job id — no second PREPARE, so
   the Master is never asked to render the same work twice.
-- The wait is handed back **at most once per run**: the first wait is bounded by
-  `VELOX_FINAL_JOB_ATTACH_SECONDS` (default `3000`, i.e. 50 minutes — see
-  `defaultFinalJobAttachBudget` in `internal/app/wiring/remote_final_job.go`),
-  and every wait after it runs to completion with the client's full 2h poll
-  timeout. A render longer than the whole retry window therefore still finishes
-  instead of dying on an exhausted attempt budget.
-- The 50-minute default is a measured bound, not a preference: the first bounded
-  wait was set to 60s, which was shorter than the real Master renders (observed
-  6-14 minutes), so a render that outlived one attempt was never joined back to
-  its parent job. It is deliberately below the 60-minute script job timeout so
-  the bounded wait still ends inside the attempt's own budget.
-- `VELOX_FINAL_JOB_ATTACH_SECONDS=0` disables the hand-off entirely and restores
-  the blocking wait. A malformed value is a configuration error: the composition
-  root fails closed instead of silently falling back.
+- The wait is handed back **at most once per run** when the operator configures
+  a positive `VELOX_FINAL_JOB_ATTACH_SECONDS`. The default is `0`, so the first
+  wait blocks through the remote client's full five-hour poll deadline. That
+  gives a three-hour render time to finish and join back to its parent job.
+- A positive attach value opts into a bounded first wait and a resumable retry;
+  later waits use the full five-hour poll deadline. Set it only when the
+  deployment needs the local worker released while the Master continues work.
+- A malformed value is a configuration error: the composition root fails closed
+  instead of silently falling back.
 - A receipt already `SUCCEEDED` (a later phase failed the run) is reused as-is —
   the step is a no-op, not a resubmit.
 
@@ -547,13 +542,13 @@ mechanism from the JOB-level deferral in §11: here the run fails with
   `final_job placement pin=<master>`. The same value travels in the payload as
   `placement_pin_worker_id`, so the artifact says who was asked.
 - The queue budget is a *not-started* budget: a job the Master has not leased
-  cannot finish, so spending the whole 50-minute render budget on it only pins a
+  cannot finish, so spending the whole render budget on it only pins a
   local worker for nothing. A job still in the Master's prefetch phase
   (`dispatch_status` `prefetch_*`, even with a non-null `started_at`) counts as
   not started. On expiry the wait ends with `ErrRemotePending` and
   the handle is still persisted — the next attempt resumes the **same** Master
-  job. The rule applies only to the first, bounded wait; `VELOX_FINAL_JOB_ATTACH_SECONDS=0`
-  (the resume path) ignores it, because by then the render exists.
+  job. The rule applies only to a bounded wait; the default blocking path
+  ignores it and waits through the remote poll deadline.
 - The r4w run (2026-12-08) is the regression this rule exists for: the Master
   job was still `prefetch_queued`, the queue budget was re-applied to the resume
   wait, every retry re-read the same old `created_at` and yielded in under a

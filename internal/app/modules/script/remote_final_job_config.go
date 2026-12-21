@@ -25,14 +25,11 @@ import (
 
 const defaultFinalJobMasterURL = "https://veloxmanager.duckdns.org"
 
-// defaultFinalJobAttachBudget keeps script.generate attached through the usual
-// remote composite render. The old 60s default marked the local job FAILED while
-// the Master was still rendering for 6-14 minutes; those renders continued, but
-// their completed result was never joined back to the parent job. Leave enough
-// room for the observed render times while remaining below the 60m script job
-// timeout. Operators can still override this with
-// VELOX_FINAL_JOB_ATTACH_SECONDS.
-const defaultFinalJobAttachBudget = 50 * time.Minute
+// defaultFinalJobAttachBudget is unbounded at the hand-off layer. The remote
+// client owns the outer poll deadline, which is longer than the supported
+// three-hour output duration. Operators can opt into a bounded first wait with
+// VELOX_FINAL_JOB_ATTACH_SECONDS when they need resumable hand-offs.
+const defaultFinalJobAttachBudget = 0
 
 // deprecatedFinalJobWorker51ID is the pin this build used to apply when no
 // operator override was configured. Worker 51 was quarantined on 2026-11-02, so

@@ -31,7 +31,7 @@ func TestEditorialBudgetAcceptsUserRequestedLongformShape(t *testing.T) {
 }
 
 func TestEditorialBudgetRejectsShortClipAudioAndEpilogue(t *testing.T) {
-	item := canaryEditorialItem(25, 45_000, 800)
+	item := canaryEditorialItem(25, 30_000, 500)
 	got := strings.Join(editorialBudgetErrors(item, "short"), "\n")
 	for _, want := range []string{"CLIP_AUDIO_BUDGET_SHORTFALL", "EPILOGUE_WORD_BUDGET_MISSING"} {
 		if !strings.Contains(got, want) {

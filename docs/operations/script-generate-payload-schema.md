@@ -179,6 +179,12 @@ and localized render lower bound. Batch builders must submit their completed
 payload to this endpoint and use these returned values; a generator-side
 default such as 100 segments does not override the server's active cap.
 
+Final-video duration contracts support 15 minutes through 3 hours. The
+preflight reports each item's active minimum and maximum duration, original
+clip-audio share, placement count, and epilogue duration/word bounds. Those
+editorial checks scale with the requested range; a short episode no longer
+inherits a fixed 25-minute clip-audio floor or a 10-minute epilogue floor.
+
 A `final_job=true` body also carries a `final_job` section. The compiled plan
 does not exist yet when this route runs (scene text comes from the generator and
 the timeline from certified audio), so the section reports the plan verdict as

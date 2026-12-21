@@ -10,21 +10,17 @@ import (
 const (
 	// RaccordoMaxWords is the narrated bridge ceiling between original clips.
 	RaccordoMaxWords = 45
-	// Minimum original-clip placements in a longform episode.
-	MinLongformClipPlacements = 25
-	// Minimum original clip audio requested by the user for each episode.
-	MinOriginalClipAudioMS = 25 * 60_000
-	// Minimum share is a secondary guard, calculated against the minimum
-	// runtime target rather than the maximum ceiling (which is not the goal).
-	minOriginalClipShare = 0.50
-	// A payload declaring at least this minimum final duration is longform.
-	LongformMinDurationMS = 35 * 60_000
+	// A final video is checked against a duration contract from 15 minutes to
+	// three hours; the per-item editorial sub-budgets scale with that contract.
+	LongformMinDurationMS     = scriptpkg.EditorialMinDurationMS
+	LongformMaxDurationMS     = scriptpkg.EditorialMaxDurationMS
+	MinLongformClipPlacements = 8
+	MinOriginalClipAudioMS    = LongformMinDurationMS / 2
 )
 
-// editorialBudgetErrors enforces the 2026-12-15 longform editorial contract at
-// submission time. It only activates on payloads that declare a longform
-// duration contract (>=35 min) so short/archive payloads keep their existing
-// behaviour.
+// editorialBudgetErrors enforces the duration-scaled final-video editorial
+// contract at submission time. Short/archive payloads with no final-video
+// duration contract keep their existing behaviour.
 func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
 	if item == nil {
 		return nil
@@ -56,8 +52,16 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 	if spec.MinDurationMS <= 0 || spec.MaxDurationMS <= 0 {
 		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_MISSING longform requires min_duration_ms and max_duration_ms", ref))
 	}
+	if spec.MinDurationMS > 0 && spec.MinDurationMS < LongformMinDurationMS {
+		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_BELOW_MINIMUM min_duration_ms=%d, minimum is %d (15 minutes)", ref, spec.MinDurationMS, LongformMinDurationMS))
+	}
+	if spec.MinDurationMS > LongformMaxDurationMS || spec.MaxDurationMS > LongformMaxDurationMS {
+		out = append(out, fmt.Sprintf("%s: DURATION_CONTRACT_ABOVE_MAXIMUM min_duration_ms=%d max_duration_ms=%d, maximum is %d (3 hours)", ref, spec.MinDurationMS, spec.MaxDurationMS, LongformMaxDurationMS))
+	}
 
-	// Epilogue aggregate word budget (900-1350 words); runtime verifies duration.
+	// Epilogue word limits scale with the requested duration; runtime verifies
+	// the actual synthesized voiceover length.
+	bounds := scriptpkg.EditorialBudgetForRange(spec.MinDurationMS, spec.MaxDurationMS)
 	epilogueWords := 0
 	epilogueIDs := make([]string, 0, 2)
 	for _, seg := range segments {
@@ -68,12 +72,12 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 		epilogueWords += declaredSegmentWords(seg)
 	}
 	switch {
-	case epilogueWords < scriptpkg.LongformEpilogueMinWords:
+	case epilogueWords < bounds.MinEpilogueWords:
 		out = append(out, fmt.Sprintf("%s: EPILOGUE_WORD_BUDGET_MISSING epilogue %s declares %d words, want %d-%d",
-			ref, strings.Join(epilogueIDs, ","), epilogueWords, scriptpkg.LongformEpilogueMinWords, scriptpkg.LongformEpilogueMaxWords))
-	case epilogueWords > scriptpkg.LongformEpilogueMaxWords:
+			ref, strings.Join(epilogueIDs, ","), epilogueWords, bounds.MinEpilogueWords, bounds.MaxEpilogueWords))
+	case epilogueWords > bounds.MaxEpilogueWords:
 		out = append(out, fmt.Sprintf("%s: EPILOGUE_WORD_BUDGET_EXCEEDED epilogue %s declares %d words, max %d",
-			ref, strings.Join(epilogueIDs, ","), epilogueWords, scriptpkg.LongformEpilogueMaxWords))
+			ref, strings.Join(epilogueIDs, ","), epilogueWords, bounds.MaxEpilogueWords))
 	}
 
 	// Narrated bridges (raccordi) must stay short when the body alternates
@@ -98,9 +102,9 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 			placements++
 		}
 	}
-	if hasNoVoiceoverClips && placements < MinLongformClipPlacements {
+	if hasNoVoiceoverClips && placements < bounds.MinClipPlacements {
 		out = append(out, fmt.Sprintf("%s: CLIP_PLACEMENT_BUDGET_MISSING longform declares %d original clip placements, want at least %d",
-			ref, placements, MinLongformClipPlacements))
+			ref, placements, bounds.MinClipPlacements))
 	}
 
 	// Original clip audio share estimated from declared clip windows. Only
@@ -113,14 +117,13 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 			}
 		}
 		if clipMS > 0 {
-			if clipMS < MinOriginalClipAudioMS {
-				out = append(out, fmt.Sprintf("%s: CLIP_AUDIO_BUDGET_SHORTFALL declared original clip audio is %.1f minutes, want at least 25 minutes",
-					ref, float64(clipMS)/60_000))
+			if clipMS < bounds.MinClipAudioMS {
+				out = append(out, fmt.Sprintf("%s: CLIP_AUDIO_BUDGET_SHORTFALL declared original clip audio is %.1f minutes, want at least %.1f minutes for this duration",
+					ref, float64(clipMS)/60_000, float64(bounds.MinClipAudioMS)/60_000))
 			}
-			share := float64(clipMS) / float64(spec.MinDurationMS)
-			if share < minOriginalClipShare {
-				out = append(out, fmt.Sprintf("%s: CLIP_SHARE_BELOW_MIN declared original clip audio is %.1f%% of minimum target duration, want at least %.0f%%",
-					ref, share*100, minOriginalClipShare*100))
+			if clipMS > bounds.MaxClipAudioMS {
+				out = append(out, fmt.Sprintf("%s: CLIP_AUDIO_BUDGET_EXCEEDED declared original clip audio is %.1f minutes, max %.1f minutes for this duration",
+					ref, float64(clipMS)/60_000, float64(bounds.MaxClipAudioMS)/60_000))
 			}
 		}
 	}

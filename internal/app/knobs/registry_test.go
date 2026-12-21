@@ -110,8 +110,8 @@ func TestNonDefaultLogsEveryOverride(t *testing.T) {
 			if fields["value"] != "7" {
 				t.Errorf("value field = %v, want 7", fields["value"])
 			}
-			if fields["default"] != "3000" {
-				t.Errorf("default field = %v, want 3000", fields["default"])
+			if fields["default"] != "0" {
+				t.Errorf("default field = %v, want 0", fields["default"])
 			}
 		}
 	}
@@ -120,7 +120,7 @@ func TestNonDefaultLogsEveryOverride(t *testing.T) {
 	}
 
 	// A knob back at its default is silent.
-	t.Setenv("VELOX_FINAL_JOB_ATTACH_SECONDS", "3000")
+	t.Setenv("VELOX_FINAL_JOB_ATTACH_SECONDS", "0")
 	core, _ = observer.New(zap.InfoLevel)
 	LogNonDefault(zap.New(core))
 	for _, setting := range NonDefault() {

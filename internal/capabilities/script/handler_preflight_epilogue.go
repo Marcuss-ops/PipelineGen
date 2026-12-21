@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"strings"
 
-	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -49,9 +48,10 @@ func collectEpilogueLanguageCoverage(env *scriptpkg.GenerationEnvelopeV2, report
 			if !payloadcheck.IsEpilogueSegment(segment) {
 				continue
 			}
+			bounds := scriptpkg.EditorialBudgetForRange(item.ScriptParams.MinDurationMS, item.ScriptParams.MaxDurationMS)
 			requiredMS := segment.DurationMS
-			if requiredMS < scriptaudio.EditorialMinEpilogueUS/1000 && item.ScriptParams.MinDurationMS >= payloadcheck.LongformMinDurationMS {
-				requiredMS = scriptaudio.EditorialMinEpilogueUS / 1000
+			if requiredMS < bounds.MinEpilogueMS && item.ScriptParams.MinDurationMS >= payloadcheck.LongformMinDurationMS {
+				requiredMS = bounds.MinEpilogueMS
 			}
 			var declaredMS int64
 			for _, clipID := range segment.ClipIDs {

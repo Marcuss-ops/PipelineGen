@@ -155,8 +155,8 @@ type MediaPreflightInput struct {
 	MediaPlan                   mediadomain.MediaPlanSpec
 	VidRushProviderAvailability VidRushProviderAvailabilityProbe
 	// DurationEstimate is the ingress estimate of the final runtime. When it
-	// carries min/max bounds it is a hard request contract: a plan that
-	// estimates 27 minutes for a 35-50 minute requirement is rejected here,
+	// carries min/max bounds it is a hard request contract: a plan outside the
+	// declared range (supported final-video envelope: 15 minutes to 3 hours) is rejected here,
 	// before any LLM/TTS work.
 	DurationEstimate *duration.DurationEstimate
 }
