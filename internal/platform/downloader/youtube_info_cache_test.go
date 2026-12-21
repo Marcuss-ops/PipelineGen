@@ -144,3 +144,63 @@ func TestEnsureYouTubeInfoReusesFreshDiskEntryAcrossRestart(t *testing.T) {
 	require.Equal(t, dest, got)
 	require.Zero(t, runner.calls, "fresh disk entry must not trigger a yt-dlp extraction")
 }
+
+// TestDownload_RejectsSectionPastSourceEOF pins RJ-03 on the extraction path:
+// a window that cannot exist in the published source is rejected after the
+// (already required) metadata extraction and before any section download.
+func TestDownload_RejectsSectionPastSourceEOF(t *testing.T) {
+	setupTestAllowlist(t)
+	resetYouTubeInfoCacheForTest(t)
+	t.Setenv("TMPDIR", t.TempDir())
+	t.Setenv(EnvYTDLPMirrorRoot, "off")
+	t.Setenv(EnvYTDLPMirrorSections, "off")
+
+	const url = "https://www.youtube.com/watch?v=eofCheck01"
+	infoJSON := `{"id":"eofCheck01","duration":120,"formats":[{"format_id":"137"}]}`
+	runner := &scriptedRunner{script: []scriptedCall{
+		{result: &process.Result{ExitCode: 0, Stdout: infoJSON}},
+	}}
+	d := newTestDownloaderCfg(t, &ytcfg.Config{}, runner)
+
+	err := d.Download(context.Background(), &DownloadRequest{
+		URL:                  url,
+		OutputPath:           filepath.Join(t.TempDir(), "clip.mp4"),
+		DownloadSections:     []string{"*00:02:00-00:02:10"},
+		ReuseSectionMetadata: true,
+	})
+	var eofErr *SectionPastEOFError
+	require.ErrorAs(t, err, &eofErr)
+	require.Equal(t, 130.0, eofErr.EndSec)
+	require.Equal(t, 120.0, eofErr.SourceDurationSec)
+	require.Equal(t, 1, runner.calls, "no section download may start for an impossible window")
+}
+
+// TestDownload_AllowsSectionAtPublishedEOF pins the boundary: a window ending
+// exactly at the published duration is still attempted (the upstream duration
+// is rounded, and the post-cut ffprobe gate stays authoritative).
+func TestDownload_AllowsSectionAtPublishedEOF(t *testing.T) {
+	setupTestAllowlist(t)
+	resetYouTubeInfoCacheForTest(t)
+	t.Setenv("TMPDIR", t.TempDir())
+	t.Setenv(EnvYTDLPMirrorRoot, "off")
+	t.Setenv(EnvYTDLPMirrorSections, "off")
+
+	const url = "https://www.youtube.com/watch?v=eofCheck02"
+	infoJSON := `{"id":"eofCheck02","duration":120,"formats":[{"format_id":"137"}]}`
+	runner := &scriptedRunner{script: []scriptedCall{
+		{result: &process.Result{ExitCode: 0, Stdout: infoJSON}},
+		{result: &process.Result{ExitCode: 0}},
+	}}
+	d := newTestDownloaderCfg(t, &ytcfg.Config{}, runner)
+	out := filepath.Join(t.TempDir(), "clip.mp4")
+	writeDummyOutputFile(t, out)
+
+	require.NoError(t, d.Download(context.Background(), &DownloadRequest{
+		URL:                  url,
+		OutputPath:           out,
+		DownloadSections:     []string{"*00:01:50-00:02:00"},
+		ReuseSectionMetadata: true,
+	}))
+	require.Equal(t, 2, runner.calls)
+	require.True(t, sectionArgvHas(runner.argv[1], "--load-info-json"))
+}

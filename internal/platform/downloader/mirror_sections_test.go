@@ -120,6 +120,31 @@ func TestFullSourceMirrorAllowedByVideoBlockCount(t *testing.T) {
 	}
 }
 
+// TestCoveredSecondsMergesOverlappingRanges pins the mirror gate's cost
+// model: overlapping/adjacent windows count once, not twice. Otherwise a
+// 2x10s request over a 100s source would look like 20% coverage twice and
+// wrongly authorize a full-source download.
+func TestCoveredSecondsMergesOverlappingRanges(t *testing.T) {
+	cases := []struct {
+		name   string
+		ranges []sectionRange
+		want   float64
+	}{
+		{"empty", nil, 0},
+		{"disjoint", []sectionRange{{0, 10}, {50, 80}}, 40},
+		{"overlap", []sectionRange{{0, 60}, {30, 90}}, 90},
+		{"nested", []sectionRange{{0, 100}, {20, 30}}, 100},
+		{"unsorted", []sectionRange{{50, 60}, {0, 20}}, 30},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := coveredSeconds(tc.ranges); got != tc.want {
+				t.Fatalf("coveredSeconds = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestFFprobePathFallsBackToPathWhenSiblingMissing(t *testing.T) {
 	dir := t.TempDir()
 	if got := ffprobePath(filepath.Join(dir, "ffmpeg")); got != "ffprobe" {

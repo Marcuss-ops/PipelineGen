@@ -203,3 +203,54 @@ func sweepYouTubeInfoCacheDir(dir string) {
 		_ = os.Remove(filepath.Join(dir, name))
 	}
 }
+
+// sectionEOFSlackSec is the tolerance applied to the metadata duration before
+// rejecting a window as impossible. The canonical clip validator also allows
+// one second (or 5% of the clip, whichever is larger), so a window that ends
+// within this margin of the published duration is still attempted. The 2026-
+// 12-20 failures were 2-2.4s short on a 4-11s clip, far beyond this margin.
+const sectionEOFSlackSec = 1.0
+
+// SectionPastEOFError is a deterministic rejection: the requested window ends
+// after the source duration published by yt-dlp. No network fetch can produce
+// the requested seconds, so the caller must fail this segment without retrying
+// it (RJ-03 — clip windows beyond EOF).
+type SectionPastEOFError struct {
+	Section           string
+	EndSec            float64
+	SourceDurationSec float64
+}
+
+func (e *SectionPastEOFError) Error() string {
+	return fmt.Sprintf("youtube section %s ends at %.3fs, source duration is %.3fs (tolerance %.1fs)",
+		e.Section, e.EndSec, e.SourceDurationSec, sectionEOFSlackSec)
+}
+
+// validateSectionsAgainstInfo rejects only windows that cannot exist in the
+// source. A missing/zero duration is NOT an error: some yt-dlp info records
+// omit it (live streams, partial metadata), and an optimistic rejection there
+// would break valid extractions. The caller then falls back to the historical
+// path and the ffprobe clip gate remains authoritative.
+func validateSectionsAgainstInfo(infoPath string, sections []string) error {
+	if infoPath == "" || len(sections) == 0 {
+		return nil
+	}
+	raw, err := os.ReadFile(infoPath)
+	if err != nil {
+		return nil
+	}
+	var meta struct {
+		Duration float64 `json:"duration"`
+	}
+	if json.Unmarshal(raw, &meta) != nil || meta.Duration <= 0 {
+		return nil
+	}
+	for _, section := range sections {
+		r, ok := parseSectionRange(section)
+		if !ok || r.end <= meta.Duration+sectionEOFSlackSec {
+			continue
+		}
+		return &SectionPastEOFError{Section: section, EndSec: r.end, SourceDurationSec: meta.Duration}
+	}
+	return nil
+}

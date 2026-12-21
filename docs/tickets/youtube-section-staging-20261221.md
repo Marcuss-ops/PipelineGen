@@ -6,7 +6,9 @@
 `internal/capabilities/youtube/usecase/extraction_staging.go`
 
 **Stato:** implementato e verificato con test unitari + misura CLI sul binario
-yt-dlp/ffmpeg di produzione. **Non ancora deployato** (richiede build + drain).
+yt-dlp/ffmpeg di produzione. **Deployato il 21/12 alle 14:58Z** come commit
+`c045e46ed` (build in worktree pulito, drain con 0 job RUNNING, restart di
+`pipelinegen.service`, `/health` `git_dirty=false`).
 
 ## Perché i job erano lenti
 
@@ -128,6 +130,36 @@ Contro ~25-33 s per blocco prima del fix.
 - Test aggiunti: `TestEnsureYouTubeInfoReusesFreshDiskEntryAcrossRestart`,
   `TestSectionStagingEnvKnobs`, `TestFullSourceMirrorAllowedByVideoBlockCount`
   esteso con la copertura.
+
+## Iterazione dopo il deploy (21/12 15:xxZ)
+
+Riesecuiti come probe (`strategy=replace`, `probe=true`, `local_only=true`,
+nessuna scrittura Drive/catalogo) i due job `youtube_clip.extract` falliti lo
+stesso giorno:
+
+| Video | Segmenti / blocchi | Prima | Dopo deploy |
+|---|---|---|---|
+| `X6caFkueZ_o` (94 min) | 12 / 12 | 813 s di estrazione + retry (~20 min job) | 36.1 s totali (30 s staging, 6 s tagli) |
+| `Z7UmtQerlKI` | 7 / 3 | 150 s | 24.4 s fino a tutti i 7 clip tagliati |
+
+Il mirror resta OFF per filesystem (`/var/cache/pipelinegen/ytdlp-mirror`
+non creabile dall'utente di servizio); il nuovo warning one-shot lo conferma
+nei log. I blocchi sono andati comunque in rete in ~2-3 s ciascuno.
+
+Correzioni e migliorie successive
+
+- **RJ-03 early EOF**: `download()` rifiuta una finestra che finisce oltre
+  `duration + 1s` leggendo la duration già nella metadata cache, prima di
+  avviare yt-dlp/ffmpeg. Durata assente/non affidabile → non si rifiuta nulla
+  (resta il gate ffprobe post-taglio). Test: `TestDownload_RejectsSectionPastSourceEOF`,
+  `TestDownload_AllowsSectionAtPublishedEOF`.
+- **Coverage mirror corretta**: `coveredSeconds()` unisce gli intervalli
+  sovrapposti prima di confrontarli con la soglia 50%; sommarli poteva
+  autorizzare un full-source non conveniente. Test:
+  `TestCoveredSecondsMergesOverlappingRanges`.
+- **Log/commenti allineati**: il warning di staging fallito non promette più
+  un fallback per-segmento che il fan-out sopprime; il commento sul gap non
+  giustifica più il default 15s con i vecchi costi di estrazione.
 
 ## Deploy / rollback
 

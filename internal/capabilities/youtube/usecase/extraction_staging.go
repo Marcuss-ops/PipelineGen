@@ -73,14 +73,13 @@ const (
 	// sectionBlockGapToleranceSec merges two requested windows into ONE block
 	// when they are separated by at most this many seconds.
 	//
-	// The trade is explicit: a second yt-dlp invocation costs the downloader's
-	// FIXED per-invocation overhead — measured at roughly 15-20s on this host
-	// (JS challenge, format negotiation, muxer spawn; see the
-	// max_concurrent_stock_downloads note in config.yaml) — while the extra
-	// seconds ride along inside a download that is already running (1080p
-	// sections measure ~8 MiB per 40s). Merging a small gap is therefore
-	// strictly cheaper than starting a second download for it. Keep this well
-	// below the per-invocation overhead: past that point the extra bytes win.
+	// The trade is explicit: a second invocation has a fixed cost, while the
+	// extra seconds ride along inside a download that is already running. That
+	// fixed cost USED to be ~15-20s (repeated JS challenge/player API per
+	// block); with the per-video metadata cache it is ~1-2s, so widening this
+	// default is no longer automatically cheaper — 15s of extra 1080p is
+	// several MiB. The EnvSectionBlockGapSeconds knob exists to benchmark the
+	// trade on live jobs before changing the default (see the staging ticket).
 	sectionBlockGapToleranceSec = 15
 
 	// sectionStageConcurrency bounds how many blocks are staged in parallel.
@@ -434,7 +433,7 @@ func (s *ExtractionService) stageSectionBlocksStreaming(
 			})
 			if err != nil {
 				if s.log != nil {
-					s.log.Warn("youtube section staging failed; those segments fall back to per-segment yt-dlp",
+					s.log.Warn("youtube section staging failed; those segments fail without per-segment download fan-out",
 						zap.String("video_id", videoID),
 						zap.String("section", section),
 						zap.Error(err))

@@ -139,6 +139,14 @@ func (d *YTDLPDownloader) download(ctx context.Context, req *DownloadRequest, tr
 			}
 		}
 	}
+	// RJ-03: when the cached info publishes a duration, reject windows that
+	// end past EOF BEFORE spawning yt-dlp/ffmpeg. The old path downloaded the
+	// (truncated) section and discovered the short clip only at the ffprobe
+	// gate, after paying the network and two retries. Unknown duration is not
+	// an error — the existing post-cut validation stays authoritative there.
+	if err := validateSectionsAgainstInfo(loadInfoPath, req.DownloadSections); err != nil {
+		return err
+	}
 
 	// buildArgs is called once per player-client attempt so the fallback
 	// loop can re-run a bot-checked download with an alternate client

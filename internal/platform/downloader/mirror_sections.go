@@ -30,6 +30,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -405,12 +406,7 @@ func (d *YTDLPDownloader) fullSourceMirrorCoverage(ctx context.Context, req *Dow
 	if json.Unmarshal(raw, &meta) != nil || meta.Duration <= 0 {
 		return 0
 	}
-	var requested float64
-	for _, r := range ranges {
-		if r.end > r.start {
-			requested += r.end - r.start
-		}
-	}
+	requested := coveredSeconds(ranges)
 	frac := requested / meta.Duration
 	if frac > 1 {
 		frac = 1
@@ -420,6 +416,37 @@ func (d *YTDLPDownloader) fullSourceMirrorCoverage(ctx context.Context, req *Dow
 
 // mirrorFullSourceWarmAt reports whether key already has a usable full-source
 // entry, i.e. whether a single-block request can be served with zero network.
+// coveredSeconds is the UNION length of the requested windows. A caller may
+// pass overlapping ranges (e.g. two stock windows from one source); summing
+// them would overstate the coverage and could authorize a full-source fetch
+// that is not actually cheaper than the sections.
+func coveredSeconds(ranges []sectionRange) float64 {
+	if len(ranges) == 0 {
+		return 0
+	}
+	merged := make([]sectionRange, len(ranges))
+	copy(merged, ranges)
+	sort.Slice(merged, func(i, j int) bool { return merged[i].start < merged[j].start })
+	var total float64
+	cur := merged[0]
+	for _, r := range merged[1:] {
+		if r.start <= cur.end {
+			if r.end > cur.end {
+				cur.end = r.end
+			}
+			continue
+		}
+		if cur.end > cur.start {
+			total += cur.end - cur.start
+		}
+		cur = r
+	}
+	if cur.end > cur.start {
+		total += cur.end - cur.start
+	}
+	return total
+}
+
 func mirrorFullSourceWarmAt(root, key string) bool {
 	_, warm := mirrorFullSourceEntry(root, key)
 	return warm
