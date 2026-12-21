@@ -324,6 +324,10 @@ type DownloadRequest struct {
 	// fetch is cheaper than downloading the whole source for a single window.
 	// 0 means "not declared" and keeps the historical mirror behavior.
 	VideoBlockCount int
+	// RequestedCoverageSeconds is the whole-video UNION of staged windows,
+	// supplied by the staging planner. When >0 the mirror coverage gate uses
+	// it instead of the single section carried by this request.
+	RequestedCoverageSeconds float64
 	// ReturnSourceWindows permits a cached full source to be returned with
 	// certified absolute windows instead of encoding one intermediate file per
 	// requested section. Callers must consume SourceWindow and perform their

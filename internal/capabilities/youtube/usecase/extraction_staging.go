@@ -382,6 +382,16 @@ func (s *ExtractionService) stageSectionBlocksStreaming(
 	if concurrency > len(blocks) {
 		concurrency = len(blocks)
 	}
+	// blocks are already merged and non-overlapping, so their durations sum to
+	// the whole-video coverage the cold mirror gate needs. Without this, each
+	// block would see only its own window and a dense multi-block video would
+	// never authorize the single full-source fetch (RJ-02 mirror follow-up).
+	var requestedCoverageSeconds float64
+	for _, block := range blocks {
+		if block.EndSec > block.StartSec {
+			requestedCoverageSeconds += block.EndSec - block.StartSec
+		}
+	}
 	sem := make(chan struct{}, concurrency)
 	staged := make([]*stagedSection, len(blocks))
 	var wg sync.WaitGroup
@@ -424,12 +434,13 @@ func (s *ExtractionService) stageSectionBlocksStreaming(
 				PolicyVersion:   ProcessSegmentPolicyVersion,
 			}
 			prepareCtx, err := stager.Prepare(ctx, acquisition.PrepareRequest{
-				Source:          source,
-				CallerRef:       "youtube.extract.section:" + videoID,
-				IdempotencyKey:  acquisition.DeriveIdempotencyKey(source),
-				Timeout:         sectionTimeout,
-				TTL:             24 * time.Hour,
-				VideoBlockCount: len(blocks),
+				Source:                   source,
+				CallerRef:                "youtube.extract.section:" + videoID,
+				IdempotencyKey:           acquisition.DeriveIdempotencyKey(source),
+				Timeout:                  sectionTimeout,
+				TTL:                      24 * time.Hour,
+				VideoBlockCount:          len(blocks),
+				RequestedCoverageSeconds: requestedCoverageSeconds,
 			})
 			if err != nil {
 				if s.log != nil {

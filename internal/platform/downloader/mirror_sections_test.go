@@ -680,3 +680,31 @@ func TestNewYTDLPResolvesVideoPolicy(t *testing.T) {
 		t.Fatalf("default video policy = %+v, want libx264/veryfast/23", def.videoPolicy)
 	}
 }
+
+// TestFullSourceMirrorCoverage_UsesWholeVideoUnionFromStaging pins the
+// multi-block gate: staging supplies the union of ALL blocks, because one
+// per-block request can only see its own 40s window. Without this, a dense
+// 3-block job on a 207s source would compute 19% and never fetch the mirror.
+func TestFullSourceMirrorCoverage_UsesWholeVideoUnionFromStaging(t *testing.T) {
+	resetYouTubeInfoCacheForTest(t)
+	d := newInfoCacheTestDownloaderCfg(t, &scriptedRunner{})
+	const url = "https://www.youtube.com/watch?v=coverageUnion01"
+	key := youtubeInfoKey(url, false)
+	dest := d.youtubeInfoCachePath(key)
+	require.NoError(t, os.MkdirAll(filepath.Dir(dest), 0o750))
+	require.NoError(t, os.WriteFile(dest,
+		[]byte(`{"id":"coverageUnion01","duration":207,"formats":[]}`), 0o640))
+
+	req := &DownloadRequest{
+		URL:                      url,
+		ReuseSectionMetadata:     true,
+		DownloadSections:         []string{"*00:00:00-00:00:40"},
+		RequestedCoverageSeconds: 120, // three 40s blocks of the same video
+	}
+	got := d.fullSourceMirrorCoverage(context.Background(), req, []sectionRange{{start: 0, end: 40}})
+	require.InDelta(t, 120.0/207.0, got, 0.001)
+
+	req.RequestedCoverageSeconds = 0
+	got = d.fullSourceMirrorCoverage(context.Background(), req, []sectionRange{{start: 0, end: 40}})
+	require.InDelta(t, 40.0/207.0, got, 0.001, "legacy callers keep the per-request estimate")
+}

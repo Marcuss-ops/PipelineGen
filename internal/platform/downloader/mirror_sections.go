@@ -407,6 +407,13 @@ func (d *YTDLPDownloader) fullSourceMirrorCoverage(ctx context.Context, req *Dow
 		return 0
 	}
 	requested := coveredSeconds(ranges)
+	// Staging knows every block of the video; a single per-block request does
+	// not. Prefer that whole-video union when supplied, otherwise the gate
+	// would evaluate one 40s window against a 207s source and never authorize
+	// the full-source fetch for a dense multi-block job.
+	if req.RequestedCoverageSeconds > 0 {
+		requested = req.RequestedCoverageSeconds
+	}
 	frac := requested / meta.Duration
 	if frac > 1 {
 		frac = 1

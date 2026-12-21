@@ -188,11 +188,12 @@ func buildYouTubeSourceStager(cfg *config.Config, log *zap.Logger) appacq.Source
 	ytdlpDL := downloader.NewYTDLP(cfg)
 	fetch := func(ctx context.Context, req appacq.PrepareRequest, dstPath string, onFetchResult func(infacq.FetchResult)) error {
 		dlReq := &downloader.DownloadRequest{
-			URL:             req.Source.URL,
-			OutputPath:      dstPath + ".%(ext)s",
-			Timeout:         req.Timeout,
-			UseCookies:      true,
-			VideoBlockCount: req.VideoBlockCount,
+			URL:                      req.Source.URL,
+			OutputPath:               dstPath + ".%(ext)s",
+			Timeout:                  req.Timeout,
+			UseCookies:               true,
+			VideoBlockCount:          req.VideoBlockCount,
+			RequestedCoverageSeconds: req.RequestedCoverageSeconds,
 		}
 		if req.Source.MergeFormat != "" {
 			dlReq.MergeFormat = req.Source.MergeFormat

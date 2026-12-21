@@ -138,6 +138,12 @@ type PrepareRequest struct {
 	// network fetch instead of downloading the full source just to cut one
 	// window. 0 means "not declared" and preserves the historical behavior.
 	VideoBlockCount int
+	// RequestedCoverageSeconds is the UNION of all staging blocks planned for
+	// this video (not just this block). The cold full-source mirror gate needs
+	// the whole-video coverage to decide whether one fetch beats N section
+	// fetches; a single block request cannot infer it from its own window.
+	// 0 means "unknown" and preserves the conservative per-request estimate.
+	RequestedCoverageSeconds float64
 }
 
 // ── PrepareContext — the canonical "stage receipt" envelope ────────────
