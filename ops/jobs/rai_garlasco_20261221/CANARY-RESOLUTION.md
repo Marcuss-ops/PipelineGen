@@ -37,3 +37,20 @@ locale, senza toccare Drive o l'indice. Test di regressione
 - `clips_verify.py --jobs-json jobs-v2.json --drive`: 6/6 job, 52 segmenti,
   **0 issue** (nessuna contaminazione del batch Garlasco).
 - `go test ./internal/capabilities/youtube/...`: tutti verdi.
+
+## Pulizia del registro job (19:02Z)
+
+Backup prima della cancellazione:
+`data/jobs/backups/jobs-20261221-canary-cleanup.db.sqlite` (86 MB).
+
+Rimossi dal registro 7 canary storici (i 5 con barriera difettosa più i 2 test
+negativi attesi), con tutti i figli (`job_events` 1.318, `job_payloads` 7,
+`job_results` 7, `dead_letter_jobs` 5, `job_steps` 27,
+`job_registry_events` 10, `preparation_claim_snapshots` 137). Il batch reale
+`job_1797845144758663869_24db4578` e i 3 canary risolutivi sono stati
+conservati. Tutti i 7 ID restituiscono ora HTTP 404 da `/api/jobs/:id`.
+
+Nessun file canary è stato pubblicato: i 7 ID `yt_*_mirror-*` non esistono
+nell'endpoint `/api/assets/operator/assets/:id` (404). I clip reali restano
+verificati su Drive e indice: `clips_verify` 6/6 job, 52 segmenti, 0 issue,
+con conteggi esatti per cartella (7/9/11/7/7/11).
