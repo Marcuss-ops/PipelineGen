@@ -2,8 +2,6 @@ package downloader
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -13,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/process"
 )
@@ -65,7 +64,7 @@ func youtubeInfoKey(url string, useCookies bool) string {
 // StorageConfig.TempPath(), never under a raw os.TempDir() call. Manually
 // assembled downloaders (test fixtures) get the canonical default temp root.
 func (d *YTDLPDownloader) youtubeInfoCachePath(key string) string {
-	sum := sha256.Sum256([]byte(key))
+	keyDigest := digest.SHA256String(key)[:32]
 	tempRoot := ""
 	if d != nil {
 		tempRoot = d.tempPath
@@ -73,7 +72,7 @@ func (d *YTDLPDownloader) youtubeInfoCachePath(key string) string {
 	if tempRoot == "" {
 		tempRoot = config.StorageConfig{}.TempPath()
 	}
-	return filepath.Join(tempRoot, youtubeInfoCacheDirName, hex.EncodeToString(sum[:16])+".json")
+	return filepath.Join(tempRoot, youtubeInfoCacheDirName, keyDigest+".json")
 }
 
 func youtubeInfoLock(key string) func() {
