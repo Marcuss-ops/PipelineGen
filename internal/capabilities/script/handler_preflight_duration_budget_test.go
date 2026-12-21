@@ -4,6 +4,9 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // Regression for the 2026-12-09 delivery that shipped 5:30 videos against a
@@ -60,5 +63,24 @@ func TestScriptPreflightAcceptsDurationBudgetThatFits(t *testing.T) {
 	}
 	if strings.Contains(rec.Body.String(), "DURATION_BUDGET_SHORTFALL") {
 		t.Fatalf("body = %s, want no shortfall for 180 words at 60s", rec.Body.String())
+	}
+}
+
+func TestCollectDurationBudgetIncludesDeclaredPostSegmentRuntime(t *testing.T) {
+	env := &scriptpkg.GenerationEnvelopeV2{Items: []scriptpkg.GenerationItemV2{{
+		ID: "item-1", Language: "it",
+		ScriptParams: scriptpkg.ScriptSpec{
+			MinDurationMS: 30 * 60_000, MaxDurationMS: 45 * 60_000,
+			Segments: []scriptpkg.ScriptSegment{{ID: "body", Kind: "narration", TargetWords: 2400}},
+		},
+		MediaPlan: mediadomain.MediaPlanSpec{PostSegments: []mediadomain.PostSegmentVisualPlan{{
+			SegmentID:      "epilogo-finale",
+			VisualSlotPlan: mediadomain.VisualSlotPlan{TargetDurationMs: 15 * 60_000},
+		}}},
+	}}}
+	var report preflightReport
+	collectDurationBudget(env, &report)
+	if len(report.Errors) != 0 {
+		t.Fatalf("errors = %v, want narration + declared post visuals to satisfy the 30-minute contract", report.Errors)
 	}
 }
