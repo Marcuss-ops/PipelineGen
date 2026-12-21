@@ -64,3 +64,11 @@ Il 77 decide il piano e l'identità delle posizioni. Il 57 misura i file locali.
 - [PERF-YT-01 · P0 · Misurare il percorso reale prima del tuning](PERF-YT-01.md)
 - [PERF-YT-02 · P1 · Scegliere tra sezioni e sorgente condivisa](PERF-YT-02.md)
 - [PERF-GPU-01 · P1 · Misurare NVENC e rimuovere soltanto le codifiche superflue](PERF-GPU-01.md)
+
+## Villa Milano v28 · 21 dicembre 2026
+
+- [V28-01 · P0 · Isolare gli MP4 delle varianti localizzate](V28-01.md)
+- [V28-02 · P0 · Impedire che durata e frame provengano da ricevute diverse](V28-02.md)
+- [V28-03 · P0 · Recuperare Villa Milano senza duplicare la consegna](V28-03.md)
+
+Iniziare dalle verifiche in sola lettura di V28-03 prima di toccare la cache. I numeri SG-39–44 del ramo di audit si sovrappongono a quelli della serie operativa. Citare sempre il file. Il contatore render 171/5 è trattato in [41-render-progress-denominator.md](https://github.com/Marcuss-ops/PipelineGen/blob/9894783e351e854b2d748c60805aaf6547210557/docs/tickets/script-generate-20261220/41-render-progress-denominator.md), distinto da [41-evidenza-prefetch.md](41-evidenza-prefetch.md).
