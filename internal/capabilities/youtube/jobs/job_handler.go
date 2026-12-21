@@ -234,47 +234,55 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 	// right after the commit. The barrier then takes ONE snapshot; a still-
 	// pending delivery returns a typed job deferral (non-terminal, no retry
 	// budget spent, no worker lease held) instead of polling for minutes.
-	if awaiter, ok := h.svc.(DeliveryAwaiter); ok {
-		if timeout := clipsDeliveryTimeout(); timeout > 0 {
-			ids := make([]string, 0, len(resp.Items))
-			for _, item := range resp.Items {
-				if item.ID != "" && item.Status != "failed" {
-					ids = append(ids, item.ID)
+	//
+	// Probe / register=false is a local-only contract (ticket 24): the
+	// extractor creates no asset row and no delivery/index outbox intent, so
+	// there is nothing to await. Polling the index here made those jobs defer
+	// forever (118 job_deferred events on the 2026-12-21 mirror canary).
+	skipDeliveryBarrier := req.Probe || (req.Register != nil && !*req.Register)
+	if !skipDeliveryBarrier {
+		if awaiter, ok := h.svc.(DeliveryAwaiter); ok {
+			if timeout := clipsDeliveryTimeout(); timeout > 0 {
+				ids := make([]string, 0, len(resp.Items))
+				for _, item := range resp.Items {
+					if item.ID != "" && item.Status != "failed" {
+						ids = append(ids, item.ID)
+					}
 				}
-			}
-			driveRequired := !req.LocalOnly && !req.Probe && (req.Register == nil || *req.Register)
-			deferred := deferredDriveDelivery(h.svc)
-			waitTimeout := timeout
-			if deferred {
-				waitTimeout = deferredDeliveryWaitTimeout
-			}
-			summary, barrierErr := awaiter.AwaitDelivery(ctx, ids, driveRequired, waitTimeout)
-			if barrierErr != nil {
-				result := h.buildResultMap(resp, "YouTube clip extraction finished but delivery verification failed")
-				result["failure_class"] = "delivery_verification_failed"
-				return result, fmt.Errorf("delivery_verification_failed: %w", barrierErr)
-			}
-			resp.Delivery = summary
-			result := h.buildResultMap(resp, "YouTube clip extraction completed")
-			if summary != nil && (summary.Drive.Failed > 0 || summary.Index.Failed > 0) {
-				result["failure_class"] = "delivery_failed"
-				return result, fmt.Errorf("delivery_failed: drive_failed=%d index_failed=%d", summary.Drive.Failed, summary.Index.Failed)
-			}
-			if summary != nil && !summary.Terminal {
+				driveRequired := !req.LocalOnly && !req.Probe && (req.Register == nil || *req.Register)
+				deferred := deferredDriveDelivery(h.svc)
+				waitTimeout := timeout
 				if deferred {
-					result["failure_class"] = "delivery_pending"
-					result["delivery_deferred"] = true
-					return result, fmt.Errorf("delivery_pending: drive_pending=%d index_pending=%d: %w",
-						summary.Drive.Pending, summary.Index.Pending,
-						kerneljob.DeferredAfter(clipsDeliveryDeferralDelay(), "waiting for clip delivery outbox"))
+					waitTimeout = deferredDeliveryWaitTimeout
 				}
-				result["failure_class"] = "delivery_timeout"
-				return result, fmt.Errorf("delivery_timeout: drive_pending=%d index_pending=%d", summary.Drive.Pending, summary.Index.Pending)
+				summary, barrierErr := awaiter.AwaitDelivery(ctx, ids, driveRequired, waitTimeout)
+				if barrierErr != nil {
+					result := h.buildResultMap(resp, "YouTube clip extraction finished but delivery verification failed")
+					result["failure_class"] = "delivery_verification_failed"
+					return result, fmt.Errorf("delivery_verification_failed: %w", barrierErr)
+				}
+				resp.Delivery = summary
+				result := h.buildResultMap(resp, "YouTube clip extraction completed")
+				if summary != nil && (summary.Drive.Failed > 0 || summary.Index.Failed > 0) {
+					result["failure_class"] = "delivery_failed"
+					return result, fmt.Errorf("delivery_failed: drive_failed=%d index_failed=%d", summary.Drive.Failed, summary.Index.Failed)
+				}
+				if summary != nil && !summary.Terminal {
+					if deferred {
+						result["failure_class"] = "delivery_pending"
+						result["delivery_deferred"] = true
+						return result, fmt.Errorf("delivery_pending: drive_pending=%d index_pending=%d: %w",
+							summary.Drive.Pending, summary.Index.Pending,
+							kerneljob.DeferredAfter(clipsDeliveryDeferralDelay(), "waiting for clip delivery outbox"))
+					}
+					result["failure_class"] = "delivery_timeout"
+					return result, fmt.Errorf("delivery_timeout: drive_pending=%d index_pending=%d", summary.Drive.Pending, summary.Index.Pending)
+				}
+				if tools.Progress != nil {
+					tools.Progress(100, "YouTube clip extraction completed")
+				}
+				return result, nil
 			}
-			if tools.Progress != nil {
-				tools.Progress(100, "YouTube clip extraction completed")
-			}
-			return result, nil
 		}
 	}
 

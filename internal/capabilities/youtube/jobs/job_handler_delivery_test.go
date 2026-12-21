@@ -129,6 +129,33 @@ func TestHandleJob_DeferredDeliveryTerminalSuccess(t *testing.T) {
 	require.NotContains(t, res, "delivery_deferred")
 }
 
+// Probe / register=false extractions are local-only by contract (ticket 24):
+// no asset row and no outbox intent exist, so the delivery barrier must not
+// be awaited. Before this guard the same payload deferred forever on index
+// state that can never become terminal.
+func TestHandleJob_ProbeSkipsDeliveryBarrier(t *testing.T) {
+	t.Setenv("VELOX_CLIPS_DELIVERY_TIMEOUT", "900")
+	svc := &deferredExtractor{
+		deferred: true,
+		barrierExtractor: barrierExtractor{summary: &youtubetypes.DeliverySummary{
+			Drive:    youtubetypes.DriveDeliveryCounts{Pending: 1, Required: true},
+			Index:    youtubetypes.IndexDeliveryCounts{Pending: 1, Required: true},
+			Terminal: false,
+		}},
+	}
+	h := NewJobHandler(svc, zap.NewNop())
+	payload, _ := json.Marshal(map[string]any{
+		"url":      "https://www.youtube.com/watch?v=abc12345678",
+		"probe":    true,
+		"register": false,
+	})
+
+	res, err := h.HandleJob(context.Background(), &job.Job{ID: "job-probe-no-barrier", Payload: payload}, &jobtools.JobTools{})
+	require.NoError(t, err)
+	require.Equal(t, time.Duration(0), svc.lastTimeout, "probe must not await delivery")
+	require.NotContains(t, res, "delivery_deferred")
+}
+
 // Sync mode keeps the historical polling barrier (opt-in wait path).
 func TestHandleJob_SyncModeStillPollsDeliveryBarrier(t *testing.T) {
 	t.Setenv("VELOX_CLIPS_DELIVERY_TIMEOUT", "900")
