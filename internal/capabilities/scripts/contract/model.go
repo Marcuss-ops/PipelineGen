@@ -221,6 +221,9 @@ type GenerateRequest struct {
 	// MediaMode is the explicit stock/clip ownership contract carried from
 	// script.generate into the durable runner.
 	MediaMode scriptpkg.MediaMode `json:"media_mode,omitempty"`
+	// AllowOriginalSourceClipFallback opts this final job into verified direct
+	// source clips when a localized clip render is unavailable.
+	AllowOriginalSourceClipFallback bool `json:"allow_original_source_clip_fallback,omitempty"`
 	// StockBindings carries the caller-selected stock folders/assets into the
 	// durable runner so acquisition can overlap scene generation.
 	StockBindings []scriptpkg.StockBindingInput `json:"stock_bindings,omitempty"`

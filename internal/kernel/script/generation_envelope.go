@@ -197,6 +197,10 @@ type GenerationItemV2 struct {
 	// MediaMode explicitly selects the media contract for this item.
 	// Mixed media is never inferred from the presence of references.
 	MediaMode MediaMode `json:"media_mode,omitempty"`
+	// AllowOriginalSourceClipFallback lets this item use a physically resolved,
+	// certified source clip in the final composite when no localized render is
+	// available. It never permits unresolved IDs or uncertified asset bytes.
+	AllowOriginalSourceClipFallback bool `json:"allow_original_source_clip_fallback,omitempty"`
 
 	// ── Source ────────────────────────────────────────────────────────
 	// Source declares where the generation input comes from.

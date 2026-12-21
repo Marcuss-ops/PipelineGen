@@ -563,21 +563,22 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		// One flag at the envelope and one in the durable request. Language
 		// fan-out children set FinalJob directly; there is no second
 		// "force remote" spelling for the same Master handoff.
-		FinalJob:                   env.FinalJob,
-		AllowScriptOverlap:         env.AllowScriptOverlap,
-		ScriptOverlapAuthorization: cloneScriptOverlapAuthorization(env.ScriptOverlapAuthorization),
-		PublishingTargets:          clonePublishingTargets(env.PublishingTargets),
-		PublicationMetadata:        clonePublicationMetadata(env.PublicationMetadata),
-		Source:                     source,
-		MediaMode:                  item.MediaMode,
-		StockBindings:              append([]scriptpkg.StockBindingInput(nil), item.Output.StockBindings...),
-		ScriptParams:               item.ScriptParams,
-		MediaPlan:                  mediaPlan,
-		ExtractEntities:            item.Output.ExtractEntities,
-		GenerateSceneImages:        item.Output.GenerateSceneImages,
-		SourceLanguage:             sourceLang,
-		Languages:                  languages,
-		ChannelID:                  item.ChannelID,
+		FinalJob:                        env.FinalJob,
+		AllowScriptOverlap:              env.AllowScriptOverlap,
+		ScriptOverlapAuthorization:      cloneScriptOverlapAuthorization(env.ScriptOverlapAuthorization),
+		PublishingTargets:               clonePublishingTargets(env.PublishingTargets),
+		PublicationMetadata:             clonePublicationMetadata(env.PublicationMetadata),
+		Source:                          source,
+		MediaMode:                       item.MediaMode,
+		AllowOriginalSourceClipFallback: item.AllowOriginalSourceClipFallback,
+		StockBindings:                   append([]scriptpkg.StockBindingInput(nil), item.Output.StockBindings...),
+		ScriptParams:                    item.ScriptParams,
+		MediaPlan:                       mediaPlan,
+		ExtractEntities:                 item.Output.ExtractEntities,
+		GenerateSceneImages:             item.Output.GenerateSceneImages,
+		SourceLanguage:                  sourceLang,
+		Languages:                       languages,
+		ChannelID:                       item.ChannelID,
 	}
 	return req
 }

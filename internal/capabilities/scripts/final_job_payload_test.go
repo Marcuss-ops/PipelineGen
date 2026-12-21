@@ -1122,6 +1122,26 @@ func TestBuildFinalJobPayloadsClipOnlySceneWithoutRenderFailsClosed(t *testing.T
 	}
 }
 
+func TestBuildFinalJobPayloadsAllowsExplicitCertifiedSourceClipFallback(t *testing.T) {
+	result := &GenerateResult{
+		Scenes: []Scene{{ID: "scene-1", Clip: &ClipReference{ID: "yt_source_clip"}, Text: map[Language]string{"en": "Dolly lands the hotel joke."}}},
+		AudioOutput: AudioOutput{CanonicalTimeline: &capabilityaudio.CanonicalTimeline{
+			DurationUS: 12_000_000,
+			Segments:   []capabilityaudio.TimelineSegment{{ID: "scene-1", DurationUS: 12_000_000, Video: capabilityaudio.VideoSegment{AssetID: "yt_source_clip"}}},
+		}, FinalAudio: certifiedFinalAudio(12_000)},
+	}
+	pre, _, err := BuildFinalJobPayloads(context.Background(), "run-1", GenerateRequest{
+		Title: "Dolly", SourceLanguage: "en", AllowOriginalSourceClipFallback: true,
+	}, result, finalJobPayloadResolver{})
+	if err != nil {
+		t.Fatalf("BuildFinalJobPayloads with certified source fallback: %v", err)
+	}
+	plan := decodeFinalJobPlanForTest(t, pre)
+	if len(plan.VideoTracks) != 1 || len(plan.VideoTracks[0].Segments) == 0 || plan.VideoTracks[0].Segments[0].AssetID != "drive-asset" {
+		t.Fatalf("video track = %+v, want repeated placements of the resolved source clip", plan.VideoTracks)
+	}
+}
+
 // fixedMediaSourcePayloadResolver returns the physical source duration for the
 // intro clips. The shared fixture resolver returns 2s for every asset; using it
 // here would make the plan shorter than the canonical audio.

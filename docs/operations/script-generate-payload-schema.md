@@ -1226,6 +1226,12 @@ accepts caller-selected stock folders/assets only, and `mixed` requires
 are preserved on the same scene, so one generation job can combine fixed
 intro clips with stock-backed body scenes.
 
+`items[].allow_original_source_clip_fallback` is an opt-in for clip-only final
+jobs that should use a resolved source clip when a localized clip render is
+missing. The Producer still resolves the asset and requires a positive
+certified duration; an unresolved or uncertified asset fails the final-job
+build. Omit the field to keep the default requirement for a localized render.
+
 Video rendering belongs under `items[].output.render`. A sibling
 `items[].render` field is rejected with an error pointing to that canonical
 path.

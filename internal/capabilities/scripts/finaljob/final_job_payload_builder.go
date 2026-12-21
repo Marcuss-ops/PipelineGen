@@ -600,6 +600,15 @@ func (b *finalJobSceneBuilder) appendClipScene(segment capabilityaudio.TimelineS
 	var durationMS int64
 	asset, durationMS, err := clipSceneRuntimeAsset(b.ctx, b.resolver, b.result, b.renderLanguage, b.renderLanguageErr, segment.ID)
 	if err != nil {
+		if b.req.AllowOriginalSourceClipFallback {
+			if sourceAsset, sourceDurationMS, ok, sourceErr := b.originalSourceClipVisual(localScene); sourceErr != nil {
+				return fmt.Errorf("final_job scene %q original source clip fallback: %w", segment.ID, sourceErr)
+			} else if ok {
+				asset, durationMS = sourceAsset, sourceDurationMS
+			}
+		}
+	}
+	if asset == nil {
 		// Text-only narration beats in a clip-only documentary have no source
 		// video of their own. Use the next protected clip's already-certified
 		// localized render as their visual bed, keeping the narration beat in
@@ -654,6 +663,43 @@ func (b *finalJobSceneBuilder) appendClipScene(segment capabilityaudio.TimelineS
 		b.scriptText.WriteByte('\n')
 	}
 	return nil
+}
+
+func (b *finalJobSceneBuilder) originalSourceClipVisual(scene contract.Scene) (map[string]any, int64, bool, error) {
+	var ids []string
+	if scene.Clip != nil && strings.TrimSpace(scene.Clip.ID) != "" {
+		ids = append(ids, strings.TrimSpace(scene.Clip.ID))
+	}
+	for _, clip := range scene.Clips {
+		if clip != nil && strings.TrimSpace(clip.ID) != "" {
+			ids = append(ids, strings.TrimSpace(clip.ID))
+		}
+	}
+	seen := make(map[string]struct{}, len(ids))
+	unique := ids[:0]
+	for _, id := range ids {
+		if _, ok := seen[id]; ok {
+			continue
+		}
+		seen[id] = struct{}{}
+		unique = append(unique, id)
+	}
+	ids = unique
+	if len(ids) == 0 {
+		return nil, 0, false, nil
+	}
+	if len(ids) != 1 {
+		return nil, 0, false, fmt.Errorf("expected one source clip for the scene, found %d", len(ids))
+	}
+	asset, err := resolveFinalJobAsset(b.ctx, b.resolver, ids[0])
+	if err != nil {
+		return nil, 0, false, err
+	}
+	durationMS := finalJobInt64(asset["duration_ms"])
+	if durationMS <= 0 {
+		return nil, 0, false, fmt.Errorf("source clip %q has no certified positive duration", ids[0])
+	}
+	return asset, durationMS, true, nil
 }
 
 // nextCertifiedClipVisual gives a text-only clip-mode scene a visual from the
