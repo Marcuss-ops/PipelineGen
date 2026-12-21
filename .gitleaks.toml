@@ -52,6 +52,8 @@ regexes = [
   "clips-keefed-20261220",  # ops/jobs/keefe_d_tupac_20261220/submit.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
   "ka-piertv-20261220",  # ops/jobs/king_azoulay_piertv_20261220/submit.py:9 — deterministic job idempotency key prefix in an ops job submit script, not a credential
   "clips-lildurk-20261220",  # ops/jobs/lil_durk_trapologist_20261220/submit.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
+  "clips-lilbaby-20261220",  # ops/jobs/lil_baby_news_20261220/{submit,submit_r2,resub}.py — deterministic job idempotency key prefix in ops job submit scripts, not a credential
+  "clips-lilbaby-20261220-r2",  # ops/jobs/lil_baby_news_20261220/{submit_r2,resub}.py — deterministic r2 retry idempotency key prefix, not a credential
   "a1b2c3d4e5f6789012345678901234567890123456789012345678901234abcd",  # internal/capabilities/assets/providers/stock/enrichment/outbox_emitter_test.go:120 — synthetic test idempotency keys (a1b2..../bbbb.... literals)
   "a1b2c3d4e5f6789012345678901234567890123456789012345678901234abcd",  # internal/capabilities/assets/providers/stock/enrichment/outbox_emitter_test.go:251 — synthetic test idempotency keys (a1b2..../bbbb.... literals)
   "bbbbccccddddeeeeffff0000111122223333444455556666777788889999aaaa",  # internal/capabilities/assets/providers/stock/enrichment/outbox_emitter_test.go:255 — synthetic test idempotency keys (a1b2..../bbbb.... literals)
