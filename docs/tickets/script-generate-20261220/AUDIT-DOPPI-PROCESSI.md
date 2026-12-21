@@ -36,3 +36,10 @@ Usare un episodio con due finestre della stessa clip, post-segmenti ed epilogo. 
 - [SG-32 · P0 · Avvio Chronon, retry e crash del daemon](32-gpu-readiness.md)
 - [SG-33 · P1 · Verificare il timeout Go/Rust sulle produzioni lunghe](33-budget-audio.md)
 - [SG-34 · P1 · Riconciliare i 186 ms senza nascondere errori audio/video](34-finestre-certificate.md)
+
+## Master 51 e Worker 57 · VeloxEditiingg 6e9f35a
+
+- [SG-35 · P0 · Recuperare v23 tra Producer 77, Master 51 e Worker 57](35-recupero-master-worker.md)
+- [SG-36 · P1 · Separare le sonde di ingresso dal conteggio finale](36-probe-worker.md)
+- [SG-37 · P1 · Trasportare frequenza e canali audio fino al 51](37-audio-worker-master.md)
+- [SG-38 · P1 · Riconciliare identità logiche e trasferimenti senza falsi duplicati](38-riferimenti-asset.md)
