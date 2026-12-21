@@ -355,6 +355,40 @@ def main(argv=None, default_job_dir=None) -> int:
                   file=sys.stderr)
             return 1
         done_initial = list(done_prev)
+        # Reconcilia il checkpoint con jobs.json: un name con job_id diverso in
+        # jobs.json è stato risottomesso (resubmit r2/r3...) -> l'entry del
+        # checkpoint è superseded: va rimossa da done/pending e il job re-pollato
+        # col nuovo id. Senza questo, un FAILED di un round vecchio avvelena
+        # l'exit code del round corrente (falsi FAILED) e il wait polla job morti.
+        try:
+            latest_map = {}
+            if jobs_json.exists():
+                _data = json.loads(jobs_json.read_text())
+                if isinstance(_data, dict):
+                    latest_map = {k: v for k, v in _data.items()
+                                  if isinstance(v, str) and v.strip()}
+        except (OSError, json.JSONDecodeError):
+            latest_map = {}
+        if latest_map:
+            def _drop_superseded(rows):
+                kept = []
+                for r in rows:
+                    cur = latest_map.get(r.get("name", ""))
+                    if cur and cur != r.get("job_id"):
+                        continue
+                    kept.append(r)
+                return kept
+            done_initial = _drop_superseded(done_initial)
+            pending = _drop_superseded(pending)
+            tracked = ({r.get("name") for r in done_initial}
+                       | {p["name"] for p in pending})
+            extra_specs = [{"name": name, "job_id": jid}
+                           for name, jid in sorted(latest_map.items())
+                           if name not in tracked]
+            if extra_specs:
+                flushed_print(f"resume: reconciliati {len(extra_specs)} job da "
+                              f"jobs.json (checkpoint superseded o nuovi)")
+                pending = pending + extra_specs
         if not pending:
             if prev_status == "FAILED":
                 failed = [d for d in done_initial if d.get("status") in FAILED_STATUSES]
