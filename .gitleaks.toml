@@ -39,6 +39,14 @@ paths = [
   # source: path-scoped so the generic-api-key rule stays active for every
   # source file.
   '''ops/jobs/albano_romina_power_20261204/story-job-full\.json''',
+  # V28 recovery diagnostics (2026-12-21): machine-written job/checkpoint and
+  # offline-plan snapshots whose flagged `idempotency_key`, `storage_key` and
+  # `render_key` values are deterministic SHA-256 identities, not credentials.
+  # Path-scoped so the generic-api-key rule stays active for every source file.
+  '''ops/jobs/batch_20261219/payloads-clean-20261221/v28-diagnostics-20261221/v28_checkpoint\.json''',
+  '''ops/jobs/batch_20261219/payloads-clean-20261221/v28-diagnostics-20261221/v28_offline_compiled_plan\.json''',
+  '''ops/jobs/batch_20261219/payloads-clean-20261221/v28-diagnostics-20261221/variant-revisions\.json''',
+  '''ops/jobs/batch_20261219/payloads-clean-20261221/v28-diagnostics-20261221/v28_full\.json''',
 ]
 regexes = [
   "1Qatr7H-NoKiolIFh6SIrhM19nlYWdOPj",  # cmd/admin/internal/cleanup/cleanup_delete_folders.go:76 — Google Drive folder IDs (resource identifiers in the cleanup allowlist), not credentials
