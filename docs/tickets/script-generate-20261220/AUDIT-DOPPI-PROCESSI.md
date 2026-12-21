@@ -43,3 +43,18 @@ Usare un episodio con due finestre della stessa clip, post-segmenti ed epilogo. 
 - [SG-36 · P1 · Separare le sonde di ingresso dal conteggio finale](36-probe-worker.md)
 - [SG-37 · P1 · Trasportare frequenza e canali audio fino al 51](37-audio-worker-master.md)
 - [SG-38 · P1 · Riconciliare identità logiche e trasferimenti senza falsi duplicati](38-riferimenti-asset.md)
+
+## Audit delle decisioni duplicate · 21 dicembre 2026
+
+PipelineGen fe8e7813 e VeloxEditiingg fa8c59e4. Analisi statica più prova SQLite SG-42. Le versioni installate e gli incidenti in produzione richiedono riscontro operativo. In Velox 395ca623 distingue le sonde, 5bc1d650 e fa8c59e4 completano il trasporto audio sui percorsi esaminati, 9636eb64 introduce la migrazione 195. Verificare SG-36–38 sul deploy prima di ripetere gli interventi.
+
+Ordine consigliato per rischio e dipendenze
+
+- [SG-42 · P0 · Proteggere la revisione corrente dagli eventi tardivi](42-catalogo-revisioni.md)
+- [SG-40 · P0 · Stessa posizione per sottotitoli, recupero e montaggio](40-identita-posizione.md)
+- [SG-41 · P1 · Un solo formato per i risultati di prewarm e prefetch](41-evidenza-prefetch.md)
+- [SG-44 · P1 · Una decisione dopo PREPARE per flusso diretto e split](44-replay-prepare.md)
+- [SG-39 · P1 · Una lingua esplicita per ogni output](39-lingua-output.md)
+- [SG-43 · P1 · Regole comuni per i trasferimenti condivisi](43-associazioni-trasferimenti.md)
+
+Il 77 decide il piano e l'identità delle posizioni. Il 57 misura i file locali. Il 51 decide quali prove sono correnti e quali job possono avanzare. Conservare separati preflight e verifica dei byte, cache e certificazione, completamento del render e conferma Drive. Per v23 restano prioritari SG-30 e SG-29. I nuovi rischi non dimostrano la causa di quel blocco.
