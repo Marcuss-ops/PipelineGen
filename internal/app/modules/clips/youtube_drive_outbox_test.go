@@ -219,3 +219,33 @@ func TestYouTubeClipDriveDelivery_RejectsIncompletePayload(t *testing.T) {
 		})
 	}
 }
+
+// TestYouTubeClipDriveDelivery_ReplaceOverwritesPreviousDriveFile pins RJ-02:
+// a replace re-cut carries the pre-replace Drive identity, and the publisher
+// overwrites THAT object in place instead of minting a second file under the
+// new topic slug. Later replaces keep the same identity via the clipID
+// idempotency key stamped at upload time.
+func TestYouTubeClipDriveDelivery_ReplaceOverwritesPreviousDriveFile(t *testing.T) {
+	req, _ := youtubeClipDeliveryFixture(t)
+	req.PreviousDriveFileID = "drive-file-before-replace"
+	payload, err := json.Marshal(req)
+	require.NoError(t, err)
+
+	h, pub, _ := newDeferredClipHandler(t)
+	require.NoError(t, h.Handle(context.Background(), deferredClaim(string(payload))))
+
+	reqs := pub.all()
+	require.Len(t, reqs, 2)
+	byFolder := make(map[string]delivery.PublishRequest, len(reqs))
+	for _, published := range reqs {
+		byFolder[published.DestinationFolderID] = published
+	}
+	video := byFolder[req.FolderID]
+	require.Equal(t, "drive-file-before-replace", video.TargetFileID)
+	require.Equal(t, delivery.ConflictOverwrite, video.ConflictPolicy)
+	require.Equal(t, req.ClipID, video.IdempotencyKey)
+
+	sidecar := byFolder[req.Subtitle.FolderID]
+	require.Empty(t, sidecar.TargetFileID, "sidecar identity is independent of the video object")
+	require.Equal(t, delivery.ConflictSkip, sidecar.ConflictPolicy)
+}

@@ -102,7 +102,7 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 	// extraction job never pays the create+upload+verify round-trips.
 	var driveDeliveryJSON string
 	if u.deferDriveDeliveryEnabled() {
-		intent, intentErr := u.buildClipDriveDeliveryIntent(cmd, out, bundle, txtPath, localPath, fileHash, clipID)
+		intent, intentErr := u.buildClipDriveDeliveryIntent(ctx, cmd, out, bundle, txtPath, localPath, fileHash, clipID)
 		if intentErr != nil {
 			return nil, u.fail(out, NewExtractionError(
 				FailureCodeDriveUploadFailed, false,

@@ -99,6 +99,7 @@ func (u *ProcessYouTubeSegmentUseCase) deferDriveDeliveryEnabled() bool {
 // no resolved folder): the historical path also skipped the upload then, and
 // the clip commits with no Drive identity.
 func (u *ProcessYouTubeSegmentUseCase) buildClipDriveDeliveryIntent(
+	ctx context.Context,
 	cmd youtubetypes.ProcessSegmentCommand,
 	out *youtubetypes.ProcessSegmentResult,
 	bundle *detail.ResolvedTextBundle,
@@ -127,6 +128,23 @@ func (u *ProcessYouTubeSegmentUseCase) buildClipDriveDeliveryIntent(
 		FolderID: cmd.DriveFolderID,
 		Group:    deriveNormalizedGroup(cmd),
 		Subject:  cmd.VideoID,
+	}
+	// RJ-02: a forced replace must overwrite the PREVIOUS Drive object, not
+	// create a second one under the new topic slug. This is an identity read
+	// ONLY — step2's cache bypass still guarantees a full re-cut. A cache
+	// failure cannot block the commit: the worst case is the legacy behaviour
+	// (new Drive file), never a failed segment.
+	if u.core.Cache != nil && cmd.Strategy == youtubetypes.StrategyReplace {
+		existing, exists, cacheErr := u.core.Cache.GetExisting(ctx, clipID)
+		switch {
+		case cacheErr != nil:
+			if u.core.Log != nil {
+				u.core.Log.Warn("replace: previous Drive identity lookup failed; delivery will create a new file",
+					zap.String("clip_id", clipID), zap.Error(cacheErr))
+			}
+		case exists && existing != nil:
+			req.PreviousDriveFileID = existing.DriveFileID
+		}
 	}
 	// The sidecar is the .txt transcript the commit also references. It is
 	// optional exactly like in the synchronous path: no bundle or no subtitle

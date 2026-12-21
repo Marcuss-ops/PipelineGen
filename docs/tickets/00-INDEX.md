@@ -1,6 +1,13 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-20
+**Aggiornato:** 2026-12-21
+
+## Rai / Garlasco — 2026-12-21
+
+[Rai/Garlasco batch](rai-garlasco-20261221/00-INDEX.md) — 6 video nuovi, 52 clip
+riconsegnati e verificati (`issues=0`, copyright 52/52 verified); 1 ticket aperto
+(su residui del replace). Vedi anche il
+[changelog del 21/12](../changelog/2026-12-21.md).
 
 ## Script Generate — 2026-12-20
 

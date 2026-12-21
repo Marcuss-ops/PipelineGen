@@ -413,3 +413,19 @@ def test_no_policy_skips_receipt_check(tmp_path):
     assert report["ok"]
     assert client.asset_calls == []
     assert report["copyright"] == [] if "copyright" in report else False
+
+
+def test_explicit_jobs_path_overrides_default(tmp_path):
+    """RJ-04: --jobs-json must swap the job map used by verify_batch."""
+    client = _setup_job(tmp_path, [
+        {"name": "g-VID12345678", "job_id": "j-v1", "vid": "VID12345678", "n": 4},
+    ])
+    alt = {"g-VID12345678": "j-v2"}
+    (tmp_path / "jobs-v2.json").write_text(json.dumps(alt))
+    client.jobs["j-v2"] = client.jobs.pop("j-v1")
+    report = verify_batch(
+        tmp_path, client, check_drive=True, drive_counter=lambda _fid: 4,
+        jobs_path=tmp_path / "jobs-v2.json",
+    )
+    assert report["ok"], report["issues"]
+    assert report["jobs"]["g-VID12345678"]["job_id"] == "j-v2"

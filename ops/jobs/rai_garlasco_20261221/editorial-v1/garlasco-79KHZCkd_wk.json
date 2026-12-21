@@ -1,0 +1,88 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=79KHZCkd_wk",
+ "title": "Garlasco, Cassese: \"Il pc di Stasi non è uscito dalla caserma\" - Ore 14 Sera 17/12/2026",
+ "channel": "Rai",
+ "celebrity": "Rai",
+ "editorial_topics": [
+  "Ore 14 Sera 17/12/2026"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-79KHZCkd_wk",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:16",
+   "end": "00:30",
+   "topic": "Poi aspetteremo gli accertamenti della Procura",
+   "vector_description": "Rai Ore 14 Sera video YouTube caserma computer accertamenti procura proprio irrazionale debba uscire degli poi aspetteremo vorrà chiamare chiarimenti delucidazioni andrò Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri",
+   "summary": "proprio irrazionale del perché il computer debba uscire dalla caserma per fare degli accertamenti. Poi aspetteremo gli accertamenti della Procura…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:32",
+   "end": "00:46",
+   "topic": "Quando lo e quando lo sentiremo il testimone oculare, vediamo i particolari che descrive",
+   "vector_description": "Rai Ore 14 Sera video YouTube quel avrei dovuto sapere sentiremo testimone oculare vediamo particolari descrive comandante quella stazione periodo compagnia sicuramente Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris",
+   "summary": "E quando lo e quando lo sentiremo il testimone oculare, vediamo i particolari che descrive. Lei era comandante di quella stazione in quel periodo, quindi…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:51",
+   "end": "01:05",
+   "topic": "È un fatto gravissimo",
+   "vector_description": "Rai Ore 14 Sera video YouTube credo farebbe gravissimo guardi testimone abbia dichiarazioni auguro già siano sottoposte vaglio procura comune così piccolo Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri",
+   "summary": "farebbe? È un fatto gravissimo…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:08",
+   "end": "01:21",
+   "topic": "Lei ha capito chi è?",
+   "vector_description": "Rai Ore 14 Sera video YouTube militare abita quel comune moglie poliziotta credo procura abbia già avuto modo accertare tutto capito idea Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri",
+   "summary": "questo militare che abita in quel comune con la moglie poliziotta e quindi credo che la Procura abbia già avuto modo di accertare il tutto. Lei ha capito chi è?…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:44",
+   "end": "00:53",
+   "topic": "Disposizione, l'avrei dovuto sapere",
+   "vector_description": "Rai Ore 14 Sera video YouTube disposizione avrei dovuto sapere quantomeno dovevano informare dovesse rivelarsi vero farebbe gravissimo guardi credo testimone abbia Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi hook Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni",
+   "summary": "disposizione, l'avrei dovuto sapere. Quantomeno la dovevano informare…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:29",
+   "end": "00:34",
+   "topic": "Dice che c'è un testimone che addirittura ha visto",
+   "vector_description": "Rai Ore 14 Sera video YouTube testimone caserma addirittura visto sentiremo oculare vediamo particolari Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi micro Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri omicidio delitto processo udienza difesa accusa",
+   "summary": "caserma. Però dice che c'è un testimone che addirittura ha visto. E quando lo e quando lo sentiremo il testimone oculare, vediamo i particolari",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:03",
+   "end": "01:10",
+   "topic": "Tempo di attività per capire chi era questo militare che abita in quel comune con la",
+   "vector_description": "Rai Ore 14 Sera video YouTube tempo attività capire militare abita quel comune moglie poliziotta credo procura abbia già avuto Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi micro Andrea Sempio Marco Poggi indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri omicidio",
+   "summary": "tempo di attività per capire chi era questo militare che abita in quel comune con la moglie poliziotta e quindi credo che la Procura abbia già avuto",
+   "speakers": []
+  }
+ ]
+}

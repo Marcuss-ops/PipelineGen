@@ -123,7 +123,7 @@ func TestDeferredDriveDelivery_IntentCarriesTranscriptSidecar(t *testing.T) {
 	}
 	bundle := &detail.ResolvedTextBundle{LanguageCode: "en", PlainText: "hello transcript"}
 
-	payload, err := uc.buildClipDriveDeliveryIntent(cmd, out, bundle, txtPath, clipPath, "hash-deferred", "yt_abc123_0_30_v1")
+	payload, err := uc.buildClipDriveDeliveryIntent(context.Background(), cmd, out, bundle, txtPath, clipPath, "hash-deferred", "yt_abc123_0_30_v1")
 	require.NoError(t, err)
 
 	var intent youtubetypes.ClipDriveDeliveryRequest
@@ -150,7 +150,7 @@ func TestDeferredDriveDelivery_RefusesChangedClipBytes(t *testing.T) {
 		Item: youtubetypes.ExtractItem{Filename: "yt_abc123_0_30_v1.mp4", SizeBytes: size + 1},
 	}
 
-	_, err := uc.buildClipDriveDeliveryIntent(cmd, out, nil, sidecarPath(clipPath), clipPath, "hash", "yt_abc123_0_30_v1")
+	_, err := uc.buildClipDriveDeliveryIntent(context.Background(), cmd, out, nil, sidecarPath(clipPath), clipPath, "hash", "yt_abc123_0_30_v1")
 	require.Error(t, err)
 	require.Contains(t, err.Error(), "clip size changed")
 }
@@ -169,7 +169,69 @@ func TestDeferredDriveDelivery_NoDestinationCommitsNothing(t *testing.T) {
 		Item: youtubetypes.ExtractItem{Filename: "yt_abc123_0_30_v1.mp4", SizeBytes: size},
 	}
 	payload, err := uc.buildClipDriveDeliveryIntent(
-		youtubetypes.ProcessSegmentCommand{VideoID: "abc123"}, out, nil, sidecarPath(clipPath), clipPath, "hash", "yt_abc123_0_30_v1")
+		context.Background(), youtubetypes.ProcessSegmentCommand{VideoID: "abc123"}, out, nil, sidecarPath(clipPath), clipPath, "hash", "yt_abc123_0_30_v1")
 	require.NoError(t, err)
 	require.Empty(t, payload)
+}
+
+// previousIdentityCache exposes only the identity read a replace needs. It
+// deliberately returns a cache-complete item: step2 must STILL re-cut, so
+// this value is used solely to pin the old Drive object for in-place overwrite.
+type previousIdentityCache struct {
+	driveFileID string
+	calls       int
+}
+
+func (c *previousIdentityCache) GetExisting(_ context.Context, _ string) (*youtubetypes.ExtractItem, bool, error) {
+	c.calls++
+	return &youtubetypes.ExtractItem{DriveFileID: c.driveFileID}, true, nil
+}
+
+func TestDeferredDriveDelivery_ReplaceIntentCarriesPreviousDriveIdentity(t *testing.T) {
+	clipPath, size := writeClipFixture(t, "yt_abc123_0_30_v1.mp4", []byte("replaced-bytes"))
+	uc := newTestProcessSegmentUseCase(zap.NewNop(), stubVideoPipeline{})
+	uc.media.DriveFolderMgr = &recordingDriveFolderMgr{}
+	uc.media.DeferDriveDelivery = true
+	cache := &previousIdentityCache{driveFileID: "drive-old-123"}
+	uc.core.Cache = cache
+
+	cmd := youtubetypes.ProcessSegmentCommand{
+		VideoID:       "abc123",
+		DriveFolderID: "child-folder-id",
+		Segment:       youtubetypes.Segment{Name: "clip 01", Start: "0", End: "30"},
+		Strategy:      youtubetypes.StrategyReplace,
+	}
+	out := &youtubetypes.ProcessSegmentResult{
+		Item: youtubetypes.ExtractItem{Filename: "yt_abc123_0_30_v1.mp4", SizeBytes: size},
+	}
+	payload, err := uc.buildClipDriveDeliveryIntent(
+		context.Background(), cmd, out, nil, sidecarPath(clipPath), clipPath, "new-hash", "yt_abc123_0_30_v1")
+	require.NoError(t, err)
+	require.Equal(t, 1, cache.calls, "replace performs an identity read, not a cache reuse")
+
+	var intent youtubetypes.ClipDriveDeliveryRequest
+	require.NoError(t, json.Unmarshal([]byte(payload), &intent))
+	require.Equal(t, "drive-old-123", intent.PreviousDriveFileID)
+	require.Empty(t, out.Item.DriveFileID, "the identity read must not short-circuit the re-cut")
+}
+
+func TestDeferredDriveDelivery_NonReplaceIntentHasNoPreviousDriveIdentity(t *testing.T) {
+	clipPath, size := writeClipFixture(t, "yt_abc123_0_30_v1.mp4", []byte("first-bytes"))
+	uc := newTestProcessSegmentUseCase(zap.NewNop(), stubVideoPipeline{})
+	uc.media.DriveFolderMgr = &recordingDriveFolderMgr{}
+	uc.media.DeferDriveDelivery = true
+	cache := &previousIdentityCache{driveFileID: "drive-old-123"}
+	uc.core.Cache = cache
+
+	cmd := youtubetypes.ProcessSegmentCommand{VideoID: "abc123", DriveFolderID: "child-folder-id"}
+	out := &youtubetypes.ProcessSegmentResult{
+		Item: youtubetypes.ExtractItem{Filename: "yt_abc123_0_30_v1.mp4", SizeBytes: size},
+	}
+	payload, err := uc.buildClipDriveDeliveryIntent(
+		context.Background(), cmd, out, nil, sidecarPath(clipPath), clipPath, "hash", "yt_abc123_0_30_v1")
+	require.NoError(t, err)
+	require.Zero(t, cache.calls, "non-replace must keep step2's cache bypass invariant")
+	var intent youtubetypes.ClipDriveDeliveryRequest
+	require.NoError(t, json.Unmarshal([]byte(payload), &intent))
+	require.Empty(t, intent.PreviousDriveFileID)
 }

@@ -102,7 +102,7 @@ func (h *youtubeClipDriveDeliveryHandler) Handle(ctx context.Context, claim *pgm
 		}()
 	}
 
-	result, err := h.publisher.Publish(ctx, delivery.PublishRequest{
+	publishReq := delivery.PublishRequest{
 		Destination:         delivery.DestinationYouTubeClip,
 		DestinationFolderID: req.FolderID,
 		LocalPath:           req.Source.LocalPath,
@@ -113,10 +113,20 @@ func (h *youtubeClipDriveDeliveryHandler) Handle(ctx context.Context, claim *pgm
 		SizeBytes:           req.Bytes.SizeBytes,
 		ContentHash:         req.Bytes.SHA256,
 		// ConflictSkip is the SAME policy the synchronous Step 8 used through
-		// YouTubePublisherDriveAdapter: identical content is deduped, different
-		// content for the same clip identity replaces the archived object.
+		// YouTubePublisherDriveAdapter: identical content is deduped.
 		ConflictPolicy: delivery.ConflictSkip,
-	})
+	}
+	// RJ-02: StrategyReplace commits new bytes under the SAME clipID. Without
+	// an explicit target, a changed topic slug produces a second Drive file and
+	// leaves the superseded one in the delivery folder. The intent carries the
+	// pre-replace Drive identity, so overwrite that exact object in place and
+	// stamp the clipID as its idempotency key for all subsequent replaces.
+	if target := strings.TrimSpace(req.PreviousDriveFileID); target != "" {
+		publishReq.TargetFileID = target
+		publishReq.ConflictPolicy = delivery.ConflictOverwrite
+		publishReq.IdempotencyKey = req.ClipID
+	}
+	result, err := h.publisher.Publish(ctx, publishReq)
 	sidecar.Wait()
 	if err != nil {
 		return fmt.Errorf("%w: publish clip %s: %v", errClipDriveDelivery, req.ClipID, err)

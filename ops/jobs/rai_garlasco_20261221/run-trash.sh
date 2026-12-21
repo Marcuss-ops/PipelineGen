@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd /home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored
+go run ./ops/jobs/rai_garlasco_20261221/trash_drive_files.go 1e1RydM4_birogBdP9bXwPC0F60ZdWgD3 yt_79KHZCkd_wk_16_30_v1 yt_79KHZCkd_wk_29_34_v1 yt_79KHZCkd_wk_32_46_v1 yt_79KHZCkd_wk_44_53_v1 yt_79KHZCkd_wk_51_65_v1 yt_79KHZCkd_wk_63_70_v1 yt_79KHZCkd_wk_68_81_v1
+go run ./ops/jobs/rai_garlasco_20261221/trash_drive_files.go 1wbqwVy9OEHFiROUYS2FmYrLZJJQBy6HU yt_SySsrVAyYR8_60_71_v1 yt_SySsrVAyYR8_148_155_v1
+go run ./ops/jobs/rai_garlasco_20261221/trash_drive_files.go 1cB9eihg3X8jQzX_STfmnpY-poT17g6l9 yt_Tc876B0H8O8_20_26_v1 yt_Tc876B0H8O8_76_84_v1 yt_Tc876B0H8O8_199_209_v1 yt_Tc876B0H8O8_536_550_v1
+go run ./ops/jobs/rai_garlasco_20261221/trash_drive_files.go 18JcLqwMkef4wmQzc85LjHUsenseb5QQI yt_ayV2PB8R6BA_5_11_v1 yt_ayV2PB8R6BA_11_25_v1 yt_ayV2PB8R6BA_30_43_v1 yt_ayV2PB8R6BA_41_47_v1 yt_ayV2PB8R6BA_46_60_v1 yt_ayV2PB8R6BA_62_70_v1
+go run ./ops/jobs/rai_garlasco_20261221/trash_drive_files.go 1o5zIsvAf8MUA5GfZMH4lJO6Acxx4lrf5 yt_fUKfkuEEjCA_4_18_v1 yt_fUKfkuEEjCA_26_32_v1
+go run ./ops/jobs/rai_garlasco_20261221/trash_drive_files.go 16KDTvbsr-P5_edkK97dwH7w9fL8To6Ru yt_vSo36Nvdu2k_101_108_v1 yt_vSo36Nvdu2k_265_279_v1 yt_vSo36Nvdu2k_333_340_v1

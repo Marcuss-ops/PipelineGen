@@ -1,0 +1,89 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=ayV2PB8R6BA",
+ "title": "Garlasco, Francesco De Stefano: \"Sono a posto con la mia coscienza\" - Ore 14 Sera 17/12/2026",
+ "channel": "Rai",
+ "celebrity": "Rai",
+ "editorial_topics": [
+  "Ore 14 Sera 17/12/2026"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Francesco De Stefano",
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-ayV2PB8R6BA",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:11",
+   "end": "00:25",
+   "topic": "Sentite cosa ha detto",
+   "vector_description": "Rai Ore 14 Sera video YouTube professor francesco stefano genetista anni mise firma perizie controverse processo stasi nostro fulvio benelli composto numero francesco de stefano Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni",
+   "summary": "professor Francesco De Stefano, il genetista che 12 anni fa mise la sua firma su una delle perizie più controverse del processo Stasi. Il nostro Fulvio Benelli ha composto il suo numero e dall'altra parte del telefono il professore ha risposto…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:30",
+   "end": "00:43",
+   "topic": "La chiamavo Eh, non ho intenzione di rilasciare dichiarazioni",
+   "vector_description": "Rai Ore 14 Sera video YouTube nulla due chiamavo commento dichiarazione intenzione rilasciare dichiarazioni solo notizie uscite nessun nessuna vuole dire sull Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris",
+   "summary": "Due. Due…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:46",
+   "end": "01:00",
+   "topic": "Naturalmente che ci sia una decisione del GUP",
+   "vector_description": "Rai Ore 14 Sera video YouTube tranquillo naturalmente decisione gup chiesto proposta dico altro sente aver agito bene posto coscienza fossi sarei Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris",
+   "summary": "naturalmente che ci sia una decisione del GUP. Ha chiesto che ci sia una proposta…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:02",
+   "end": "01:14",
+   "topic": "Perché io una cosa le volevo chiedere",
+   "vector_description": "Rai Ore 14 Sera video YouTube bene volevo chiedere scusi abbia pazienza sto lavorando dichiarazioni comunque tranquillo certo grazie arrivederci Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri omicidio",
+   "summary": "Perché io una cosa le volevo chiedere. Mi scusi, abbia pazienza, sto lavorando…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:41",
+   "end": "00:47",
+   "topic": "Non vuole dire nulla sul sull'accusa sul falso?",
+   "vector_description": "Rai Ore 14 Sera video YouTube nulla dichiarazione vuole dire sull accusa falso aspetto naturalmente decisione Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi hook Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri omicidio delitto processo udienza",
+   "summary": "dichiarazione. Non vuole dire nulla sul sull'accusa sul falso?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:11",
+   "topic": "Potrebbe dare una risposta a molte delle domande che ci stiamo facendo ed è il",
+   "vector_description": "Rai Ore 14 Sera video YouTube potrebbe dare risposta molte domande stiamo facendo professor francesco stefano francesco de stefano Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi micro Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri omicidio delitto processo",
+   "summary": "potrebbe dare una risposta a molte delle domande che ci stiamo facendo ed è il professor Francesco De Stefano, il",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:02",
+   "end": "00:07",
+   "topic": "C'è un uomo, chiedo scusa avvocato, arrivo subito, che in queste ore potrebbe dare una",
+   "vector_description": "Rai Ore 14 Sera video YouTube uomo chiedo scusa avvocato arrivo subito queste ore potrebbe dare risposta molte Ore 14 Sera 17/12/2026 Garlasco Chiara Poggi Alberto Stasi micro Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri omicidio delitto",
+   "summary": "C'è un uomo, chiedo scusa avvocato, arrivo subito, che in queste ore potrebbe dare una risposta a molte delle",
+   "speakers": []
+  }
+ ]
+}

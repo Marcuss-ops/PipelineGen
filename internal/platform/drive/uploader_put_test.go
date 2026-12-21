@@ -24,6 +24,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -420,4 +421,40 @@ func TestPutFile_PostUploadGate_VerifiesIDNameAndParent(t *testing.T) {
 			assert.Equal(t, 1, server.getCalls, "the live Drive metadata gate must run exactly once")
 		})
 	}
+}
+
+// TestPutFile_TargetIDAllowsRenameOnlyForOverwrite pins the RJ-02 exception:
+// an explicit target file may carry an old topic-slug filename when the policy
+// is ConflictOverwrite (the overwrite branch renames the object in place).
+// Immutable policies keep the historical name-coherence fail-closed gate.
+func TestPutFile_TargetIDAllowsRenameOnlyForOverwrite(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !strings.Contains(r.URL.Path, "/drive/v3/files") {
+			http.NotFound(w, r)
+			return
+		}
+		if r.Method == http.MethodGet {
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"id":"file-old","name":"old-slug.mp4","parents":["folder"],"webViewLink":"https://drive.google.com/file/d/file-old/view","trashed":false}`))
+			return
+		}
+		http.Error(w, "update not stubbed", http.StatusMethodNotAllowed)
+	}))
+	defer server.Close()
+	u := &Uploader{Service: postUploadDriveService(t, server.URL), Log: zap.NewNop()}
+	local := filepath.Join(t.TempDir(), "clip.mp4")
+	require.NoError(t, os.WriteFile(local, []byte("replacement-bytes"), 0o644))
+
+	base := PutFileRequest{
+		LocalPath: local, FolderID: "folder", Filename: "new-slug.mp4",
+		TargetFileID: "file-old", ConflictPolicy: delivery.ConflictSkip,
+	}
+	_, err := u.PutFile(context.Background(), base)
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "does not match requested filename")
+
+	base.ConflictPolicy = delivery.ConflictOverwrite
+	_, err = u.PutFile(context.Background(), base)
+	require.Error(t, err, "PATCH is not stubbed; the test only checks the name gate")
+	require.NotContains(t, err.Error(), "does not match requested filename")
 }

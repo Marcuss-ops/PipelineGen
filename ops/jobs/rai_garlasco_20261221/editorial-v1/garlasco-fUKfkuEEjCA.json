@@ -1,0 +1,88 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=fUKfkuEEjCA",
+ "title": "Intervista all'avvocato Giada Bocellari - Patù, la passione delle idee 16/12/2026",
+ "channel": "Rai",
+ "celebrity": "Rai",
+ "editorial_topics": [
+  "Patù, la passione delle idee 16/12/2026"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Alberto Stasi",
+  "Chiara Poggi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-fUKfkuEEjCA",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "La revisione è un atto molto corposo",
+   "vector_description": "Rai Patù, la passione delle idee video YouTube revisione atto molto corposo abbiamo identificato alcuni temi prova serie diciamo prove nostro giudizio nuove professoressa Patù, la passione delle idee 16/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris",
+   "summary": "La revisione è un atto molto corposo. Noi abbiamo identificato per alcuni temi di prova una serie diciamo, di prove che a nostro giudizio sono nuove…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:45",
+   "end": "00:59",
+   "topic": "Bastava l'elemento del eh questo nuovo elemento sull'orario della morte?",
+   "vector_description": "Rai Patù, la passione delle idee video YouTube elemento colpita ultima volta voler stare stretti sempre sfavore diciamo alberto stasi decorso tempo incompatibile unica alberto stasi Patù, la passione delle idee 16/12/2026 Garlasco Chiara Poggi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris",
+   "summary": "colpita l'ultima volta, anche a voler stare stretti, quindi sempre a sfavore diciamo, di Alberto Stasi, è decorso un tempo incompatibile con la sua unica finestra temporale dei 23 minuti. Bastava l'elemento del eh questo nuovo elemento sull'orario della morte?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:08",
+   "end": "01:22",
+   "topic": "Basterebbe anche il DNA sulle unghie della vittima, anche l'impronta 33",
+   "vector_description": "Rai Patù, la passione delle idee video YouTube impronta basterebbe dna unghie vittima misura cui prescindere attribuibile meno sicuro alberto stasi secondo alcune consulenze alberto stasi Patù, la passione delle idee 16/12/2026 Garlasco Chiara Poggi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia verbale pm giudice testimoni Ris carabinieri",
+   "summary": "basterebbe anche il DNA sulle unghie della vittima, anche l'impronta 33…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:24",
+   "end": "01:38",
+   "topic": "Pavia, eh quella è l'impronta dell'assassino",
+   "vector_description": "Rai Patù, la passione delle idee video YouTube impronta dell assassino pavia quella presenza meno sangue quell sicuramente fresca bagnata avuto reazione aminoacidica particolarmente Patù, la passione delle idee 16/12/2026 Garlasco Chiara Poggi Alberto Stasi Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris",
+   "summary": "Pavia, eh quella è l'impronta dell'assassino. dell'assassino…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:59",
+   "end": "01:09",
+   "topic": "Elemento sull'orario della morte?",
+   "vector_description": "Rai Patù, la passione delle idee video YouTube basterebbe elemento sull orario morte eventuale revisione assolutamente analisi contenuto gastrico dna unghie Patù, la passione delle idee 16/12/2026 Garlasco Chiara Poggi Alberto Stasi hook Andrea Sempio Marco Poggi procura indagine intercettazioni perizia verbale pm giudice testimoni Ris carabinieri omicidio delitto",
+   "summary": "elemento sull'orario della morte? Per un'eventuale revisione?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:26",
+   "end": "00:32",
+   "topic": "Perché è importante?",
+   "vector_description": "Rai Patù, la passione delle idee video YouTube importante siccome sappiamo ultimo colpo chiara cagionato morte immediata tutti Patù, la passione delle idee 16/12/2026 Garlasco Chiara Poggi Alberto Stasi micro Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri omicidio delitto processo udienza",
+   "summary": "perché è importante? È importante perché, siccome sappiamo che l'ultimo colpo per Chiara ha cagionato una morte immediata– e su questo sono tutti",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:22",
+   "end": "01:26",
+   "topic": "Pavia, eh quella è l'impronta dell'assassino (2)",
+   "vector_description": "Rai Patù, la passione delle idee video YouTube dell assassino pavia quella impronta presenza meno sangue Patù, la passione delle idee 16/12/2026 Garlasco Chiara Poggi Alberto Stasi micro Andrea Sempio Marco Poggi procura indagine intercettazioni perizia DNA verbale pm giudice testimoni Ris carabinieri omicidio delitto processo udienza difesa accusa",
+   "summary": "Pavia, eh quella è l'impronta dell'assassino. dell'assassino. Al di là della presenza o meno di sangue",
+   "speakers": []
+  }
+ ]
+}

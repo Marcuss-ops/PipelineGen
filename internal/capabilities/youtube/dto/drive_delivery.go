@@ -54,6 +54,12 @@ type ClipDriveDeliveryRequest struct {
 	FolderID      string                  `json:"folder_id"`
 	Group         string                  `json:"group"`
 	Subject       string                  `json:"subject"`
+	// PreviousDriveFileID is the Drive object that represented this clip before
+	// a StrategyReplace re-extract. When present, the deferred publisher
+	// overwrites THAT object in place (asset-ID identity) instead of creating a
+	// new file under a new slug, which used to leave the superseded file in the
+	// delivery folder (ticket rai-garlasco-20261221/RJ-02).
+	PreviousDriveFileID string `json:"previous_drive_file_id,omitempty"`
 	// Subtitle is the optional transcript sidecar (.txt) that belongs to the
 	// same clip. Absent when no transcript was acquired or no subtitle
 	// destination is configured.

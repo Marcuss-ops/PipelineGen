@@ -310,9 +310,16 @@ def _check_copyright_receipt(metadata: dict, policy: dict, content_hash: str) ->
 def verify_batch(job_dir: pathlib.Path, client, *, sources: dict | None = None,
                  check_drive: bool = False, drive_counter=drive_ls_count,
                  inventory_scope: str = "full_folder",
-                 allow_missing_copyright_receipt: bool = False) -> dict:
+                 allow_missing_copyright_receipt: bool = False,
+                 jobs_path: pathlib.Path | None = None) -> dict:
+    """Verify a batch. `jobs_path` may point at an alternate jobs map.
+
+    RJ-04: the CLI has always accepted --jobs-json but main() never forwarded
+    it; verification of a second delivery wave silently used the first wave's
+    job ids and produced false `missing`/`unexpected` segment issues.
+    """
     job_dir = pathlib.Path(job_dir)
-    jobs = _load_json(job_dir / "jobs.json")
+    jobs = _load_json(pathlib.Path(jobs_path) if jobs_path else job_dir / "jobs.json")
     payload_dir = job_dir / "payloads"
     source_folders = _sources_folder_map(sources)
 
@@ -740,9 +747,11 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     job_dir = pathlib.Path(args.job_dir).resolve()
-    if args.jobs_json:
-        # jobs.json lives in job_dir; we keep job_dir as base for payloads
-        pass
+    # Relative --jobs-json paths resolve inside job_dir; payloads/transcripts
+    # still come from job_dir (the alternate file only swaps the job map).
+    jobs_path = pathlib.Path(args.jobs_json) if args.jobs_json else None
+    if jobs_path is not None and not jobs_path.is_absolute():
+        jobs_path = (job_dir / jobs_path).resolve()
     sources_path = pathlib.Path(args.sources) if args.sources else job_dir / "sources.json"
     sources = _load_json(sources_path) if sources_path.exists() else None
     token = args.token
@@ -754,7 +763,8 @@ def main(argv=None) -> int:
         report = verify_batch(job_dir, client, sources=sources,
                               check_drive=args.drive,
                               inventory_scope=args.inventory_scope,
-                              allow_missing_copyright_receipt=args.allow_missing_copyright_receipt)
+                              allow_missing_copyright_receipt=args.allow_missing_copyright_receipt,
+                              jobs_path=jobs_path)
     except APIError as exc:
         print(f"API ERROR: {exc}", file=sys.stderr)
         return 2

@@ -155,7 +155,14 @@ func (u *Uploader) PutFile(ctx context.Context, req PutFileRequest) (*PutFileRes
 			if file == nil || file.Id != targetID || file.Trashed {
 				return nil, fmt.Errorf("putFile: target Drive file %s is missing or trashed", targetID)
 			}
-			if file.Name != req.Filename {
+			// An explicit target must still have the requested name for
+			// immutable policies (skip/rename). ConflictOverwrite is the
+			// deliberate exception: the caller is replacing the bytes of a
+			// known asset whose canonical filename may have changed (e.g. a
+			// re-cut with a new topic slug, RJ-02). The overwrite branch in
+			// doPutFile sets Name=req.Filename on the SAME Drive object, so a
+			// mismatch must be allowed there or a replace can never converge.
+			if file.Name != req.Filename && req.ConflictPolicy != delivery.ConflictOverwrite {
 				return nil, fmt.Errorf("putFile: target Drive file %s name %q does not match requested filename %q", targetID, file.Name, req.Filename)
 			}
 			parentMatches := false

@@ -1,0 +1,56 @@
+{
+ "garlasco": {
+  "celebrity": "Garlasco",
+  "channel": "Rai",
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "path": "Clips/Saggezza/Garlasco",
+  "urls": [
+   "https://www.youtube.com/watch?v=vSo36Nvdu2k",
+   "https://www.youtube.com/watch?v=Tc876B0H8O8",
+   "https://www.youtube.com/watch?v=SySsrVAyYR8",
+   "https://www.youtube.com/watch?v=ayV2PB8R6BA",
+   "https://www.youtube.com/watch?v=79KHZCkd_wk",
+   "https://www.youtube.com/watch?v=fUKfkuEEjCA"
+  ],
+  "titles": [
+   "Garlasco, intercettati gli ex legali di Sempio  - Storie italiane 21/12/2026",
+   "Garlasco, sono tanti i dubbi sulle prime indagini  - Storie italiane 22/12/2026",
+   "Garlasco, Garofano ai pm: \"Non sapevo dei test, altrimenti sarei intervenuto\" - Ore 14 Sera 17/12/26",
+   "Garlasco, Francesco De Stefano: \"Sono a posto con la mia coscienza\" - Ore 14 Sera 17/12/2026",
+   "Garlasco, Cassese: \"Il pc di Stasi non è uscito dalla caserma\" - Ore 14 Sera 17/12/2026",
+   "Intervista all'avvocato Giada Bocellari - Patù, la passione delle idee 16/12/2026"
+  ],
+  "durations": [
+   533,
+   631,
+   207,
+   75,
+   86,
+   105
+  ],
+  "upload_dates": [
+   "20261221",
+   "20261221",
+   "20261220",
+   "20261220",
+   "20261220",
+   "20261218"
+  ],
+  "channels": [
+   "Rai",
+   "Rai",
+   "Rai",
+   "Rai",
+   "Rai",
+   "Rai"
+  ],
+  "requested_for": [
+   "Rai / Storie italiane 21/12/2026",
+   "Rai / Storie italiane 22/12/2026",
+   "Rai / Ore 14 Sera 17/12/26",
+   "Rai / Ore 14 Sera 17/12/2026",
+   "Rai / Ore 14 Sera 17/12/2026",
+   "Rai / Patù, la passione delle idee 16/12/2026"
+  ]
+ }
+}
