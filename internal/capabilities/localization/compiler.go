@@ -190,7 +190,8 @@ func (c *LocalizedClipCompiler) Compile(ctx context.Context, localized Localized
 // outputPath derives the deterministic output path from the plan identity and
 // target language, under the configured work dir.
 func (c *LocalizedClipCompiler) outputPath(localized LocalizedClipPlan) string {
-	name := localized.ClipID + "." + localized.TargetLanguage + ".mp4"
+	variant := digest.SHA256String(localizedRevision(localized))[:16]
+	name := localized.ClipID + "." + localized.TargetLanguage + "." + variant + ".mp4"
 	if c != nil && strings.TrimSpace(c.config.WorkDir) != "" {
 		return filepath.Join(c.config.WorkDir, name)
 	}

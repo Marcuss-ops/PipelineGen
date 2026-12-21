@@ -33,6 +33,15 @@ func TestFingerprintAndRevisionIncludeSourceWindow(t *testing.T) {
 	if revA == revB {
 		t.Fatalf("different source windows share revision %q", revA)
 	}
+	compiler, err := NewLocalizedClipCompiler(staticSourceResolver{}, CompilerConfig{WorkDir: "/renders"})
+	if err != nil {
+		t.Fatalf("compiler: %v", err)
+	}
+	pathA := compiler.outputPath(base)
+	pathB := compiler.outputPath(later)
+	if pathA == pathB {
+		t.Fatalf("different source windows share output path %q", pathA)
+	}
 }
 
 func TestCompilerTimelineStartsAtSourceWindow(t *testing.T) {

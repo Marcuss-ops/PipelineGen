@@ -74,7 +74,7 @@ func TestCompiler_ProducesSealedRenderPlan(t *testing.T) {
 	if out.JobID != plan.JobID {
 		t.Errorf("JobID: got %q, want %q", out.JobID, plan.JobID)
 	}
-	if out.OutputPath != "/tmp/renders/clip-1.es.mp4" {
+	if !strings.HasPrefix(out.OutputPath, "/tmp/renders/clip-1.es.") || !strings.HasSuffix(out.OutputPath, ".mp4") {
 		t.Errorf("OutputPath: got %q", out.OutputPath)
 	}
 
