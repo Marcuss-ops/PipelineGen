@@ -6,7 +6,9 @@
 
 [Rai/Garlasco batch](rai-garlasco-20261221/00-INDEX.md) — 6 video nuovi, 52 clip
 riconsegnati e verificati (`issues=0`, copyright 52/52 verified); ticket 5/5 chiusi, replace con canary live. Vedi anche il
-[changelog del 21/12](../changelog/2026-12-21.md).
+[changelog del 21/12](../changelog/2026-12-21.md), il [ticket staging/mirror](youtube-section-staging-20261221.md)
+(mirror attivo, matrice knob 9/9) e il [benchmark NVENC](perf_recent_jobs_20261205/05-youtube-ingest-latency.md)
+(decisione: mantenere `p6`).
 
 ## Script Generate — 2026-12-20
 

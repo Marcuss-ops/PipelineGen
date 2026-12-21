@@ -164,6 +164,41 @@ Correzioni e migliorie successive
   un fallback per-segmento che il fan-out sopprime; il commento sul gap non
   giustifica più il default 15s con i vecchi costi di estrazione.
 
+## Mirror attivo — verifica live 21/12 17:14–17:20Z (release `77ce4e4e0`)
+
+Dopo `install -d -o pierone -g pierone /var/cache/pipelinegen/ytdlp-mirror` il
+mirror è passato da OFF (directory non creabile) a ON. Il fix `77ce4e4e0` calcola
+la coverage sull'unione dei blocchi della richiesta, non sul singolo blocco.
+
+| Canary | Job | Blocchi | Esito staging | Download duplicati |
+|---|---|---:|---|---:|
+| cold denso (3 finestre da 40 s, video 207 s) | `job_1797873272255043196_cc930624` | 3 | fetch full-source in ~2 s, 47.636.980 B, `whole_source=true` | 0 (1 solo `.mp4` in cache) |
+| cold retry / warm (17:16Z) | retry dello stesso payload | 3 | da mirror, `whole_source=true` | 0 |
+| warm finestra 10–24 s | `job_1797873428618306732_d55db0ce` | 1 | da mirror, `whole_source=true`, clip `yt_SySsrVAyYR8_10_24_v1_mirror-warm-canary.mp4` prodotto | 0 |
+
+Il job cold è terminato `FAILED` per `video_processing_failed` su un taglio
+segmento (finestra 56–96 s), non per il mirror; il job warm è rimasto in
+`RETRY_WAIT` (`delivery_pending/index_pending`) ed è stato cancellato dopo la
+misura. La misura certificata riguarda la fase di staging: un solo file
+full-source da 46 MB (`9f0264dd38220c8bff37d45cc741c86d.mp4`) ha servito tutte
+le richieste, con `whole_source=true` e 0 riestrazioni della sorgente.
+
+## Matrice knob — verifica 21/12 17:35Z
+
+I due knob `PIPELINEGEN_YOUTUBE_SECTION_BLOCK_GAP_SECONDS` (15/30/60) e
+`PIPELINEGEN_YOUTUBE_SECTION_STAGE_CONCURRENCY` (4/2/1) sono stati esercitati
+in tutte le 9 combinazioni su un harness compilato dal package reale
+(`go test -c ./internal/capabilities/youtube/usecase`), senza toccare il
+servizio in produzione. Con tre finestre 0–40 / 60–100 / 150–190 s il planner
+produce rispettivamente 3 / 2 / 1 blocchi per gap 15 / 30 / 60 s; la
+concorrenza risultante è 4 / 2 / 1 come da env. Tutti i 9 casi PASS.
+
+Il canary live col default (15 s / 4) è quello del mirror qui sopra. Le altre
+8 permutazioni richiedono un restart del servizio con env diverse: non sono
+state eseguite perché la coda aveva 5–6 job `RUNNING` di altri workstream e
+un drain sicuro non era disponibile. La configurazione di produzione resta
+quindi sui default 15 s / 4 (nessun ENV impostato).
+
 ## Deploy / rollback
 
 - Richiede ricompilazione di `bin/pipelinegen` e riavvio in drain (non

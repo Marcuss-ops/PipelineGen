@@ -596,3 +596,14 @@ fallback per-section. **Leva scartata**: la stima −20% non è confermata.
 
 Restano fuori da questa tornata: la lane NVENC end-to-end (Master 51), l'A/B
 2 job e la pulizia della cartella test.
+
+### Aggiornamento 21/12 — map encode p1/p3/p6
+
+Benchmark con gli stessi flag della map profile (`h264_nvenc -gpu 0 -tune hq
+-rc vbr -cq 15 -b:v 0`, GOP fisso 48) su 14 s reali estratti dal mirror
+`SySsrVAyYR8` (1280×720@25), 3 run per preset con job concorrenti: p1 3,09 s,
+p3 3,34 s, p6 3,55 s di mediana; qualità vs sorgente p6 SSIM 0,995881 /
+50,79 dB, p3 0,995681 / 50,59 dB, p1 0,995394 / 50,35 dB; dimensione 18,9 /
+19,1 / 19,8 MB. L'`avcC` del campione è identico per i tre preset.
+**Decisione:** non cambiare preset: il −6/−13% di wall non compensa la perdita
+qualitativa e il rischio di ricertificazione. `native_avcc_sha256` resta intatto.
