@@ -27,3 +27,12 @@ Usare un episodio con due finestre della stessa clip, post-segmenti ed epilogo. 
 - [SG-26 · P0 · Verificare la copertura dell’epilogo per lingua](26-epilogo-lingua.md)
 - [SG-27 · P1 · Limiti di script.generate e configurazione effettiva](27-limiti-generatore.md)
 - [SG-28 · P0 · Contare una volta il fallimento di un tentativo con più render](28-contatore-run.md)
+
+## Recupero v20–v23 · verificare prima SG-30 e SG-29
+
+- [SG-29 · P0 · Ricostruire il visual di epilogo-finale](29-epilogo-v23.md)
+- [SG-30 · P0 · Riconciliare PREPARE prima di riprendere v23](30-prepare-v23.md)
+- [SG-31 · P0 · Impedire pubblicazione degli intermedi](31-drive-intermedi.md)
+- [SG-32 · P0 · Avvio Chronon, retry e crash del daemon](32-gpu-readiness.md)
+- [SG-33 · P1 · Verificare il timeout Go/Rust sulle produzioni lunghe](33-budget-audio.md)
+- [SG-34 · P1 · Riconciliare i 186 ms senza nascondere errori audio/video](34-finestre-certificate.md)
