@@ -9,6 +9,7 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -284,6 +285,15 @@ func ApplySegmentClipBindings(req contract.GenerateRequest, scenes []contract.Sc
 		if !ok || len(segment.ClipIDs) == 0 {
 			continue
 		}
+		// A post-segment visual plan already owns this scene's original clips
+		// and their playback windows. Do not also bind the same IDs as narrated
+		// visual sources here: those lightweight references carry no physical
+		// duration, so the post-TTS coverage guard cannot certify them. The
+		// visual-slot resolver projects the planned clips onto the scene later,
+		// while final-job audio consumes the same plan and preserves clip audio.
+		if hasPostSegmentVisualPlan(req.MediaPlan.PostSegments, segment.ID) {
+			continue
+		}
 		clips := make([]*contract.ClipReference, 0, len(segment.ClipIDs))
 		for _, id := range segment.ClipIDs {
 			if id = strings.TrimSpace(id); id != "" {
@@ -333,6 +343,19 @@ func ApplySegmentClipBindings(req contract.GenerateRequest, scenes []contract.Sc
 		scene.Clip = clips[0]
 		scene.Clips = clips
 	}
+}
+
+func hasPostSegmentVisualPlan(plans []mediadomain.PostSegmentVisualPlan, segmentID string) bool {
+	segmentID = strings.TrimSpace(segmentID)
+	if segmentID == "" {
+		return false
+	}
+	for _, plan := range plans {
+		if strings.TrimSpace(plan.SegmentID) == segmentID {
+			return true
+		}
+	}
+	return false
 }
 
 // ApplyExplicitSegmentDuration carries a caller's editorial duration onto the
