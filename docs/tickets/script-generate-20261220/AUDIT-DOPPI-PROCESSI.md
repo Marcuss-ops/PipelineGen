@@ -58,3 +58,9 @@ Ordine consigliato per rischio e dipendenze
 - [SG-43 · P1 · Regole comuni per i trasferimenti condivisi](43-associazioni-trasferimenti.md)
 
 Il 77 decide il piano e l'identità delle posizioni. Il 57 misura i file locali. Il 51 decide quali prove sono correnti e quali job possono avanzare. Conservare separati preflight e verifica dei byte, cache e certificazione, completamento del render e conferma Drive. Per v23 restano prioritari SG-30 e SG-29. I nuovi rischi non dimostrano la causa di quel blocco.
+
+## Prestazioni di estrazione e rendering · 21 dicembre 2026
+
+- [PERF-YT-01 · P0 · Misurare il percorso reale prima del tuning](PERF-YT-01.md)
+- [PERF-YT-02 · P1 · Scegliere tra sezioni e sorgente condivisa](PERF-YT-02.md)
+- [PERF-GPU-01 · P1 · Misurare NVENC e rimuovere soltanto le codifiche superflue](PERF-GPU-01.md)
