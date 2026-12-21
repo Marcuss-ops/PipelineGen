@@ -14,6 +14,8 @@ riconsegnati e verificati (`issues=0`, copyright 52/52 verified); ticket 5/5 chi
 
 [Rapina Villa Milano — chiusura batch](../../ops/jobs/rapina_villa_milano_20261221/REPORT.md) — 4 job, 63 clip, 0 issue dopo deduplica payload/result, pulizia 6 file Drive in eccesso e ripristino ricevute/cartelle.
 
+[Garlasco — seconda onda](../../ops/jobs/garlasco_new_20261221_wave2/REPORT.md) — 20 video longform, 706 clip via `clips.process`, 20/20 job SUCCEEDED, Drive/indice/copyright 706/706 verificati. Chiude la discovery del 21/12.
+
 ## Script Generate — 2026-12-20
 
 [Blocchi dei video finali, diagnosi e verifiche di chiusura](script-generate-20261220/00-INDEX.md)
