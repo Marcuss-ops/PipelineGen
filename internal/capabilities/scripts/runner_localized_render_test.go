@@ -160,12 +160,14 @@ func TestRunner_LocalizedRenderResumePublishesStagedChrononOutput(t *testing.T) 
 		SceneID: "scene-0", Language: "en", ClipID: "clip-0", Status: "RENDERED",
 		LocalPath: "/tmp/clip-0.mp4", SHA256: "sha-0",
 	}
-	err := runner.enqueueLocalizedRender(context.Background(), LocalizedRenderInput{
+	in := LocalizedRenderInput{
 		RunID: "run-recovery", SceneID: staged.SceneID, Language: staged.Language,
 		ClipID: staged.ClipID, ClipAssetID: staged.ClipID,
-		Render:     scriptpkg.VideoRenderSpec{Enabled: true},
-		ResumeFrom: &staged,
-	})
+		Render: scriptpkg.VideoRenderSpec{Enabled: true},
+	}
+	staged.CheckpointFingerprint = localizedRenderCheckpointFingerprint(in)
+	in.ResumeFrom = &staged
+	err := runner.enqueueLocalizedRender(context.Background(), in)
 	require.NoError(t, err)
 	require.Len(t, enq.recovered, 1, "staged output should use the upload-only recovery path")
 	require.Empty(t, enq.snapshot(), "resume must not enqueue a fresh render")

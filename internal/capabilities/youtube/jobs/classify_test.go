@@ -73,6 +73,10 @@ func TestClassifyExtractionResult_MixedProcessedSkipped(t *testing.T) {
 func TestClassifyExtractionResult_PartialSuccess(t *testing.T) {
 	resp := &youtubetypes.ExtractResponse{
 		Stats: fullStats(5, 3, 0, 2),
+		Items: []youtubetypes.ExtractItem{
+			{Status: "failed", Error: "network timeout"},
+			{Status: "failed", Error: "duration outside source"},
+		},
 	}
 	err := ClassifyExtractionResult(resp)
 	if err == nil {

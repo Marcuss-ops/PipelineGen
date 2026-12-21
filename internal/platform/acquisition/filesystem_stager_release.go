@@ -23,6 +23,8 @@ func (f *FilesystemStager) Release(ctx context.Context, cleanupToken string) err
 	cached, ok := f.byTok[cleanupToken]
 	f.mu.Unlock()
 	if ok {
+		unlock := f.acquirePrepareLock(cached.ID)
+		defer unlock()
 		return f.releaseByContext(ctx, cached)
 	}
 
@@ -46,6 +48,8 @@ func (f *FilesystemStager) Release(ctx context.Context, cleanupToken string) err
 		return appacq.Wrap(appacq.ErrAcquisitionInvalidToken,
 			fmt.Sprintf("CleanupToken collision: %d stages share this token (manual reconcile required)", len(matches)))
 	}
+	unlock := f.acquirePrepareLock(matches[0].ID)
+	defer unlock()
 	return f.releaseByContext(ctx, matches[0])
 }
 

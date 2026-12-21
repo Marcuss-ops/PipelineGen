@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import pathlib
 import re
 import sys
@@ -167,7 +168,8 @@ def duration_from_sources(job_dir: pathlib.Path, vid: str) -> float:
         for url, dur in zip(value.get("urls") or [], value.get("durations") or []):
             if vid in str(url):
                 try:
-                    return float(dur)
+                    measured = float(dur)
+                    return measured if math.isfinite(measured) and measured > 0 else 0.0
                 except (TypeError, ValueError):
                     return 0.0
     return 0.0
@@ -358,7 +360,13 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
     group = ed["group"]
     vid = video_id_from_url(ed["video_url"])
     cue_list, cue_duration = load_cues(job_dir, group, vid)
-    duration = max(cue_duration, video_duration(job_dir, ed, vid))
+    try:
+        source_duration = float(ed.get("duration_s") or 0)
+    except (TypeError, ValueError):
+        source_duration = 0.0
+    if not math.isfinite(source_duration) or source_duration <= 0:
+        source_duration = duration_from_sources(job_dir, vid)
+    duration = source_duration if source_duration > 0 else cue_duration
     starts = [c[0] for c in cue_list]
     ends = [c[1] for c in cue_list]
     warnings: list[str] = []
@@ -437,14 +445,35 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
             if "speakers" in item:
                 errors.extend(_validate_speakers_field(
                     item.get("speakers"), f"{path.name} {vid} {kind} {ident}"))
-            declared = sec(item["end"]) - sec(item["start"])
+            try:
+                raw_start = sec(item["start"])
+                raw_end = sec(item["end"])
+            except (TypeError, ValueError) as exc:
+                errors.append(f"{path.name} {vid} {kind} {ident}: finestra non valida: {exc}")
+                continue
+            if not math.isfinite(raw_start) or not math.isfinite(raw_end):
+                errors.append(f"{path.name} {vid} {kind} {ident}: finestra contiene un timestamp non finito")
+                continue
+            if not math.isfinite(source_duration) or source_duration <= 0:
+                errors.append(
+                    f"{path.name} {vid} {kind} {ident}: durata sorgente non disponibile; "
+                    "misurare la sorgente prima di generare il payload"
+                )
+                continue
+            if raw_start < 0 or raw_end <= raw_start or raw_end > source_duration:
+                errors.append(
+                    f"{path.name} {vid} {kind} {ident}: finestra {raw_start:.3f}-{raw_end:.3f}s "
+                    f"fuori dalla sorgente 0-{source_duration:.3f}s; correggere l'editoriale"
+                )
+                continue
+            declared = raw_end - raw_start
             if declared > limit:
                 errors.append(
                     f"{path.name} {vid} {kind} {ident}: editoriale {declared:g}s oltre il limite {limit}s"
                 )
                 continue
-            start = snap(sec(item["start"]), starts, ends, duration)
-            end = snap(sec(item["end"]), starts, ends, duration)
+            start = snap(raw_start, starts, ends, duration)
+            end = snap(raw_end, starts, ends, duration)
             if duration > 0:
                 start = max(0.0, min(start, duration))
                 end = max(0.0, min(end, duration))
@@ -471,6 +500,12 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
             end = round_end_down(end, start, limit)
             start_fmt, end_fmt = mmss(start), mmss(end)
             dur_r = sec(end_fmt) - sec(start_fmt)
+            if sec(end_fmt) > source_duration:
+                errors.append(
+                    f"{path.name} {vid} {kind} {ident}: finestra arrotondata {start_fmt}-{end_fmt} "
+                    f"oltre EOF sorgente ({source_duration:.3f}s); correggere il taglio"
+                )
+                continue
             if dur_r < MIN_S or dur_r > limit:
                 errors.append(
                     f"{path.name} {vid} {kind} {ident}: durata finale {dur_r:.0f}s fuori "

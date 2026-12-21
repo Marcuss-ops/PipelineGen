@@ -1,0 +1,50 @@
+{
+  "lil_baby": {
+    "celebrity": "Lil Baby",
+    "channel": "District Trending",
+    "folder_id": "1sJKbg6lrLT5ChR-Jlmof7EbiJ09JdU2f",
+    "path": "Clips/Rap/Lil Baby",
+    "copyright": true,
+    "max_clip": 14,
+    "expected_language": "en",
+    "urls": [
+      "https://www.youtube.com/watch?v=7esiAoULFZ4",
+      "https://www.youtube.com/watch?v=KeahaHnXJlg",
+      "https://www.youtube.com/watch?v=nUiaKH7lIrs",
+      "https://www.youtube.com/watch?v=pIArdmqwqU8",
+      "https://www.youtube.com/watch?v=Z0AMzcC_DYw",
+      "https://www.youtube.com/watch?v=xqZd850DDcg",
+      "https://www.youtube.com/watch?v=rvZQrdZ43OE",
+      "https://www.youtube.com/watch?v=NHECYlk3Ak0",
+      "https://www.youtube.com/watch?v=HZvVth8K4GI",
+      "https://www.youtube.com/watch?v=Z9v9vnxoFQA",
+      "https://www.youtube.com/watch?v=Za6bvNrgJ6s",
+      "https://www.youtube.com/watch?v=6LvK5TYFc84",
+      "https://www.youtube.com/watch?v=l3WchiZFZtQ"
+    ],
+    "titles": [
+      "Lil Baby RESPONDS To Las Vegas Arrest Video Being Leaked Showing Him Having A Meltdown",
+      "Lil Baby Addresses Rumors That He Fell Off & Previews New Song Proving He's Back",
+      "Lil Baby says \"CANCEL CULTURE is FAKE\" & reveals how Pharrell pulled up on him",
+      "Lil Baby ADMITS he never thought his hits would last | Fat Joe & Jadakiss",
+      "Lil Baby Says He Makes 'Mary J. Blige Type Hits'",
+      "Lil Baby ARRESTED on Gun Charge | Disses Future? & Has INSANE MELTDOWN (Bodycam)",
+      "Lil Baby ARRESTED in Vegas, Offers Cops $800K Jobs & Has INSANE MELTDOWN",
+      "New Footage of Lil Baby's Arrest Confirms RICO Case",
+      "The Lil Baby RICO Situation Just Got Ugly",
+      "Big Homie .CC On Rumors Of A Lil Baby & 4PF RICO: Feds Wait For This To Happen B",
+      "Lil baby Arrested On G*n Charges Disses Future & Has Complete Meltdown",
+      "Bodycam Footage Shows Lil Baby Getting Arrested For A G*n & Disses Future After",
+      "Lil Baby: 'Hip Hop Fell Off, Not Me' — The Hate Campaign, FRESH & Dominique"
+    ],
+    "channels": [
+      "ALL URBAN CENTRAL", "ALL URBAN CENTRAL", "Joe and Jada Unfiltered",
+      "Joe and Jada Unfiltered", "Breakfast Club Power 105.1 FM", "The Hoodbabies",
+      "Really Rich Media", "District Trending", "District Trending", "Cam Capone News",
+      "The Inside Story with Damion Porter", "Hookah Anonymous", "Clueradio"
+    ],
+    "durations": [498, 116, 503, 494, 719, 1187, 899, 1242, 1292, 444, 1063, 1553, 2379],
+    "appearances": ["Lil Baby", "Fat Joe", "Jadakiss", "DJ Vlad", "NBA YoungBoy", "Future"],
+    "editorial_topics": ["Lil Baby", "Las Vegas arrest", "gun charge", "bodycam", "RICO rumors", "4PF", "Future beef", "NBA YoungBoy", "meltdown"]
+  }
+}

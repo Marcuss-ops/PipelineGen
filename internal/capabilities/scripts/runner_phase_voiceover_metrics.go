@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -16,6 +17,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
 
 func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.Context, renderCancel context.CancelFunc, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, dbCacheHits int, renderWg *sync.WaitGroup, renderErrors chan error, voiceoverStep ExecutionStep, renderClock *localizedRenderClock, deferred *bool) bool {
@@ -104,7 +106,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 				renderSpec := sceneRenderSpec(req, *scene)
 				renderClock.start(time.Now())
 				renderWg.Add(1)
-				go func(sceneID string, lang contract.Language, text, sourceText string, audioRef contract.AudioReference, sceneIndex int, clipID, clipAssetID, clipSHA256 string, clipDurationMS int64, renderSpec kernelscript.VideoRenderSpec) {
+				go func(sceneID string, lang contract.Language, text, sourceText string, audioRef contract.AudioReference, sceneIndex int, clipID, clipAssetID, clipSHA256 string, clipDurationMS, sourceInMS, sourceOutMS, maxDurationMS int64, placementIndex int, renderSpec kernelscript.VideoRenderSpec) {
 					defer renderWg.Done()
 					if err := r.enqueueLocalizedRender(renderCtx, LocalizedRenderInput{
 						RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, JobID: exec.JobID, FinalJob: req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
@@ -112,7 +114,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 						Voiceover: audioRef, SourceLanguage: req.SourceLanguage, SourceText: sourceText,
 						ClipID: clipID, ClipAssetID: clipAssetID, ClipSHA256: clipSHA256,
 						ClipDurationMS: clipDurationMS, Render: renderSpec,
-						SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
+						SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: placementIndex,
 						FixedMedia:    scene.ExecutionMode.IsFixedMedia(),
 						MaxDurationMS: maxDurationMS,
 						ResumeFrom:    r.stagedLocalizedRender(result, sceneID, lang, clipID),
@@ -131,7 +133,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 					}); err != nil {
 						renderErrors <- fmt.Errorf("localized render reused voiceover scene %s language %s failed: %w", sceneID, lang, err)
 					}
-				}(scene.ID, lang, text, sourceText, audioRef, sceneIndex, clipID, clipAssetID, clipSHA256, clipDurationMS, renderSpec)
+				}(scene.ID, lang, text, sourceText, audioRef, sceneIndex, clipID, clipAssetID, clipSHA256, clipDurationMS, sourceInMS, sourceOutMS, maxDurationMS, unit.ClipIndex, renderSpec)
 			}
 		}
 	}
@@ -346,16 +348,40 @@ func (r *Runner) finishLocalizedRenderJoin(ctx context.Context, join *localizedR
 	}
 	join.cancel()
 	var joinErr error
+	var renderFailures []error
 	for renderErr := range join.errors {
 		if cancelExpected {
 			continue
 		}
-		classified := errors.Join(ErrLocalizedRenderFailure, renderErr)
-		if joinErr == nil {
-			joinErr = classified
+		if renderErr != nil {
+			renderFailures = append(renderFailures, renderErr)
 		}
-		r.failExecutionStepBestEffort(ctx, join.exec, join.voiceoverStep, classified)
-		r.failRunWithRetry(ctx, join.runID, StageRenderingVideo, classified)
+	}
+	if len(renderFailures) > 0 {
+		// A render fan-out is one execution attempt. Preserve every failed unit
+		// in the diagnostic, but select one stable primary cause and persist one
+		// step/run transition. Otherwise N parallel callbacks spend N run retries.
+		sort.SliceStable(renderFailures, func(i, j int) bool {
+			iTransient, jTransient := retry.IsTransient(renderFailures[i]), retry.IsTransient(renderFailures[j])
+			if iTransient != jTransient {
+				return !iTransient // deterministic causes take precedence over retryable siblings
+			}
+			return renderFailures[i].Error() < renderFailures[j].Error()
+		})
+		primary := renderFailures[0]
+		if len(renderFailures) > 1 {
+			var details strings.Builder
+			for i, failure := range renderFailures {
+				if i > 0 {
+					details.WriteString("; ")
+				}
+				details.WriteString(failure.Error())
+			}
+			primary = fmt.Errorf("%w (parallel render failures: %s)", primary, details.String())
+		}
+		joinErr = errors.Join(ErrLocalizedRenderFailure, primary)
+		r.failExecutionStepBestEffort(ctx, join.exec, join.voiceoverStep, joinErr)
+		r.failRunWithRetry(ctx, join.runID, StageRenderingVideo, joinErr)
 	}
 	if ctx.Err() != nil && joinErr == nil && !cancelExpected {
 		joinErr = ctx.Err()

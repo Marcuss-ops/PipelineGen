@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -13,6 +14,62 @@ import (
 
 	retry "github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
+
+func TestLocalizedRenderJoinCountsOneFailureForManyChildErrors(t *testing.T) {
+	runner, repo, _, _, _, _ := newTestRunner()
+	runID := "run-render-fanout-one-attempt"
+	require.NoError(t, repo.Create(context.Background(), &GenerationRun{
+		ID: runID, Status: RunStatusRunning, CurrentStage: StageRenderingVideo,
+	}))
+
+	childErrors := make(chan error, 91)
+	for i := 0; i < 91; i++ {
+		childErrors <- &retry.TransientInfrastructureError{Err: fmt.Errorf("render child %02d unavailable", i)}
+	}
+	close(childErrors)
+	done := make(chan struct{})
+	close(done)
+
+	require.False(t, runner.finishLocalizedRenderJoin(context.Background(), &localizedRenderJoin{
+		done: done, errors: childErrors, cancel: func() {}, runID: runID,
+		exec:          NewExecutionContext("job-render-fanout-one-attempt", "corr-render-fanout-one-attempt"),
+		voiceoverStep: ExecutionStep{StepID: "voiceover-step"},
+	}, false), "the fan-out must fail as one execution")
+
+	failed, err := repo.Get(context.Background(), runID)
+	require.NoError(t, err)
+	require.Equal(t, RunStatusFailed, failed.Status)
+	require.Equal(t, 1, failed.AttemptCount, "91 child failures are one failed run attempt")
+	require.NotNil(t, failed.NextRetryAt, "the primary transient cause should schedule one retry")
+	require.Equal(t, "LOCALIZED_RENDER_FAILED", failed.ErrorCode)
+	require.Contains(t, failed.ErrorMessage, "render child 90 unavailable", "all child failures remain diagnosable")
+}
+
+func TestLocalizedRenderJoinPrefersDeterministicCauseOverTransientSiblings(t *testing.T) {
+	runner, repo, _, _, _, _ := newTestRunner()
+	runID := "run-render-fanout-deterministic-primary"
+	require.NoError(t, repo.Create(context.Background(), &GenerationRun{
+		ID: runID, Status: RunStatusRunning, CurrentStage: StageRenderingVideo,
+	}))
+
+	childErrors := make(chan error, 2)
+	childErrors <- &retry.TransientInfrastructureError{Err: fmt.Errorf("temporary renderer outage")}
+	childErrors <- fmt.Errorf("invalid fixed-media window")
+	close(childErrors)
+	done := make(chan struct{})
+	close(done)
+	runner.finishLocalizedRenderJoin(context.Background(), &localizedRenderJoin{
+		done: done, errors: childErrors, cancel: func() {}, runID: runID,
+		exec:          NewExecutionContext("job-render-fanout-deterministic-primary", "corr-render-fanout-deterministic-primary"),
+		voiceoverStep: ExecutionStep{StepID: "voiceover-step"},
+	}, false)
+
+	failed, err := repo.Get(context.Background(), runID)
+	require.NoError(t, err)
+	require.Equal(t, 1, failed.AttemptCount)
+	require.Nil(t, failed.NextRetryAt, "a deterministic child cause must stop retries")
+	require.True(t, strings.Contains(failed.ErrorMessage, "invalid fixed-media window"))
+}
 
 // TestLocalizedRenderIPCFailureIsAttributedAndRetried is the controlled
 // fault-injection AUGRENDER-03 was missing. It injects the same shape the

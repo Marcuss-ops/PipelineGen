@@ -547,6 +547,7 @@ def verify_batch(job_dir: pathlib.Path, client, *, sources: dict | None = None,
             indexed = sum(1 for i in items
                           if i.get("index_state") in (None, "INDEXED"))
             media_map: dict = {}
+            item_keys: list[tuple[dict, tuple]] = []
             for item in items:
                 try:
                     ikey, asset_id = _item_key(item, "")
@@ -554,21 +555,28 @@ def verify_batch(job_dir: pathlib.Path, client, *, sources: dict | None = None,
                     issues.append(f"folder {folder_id_actual}: asset non interpretabile: {exc}")
                     continue
                 media_map.setdefault(ikey, []).append(asset_id or item.get("asset_id") or item.get("id"))
+                item_keys.append((item, ikey))
             ambiguous = sorted(k for k, v in media_map.items() if len(v) > 1)
             missing = sorted(set(expected_keys) - set(media_map))
             unexpected = sorted(set(media_map) - set(expected_keys))
+            matched_items = [item for item, ikey in item_keys if ikey in expected_keys]
+            batch_ready = sum(1 for item in matched_items if item.get("assembly_ready") is True)
+            batch_indexed = sum(1 for item in matched_items
+                                if item.get("index_state") in (None, "INDEXED"))
             entry.update({
                 "search_count": len(items),
                 "unique_assets": len(unique_ids),
                 "duplicates": len(ids) - len(unique_ids),
-                "assembly_ready": ready,
-                "search_indexed": indexed,
+                "assembly_ready": batch_ready if inventory_scope == "batch_subset" else ready,
+                "search_indexed": batch_indexed if inventory_scope == "batch_subset" else indexed,
                 "matched_keys": len(set(expected_keys) & set(media_map)),
                 "missing_keys": [list(k) for k in missing],
                 "unexpected_keys": [list(k) for k in unexpected],
                 "ambiguous_keys": [list(k) for k in ambiguous],
             })
-            if len(items) != expected_folder:
+            if inventory_scope == "batch_subset":
+                entry["surrounding_asset_count"] = len(unexpected)
+            elif len(items) != expected_folder:
                 issues.append(
                     f"folder {folder_id_actual} ({subfolder}): "
                     f"search={len(items)} != expected {expected_folder}"
@@ -591,13 +599,23 @@ def verify_batch(job_dir: pathlib.Path, client, *, sources: dict | None = None,
                     entry["surrounding_assets"] = [
                         {"key": list(k), "assets": media_map[k]} for k in unexpected
                     ]
-            if ready != expected_folder:
+            if inventory_scope == "full_folder" and ready != expected_folder:
                 issues.append(
                     f"folder {folder_id_actual}: assembly_ready={ready} != {expected_folder}"
                 )
-            if indexed != expected_folder:
+            if inventory_scope == "full_folder" and indexed != expected_folder:
                 issues.append(
                     f"folder {folder_id_actual}: index_state INDEXED={indexed} != {expected_folder}"
+                )
+            if inventory_scope == "batch_subset" and batch_ready != len(expected_keys):
+                issues.append(
+                    f"folder {folder_id_actual}: batch assembly_ready={batch_ready} "
+                    f"!= {len(expected_keys)}"
+                )
+            if inventory_scope == "batch_subset" and batch_indexed != len(expected_keys):
+                issues.append(
+                    f"folder {folder_id_actual}: batch INDEXED={batch_indexed} "
+                    f"!= {len(expected_keys)}"
                 )
             per_video: dict = {}
             for vid, exp in exp_by_video.items():
@@ -612,10 +630,12 @@ def verify_batch(job_dir: pathlib.Path, client, *, sources: dict | None = None,
                 entry["drive_files"] = drive_count
                 if drive_count is None:
                     issues.append(f"folder {folder_id_actual}: SKIPPED_DRIVE (drive-ls indisponibile)")
-                elif drive_count != expected_folder:
+                elif inventory_scope == "full_folder" and drive_count != expected_folder:
                     issues.append(
                         f"folder {folder_id_actual}: drive_files={drive_count} != {expected_folder}"
                     )
+                elif inventory_scope == "batch_subset":
+                    entry["drive_files_scope"] = "full_folder_unfiltered"
         else:
             issues.append(f"subfolder {subfolder}: drive_folder_id non disponibile")
         folders_report[f"{folder_id}|{subfolder}"] = entry

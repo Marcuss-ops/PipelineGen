@@ -8,17 +8,17 @@ import (
 )
 
 const (
-	// Narrated bridge (raccordo) ceiling between original clips.
-	raccordoMaxWords = 45
+	// RaccordoMaxWords is the narrated bridge ceiling between original clips.
+	RaccordoMaxWords = 45
 	// Minimum original-clip placements in a longform episode.
-	minLongformClipPlacements = 25
+	MinLongformClipPlacements = 25
 	// Minimum original clip audio requested by the user for each episode.
-	minOriginalClipAudioMS = 25 * 60_000
+	MinOriginalClipAudioMS = 25 * 60_000
 	// Minimum share is a secondary guard, calculated against the minimum
 	// runtime target rather than the maximum ceiling (which is not the goal).
 	minOriginalClipShare = 0.50
 	// A payload declaring at least this minimum final duration is longform.
-	longformMinDurationMS = 35 * 60_000
+	LongformMinDurationMS = 35 * 60_000
 )
 
 // editorialBudgetErrors enforces the 2026-12-15 longform editorial contract at
@@ -45,7 +45,7 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 			hasNarration = true
 		}
 	}
-	longform := (spec.MinDurationMS >= longformMinDurationMS || spec.MaxDurationMS >= longformMinDurationMS) &&
+	longform := (spec.MinDurationMS >= LongformMinDurationMS || spec.MaxDurationMS >= LongformMinDurationMS) &&
 		(hasEpilogue || hasNoVoiceoverClips || hasNarration)
 	if !longform {
 		return nil
@@ -84,9 +84,9 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 				continue
 			}
 			words := declaredSegmentWords(seg)
-			if words > raccordoMaxWords {
+			if words > RaccordoMaxWords {
 				out = append(out, fmt.Sprintf("%s: RACCORDO_WORD_BUDGET_EXCEEDED segment %s declares %d words, max %d",
-					ref, editorialBudgetSegmentLabel(seg), words, raccordoMaxWords))
+					ref, editorialBudgetSegmentLabel(seg), words, RaccordoMaxWords))
 			}
 		}
 	}
@@ -98,9 +98,9 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 			placements++
 		}
 	}
-	if hasNoVoiceoverClips && placements < minLongformClipPlacements {
+	if hasNoVoiceoverClips && placements < MinLongformClipPlacements {
 		out = append(out, fmt.Sprintf("%s: CLIP_PLACEMENT_BUDGET_MISSING longform declares %d original clip placements, want at least %d",
-			ref, placements, minLongformClipPlacements))
+			ref, placements, MinLongformClipPlacements))
 	}
 
 	// Original clip audio share estimated from declared clip windows. Only
@@ -113,7 +113,7 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 			}
 		}
 		if clipMS > 0 {
-			if clipMS < minOriginalClipAudioMS {
+			if clipMS < MinOriginalClipAudioMS {
 				out = append(out, fmt.Sprintf("%s: CLIP_AUDIO_BUDGET_SHORTFALL declared original clip audio is %.1f minutes, want at least 25 minutes",
 					ref, float64(clipMS)/60_000))
 			}

@@ -1,6 +1,6 @@
 # Final job: evitare il timeout della compilazione audio longform
 
-**Stato:** riprodotto su v20; da correggere nel renderer Rust e poi ritestare tramite PipelineGen.
+**Stato:** fix Rust installato; fix Go committato nel branch locale `fix/audio-timeout-20261220` (321d43280) e build pulita pronta. Il restart attende il drain dei job clip attivi, poi si rilancia v22.
 
 ## Sintomo
 
@@ -40,6 +40,16 @@ Questo limite non era raggiunto nei run più brevi o nei job che fallivano prima
 3. Se un producer di segmento fallisce, fermare e raccogliere tutti gli altri producer e l'encoder, rimuovere PCM temporanei e restituire un errore tipizzato di audio render. Non lasciare il job padre in uno stato ambiguo mentre i render paralleli proseguono.
 4. Verificare la pianificazione segmentata per durate 40–48 minuti e topologia reale. Se la deadline corretta resta insufficiente, ridurre il lavoro per segmento o abbassare il parallelismo che satura il nodo; non aumentare soltanto una costante senza misurare la fixture.
 5. Nella pipeline Go, propagare il timeout come `AUDIO_COMPILE_TIMEOUT` (o codice dedicato), persistere una sola transizione terminale coerente e cancellare/chiudere i render subordinati che non possono più contribuire al video finale.
+
+## Correzione applicata
+
+- `BrainRust/pipelinegen-muscles` usa ora un budget audio comune a single-pass, segmented e stem fallback: `3 × durata master + 10 minuti`, con limite massimo di 6 ore. Il vecchio budget da 40–48 minuti era di circa 7–8 minuti.
+- Build release installata tramite `scripts/ci/build-semantic-engine.sh`; manifest e digest verificati con `--check`. BrainRust HEAD `e4069f3b27380766ed18f879a4943e4c8149e4fd`, worktree dirty solo per questa modifica audio.
+- `pipelinegenctl restart-verify`: PASS.
+- v21: `job_1797790725106059907_971f1715`, idempotency key `villa-milano-v21-final-video-20261220`. Preflight passato (124 clip, `final_video=true`). Lo step SQLite `AUDIO_COMPILE` è fallito a `2026-12-20T18:28:57Z` dopo circa 10 minuti con `context deadline exceeded`; il parent job è rimasto RUNNING al 85% mentre proseguivano render indipendenti. Il master AAC è stato prodotto localmente a durata completa (2731.684 s), ma la chiamata Go era già scaduta e non ha accettato il risultato. Job annullato; nessun MP4 finale consegnato.
+- Causa aggiuntiva: `rustexec.Executor` applicava `defaultRustTimeout = 10 * time.Minute` a ogni richiesta, indipendentemente dal budget Rust del render audio. Fix Go applicato: il solo `render_audio_plan` riceve un override derivato da `max(DurationUS, MasterDurationUS)` con la stessa formula finita del renderer Rust (`3× durata + 10 min`, max 6 h). Le altre operazioni media mantengono il timeout generico.
+- Build Go pulita nel worktree isolato, commit `321d43280` basato su runtime `fe8e78138`, con solo il fix di timeout. La prima build marcata dirty ha fatto scattare correttamente `/ready` (`dirty_build`); è stata sostituita con la build pulita. Restano 4 processi `youtube_clip.extract` attivi e job in coda; il riavvio con `--force` ha già riavviato il servizio una volta mentre v21 veniva annullato, quindi per la build pulita si attende il drain prima del restart.
+- La deadline resta un budget complessivo finito, non una misura per singolo produttore/segmento. Verifica end-to-end e controllo del terminal state restano aperti fino all’esito di v22.
 
 ## Procedura di verifica
 

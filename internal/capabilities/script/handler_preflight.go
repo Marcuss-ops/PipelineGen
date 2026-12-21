@@ -73,7 +73,11 @@ type AssetPreflightFact struct {
 	FPSNum           int64
 	FPSDen           int64
 	ContentSHA256    string
-	TextTracks       int
+	// LocalFileSHA256 is measured from the bytes currently at LocalPath. When
+	// present it lets the preflight bind the physical video probe to the
+	// catalog's immutable content address instead of trusting stale metadata.
+	LocalFileSHA256 string
+	TextTracks      int
 
 	// Reachability facts (OVL-06): the resolver needs a local binary, or a
 	// Drive reference when the segment allows a drive-only clip. Without
@@ -268,15 +272,31 @@ type DeliveryPreflightPorts struct {
 
 // assetPreflightCheck is the per-clip JSON verdict.
 type assetPreflightCheck struct {
-	ClipID     string   `json:"clip_id"`
-	OK         bool     `json:"ok"`
-	Scenes     []string `json:"scenes,omitempty"`
-	DurationMS int64    `json:"duration_ms,omitempty"`
-	Problems   []string `json:"problems,omitempty"`
+	ClipID          string                      `json:"clip_id"`
+	OK              bool                        `json:"ok"`
+	Scenes          []string                    `json:"scenes,omitempty"`
+	DurationMS      int64                       `json:"duration_ms,omitempty"`
+	ContentSHA256   string                      `json:"content_sha256,omitempty"`
+	LocalFileSHA256 string                      `json:"local_file_sha256,omitempty"`
+	Windows         []assetWindowPreflightCheck `json:"windows,omitempty"`
+	Problems        []string                    `json:"problems,omitempty"`
 	// Warnings are degradations the render can still survive (a clip with a
 	// Drive copy but no local binary). They never flip ok, so a warning is
 	// never read as a pass either: the two lists stay distinct in the JSON.
 	Warnings []string `json:"warnings,omitempty"`
+}
+
+type assetWindowPreflightCheck struct {
+	SceneID                  string   `json:"scene_id,omitempty"`
+	Languages                []string `json:"languages,omitempty"`
+	StartMS                  int64    `json:"start_ms"`
+	RequestedDurationMS      int64    `json:"requested_duration_ms"`
+	AvailableVideoDurationMS int64    `json:"available_video_duration_ms,omitempty"`
+	AvailableFrames          int64    `json:"available_frames,omitempty"`
+	FPSNum                   int64    `json:"fps_num,omitempty"`
+	FPSDen                   int64    `json:"fps_den,omitempty"`
+	CertificateStatus        string   `json:"certificate_status"`
+	Problem                  string   `json:"problem,omitempty"`
 }
 
 // stockPreflightCheck is the per-source JSON verdict. Resolved mirrors the
@@ -347,10 +367,11 @@ type preflightReport struct {
 	// EffectiveTTSRate and TTSRateSource make the narration speed auditable
 	// before any audio is synthesized: "mixed" means items requested different
 	// rates and the per-item values stay authoritative.
-	EffectiveTTSRate string                `json:"effective_tts_rate,omitempty"`
-	TTSRateSource    string                `json:"tts_rate_source,omitempty"`
-	Assets           []assetPreflightCheck `json:"assets,omitempty"`
-	FrameGate        *framegate.Report     `json:"framegate,omitempty"`
+	EffectiveTTSRate string                    `json:"effective_tts_rate,omitempty"`
+	TTSRateSource    string                    `json:"tts_rate_source,omitempty"`
+	Limits           *effectiveGeneratorLimits `json:"effective_limits,omitempty"`
+	Assets           []assetPreflightCheck     `json:"assets,omitempty"`
+	FrameGate        *framegate.Report         `json:"framegate,omitempty"`
 	// StockRefs counts the declared stock sources, Stock carries the verdict of
 	// each one. A payload with stock but no wired reader is unverified, never ok.
 	StockRefs int                   `json:"stock_refs"`
@@ -528,6 +549,7 @@ func (h *HandlerGenerate) Preflight(c *gin.Context) {
 // (clips, stock sources) measured against the wired readers, never a render.
 func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2) preflightReport {
 	report := preflightReport{Items: len(env.Items), DeliveryMode: preflightDeliveryMode(env)}
+	report.Limits = collectEffectiveGeneratorLimits(env, h.validator)
 	if report.DeliveryMode == "scene_assets_only" {
 		report.Warnings = append(report.Warnings,
 			"output.render.enabled=true renders scene assets only; set top-level final_job=true to request final MP4 composition and delivery")

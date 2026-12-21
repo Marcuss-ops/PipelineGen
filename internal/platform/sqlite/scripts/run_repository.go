@@ -187,6 +187,8 @@ func (r *SQLiteRunRepository) FailRun(ctx context.Context, input runport.FailRun
 	if err != nil || run == nil {
 		return err
 	}
+	previousUpdatedAt := formatTime(run.UpdatedAt)
+	previousStatus := canonicalStatus(run.Status)
 	run.Status, run.CurrentStage, run.FailedStage = runport.RunStatusFailed, runport.StageFailed, input.FailedStage
 	run.ErrorCode, run.ErrorMessage, run.AttemptCount, run.NextRetryAt, run.UpdatedAt = input.ErrorCode, input.ErrorMessage, input.AttemptCount, input.NextRetryAt, time.Now().UTC()
 	body, err := marshalCheckpoint(run)
@@ -201,17 +203,30 @@ func (r *SQLiteRunRepository) FailRun(ctx context.Context, input runport.FailRun
 	if input.NextRetryAt == nil {
 		finishedAt = formatTime(run.UpdatedAt)
 	}
-	if _, err = r.db.ExecContext(ctx, `UPDATE run_observability SET status='FAILED',error_code=?,error=?,workflow_payload_json=?,updated_at=?,finished_at=COALESCE(finished_at,?) WHERE run_id=?`, input.ErrorCode, input.ErrorMessage, string(body), formatTime(run.UpdatedAt), finishedAt, input.RunID); err != nil {
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
 		return err
+	}
+	defer tx.Rollback()
+	updated, err := tx.ExecContext(ctx, `UPDATE run_observability SET status='FAILED',error_code=?,error=?,workflow_payload_json=?,updated_at=?,finished_at=COALESCE(finished_at,?) WHERE run_id=? AND status=? AND updated_at=?`, input.ErrorCode, input.ErrorMessage, string(body), formatTime(run.UpdatedAt), finishedAt, input.RunID, previousStatus, previousUpdatedAt)
+	if err != nil {
+		return err
+	}
+	rows, err := updated.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if rows != 1 {
+		return fmt.Errorf("scriptgeneration: run failure transition lost for %s (stale or inactive execution)", input.RunID)
 	}
 	// A terminal failure closes the durable submission attempt too. A retry
 	// keeps the attempt RUNNING because the same run will be resumed.
 	if input.NextRetryAt == nil {
-		if _, err := r.db.ExecContext(ctx, `UPDATE job_attempts SET status='FAILED', finished_at=?, error_code=?, error=?, updated_at=? WHERE attempt_id=?`, formatTime(run.UpdatedAt), input.ErrorCode, input.ErrorMessage, formatTime(run.UpdatedAt), input.RunID+":script"); err != nil {
+		if _, err := tx.ExecContext(ctx, `UPDATE job_attempts SET status='FAILED', finished_at=?, error_code=?, error=?, updated_at=? WHERE attempt_id=?`, formatTime(run.UpdatedAt), input.ErrorCode, input.ErrorMessage, formatTime(run.UpdatedAt), input.RunID+":script"); err != nil {
 			return fmt.Errorf("scriptgeneration: close attempt: %w", err)
 		}
 	}
-	return nil
+	return tx.Commit()
 }
 
 func (r *SQLiteRunRepository) SavePartialResult(ctx context.Context, runID string, result *runport.GenerateResult) error {

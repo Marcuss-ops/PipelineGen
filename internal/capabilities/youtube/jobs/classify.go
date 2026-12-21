@@ -17,7 +17,9 @@
 //	resp == nil | resp.Stats.Requested == 0 → ErrExtractionTerminal
 //	resp.Stats.Failed == 0 && (Processed + Skipped) == Requested
 //	    && Requested > 0                    → nil               (full success)
-//	Processed > 0 && Failed > 0              → *PartialSuccessError (typed)
+//	Processed > 0 && Failed > 0 and any retryable failed item
+//	                                          → *PartialSuccessError (typed)
+//	Processed > 0 && Failed > 0 otherwise    → ErrExtractionTerminal
 //	Processed == 0 && Failed == Requested    → per-item retryable verdict
 //	    any item typed-retryable OR matching the legacy marker taxonomy
 //	                                          → ErrExtractionRetryable
@@ -82,11 +84,11 @@ func (extractionRetryableError) IsRetryable() bool { return true }
 // broker retries on this error using its exponential backoff policy.
 var ErrExtractionRetryable = extractionRetryableError{}
 
-// PartialSuccessError is the typed marker for "at least one segment
-// processed AND at least one segment failed".
+// PartialSuccessError is the typed marker for a mixed result that contains
+// at least one retryable failed item.
 //
-// The failed segments are typically transient and MUST be re-driven, so
-// the job handler surfaces this as a RETRYABLE dispatch error: the
+// The job handler surfaces this as a RETRYABLE dispatch error only when a
+// failed item has a retryable verdict: the
 // broker schedules a retry, and the already-committed segments are
 // replayed as cache hits (deterministic yt_<videoID>_<start>_<end>_vN
 // clip identity → Step 2 cache lookup skips them).
@@ -102,9 +104,8 @@ type PartialSuccessError struct {
 	Err       error
 }
 
-// IsRetryable satisfies pkg/retry.RetryableError: a partial success is
-// retryable by construction (the failed segments are re-driven on the
-// next attempt).
+// IsRetryable satisfies pkg/retry.RetryableError. Instances are created only
+// when a failed item has a retryable verdict.
 func (e *PartialSuccessError) IsRetryable() bool { return true }
 
 func (e *PartialSuccessError) Error() string {
@@ -170,7 +171,7 @@ func classifyItemError(item youtubetypes.ExtractItem) bool {
 }
 
 // ClassifyExtractionResult returns nil for full success, *PartialSuccessError
-// for at-least-one Processed + at-least-one Failed, ErrExtractionRetryable
+// for at-least-one Processed + at-least-one retryable Failed, ErrExtractionRetryable
 // for all-failed-retryable, ErrExtractionTerminal for all-failed-terminal.
 // Nil/invalid payload returns ErrExtractionTerminal.
 //
@@ -198,15 +199,20 @@ func ClassifyExtractionResult(resp *youtubetypes.ExtractResponse) error {
 		return nil
 	}
 
-	// Partial success: at least one Processed AND at least one Failed.
-	// Wraps ErrExtractionRetryable so errors.Is(ErrExtractionRetryable)
-	// still hits for callers that don't know about PartialSuccess.
+	// Mixed result: retry only when a failed item is retryable. Retrying a
+	// batch with deterministic failures repeats completed work and hides the
+	// item-level cause behind the broker's exhausted-retries error.
 	if resp.Stats.Processed > 0 && resp.Stats.Failed > 0 {
-		return &PartialSuccessError{
-			Processed: resp.Stats.Processed,
-			Failed:    resp.Stats.Failed,
-			Err:       ErrExtractionRetryable,
+		for _, item := range resp.Items {
+			if item.Status == "failed" && classifyItemError(item) {
+				return &PartialSuccessError{
+					Processed: resp.Stats.Processed,
+					Failed:    resp.Stats.Failed,
+					Err:       ErrExtractionRetryable,
+				}
+			}
 		}
+		return ErrExtractionTerminal
 	}
 
 	// All-failed path. Walk the items to classify which items are
@@ -214,7 +220,7 @@ func ClassifyExtractionResult(resp *youtubetypes.ExtractResponse) error {
 	// response is retryable (the others will succeed on the next retry).
 	hasRetryable := false
 	for _, item := range resp.Items {
-		if item.Status != "failed" || item.Error == "" {
+		if item.Status != "failed" {
 			continue
 		}
 		if classifyItemError(item) {

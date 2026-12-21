@@ -310,10 +310,14 @@ func (r *Runner) failRunWithRetry(ctx context.Context, runID string, failedStage
 
 	// Read current run to get attempt count.
 	run, readErr := r.repo.Get(ctx, runID)
-	attempt := 0
-	if readErr == nil && run != nil {
-		attempt = run.AttemptCount
+	if readErr != nil || run == nil {
+		if r.log != nil {
+			r.log.Error("cannot record run failure without the current durable attempt state",
+				zap.String("run_id", runID), zap.Error(readErr))
+		}
+		return
 	}
+	attempt := run.AttemptCount
 
 	// Compute the next retry attempt (1-based for display, 0-based for storage).
 	nextAttempt := attempt + 1
@@ -328,7 +332,10 @@ func (r *Runner) failRunWithRetry(ctx context.Context, runID string, failedStage
 	// follows rotates the idempotency key and prepares a fresh remote identity,
 	// so it is not a blind repeat of the refused one.
 	retryable := retry.IsTransient(err) || errors.Is(err, ErrFinalJobPending) || errors.Is(err, ErrFinalAudioLocalArtifactMissing) || errors.Is(err, ErrFinalJobStaleReceipt)
-	if nextAttempt <= MaxRetries && retryable && !isPermanentMediaPreflightFailure(err) {
+	// MaxRetries is the total execution budget, matching pendingRunRetry and
+	// the job handler. A failure on execution 2 may schedule execution 3; a
+	// failure on execution 3 is terminal.
+	if nextAttempt < MaxRetries && retryable && !isPermanentMediaPreflightFailure(err) {
 		delay := RetryDelay(attempt)
 		now := time.Now().UTC()
 		t := now.Add(delay)

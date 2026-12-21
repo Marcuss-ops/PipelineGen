@@ -170,6 +170,15 @@ for. The two verdicts differ on purpose:
 catalog that can answer publishability: named targets are then reported
 `unverified` rather than checked against a different view.
 
+The response also includes `effective_limits`, read from the validator and
+shared policy constants active in the answering process. It reports the
+per-item segment cap (negative means disabled), regeneration and whole-run
+execution budgets, narration and longform word/duration bounds, clip-window
+tolerance, and each item's declared segment count, clip placements, languages,
+and localized render lower bound. Batch builders must submit their completed
+payload to this endpoint and use these returned values; a generator-side
+default such as 100 segments does not override the server's active cap.
+
 A `final_job=true` body also carries a `final_job` section. The compiled plan
 does not exist yet when this route runs (scene text comes from the generator and
 the timeline from certified audio), so the section reports the plan verdict as

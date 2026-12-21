@@ -324,6 +324,14 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 		return check
 	}
 	check.DurationMS = fact.DurationMS
+	check.ContentSHA256 = strings.ToLower(strings.TrimSpace(fact.ContentSHA256))
+	check.LocalFileSHA256 = strings.ToLower(strings.TrimSpace(fact.LocalFileSHA256))
+	if check.LocalFileSHA256 != "" && check.ContentSHA256 == "" {
+		check.Problems = append(check.Problems, "CONTENT_SHA256_MISSING: local media was measured but its catalog identity cannot bind the certificate")
+	}
+	if check.LocalFileSHA256 != "" && check.ContentSHA256 != "" && check.LocalFileSHA256 != check.ContentSHA256 {
+		check.Problems = append(check.Problems, fmt.Sprintf("CONTENT_SHA256_MISMATCH: local bytes %s do not match catalog identity %s", check.LocalFileSHA256, check.ContentSHA256))
+	}
 	if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
 		if fact.VideoAssemblyReady == nil {
 			check.Problems = append(check.Problems, "profilo video non misurato: certificare/normalizzare il file off-runtime prima di avviare il job")
@@ -362,11 +370,37 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 		windows = []scriptpkg.ClipRequirementWindow{{StartMS: req.StartMS, DurationMS: req.DurationMS}}
 	}
 	for _, window := range windows {
+		availableMS := fact.DurationMS
+		if fact.StreamDurationMS > 0 {
+			availableMS = fact.StreamDurationMS
+		}
+		windowCheck := assetWindowPreflightCheck{
+			SceneID: window.SceneID, Languages: append([]string(nil), req.SubtitleLanguages...),
+			StartMS: window.StartMS, RequestedDurationMS: window.DurationMS,
+			AvailableVideoDurationMS: availableMS, AvailableFrames: fact.FrameCount,
+			FPSNum: fact.FPSNum, FPSDen: fact.FPSDen, CertificateStatus: "catalog_only",
+		}
+		if check.LocalFileSHA256 != "" {
+			if check.ContentSHA256 != "" && check.LocalFileSHA256 == check.ContentSHA256 {
+				windowCheck.CertificateStatus = "physical_sha_verified"
+			} else {
+				windowCheck.CertificateStatus = "sha_mismatch"
+			}
+		} else if !fact.HasLocalFile {
+			windowCheck.CertificateStatus = "deferred_until_materialization"
+		}
 		if fact.DurationMS <= 0 {
+			windowCheck.Problem = "catalog duration unavailable"
+			check.Windows = append(check.Windows, windowCheck)
 			continue
 		}
-		if _, err := scriptpkg.ResolveClipPlaybackWindow(window.StartMS, window.DurationMS, fact.DurationMS); err != nil {
-			check.Problems = append(check.Problems, fmt.Sprintf("CLIP_DURATION_MISMATCH [%d,%d): %s", window.StartMS, window.StartMS+window.DurationMS, err.Error()))
+		windowBoundMS := fact.DurationMS
+		if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") && fact.StreamDurationMS > 0 {
+			windowBoundMS = fact.StreamDurationMS
+		}
+		if _, err := scriptpkg.ResolveClipPlaybackWindow(window.StartMS, window.DurationMS, windowBoundMS); err != nil {
+			windowCheck.Problem = fmt.Sprintf("CLIP_DURATION_MISMATCH [%d,%d): %s", window.StartMS, window.StartMS+window.DurationMS, err.Error())
+			check.Problems = append(check.Problems, windowCheck.Problem)
 		}
 		if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
 			physicalMS := fact.StreamDurationMS
@@ -375,10 +409,12 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 			}
 			if physicalMS > 0 {
 				if err := validateRequestedFramesAgainstCatalog(window.StartMS, window.DurationMS, physicalMS); err != nil {
+					windowCheck.Problem = err.Error()
 					check.Problems = append(check.Problems, fmt.Sprintf("scene %s: %s", window.SceneID, err.Error()))
 				}
 			}
 		}
+		check.Windows = append(check.Windows, windowCheck)
 	}
 	if req.NeedSpeech && fact.TextTracks == 0 {
 		check.Problems = append(check.Problems, "NO_SPEECH: nessuna traccia testo (il render sottotitoli fallirà dopo l'ASR)")

@@ -17,6 +17,7 @@ Usage (inside scripts/with-velox-auth):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import pathlib
@@ -24,6 +25,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 
 TERMINAL_STATUSES = {"SUCCEEDED", "FAILED", "CANCELLED"}
 NON_TERMINAL_STATUSES = {"RUNNING", "QUEUED", "PENDING", "WAITING", "STARTED", "DEFERRED"}
@@ -263,6 +265,58 @@ def _load_jobs(jobs_json: pathlib.Path, job_ids: list[str]) -> list[dict]:
     return [{"name": name, "job_id": jid} for name, jid in data.items()]
 
 
+def _append_attempt_manifest(job_dir: pathlib.Path, payload_dir: pathlib.Path,
+                             result: dict, *, mode: str) -> None:
+    """Append one immutable poll/resume outcome with job and payload identity."""
+    jobs = []
+    for row in result.get("done", []) + result.get("pending", []):
+        name = str(row.get("name") or "")
+        payload_path = (payload_dir / f"{name}.json"
+                        if pathlib.Path(name).name == name else None)
+        payload_sha256 = ""
+        segment_count = None
+        if payload_path is not None and payload_path.is_file():
+            raw = payload_path.read_bytes()
+            payload_sha256 = hashlib.sha256(raw).hexdigest()
+            try:
+                payload = json.loads(raw)
+                segments = payload.get("segments") or []
+                if isinstance(segments, list):
+                    segment_count = len(segments)
+            except (AttributeError, TypeError, UnicodeDecodeError, json.JSONDecodeError):
+                pass
+        jobs.append({
+            "name": name,
+            "job_id": row.get("job_id"),
+            "status": row.get("status"),
+            "terminal": row.get("terminal"),
+            "error": row.get("error"),
+            "drive": row.get("drive") or {},
+            "index": row.get("index") or {},
+            "payload_sha256": payload_sha256,
+            "segment_count": segment_count,
+        })
+    record = {
+        "schema": "clips-attempt-manifest.v1",
+        "observed_at": datetime.now(timezone.utc).isoformat(),
+        "mode": mode,
+        "status": result.get("status"),
+        "exit_code": result.get("exit_code"),
+        "jobs": jobs,
+    }
+    manifest = job_dir / "attempts.jsonl"
+    job_dir.mkdir(parents=True, exist_ok=True)
+    fd = os.open(manifest, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+    try:
+        data = (json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n").encode()
+        written = os.write(fd, data)
+        if written != len(data):
+            raise OSError(f"append incompleto a {manifest}: {written}/{len(data)} byte")
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def main(argv=None, default_job_dir=None) -> int:
     parser = argparse.ArgumentParser(description="Canonical clip jobs wait monitor")
     parser.add_argument("--job-dir", default=str(default_job_dir or ""))
@@ -309,6 +363,11 @@ def main(argv=None, default_job_dir=None) -> int:
             else:
                 flushed_print(f"ALL DONE jobs={len(done_initial)}")
             flushed_print(f"resume: checkpoint completo status={prev_status} exit={prev_code}")
+            try:
+                _append_attempt_manifest(job_dir, payload_dir, prev, mode="resume-complete")
+            except OSError as exc:
+                print(f"ERRORE manifest append-only: {exc}", file=sys.stderr)
+                return 1
             return prev_code
         job_specs = [{"name": p["name"], "job_id": p["job_id"]} for p in pending]
     else:
@@ -327,10 +386,16 @@ def main(argv=None, default_job_dir=None) -> int:
         timeout_s = default_timeout_for(payload_dir, [s["name"] for s in job_specs])
 
     client = VeloxJobClient(args.base, args.token)
-    code, _ = wait_jobs(
+    code, result = wait_jobs(
         job_specs, client, timeout_s=timeout_s, poll_s=args.poll_s,
         json_out=json_out, done_initial=done_initial, print_fn=flushed_print,
     )
+    try:
+        _append_attempt_manifest(job_dir, payload_dir, result,
+                                 mode="resume" if args.resume is not None else "wait")
+    except OSError as exc:
+        print(f"ERRORE manifest append-only: {exc}", file=sys.stderr)
+        return 1
     return code
 
 

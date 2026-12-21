@@ -29,6 +29,21 @@ func (f *FilesystemStager) Prepare(ctx context.Context, req appacq.PrepareReques
 	if req.TTL == 0 {
 		req.TTL = 24 * time.Hour
 	}
+	// Recreate an empty service-owned root removed by a tmpfiles/GC cleanup.
+	// Do not start the download unless the root and free-space probe are valid.
+	if err := os.MkdirAll(f.stagingRoot, 0o750); err != nil {
+		return nil, appacq.Wrap(appacq.ErrAcquisitionPrepareFailed,
+			fmt.Sprintf("ensure staging root %q: %v", f.stagingRoot, err))
+	}
+	info, err := os.Stat(f.stagingRoot)
+	if err != nil {
+		return nil, appacq.Wrap(appacq.ErrAcquisitionPrepareFailed,
+			fmt.Sprintf("stat staging root %q: %v", f.stagingRoot, err))
+	}
+	if !info.IsDir() {
+		return nil, appacq.Wrap(appacq.ErrAcquisitionPrepareFailed,
+			fmt.Sprintf("staging root %q is not a directory", f.stagingRoot))
+	}
 
 	stageID := appacq.DeriveStageID(req.Source)
 	releasePrepareLock := f.acquirePrepareLock(stageID)
@@ -78,7 +93,13 @@ func (f *FilesystemStager) Prepare(ctx context.Context, req appacq.PrepareReques
 	// space. Cache hits never reach this point, so a reused stage is not
 	// penalised by the disk level.
 	if err := f.checkStagingBudget(); err != nil {
-		return nil, err
+		// One repair-and-reprobe handles a root removed after the initial stat.
+		if mkdirErr := os.MkdirAll(f.stagingRoot, 0o750); mkdirErr != nil {
+			return nil, err
+		}
+		if retryErr := f.checkStagingBudget(); retryErr != nil {
+			return nil, retryErr
+		}
 	}
 
 	// ── Download path ────────────────────────────────────────────
@@ -99,7 +120,7 @@ func (f *FilesystemStager) Prepare(ctx context.Context, req appacq.PrepareReques
 	defer cancel()
 
 	var fetchResult FetchResult
-	err := f.fetch(fetchCtx, req, partialPath, func(result FetchResult) {
+	err = f.fetch(fetchCtx, req, partialPath, func(result FetchResult) {
 		fetchResult = result
 	})
 	if err != nil {

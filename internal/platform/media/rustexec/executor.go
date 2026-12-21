@@ -49,6 +49,15 @@ type Executor struct {
 	timeout     time.Duration
 }
 
+type rustExecutionTimeoutContextKey struct{}
+
+func withRustExecutionTimeout(ctx context.Context, timeout time.Duration) context.Context {
+	if timeout <= 0 {
+		return ctx
+	}
+	return context.WithValue(ctx, rustExecutionTimeoutContextKey{}, timeout)
+}
+
 func NewExecutor(binaryPath, ffmpegPath string, log *zap.Logger) *Executor {
 	return NewExecutorWithLimit(binaryPath, ffmpegPath, configuredExecutionSlots(), log)
 }
@@ -141,10 +150,14 @@ func (e *Executor) Run(ctx context.Context, input []byte) ([]byte, []byte, error
 	if e.closed {
 		return nil, nil, fmt.Errorf("rust media executor is closed")
 	}
+	timeout := e.timeout
+	if override, ok := ctx.Value(rustExecutionTimeoutContextKey{}).(time.Duration); ok && override > 0 {
+		timeout = override
+	}
 	runCtx := ctx
 	cancel := func() {}
-	if e.timeout > 0 {
-		runCtx, cancel = context.WithTimeout(ctx, e.timeout)
+	if timeout > 0 {
+		runCtx, cancel = context.WithTimeout(ctx, timeout)
 	}
 	defer cancel()
 	// Single admission control: the runner pool IS the concurrency bound.

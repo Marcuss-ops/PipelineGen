@@ -451,6 +451,7 @@ func (p *VideoProcessor) RenderAudioPlanWithMetrics(ctx context.Context, plan au
 	if err := plan.Validate(); err != nil {
 		return audio.FinalAudioAsset{}, kernelaudio.AudioPipelineMetrics{}, err
 	}
+	ctx = withRustExecutionTimeout(ctx, audioPlanExecutionTimeout(plan))
 	planJSON, err := json.Marshal(plan)
 	if err != nil {
 		return audio.FinalAudioAsset{}, kernelaudio.AudioPipelineMetrics{}, fmt.Errorf("marshal audio plan: %w", err)
@@ -494,6 +495,27 @@ func (p *VideoProcessor) RenderAudioPlanWithMetrics(ctx context.Context, plan au
 		return audio.FinalAudioAsset{}, metrics, fmt.Errorf("rendered audio certification failed: %w", err)
 	}
 	return asset, metrics, nil
+}
+
+// audioPlanExecutionTimeout matches the Rust renderer's finite long-form
+// budget. The generic executor timeout is suitable for short media operations
+// but would cancel a valid 40+ minute audio master before Rust can finish.
+func audioPlanExecutionTimeout(plan audio.CompiledAudioPlan) time.Duration {
+	durationUS := plan.DurationUS
+	if plan.MasterDurationUS > durationUS {
+		durationUS = plan.MasterDurationUS
+	}
+	durationSecs := float64(durationUS) / 1_000_000
+	const fixedMarginSecs = 10 * 60.0
+	const maximumTimeoutSecs = 6 * 60 * 60.0
+	budgetSecs := math.Ceil(durationSecs*3 + fixedMarginSecs)
+	if budgetSecs < fixedMarginSecs {
+		budgetSecs = fixedMarginSecs
+	}
+	if budgetSecs > maximumTimeoutSecs {
+		budgetSecs = maximumTimeoutSecs
+	}
+	return time.Duration(budgetSecs) * time.Second
 }
 
 // SetObservedExecutor attaches the single measurement point decorator to

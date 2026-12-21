@@ -12,13 +12,17 @@ package scriptpreflight
 import (
 	"context"
 	"encoding/json"
+	"fmt"
+	"os"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	"github.com/Marcuss-ops/PipelineGen/pkg/urlutil"
 )
@@ -27,6 +31,19 @@ import (
 // preflight needs.
 type scriptAssetPreflightGate struct {
 	reader operator.AssetInventoryReader
+	mu     sync.Mutex
+	local  map[localProbeIdentity]localProbeResult
+}
+
+type localProbeIdentity struct {
+	path    string
+	size    int64
+	mtimeNS int64
+}
+
+type localProbeResult struct {
+	sha256 string
+	facts  assemblyready.VideoFacts
 }
 
 // NewScriptAssetPreflightGate returns nil when the read model is unavailable, so
@@ -36,10 +53,10 @@ func NewScriptAssetPreflightGate(reader operator.AssetInventoryReader) scriptapi
 	if reader == nil {
 		return nil
 	}
-	return scriptAssetPreflightGate{reader: reader}
+	return &scriptAssetPreflightGate{reader: reader, local: make(map[localProbeIdentity]localProbeResult)}
 }
 
-func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipID string) (scriptapi.AssetPreflightFact, bool, error) {
+func (g *scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipID string) (scriptapi.AssetPreflightFact, bool, error) {
 	inspection, err := g.reader.Get(ctx, clipID)
 	if err != nil {
 		return scriptapi.AssetPreflightFact{}, false, err
@@ -79,7 +96,7 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 			videoProblems = facts.Deficiencies()
 		}
 	}
-	return scriptapi.AssetPreflightFact{
+	fact := scriptapi.AssetPreflightFact{
 		ClipID:           inspection.ID,
 		MediaType:        inspection.MediaType,
 		LifecycleState:   string(inspection.LifecycleState),
@@ -104,12 +121,70 @@ func (g scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipI
 		DriveLink:          driveLink,
 		VideoAssemblyReady: videoReady,
 		VideoProblems:      videoProblems,
-	}, true, nil
+	}
+	if localPath != "" && strings.EqualFold(strings.TrimSpace(inspection.MediaType), "video") {
+		physical, probeErr := g.probeLocalVideo(ctx, localPath)
+		if probeErr != nil {
+			return fact, true, fmt.Errorf("local media certificate for %s: %w", clipID, probeErr)
+		}
+		fact.LocalFileSHA256 = physical.sha256
+		fact.StreamDurationMS = physical.facts.StreamDuration.Milliseconds()
+		fact.FrameCount = physical.facts.FrameCount
+		fact.FPSNum, fact.FPSDen = int64(physical.facts.FPSNum), int64(physical.facts.FPSDen)
+		ready := physical.facts.AssemblyReady()
+		fact.VideoAssemblyReady = &ready
+		fact.VideoProblems = physical.facts.Deficiencies()
+	}
+	return fact, true, nil
+}
+
+func (g *scriptAssetPreflightGate) probeLocalVideo(ctx context.Context, path string) (localProbeResult, error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return localProbeResult{}, err
+	}
+	if !info.Mode().IsRegular() || info.Size() <= 0 {
+		return localProbeResult{}, fmt.Errorf("not a non-empty regular file")
+	}
+	identity := localProbeIdentity{path: path, size: info.Size(), mtimeNS: info.ModTime().UnixNano()}
+	g.mu.Lock()
+	if cached, ok := g.local[identity]; ok {
+		g.mu.Unlock()
+		return cached, nil
+	}
+	g.mu.Unlock()
+
+	sha, size, err := digest.SHA256File(path)
+	if err != nil {
+		return localProbeResult{}, err
+	}
+	if size != identity.size {
+		return localProbeResult{}, fmt.Errorf("file changed while hashing: stat=%d bytes hash=%d bytes", identity.size, size)
+	}
+	facts, err := assemblyready.ProbeVideo(ctx, assemblyready.FFprobePath(""), path)
+	if err != nil {
+		return localProbeResult{}, err
+	}
+	current, err := os.Stat(path)
+	if err != nil {
+		return localProbeResult{}, err
+	}
+	if current.Size() != identity.size || current.ModTime().UnixNano() != identity.mtimeNS {
+		return localProbeResult{}, fmt.Errorf("file changed while probing; certificate discarded")
+	}
+	result := localProbeResult{sha256: strings.ToLower(strings.TrimSpace(sha)), facts: facts}
+	g.mu.Lock()
+	if len(g.local) >= 4096 {
+		g.local = make(map[localProbeIdentity]localProbeResult)
+	}
+	g.local[identity] = result
+	g.mu.Unlock()
+	return result, nil
 }
 
 // FrameCertificate rereads the current catalog row for Gate2. No cached Gate1
 // facts or duration-derived frame estimates are accepted here.
-func (g scriptAssetPreflightGate) FrameCertificate(ctx context.Context, clipID string) (framegate.MediaCertificate, bool, error) {
+func (g *scriptAssetPreflightGate) FrameCertificate(ctx context.Context, clipID string) (framegate.MediaCertificate, bool, error) {
 	fact, found, err := g.PreflightAssetFacts(ctx, clipID)
 	if err != nil || !found {
 		return framegate.MediaCertificate{}, found, err

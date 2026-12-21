@@ -1,0 +1,26 @@
+{
+ "reason": "copertura parziale: finestre euristiche concentrate (news recap o short)",
+ "date": "2026-12-20",
+ "video_id": "Za6bvNrgJ6s",
+ "batch": "lil_baby-Za6bvNrgJ6s",
+ "report": {
+  "video_id": "Za6bvNrgJ6s",
+  "duration_s": 1064.7,
+  "clips": 14,
+  "hooks": 3,
+  "micros": 2,
+  "min_clips": 8,
+  "min_hooks": 2,
+  "min_micro": 2,
+  "bucket_min": 10,
+  "buckets_covered": 2,
+  "min_buckets": 3,
+  "max_gap_min": 2.5,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "buckets 2 < 3"
+  ],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

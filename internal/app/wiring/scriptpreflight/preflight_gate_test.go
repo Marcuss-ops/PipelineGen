@@ -69,7 +69,7 @@ func TestScriptAssetPreflightGateProjectsCanonicalLocationsBeforeLegacyMetadata(
 			{LocationKind: asset.LocationKindDrive, URI: "drive://drive-id", AccessURL: "https://drive.google.com/file/d/canonical/view", ExternalID: "drive-id"},
 		},
 	}
-	fact, found, err := (scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
+	fact, found, err := (&scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
 	if err != nil || !found {
 		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
 	}
@@ -87,7 +87,7 @@ func TestScriptAssetPreflightGateDerivesDriveLinkFromCanonicalColumn(t *testing.
 		DriveFileID:        "drive-column-123",
 		Locations:          []*asset.Location{{LocationKind: asset.LocationKindDrive, URI: "", ExternalID: ""}},
 	}
-	fact, found, err := (scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
+	fact, found, err := (&scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
 	if err != nil || !found {
 		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
 	}
@@ -101,7 +101,7 @@ func TestScriptAssetPreflightGateDriveLocationProjectsDownloadURL(t *testing.T) 
 		AssetInventoryItem: operator.AssetInventoryItem{ID: "clip-1", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 14_000, HasDriveFile: true},
 		Locations:          []*asset.Location{{LocationKind: asset.LocationKindDrive, DownloadURL: "https://drive.example/download/clip-1"}},
 	}
-	fact, found, err := (scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
+	fact, found, err := (&scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
 	if err != nil || !found {
 		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
 	}
@@ -115,7 +115,7 @@ func TestScriptAssetPreflightGateDriveLocationUsesAccessURLWithoutMetadata(t *te
 		AssetInventoryItem: operator.AssetInventoryItem{ID: "clip-1", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 14_000, HasDriveFile: true},
 		Locations:          []*asset.Location{{LocationKind: asset.LocationKindDrive, AccessURL: "https://drive.google.com/file/d/drive-only/view"}},
 	}
-	fact, found, err := (scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
+	fact, found, err := (&scriptAssetPreflightGate{reader: preflightInventoryStub{inspection: inspection}}).PreflightAssetFacts(context.Background(), "clip-1")
 	if err != nil || !found {
 		t.Fatalf("PreflightAssetFacts = found %v, err %v", found, err)
 	}

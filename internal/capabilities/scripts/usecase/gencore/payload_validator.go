@@ -27,7 +27,8 @@ type PayloadValidator struct {
 	maxSourceTextToTargetWordsRatio float64
 	// maxSegmentsCap caps the number of ScriptSegment entries
 	// accepted on a single item. PR-CS-1 / FASE 6 (DoD #8).
-	maxSegmentsCap int
+	maxSegmentsCap                 int
+	maxSegmentRegenerationAttempts int
 }
 
 // NewPayloadValidator builds a validator from the supplied config.
@@ -40,7 +41,18 @@ func NewPayloadValidator(cfg config.ScriptsConfig) *PayloadValidator {
 		maxSourceTextTokens:             cfg.MaxSourceTextTokens,
 		maxSourceTextToTargetWordsRatio: cfg.MaxSourceTextToTargetWordsRatio,
 		maxSegmentsCap:                  cfg.MaxSegmentsCap,
+		maxSegmentRegenerationAttempts:  cfg.MaxSegmentRegenerationAttempts,
 	}
+}
+
+// EffectiveLimits returns the limits enforced by this validator instance.
+// The HTTP preflight uses this same instance so its report cannot drift from
+// the submission verdict.
+func (v *PayloadValidator) EffectiveLimits() (maxSegmentsPerItem, maxSegmentRegenerationAttempts int) {
+	if v == nil {
+		return 50, 2
+	}
+	return v.maxSegmentsCap, v.maxSegmentRegenerationAttempts
 }
 
 // NewDefaultPayloadValidator returns a validator with sensible

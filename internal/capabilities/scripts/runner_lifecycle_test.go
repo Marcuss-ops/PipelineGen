@@ -38,6 +38,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
 
 func TestRenderSetSatisfiesExpectation(t *testing.T) {
@@ -243,6 +244,22 @@ func TestRetryDelay(t *testing.T) {
 	assert.Equal(t, 80*time.Second, RetryDelay(4), "attempt 4: 80s")
 	assert.Equal(t, 120*time.Second, RetryDelay(5), "attempt 5: capped at 120s")
 	assert.Equal(t, 120*time.Second, RetryDelay(10), "attempt 10: capped at 120s")
+}
+
+func TestFailRunWithRetryUsesThreeTotalExecutions(t *testing.T) {
+	runner, repo, _, _, _, _ := newTestRunner()
+	runID := "run-three-total-executions"
+	require.NoError(t, repo.Create(context.Background(), &GenerationRun{
+		ID: runID, Status: RunStatusRunning, CurrentStage: StageRenderingVideo, AttemptCount: MaxRetries - 1,
+	}))
+
+	runner.failRunWithRetry(context.Background(), runID, StageRenderingVideo,
+		&retry.TransientInfrastructureError{Err: errors.New("renderer transient failure")})
+
+	failed, err := repo.Get(context.Background(), runID)
+	require.NoError(t, err)
+	require.Equal(t, MaxRetries, failed.AttemptCount)
+	require.Nil(t, failed.NextRetryAt, "the third failed execution is terminal")
 }
 
 func TestShouldRetry(t *testing.T) {

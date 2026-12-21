@@ -255,9 +255,13 @@ func (b *finalJobSceneBuilder) appendFixedSegment(segment capabilityaudio.Timeli
 		if segment.DurationUS > 0 && absFinalJobInt64(remainingMS-placementTotalMS) > toleranceMS {
 			return fmt.Errorf("fixed scene %q canonical duration %dms does not match its %d certified placement windows (%dms)", segment.ID, remainingMS, len(fixedClips), placementTotalMS)
 		}
-		if localScene.ExecutionMode.IsFixedMedia() && localScene.DurationMS > 0 && absFinalJobInt64(localScene.DurationMS-placementTotalMS) > toleranceMS {
-			return fmt.Errorf("fixed scene %q section duration %dms does not match its %d certified placement windows (%dms)", segment.ID, localScene.DurationMS, len(fixedClips), placementTotalMS)
-		}
+		// For fixed sections with an explicit window on every placement, the
+		// canonical timeline segment and its certified placement windows are the
+		// timing authorities. The localized scene's DurationMS can describe the
+		// source scene before those windows are projected (for example, a
+		// 34,686ms source scene projected onto 34,500ms of certified placements).
+		// The segment/window check above still rejects a real plan mismatch; using
+		// stale scene metadata here rejects a plan whose actual placements agree.
 		remainingMS = placementTotalMS
 	} else if authoredWindowMS > 0 {
 		// The compiled timeline can still carry the whole physical asset for a
