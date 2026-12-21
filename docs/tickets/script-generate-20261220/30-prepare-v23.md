@@ -1,0 +1,11 @@
+# SG-30 · P0 · Riconciliare PREPARE prima di riprendere v23
+
+Aperto · 21 dicembre 2026 · [Indice](AUDIT-DOPPI-PROCESSI.md)
+
+La durata dell'attesa è riferita nel resoconto. Distinguere il tentativo originale dal successivo errore locale. [PrepareFinalJobSource](../../../internal/app/modules/script/remote_final_job_split.go#L43-L109) costruisce il piano prima della chiamata PrepareJob. Un errore del builder su un tentativo non prova che il precedente sia arrivato al Master né che sia fallito.
+
+1. Congelare gli invii automatici del solo episodio durante il recupero. Leggere /api/jobs/:id/full e receipt persistente, compresi run_id, digest del piano base, idempotency key, Split, stato e remote_job_id. Correlare con Master 51 per ID o chiave e Worker 57 per assegnazione. Cercare anche un eventuale artifact o file Drive già pubblicato. Non sovrascrivere l'intento iniziale.
+2. Se esiste output, verificare digest e dimensione e riprendere solo la consegna necessaria. Se attivo collegarsi allo stato esistente. Se PREPARED e piano invariato, completare FINALIZE sullo stesso ID con overlay verificati. Se il piano cambia, evitare di finalizzare un piano incompatibile, riconciliare il predecessore e aprire una revisione distinta solo dopo esclusione di lavoro concorrente.
+3. Senza ID distinguere [NotSent ed esito ambiguo](../../../internal/capabilities/scripts/final_job_split.go#L93-L123). Nel primo caso correggere localmente. Nel secondo ricercare l'intento o ripetere la stessa richiesta immutabile con la stessa chiave sotto idempotenza garantita. Se non verificabile mantenere sospeso. Non cambiare chiave per un timeout.
+4. Strumentare separatamente build locale, preflight, invio HTTP, prima risposta, acquisizione asset e stato remoto. Aggiungere deadline per fase, heartbeat e limite senza progresso. Dopo perdita di risposta mantenere stato da riconciliare. Testare crash prima e dopo accettazione, perdita di risposta, ripresa dopo restart e piano cambiato.
+5. Verificare MP4 decodificabile, durata audio/video, lingua, ultimi fotogrammi, passaggio all'epilogo e assenza di visual ripetuti in modo indesiderato. Confrontare file Drive con hash e byte dell'output, scaricandolo per la verifica se necessario. Richiedere consegna terminale e un solo MP4 finale nella destinazione dell'episodio. Sbloccare il batch soltanto dopo queste verifiche.
