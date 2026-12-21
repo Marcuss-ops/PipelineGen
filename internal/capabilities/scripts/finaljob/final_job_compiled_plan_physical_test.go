@@ -142,6 +142,25 @@ func TestAlignRejectsConflictingPhysicalMetadata(t *testing.T) {
 
 // A placement adds fields to its own copy: the shared map keeps the physical
 // duration that every other scene and the runtime ref depend on.
+// V28-02: the physical extent projection must not overwrite a certified plan
+// asset with a discordant scene certificate.
+func TestPhysicalExtentProjectionRejectsConflictingCertificate(t *testing.T) {
+	assets := &finalJobPlanAssets{items: []FinalJobPlanAsset{{
+		AssetID: "asset-1", SHA256: strings.Repeat("a", 64), SizeBytes: 1024, Kind: "video",
+		DurationUS: 14_000_000, FrameCount: 336,
+	}}}
+	scenes := []FinalJobRemoteScene{{SceneID: "scene-7", Stock: map[string]any{
+		"asset_id": "asset-1", "duration_us": int64(7_000_000), "frame_count": int64(168),
+	}}}
+	_, err := finalJobPhysicalAssetsFromRegistry(scenes, assets)
+	if err == nil {
+		t.Fatal("conflicting scene certificate was projected over the registry")
+	}
+	if !strings.Contains(err.Error(), "scene:scene-7") || !strings.Contains(err.Error(), "plan_asset_registry") {
+		t.Fatalf("error %q must name both provenances", err)
+	}
+}
+
 func TestCloneFinalJobAssetMapIsolatesPlacement(t *testing.T) {
 	shared := map[string]any{"asset_id": "post-01", "duration_ms": int64(8_458), "duration_us": int64(8_458_000)}
 	placement := cloneFinalJobAssetMap(shared)

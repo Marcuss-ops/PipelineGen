@@ -29,12 +29,14 @@ package localization
 
 import (
 	"context"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/filesystem"
 )
 
 // RenderSource names WHERE a certified artifact's bytes came from. It is the
@@ -198,7 +200,7 @@ func (r *LocalizedClipRenderer) reusedArtifact(ctx context.Context, plan Localiz
 		recordReuseMiss(reason)
 		return LocalizedClipArtifact{}, false
 	}
-	if reason := r.ensureReusableBytes(ctx, cached); reason != "" {
+	if reason := r.ensureReusableBytes(ctx, plan, cached); reason != "" {
 		recordReuseMiss(reason)
 		return LocalizedClipArtifact{}, false
 	}
@@ -248,15 +250,34 @@ func (r *LocalizedClipRenderer) reusedArtifact(ctx context.Context, plan Localiz
 
 // ensureReusableBytes makes a cache row usable, returning "" on success or the
 // metric reason it could not. When the recorded local file still hashes to the
-// certified digest the row is used as-is (the common case). Otherwise, if the
-// row carries a durable ArtifactURL and the render boundary can hydrate it, the
-// object is materialized under the reuse directory, verified again from the
-// bytes on disk, and only then accepted. Anything short of that is a MISS.
-func (r *LocalizedClipRenderer) ensureReusableBytes(ctx context.Context, cached *ReusedRenderArtifact) string {
+// certified digest it is used (and, if it is a legacy path, migrated by a
+// verified copy to the canonical variants/v2 path). Otherwise, if the row
+// carries a durable ArtifactURL and the render boundary can hydrate it, the
+// object is materialized to a temporary file, verified from disk, and
+// published atomically. A destination that already holds different bytes is
+// never replaced. Anything short of that is a MISS.
+func (r *LocalizedClipRenderer) ensureReusableBytes(ctx context.Context, plan LocalizedClipPlan, cached *ReusedRenderArtifact) string {
 	verifyStart := time.Now()
 	verified := reusableBytes(cached)
 	LocalizedRenderReuseVerifySeconds.Observe(time.Since(verifyStart).Seconds())
+
+	canonicalPath := ""
+	if strings.TrimSpace(r.reuseDir) != "" {
+		path, err := VariantOutputPath(r.reuseDir, plan)
+		if err != nil {
+			return "unverifiable_bytes"
+		}
+		canonicalPath = path
+	}
 	if verified {
+		if canonicalPath == "" || sameVariantPath(cached.LocalPath, canonicalPath) {
+			return ""
+		}
+		// Legacy response path with matching receipt digest: migrate by a
+		// verified COPY. The old MP4 is never renamed or deleted globally.
+		if reason := r.migrateLegacyVariant(ctx, cached, canonicalPath); reason != "" {
+			return reason
+		}
 		return ""
 	}
 	if cached == nil || strings.TrimSpace(cached.ArtifactURL) == "" || strings.TrimSpace(r.reuseDir) == "" {
@@ -266,14 +287,17 @@ func (r *LocalizedClipRenderer) ensureReusableBytes(ctx context.Context, cached 
 	if !ok {
 		return "unverifiable_bytes"
 	}
-	if err := os.MkdirAll(r.reuseDir, 0o755); err != nil {
+	if canonicalPath == "" {
+		var err error
+		canonicalPath, err = VariantOutputPath(r.reuseDir, plan)
+		if err != nil {
+			return "unverifiable_bytes"
+		}
+	}
+	if err := os.MkdirAll(filepath.Dir(canonicalPath), 0o755); err != nil {
 		return "hydrate_failed"
 	}
-	// Content-addressed filename: the same fingerprint reuses the same local
-	// file on the next run, and concurrent hydrations of identical bytes race
-	// only on an atomic rename.
-	destPath := filepath.Join(r.reuseDir, digest.SHA256String(cached.Fingerprint)+".mp4")
-	tmp, err := os.CreateTemp(r.reuseDir, "reuse-*.mp4.part")
+	tmp, err := os.CreateTemp(filepath.Dir(canonicalPath), ".hydrate-*.part")
 	if err != nil {
 		return "hydrate_failed"
 	}
@@ -286,22 +310,83 @@ func (r *LocalizedClipRenderer) ensureReusableBytes(ctx context.Context, cached 
 		LocalizedRenderReuseVerifySeconds.Observe(time.Since(hydrateStart).Seconds())
 		return "hydrate_failed"
 	}
-	if err := os.Rename(tmpPath, destPath); err != nil {
+	sha, size, err := digest.SHA256File(tmpPath)
+	if err != nil || size != cached.SizeBytes || !strings.EqualFold(sha, cached.SHA256) {
+		_ = os.Remove(tmpPath)
+		LocalizedRenderReuseVerifySeconds.Observe(time.Since(hydrateStart).Seconds())
+		return "hydrate_failed"
+	}
+	if _, _, err := filesystem.PublishStagedFile(tmpPath, canonicalPath, sha, size); err != nil {
 		_ = os.Remove(tmpPath)
 		return "hydrate_failed"
 	}
-	cached.LocalPath = destPath
+	_ = os.Remove(tmpPath)
+	cached.LocalPath = canonicalPath
 	verifyStart = time.Now()
 	verified = reusableBytes(cached)
 	LocalizedRenderReuseVerifySeconds.Observe(time.Since(verifyStart).Seconds())
 	if !verified {
 		return "hydrate_failed"
 	}
-	// Remember the local materialization so the next hit on this host reads it
-	// instead of downloading the same bytes again. Best-effort: the artifact is
-	// already certified, so a failed write must not turn a hit into a miss.
+	// Save the receipt only after the verified bytes are published.
 	_ = r.reuseCache.Store(ctx, *cached)
 	return ""
+}
+
+// migrateLegacyVariant copies a verified legacy artifact to the canonical
+// variant path and publishes it atomically. The source path is left in place;
+// this is a migration, never a global rename.
+func (r *LocalizedClipRenderer) migrateLegacyVariant(ctx context.Context, cached *ReusedRenderArtifact, canonicalPath string) string {
+	if cached == nil || !reusableBytes(cached) {
+		return "legacy_digest_mismatch"
+	}
+	if err := os.MkdirAll(filepath.Dir(canonicalPath), 0o755); err != nil {
+		return "migrate_failed"
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(canonicalPath), ".legacy-migrate-*.part")
+	if err != nil {
+		return "migrate_failed"
+	}
+	tmpPath := tmp.Name()
+	defer func() { _ = os.Remove(tmpPath) }()
+	src, err := os.Open(cached.LocalPath)
+	if err != nil {
+		_ = tmp.Close()
+		return "legacy_unreadable"
+	}
+	_, copyErr := io.Copy(tmp, src)
+	_ = src.Close()
+	syncErr := tmp.Sync()
+	closeErr := tmp.Close()
+	if copyErr != nil || syncErr != nil || closeErr != nil {
+		return "migrate_failed"
+	}
+	sha, size, err := digest.SHA256File(tmpPath)
+	if err != nil || size != cached.SizeBytes || !strings.EqualFold(sha, cached.SHA256) {
+		return "legacy_digest_mismatch"
+	}
+	publishedSHA, publishedSize, err := filesystem.PublishStagedFile(tmpPath, canonicalPath, sha, size)
+	if err != nil {
+		return "migrate_conflict"
+	}
+	cached.LocalPath = canonicalPath
+	cached.SHA256 = strings.ToLower(publishedSHA)
+	cached.SizeBytes = publishedSize
+	// Save the receipt only after the verified migration is published.
+	_ = r.reuseCache.Store(ctx, *cached)
+	return ""
+}
+
+func sameVariantPath(a, b string) bool {
+	if strings.TrimSpace(a) == "" || strings.TrimSpace(b) == "" {
+		return false
+	}
+	absA, errA := filepath.Abs(a)
+	absB, errB := filepath.Abs(b)
+	if errA == nil && errB == nil {
+		return filepath.Clean(absA) == filepath.Clean(absB)
+	}
+	return filepath.Clean(a) == filepath.Clean(b)
 }
 
 // reusableBytes verifies that the cached record still describes bytes on disk:

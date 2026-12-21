@@ -2,6 +2,7 @@ package finaljob
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -9,6 +10,60 @@ import (
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
+
+// ErrFinalJobAssetIntegrity marks a physical certificate conflict: the same
+// asset identity (id / SHA / size / kind) was described by two references with
+// different physical facts. This is an integrity verdict, not a retryable
+// publication error; promotion must stop and the bytes matching the digest
+// must be re-verified.
+var ErrFinalJobAssetIntegrity = errors.New("final_job asset integrity conflict")
+
+// finalJobAssetPhysicalFacts describes the physical fields of one asset
+// certificate. Placement windows belong to the segment and are never compared
+// here.
+type finalJobAssetPhysicalFacts struct {
+	DurationUS int64
+	FrameCount int64
+	Width      int
+	Height     int
+	AssetKey   string
+}
+
+func finalJobAssetPhysicalFactsOf(asset FinalJobPlanAsset) finalJobAssetPhysicalFacts {
+	return finalJobAssetPhysicalFacts{
+		DurationUS: asset.DurationUS,
+		FrameCount: asset.FrameCount,
+		Width:      asset.Width,
+		Height:     asset.Height,
+		AssetKey:   asset.AssetKey,
+	}
+}
+
+// finalJobPhysicalFactsAgree compares only positive physical facts of the same
+// nature. Duration carries a 1ms container-rounding tolerance when both sides
+// certify the same frame count; a frame-count mismatch or a larger duration
+// mismatch is a discordant certificate and must fail closed.
+func finalJobPhysicalFactsAgree(prior, current finalJobAssetPhysicalFacts) error {
+	if prior.FrameCount > 0 && current.FrameCount > 0 && prior.FrameCount != current.FrameCount {
+		return fmt.Errorf("conflicting physical metadata frame_count: %d vs %d", prior.FrameCount, current.FrameCount)
+	}
+	if prior.DurationUS > 0 && current.DurationUS > 0 {
+		diff := prior.DurationUS - current.DurationUS
+		if diff < 0 {
+			diff = -diff
+		}
+		if diff > 1_000 && prior.FrameCount > 0 && current.FrameCount > 0 {
+			return fmt.Errorf("conflicting physical metadata duration_us: %d vs %d", prior.DurationUS, current.DurationUS)
+		}
+	}
+	if prior.Width > 0 && current.Width > 0 && prior.Width != current.Width {
+		return fmt.Errorf("conflicting physical metadata width: %d vs %d", prior.Width, current.Width)
+	}
+	if prior.Height > 0 && current.Height > 0 && prior.Height != current.Height {
+		return fmt.Errorf("conflicting physical metadata height: %d vs %d", prior.Height, current.Height)
+	}
+	return nil
+}
 
 // AlignFinalJobCompiledPlanAssetIDs binds the compiled plan to the exact
 // runtime identities the worker will prefetch. Objectstore assets are keyed by
@@ -46,13 +101,25 @@ func AlignFinalJobCompiledPlanAssetIDs(rawPlan string, runtimeAssets []any) (str
 func finalJobRefsAgree(prior, next map[string]any) error {
 	for _, key := range []string{"size_bytes", "duration_us", "frame_count", "width", "height"} {
 		before, after := finalJobInt64(prior[key]), finalJobInt64(next[key])
-		if before > 0 && after > 0 && before != after {
-			return fmt.Errorf("conflicting physical metadata %s: %d vs %d", key, before, after)
+		if before <= 0 || after <= 0 || before == after {
+			continue
 		}
+		if key == "duration_us" {
+			// Container rounding can differ by at most 1ms when the frame
+			// certificate agrees; anything larger is a physical conflict.
+			diff := before - after
+			if diff < 0 {
+				diff = -diff
+			}
+			if diff <= 1_000 {
+				continue
+			}
+		}
+		return fmt.Errorf("%w: conflicting physical metadata %s: %d vs %d", ErrFinalJobAssetIntegrity, key, before, after)
 	}
 	if before := FinalJobStringValue(prior["kind"]); before != "" {
 		if after := FinalJobStringValue(next["kind"]); after != "" && !strings.EqualFold(before, after) {
-			return fmt.Errorf("conflicting kind %q vs %q", before, after)
+			return fmt.Errorf("%w: conflicting kind %q vs %q", ErrFinalJobAssetIntegrity, before, after)
 		}
 	}
 	return nil
@@ -264,6 +331,7 @@ func reconcileFinalJobPlanAssetDurations(plan *FinalJobCompiledPlan, runtimeAsse
 		return nil
 	}
 	durations := make(map[string]int64, len(runtimeAssets))
+	frameCounts := make(map[string]int64, len(runtimeAssets))
 	for index, runtimeAsset := range runtimeAssets {
 		ref, err := runtimeAsset.Map()
 		if err != nil {
@@ -277,24 +345,59 @@ func reconcileFinalJobPlanAssetDurations(plan *FinalJobCompiledPlan, runtimeAsse
 		if duration <= 0 {
 			duration = finalJobInt64(ref["duration_ms"]) * 1000
 		}
-		if duration <= 0 {
-			continue
+		if duration > 0 {
+			if prior := durations[sha]; prior > 0 && prior != duration {
+				return fmt.Errorf("%w: final_job runtime assets disagree on physical duration for %s: %d vs %d", ErrFinalJobAssetIntegrity, sha, prior, duration)
+			}
+			durations[sha] = duration
 		}
-		if prior := durations[sha]; prior > 0 && prior != duration {
-			return fmt.Errorf("final_job runtime assets disagree on physical duration for %s: %d vs %d", sha, prior, duration)
+		if frames := finalJobInt64(ref["frame_count"]); frames > 0 {
+			if prior := frameCounts[sha]; prior > 0 && prior != frames {
+				return fmt.Errorf("%w: final_job runtime assets disagree on physical frame_count for %s: %d vs %d", ErrFinalJobAssetIntegrity, sha, prior, frames)
+			}
+			frameCounts[sha] = frames
 		}
-		durations[sha] = duration
+	}
+	fpsNum, fpsDen := int64(plan.Output.FPSNum), int64(plan.Output.FPSDen)
+	if fpsNum <= 0 || fpsDen <= 0 {
+		output := FinalJobPlanOutputBlock()
+		fpsNum, fpsDen = int64(output.FPSNum), int64(output.FPSDen)
 	}
 	assetsByID := make(map[string]*FinalJobPlanAsset, len(plan.Assets))
 	for index := range plan.Assets {
 		asset := &plan.Assets[index]
 		assetsByID[asset.AssetID] = asset
-		if duration := durations[strings.ToLower(strings.TrimSpace(asset.SHA256))]; duration > 0 &&
+		sha := strings.ToLower(strings.TrimSpace(asset.SHA256))
+		runtimeFrames := frameCounts[sha]
+		if runtimeFrames > 0 && asset.FrameCount > 0 && runtimeFrames != asset.FrameCount {
+			return fmt.Errorf("%w: asset %q physical frame_count %d conflicts with runtime certificate %d for sha %s", ErrFinalJobAssetIntegrity, asset.AssetID, asset.FrameCount, runtimeFrames, sha)
+		}
+		if asset.FrameCount <= 0 && runtimeFrames > 0 {
+			asset.FrameCount = runtimeFrames
+		}
+		if duration := durations[sha]; duration > 0 &&
 			(asset.DurationUS <= 0 || duration < asset.DurationUS) {
 			// Reconciliation is a bound, not an override: runtime metadata may
 			// be stale and longer than the sealed plan's measured video stream.
 			// Never widen a source window beyond either duration.
 			asset.DurationUS = duration
+			if asset.FrameCount > 0 {
+				if runtimeFrames > 0 {
+					asset.FrameCount = runtimeFrames
+				} else {
+					// Keep the certified tuple coherent when only the duration
+					// changed: derive frames on the same output grid instead of
+					// keeping a frame count that no longer fits the duration.
+					tolerance := FinalJobFrameStartUS(1, fpsNum, fpsDen)
+					if FinalJobFrameStartUS(asset.FrameCount, fpsNum, fpsDen) > asset.DurationUS+tolerance {
+						frames := FinalJobFrameAtUS(asset.DurationUS, fpsNum, fpsDen)
+						if frames > 0 && FinalJobFrameStartUS(frames, fpsNum, fpsDen) > asset.DurationUS {
+							frames--
+						}
+						asset.FrameCount = frames
+					}
+				}
+			}
 		}
 	}
 	for trackIndex, track := range plan.VideoTracks {
@@ -371,13 +474,44 @@ func (a *finalJobPlanAssets) add(asset FinalJobPlanAsset) error {
 			// stale catalog row from "conflicting identity" alone, and the two
 			// references may come from different payload phases (stock scene vs
 			// dedicated overlay row). AssetKey is the producer's locator.
-			return fmt.Errorf("asset %q was referenced with conflicting identity: prior{sha256=%s size_bytes=%d kind=%s key=%s} current{sha256=%s size_bytes=%d kind=%s key=%s}",
-				asset.AssetID,
+			return fmt.Errorf("%w: asset %q was referenced with conflicting identity: prior{sha256=%s size_bytes=%d kind=%s key=%s} current{sha256=%s size_bytes=%d kind=%s key=%s}",
+				ErrFinalJobAssetIntegrity, asset.AssetID,
 				prior.SHA256, prior.SizeBytes, prior.Kind, prior.AssetKey,
 				asset.SHA256, asset.SizeBytes, asset.Kind, asset.AssetKey)
 		}
-		if asset.DurationUS > prior.DurationUS {
+		priorFacts := finalJobAssetPhysicalFactsOf(prior)
+		currentFacts := finalJobAssetPhysicalFactsOf(asset)
+		if err := finalJobPhysicalFactsAgree(priorFacts, currentFacts); err != nil {
+			return fmt.Errorf("%w: asset %q %v: prior{duration_us=%d frame_count=%d width=%d height=%d key=%q} current{duration_us=%d frame_count=%d width=%d height=%d key=%q}",
+				ErrFinalJobAssetIntegrity, asset.AssetID, err,
+				prior.DurationUS, prior.FrameCount, prior.Width, prior.Height, prior.AssetKey,
+				asset.DurationUS, asset.FrameCount, asset.Width, asset.Height, asset.AssetKey)
+		}
+		// Replace the physical certificate as ONE unit. Never keep one field
+		// from the prior reference and another from the current reference:
+		// that is how a 14s duration could keep a 168-frame count.
+		switch {
+		case prior.FrameCount > 0 && asset.FrameCount > 0:
+			// Both certify a coherent certificate; it already agreed above.
+		case prior.FrameCount > 0:
+			// The current reference carries no frame certificate: keep the full
+			// certified tuple instead of extending duration over stale frames.
+		case asset.FrameCount > 0:
 			a.items[i].DurationUS = asset.DurationUS
+			a.items[i].FrameCount = asset.FrameCount
+			if asset.Width > 0 {
+				a.items[i].Width = asset.Width
+			}
+			if asset.Height > 0 {
+				a.items[i].Height = asset.Height
+			}
+		default:
+			// Legacy duration-only references (both without frames): retain the
+			// longest declared source span. FrameCount stays zero and readers
+			// derive it from the chosen duration, so the tuple stays coherent.
+			if asset.DurationUS > prior.DurationUS {
+				a.items[i].DurationUS = asset.DurationUS
+			}
 		}
 		return nil
 	}
@@ -437,6 +571,10 @@ func (a *finalJobPlanAssets) extendSourceExtent(AssetID string, sourceEndUS int6
 	for i := range a.items {
 		if a.items[i].AssetID == AssetID && sourceEndUS > a.items[i].DurationUS {
 			a.items[i].DurationUS = sourceEndUS
+			// Do not keep a frame count certified against the shorter extent:
+			// readers will derive frames from the extended duration instead of
+			// combining a new duration with an old frame count.
+			a.items[i].FrameCount = 0
 		}
 	}
 }

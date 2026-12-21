@@ -43,6 +43,38 @@ func TestFinalJobRenderedCertificationProjectsCopyReadyV3(t *testing.T) {
 	}
 }
 
+// V28-02: an incoherent certificate (14s duration with only 168 frames at
+// 24fps) must not be promoted to a runtime asset, and a coherent 336-frame /
+// 14s certificate still projects.
+func TestFinalJobRenderedCertificationRejectsIncoherentFrameDuration(t *testing.T) {
+	ready := contract.LocalizedRenderResult{
+		ProfileID: kernelmedia.OverlayVideoOnlyProfileID, CopyEligible: true,
+		FirstFrameKeyframe: true, ClosedGOP: true,
+		ExtradataSHA256: kernelmedia.CanonicalVideoExtradataSHA256,
+	}
+	incoherent := ready
+	incoherent.FrameCount = 168
+	incoherent.DurationUS = 14_000_000
+	asset := finalJobRenderedCertification(map[string]any{"asset_id": "a"}, incoherent)
+	if _, ok := asset["frame_count"]; ok {
+		t.Fatalf("incoherent frame/duration tuple was projected: %v", asset)
+	}
+	if rendered := (contract.LocalizedRenderResult{SceneID: "s", ClipID: "c", SHA256: strings.Repeat("a", 64), DurationMS: 14_000, FrameCount: 168, DurationUS: 14_000_000}); LocalizedRenderIsCertifiedClip(rendered) {
+		t.Fatal("LocalizedRenderIsCertifiedClip accepted an incoherent frame/duration tuple")
+	}
+
+	coherent := ready
+	coherent.FrameCount = 336
+	coherent.DurationUS = 14_000_000
+	asset = finalJobRenderedCertification(map[string]any{"asset_id": "a"}, coherent)
+	if got := asset["frame_count"]; got != int64(336) {
+		t.Fatalf("coherent frame_count = %v, want 336", got)
+	}
+	if got := asset["duration_us"]; got != int64(14_000_000) {
+		t.Fatalf("coherent duration_us = %v, want 14000000", got)
+	}
+}
+
 // Fail-closed: an artifact the renderer did not certify as copy-ready, or one
 // of another lane, must leave the asset untouched so the normal prepare lane
 // (which probes the bytes) decides.

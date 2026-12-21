@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -474,6 +475,79 @@ func TestMaterializeArtifactRejectsSizeAndHashDrift(t *testing.T) {
 	}
 	if _, _, err := materializeArtifact(context.Background(), url, filepath.Join(t.TempDir(), "hash.mp4"), int64(len(payload)), strings.Repeat("0", 64)); err == nil {
 		t.Fatal("hash drift must fail closed")
+	}
+}
+
+// V28-01: materialization must publish atomically and never replace a
+// different result already present at the destination path.
+func TestMaterializeArtifactDoesNotReplaceDifferentDestination(t *testing.T) {
+	payload := []byte("certified clip bytes")
+	sum := sha256.Sum256(payload)
+	hash := hex.EncodeToString(sum[:])
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write(payload)
+	}))
+	defer srv.Close()
+
+	out := filepath.Join(t.TempDir(), "variants", "v2", "variant.mp4")
+	if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	existing := []byte("a different certified variant")
+	if err := os.WriteFile(out, existing, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := materializeArtifact(context.Background(), srv.URL+"/objects/"+hash, out, int64(len(payload)), hash); err == nil {
+		t.Fatal("materialize replaced a destination holding different bytes")
+	}
+	got, err := os.ReadFile(out)
+	if err != nil || string(got) != string(existing) {
+		t.Fatalf("destination mutated to %q/%v, want %q", got, err, existing)
+	}
+}
+
+// V28-01: concurrent producers of the same variant converge on one complete
+// file and never expose a temporary/partial file at the destination.
+func TestMaterializeArtifactParallelSameVariant(t *testing.T) {
+	payload := []byte("certified clip bytes for concurrent writers")
+	sum := sha256.Sum256(payload)
+	hash := hex.EncodeToString(sum[:])
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write(payload)
+	}))
+	defer srv.Close()
+
+	dir := t.TempDir()
+	out := filepath.Join(dir, "variants", "v2", "parallel.mp4")
+	const writers = 6
+	var wg sync.WaitGroup
+	errs := make(chan error, writers)
+	for i := 0; i < writers; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if _, _, err := materializeArtifact(context.Background(), srv.URL+"/objects/"+hash, out, int64(len(payload)), hash); err != nil {
+				errs <- err
+			}
+		}()
+	}
+	wg.Wait()
+	close(errs)
+	for err := range errs {
+		t.Fatalf("parallel materialize failed: %v", err)
+	}
+	got, err := os.ReadFile(out)
+	if err != nil || string(got) != string(payload) {
+		t.Fatalf("materialized bytes = %q/%v, want complete payload", got, err)
+	}
+	entries, err := os.ReadDir(filepath.Dir(out))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, entry := range entries {
+		if strings.HasSuffix(entry.Name(), ".part") {
+			t.Fatalf("temporary part file left behind: %s", entry.Name())
+		}
 	}
 }
 

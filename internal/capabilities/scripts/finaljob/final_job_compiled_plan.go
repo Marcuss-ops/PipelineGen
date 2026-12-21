@@ -141,7 +141,11 @@ func buildFinalJobCompiledPlanTyped(scenes []FinalJobRemoteScene, overlayRows []
 	if err != nil {
 		return nil, nil, err
 	}
-	segments, err := finalJobComposePlanSegments(base, windows, timelineDurationUS, fpsNum, fpsDen, finalJobPhysicalAssetsFromRegistry(scenes, assets))
+	physical, err := finalJobPhysicalAssetsFromRegistry(scenes, assets)
+	if err != nil {
+		return nil, nil, err
+	}
+	segments, err := finalJobComposePlanSegments(base, windows, timelineDurationUS, fpsNum, fpsDen, physical)
 	if err != nil {
 		return nil, nil, err
 	}

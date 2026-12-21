@@ -15,6 +15,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	renderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/filesystem"
 	queueclient "github.com/Marcuss-ops/RenderingGen/queue/client"
 	"golang.org/x/sync/errgroup"
 )
@@ -86,18 +87,28 @@ func materializeArtifact(ctx context.Context, rawURL, outputPath string, expecte
 	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
 		return "", 0, fmt.Errorf("artifact download HTTP %d", resp.StatusCode)
 	}
-	file, err := os.OpenFile(outputPath, os.O_CREATE|os.O_RDWR|os.O_TRUNC, 0o600)
+	// Write to a unique temporary file on the destination filesystem, certify
+	// size + digest, then publish atomically. A crash can never leave a partial
+	// file at the variant path, and concurrent producers of the same variant
+	// cannot replace each other's result.
+	tmp, err := os.CreateTemp(filepath.Dir(outputPath), ".artifact-*.part")
 	if err != nil {
-		return "", 0, err
+		return "", 0, fmt.Errorf("create temporary artifact file: %w", err)
 	}
+	tmpPath := tmp.Name()
+	defer func() { _ = os.Remove(tmpPath) }()
 	hasher := digest.NewSHA256()
-	written, copyErr := io.Copy(io.MultiWriter(file, hasher), resp.Body)
-	closeErr := file.Close()
+	written, copyErr := io.Copy(io.MultiWriter(tmp, hasher), resp.Body)
+	syncErr := tmp.Sync()
+	closeErr := tmp.Close()
 	if copyErr != nil {
 		return "", 0, copyErr
 	}
+	if syncErr != nil {
+		return "", 0, fmt.Errorf("sync downloaded artifact: %w", syncErr)
+	}
 	if closeErr != nil {
-		return "", 0, closeErr
+		return "", 0, fmt.Errorf("close downloaded artifact: %w", closeErr)
 	}
 	gotSHA := hex.EncodeToString(hasher.Sum(nil))
 	if expectedSize > 0 && written != expectedSize {
@@ -106,7 +117,11 @@ func materializeArtifact(ctx context.Context, rawURL, outputPath string, expecte
 	if expectedSHA != "" && !strings.EqualFold(gotSHA, expectedSHA) {
 		return "", 0, fmt.Errorf("artifact hash %s, want %s", gotSHA, expectedSHA)
 	}
-	return gotSHA, written, nil
+	publishedSHA, publishedSize, err := filesystem.PublishStagedFile(tmpPath, outputPath, gotSHA, written)
+	if err != nil {
+		return "", 0, fmt.Errorf("publish certified artifact: %w", err)
+	}
+	return publishedSHA, publishedSize, nil
 }
 
 // prefetchClipAssets publishes the already-resolved local assets to the

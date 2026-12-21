@@ -3,6 +3,9 @@ package finaljob
 import (
 	"context"
 	"fmt"
+	"io"
+	"net/http"
+	"os"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
@@ -131,6 +134,9 @@ func CertifiedLocalizedRenderForUniqueWholeClip(result *contract.GenerateResult,
 
 func LocalizedRenderIsCertifiedClip(rendered contract.LocalizedRenderResult) bool {
 	if len(strings.TrimSpace(rendered.SHA256)) != 64 || rendered.DurationMS <= 0 {
+		return false
+	}
+	if !finalJobRenderedCertificateCoherent(rendered) {
 		return false
 	}
 	if !FinalJobObjectStoreConfigured() {
@@ -281,98 +287,150 @@ func RenderedClipAssetRef(ctx context.Context, resolver FinalJobAssetResolver, r
 		return finalJobRenderedCertification(map[string]any{"asset_id": AssetID, "drive_file_id": driveID, "url": driveFileWebLink(driveID),
 			"sha256": strings.TrimSpace(rendered.SHA256), "size_bytes": size, "duration_ms": rendered.DurationMS}, rendered), rendered.DurationMS, nil
 	}
-	driveID := strings.TrimSpace(rendered.DriveFileID)
-	sha := strings.TrimSpace(rendered.SHA256)
-	localPath := strings.TrimSpace(rendered.LocalPath)
+	sha := strings.ToLower(strings.TrimSpace(rendered.SHA256))
 	storageKey := strings.ToLower(strings.TrimSpace(rendered.StorageKey))
-	if localPath != "" {
-		// A previous final-job attempt may already have rewritten this staged
-		// file's MP4 timescale in place. In that case its current digest differs
-		// from the render certificate, while SHA256/StorageKey still agree on
-		// the original certified bytes. Only repair a bad/missing certificate
-		// from disk when the disk bytes themselves match the certified key.
-		localSHA, _, err := digest.SHA256File(localPath)
-		if err != nil {
-			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q: hash local render: %w", SceneID, rendered.AssetID, err)
-		}
-		if sha == "" {
-			sha = localSHA
-		} else if storageKey != "" && sha != storageKey {
-			if storageKey == localSHA {
-				sha = localSHA
-			} else {
-				return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q has neither matching certificate SHA %q nor local SHA %q for storage key %q", SceneID, rendered.AssetID, sha, localSHA, storageKey)
-			}
-		}
-	}
-	if (!FinalJobObjectStoreConfigured() && driveID == "") || len(sha) != 64 || rendered.DurationMS <= 0 {
+	if len(sha) != 64 || rendered.DurationMS <= 0 {
 		return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q is not a certified MP4 (64-char SHA256 and positive duration required)", SceneID, rendered.AssetID)
 	}
-	if FinalJobObjectStoreConfigured() {
-		size := rendered.SizeBytes
-		if storageKey == "" {
-			storageKey = sha
+	if storageKey == "" {
+		storageKey = sha
+	}
+	if storageKey != sha {
+		return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q has storage key %q, want its SHA-256", SceneID, rendered.AssetID, storageKey)
+	}
+	size := rendered.SizeBytes
+	localPath := strings.TrimSpace(rendered.LocalPath)
+	if localPath != "" {
+		// A legacy checkpoint can carry a shared path that now holds a
+		// different variant of the same clip. Only bytes matching the
+		// certified identity may be published; otherwise recover the
+		// original certified object instead of relabeling the wrong bytes.
+		localSHA, localSize, err := digest.SHA256File(localPath)
+		verified := err == nil && strings.EqualFold(localSHA, sha) && (size <= 0 || localSize == size)
+		if err != nil && !os.IsNotExist(err) {
+			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q: hash local render: %w", SceneID, rendered.AssetID, err)
 		}
-		if storageKey != sha {
-			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q has storage key %q, want its SHA-256", SceneID, rendered.AssetID, storageKey)
-		}
-		if localPath != "" {
-			// A localized render may carry the x264 1/12288 track timebase. The
-			// remote final-job packet-copy lane cannot mix it with the 1/90000
-			// stock/intro sources, so rewrite the container timescale before the
-			// bytes become a final-job asset. The SHA-256/size therefore describe
-			// the normalized file, not the render certificate's original bytes.
-			localSHA, localSize, _, err := canonicalizeFinalJobRenderedClipTimeBase(ctx, localPath)
-			if err != nil {
-				return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q: %w", SceneID, rendered.AssetID, err)
+		if !verified {
+			recovered, remove, recErr := recoverFinalJobRenderedClipObject(ctx, sha, size)
+			if recErr != nil {
+				return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q: local file %q does not match certified sha256 %s; recover original object: %w", SceneID, rendered.AssetID, localPath, sha, recErr)
 			}
-			// The Producer still owns the bytes: publish them once and use the
-			// returned reference. Publish already verified the object it
-			// uploaded, so asking for a second signature/HEAD here was a
-			// duplicate round-trip on every clip.
-			asset, err := PublishFinalJobLocalObjectVerified(ctx, rendered.AssetID, localPath, localSHA, localSize)
-			if err != nil {
-				return nil, 0, fmt.Errorf("publish final_job scene %q rendered clip to Objectstore: %w", SceneID, err)
-			}
-			asset["duration_ms"] = rendered.DurationMS
-			return finalJobRenderedCertification(asset, rendered), rendered.DurationMS, nil
+			defer remove()
+			localPath = recovered
 		}
-		// Remote-only: RenderingGen certified the upload (storage key,
-		// SHA-256, size) and the bytes never came back to the Producer. Sign
-		// that identity directly; there is no local file to verify and no
-		// reason to download one.
-		if size <= 0 {
-			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q is remote-only but carries no certified size", SceneID, rendered.AssetID)
-		}
-		if strings.TrimSpace(rendered.ArtifactURL) == "" && strings.TrimSpace(rendered.StorageKey) == "" {
-			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q has no certified locator", SceneID, rendered.AssetID)
-		}
-		// The render certificate proves the bytes were uploaded once; the
-		// handoff's single bounded census
-		// (VerifyFinalJobRuntimeAssetAvailability) re-checks every non-stock
-		// runtime asset once before submit, so signing here stays HEAD-free.
-		asset, err := signCertifiedFinalJobObject(storageKey, sha, size)
+		// A localized render may carry the x264 1/12288 track timebase. The
+		// remote final-job packet-copy lane cannot mix it with the 1/90000
+		// stock/intro sources, so rewrite the container timescale before the
+		// bytes become a final-job asset. The SHA-256/size therefore describe
+		// the normalized file, not the render certificate's original bytes.
+		localSHA, localSize, _, err = canonicalizeFinalJobRenderedClipTimeBase(ctx, localPath)
 		if err != nil {
-			return nil, 0, err
+			return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q: %w", SceneID, rendered.AssetID, err)
+		}
+		// The Producer still owns the bytes: publish them once and use the
+		// returned reference. Publish already verified the object it
+		// uploaded, so asking for a second signature/HEAD here was a
+		// duplicate round-trip on every clip.
+		asset, err := PublishFinalJobLocalObjectVerified(ctx, rendered.AssetID, localPath, localSHA, localSize)
+		if err != nil {
+			return nil, 0, fmt.Errorf("publish final_job scene %q rendered clip to Objectstore: %w", SceneID, err)
 		}
 		asset["duration_ms"] = rendered.DurationMS
 		return finalJobRenderedCertification(asset, rendered), rendered.DurationMS, nil
 	}
-	size, err := resolver.FinalJobPublishedFileSize(ctx, driveID)
-	if err != nil {
-		return nil, 0, fmt.Errorf("final_job scene %q rendered clip %s: %w", SceneID, driveID, err)
-	}
+	// Remote-only: RenderingGen certified the upload (storage key,
+	// SHA-256, size) and the bytes never came back to the Producer. Sign
+	// that identity directly; there is no local file to verify and no
+	// reason to download one.
 	if size <= 0 {
-		return nil, 0, fmt.Errorf("final_job scene %q rendered clip %s has no published byte size", SceneID, driveID)
+		return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q is remote-only but carries no certified size", SceneID, rendered.AssetID)
 	}
-	AssetID := strings.TrimSpace(rendered.AssetID)
-	if AssetID == "" {
-		AssetID = driveID
+	if strings.TrimSpace(rendered.ArtifactURL) == "" && strings.TrimSpace(rendered.StorageKey) == "" {
+		return nil, 0, fmt.Errorf("final_job scene %q rendered clip %q has no certified locator", SceneID, rendered.AssetID)
 	}
-	return finalJobRenderedCertification(map[string]any{
-		"asset_id": AssetID, "drive_file_id": driveID, "url": driveFileWebLink(driveID),
-		"sha256": sha, "size_bytes": size, "duration_ms": rendered.DurationMS,
-	}, rendered), rendered.DurationMS, nil
+	// The render certificate proves the bytes were uploaded once; the
+	// handoff's single bounded census
+	// (VerifyFinalJobRuntimeAssetAvailability) re-checks every non-stock
+	// runtime asset once before submit, so signing here stays HEAD-free.
+	asset, err := signCertifiedFinalJobObject(storageKey, sha, size)
+	if err != nil {
+		return nil, 0, err
+	}
+	asset["duration_ms"] = rendered.DurationMS
+	return finalJobRenderedCertification(asset, rendered), rendered.DurationMS, nil
+}
+
+// recoverFinalJobRenderedClipObject downloads a certified objectstore clip to
+// a private temporary file and verifies its exact bytes. It is the recovery
+// path for legacy checkpoints whose shared local path now belongs to another
+// variant; the source path is never overwritten.
+func recoverFinalJobRenderedClipObject(ctx context.Context, sha string, size int64) (string, func(), error) {
+	if len(sha) != 64 || size <= 0 {
+		return "", nil, fmt.Errorf("certified object identity is incomplete")
+	}
+	storeURL := strings.TrimRight(finalJobPrivateObjectStoreURL(), "/")
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, storeURL+"/objects/"+sha, nil)
+	if err != nil {
+		return "", nil, fmt.Errorf("build Objectstore recovery request: %w", err)
+	}
+	if token := strings.TrimSpace(os.Getenv("OBJECTSTORE_TOKEN")); token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	resp, err := finalJobObjectStoreUploadClient.Do(req)
+	if err != nil {
+		return "", nil, fmt.Errorf("fetch Objectstore object %s: %w", sha, err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode != http.StatusOK {
+		return "", nil, fmt.Errorf("Objectstore object %s unavailable (GET returned %d)", sha, resp.StatusCode)
+	}
+	tmp, err := os.CreateTemp("", "final-job-rendered-recover-*.mp4")
+	if err != nil {
+		return "", nil, fmt.Errorf("create recovery file: %w", err)
+	}
+	tmpPath := tmp.Name()
+	cleanup := func() { _ = os.Remove(tmpPath) }
+	written, copyErr := io.Copy(tmp, io.LimitReader(resp.Body, size+1))
+	syncErr := tmp.Sync()
+	closeErr := tmp.Close()
+	if copyErr != nil || syncErr != nil || closeErr != nil {
+		cleanup()
+		return "", nil, fmt.Errorf("write recovery file: copy=%v sync=%v close=%v", copyErr, syncErr, closeErr)
+	}
+	if written != size {
+		cleanup()
+		return "", nil, fmt.Errorf("recovered object %s size %d, want %d", sha, written, size)
+	}
+	actualSHA, actualSize, err := digest.SHA256File(tmpPath)
+	if err != nil || actualSize != size || !strings.EqualFold(actualSHA, sha) {
+		cleanup()
+		return "", nil, fmt.Errorf("recovered object %s failed verification (sha=%s size=%d)", sha, actualSHA, actualSize)
+	}
+	return tmpPath, cleanup, nil
+}
+
+// finalJobRenderedCertificateCoherent rejects a positive frame count and
+// duration pair that disagree by more than one output frame (plus 1ms of
+// container rounding). It keeps duration and frame count on the same temporal
+// base instead of ever promoting a 14s / 168-frame tuple.
+func finalJobRenderedCertificateCoherent(rendered contract.LocalizedRenderResult) bool {
+	if rendered.FrameCount <= 0 || rendered.DurationUS <= 0 {
+		return true
+	}
+	fps := kernelmedia.DefaultAssemblyMediaContract().FPS
+	if fps.Num <= 0 || fps.Den <= 0 {
+		return false
+	}
+	expected := kernelmedia.FrameDurationUSAtFPS(rendered.FrameCount, int64(fps.Num), int64(fps.Den))
+	if expected <= 0 {
+		return false
+	}
+	tolerance := kernelmedia.FrameDurationUSAtFPS(1, int64(fps.Num), int64(fps.Den)) + 1_000
+	diff := rendered.DurationUS - expected
+	if diff < 0 {
+		diff = -diff
+	}
+	return diff <= tolerance
 }
 
 // finalJobRenderedCertification projects the renderer's copy-readiness
@@ -393,6 +451,7 @@ func finalJobRenderedCertification(asset map[string]any, rendered contract.Local
 	if rendered.ProfileID != kernelmedia.OverlayVideoOnlyProfileID ||
 		!rendered.CopyEligible || !rendered.FirstFrameKeyframe || !rendered.ClosedGOP ||
 		rendered.FrameCount <= 0 || rendered.DurationUS <= 0 ||
+		!finalJobRenderedCertificateCoherent(rendered) ||
 		!kernelmedia.IsCertifiedVideoExtradata(extradata) {
 		return asset
 	}

@@ -51,6 +51,13 @@ func TestClassifyRunFailure_MeasuredMessages(t *testing.T) {
 			want:    job.FailureRemoteNotFound,
 		},
 		{
+			name:    "asset physical certificate conflict is an integrity verdict",
+			stage:   "PUBLISHING_DOCUMENTS",
+			code:    "PUBLISHING_DOCUMENTS_FAILED",
+			message: `remote final job: final_job asset integrity conflict: asset "clip-336" conflicting physical metadata frame_count: 168 vs 336`,
+			want:    job.FailureDeterministic,
+		},
+		{
 			name:    "non-overlapping writer window is a contract verdict",
 			stage:   "PUBLISHING_DOCUMENTS",
 			code:    "PUBLISHING_DOCUMENTS_FAILED",

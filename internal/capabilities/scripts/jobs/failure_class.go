@@ -49,6 +49,13 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		return job.FailureInfrastructure
 	}
 
+	// V28-02 asset integrity conflicts: the same asset identity was described
+	// by two different physical certificates. Retrying the immutable durable
+	// request cannot reconcile the bytes; stop and re-verify the digest.
+	if has("final_job asset integrity conflict", "conflicting physical metadata") {
+		return job.FailureDeterministic
+	}
+
 	// Cross-code contract assertions: the output was validated against the
 	// certified plan/audio and rejected. Same plan + same audio => same verdict.
 	if has("does not match certified", "exceeds timeline duration") {

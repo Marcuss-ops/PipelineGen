@@ -3,6 +3,7 @@ package localization
 import (
 	"context"
 	"errors"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -74,8 +75,11 @@ func TestCompiler_ProducesSealedRenderPlan(t *testing.T) {
 	if out.JobID != plan.JobID {
 		t.Errorf("JobID: got %q, want %q", out.JobID, plan.JobID)
 	}
-	if !strings.HasPrefix(out.OutputPath, "/tmp/renders/clip-1.es.") || !strings.HasSuffix(out.OutputPath, ".mp4") {
+	if !strings.HasPrefix(out.OutputPath, "/tmp/renders/variants/v2/") || !strings.HasSuffix(out.OutputPath, ".mp4") {
 		t.Errorf("OutputPath: got %q", out.OutputPath)
+	}
+	if base := filepath.Base(out.OutputPath); len(base) != 64+len(".mp4") {
+		t.Errorf("OutputPath basename %q must be the full 64-hex variant key", base)
 	}
 
 	// Timeline: one segment covering the full plan duration.
@@ -197,4 +201,79 @@ func TestCompiler_CompilesNilReceiverFailsClosed(t *testing.T) {
 // the Compiler interface at compile time.
 func TestCompiler_InterfaceSatisfaction(t *testing.T) {
 	var _ Compiler = (*LocalizedClipCompiler)(nil)
+}
+
+// localizedWindowPlan builds one plan of the same IT clip with an explicit
+// source window and its real canonical fingerprint.
+func localizedWindowPlan(t *testing.T, inMS, outMS int64) LocalizedClipPlan {
+	t.Helper()
+	p := validPlan()
+	p.ClipID = "clip-1"
+	p.TargetLanguage = "it"
+	p.SourceInMS = inMS
+	p.SourceOutMS = outMS
+	p.DurationMS = outMS - inMS
+	p.Fingerprint = Fingerprint(p)
+	if err := p.Validate(); err != nil {
+		t.Fatalf("window plan [%d,%d] must validate: %v", inMS, outMS, err)
+	}
+	return p
+}
+
+// V28-01: two durations of the same clip/language must never share an output
+// path, the path must be stable across replay and across compile order, and an
+// equal-duration window with a different start must also stay distinct.
+func TestCompiler_VariantOutputPathsAreWindowSpecific(t *testing.T) {
+	c := newTestCompiler(t, validSourceFacts())
+	seven := localizedWindowPlan(t, 0, 7_000)
+	fourteen := localizedWindowPlan(t, 0, 14_000)
+	sameDurationLater := localizedWindowPlan(t, 10_000, 17_000)
+
+	for _, order := range [][]LocalizedClipPlan{
+		{seven, fourteen, sameDurationLater},
+		{fourteen, seven, sameDurationLater},
+		{sameDurationLater, fourteen, seven},
+	} {
+		paths := make(map[string]string, len(order))
+		for _, plan := range order {
+			compiled, err := c.Compile(context.Background(), plan)
+			if err != nil {
+				t.Fatalf("compile window [%d,%d]: %v", plan.SourceInMS, plan.SourceOutMS, err)
+			}
+			if prior, seen := paths[plan.Fingerprint]; seen && prior != compiled.OutputPath {
+				t.Fatalf("replay of window [%d,%d] changed path: %q vs %q", plan.SourceInMS, plan.SourceOutMS, prior, compiled.OutputPath)
+			}
+			paths[plan.Fingerprint] = compiled.OutputPath
+		}
+		if paths[seven.Fingerprint] == paths[fourteen.Fingerprint] {
+			t.Fatalf("7s and 14s variants share output path %q", paths[seven.Fingerprint])
+		}
+		if paths[seven.Fingerprint] == paths[sameDurationLater.Fingerprint] {
+			t.Fatalf("same duration, different start shared output path %q", paths[seven.Fingerprint])
+		}
+	}
+}
+
+// V28-01: a missing fingerprint is computed from the canonical plan, while a
+// tampered fingerprint is rejected instead of producing a misleading path.
+func TestLocalizedVariantKeyVerifiesFingerprint(t *testing.T) {
+	plan := localizedWindowPlan(t, 0, 7_000)
+	goodPath, err := VariantOutputPath("/renders", plan)
+	if err != nil {
+		t.Fatalf("VariantOutputPath: %v", err)
+	}
+	missing := plan
+	missing.Fingerprint = ""
+	computedPath, err := VariantOutputPath("/renders", missing)
+	if err != nil {
+		t.Fatalf("missing fingerprint must be computed: %v", err)
+	}
+	if computedPath != goodPath {
+		t.Fatalf("computed path %q != canonical %q", computedPath, goodPath)
+	}
+	tampered := plan
+	tampered.Fingerprint = strings.Repeat("f", 64)
+	if _, err := VariantOutputPath("/renders", tampered); err == nil {
+		t.Fatal("tampered fingerprint must fail closed")
+	}
 }

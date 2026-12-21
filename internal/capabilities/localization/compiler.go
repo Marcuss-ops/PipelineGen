@@ -160,10 +160,14 @@ func (c *LocalizedClipCompiler) Compile(ctx context.Context, localized Localized
 		return render.RenderPlan{}, fmt.Errorf("localization: compile: source asset frames: %w", err)
 	}
 
+	outputPath, err := c.outputPath(localized)
+	if err != nil {
+		return render.RenderPlan{}, fmt.Errorf("localization: compile: output path: %w", err)
+	}
 	plan, err := render.Compile(render.CompileInput{
 		JobID:      localized.JobID,
 		Revision:   localizedRevision(localized),
-		OutputPath: c.outputPath(localized),
+		OutputPath: outputPath,
 		FrameRate:  src.FrameRate,
 		Timeline:   timeline,
 		Manifest: []render.AssetManifestEntry{{
@@ -187,15 +191,60 @@ func (c *LocalizedClipCompiler) Compile(ctx context.Context, localized Localized
 	return plan, nil
 }
 
+// localizedCompilerRevision is the compiler behavior revision that owns the
+// variant layout. It is part of both the render identity and the output path
+// key so a compiler change can never reuse an old variant path.
+const localizedCompilerRevision = "overlay-v7"
+
+// localizedVariantLayoutVersion is the versioned directory prefix under the
+// work directory. Every localized variant lands in variants/v2/<key>.mp4.
+const localizedVariantLayoutVersion = "variants/v2"
+
+// localizedVariantKeyVersion separates variant-key derivation from raw
+// fingerprint hashing.
+const localizedVariantKeyVersion = "localized-variants/v2"
+
+// LocalizedVariantKey returns the versioned, full-fingerprint key of one
+// localized variant. The fingerprint is verified against the canonical plan
+// fingerprint; a missing fingerprint is computed from the plan, while a
+// mismatching one is rejected fail-closed.
+func LocalizedVariantKey(localized LocalizedClipPlan) (string, error) {
+	canonical := Fingerprint(localized)
+	stored := strings.TrimSpace(localized.Fingerprint)
+	if stored != "" && !strings.EqualFold(stored, canonical) {
+		return "", fmt.Errorf("localized variant fingerprint mismatch: stored %q, canonical %q", stored, canonical)
+	}
+	return digest.SHA256String(strings.Join([]string{
+		localizedVariantKeyVersion,
+		localizedCompilerRevision,
+		canonical,
+	}, "\x00")), nil
+}
+
+// VariantOutputPath returns the deterministic, collision-free path of one
+// localized variant under root: variants/v2/<digest>.mp4. The digest covers the
+// compiler revision and the FULL canonical fingerprint, so two windows of the
+// same clip never share a path even when clip id, language and duration match.
+func VariantOutputPath(root string, localized LocalizedClipPlan) (string, error) {
+	key, err := LocalizedVariantKey(localized)
+	if err != nil {
+		return "", err
+	}
+	name := key + ".mp4"
+	if strings.TrimSpace(root) == "" {
+		return filepath.Join(localizedVariantLayoutVersion, name), nil
+	}
+	return filepath.Join(root, localizedVariantLayoutVersion, name), nil
+}
+
 // outputPath derives the deterministic output path from the plan identity and
 // target language, under the configured work dir.
-func (c *LocalizedClipCompiler) outputPath(localized LocalizedClipPlan) string {
-	variant := digest.SHA256String(localizedRevision(localized))[:16]
-	name := localized.ClipID + "." + localized.TargetLanguage + "." + variant + ".mp4"
-	if c != nil && strings.TrimSpace(c.config.WorkDir) != "" {
-		return filepath.Join(c.config.WorkDir, name)
+func (c *LocalizedClipCompiler) outputPath(localized LocalizedClipPlan) (string, error) {
+	root := ""
+	if c != nil {
+		root = c.config.WorkDir
 	}
-	return name
+	return VariantOutputPath(root, localized)
 }
 
 // localizedRevision derives a deterministic, human-readable render revision
@@ -244,7 +293,7 @@ func localizedRevision(localized LocalizedClipPlan) string {
 	// retried. A localized clip was cancelled during the host reboot; a normal
 	// PipelineGen retry therefore replayed the same terminal row. Bump the
 	// identity so the unchanged visual plan is submitted as a fresh queue job.
-	return localized.ClipID + ":" + localized.TargetLanguage + ":overlay-v7:" + fingerprint
+	return localized.ClipID + ":" + localized.TargetLanguage + ":" + localizedCompilerRevision + ":" + fingerprint
 }
 
 // canonicalSHA256 folds an opaque profile/style hash string into a canonical

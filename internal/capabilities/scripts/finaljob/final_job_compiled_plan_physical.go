@@ -1,6 +1,8 @@
 package finaljob
 
 import (
+	"fmt"
+
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 )
 
@@ -33,7 +35,7 @@ func (e finalJobPhysicalExtent) EndUS(fpsNum, fpsDen int64) int64 {
 // finalJobPhysicalAssetsFromRegistry describes every scene's source by its
 // physical extent. Stock scenes are skipped: their window is a binding the
 // Master packet-copies, never something the Producer extends.
-func finalJobPhysicalAssetsFromRegistry(scenes []FinalJobRemoteScene, assets *finalJobPlanAssets) map[string]finalJobPhysicalExtent {
+func finalJobPhysicalAssetsFromRegistry(scenes []FinalJobRemoteScene, assets *finalJobPlanAssets) (map[string]finalJobPhysicalExtent, error) {
 	physical := make(map[string]finalJobPhysicalExtent, len(scenes))
 	if assets != nil {
 		for _, asset := range assets.items {
@@ -57,12 +59,18 @@ func finalJobPhysicalAssetsFromRegistry(scenes []FinalJobRemoteScene, assets *fi
 		if durationUS <= 0 && frameCount <= 0 {
 			continue
 		}
-		if prior, ok := physical[assetID]; ok {
-			if prior.DurationUS >= durationUS && (prior.FrameCount > 0 || frameCount == 0) {
-				continue
-			}
+		prior, ok := physical[assetID]
+		if !ok {
+			physical[assetID] = finalJobPhysicalExtent{DurationUS: durationUS, FrameCount: frameCount}
+			continue
 		}
-		physical[assetID] = finalJobPhysicalExtent{DurationUS: durationUS, FrameCount: frameCount}
+		if err := finalJobPhysicalFactsAgree(
+			finalJobAssetPhysicalFacts{DurationUS: prior.DurationUS, FrameCount: prior.FrameCount, AssetKey: "plan_asset_registry"},
+			finalJobAssetPhysicalFacts{DurationUS: durationUS, FrameCount: frameCount, AssetKey: "scene:" + scene.SceneID},
+		); err != nil {
+			return nil, fmt.Errorf("%w: asset %q %v: prior{duration_us=%d frame_count=%d origin=plan_asset_registry} current{duration_us=%d frame_count=%d origin=%s}",
+				ErrFinalJobAssetIntegrity, assetID, err, prior.DurationUS, prior.FrameCount, durationUS, frameCount, "scene:"+scene.SceneID)
+		}
 	}
-	return physical
+	return physical, nil
 }

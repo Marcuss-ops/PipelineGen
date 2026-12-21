@@ -37,8 +37,14 @@ func TestFingerprintAndRevisionIncludeSourceWindow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("compiler: %v", err)
 	}
-	pathA := compiler.outputPath(base)
-	pathB := compiler.outputPath(later)
+	pathA, err := compiler.outputPath(base)
+	if err != nil {
+		t.Fatalf("outputPath base: %v", err)
+	}
+	pathB, err := compiler.outputPath(later)
+	if err != nil {
+		t.Fatalf("outputPath later: %v", err)
+	}
 	if pathA == pathB {
 		t.Fatalf("different source windows share output path %q", pathA)
 	}
