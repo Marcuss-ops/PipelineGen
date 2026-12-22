@@ -96,3 +96,9 @@ link: `bash scripts/ci/check-tickets.sh docs/tickets/00-INDEX.md docs/tickets/jo
 - **Disponibile:** test mirati verdi; codice nel commit `3dc96533b`; `FROZEN_PLAN_CHANGED` compare una volta il 22/12 con `ENQUEUE_FAILED`.
 - **Manca:** deploy ≥ `3dc96533b` (`/health` ancora a `77ee35eeb`, servizio avviato 07:58Z), job ID reali e conteggi retry. `SOURCE_FRAME_GRID_MISMATCH` e `REMOTE_JOB_CANCELLED` hanno 0 eventi dal 22/12.
 - **Verdetto:** JF-01/02/04 = codice pronto, chiusura live pending; JF-03 resta `PARZIALE`. Vedi la sezione aggiunta in ciascun ticket.
+
+## Aggiornamento live — 22/12 19:50 UTC
+
+- Deploy `c3d320e6e` attivo (`/health` ok, `git_dirty=false`, `/ready` 200) e contenente i fix JF.
+- Job reale `job_1797966384286149173_4350216e`: `retry_count=0`, nessun retry identico, nessun errore terminale registrato (`error=""`). Soddisfa la sola condizione “zero retry identici”, ma non le altre.
+- Il job è stato cancellato dopo ~43 minuti di attesa del final job senza ricevuta; non dimostra le classi deterministiche JF-01/02/03/04. **Nessun ticket JF promosso a RISOLTO.**

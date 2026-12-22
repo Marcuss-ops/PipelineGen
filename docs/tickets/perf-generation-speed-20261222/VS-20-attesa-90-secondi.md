@@ -70,3 +70,5 @@ grep -n 'handoff_at' /home/pierone/.gemini/antigravity-cli/brain/e712683d-1b88-4
 **Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.
 
 **Aggiornamento 22/12 16:40 UTC:** grep su `internal/capabilities/finalization`, `scripts/` e `ops/tools/` → 0 occorrenze di `time.Sleep(90)`, `sleep(90)` o `sleep 90`; `ErrFinalPlanTimeout` e `WaitForFinalPlan` sono presenti in `event_wait.go` con test `TestWaitForFinalPlanIgnoresOtherRunsAndTimesOut` → PASS. La parte offline è completa; resta solo il canary con tempi misurati.
+
+**Canary 19:50 UTC:** job `job_1797966384286149173_4350216e` sul deploy `c3d320e6e`: render completato dal worker entro 19:07:38Z, ma attesa del final job senza receipt per ~43 minuti e poi cancellazione operativa. Nessun timing breakdown utilizzabile: la riduzione della coda non è misurata, quindi il ticket resta bloccato.

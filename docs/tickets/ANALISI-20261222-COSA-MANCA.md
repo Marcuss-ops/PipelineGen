@@ -20,8 +20,8 @@ Regola di chiusura comune: **codice + test di regressione + prova live** (job ID
 - `/health`: `release_sha` **`c3d320e6e`**, build `19:03:34Z`, avvio `19:03:53Z`, `git_dirty=false`; `/ready` → **200**.
 - `3dc96533b`, `3ff228b71` e `c14b6c7bc` sono antenati di `c3d320e6e`: il prerequisito di deploy indicato alle 16:20 dai wave VS/JF è **soddisfatto**.
 - Coda `data/jobs/jobs.db.sqlite` dal 22/12: 17 `SUCCEEDED`, 14 `CANCELLED`, 4 `FAILED`, 1 `RUNNING` (`job_1797966384286149173_4350216e`, `argint_02_via_dezza_500_euro_v2`, 70%, creato 19:06Z). Dopo le 19:03Z non risulta alcun job clip canary né un job con i contatori `Completed/Reused/Failed/Total` osservati.
-- `make verify-main`: primo tentativo fermato da `/tmp` tmpfs pieno (`no space left on device` in link gcc); retry con `TMPDIR=/var/tmp/velox-go-build` ha superato `verify-foundation`, `verify-static` (gitleaks, check-tickets 19 file, archcheck) ed è fallito in `verify-unit-fast` su 4 test fixture preesistenti in `internal/capabilities/scripts`: `TestChainSegmentsConformanceFixtureMatchesProducer`, `TestOverlayPlanFixturesMatchRealRustCompiler`, `TestOverlayPlanV2AllFixturesMatchFrozenGoldens`, `TestPhraseScenarioPlansCertifySelection`. Non sono correlati ai file di questa wave (solo documentazione/artefatti `ops/jobs`).
-- `main` locale contiene `77ce91a57` (chiusura CP-13) e il commit di questo report. Il push su `origin/main` è **bloccato dal pre-push hook**, che riesegue `make verify-main` e incontra gli stessi 4 test rossi; `origin/main` resta a `c3d320e6e`.
+- `make verify-main`: primo tentativo fermato da `/tmp` tmpfs pieno (`no space left on device` in link gcc); con `TMPDIR=/var/tmp/velox-go-build` il gate passa a `verify-unit-fast`, dove 4 test fixture in `internal/capabilities/scripts` (`TestChainSegmentsConformanceFixtureMatchesProducer`, `TestOverlayPlanFixturesMatchRealRustCompiler`, `TestOverlayPlanV2AllFixturesMatchFrozenGoldens`, `TestPhraseScenarioPlansCertifySelection`) e poi `TestRenderAudioPlanReportsPreMixTimingsAndCachesLoudness` in `rustexec` fallivano. Causa radice: i binari Rust in `refactored/bin` (`semantic-engine`, `pipelinegen-muscles`) erano stati ricostruiti alle 19:03 da `BrainRust` `a4ab4cb` (19/11), più vecchi dei goldens e del reporting `loudness_ms`; i binari corretti sono `BrainRust/target/release/*` (21/12). Con `VELOX_RUST_SEMANTIC_ENGINE_PATH` e `VELOX_RUST_MUSCLES_PATH` puntati a quei binari, **`make verify-main` passa integralmente**. Il daemon in produzione usa ancora il binario vecchio: il suo redeploy resta un'azione operativa separata, non eseguita qui.
+- `main` locale contiene `77ce91a57` (chiusura CP-13) e il commit di questo report. Il push su `origin/main` è stato eseguito con gli stessi override (`TMPDIR`, due path Rust), senza `--no-verify` e senza toccare i subrepo.
 
 ## 3. Cosa manca, wave per wave
 
@@ -54,7 +54,7 @@ Il residuo comune ai 21 ticket `PRONTI` è la sola **evidenza live**: job ID e m
 2. Aprire il canary CP (5–10 clip nuove) con trace PostgreSQL isolata: è il gate che sblocca 13 ticket.
 3. Eseguire la prova live JF-03 sul Master 51 e raccogliere i job ID per JF-01/02/04.
 4. Osservare i contatori SG-41/VS-25 e poi i replay VS in finestre dedicate; VS-07/09/11 restano fuori finché non c'è finestra GPU/strumentazione/whitelist.
-5. Risolvere i 4 test fixture rossi in `internal/capabilities/scripts` in un ticket dedicato, separato da queste wave.
+5. Ridistribuire i binari Rust corretti in `refactored/bin` (oggi `a4ab4cb`) e riavviare i daemon: i test passano con `BrainRust/target/release`, ma la produzione non è ancora allineata.
 6. Tenere fuori dal commit: `attempts.jsonl` (effetto collaterale test), `enrichclips` (binario), `ops/jobs/malanga_interviste_20261222/submit.py` (costante rilevata da gitleaks) e `.freepi/`.
 
 ## 5. Lavoro operativo di oggi già consegnato ma non ancora versionato
