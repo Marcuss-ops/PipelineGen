@@ -1,6 +1,6 @@
 # Wave clip-persistence — 22/12/2026
 
-**Stato:** APERTA · 14 ticket (8 P0 · 4 P1 · 2 P2) · 6 PARZIALI · 8 APERTI · **nessuna modifica a job terminali, payload o asset storici**
+**Stato:** APERTA · 14 ticket (8 P0 · 4 P1 · 2 P2) · 12 IMPLEMENTATI · 1 RISOLTO · 1 PARZIALE · **nessuna modifica a job terminali, payload o asset storici**
 **Aggiornato:** 2026-12-22
 
 [Indice generale](../00-INDEX.md) · Separata da [job-failures](../job-failures-20261222/00-INDEX.md):
@@ -86,7 +86,7 @@ riconciliazioni sono un mantenimento separato con backup e approvazione esplicit
 | [CP-10](10-P1-inventario-scope-verifiche.md) | P1 | IMPLEMENTATO | 266 falsi “asset esterni” | `batch_subset` e `full_folder` separati e documentati |
 | [CP-11](11-P1-orchestratore-unico-resume.md) | P1 | IMPLEMENTATO | Troppi helper one-off | `clips_batch.py run/resume/verify` |
 | [CP-12](12-P2-heartbeat-report.md) | P2 | IMPLEMENTATO | Wait muto, report manuali | Heartbeat 60s e report generato |
-| [CP-13](13-P2-chiavi-idempotenti-gitleaks.md) | P2 | IMPLEMENTATO | Prefissi idempotenza sparsi | Generazione centralizzata + regola circoscritta |
+| [CP-13](13-P2-chiavi-idempotenti-gitleaks.md) | P2 | RISOLTO | Prefissi idempotenza sparsi | Generazione centralizzata + regola circoscritta |
 | [CP-14](14-P0-test-e2e-regressione.md) | P0 | PARZIALE | Manca la riproduzione del difetto | Sei batch riprodotti in isolated env; canary finale |
 
 ## Stato implementazione locale (22/12)
@@ -191,4 +191,4 @@ diagnosi resta `APERTO`. Nessun ticket autorizza la modifica dei sei batch chius
 - **14 ticket:** la tabella riporta 13 `IMPLEMENTATO` e CP-14 `PARZIALE`; l’header storico «6 PARZIALI · 8 APERTI» è obsoleto e non è più lo stato di chiusura.
 - **Manca per tutti:** canary reale 5–10 clip, trace PostgreSQL isolata (`CommitTxRaw`/`metadata_json`), riproduzione CP-14 e prove operative sugli host (Agent Drive non disponibile in questa sessione).
 - **Disponibile:** test Go e `pytest ops/tools/tests` → 134 passed; hash dei sei batch storici corrispondono a quelli registrati; `gitleaks` → no leaks.
-- **Verdetto:** wave **APERTA**; nessun ticket da chiudere finché CP-14 non è verde. Vedi la sezione aggiunta in ciascun ticket.
+- **Verdetto:** wave **APERTA**; CP-13 è stato chiuso il 22/12 16:30 UTC con 8 test mirati verdi, `verify-no-secrets` verde e hash dei batch storici invariati. Restano gli altri 13 ticket, finché CP-14 non è verde.

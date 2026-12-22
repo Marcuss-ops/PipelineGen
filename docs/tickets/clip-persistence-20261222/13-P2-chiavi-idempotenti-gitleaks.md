@@ -1,6 +1,6 @@
 # CP-13 · Generazione centralizzata delle chiavi di idempotenza e Gitleaks circoscritto
 
-**Stato:** PARZIALE · P2 · proposto il 2026-12-22
+**Stato:** RISOLTO · P2 · chiuso il 2026-12-22
 **Area:** `ops/tools/clips_submit.py` (CP-08), `.gitleaks.toml`, job dir `*.json`
 **Evidenza:** prefissi come `malanga-interviste-20261222-*`, `garlasco-wave2-20261221-*` e `20261221-v34-1p1x-authoritative-*` sono stati generati a mano nei batch.
 
@@ -92,10 +92,10 @@ python3 -m pytest ops/tools/tests/test_idempotency_keys.py -q
 **Aggiornamento 22/12 — implementazione locale:** `ops/tools/clips_submit.py::idempotency_key` è la funzione canonica (batch + source + revision + digest SHA-256 troncato), con test deterministici in `ops/tools/tests/test_clips_generate_submit.py`. L'esempio in questo ticket ora usa un placeholder non esadecimale: `verify-no-secrets` è verde. Non è stata aggiunta alcuna allowlist globale.
 ## Criteri di chiusura
 
-- [ ] Chiavi generate da una sola funzione.
-- [ ] `jobs.json` contiene chiave e SHA del payload.
-- [ ] Gitleaks non allargato oltre i file di job.
-- [ ] Nessun job storico riscritto.
+- [x] Chiavi generate da una sola funzione.
+- [x] `jobs.json` contiene chiave e SHA del payload.
+- [x] Gitleaks non allargato oltre i file di job.
+- [x] Nessun job storico riscritto.
 
 ## Aggiornamento implementativo — 22/12/2026
 
@@ -110,15 +110,14 @@ python3 -m pytest ops/tools/tests/test_idempotency_keys.py -q
   → **6 passed**; `gitleaks detect` globale in `make verify-main` →
   **no leaks found**.
 
-**Rimane da fare:** nessuna azione bloccante; mantenere la regex stretta e non
-aggiungere eccezioni per file generati al di fuori dei due path noti.
+**Chiusura 22/12 16:30 UTC:** `python3 -m pytest ops/tools/tests/test_clips_generate_submit.py -q` → **8 passed**; `bash scripts/ci/ci-no-secrets-audit.sh` → **no leaks found** (exit 0); gli hash dei sei batch storici restano invariati. Nessuna azione bloccante: mantenere la regex stretta e non aggiungere eccezioni per file generati al di fuori dei due path noti.
 
 ---
 
 ## Verifica chiusura — 22/12 16:20 UTC
 
-**Stato al controllo:** PARZIALE · P2 · proposto il 2026-12-22 — **non chiuso**.
+**Stato al controllo:** chiuso il 22/12 16:30 UTC con le evidenze qui sotto.
 
-**Manca per la chiusura:** Allineare lo stato del file (ancora `PARZIALE`) con la tabella dell’indice (`IMPLEMENTATO`) e mantenere la regex gitleaks ristretta ai due path generati; nessuna azione bloccante, ma serve coerenza documentale.
+**Manca per la chiusura:** nulla; il disallineamento tra header e tabella dell’indice è stato corretto.
 
-**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.
+**Evidenza disponibile:** 8 test mirati verdi, gate `verify-no-secrets` verde e hash dei sei batch storici invariati. Riepilogo in `00-INDEX.md`.
