@@ -77,7 +77,25 @@ func Fingerprint(plan LocalizedClipPlan) string {
 		fmt.Sprintf("video-only:%t", plan.VideoOnly),
 	}
 	if plan.FrameGateReceipt != nil {
-		raw, err := json.Marshal(plan.FrameGateReceipt)
+		// The receipt has already been verified against the current catalog by
+		// the runner. Its plan revision and scene IDs identify this use of the
+		// clip, not the resulting pixels. Keep the certified physical facts in
+		// the artifact identity so equivalent scenes can share one render.
+		certified := struct {
+			Version string                 `json:"version"`
+			Gate    string                 `json:"gate"`
+			Policy  string                 `json:"policy"`
+			Scenes  []framegateRenderFacts `json:"scenes"`
+		}{Version: plan.FrameGateReceipt.Version, Gate: plan.FrameGateReceipt.Gate, Policy: plan.FrameGateReceipt.Policy}
+		for _, scene := range plan.FrameGateReceipt.Scenes {
+			certified.Scenes = append(certified.Scenes, framegateRenderFacts{
+				ClipID: scene.ClipID, SourceInMS: scene.SourceInMS, SourceOutMS: scene.SourceOutMS,
+				StartFrame: scene.StartFrame, EndFrame: scene.EndFrame, RequestedFrames: scene.RequestedFrames,
+				SourceSHA256: scene.SourceSHA256, FPSNum: scene.FPSNum, FPSDen: scene.FPSDen,
+				CertificateMS: scene.CertificateMS,
+			})
+		}
+		raw, err := json.Marshal(certified)
 		if err != nil {
 			parts = append(parts, "framegate-receipt:invalid")
 		} else {
@@ -92,6 +110,21 @@ func Fingerprint(plan LocalizedClipPlan) string {
 	}
 	parts = append(parts, strings.TrimSpace(plan.Version))
 	return digest.Fingerprint(parts...)
+}
+
+// framegateRenderFacts excludes the run and scene identity from a verified
+// receipt while retaining every certified source-window and frame-grid fact.
+type framegateRenderFacts struct {
+	ClipID          string
+	SourceInMS      int64
+	SourceOutMS     int64
+	StartFrame      int64
+	EndFrame        int64
+	RequestedFrames int64
+	SourceSHA256    string
+	FPSNum          int64
+	FPSDen          int64
+	CertificateMS   int64
 }
 
 // clipEffectsFingerprint binds native Chronon effects and grid styling to the

@@ -33,15 +33,27 @@ func basePlan() LocalizedClipPlan {
 	}
 }
 
-func TestFingerprintChangesWhenFrameGateReceiptChanges(t *testing.T) {
+func TestFingerprintFrameGateIgnoresPlacementIdentity(t *testing.T) {
 	base := basePlan()
-	base.FrameGateReceipt = &framegate.Receipt{Version: framegate.ReceiptVersion, Gate: "gate2", PlanRevision: "rev-a", PlanSHA256: strings.Repeat("a", 64)}
+	base.FrameGateReceipt = &framegate.Receipt{Version: framegate.ReceiptVersion, Gate: "gate2", PlanRevision: "run-a:scene-a", PlanSHA256: strings.Repeat("a", 64), Scenes: []framegate.SceneReceipt{{SceneID: "scene-a", ClipID: "clip-1", SourceSHA256: strings.Repeat("c", 64), SourceInMS: 0, SourceOutMS: 10000, StartFrame: 0, EndFrame: 240, RequestedFrames: 240, FPSNum: 24, FPSDen: 1, CertificateMS: 10000}}}
 	changed := base
 	receipt := *base.FrameGateReceipt
+	receipt.PlanRevision = "run-b:scene-b"
 	receipt.PlanSHA256 = strings.Repeat("b", 64)
+	receipt.Scenes = append([]framegate.SceneReceipt(nil), receipt.Scenes...)
+	receipt.Scenes[0].SceneID = "scene-b"
 	changed.FrameGateReceipt = &receipt
+	if Fingerprint(base) != Fingerprint(changed) {
+		t.Fatal("equivalent certified source windows must share the render fingerprint")
+	}
+	receipt.Scenes[0].SourceSHA256 = strings.Repeat("d", 64)
 	if Fingerprint(base) == Fingerprint(changed) {
-		t.Fatal("framegate receipt change must invalidate localization cache fingerprint")
+		t.Fatal("a different certified source must invalidate the render fingerprint")
+	}
+	receipt.Scenes[0].SourceSHA256 = strings.Repeat("c", 64)
+	receipt.Scenes[0].EndFrame++
+	if Fingerprint(base) == Fingerprint(changed) {
+		t.Fatal("a different certified frame window must invalidate the render fingerprint")
 	}
 }
 
