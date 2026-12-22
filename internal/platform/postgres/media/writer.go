@@ -91,6 +91,19 @@ func (c *PostgresMediaCommitter) PatchAssetTx(ctx context.Context, tx persistenc
 	if !ok || sqlTx == nil {
 		return fmt.Errorf("asset mutator: expected *sql.Tx, got %T", tx)
 	}
+	if patch.ExpectedSHA256 != nil && strings.TrimSpace(*patch.ExpectedSHA256) != "" {
+		var current string
+		err := sqlTx.QueryRowContext(ctx, `
+			SELECT COALESCE(NULLIF(binary_sha256, ''), NULLIF(content_sha256, ''), '')
+			FROM media_assets WHERE id = $1 FOR UPDATE`, patch.AssetID).Scan(&current)
+		if err != nil {
+			return fmt.Errorf("asset mutator: load expected SHA for %q: %w", patch.AssetID, err)
+		}
+		if !strings.EqualFold(current, strings.TrimSpace(*patch.ExpectedSHA256)) {
+			return fmt.Errorf("%w: asset=%q expected=%q current=%q",
+				asset.ErrCertificationStale, patch.AssetID, *patch.ExpectedSHA256, current)
+		}
+	}
 
 	sets := make([]string, 0, 24)
 	args := make([]any, 0, 28)

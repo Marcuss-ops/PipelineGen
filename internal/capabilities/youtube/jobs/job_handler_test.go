@@ -24,7 +24,8 @@ func TestBuildResultMapIncludesDriveFolderPath(t *testing.T) {
 		DriveFolderPath: "Pacquiao_Vs_Broner/vdC5GXxS-qU",
 	}
 
-	result := h.buildResultMap(resp, "done")
+	result, err := h.buildResultMap(resp, "done")
+	require.NoError(t, err)
 
 	require.Equal(t, "folder-id", result["drive_folder_id"])
 	require.Equal(t, "Pacquiao_Vs_Broner/vdC5GXxS-qU", result["drive_folder_path"])

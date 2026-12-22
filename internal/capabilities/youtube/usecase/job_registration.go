@@ -35,7 +35,11 @@ func (s *Service) RegisterHandler(jobsSvc *jobtools.Service) error {
 	if jobsSvc == nil {
 		return fmt.Errorf("youtube.Service.RegisterHandler: jobsSvc is nil (composition root must wire jobs.Service before calling Register): %w", jobtools.ErrMissingDeps)
 	}
-	if err := jobsSvc.RegisterHandler(jobyoutube.TypeClipExtract, jobtools.HandlerFunc(ytjobs.NewJobHandler(s, s.log).HandleJob)); err != nil {
+	handler := ytjobs.NewJobHandler(s, s.log, s.checkpointStore)
+	if reader := newAssetCertificationReader(s.assetReader); reader != nil {
+		handler.SetCertificationReader(reader)
+	}
+	if err := jobsSvc.RegisterHandler(jobyoutube.TypeClipExtract, jobtools.HandlerFunc(handler.HandleJob)); err != nil {
 		return fmt.Errorf("youtube.Service.RegisterHandler: bind %q to dispatcher: %w", jobyoutube.TypeClipExtract, err)
 	}
 	s.log.Info("registered youtube_clip.extract job handler", zap.String("type", jobyoutube.TypeClipExtract))

@@ -44,6 +44,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/lifecycle"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/providers/stock/stockplan"
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
+	ytjobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/jobs"
 	youtubeports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/portutil"
@@ -191,6 +192,19 @@ type Service struct {
 	transcriptReader TranscriptReader
 	processSeg       *ProcessYouTubeSegmentUseCase
 	stockService     *stockplan.StockService
+
+	// Durable extraction boundary. Nil keeps the legacy handler behaviour;
+	// production composition wires the SQLite jobs-plane store.
+	checkpointStore ytjobs.ExtractionCheckpointStore
+}
+
+// SetExtractionCheckpointStore wires the durable resume boundary for
+// youtube_clip.extract. It is set once by the composition root before any
+// handler registration.
+func (s *Service) SetExtractionCheckpointStore(store ytjobs.ExtractionCheckpointStore) {
+	if s != nil {
+		s.checkpointStore = store
+	}
 }
 
 // NewServiceFromSubBundles is the sole canonical constructor (PR-GRUPOC-1,

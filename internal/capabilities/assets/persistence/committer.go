@@ -127,6 +127,14 @@ type CommitRequest struct {
 	// Metadata is the typed metadata envelope.
 	Metadata TypedMetadata
 
+	// RequireCertification is the fail-closed policy flag: when the caller
+	// declares that these bytes must carry an executor receipt, a commit of
+	// new bytes without a valid receipt is rejected with
+	// asset.ErrCertificationWithoutReceipt instead of silently dropping the
+	// certification (CP-01). It is opt-in so historical callers keep their
+	// existing metadata semantics.
+	RequireCertification bool
+
 	// Taxonomy is the canonical media taxonomy (namespace, media_type,
 	// asset_kind, source_type, semantic_role). When non-zero it is
 	// validated and persisted to the media_assets taxonomy columns in the

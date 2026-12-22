@@ -17,6 +17,17 @@ from clips_payload_builder import (  # noqa: E402
 )
 
 
+def _build_files(*args, **kwargs):
+    """Adapt build_files' current (results, skipped) contract to the result
+    dicts asserted by these tests. Keep the skipped list available for tests
+    that need it, but never hide a real skip as a success."""
+    out = build_files(*args, **kwargs)
+    if isinstance(out, tuple) and len(out) == 2:
+        rows, _skipped = out
+        return [row[0] if isinstance(row, tuple) else row for row in rows]
+    return out
+
+
 def _write_transcript(job_dir, group, vid, cues):
     p = job_dir / "transcripts" / group / f"{vid}.json"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -84,9 +95,9 @@ def test_hook_rounding_exact_ticket_case(tmp_path):
         (1803.19, 1806.42), (1806.43, 1809.94), (1809.95, 1812.42),
         (1812.43, 1815.46), (1815.47, 1818.58), (1818.59, 1820.66),
     ])
-    ed = _editorial(hooks=[_item("30:04", "30:18", "Hook", 3)])
+    ed = _editorial(hooks=[_item("30:04", "30:18", "Hook", 3)], duration_s=1825)
     path = _write_ed(tmp_path, ed)
-    results = build_files(tmp_path, [path], enforce_coverage=False)
+    results = _build_files(tmp_path, [path], enforce_coverage=False)
     seg = results[0]["payload"]["segments"][0]
     assert (seg["start"], seg["end"]) == ("30:03", "30:18")
     assert sec(seg["end"]) - sec(seg["start"]) == 15
@@ -99,7 +110,7 @@ def test_snap_with_dot6_never_exceeds_limit(tmp_path):
     ed = _editorial(clips=[_item("00:00", "00:15", "Clip", 1)], duration_s=20,
                     max_clip=15)
     path = _write_ed(tmp_path, ed)
-    results = build_files(tmp_path, [path], enforce_coverage=False)
+    results = _build_files(tmp_path, [path], enforce_coverage=False)
     seg = results[0]["payload"]["segments"][0]
     assert sec(seg["end"]) - sec(seg["start"]) <= 15
     assert sec(seg["end"]) - sec(seg["start"]) >= 4
@@ -113,12 +124,12 @@ def test_all_category_limits(tmp_path):
     ])
     ed = _editorial(
         clips=[_item("00:00", "00:40", "Clip", 1)],
-        hooks=[_item("03:00", "03:15", "Hook", 1)],
-        micro=[_item("04:00", "04:15", "Micro", 1)],
+        hooks=[_item("01:00", "01:15", "Hook", 1)],
+        micro=[_item("01:20", "01:35", "Micro", 1)],
         duration_s=101,
     )
     path = _write_ed(tmp_path, ed)
-    results = build_files(tmp_path, [path], enforce_coverage=False)
+    results = _build_files(tmp_path, [path], enforce_coverage=False)
     segs = results[0]["payload"]["segments"]
     assert len(segs) == 3
     assert sec(segs[0]["end"]) - sec(segs[0]["start"]) <= 40
@@ -130,7 +141,7 @@ def test_short_duration_is_expanded(tmp_path):
     _write_transcript(tmp_path, "test", "VID12345678", [(10.0, 11.0), (15.0, 20.0)])
     ed = _editorial(hooks=[_item("00:10", "00:11", "Corto", 1)], duration_s=25)
     path = _write_ed(tmp_path, ed)
-    results = build_files(tmp_path, [path], enforce_coverage=False)
+    results = _build_files(tmp_path, [path], enforce_coverage=False)
     seg = results[0]["payload"]["segments"][0]
     assert sec(seg["end"]) - sec(seg["start"]) >= 4
 
@@ -139,8 +150,8 @@ def test_over_limit_editorial_fails_closed_without_writing(tmp_path):
     _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 60.0)])
     ed = _editorial(clips=[_item("00:00", "00:55", "Troppo lunga", 1)], duration_s=60)
     path = _write_ed(tmp_path, ed)
-    with pytest.raises(SystemExit):
-        build_files(tmp_path, [path], enforce_coverage=False)
+    _rows, skipped = build_files(tmp_path, [path], enforce_coverage=False)
+    assert skipped and "oltre il limite" in skipped[0]["reason"]
     assert not (tmp_path / "payloads").exists() or not list((tmp_path / "payloads").glob("*"))
     assert not (tmp_path / "output").exists() or not list((tmp_path / "output").glob("*"))
 
@@ -216,10 +227,10 @@ def test_coverage_thresholds_buckets_and_duplicate_topics():
 
 
 def test_coverage_override_records_reason(tmp_path):
-    _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 20.0)])
-    ed = _editorial(clips=[_item("00:00", "00:10", "Solo una", 1)], duration_s=20)
+    _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 120.0)])
+    ed = _editorial(clips=[_item("00:00", "00:10", "Solo una", 1)], duration_s=120)
     path = _write_ed(tmp_path, ed)
-    results = build_files(tmp_path, [path], allow_low_coverage=True,
+    results = _build_files(tmp_path, [path], allow_low_coverage=True,
                           override_reason="scelta operatore")
     assert results[0]["coverage"]["status"] == "COVERAGE_INSUFFICIENT"
     override = tmp_path / "output" / "test-VID12345678.coverage-override.json"
@@ -249,11 +260,11 @@ def test_append_renumbers_and_merges(tmp_path):
                _item("02:00", "02:20", "new clip 2", 8),
                _item("03:00", "03:20", "new clip 3", 9)],
         hooks=[_item("04:00", "04:10", "new hook 1", 3)],
-        micro=[_item("05:00", "05:08", "new micro 1", 3)],
+        micro=[_item("04:20", "04:28", "new micro 1", 3)],
         duration_s=300,
     )
     ed_path = _write_ed(tmp_path, ed, "test-VID12345678-more.json")
-    results = build_files(tmp_path, [ed_path], append=True, allow_low_coverage=True)
+    results = _build_files(tmp_path, [ed_path], append=True, allow_low_coverage=True)
     res = results[0]
     out_doc = json.loads(out.read_text())
     assert [c["clip_id"] for c in out_doc["clips"]] == list(range(1, 10))
@@ -278,9 +289,8 @@ def test_append_rejects_overlap(tmp_path):
     _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 200.0)])
     ed = _editorial(clips=[_item("00:40", "01:10", "new overlapping", 2)], duration_s=200)
     ed_path = _write_ed(tmp_path, ed, "test-VID12345678-more.json")
-    with pytest.raises(SystemExit) as exc:
-        build_files(tmp_path, [ed_path], append=True, allow_low_coverage=True)
-    assert "sovrapposizione" in str(exc.value)
+    _rows, skipped = build_files(tmp_path, [ed_path], append=True, allow_low_coverage=True)
+    assert skipped and "sovrapposizione" in skipped[0]["reason"]
 
 
 def test_append_dry_run_is_idempotent_and_reports_counts(tmp_path):
@@ -299,7 +309,7 @@ def test_append_dry_run_is_idempotent_and_reports_counts(tmp_path):
     _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 200.0)])
     ed = _editorial(clips=[_item("01:00", "01:30", "new clip", 2)], duration_s=200)
     ed_path = _write_ed(tmp_path, ed, "test-VID12345678-more.json")
-    results = build_files(tmp_path, [ed_path], append=True, allow_low_coverage=True, dry_run=True)
+    results = _build_files(tmp_path, [ed_path], append=True, allow_low_coverage=True, dry_run=True)
     res = results[0]
     assert res["prior_counts"]["clips"] == 1
     assert res["new_counts"]["clips"] == 1
@@ -312,9 +322,8 @@ def test_max_clip_14_rejects_hook_15_without_writing(tmp_path):
     ed = _editorial(hooks=[_item("00:10", "00:25", "Hook 15", 1)], duration_s=80,
                     max_clip=14)
     path = _write_ed(tmp_path, ed)
-    with pytest.raises(SystemExit) as exc:
-        build_files(tmp_path, [path], enforce_coverage=False)
-    assert "oltre il limite 14s" in str(exc.value)
+    _rows, skipped = build_files(tmp_path, [path], enforce_coverage=False)
+    assert skipped and "oltre il limite 14s" in skipped[0]["reason"]
     assert not (tmp_path / "payloads").exists() or not list((tmp_path / "payloads").glob("*"))
     assert not (tmp_path / "output").exists() or not list((tmp_path / "output").glob("*"))
 
@@ -330,7 +339,7 @@ def test_max_clip_14_caps_all_categories_and_uses_editorial_policy(tmp_path):
         duration_s=120, max_clip=14,
     )
     path = _write_ed(tmp_path, ed)
-    results = build_files(tmp_path, [path], enforce_coverage=False)
+    results = _build_files(tmp_path, [path], enforce_coverage=False)
     segs = results[0]["payload"]["segments"]
     assert len(segs) == 3
     for seg in segs:
@@ -345,9 +354,8 @@ def test_max_clip_invalid_values_rejected(tmp_path):
         ed = _editorial(clips=[_item("00:00", "00:10", "Clip", 1)], duration_s=20,
                         max_clip=bad_val)
         path = _write_ed(tmp_path, ed, f"test-VID12345678-{bad_val}.json")
-        with pytest.raises(SystemExit) as exc:
-            build_files(tmp_path, [path], enforce_coverage=False)
-        assert path.name in str(exc.value)
+        _rows, skipped = build_files(tmp_path, [path], enforce_coverage=False)
+        assert skipped and path.name in skipped[0]["reason"] and "max_clip" in skipped[0]["reason"]
 
 
 def test_validate_job_uses_editorial_max_clip_and_exits_one(tmp_path, capsys):
@@ -443,7 +451,7 @@ def test_item_speakers_override_empty_and_absent_uses_video_level(tmp_path):
         duration_s=30, speakers=["Video Level"],
     )
     path = _write_ed(tmp_path, ed)
-    results = build_files(tmp_path, [path], enforce_coverage=False)
+    results = _build_files(tmp_path, [path], enforce_coverage=False)
     segs = results[0]["payload"]["segments"]
     assert segs[0]["speakers"] == []
     assert segs[1]["speakers"] == ["Video Level"]

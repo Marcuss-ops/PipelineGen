@@ -51,13 +51,30 @@ const deferredDeliveryWaitTimeout = time.Duration(0)
 // Uses the local YouTubeExtractor interface instead of importing
 // youtube/usecase, breaking the usecase↔jobs import cycle.
 type JobHandler struct {
-	svc YouTubeExtractor
-	log *zap.Logger
+	svc            YouTubeExtractor
+	log            *zap.Logger
+	checkpoints    ExtractionCheckpointStore
+	certifications CertificationReader
 }
 
 // NewJobHandler constructs a job-system handler for youtube_clip.extract jobs.
-func NewJobHandler(svc YouTubeExtractor, log *zap.Logger) *JobHandler {
-	return &JobHandler{svc: svc, log: log}
+// The checkpoint store is optional to keep legacy unit fixtures unchanged;
+// production composition wires the SQLite jobs-plane store so a wake-up after
+// job_deferred resumes from EXTRACTION_COMPLETED instead of re-extracting.
+func NewJobHandler(svc YouTubeExtractor, log *zap.Logger, stores ...ExtractionCheckpointStore) *JobHandler {
+	var store ExtractionCheckpointStore
+	if len(stores) > 0 {
+		store = stores[0]
+	}
+	return &JobHandler{svc: svc, log: log, checkpoints: store}
+}
+
+// SetCertificationReader wires the catalog reader used by the terminal
+// verification barrier. Nil keeps legacy unit fixtures unchanged.
+func (h *JobHandler) SetCertificationReader(reader CertificationReader) {
+	if h != nil {
+		h.certifications = reader
+	}
 }
 
 // HandleJob processes a youtube_clip.extract job.
@@ -105,6 +122,7 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 	if err := req.Copyright.Validate(); err != nil {
 		return nil, fmt.Errorf("invalid job payload: %w", err)
 	}
+	identity := extractionIdentity(job.Payload)
 
 	h.log.Info("YouTube extract job payload parsed",
 		zap.String("job_id", job.ID),
@@ -140,22 +158,9 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 		})
 	}
 
-	resp, err := h.svc.Extract(ctx, &req)
+	resp, resumedCheckpoint, err := h.extractOrResume(ctx, job, &req, identity)
 	if err != nil {
-		h.log.Warn("YouTube extract job failed at higher layer",
-			zap.String("job_id", job.ID),
-			zap.String("url", req.URL),
-			zap.Error(err))
-		return nil, fmt.Errorf("extraction failed: %w", err)
-	}
-	if resp == nil {
-		// A nil response without an error is an invalid extractor result.
-		// Normalize it before classification so the broker receives the
-		// same structured failure envelope instead of a handler panic.
-		resp = &youtubetypes.ExtractResponse{
-			Error: "extractor returned nil response",
-			Items: []youtubetypes.ExtractItem{},
-		}
+		return nil, err
 	}
 
 	// Commit C — classify every response. Removes the silent-success hole.
@@ -187,7 +192,10 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 						"items":           resp.Items,
 					})
 			}
-			result := h.buildResultMap(resp, "YouTube clip extraction finished with partial_success — job will be retried")
+			result, dedupeErr := h.buildResultMap(resp, "YouTube clip extraction finished with partial_success — job will be retried")
+			if dedupeErr != nil {
+				return nil, dedupeErr
+			}
 			result["partial_success"] = true
 			result["failure_class"] = "retryable"
 			result["processed"] = partial.Processed
@@ -219,7 +227,10 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 					"items":          resp.Items,
 				})
 		}
-		result := h.buildResultMap(resp, "YouTube clip extraction finished with "+failureClass+" failure")
+		result, dedupeErr := h.buildResultMap(resp, "YouTube clip extraction finished with "+failureClass+" failure")
+		if dedupeErr != nil {
+			return nil, dedupeErr
+		}
 		result["failure_class"] = failureClass
 		return result, classifiedFailureError(classifyErr, failureClass, resp, detail)
 	}
@@ -243,12 +254,7 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 	if !skipDeliveryBarrier {
 		if awaiter, ok := h.svc.(DeliveryAwaiter); ok {
 			if timeout := clipsDeliveryTimeout(); timeout > 0 {
-				ids := make([]string, 0, len(resp.Items))
-				for _, item := range resp.Items {
-					if item.ID != "" && item.Status != "failed" {
-						ids = append(ids, item.ID)
-					}
-				}
+				ids := extractionAssetIDs(resp, resumedCheckpoint)
 				driveRequired := !req.LocalOnly && !req.Probe && (req.Register == nil || *req.Register)
 				deferred := deferredDriveDelivery(h.svc)
 				waitTimeout := timeout
@@ -257,18 +263,30 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 				}
 				summary, barrierErr := awaiter.AwaitDelivery(ctx, ids, driveRequired, waitTimeout)
 				if barrierErr != nil {
-					result := h.buildResultMap(resp, "YouTube clip extraction finished but delivery verification failed")
+					result, dedupeErr := h.buildResultMap(resp, "YouTube clip extraction finished but delivery verification failed")
+					if dedupeErr != nil {
+						return nil, dedupeErr
+					}
 					result["failure_class"] = "delivery_verification_failed"
 					return result, fmt.Errorf("delivery_verification_failed: %w", barrierErr)
 				}
 				resp.Delivery = summary
-				result := h.buildResultMap(resp, "YouTube clip extraction completed")
+				result, dedupeErr := h.buildResultMap(resp, "YouTube clip extraction completed")
+				if dedupeErr != nil {
+					return nil, dedupeErr
+				}
 				if summary != nil && (summary.Drive.Failed > 0 || summary.Index.Failed > 0) {
 					result["failure_class"] = "delivery_failed"
 					return result, fmt.Errorf("delivery_failed: drive_failed=%d index_failed=%d", summary.Drive.Failed, summary.Index.Failed)
 				}
 				if summary != nil && !summary.Terminal {
 					if deferred {
+						if h.checkpoints != nil {
+							cp := deliveryPendingCheckpoint(resumedCheckpoint, job.ID, identity, resp)
+							if err := h.checkpoints.Save(ctx, cp); err != nil {
+								return result, fmt.Errorf("persist delivery checkpoint: %w", err)
+							}
+						}
 						result["failure_class"] = "delivery_pending"
 						result["delivery_deferred"] = true
 						return result, fmt.Errorf("delivery_pending: drive_pending=%d index_pending=%d: %w",
@@ -277,6 +295,9 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 					}
 					result["failure_class"] = "delivery_timeout"
 					return result, fmt.Errorf("delivery_timeout: drive_pending=%d index_pending=%d", summary.Drive.Pending, summary.Index.Pending)
+				}
+				if err := h.verifyBeforeSuccess(ctx, &req, resp, resumedCheckpoint, result); err != nil {
+					return result, err
 				}
 				if tools.Progress != nil {
 					tools.Progress(100, "YouTube clip extraction completed")
@@ -290,7 +311,13 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 		tools.Progress(100, "YouTube clip extraction completed")
 	}
 
-	result := h.buildResultMap(resp, "YouTube clip extraction completed")
+	result, dedupeErr := h.buildResultMap(resp, "YouTube clip extraction completed")
+	if dedupeErr != nil {
+		return nil, dedupeErr
+	}
+	if err := h.verifyBeforeSuccess(ctx, &req, resp, resumedCheckpoint, result); err != nil {
+		return result, err
+	}
 	h.log.Info("YouTube extract job result",
 		zap.String("job_id", job.ID),
 		zap.Bool("ok", resp.OK),
@@ -303,18 +330,192 @@ func (h *JobHandler) HandleJob(ctx context.Context, job *kerneljob.Job, tools *j
 	return result, nil
 }
 
+// verifyBeforeSuccess is the CP-04 gate. SUCCEEDED is only legal after the
+// catalog confirms every expected identity, SHA, receipt, folder and delivery.
+func (h *JobHandler) verifyBeforeSuccess(
+	ctx context.Context,
+	req *youtubetypes.ExtractRequest,
+	resp *youtubetypes.ExtractResponse,
+	cp *ExtractionCheckpoint,
+	result map[string]any,
+) error {
+	if h.certifications == nil || req.Probe || (req.Register != nil && !*req.Register) {
+		return nil
+	}
+	ids := extractionAssetIDs(resp, cp)
+	certs, err := h.certifications.Load(ctx, ids)
+	if err != nil {
+		return fmt.Errorf("certification verification unavailable: %w", err)
+	}
+	expected := []string{}
+	if cp != nil {
+		expected = append(expected, cp.SegmentKeys...)
+	}
+	if len(expected) == 0 {
+		items, dedupeErr := dedupeExtractItems(resp)
+		if dedupeErr != nil {
+			return dedupeErr
+		}
+		for _, item := range items {
+			expected = append(expected, canonicalResultKey(resp.VideoID, item))
+		}
+	}
+	registered := req.Register == nil || *req.Register
+	report := VerifyCertification(VerificationInput{
+		Response:          resp,
+		Checkpoint:        cp,
+		ExpectedKeys:      expected,
+		Certifications:    certs,
+		CopyrightRequired: req.Copyright.Active(),
+		DriveRequired:     registered && !req.LocalOnly,
+		IndexRequired:     registered,
+		Scope:             "batch_subset",
+	})
+	if result != nil {
+		result["verification"] = map[string]any{
+			"ok":      report.Verified,
+			"checked": report.Checked,
+			"issues":  report.Issues,
+			"scope":   report.Scope,
+		}
+	}
+	if report.HasTerminalIssues() {
+		return fmt.Errorf("%w: %s", ErrCertificationFailed, report.Error())
+	}
+	if report.HasPendingDelivery() {
+		return fmt.Errorf("delivery_pending: %w",
+			kerneljob.DeferredAfter(clipsDeliveryDeferralDelay(), "waiting for certified delivery"))
+	}
+	return nil
+}
+
+// extractOrResume is the single extraction boundary. On a resumed job it
+// returns the checkpointed response without calling the extractor; on the
+// first attempt it extracts once and persists EXTRACTION_COMPLETED before any
+// delivery deferral can be returned.
+func (h *JobHandler) extractOrResume(
+	ctx context.Context,
+	job *kerneljob.Job,
+	req *youtubetypes.ExtractRequest,
+	identity string,
+) (*youtubetypes.ExtractResponse, *ExtractionCheckpoint, error) {
+	if h.checkpoints != nil {
+		cp, err := h.checkpoints.Load(ctx, job.ID, identity)
+		if err != nil {
+			return nil, nil, fmt.Errorf("load extraction checkpoint: %w", err)
+		}
+		if cp.usable(identity) {
+			h.log.Info("resuming youtube extraction from durable checkpoint",
+				zap.String("job_id", job.ID),
+				zap.String("phase", cp.Phase),
+				zap.Int("assets", len(cp.AssetIDs)))
+			return cp.Response, cp, nil
+		}
+	}
+
+	resp, err := h.svc.Extract(ctx, req)
+	if err != nil {
+		h.log.Warn("YouTube extract job failed at higher layer",
+			zap.String("job_id", job.ID),
+			zap.String("url", req.URL),
+			zap.Error(err))
+		return nil, nil, fmt.Errorf("extraction failed: %w", err)
+	}
+	if resp == nil {
+		resp = &youtubetypes.ExtractResponse{
+			Error: "extractor returned nil response",
+			Items: []youtubetypes.ExtractItem{},
+		}
+	}
+	items, dedupeErr := dedupeExtractItems(resp)
+	if dedupeErr != nil {
+		return nil, nil, dedupeErr
+	}
+	resp.Items = items
+	if h.checkpoints != nil {
+		cp := ExtractionCheckpoint{
+			Schema:       extractionCheckpointSchema,
+			JobID:        job.ID,
+			Identity:     identity,
+			Phase:        phaseExtractionCompleted,
+			Response:     resp,
+			UpdatedAt:    time.Now().UTC(),
+			OutputSHA256: map[string]string{},
+		}
+		for _, item := range resp.Items {
+			if item.ID == "" || item.Status == "failed" {
+				continue
+			}
+			cp.AssetIDs = append(cp.AssetIDs, item.ID)
+			cp.SegmentKeys = append(cp.SegmentKeys, item.ID)
+			if item.ContentSHA256 != "" {
+				cp.OutputSHA256[item.ID] = item.ContentSHA256
+			}
+		}
+		cp.FolderID = resp.DriveFolderID
+		cp.FolderPath = resp.DriveFolderPath
+		if err := h.checkpoints.Save(ctx, cp); err != nil {
+			return nil, nil, fmt.Errorf("persist extraction checkpoint: %w", err)
+		}
+	}
+	return resp, nil, nil
+}
+
+func extractionAssetIDs(resp *youtubetypes.ExtractResponse, cp *ExtractionCheckpoint) []string {
+	if cp != nil && len(cp.AssetIDs) > 0 {
+		return append([]string(nil), cp.AssetIDs...)
+	}
+	ids := make([]string, 0, len(resp.Items))
+	for _, item := range resp.Items {
+		if item.ID != "" && item.Status != "failed" {
+			ids = append(ids, item.ID)
+		}
+	}
+	return ids
+}
+
+func deliveryPendingCheckpoint(cp *ExtractionCheckpoint, jobID, identity string, resp *youtubetypes.ExtractResponse) ExtractionCheckpoint {
+	out := ExtractionCheckpoint{
+		Schema:       extractionCheckpointSchema,
+		JobID:        jobID,
+		Identity:     identity,
+		Phase:        phaseDeliveryPending,
+		AssetIDs:     extractionAssetIDs(resp, cp),
+		OutputSHA256: map[string]string{},
+		Response:     resp,
+		UpdatedAt:    time.Now().UTC(),
+		FolderID:     resp.DriveFolderID,
+		FolderPath:   resp.DriveFolderPath,
+	}
+	if cp != nil {
+		out.SegmentKeys = append([]string(nil), cp.SegmentKeys...)
+		out.Receipts = cp.Receipts
+		out.OutboxKeys = append([]string(nil), cp.OutboxKeys...)
+		out.PolicyVersion = cp.PolicyVersion
+		for key, value := range cp.OutputSHA256 {
+			out.OutputSHA256[key] = value
+		}
+	}
+	return out
+}
+
 // buildResultMap centralises the response → map[string]any mapping that
 // the broker serialises as the job result. Extracted from HandleJob so
 // the full-success, partial-success, and classifier-return paths can
 // share the same shape without duplicating keys.
-func (h *JobHandler) buildResultMap(resp *youtubetypes.ExtractResponse, message string) map[string]any {
+func (h *JobHandler) buildResultMap(resp *youtubetypes.ExtractResponse, message string) (map[string]any, error) {
+	items, err := dedupeExtractItems(resp)
+	if err != nil {
+		return nil, err
+	}
 	result := map[string]any{
 		"ok":                resp.OK,
 		"source_url":        resp.SourceURL,
 		"video_id":          resp.VideoID,
 		"folder":            resp.Folder,
 		"stats":             resp.Stats,
-		"items":             resp.Items,
+		"items":             items,
+		"result_item_count": len(items),
 		"drive_folder_id":   resp.DriveFolderID,
 		"drive_folder_path": resp.DriveFolderPath,
 		"message":           message,
@@ -325,7 +526,7 @@ func (h *JobHandler) buildResultMap(resp *youtubetypes.ExtractResponse, message 
 	if resp.Error != "" {
 		result["error"] = resp.Error
 	}
-	return result
+	return result, nil
 }
 
 // classifiedFailureError returns the classifier sentinel together with a

@@ -24,17 +24,21 @@ type AssetPatch struct {
 	// consumed by the local lexical search predicate.
 	SearchTerms *string
 	// ReviewStatus is the governance review state column.
-	ReviewStatus        *string
-	FolderID            *string
-	FolderPath          *string
-	DeletedAt           *string
-	UpdatedAt           *string
-	SearchText          *string
-	LifecycleState      *string
-	IndexState          *string
-	EnrichState         *string
-	MetadataJSON        *string
-	MetadataPatchJSON   *string
+	ReviewStatus      *string
+	FolderID          *string
+	FolderPath        *string
+	DeletedAt         *string
+	UpdatedAt         *string
+	SearchText        *string
+	LifecycleState    *string
+	IndexState        *string
+	EnrichState       *string
+	MetadataJSON      *string
+	MetadataPatchJSON *string
+	// ExpectedSHA256, when set, is a fail-closed guard: the patch is applied
+	// only if the row still points at these exact bytes. It prevents a receipt
+	// produced for one artifact from being attached to another.
+	ExpectedSHA256      *string
 	EmbeddingJSON       *string
 	VisualEmbedding     *string
 	TranscriptEmbedding *string

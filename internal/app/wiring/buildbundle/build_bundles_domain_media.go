@@ -2,6 +2,7 @@ package buildbundle
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"strings"
 
@@ -17,6 +18,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
 	ytadapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/adapters"
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
+	ytjobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/jobs"
 	ytmetadata "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/metadata"
 	youtubeports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/ports"
 	youtube "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/usecase"
@@ -28,6 +30,7 @@ import (
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	imagesregistry "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/assets/imagesregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/assets/texttracks"
+	sqlitecheckpoint "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/checkpoint"
 	ytinfra "github.com/Marcuss-ops/PipelineGen/internal/platform/youtube"
 	ytcache "github.com/Marcuss-ops/PipelineGen/internal/platform/youtube/cache"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/ytdlp"
@@ -95,7 +98,40 @@ func buildDomainMediaServices(
 	if err := buildDomainMediaYouTubeService(cfg, log, drive, repos, search, process, ai, outbox, committer, bundle, mediaConfig, deps, processSeg); err != nil {
 		return nil, nil, nil, err
 	}
+	wireYouTubeExtractionCheckpointStore(dbs, bundle, log)
 	return deps.writers.voMetaWriter, deps.writers.clipWriter, deps.writers.folderPathWriter, nil
+}
+
+// wireYouTubeExtractionCheckpointStore binds the durable extraction boundary
+// to the canonical jobs plane. Missing DB is a warning, not a boot failure:
+// legacy single-database deployments keep the historical handler path.
+func wireYouTubeExtractionCheckpointStore(dbs *Databases, bundle *DomainBundle, log *zap.Logger) {
+	if dbs == nil || bundle == nil || bundle.YoutubeClipService == nil {
+		return
+	}
+	var db *sql.DB
+	if dbs.Jobs != nil {
+		db = dbs.Jobs.DB
+	}
+	if db == nil && dbs.Main != nil {
+		db = dbs.Main.DB
+	}
+	if db == nil {
+		log.Warn("youtube extraction checkpoint store NOT wired (no jobs database)")
+		return
+	}
+	shared, err := sqlitecheckpoint.New(db)
+	if err != nil {
+		log.Warn("youtube extraction checkpoint store NOT wired", zap.Error(err))
+		return
+	}
+	store, err := ytjobs.NewExtractionCheckpointStore(shared)
+	if err != nil {
+		log.Warn("youtube extraction checkpoint store NOT wired", zap.Error(err))
+		return
+	}
+	bundle.YoutubeClipService.SetExtractionCheckpointStore(store)
+	log.Info("youtube extraction checkpoint store wired (EXTRACTION_COMPLETED resume)")
 }
 
 type domainMediaYouTubeDeps struct {

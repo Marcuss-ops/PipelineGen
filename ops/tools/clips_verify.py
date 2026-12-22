@@ -30,6 +30,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from clips_inventory_scope import apply_scope_policy, state_status
+
 
 class APIError(Exception):
     """Network / HTTP failure talking to the Velox API."""
@@ -742,6 +745,8 @@ def main(argv=None) -> int:
     parser.add_argument("--inventory-scope", default="full_folder",
                         choices=("full_folder", "batch_subset"),
                         help="full_folder flags unexpected assets; batch_subset separates surrounding assets")
+    parser.add_argument("--inventory-state", default="",
+                        help="state.json path used to authorise full_folder unexpected-asset issues")
     parser.add_argument("--api-base", default=os.environ.get("VELOX_BASE_URL", "http://127.0.0.1:8000"))
     parser.add_argument("--token", default=os.environ.get("VELOX_ADMIN_TOKEN", ""))
     args = parser.parse_args(argv)
@@ -768,6 +773,13 @@ def main(argv=None) -> int:
     except APIError as exc:
         print(f"API ERROR: {exc}", file=sys.stderr)
         return 2
+
+    state_path = pathlib.Path(args.inventory_state).resolve() if args.inventory_state else (
+        pathlib.Path(__file__).resolve().parents[3] / "ops" / "drive_inventory" / "latest" / "state.json")
+    report = apply_scope_policy(
+        report, inventory_scope=args.inventory_scope,
+        state=state_status(state_path),
+    )
 
     for name, e in report["jobs"].items():
         flag = "OK " if (

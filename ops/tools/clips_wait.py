@@ -173,6 +173,7 @@ def wait_jobs(job_specs: list[dict], client, *, timeout_s: float, poll_s: float,
     last_key = {}
     timed_out = False
     poll_errors = {}
+    last_heartbeat = 0.0
 
     while True:
         for name in list(pending.keys()):
@@ -221,6 +222,12 @@ def wait_jobs(job_specs: list[dict], client, *, timeout_s: float, poll_s: float,
         if not pending:
             break
         elapsed = clock_fn() - t0
+        if elapsed - last_heartbeat >= 60:
+            print_fn(
+                f"t={int(elapsed)}s heartbeat jobs={len(states)} "
+                f"done={len(done)} running={len(pending)}"
+            )
+            last_heartbeat = elapsed
         if elapsed >= timeout_s:
             timed_out = True
             break
@@ -240,10 +247,16 @@ def wait_jobs(job_specs: list[dict], client, *, timeout_s: float, poll_s: float,
     else:
         print_fn(f"ALL DONE elapsed {elapsed}s; jobs={len(done_list)}")
 
+    deferred_count = sum(
+        1 for entry in states.values()
+        if "defer" in str(entry.get("status", "")).lower()
+        or "defer" in str(entry.get("error", "")).lower()
+    )
     result = {
         "status": status,
         "elapsed_s": elapsed,
         "exit_code": code,
+        "deferred_count": deferred_count,
         "done": done_list,
         "pending": pending_list,
         "jobs": {**states, **done},

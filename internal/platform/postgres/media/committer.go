@@ -35,6 +35,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/embedding"
 )
 
@@ -157,13 +158,20 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 	// upsert keeps the same digest and does not request a new vector.
 	newSemanticHash := ComputeSemanticDocumentHash(req.SearchText, title, embedding.CanonicalText.ModelID, embedding.CanonicalText.ModelRevision)
 	metadataMap[semanticDocumentHashField] = newSemanticHash
-	var prevSemanticHash, prevIndexState, prevContentHash string
+	var (
+		prevSemanticHash, prevIndexState, prevContentHash string
+		prevMetadataJSON, prevFolderID, prevFolderPath    string
+	)
 	if err := sqlTx.QueryRowContext(ctx, `
 		SELECT COALESCE(metadata_json::jsonb->>$1, ''), COALESCE(index_state, ''),
 		       COALESCE(NULLIF(binary_sha256, ''), NULLIF(content_sha256, ''),
-		                COALESCE(NULLIF(metadata_json, '')::jsonb->>'content_hash', ''))
+		                COALESCE(NULLIF(metadata_json, '')::jsonb->>'content_hash', '')),
+		       COALESCE(metadata_json, ''), COALESCE(folder_id, ''), COALESCE(folder_path, '')
 		FROM media_assets WHERE id = $2 FOR UPDATE
-	`, semanticDocumentHashField, req.AssetID).Scan(&prevSemanticHash, &prevIndexState, &prevContentHash); err != nil && err != sql.ErrNoRows {
+	`, semanticDocumentHashField, req.AssetID).Scan(
+		&prevSemanticHash, &prevIndexState, &prevContentHash,
+		&prevMetadataJSON, &prevFolderID, &prevFolderPath,
+	); err != nil && err != sql.ErrNoRows {
 		return persistence.CommitResult{}, fmt.Errorf("asset committer: load previous semantic document: %w", err)
 	}
 	requestIndex := req.EmitIndexEvent && semanticIndexRequested(prevSemanticHash, prevIndexState, newSemanticHash)
@@ -199,6 +207,20 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 	if sourceVideoID != "" {
 		metadataMap["source_video_id"] = sourceVideoID
 	}
+
+	// Certification is byte-scoped. A replay with partial metadata must not
+	// erase a receipt already written for these exact bytes, and a change of
+	// content_hash must not inherit duration/frame certifications from the old
+	// artifact. The merge happens here, before marshal, not in SQL.
+	prevCertification := newCertificationSnapshot(prevContentHash, prevFolderID, prevFolderPath, prevMetadataJSON)
+	certificationMerge, err := mergeCanonicalCertificationWithPolicy(prevCertification, metadataMap, req.ContentHash, req.RequireCertification)
+	if err != nil {
+		return persistence.CommitResult{}, err
+	}
+	for _, key := range certificationMerge.DropMeasureKeys {
+		delete(metadataMap, key)
+	}
+
 	metadataJSON, _ := json.Marshal(metadataMap)
 
 	// 2. UPSERT media_assets. Column-for-column mirror of the SQLite
@@ -257,8 +279,8 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 			drive_link = excluded.drive_link,
 			download_link = excluded.download_link,
 			local_path = excluded.local_path,
-			folder_id = excluded.folder_id,
-			folder_path = excluded.folder_path,
+			folder_id = COALESCE(NULLIF(excluded.folder_id, ''), media_assets.folder_id),
+			folder_path = COALESCE(NULLIF(excluded.folder_path, ''), media_assets.folder_path),
 			lifecycle_state = excluded.lifecycle_state,
 			metadata_json = excluded.metadata_json,
 			search_text = excluded.search_text,
@@ -362,6 +384,22 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 			Inserted:       enqueueResult.Inserted,
 			ExistingStatus: enqueueResult.ExistingStatus,
 		})
+	}
+
+	// Durable audit of the certification decision. The event key is derived
+	// from asset + SHA transition, so replaying the same commit is idempotent.
+	auditPayload, _ := json.Marshal(map[string]any{
+		"schema_version": 1,
+		"asset_id":       req.AssetID,
+		"sha_before":     prevCertification.SHA,
+		"sha_after":      strings.ToLower(strings.TrimSpace(req.ContentHash)),
+		"decision":       certificationMerge.Decision,
+		"reason":         certificationMerge.Reason,
+		"requested_at":   requestedAt.UTC().Format(time.RFC3339Nano),
+	})
+	auditKey := "asset-certification:" + digest.SHA256String(req.AssetID + "|" + prevCertification.SHA + "|" + strings.ToLower(strings.TrimSpace(req.ContentHash)) + "|" + certificationMerge.Decision)[:16]
+	if _, err := c.box.Enqueue(ctx, sqlTx, "asset.certification.decision", req.AssetID, "asset", string(auditPayload), auditKey); err != nil {
+		return persistence.CommitResult{}, fmt.Errorf("asset committer: enqueue certification decision: %w", err)
 	}
 
 	if c.log != nil {
