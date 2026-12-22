@@ -465,20 +465,9 @@
           },
           "effects": [
             {
-              "type": "bloom",
-              "radius": 14,
-              "intensity": 0.39,
-              "threshold": 0.72
-            },
-            {
               "type": "scanlines",
               "amount": 0.12,
               "wavelength": 0.02
-            },
-            {
-              "type": "glitch",
-              "amount": 0.37,
-              "seed": 89
             }
           ],
           "source_frame": {
