@@ -68,3 +68,5 @@ grep -n 'handoff_at' /home/pierone/.gemini/antigravity-cli/brain/e712683d-1b88-4
 **Manca per la chiusura:** Nessun `time.sleep(90)` nel percorso di chiusura: il runs termina all’evento o con timeout tipizzato, mai per polling cieco.
 
 **Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.
+
+**Aggiornamento 22/12 16:40 UTC:** grep su `internal/capabilities/finalization`, `scripts/` e `ops/tools/` → 0 occorrenze di `time.Sleep(90)`, `sleep(90)` o `sleep 90`; `ErrFinalPlanTimeout` e `WaitForFinalPlan` sono presenti in `event_wait.go` con test `TestWaitForFinalPlanIgnoresOtherRunsAndTimesOut` → PASS. La parte offline è completa; resta solo il canary con tempi misurati.

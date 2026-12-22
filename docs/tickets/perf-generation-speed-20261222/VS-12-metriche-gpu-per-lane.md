@@ -79,6 +79,21 @@ nvidia-smi --query-gpu=name,memory.total,memory.used,utilization.gpu,utilization
 
 **Manca per la chiusura:** Campionamento reale su `/metrics`: una serie per lane, VRAM e frame/s coerenti con il benchmark VS-07.
 
-**Nota di verifica:** Il comando storico cita `internal/workermetrics`/`internal/metricnames`, non presenti in questo checkout; la verifica dichiarata non è riproducibile qui. Serve il campionamento reale su `/metrics` o un riferimento aggiornato.
+**Nota di verifica:** il comando va eseguito in `RenderingGen/renderinggen`: `go test ./internal/workermetrics ./internal/metricnames -run 'GPU|Lane' -count=1` → OK. Non è riproducibile dalla root `refactored`. Resta il campionamento reale su `/metrics` con una serie per lane.
 
 **Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.
+
+---
+
+## Completamento offline — 22/12 16:30 UTC
+
+**Completato:** `scripts/collect-gpu-baseline.py` raccoglie le serie per-lane dal worker `:8085/metrics`, calcola p50/p95 dagli istogrammi (non da gauge) e scrive `ops/benchmarks/gpu-lanes-20261222/gpu-baseline.json`. Una corsa da 24 h senza campioni per-lane esce 1 con `status=NO_SAMPLES`: la baseline non può essere inventata.
+
+**Comandi eseguiti:**
+
+```bash
+python3 scripts/collect-gpu-baseline.py --once --out .cache/gpu-baseline-smoke.json
+# NO_SAMPLES 1 scrape, 0 lane — corretto finché ObserveGPUSample non è chiamato da un render reale
+```
+
+**Resta per la chiusura live:** (1) chiamare `ObserveGPUSample(lane, sample)` nel percorso di render RenderingGen; (2) eseguire la raccolta per 24 h con almeno un job reale; (3) configurare e provare gli alert VRAM/lane-wait con un test sintetico; (4) aggiornare VS-07 con la baseline prima della decisione finale.

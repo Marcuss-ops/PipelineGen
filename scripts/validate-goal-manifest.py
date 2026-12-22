@@ -3,7 +3,9 @@
 
 The manifest is a DERIVED view of job receipts: it must never contain two
 active revisions for one episode, a completed goal with a non-empty queue, or
-a payload SHA that no longer matches the file on disk.
+a payload SHA that no longer matches the file on disk. Both `delivered` and
+`queue_ready_preflight_ok_1p1x` are checked: an old revision cannot be
+certified by putting it in the delivered list.
 
 Usage: python3 scripts/validate-goal-manifest.py [path]
 Exit: 0 ok, 1 validation failure, 2 unreadable input.
@@ -33,7 +35,18 @@ def sha256_file(path: str) -> str:
     return h.hexdigest()
 
 
-def validate(doc: dict) -> list[str]:
+def resolve_payload(payload: str, manifest_path: str) -> str:
+    """Resolve a payload next to the manifest or as a repo-relative path."""
+    if os.path.isabs(payload):
+        return payload
+    base = os.path.dirname(os.path.abspath(manifest_path or "GOAL-MANIFEST.json"))
+    local = os.path.normpath(os.path.join(base, payload))
+    if os.path.exists(local):
+        return local
+    return os.path.normpath(os.path.join(base, "..", "..", "..", payload))
+
+
+def validate(doc: dict, path: str = "") -> list[str]:
     errors: list[str] = []
     delivered = doc.get("delivered", [])
     queue = doc.get("queue_ready_preflight_ok_1p1x", [])
@@ -62,20 +75,37 @@ def validate(doc: dict) -> list[str]:
     if doc.get("goal_status", "").startswith("COMPLETED") and queue:
         errors.append(f"goal is COMPLETED but queue has {len(queue)} entries")
 
+    for entry in delivered:
+        slug = entry.get("slug", "")
+        revision = revision_of(slug)
+        active = entry.get("active_revision", "")
+        if revision and active != revision:
+            errors.append(f"{slug}: active_revision {active!r} != slug revision {revision}")
+        if not active:
+            errors.append(f"{slug}: delivered entry has no active_revision")
+        if not entry.get("payload"):
+            errors.append(f"{slug}: delivered entry has no payload")
+            continue
+        expected = entry.get("payload_sha256", "")
+        if not expected:
+            errors.append(f"{slug}: delivered entry has no payload_sha256")
+            continue
+        resolved = resolve_payload(entry["payload"], path)
+        if not os.path.exists(resolved):
+            errors.append(f"{slug}: payload missing: {entry['payload']}")
+        elif sha256_file(resolved) != expected:
+            errors.append(f"{slug}: payload_sha256 mismatch")
+
     for entry in queue:
         payload = entry.get("payload", "")
         expected = entry.get("payload_sha256", "")
         if not payload:
             errors.append(f"{entry.get('slug')}: queue entry has no payload")
             continue
-        path = payload if os.path.isabs(payload) else os.path.join(
-            os.path.dirname(os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else "GOAL-MANIFEST.json"),
-            "..", "..", "..", payload,
-        )
-        path = os.path.normpath(path)
-        if not os.path.exists(path):
+        resolved = resolve_payload(payload, path)
+        if not os.path.exists(resolved):
             errors.append(f"{entry.get('slug')}: payload missing: {payload}")
-        elif expected and sha256_file(path) != expected:
+        elif expected and sha256_file(resolved) != expected:
             errors.append(f"{entry.get('slug')}: payload_sha256 mismatch")
     return errors
 
@@ -88,7 +118,7 @@ def main() -> int:
     except (OSError, ValueError) as exc:
         print(f"unreadable manifest {path}: {exc}", file=sys.stderr)
         return 2
-    errors = validate(doc)
+    errors = validate(doc, path)
     if errors:
         for err in errors:
             print("FAIL", err)

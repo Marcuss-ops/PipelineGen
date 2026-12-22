@@ -101,3 +101,10 @@ go test ./internal/capabilities/scripts/finaljob -run 'Cancel|Receipt|Plan' -cou
 **Manca per la chiusura:** Runner che usa il finalizzatore al posto del watcher `watch_local_job.py`; un solo publisher per output in un job reale.
 
 **Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.
+---
+
+## Composizione VS pronta — 22/12 16:40 UTC
+
+**Completato:** `internal/app/wiring/vscomposition` costruisce in un unico punto `renderdedupe` (piano + registry in-flight), `mediapreflight.Gate`, `LocalFinalizer`, `phasescheduler` e `editorialvariety`; i test del package verificano piano 2 placement → 1 render, gate legato allo SHA, corsia GPU singola, pubblicazione una sola volta e warning advisory. Nessun comportamento di rendering è stato cambiato.
+
+**Resta per la chiusura:** adottare questi metodi nei siti di produzione (runner, preflight, finalizzazione) in un deploy pianificato, con job reale e metriche. Il package da solo non chiude il ticket.

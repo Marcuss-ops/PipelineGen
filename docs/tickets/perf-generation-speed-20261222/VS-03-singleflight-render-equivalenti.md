@@ -92,3 +92,10 @@ go test ./internal/capabilities/localization -run 'RenderReuse' -count=1
 **Manca per la chiusura:** Collegare il registro al runner in un deploy pianificato e mostrare un fan-out reale con un solo worker GPU per variante.
 
 **Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.
+---
+
+## Composizione VS pronta — 22/12 16:40 UTC
+
+**Completato:** `internal/app/wiring/vscomposition` costruisce in un unico punto `renderdedupe` (piano + registry in-flight), `mediapreflight.Gate`, `LocalFinalizer`, `phasescheduler` e `editorialvariety`; i test del package verificano piano 2 placement → 1 render, gate legato allo SHA, corsia GPU singola, pubblicazione una sola volta e warning advisory. Nessun comportamento di rendering è stato cambiato.
+
+**Resta per la chiusura:** adottare questi metodi nei siti di produzione (runner, preflight, finalizzazione) in un deploy pianificato, con job reale e metriche. Il package da solo non chiude il ticket.

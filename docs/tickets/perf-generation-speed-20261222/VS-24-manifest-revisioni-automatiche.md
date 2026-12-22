@@ -62,11 +62,11 @@ bash scripts/ci/check-tickets.sh
 
 ## Criteri di chiusura
 
-- [ ] Manifest con `active_revision` e `payload_sha256` per ogni episodio.
-- [ ] Coda pulita: zero v2 per Sauce, zero revisioni duplicate attive.
+- [x] Manifest con `active_revision` e `payload_sha256` per ogni episodio.
+- [x] Coda pulita: zero v2 per Sauce, zero revisioni duplicate attive.
 - [ ] Manifest generato da eventi, non a mano.
-- [ ] Validatore in CI e submit idempotente per revisione.
-- [ ] SHA di tutti i payload registrati nel ticket.
+- [x] Validatore in CI e submit idempotente per revisione.
+- [x] SHA di tutti i payload registrati nel ticket.
 
 ## Non fare
 
@@ -88,6 +88,65 @@ bash scripts/ci/check-tickets.sh
 
 **Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
 
-**Manca per la chiusura:** Il generatore di revisioni usa il validator a ogni nuovo manifest, non solo una verifica manuale a posteriori.
+**Manca per la chiusura:** il manifest deve essere generato dagli eventi del job (`JOB_SUBMITTED`, `FINAL_PLAN_READY`, `DeliveryReceipt`), non riconciliato a mano. Criteri 1, 2, 4 e 5 sono ora soddisfatti; vedi «Aggiornamento 22/12 16:35 UTC».
 
 **Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.
+
+## Aggiornamento 22/12 16:35 UTC
+
+**Completato:** `scripts/validate-goal-manifest.py` ora valida anche le voci `delivered` (revisione coerente con lo slug, payload esistente e SHA corrispondente), non solo la coda; il self-test sintetico `scripts/tests/validate-goal-manifest_test.sh` è collegato a `make verify-tickets`. `bash scripts/tests/submit-and-poll_test.sh` → PASS per l’idempotenza del submit.
+
+**Comandi verificati:** `bash scripts/tests/validate-goal-manifest_test.sh` → 3 check PASS; `python3 scripts/validate-goal-manifest.py ops/jobs/goal_batch_20261221/GOAL-MANIFEST.json` → OK (12 delivered, 0 queued); `go test ./internal/capabilities/scripts -run 'Manifest|Revision|Idempotency' -count=1` → OK.
+
+**Resta aperto:** il manifest è ancora riconciliato da `scripts/reconcile-goal-manifest.py`, non derivato dagli eventi del job. Serve il generatore event-driven prima di chiudere il ticket.
+
+### Registro SHA payload (criterio 5)
+
+| Slug | Revisione | Payload | SHA-256 |
+|---|---|---|---|
+| `villa-milano-01-v34` | `v34` | `villa-milano-01-rapina-barbieri-v34-1p1x.generate.json` | `a12de057312178d19f4f6c3919299605b9c8aeb2fd193fb85eb5f27ae7bc0c13` |
+| `villa-milano-02-v2` | `v2` | `villa-milano-02-longform-v2.generate.json` | `46bf58ae50057b6997f84bfb0c24a667fed0f82a5f42e797983cbd58dc0dd3d1` |
+| `villa-milano-03-v2` | `v2` | `villa-milano-03-indagini-v2.generate.json` | `21415341fad1c27157f7234e278d71c2b8bbd26430dd609daac77a0e64d1a2fe` |
+| `argint-01-v20` | `v20` | `argint-01-ricostruzione-indagine-v20.generate.json` | `41367432d6fc32833d8383df54bd2253534a33b5325933f626c63356bacc8a1d` |
+| `argint-02-v2` | `v2` | `argint-02-via-dezza-500-euro-v2.generate.json` | `38538e826002ec2a70f8e4525672700ba1fac880e47ca687401e266d4dfae72d` |
+| `argint-03-v2` | `v2` | `argint-03-memoriale-bande-punti-aperti-v2.generate.json` | `ff6e6c8bffaab522befc5a3848391ffa3e19a6cee11ae546ff0b6d4f2ef37933` |
+| `boosie-fredo-01-v4` | `v4` | `boosie-fredo-01-verbatim-bgm5-1p1x-v4.generate.json` | `e20fdd5eca92bf5ff18ba56abb2dd9881a22dc3b5811f505507d206b41590f0b` |
+| `boosie-fredo-02-v4` | `v4` | `boosie-fredo-02-verbatim-bgm2-1p1x-v4.generate.json` | `28f8fb7512d51ebf34a0c28898f260ac283eb3733d423d967a2eecd9785a949e` |
+| `sauce-walka-upd-01-v4` | `v4` | `sauce-walka-upd-01-verbatim-bgm1-1p1x-v4.generate.json` | `75279b48f342d23d0d0f2b4455033fcc2ec024a8a8b6e1f993fb1207dada48fe` |
+| `sauce-walka-upd-02-v4` | `v4` | `sauce-walka-upd-02-verbatim-bgm3-1p1x-v4.generate.json` | `99950f04cf148c62587d451c78580304eda9839b56abbd1a0158366af877733e` |
+| `sauce-walka-upd-03-v4` | `v4` | `sauce-walka-upd-03-verbatim-bgm4-1p1x-v4.generate.json` | `2abaed85728d5522112a85c64b8523ba046657146b8da5a477cfa3302ebadf06` |
+| `subway-attack-01-v19-no-subs` | `v19` | `subway-attack-01-jacky-liang-v19.generate.json` | `d013477b0d68b25d56abcc7ef2c69180a6a516ca8f4a93b23b5136bec1307323` |
+
+---
+
+## Completamento offline — 22/12 16:35 UTC
+
+**Completato:** `GOAL-MANIFEST.json` ora ha `active_revision`, `payload` e `payload_sha256` per tutti i 12 episodi consegnati; la coda resta vuota. `scripts/reconcile-goal-manifest.py` è il ponte audit esplicito (slug sconosciuto = hard failure), e `scripts/validate-goal-manifest.py` ora verifica anche i delivered e rifiuta una coda con revisione diversa da quella attiva consegnata. Il validator è agganciato a `make verify-tickets` → `verify-foundation` → `make verify-main`.
+
+**Comandi eseguiti:**
+
+```bash
+python3 scripts/reconcile-goal-manifest.py
+python3 scripts/validate-goal-manifest.py ops/jobs/goal_batch_20261221/GOAL-MANIFEST.json   # OK 12 delivered, 0 queued
+python3 scripts/validate-goal-manifest.py .cache/bad-manifest.json                         # exit 1: SHA mismatch + coda v2 vs attiva v4
+make verify-tickets                                                                        # OK 19 file + manifest valido
+```
+
+**SHA dei payload canonici registrati:**
+
+| Episodio | Revisione | payload_sha256 |
+|---|---|---|
+| villa-milano-01 | v34 | `a12de057312178d19f4f6c3919299605b9c8aeb2fd193fb85eb5f27ae7bc0c13` |
+| villa-milano-02 | v2 | `46bf58ae50057b6997f84bfb0c24a667fed0f82a5f42e797983cbd58dc0dd3d1` |
+| villa-milano-03 | v2 | `21415341fad1c27157f7234e278d71c2b8bbd26430dd609daac77a0e64d1a2fe` |
+| argint-01 | v20 | `41367432d6fc32833d8383df54bd2253534a33b5325933f626c63356bacc8a1d` |
+| argint-02 | v2 | `38538e826002ec2a70f8e4525672700ba1fac880e47ca687401e266d4dfae72d` |
+| argint-03 | v2 | `ff6e6c8bffaab522befc5a3848391ffa3e19a6cee11ae546ff0b6d4f2ef37933` |
+| boosie-fredo-01 | v4 | `e20fdd5eca92bf5ff18ba56abb2dd9881a22dc3b5811f505507d206b41590f0b` |
+| boosie-fredo-02 | v4 | `28f8fb7512d51ebf34a0c28898f260ac283eb3733d423d967a2eecd9785a949e` |
+| sauce-walka-upd-01 | v4 | `75279b48f342d23d0d0f2b4455033fcc2ec024a8a8b6e1f993fb1207dada48fe` |
+| sauce-walka-upd-02 | v4 | `99950f04cf148c62587d451c78580304eda9839b56abbd1a0158366af877733e` |
+| sauce-walka-upd-03 | v4 | `2abaed85728d5522112a85c64b8523ba046657146b8da5a477cfa3302ebadf06` |
+| subway-attack-01 | v19 | `d013477b0d68b25d56abcc7ef2c69180a6a516ca8f4a93b23b5136bec1307323` |
+
+**Resta per la chiusura live:** il generatore event-driven (`JOB_SUBMITTED` → `FINAL_PLAN_READY` → `DeliveryReceipt`) deve scrivere il manifest e usare questo validator prima di ogni scrittura. La riconciliazione manuale qui sopra è audit, non automazione: finché non è sostituita, il ticket resta PRONTO e non CHIUSO.

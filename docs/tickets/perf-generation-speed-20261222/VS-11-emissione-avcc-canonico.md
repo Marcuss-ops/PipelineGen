@@ -83,6 +83,6 @@ go test ./internal/capabilities/scripts/finaljob -run 'Avcc|Mixed|DryRun' -count
 
 **Manca per la chiusura:** Popolare `pipeline.native_avcc_sha256` con hash stabile e canary 100 clip senza degrado avcC.
 
-**Nota di verifica:** Il comando storico cita `internal/processor`, non presente in questo checkout; la verifica dichiarata «nel repo RenderingGen» non è riproducibile qui. Serve rieseguirla nel repo corretto o aggiornare il riferimento del ticket.
+**Nota di verifica:** il comando va eseguito in `RenderingGen/renderinggen`: `go test ./internal/processor -run 'Canonical|AVCC' -count=1` → OK (45.6s). Non è riproducibile dalla root `refactored`. Resta il canary 100 clip con `pipeline.native_avcc_sha256` stabile.
 
 **Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

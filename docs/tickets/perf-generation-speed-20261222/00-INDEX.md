@@ -127,7 +127,17 @@ Rimosse duplicazioni reali emerse durante la wave: (1) `digest.CanonicalJSONSHA2
 ## Verifica chiusura — 22/12 16:20 UTC
 
 - **26 ticket:** 21 `PRONTI`, 1 `PARZIALE` (VS-10), 4 `BLOCCATI` live (VS-07/09/11/25). Nessuno chiuso: servono codice + test + evidenza live con job ID e metriche reali.
-- **Comandi eseguiti:** 40 comandi `go test` univoci tratti dai ticket → 35 OK; 5 falliscono solo per package obsoleti (VS-08, VS-11, VS-12, VS-22, VS-23). VS-23 è stato riverificato con `go test ./internal/capabilities/scripts/phasescheduler -count=1` → OK.
+- **Comandi eseguiti:** 40 comandi `go test` univoci tratti dai ticket, inizialmente lanciati dalla root `refactored` senza rispettare i `cd` dei blocchi → 35 OK; 4 fallivano per directory errata (VS-08, VS-11, VS-12, VS-22) e 1 per un percorso davvero obsoleto (VS-23). Rieseguiti nei checkout corretti: VS-08, VS-11 e VS-12 → OK; VS-23 usa `go test ./internal/capabilities/scripts/phasescheduler -count=1` → OK.
 - **Manca trasversalmente:** deploy ≥ `3dc96533b`/`3ff228b71` (`/health` a `77ee35eeb`) e canary/GPU reali. Il dettaglio per ticket è nella sezione «Verifica chiusura» aggiunta a ogni file.
 - **Gate:** `make verify-architecture` → PASS (16 warning, 0 errori hard) dopo i commit `cd148038a` (16:08Z, budget LOC) e `4a36c384a` (16:17Z, SSOT digest per VS-22 e allowlist delle due chiavi `copyright_receipt`). `make verify-main` completo non è stato rieseguito dopo quei commit.
 - **Nota:** i commit della wave (`2d8d5ab95`, `cd148038a`, `4a36c384a`) sono ora su `origin/main` (`main` allineato, 0 commit di distanza).
+
+---
+
+## Completamento offline — 22/12 16:40 UTC
+
+- **Igiene:** le 47 modifiche arrivate dopo il push (sezioni 16:20 sui wave VS/JF/CP) sono state committate come `abe8fa616`. `attempts.jsonl`, `enrichclips` e `submit.py` restano fuori: rispettivamente effetto collaterale dei test, binario di build e file con una costante rilevata da gitleaks.
+- **VS-24:** `GOAL-MANIFEST.json` ha `active_revision`/`payload`/`payload_sha256` per 12 episodi; `scripts/reconcile-goal-manifest.py` registra gli SHA, `scripts/validate-goal-manifest.py` verifica delivered + coda e `make verify-tickets` lo esegue in CI. Resta il generatore event-driven (`JOB_SUBMITTED` → `FINAL_PLAN_READY` → `DeliveryReceipt`).
+- **VS-12:** `scripts/collect-gpu-baseline.py` raccoglie 24 h di serie per-lane e calcola p50/p95 dagli istogrammi; lo smoke test riporta correttamente `NO_SAMPLES` finché `ObserveGPUSample` non è chiamato da un render reale.
+- **Wiring:** `internal/app/wiring/vscomposition` è il punto unico di costruzione di `renderdedupe`, `mediapreflight.Gate`, `LocalFinalizer`, `phasescheduler` e `editorialvariety`, con test del package. I siti di produzione non sono ancora stati modificati: nessun rendering, hash o ordine editoriale è cambiato in questa tornata.
+- **Stato ticket invariato:** nessun ticket è stato chiuso. `/health` resta a `77ee35eeb` e un job è `RUNNING`: PRONTO non diventa CHIUSO senza deploy, job ID e metriche reali.

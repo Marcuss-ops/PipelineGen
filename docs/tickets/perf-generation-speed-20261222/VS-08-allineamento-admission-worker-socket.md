@@ -88,6 +88,6 @@ bash ../refactored/tests/operational/measure_gpu_admission.sh preflight --gate
 
 **Manca per la chiusura:** Un solo commit imposta `RENDERINGGEN_GPU_SLOTS` uguale a `worker.gpu_lanes` e allinea socket healthy; poi preflight `--gate` → PASS.
 
-**Nota di verifica:** Il comando storico in «Test da aggiungere» cita `internal/config`, `internal/chronon` e `cmd/renderinggen`, non presenti in questo checkout. Usare il comando aggiornato `go test ./internal/platform/overlays -run "GPU|Parity" -count=1` (verificato OK); `measure_gpu_admission.sh --dry preflight` resta DIVERGED.
+**Nota di verifica:** i comandi vanno eseguiti nei due checkout indicati nel blocco: `refactored` → `go test ./internal/platform/overlays ./internal/app/modules/rendering ./internal/platform/httpserver -run 'GPU|Parity' -count=1` → OK; `RenderingGen/renderinggen` → `go test ./internal/config ./internal/chronon ./cmd/renderinggen -run 'Lane|Socket' -count=1` → OK con `TMPDIR=/tmp` (i socket unix non reggono un TMPDIR lungo). Restano il commit unico di allineamento e il preflight live, che risulta DIVERGED.
 
 **Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.
