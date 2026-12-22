@@ -26,6 +26,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"sync"
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/render"
@@ -142,6 +143,8 @@ type LocalizedClipRenderer struct {
 	// when the recorded local file is gone. Empty disables hydration: the row is
 	// still a hit only if its local file verifies.
 	reuseDir string
+	flightMu sync.Mutex
+	flights  map[string]*renderFlight
 }
 
 // NewLocalizedClipRenderer builds the renderer. Fail-closed: all three
@@ -201,8 +204,20 @@ func (r *LocalizedClipRenderer) Render(ctx context.Context, plan LocalizedClipPl
 	// to the certified digest.
 	if plan.BypassRenderReuse {
 		recordReuseMiss("bypassed_by_invalidation_scope")
-	} else if reused, ok := r.reusedArtifact(ctx, plan, ass); ok {
-		return reused, nil
+	} else {
+		// Serialize only equivalent variants. The next caller rechecks the
+		// certified cache after the owner has stored its result. Independent
+		// variants continue to render concurrently.
+		if r.reuseCache != nil {
+			release, err := r.acquireRenderFlight(ctx, RenderReuseKey(plan, ass))
+			if err != nil {
+				return LocalizedClipArtifact{Status: LocalizedClipFailed}, err
+			}
+			defer release()
+		}
+		if reused, ok := r.reusedArtifact(ctx, plan, ass); ok {
+			return reused, nil
+		}
 	}
 
 	// 4. Chronon render boundary.
