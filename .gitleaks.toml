@@ -105,4 +105,5 @@ regexes = [
   "malanga-05-scendi-dalla-giostra-20261216-v2",  # ops/jobs/malanga_serie5_20261216/submitted_jobs.jsonl:3 — deterministic job idempotency key recorded by the submit script, not a credential
   "rai-garlasco-20261221-v1",  # ops/jobs/rai_garlasco_20261221/submit.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
   "rai-garlasco-20261221-v2",  # ops/jobs/rai_garlasco_20261221/submit-v2.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
+  "rapina-villa-milano-20261221-a",  # ops/jobs/rapina_villa_milano_20261221/submit.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
 ]
