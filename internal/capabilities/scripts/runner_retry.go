@@ -39,14 +39,9 @@ func deriveErrorCode(err error, stage Stage) string {
 			return code
 		}
 	}
-
-	// VS-13/14/15 preflight codes are deterministic and must not be swallowed
-	// by the generic MEDIA_PREFLIGHT_FAILED bucket: a translator, font, backend
-	// or registration failure cannot change on retry.
 	if code := mediapreflight.StableCodeIn(errStr); code != "" {
 		return code
 	}
-
 	// Typed errors take precedence over message heuristics so the durable
 	// error code remains stable even when provider details change.
 	if errors.Is(err, ErrMediaPreflight) {

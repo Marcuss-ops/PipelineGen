@@ -420,11 +420,9 @@ func localizedRenderCoalescable(in LocalizedRenderInput) bool {
 	return strings.TrimSpace(string(in.Language)) != ""
 }
 
-// localizedRenderCoalesceKey is the identity of a shareable render: the source
-// clip bytes, the language, the render treatment and the publication lane. It
-// deliberately excludes the scene identity and the requested window, which are
-// the two fields the coalescer exists to reconcile. RunID is excluded as well
-// (VS-02): it certifies a use of the artifact, not the rendered pixels.
+// localizedRenderCoalesceKey is the visual identity of a shareable render:
+// source clip, language, treatment and publication lane. Scene/window/RunID
+// certify a USE, not the bytes, and are excluded (VS-02).
 func localizedRenderCoalesceKey(in LocalizedRenderInput) (string, bool) {
 	if !localizedRenderCoalescable(in) {
 		return "", false
