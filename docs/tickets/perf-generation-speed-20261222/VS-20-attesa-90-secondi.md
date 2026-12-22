@@ -72,3 +72,10 @@ grep -n 'handoff_at' /home/pierone/.gemini/antigravity-cli/brain/e712683d-1b88-4
 **Aggiornamento 22/12 16:40 UTC:** grep su `internal/capabilities/finalization`, `scripts/` e `ops/tools/` → 0 occorrenze di `time.Sleep(90)`, `sleep(90)` o `sleep 90`; `ErrFinalPlanTimeout` e `WaitForFinalPlan` sono presenti in `event_wait.go` con test `TestWaitForFinalPlanIgnoresOtherRunsAndTimesOut` → PASS. La parte offline è completa; resta solo il canary con tempi misurati.
 
 **Canary 19:50 UTC:** job `job_1797966384286149173_4350216e` sul deploy `c3d320e6e`: render completato dal worker entro 19:07:38Z, ma attesa del final job senza receipt per ~43 minuti e poi cancellazione operativa. Nessun timing breakdown utilizzabile: la riduzione della coda non è misurata, quindi il ticket resta bloccato.
+
+
+## Canary `final_job=false` — 22/12 20:07 UTC
+
+Job reale `job_1797970021225456422_11033cdf` (payload `ops/jobs/vs-canary-20261222/payloads/vs-canary-nofinal-v4.generate.json`, copia non storica con `final_job=false`): **SUCCEEDED**, `retry_count=0`, 17 fasi, `wall=1.061s`, `queue=0s`, bottleneck `audio_compile` (25,07%). `CERTIFIED_SUMMARY`: `duration_video_s=900.91`, `duration_audio_s=900.91`, `av_delta_frames=0`, `manifest_sha256=5b95f34d1a9675778340fd3f182a8cde913c6cd6d85f3e4ee401acc45dfc99b3`.
+
+Il canary è tuttavia `scene_assets_only`: `localized_renders=0`, `overlay_render=0s`, `final_mp4_sha256` vuoto, nessuna ricevuta di consegna MP4. Dimostra deploy `c3d320e6e` e assenza di retry identici, ma **non soddisfa i criteri specifici di questo ticket** (replay mirati, hit GPU/cache, baseline, MP4 o ricevuta). Stato invariato: **PRONTO — non chiuso**.

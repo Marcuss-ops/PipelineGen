@@ -1,0 +1,1714 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "vs-canary-nofinal-v2-c3d320e6e",
+  "force_refresh": false,
+  "final_job": false,
+  "items": [
+    {
+      "id": "argint_02_via_dezza_500_euro_v2",
+      "project": "vs-canary-nofinal-v2-c3d320e6e",
+      "title": "Riccardo Argint: i 500 euro, la confessione di Gatti e il ruolo di Tufano",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario investigativo serrato in italiano, circa 35–40 minuti, voce 1.1x. Cronologia nitida della notte in via Dezza, doppia vita, riscontri forensi e contrasto tra tesi difensive e procura senza sentenze anticipate.",
+      "source": {
+        "type": "clips",
+        "topic": "Riccardo Argint: i 500 euro, la confessione di Gatti e il ruolo di Tufano",
+        "source_text": "Ricostruzione investigativa della notte dell'8 dicembre in via Dezza: il debito da 500 euro, la droga e il bilancino, l'arrivo armato di David Gatti e Gennaro Tufano, la confessione parziale, il fermo convalidato, l'arma mancante e le verifiche biologiche ancora aperte.",
+        "clip_ids": [
+          "yt_-DBl-EFdoB8_540_546_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2577,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 2377,
+        "max_total_words": 2827,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 2700000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "cap-01-500-euro-via-dezza",
+            "kind": "narration",
+            "topic": "Non è la droga, è la scala: 500 euro in un parchetto della Milano bene",
+            "source_text": "Fermiamoci subito su un dettaglio che gela il sangue. Non è solo la droga, non è solo il coltello: è la sproporzione assurda. Cinquecento euro e una panchina dei giardini di via Dezza, in uno dei quartieri più benestanti e residenziali di Milano, vicino a Porta Genova. L'otto dicembre, verso le dieci e mezza di sera, Riccardo Argint ha sedici anni e viene colpito al petto con una sola coltellata. È una vita intera spezzata per un conto che non vale nemmeno uno stipendio part-time. Oggi entriamo dentro i verbali, dentro la confessione di David Gatti e dentro la versione di Gennaro Tufano, per capire cosa succede davvero quando un quartiere normale scopre di avere sotto casa una micro-piazza di spaccio pronta a esplodere.",
+            "target_words": 124,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_540_546_v1",
+              "yt_-DBl-EFdoB8_3_17_v1",
+              "yt_3trnXjZqqLQ_27_37_v1",
+              "yt_-DBl-EFdoB8_46_52_v1",
+              "yt_2oI7RL8N624_53_66_v1",
+              "yt_2oI7RL8N624_55_63_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02-tre-ore-dopo-la-sveglia",
+            "kind": "narration",
+            "topic": "La porta di casa e il risveglio dai Carabinieri tre ore dopo",
+            "source_text": "Questa è la parte più umana e più devastante della cronaca: Riccardo era uscito di casa salutando normalmente la madre. Tre ore dopo, in piena notte, qualcuno bussa alla porta e la sveglia con la notizia peggiore che un genitore possa sentire. In strada, a trovarlo privo di sensi in una pozza di sangue, non sono passanti sconosciuti: sono alcuni coetanei che provano a chiamare disperatamente i soccorsi. Tra quell'uscio di casa e la panchina del parco ci sono poche centinaia di metri — eppure sembrano due mondi completamente diversi. È da questa distanza minuscola che nasce la domanda che tutti si stanno facendo a Milano: quanto sapeva la città di quello che girava la sera in quei giardini?",
+            "target_words": 119,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_46_52_v1",
+              "yt_t1S6z1jSqHY_54_68_v1",
+              "yt_AH6f4zdvwSw_3_17_v1",
+              "yt_3trnXjZqqLQ_27_37_v1",
+              "yt_3trnXjZqqLQ_25_34_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03-nessuna-rapina-il-bilancino",
+            "kind": "narration",
+            "topic": "Soldi e cellulare ancora addosso: il dettaglio che smonta la rapina",
+            "source_text": "La prima ipotesi che corre sempre in questi casi è la rapina finita male: qualcuno gli ha chiesto il telefono, lui ha reagito, è partito il colpo. Peccato che i primi rilievi la smontino nel giro di poche ore. Addosso a Riccardo ci sono ancora i soldi e il cellulare. In compenso, sul prato del parco salta fuori un bilancino di precisione, e nella successiva perquisizione domestica compaiono circa cento grammi di hashish e contanti. È qui che la storia cambia bruscamente registro: niente più cronaca del ragazzo capitato nel posto sbagliato per caso, ma il sospetto pesantissimo di una contesa territoriale sul piccolo spaccio tra giovanissimi.",
+            "target_words": 107,
+            "clip_ids": [
+              "yt_s74W8XTuHQA_71_83_v1",
+              "yt_s74W8XTuHQA_75_83_v1",
+              "yt_y6HkVn8S1aQ_77_86_v1",
+              "yt_5quWTY--32o_123_136_v1",
+              "yt_5quWTY--32o_138_152_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04-la-doppia-vita-e-il-calcio",
+            "kind": "narration",
+            "topic": "Promessa del calcio sui giornali, 100 grammi di hashish agli atti",
+            "source_text": "Da una parte c'è il ritratto che arriva dai compagni di scuola e dalle cronache sportive: un ragazzo di sedici anni con una passione enorme per il calcio, descritto come solare, sempre presente sui banchi, con il futuro davanti. Dall'altra ci sono i sequestri degli investigatori: il bilancino, i cento grammi di hashish, i contanti in casa. Tenere insieme due immagini così opposte è scomodo, fa male alla famiglia e fa paura ai genitori di mezza Italia. Eppure è esattamente il cortocircuito che caratterizza tante storie di adolescenti di oggi: di giorno la vita pulita della scuola e dello sport, di sera una zona grigia fatta di piccoli guadagni facili, messaggi criptati e rivalità che diventano mortali in dieci secondi.",
+            "target_words": 120,
+            "clip_ids": [
+              "yt_OykoWBpNl8Y_3_17_v1",
+              "yt_y6HkVn8S1aQ_45_59_v1",
+              "yt_s74W8XTuHQA_44_58_v1",
+              "yt_5quWTY--32o_63_72_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05-chi-e-david-gatti",
+            "kind": "narration",
+            "topic": "David Gatti, 21 anni: dalle case popolari di via Solari al carcere di San Vittore",
+            "source_text": "A poche centinaia di metri dal parco, nel complesso popolare di via Solari, abita David Gatti, ventun anni. Quando esplode la notizia del fermo, il quartiere non cade dalle nuvole allo stesso modo con cui ci cade la Milano del salotto. Dalle ricostruzioni giornalistiche emerge un passato segnato da tensioni, e nel giro di poche ore Gatti finisce dietro le sbarre a San Vittore. È lui ad ammettere di aver sferrato la coltellata mortale. Ma qui comincia la partita giudiziaria vera: tra confessare il gesto e spiegare il movente esatto passa un abisso enorme, che può cambiare radicalmente il capo d'imputazione e la pena.",
+            "target_words": 104,
+            "clip_ids": [
+              "yt_Xx11ZancfiU_491_498_v1",
+              "yt_3trnXjZqqLQ_68_79_v1",
+              "yt_3trnXjZqqLQ_32_44_v1",
+              "yt_AH6f4zdvwSw_3_17_v1",
+              "yt_AH6f4zdvwSw_5_18_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06-non-volevo-ucciderlo",
+            "kind": "narration",
+            "topic": "'Sono stato io, ma mi sono difeso': quanto regge la tesi di Gatti?",
+            "source_text": "Quando si presenta spontaneamente in Procura assistito dalla sua legale, David Gatti mette le carte sul tavolo a metà: 'Sono stato io', dice, ma aggiunge subito 'l'ho fatto per difendermi, non volevo ucciderlo'. È una formula classicissima, e gli inquirenti la pesano col bilancino. Perché il problema enorme della sua versione è già scritto nei dettagli di partenza: non si è presentato da solo a parlare a mani nude. È arrivato in compagnia, portando con sé un coltello — e nel racconto di quella sera spunta pure un manganello telescopico. Se vai a un appuntamento armato fino ai denti, convincere un giudice che si sia trattato di pura difesa improvvisa diventa un'impresa durissima.",
+            "target_words": 113,
+            "clip_ids": [
+              "yt_MERSAkzrB8Y_4_18_v1",
+              "yt_MERSAkzrB8Y_20_33_v1",
+              "yt_jGdDQNw8vD4_6_15_v1",
+              "yt_AH6f4zdvwSw_5_11_v1",
+              "yt_DZzTnQPDfQo_651_658_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07-un-programma-criminale",
+            "kind": "narration",
+            "topic": "La stoccata del PM: 'Allontanarlo dalla piazza non è una chiacchierata'",
+            "source_text": "Metti a confronto le due frasi una accanto all'altra. La difesa dice: volevamo solo intimidirlo, allontanarlo da quella zona senza fargli del male. Il pubblico ministero legge quegli stessi fatti con una lente completamente opposta: se ti presenti con un coltello in tasca per cacciare un rivale dalla piazza di spaccio tra le panchine, stai mettendo in conto esattamente lo scontro fisico. E la linea tra intimidazione e omicidio, in una lite al buio con una lama lunga così, dura un battito di ciglia. Ecco perché la procura contesta la gravità del programma iniziale e il concreto pericolo che episodi simili possano ripetersi.",
+            "target_words": 103,
+            "clip_ids": [
+              "yt_jGdDQNw8vD4_8_15_v1",
+              "yt_MERSAkzrB8Y_8_18_v1",
+              "yt_3trnXjZqqLQ_52_66_v1",
+              "yt_DZzTnQPDfQo_1277_1285_v1",
+              "yt_Ejvz9ODOJKI_22_30_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08-lamicizia-con-tufano",
+            "kind": "narration",
+            "topic": "Gennaro Tufano, 22 anni: l'amico inseparabile fermato come complice",
+            "source_text": "Il secondo nome dell'inchiesta non è una comparsa: è Gennaro Tufano, ventidue anni, amico inseparabile di Gatti, residente nello stesso quadrante a pochi passi sia dal luogo del delitto sia dalla casa della vittima. Quando viene fermato anche lui con l'accusa di concorso in omicidio e rapina legata alla droga, il caso smette di essere la storia di un gesto isolato. Gli investigatori stanno ricostruendo minuto per minuto chi ha chiamato chi, chi ha organizzato l'incontro, cosa aveva in mano Tufano nel parco e se la sua presenza servisse a chiudere ogni via di fuga o a rafforzare la spedizione punitiva.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_Gc5-cWVRwO0_6_19_v1",
+              "yt_Gc5-cWVRwO0_6_14_v1",
+              "yt_Xx11ZancfiU_657_665_v1",
+              "yt_Ejvz9ODOJKI_18_28_v1",
+              "yt_Gc5-cWVRwO0_9_23_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09-eravamo-andati-a-intimidire",
+            "kind": "narration",
+            "topic": "'Volevamo solo intimidire': cosa pesa di più nella versione del complice",
+            "source_text": "Senti il peso di questa ammissione riportata dalle cronache dopo il secondo fermo: 'Eravamo andati con l'intento di intimidire, non ammazzare Riccardo'. È una frase che ti spalanca davanti agli occhi la mentalità di certi gruppi di ventenni: spedizioni punitive vissute come un normale regolamento di conti, come se presentarsi sotto casa o al parchetto di un sedicenne per minacciarlo fosse un gesto gestibile. Il codice penale però non funziona come le chiacchiere di quartiere. Chi partecipa consapevolmente a un'azione violenta armata rischia il concorso pieno anche se non è stato lui a sferrare materialmente il colpo fatale.",
+            "target_words": 98,
+            "clip_ids": [
+              "yt_LIi3P-8ocSI_152_165_v1",
+              "yt_LIi3P-8ocSI_15_24_v1",
+              "yt_Ejvz9ODOJKI_18_28_v1",
+              "yt_Gc5-cWVRwO0_9_19_v1",
+              "yt_Gc5-cWVRwO0_6_14_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10-lo-spinello-dopo-lomicidio",
+            "kind": "narration",
+            "topic": "La fuga fredda: tagliare il fumo e farsi uno spinello subito dopo",
+            "source_text": "C'è un dettaglio nel racconto delle ore immediatamente successive che ha lasciato di sasso anche chi legge cronaca nera da vent'anni. Dopo essersi allontanato dalla piazza di spaccio dove Riccardo era rimasto a terra, David Gatti non corre subito a chiamare aiuto né si chiude nel panico a casa. Secondo quanto ricostruito dai servizi, avrebbe tagliato del fumo e fumato uno spinello insieme agli amici nella periferia. Se gli accertamenti confermano quella freddezza subito dopo una coltellata mortale al petto, l'impatto psicologico e giudiziario di quelle ore diventa devastante per l'immagine del 'ragazzo pentito e distrutto' descritta fuori dal tribunale.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_5quWTY--32o_123_136_v1",
+              "yt_5quWTY--32o_138_152_v1",
+              "yt_5quWTY--32o_63_72_v1",
+              "yt_LIi3P-8ocSI_152_165_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11-larma-sparita-e-il-manganello",
+            "kind": "narration",
+            "topic": "Il giallo dell'arma mancante: nel parco restano il manganello e il bilancino",
+            "source_text": "Guarda la scena del crimine subito dopo i rilievi: mancano i pezzi più importanti. Nel parco saltano fuori un manganello telescopico e un bilancino di precisione, ma il coltello usato per uccidere Riccardo all'addome e al petto non c'è. Sparito. Ogni ora in cui l'arma non si trova rende più difficile misurare esattamente la lama, verificare l'angolo di penetrazione, incrociare le impronte e capire se apparteneva davvero a Gatti o se è passata di mano durante la fuga. È su questi buchi materiali che si giocherà il processo vero — molto più che sui titoli gridati in televisione.",
+            "target_words": 98,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_117_131_v1",
+              "yt_Gc5-cWVRwO0_9_23_v1",
+              "yt_Gc5-cWVRwO0_9_19_v1",
+              "yt_LIi3P-8ocSI_17_24_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12-gli-accertamenti-biologici",
+            "kind": "narration",
+            "topic": "La prova regina: il DNA dirà se Gatti è stato colpito davvero prima",
+            "source_text": "Fin qui abbiamo sentito parole: confessioni parziali, giustificazioni, accuse del PM. Adesso la palla passa alla scienza forense. Gli accertamenti biologici e l'autopsia devono rispondere a tre domande secche e non negoziabili: primo, se davvero Gatti abbia subito un colpo o un'aggressione prima della coltellata, come sostiene per reggere la difesa; secondo, l'effetto immediato del fendente e quanti minuti sono passati prima che arrivasse qualcuno a chiamare i soccorsi; terzo, quali tracce biologiche si trovano sul manganello e sugli abiti sequestrati. I testimoni possono mentire o confondersi; le tracce sul corpo no.",
+            "target_words": 92,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_403_417_v1",
+              "yt_kfg77u-yY_I_103_111_v1",
+              "yt_t1S6z1jSqHY_88_102_v1",
+              "yt_LIi3P-8ocSI_15_24_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13-la-convalida-di-pasquinelli",
+            "kind": "narration",
+            "topic": "La GIP convalida il fermo: perché entrambi restano in carcere",
+            "source_text": "Non è bastata la presentazione spontanea in Procura, non sono bastate le lacrime raccontate dai difensori fuori dal palazzo di giustizia. La giudice per le indagini preliminari di Milano, Lorenza Pasquinelli, ha convalidato il fermo e confermato la custodia cautelare in carcere. Il motivo non è solo la gravità estrema dell'omicidio: pesa come un macigno il concreto pericolo di reiterazione del reato e la solidità dei riscontri arrivati quasi in simultanea alla confessione. Tradotto in parole semplici: per la magistrata non stiamo parlando di un inciampo isolato, ma di una condotta che richiede il carcere immediato mentre le indagini vanno avanti.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_m2mrrwdnuaY_31_45_v1",
+              "yt_LgpL082E5k8_216_223_v1",
+              "yt_-DBl-EFdoB8_451_458_v1",
+              "yt_MERSAkzrB8Y_4_18_v1",
+              "yt_MERSAkzrB8Y_20_33_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14-confessione-e-riscontri-paralleli",
+            "kind": "narration",
+            "topic": "Una corsa contro il tempo: il confronto fra racconto e telecamere",
+            "source_text": "C'è un dettaglio investigativo che spesso sfugge a chi legge solo il titolo del giorno dopo: gli inquirenti erano già addosso a entrambi i ragazzi in via Moscova praticamente nello stesso momento in cui è arrivata la confessione. Quando un indagato sa che il cerchio di telecamere, celle telefoniche e testimonianze si sta chiudendo, confessare in anticipo non è sempre un gesto di puro rimorso: può diventare anche una mossa strategica per evitare l'aggravante della latitanza e provare a impostare la propria versione per primo. E adesso il confronto tra le loro parole e i tabulati deciderà chi sta ancora nascondendo qualcosa.",
+            "target_words": 102,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_254_268_v1",
+              "yt_-DBl-EFdoB8_306_320_v1",
+              "yt_kfg77u-yY_I_324_332_v1",
+              "yt_MERSAkzrB8Y_8_18_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15-due-indagati-due-ruoli",
+            "kind": "narration",
+            "topic": "La domanda che spacca l'inchiesta: chi ha fatto cosa in quel minuto buio?",
+            "source_text": "Eccoci arrivati al cuore della ricostruzione penale: il ruolo esatto del secondo indagato. Una cosa è restare fermo a dieci metri senza aspettarsi un coltello; tutt'altra cosa è andare consapevolmente al parco per intimidire, tenere bloccata la vittima o maneggiare il manganello telescopico mentre l'altro estrae la lama. Anche la procura dovrà distinguere centimetro per centimetro la responsabilità individuale di Gatti e quella di Tufano — e non escludere la possibilità che in quel parco ci fosse qualcun altro passato sotto traccia nei primi minuti dopo l'allarme.",
+            "target_words": 87,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_512_526_v1",
+              "yt_Ejvz9ODOJKI_22_30_v1",
+              "yt_t1S6z1jSqHY_4_18_v1",
+              "yt_OykoWBpNl8Y_3_17_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16-il-silenzio-dei-testimoni",
+            "kind": "narration",
+            "topic": "Quanti ragazzi erano davvero al parco e perché quasi nessuno parla?",
+            "source_text": "C'è una domanda scomoda che rimbalza nei servizi da via Dezza: strano che in un parco frequentato da decine di giovani, alle dieci e mezza di sera, pochissimi abbiano visto davvero la scena decisiva. Paura di ritorsioni? Omertà di gruppo? Oppure semplicemente una lite scoppiata e finita in trenta secondi dietro gli alberi? In contesti dove si incrociano gruppi rivali e piccolo spaccio, il silenzio dei testimoni è quasi sempre un ostacolo enorme. Eppure oggi esistono smartphone, chat di gruppo, vocali mandati agli amici: i veri testimoni di quella notte spesso non parlano a voce, parlano dentro i dispositivi sequestrati.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_OykoWBpNl8Y_122_136_v1",
+              "yt_b5CIaevlmsg_13_27_v1",
+              "yt_fsKH2nZwHMo_14_24_v1",
+              "yt_OykoWBpNl8Y_5_13_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17-la-difesa-e-le-parole-pesate",
+            "kind": "narration",
+            "topic": "I legali davanti ai microfoni: tra rispetto per la vittima e strategia processuale",
+            "source_text": "Ascolta bene il tono controllato degli avvocati davanti alle telecamere: 'Non entreremo nel merito dell'interrogatorio né dei fatti, massimo rispetto per la famiglia della vittima, ma è qualcosa di molto più grande di lui'. Sono frasi misurate al millimetro, e hanno due obiettivi precisi: evitare di bruciare la linea difensiva sui giornali e ricordare all'opinione pubblica che davanti al giudice ci sono due ventenni con tutta la vita da valutare secondo la legge, non secondo il linciaggio social. È giusto rispettarlo — fermo restando che i fatti contestati dalla procura restano pesantissimi.",
+            "target_words": 92,
+            "clip_ids": [
+              "yt_m2mrrwdnuaY_7_17_v1",
+              "yt_zCVMjmFU3RA_2_14_v1",
+              "yt_zCVMjmFU3RA_27_34_v1",
+              "yt_QZwqmrqwYYI_9_23_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18-la-mappa-dei-quattrocento-metri",
+            "kind": "narration",
+            "topic": "Quattrocento metri: la geografia inquietante tra via Solari e il parco",
+            "source_text": "Guarda la mappa di questo omicidio e ti accorgi subito che non c'è nessun viaggio in macchina, nessun agguato arrivato da un'altra provincia. Tutto accade dentro un fazzoletto di quattrocento metri a sud-ovest di Milano: il complesso popolare di via Solari dove vivono Gatti e Tufano, il tratto di strada residenziale vicino a Porta Genova, le panchine del parco di via Dezza e l'abitazione di Riccardo. È una prossimità soffocante. Tutti si incrociavano sugli stessi marciapiedi, davanti agli stessi negozi, sulle stesse fermate del tram. Quando esplode un regolamento di conti in un raggio così stretto, la fuga non può essere un'idea improvvisata: tutti sanno esattamente dove cercano riparo, chi frequentano e quali telecamere comunali o private devono evitare lungo la strada di ritorno.",
+            "target_words": 124,
+            "clip_ids": [
+              "yt_Ejvz9ODOJKI_18_28_v1",
+              "yt_3trnXjZqqLQ_68_79_v1",
+              "yt_2oI7RL8N624_61_66_v1",
+              "yt_QZwqmrqwYYI_70_77_v1",
+              "yt_Xx11ZancfiU_491_498_v1",
+              "yt_Xx11ZancfiU_657_665_v1",
+              "yt_b5CIaevlmsg_13_27_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19-cosa-decidera-il-processo",
+            "kind": "narration",
+            "topic": "Dalla piazza di spaccio alla Corte d'Assise: la battaglia sui capi d'imputazione",
+            "source_text": "A questo punto il caso smette di essere una corsa ai dettagli morbosi e diventa una partita giuridica affilatissima. Per l'accusa la traiettoria è lineare: spedizione armata per il controllo dello spaccio, lite scoppiata tra le panchine, fendente mortale al petto, fuga immediata. Per la difesa invece tutto si gioca sul dolo e sulla dinamica esatta del primo contatto: provare che l'intento iniziale era solo intimidatorio, che nessuno voleva arrivare al delitto e che Gatti si sarebbe difeso da un'aggressione improvvisa. Tra l'omicidio volontario aggravato, il concorso pieno di entrambi e qualsiasi riqualificazione meno severa ballano decenni interi di carcere. Ecco perché ogni singolo millimetro delle perizie medico-legali e ogni parola intercettata peseranno più di cento interviste in televisione.",
+            "target_words": 119,
+            "clip_ids": [
+              "yt_jGdDQNw8vD4_6_15_v1",
+              "yt_m2mrrwdnuaY_36_43_v1",
+              "yt_LgpL082E5k8_216_223_v1",
+              "yt_fsKH2nZwHMo_14_24_v1",
+              "yt_fsKH2nZwHMo_14_21_v1",
+              "yt_jGdDQNw8vD4_8_15_v1",
+              "yt_kfg77u-yY_I_324_332_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Quello che i 500 euro non spiegano ancora",
+            "source_text": "Se metti in fila tutti i pezzi che abbiamo ricostruito oggi sull'omicidio di Riccardo Argint in via Dezza, c'è una cosa che ti resta attaccata addosso più di tutte: l'enorme distanza tra il valore di una vita e la banalità del pretesto. Cinquecento euro. Un bilancino di precisione sul prato. Un coltello portato a un incontro tra ragazzi che si conoscevano nello stesso quartiere e abitavano a poche centinaia di metri l'uno dall'altro. La versione ufficiale dei due fermati prova a ridurre tutto a una lite degenerata, a una spedizione pensata solo per spaventare e finita male per puro caso. Eppure la cronologia racconta una storia molto più dura da digerire: l'appuntamento cercato di sera, le armi portate al parco, la fuga immediata lasciando un sedicenne a terra, l'arma del delitto svanita nel nulla, e perfino il dettaglio agghiacciante dello spinello fumato subito dopo secondo quanto riportato dai servizi. Dall'altra parte, però, non possiamo commettere nemmeno l'errore opposto — quello di chiudere il processo prima ancora che inizi l'udienza preliminare. Chi racconta cronaca con serietà deve fermarsi un passo prima della sentenza mediatica e pretendere i riscontri oggettivi uno per uno. Servono gli esiti definitivi dell'autopsia, che chiariranno direzione, profondità ed effetto immediato del colpo. Servono gli accertamenti biologici e genetici che confermino o smentiscano la presunta aggressione subita da Gatti prima della coltellata, e che individuino con certezza chi ha impugnato il manganello telescopico ritrovato sul prato. Serve il ritrovamento della lama, oppure la sua compatibilità tecnica ricavata dagli esami medico-legali. E serve soprattutto la lettura integrale dei telefoni sequestrati: chat di gruppo, messaggi vocali, chiamate dell'ultimo minuto, spostamenti agganciati dalle celle telefoniche tra via Solari e via Dezza nelle ore precedenti all'otto dicembre. Solo incrociando questi dati freddi si potrà stabilire senza ombre se davanti a noi ci sia stata una reazione incontrollata, una ritorsione pianificata per il controllo di cinquecento euro di droga, oppure una spedizione punitiva in cui entrambi i ventenni devono rispondere con lo stesso peso davanti alla legge. Nel frattempo, fuori dalle aule di via Moscova e di San Vittore, resta aperta una ferita molto più ampia della vicenda singola: la doppia vita invisibile di tanti minorenni che di giorno stanno sui banchi di scuola o su un campo da calcio, descritto dagli amici come solari e pieni di progetti, e di sera si ritrovano inghiottiti da un gioco fatto di piccolo spaccio, debiti minuscoli e reputazione da difendere col coltello in tasca. A questo si aggiunge il muro del silenzio attorno al parco: quando decine di coetanei frequentano la stessa piazza e pochissimi parlano davvero, il rischio è che la verità finisca schiacciata tra paure e omertà di gruppo. È qui che il lavoro paziente degli inquirenti fa tutta la differenza del mondo, ricostruendo ogni minuto anche quando la strada sceglie di voltarsi dall'altra parte. In Italia il processo per David Gatti e Gennaro Tufano non potrà essere deciso dal rumore di un talk show né dai commenti infuocati sotto un post: si deciderà sulle carte, sugli esami del DNA, sui tabulati e sulla coerenza delle dichiarazioni rese davanti alla giudice Lorenza Pasquinelli e ai magistrati. Continueremo a seguire ogni nuovo atto ufficiale con lo stesso metodo: tenere separati i fatti provati dalle ipotesi di parte, senza scorciatoie emotive e senza dimenticare mai che in fondo a questa cronaca c'è un ragazzo di sedici anni che non è più tornato a casa quella notte di dicembre.",
+            "target_words": 573,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_540_546_v1",
+              "yt_-DBl-EFdoB8_3_17_v1",
+              "yt_s74W8XTuHQA_75_83_v1",
+              "yt_OykoWBpNl8Y_3_17_v1",
+              "yt_MERSAkzrB8Y_4_18_v1",
+              "yt_jGdDQNw8vD4_8_15_v1",
+              "yt_Gc5-cWVRwO0_6_19_v1",
+              "yt_LIi3P-8ocSI_152_165_v1",
+              "yt_5quWTY--32o_138_152_v1",
+              "yt_-DBl-EFdoB8_117_131_v1",
+              "yt_-DBl-EFdoB8_403_417_v1",
+              "yt_m2mrrwdnuaY_31_45_v1",
+              "yt_-DBl-EFdoB8_306_320_v1",
+              "yt_-DBl-EFdoB8_512_526_v1",
+              "yt_OykoWBpNl8Y_122_136_v1",
+              "yt_zCVMjmFU3RA_27_34_v1",
+              "yt_kfg77u-yY_I_103_111_v1",
+              "yt_m2mrrwdnuaY_7_17_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 2327
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "vs-canary-nofinal-v2-c3d320e6e-20261222",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 50000,
+          "clips": [
+            {
+              "asset_id": "yt_Gc5-cWVRwO0_4_19_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_-DBl-EFdoB8_320_335_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_OykoWBpNl8Y_122_136_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_s74W8XTuHQA_10_24_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_QZwqmrqwYYI_9_23_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "cap-01-500-euro-via-dezza",
+            "mode": "manual",
+            "target_duration_ms": 57000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_540_546_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_27_37_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_46_52_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_53_66_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_55_63_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 5
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-02-tre-ore-dopo-la-sveglia",
+            "mode": "manual",
+            "target_duration_ms": 53000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_46_52_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_t1S6z1jSqHY_54_68_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_AH6f4zdvwSw_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_27_37_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_25_34_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-03-nessuna-rapina-il-bilancino",
+            "mode": "manual",
+            "target_duration_ms": 56000,
+            "clips": [
+              {
+                "asset_id": "yt_s74W8XTuHQA_71_83_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_75_83_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_77_86_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_123_136_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_138_152_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-04-la-doppia-vita-e-il-calcio",
+            "mode": "manual",
+            "target_duration_ms": 51000,
+            "clips": [
+              {
+                "asset_id": "yt_OykoWBpNl8Y_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_45_59_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_63_72_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-05-chi-e-david-gatti",
+            "mode": "manual",
+            "target_duration_ms": 57000,
+            "clips": [
+              {
+                "asset_id": "yt_Xx11ZancfiU_491_498_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_68_79_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_32_44_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_AH6f4zdvwSw_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_AH6f4zdvwSw_5_18_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-06-non-volevo-ucciderlo",
+            "mode": "manual",
+            "target_duration_ms": 49000,
+            "clips": [
+              {
+                "asset_id": "yt_MERSAkzrB8Y_4_18_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_20_33_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_jGdDQNw8vD4_6_15_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_AH6f4zdvwSw_5_11_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_651_658_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-07-un-programma-criminale",
+            "mode": "manual",
+            "target_duration_ms": 47000,
+            "clips": [
+              {
+                "asset_id": "yt_jGdDQNw8vD4_8_15_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_8_18_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_52_66_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_1277_1285_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_22_30_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-08-lamicizia-con-tufano",
+            "mode": "manual",
+            "target_duration_ms": 53000,
+            "clips": [
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_6_19_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_6_14_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_657_665_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_18_28_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_9_23_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-09-eravamo-andati-a-intimidire",
+            "mode": "manual",
+            "target_duration_ms": 50000,
+            "clips": [
+              {
+                "asset_id": "yt_LIi3P-8ocSI_152_165_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_15_24_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_18_28_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_9_19_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_6_14_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-10-lo-spinello-dopo-lomicidio",
+            "mode": "manual",
+            "target_duration_ms": 49000,
+            "clips": [
+              {
+                "asset_id": "yt_5quWTY--32o_123_136_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_138_152_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_63_72_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_152_165_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-11-larma-sparita-e-il-manganello",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_117_131_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_9_23_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_9_19_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_17_24_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-12-gli-accertamenti-biologici",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_403_417_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_103_111_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_t1S6z1jSqHY_88_102_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_15_24_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-13-la-convalida-di-pasquinelli",
+            "mode": "manual",
+            "target_duration_ms": 55000,
+            "clips": [
+              {
+                "asset_id": "yt_m2mrrwdnuaY_31_45_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_LgpL082E5k8_216_223_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_451_458_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_4_18_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_20_33_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-14-confessione-e-riscontri-paralleli",
+            "mode": "manual",
+            "target_duration_ms": 46000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_254_268_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_306_320_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_324_332_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_8_18_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-15-due-indagati-due-ruoli",
+            "mode": "manual",
+            "target_duration_ms": 50000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_512_526_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_22_30_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_t1S6z1jSqHY_4_18_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-16-il-silenzio-dei-testimoni",
+            "mode": "manual",
+            "target_duration_ms": 46000,
+            "clips": [
+              {
+                "asset_id": "yt_OykoWBpNl8Y_122_136_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_b5CIaevlmsg_13_27_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_fsKH2nZwHMo_14_24_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_5_13_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-17-la-difesa-e-le-parole-pesate",
+            "mode": "manual",
+            "target_duration_ms": 43000,
+            "clips": [
+              {
+                "asset_id": "yt_m2mrrwdnuaY_7_17_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zCVMjmFU3RA_2_14_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_zCVMjmFU3RA_27_34_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_QZwqmrqwYYI_9_23_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-18-la-mappa-dei-quattrocento-metri",
+            "mode": "manual",
+            "target_duration_ms": 62000,
+            "clips": [
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_18_28_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_68_79_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_61_66_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_QZwqmrqwYYI_70_77_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_491_498_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_657_665_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_b5CIaevlmsg_13_27_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 6
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-19-cosa-decidera-il-processo",
+            "mode": "manual",
+            "target_duration_ms": 55000,
+            "clips": [
+              {
+                "asset_id": "yt_jGdDQNw8vD4_6_15_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_m2mrrwdnuaY_36_43_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_LgpL082E5k8_216_223_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_fsKH2nZwHMo_14_24_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_fsKH2nZwHMo_14_21_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_jGdDQNw8vD4_8_15_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_324_332_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 6
+              }
+            ]
+          },
+          {
+            "segment_id": "epilogo-finale",
+            "mode": "manual",
+            "target_duration_ms": 212000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_540_546_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_75_83_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_MERSAkzrB8Y_4_18_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_jGdDQNw8vD4_8_15_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_Gc5-cWVRwO0_6_19_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_152_165_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_138_152_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_117_131_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_403_417_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 10
+              },
+              {
+                "asset_id": "yt_m2mrrwdnuaY_31_45_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 11
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_306_320_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 12
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_512_526_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 13
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_122_136_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 14
+              },
+              {
+                "asset_id": "yt_zCVMjmFU3RA_27_34_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 15
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_103_111_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 16
+              },
+              {
+                "asset_id": "yt_m2mrrwdnuaY_7_17_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 17
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-request-2026-12-22-argint-02-v2",
+    "reason": "Rebuilt Argint longform episode (~35-38 min, 1.1x TTS, lively clip-specific commentary, zero boilerplate)"
+  }
+}
