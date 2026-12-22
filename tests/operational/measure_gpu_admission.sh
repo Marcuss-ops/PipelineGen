@@ -102,6 +102,13 @@ for arg in "$@"; do
     if [[ "$arg" == "--out" ]]; then want_out="1"; fi
 done
 
+RENDERINGGEN_CONFIG="${RENDERINGGEN_CONFIG:-}"
+if [[ -z "$RENDERINGGEN_CONFIG" ]] && systemctl is-active --quiet renderinggen-worker.service 2>/dev/null; then
+    worker_exec=$(systemctl show renderinggen-worker.service -p ExecStart --value 2>/dev/null || true)
+    if [[ "$worker_exec" =~ --config[[:space:]]+([^[:space:];]+) ]]; then
+        RENDERINGGEN_CONFIG="${BASH_REMATCH[1]}"
+    fi
+fi
 RENDERINGGEN_CONFIG="${RENDERINGGEN_CONFIG:-$MONO_ROOT/RenderingGen/renderinggen/config.yaml}"
 CHRONON_TEST_BIN="${CHRONON_TEST_BIN:-$MONO_ROOT/Chronon3d/build/chronon/linux-video-test/tests/chronon3d_daemon_render_concurrency_tests}"
 GPU_SLOTS_DROPIN="$REFACTORED_ROOT/scripts/systemd/pipelinegen.service.d/gpu-slots.conf"
@@ -126,6 +133,15 @@ resolve_overlay_slots() {
         SRC[pipelinegen]="$RENDERINGGEN_GPU_SLOTS"
         SRC[pipelinegen_from]="environment"
         return
+    fi
+    if systemctl is-active --quiet pipelinegen.service 2>/dev/null; then
+        local live_env
+        live_env=$(systemctl show pipelinegen.service -p Environment --value 2>/dev/null || true)
+        if [[ "$live_env" =~ (^|[[:space:]])RENDERINGGEN_GPU_SLOTS=([0-9]+)($|[[:space:]]) ]]; then
+            SRC[pipelinegen]="${BASH_REMATCH[2]}"
+            SRC[pipelinegen_from]="pipelinegen.service live environment"
+            return
+        fi
     fi
     if [[ -f "$GPU_SLOTS_DROPIN" ]]; then
         local pinned
