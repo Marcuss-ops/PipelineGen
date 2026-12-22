@@ -17,14 +17,34 @@ segmenti.
 
 ## Job failures — 2026-12-22
 
-[Wave job-failures](job-failures-20261222/00-INDEX.md) — 4 ticket nuovi
-(2 P0, 2 P1) dallo sweep dei 41 job non terminali del 21–22/12: durata
-visiva non certificata classificata come provider (6 job), `frozen plan
-changed` e violazioni della griglia frame classificate `unknown`, cancel
-remoto dell'owner non tipizzato. Le evidenze già coperte sono state aggiunte
-a [SG-11](script-generate-20261220/11-errori-terminali.md) (7 `CANCELLED`
-con `NO_ERROR_CODE`) e [SG-41](script-generate-20261220/41-render-progress-denominator.md)
-(`render 169/5` sul job villa 02).
+[Wave job-failures](job-failures-20261222/00-INDEX.md) — 4 ticket
+(2 P0, 2 P1) dallo sweep dei 41 job non terminali del 21–22/12: **JF-01,
+JF-02 e JF-04 RISOLTI**, **JF-03 PARZIALE** (Producer allineato, prova live
+Master 51 ancora esterna). Le cause sono ora codici typed e classi
+deterministiche in `runner_stable_failures.go`/`runner_retry.go`; JF-01 ha
+certificazione pre-TTS, JF-02 controlla il ciclo di vita della ricevuta
+congelata, JF-04 valida la griglia frame nel preflight `final_job`. Le evidenze
+già coperte sono state chiuse in [SG-11](script-generate-20261220/11-errori-terminali.md)
+(fail-fast tipizzato e propagazione al padre) e aggiornate in
+[SG-41](script-generate-20261220/41-render-progress-denominator.md)
+(fail-safe `completed <= total`; refactoring del denominatore resta aperto).
+
+## Clip persistence — 2026-12-22
+
+[Wave clip-persistence](clip-persistence-20261222/00-INDEX.md) — **13 ticket IMPLEMENTATI +
+CP-14 PARZIALE; wave APERTA** (8 P0, 4 P1, 2 P2) sui sei batch YouTube del 21–22/12: 80/80 job
+`SUCCEEDED`, 1.614 clip uniche, 1.613 ricevute riparate a mano e 225
+`job_deferred`. Blocco iniziale: [CP-01](clip-persistence-20261222/01-P0-upsert-preservazione-certificazioni.md)
+(UPSERT che sovrascrive `metadata_json`/cartelle), [CP-02](clip-persistence-20261222/02-P0-resume-consegna-senza-riestrazione.md)
+(checkpoint `EXTRACTION_COMPLETED`), [CP-03](clip-persistence-20261222/03-P0-deduplicazione-risultati.md)
+(241 `result.items` duplicati) e [CP-04](clip-persistence-20261222/04-P0-certificazione-prima-di-succeded.md)
+(`SUCCEEDED` solo dopo certificazione). La diagnosi del secondo commit resta
+**da confermare** con [CP-14](clip-persistence-20261222/14-P0-test-e2e-regressione.md):
+nessun batch chiuso viene modificato. Codice e test mirati sono verdi;
+restano la trace PostgreSQL isolata, il canary reale 5–10 clip, le prove
+operative CP-05…CP-12 e lo sblocco di due gate architetturali concorrenti
+in `make verify-main`. Ordine operativo, evidenze, hash dei batch chiusi e
+prove di chiusura nel 00-INDEX della wave.
 
 ## Rai / Garlasco — 2026-12-21
 
