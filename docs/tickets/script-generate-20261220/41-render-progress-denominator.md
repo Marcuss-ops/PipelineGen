@@ -14,6 +14,8 @@ Durante i run v20, v21, v22 e v23 (righe 66012, 66570, 70617, 70807, 70918, 7095
 
 La percentuale restava fissata a 70% o 85% e operatori/watcher non potevano distinguere quanti render mancassero davvero né se il contatore indicasse una consegna completa.
 
+**Aggiornamento 22/12:** il job `job_1797926967692216037_02c70028` (`villa_milano_02_longform_v2`) ha emesso progressi `render 163/5` … `render 169/5` tra le 08:47Z e le 08:49Z, poi è stato annullato alle 08:55Z con progresso 85%. Il valore 169 con denominatore 5 è lo stesso difetto, osservato su un job di produzione e non solo sui canarini v20–v23.
+
 ## Causa radice verificata nel codice
 
 In `internal/capabilities/scripts/scene_ready_coordinator.go`:

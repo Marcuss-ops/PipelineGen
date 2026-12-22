@@ -15,6 +15,17 @@ via `PatchAssetTx`, folder patched dai job result e gerarchia ricostruita
 (1.897 edge). Completano l'inventario YouTube del 21/12: 93 video, 1.399
 segmenti.
 
+## Job failures — 2026-12-22
+
+[Wave job-failures](job-failures-20261222/00-INDEX.md) — 4 ticket nuovi
+(2 P0, 2 P1) dallo sweep dei 41 job non terminali del 21–22/12: durata
+visiva non certificata classificata come provider (6 job), `frozen plan
+changed` e violazioni della griglia frame classificate `unknown`, cancel
+remoto dell'owner non tipizzato. Le evidenze già coperte sono state aggiunte
+a [SG-11](script-generate-20261220/11-errori-terminali.md) (7 `CANCELLED`
+con `NO_ERROR_CODE`) e [SG-41](script-generate-20261220/41-render-progress-denominator.md)
+(`render 169/5` sul job villa 02).
+
 ## Rai / Garlasco — 2026-12-21
 
 [Rai/Garlasco batch](rai-garlasco-20261221/00-INDEX.md) — 6 video nuovi, 52 clip

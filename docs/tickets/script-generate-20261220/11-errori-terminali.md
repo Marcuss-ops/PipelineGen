@@ -16,6 +16,8 @@ Il job Villa risultava ancora in lavorazione al 70% quando i log riportavano cin
 
 Il canarino Villa v18 ha riprodotto un altro caso: `AUDIO_COMPILE` è fallito con `duplicate scene id "finaljob-post-segment-clip-description-001"`, ma il job padre è rimasto `RUNNING` al 70% fino alla cancellazione via API. La proiezione doppia è corretta nel working tree e ha test di regressione; la propagazione terminale ai render già avviati resta aperta in questo ticket.
 
+**Aggiornamento 22/12 — sweep dei job del 21–22/12:** 7 job `script.generate` sono passati a `CANCELLED` mentre il run interno risultava ancora `RUNNING`, con `stage=UNKNOWN_STAGE`, `code=NO_ERROR_CODE` e progresso 70–85%: `job_1797872555141317801_5d36970a`, `job_1797873406963853342_bad9c206`, `job_1797879669561824063_ba0f4d69`, `job_1797882439018818885_f8dabaaa`, `job_1797888130916298472_a7190304`, `job_1797890551411222961_73bba39b`, `job_1797926967692216037_02c70028`. L'ultimo è stato annullato alle 08:55Z del 22/12 dopo aver emesso `render 169/5` (vedi SG-41). Il quadro conferma che la propagazione terminale descritta sopra non è ancora risolta. Le cause deterministiche osservate nello stesso sweep sono state separate nella [wave job-failures 22/12](../job-failures-20261222/00-INDEX.md).
+
 ## Dove intervenire
 
 - [`runner_fixed_render.go`](../../../internal/capabilities/scripts/runner_fixed_render.go)
