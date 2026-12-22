@@ -193,11 +193,12 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 		))
 	}
 	runner.SetMediaPreflight(mediasub.NewPreflight(mediasub.PreflightDeps{
-		Assets:               assetLookup,
-		SubtitleTracks:       subtitleTracks,
-		ImageProviderHealth:  imageProviderHealth,
-		ProviderAvailability: providerAvailability,
-		AudioDurationProber:  audioDurationProber,
+		Assets:                assetLookup,
+		SubtitleTracks:        subtitleTracks,
+		TranslatorUnavailable: root.TextTracks == nil || root.TextTracks.ArgosServer == nil,
+		ImageProviderHealth:   imageProviderHealth,
+		ProviderAvailability:  providerAvailability,
+		AudioDurationProber:   audioDurationProber,
 	}))
 	if assetLookup != nil {
 		var driveReader drive.Reader
@@ -247,13 +248,14 @@ func wireScriptGenerationMediaPreflight(runner *scriptgen.Runner, cfg *config.Co
 		// Add canonical audio resolvers to the already-wired preflight without
 		// changing its unconditional provider-availability check.
 		runner.SetMediaPreflight(mediasub.NewPreflight(mediasub.PreflightDeps{
-			Assets:               assetLookup,
-			SubtitleTracks:       subtitleTracks,
-			AudioAssetSource:     audioAdapter,
-			ClipAudioAssetSource: audioAdapter,
-			ImageProviderHealth:  imageProviderHealth,
-			ProviderAvailability: providerAvailability,
-			AudioDurationProber:  audioDurationProber,
+			Assets:                assetLookup,
+			SubtitleTracks:        subtitleTracks,
+			TranslatorUnavailable: root.TextTracks == nil || root.TextTracks.ArgosServer == nil,
+			AudioAssetSource:      audioAdapter,
+			ClipAudioAssetSource:  audioAdapter,
+			ImageProviderHealth:   imageProviderHealth,
+			ProviderAvailability:  providerAvailability,
+			AudioDurationProber:   audioDurationProber,
 		}))
 		log.Info("audio asset resolver wired (BGM/SFX asset_id → local path) including P0.5 media preflight adapter")
 	} else {

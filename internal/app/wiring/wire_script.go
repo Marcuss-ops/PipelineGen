@@ -292,7 +292,7 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 	// repository leaves it nil, and the route answers unverified instead of ok.
 	var preflightSubtitles scriptgen.ClipSubtitleProber
 	if root.Repos != nil && root.Repos.TextTrackRepo != nil {
-		preflightSubtitles = mediasub.NewClipSubtitleProber(root.Repos.TextTrackRepo)
+		preflightSubtitles = mediasub.NewClipSubtitleProber(root.Repos.TextTrackRepo, root.TextTracks == nil || root.TextTracks.ArgosServer == nil)
 	}
 
 	// CS27-06: the stock sources a body binds are part of the same Stage 0

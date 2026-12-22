@@ -79,6 +79,25 @@ func TestAssetSubtitleProberAcceptsHighConfidenceTranslatableSource(t *testing.T
 	}
 }
 
+func TestAssetSubtitleProberRejectsMissingTranslatorBeforeRender(t *testing.T) {
+	track := detail.TextTrack{
+		AssetID: "clip-1", LanguageCode: "es", SourceLanguageCode: "es",
+		TextKind: detail.TextTrackTranscript, Status: detail.TextTrackReady,
+		IsCurrent: true, IsOriginal: true, Confidence: confidenceOf(0.91),
+	}
+	prober := &assetSubtitleProber{translatorUnavailable: true, tracks: &fakeSubtitleTracks{
+		ready: map[string]*detail.TextTrack{"clip-1|es": &track},
+		cues:  map[string][]detail.TimedCue{"clip-1|es": {{StartMs: 0, EndMs: 1000, Text: "hola"}}},
+		all:   map[string][]detail.TextTrack{"clip-1": {track}},
+	}}
+	if err := prober.ProbeClipSubtitle(context.Background(), "clip-1", "it"); err == nil || !strings.Contains(err.Error(), "SUBTITLE_TRANSLATOR_UNAVAILABLE") {
+		t.Fatalf("missing translator error = %v", err)
+	}
+	if err := prober.ProbeClipSubtitle(context.Background(), "clip-1", "es"); err != nil {
+		t.Fatalf("same-language source rejected: %v", err)
+	}
+}
+
 func TestAssetSubtitleProberRejectsPromptTextTranscript(t *testing.T) {
 	track := detail.TextTrack{
 		AssetID: "clip-1", LanguageCode: "it", SourceLanguageCode: "it",

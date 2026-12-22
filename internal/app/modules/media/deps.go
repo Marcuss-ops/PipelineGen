@@ -20,13 +20,14 @@ import (
 // asset-details lookup the clip prober reads through; the two audio sources and
 // the two probes are optional surfaces (nil keeps that check a no-op).
 type PreflightDeps struct {
-	Assets               AssetDetailsLookup
-	SubtitleTracks       SubtitleTrackLookup
-	AudioAssetSource     scriptgen.AudioAssetSource
-	ClipAudioAssetSource scriptgen.ClipAudioAssetSource
-	ImageProviderHealth  scriptgen.ImageProviderHealthProbe
-	ProviderAvailability scriptgen.VidRushProviderAvailabilityProbe
-	AudioDurationProber  scriptgen.AudioDurationProber
+	Assets                AssetDetailsLookup
+	SubtitleTracks        SubtitleTrackLookup
+	TranslatorUnavailable bool
+	AudioAssetSource      scriptgen.AudioAssetSource
+	ClipAudioAssetSource  scriptgen.ClipAudioAssetSource
+	ImageProviderHealth   scriptgen.ImageProviderHealthProbe
+	ProviderAvailability  scriptgen.VidRushProviderAvailabilityProbe
+	AudioDurationProber   scriptgen.AudioDurationProber
 }
 
 // EditorialAssetsDeps is the input contract of EnsureEditorialAssets. Bytes is

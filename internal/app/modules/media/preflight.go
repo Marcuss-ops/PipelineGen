@@ -29,7 +29,7 @@ func NewPreflight(deps PreflightDeps) scriptgen.MediaPreflight {
 	return &preflightAdapter{
 		providerAvailability: deps.ProviderAvailability,
 		clipProber:           &assetServiceClipProber{assets: deps.Assets},
-		subtitleProber:       &assetSubtitleProber{tracks: deps.SubtitleTracks},
+		subtitleProber:       &assetSubtitleProber{tracks: deps.SubtitleTracks, translatorUnavailable: deps.TranslatorUnavailable},
 		audioAssetSource:     deps.AudioAssetSource,
 		clipAudioAssetSource: deps.ClipAudioAssetSource,
 		imageProviderHealth:  deps.ImageProviderHealth,
@@ -283,7 +283,8 @@ type SubtitleTrackLookup interface {
 }
 
 type assetSubtitleProber struct {
-	tracks SubtitleTrackLookup
+	tracks                SubtitleTrackLookup
+	translatorUnavailable bool
 }
 
 // NewClipSubtitleProber returns the canonical clip-subtitle predicate shared by
@@ -292,8 +293,12 @@ type assetSubtitleProber struct {
 // text_tracks rows while the runner probed cue usability, so a READY-but-brief
 // track was a "1" for one gate and a render failure for the other (ticket 16,
 // P0-4). One implementation, two callers.
-func NewClipSubtitleProber(tracks SubtitleTrackLookup) scriptgen.ClipSubtitleProber {
-	return &assetSubtitleProber{tracks: tracks}
+func NewClipSubtitleProber(tracks SubtitleTrackLookup, translatorUnavailable ...bool) scriptgen.ClipSubtitleProber {
+	p := &assetSubtitleProber{tracks: tracks}
+	if len(translatorUnavailable) > 0 {
+		p.translatorUnavailable = translatorUnavailable[0]
+	}
+	return p
 }
 
 var _ scriptgen.ClipSubtitleProber = (*assetSubtitleProber)(nil)
@@ -373,6 +378,9 @@ func (p *assetSubtitleProber) probeClipSubtitle(ctx context.Context, clipID, lan
 			return fmt.Errorf("clip %q/%q: find source %q: %w", clipID, language, candidate.LanguageCode, findErr)
 		}
 		if usable(&candidate, sourceCues) {
+			if p.translatorUnavailable && !strings.EqualFold(candidate.LanguageCode, language) {
+				return fmt.Errorf("clip %q/%q: SUBTITLE_TRANSLATOR_UNAVAILABLE: source transcript %q requires local Argos translation before burned captions can be rendered", clipID, language, candidate.LanguageCode)
+			}
 			return nil
 		}
 		if len(sourceCues) == 0 {
