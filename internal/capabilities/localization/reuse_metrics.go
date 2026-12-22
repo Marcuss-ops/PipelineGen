@@ -26,6 +26,15 @@ var (
 		Help:    "Time spent verifying cached localized render bytes before reuse.",
 		Buckets: prometheus.DefBuckets,
 	})
+	LocalizedRenderInflightWaitSeconds = promauto.NewHistogram(prometheus.HistogramOpts{
+		Name:    "localized_render_inflight_wait_seconds",
+		Help:    "Time spent waiting for an equivalent localized render to certify its bytes.",
+		Buckets: prometheus.DefBuckets,
+	})
+	LocalizedRenderInflightWaitTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+		Name: "localized_render_inflight_wait_total",
+		Help: "Equivalent render requests that waited for an owner, by outcome.",
+	}, []string{"outcome"})
 )
 
 func recordReuseHit() {

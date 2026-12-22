@@ -1,6 +1,9 @@
 package localization
 
-import "context"
+import (
+	"context"
+	"time"
+)
 
 // renderFlight serializes the cache lookup, render, and cache store for one
 // byte variant. The reference count removes idle entries from the registry.
@@ -15,6 +18,7 @@ func (r *LocalizedClipRenderer) acquireRenderFlight(ctx context.Context, key str
 		r.flights = make(map[string]*renderFlight)
 	}
 	flight := r.flights[key]
+	contended := flight != nil && flight.refs > 0
 	if flight == nil {
 		flight = &renderFlight{permit: make(chan struct{}, 1)}
 		flight.permit <- struct{}{}
@@ -23,13 +27,22 @@ func (r *LocalizedClipRenderer) acquireRenderFlight(ctx context.Context, key str
 	flight.refs++
 	r.flightMu.Unlock()
 
+	started := time.Now()
 	select {
 	case <-flight.permit:
+		if contended {
+			LocalizedRenderInflightWaitSeconds.Observe(time.Since(started).Seconds())
+			LocalizedRenderInflightWaitTotal.WithLabelValues("acquired").Inc()
+		}
 		return func() {
 			flight.permit <- struct{}{}
 			r.releaseRenderFlight(key, flight)
 		}, nil
 	case <-ctx.Done():
+		if contended {
+			LocalizedRenderInflightWaitSeconds.Observe(time.Since(started).Seconds())
+			LocalizedRenderInflightWaitTotal.WithLabelValues("cancelled").Inc()
+		}
 		r.releaseRenderFlight(key, flight)
 		return nil, ctx.Err()
 	}
