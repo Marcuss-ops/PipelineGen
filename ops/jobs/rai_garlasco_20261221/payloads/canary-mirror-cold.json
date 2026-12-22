@@ -1,0 +1,28 @@
+{
+ "url": "https://www.youtube.com/watch?v=ayV2PB8R6BA",
+ "probe": true,
+ "register": false,
+ "strategy": "replace",
+ "concurrency": 3,
+ "keep_audio": true,
+ "segments": [
+  {
+   "start": "00:05",
+   "end": "00:18",
+   "name": "mirror canary 1",
+   "category": "interview"
+  },
+  {
+   "start": "00:30",
+   "end": "00:43",
+   "name": "mirror canary 2",
+   "category": "interview"
+  },
+  {
+   "start": "00:46",
+   "end": "01:00",
+   "name": "mirror canary 3",
+   "category": "interview"
+  }
+ ]
+}

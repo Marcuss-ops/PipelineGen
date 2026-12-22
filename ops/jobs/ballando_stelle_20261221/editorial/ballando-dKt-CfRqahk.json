@@ -1,0 +1,90 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=dKt-CfRqahk",
+ "title": "Noemi Bocchi e Francesco Totti dietro le quinte di Ballando con le stelle",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Noemi Bocchi",
+  "Giovanni Pernice",
+  "Aurora Ramazzotti",
+  "Francesco Totti",
+  "Mariotto",
+  "Milly Carlucci",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-dKt-CfRqahk",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:10",
+   "end": "00:24",
+   "topic": "Vittoria la dedico ai miei bambini",
+   "vector_description": "grazie vittoria dedico miei bambini tutto spero siano felici sostegno mille brava noemi bocchi Ballando con le stelle Milly Carlucci",
+   "summary": "vittoria la dedico ai miei bambini. Ho fatto tutto questo per loro e spero siano felici…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:24",
+   "end": "00:37",
+   "topic": "Ballando con le Stelle 2026",
+   "vector_description": "ballando stelle nonostante brutta contrattura prima diretta risolta grazie puntura consigliata totti giovanni pernice mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "Ballando con le Stelle 2026. Nonostante una brutta contrattura prima della diretta, risolta grazie a una puntura consigliata da Totti, Noemi e Giovanni Pernice hanno incantato tutti con un tango da 50 punti, conquistando il primo 10 di Mariotto.",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:26",
+   "end": "00:39",
+   "topic": "Ballando con le Stelle 2026 (2)",
+   "vector_description": "ballando stelle nonostante brutta contrattura prima diretta risolta grazie puntura consigliata totti giovanni pernice mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "Ballando con le Stelle 2026. Nonostante una brutta contrattura prima della diretta, risolta grazie a una puntura consigliata da Totti, Noemi e Giovanni Pernice hanno incantato tutti con un tango da 50 punti, conquistando il primo 10 di Mariotto…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "00:41",
+   "end": "00:53",
+   "topic": "Con il 52% dei voti hanno battuto la favorita Aurora Ramazzotti",
+   "vector_description": "voti battuto favorita aurora ramazzotti dietro quinte lacrime gioia noemi ringraziato fan aurora ramazzotti francesco totti Ballando con le stelle Milly Carlucci",
+   "summary": "Con il 52% dei voti hanno battuto la favorita Aurora Ramazzotti. Dietro le quinte, tra lacrime di gioia, Noemi ha ringraziato i fan per l'affetto e poi ha abbracciato il suo Francesco Totti…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:12",
+   "topic": "Ringraziamo tutti, abbiamo il cuore che ci scoppia di gioia",
+   "vector_description": "grazie tutti ringraziamo abbiamo cuore scoppia gioia avete sostenuto dall inizio fine Ballando con le stelle Milly Carlucci hook",
+   "summary": "Ringraziamo tutti, abbiamo il cuore che ci scoppia di gioia. Grazie a tutti voi che ci avete sostenuto dall'inizio alla fine…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:37",
+   "end": "00:41",
+   "topic": "Il primo 10 di Mariotto",
+   "vector_description": "primo mariotto voti battuto Ballando con le stelle Milly Carlucci micro",
+   "summary": "il primo 10 di Mariotto. Con il 52% dei voti hanno battuto la",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:51",
+   "end": "00:56",
+   "topic": "Foto di rito con la coppa gigante per una rivincita d'amore e di vita",
+   "vector_description": "foto rito coppa gigante rivincita amore vita Ballando con le stelle Milly Carlucci micro",
+   "summary": "Foto di rito con la coppa gigante per una rivincita d'amore e di vita.",
+   "speakers": []
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ow8PnMgaOk8",
+ "title": "Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere",
+ "channel": "Notizieoggiofficial",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:31",
+   "end": "00:45",
+   "topic": "Beh, incongruenze a titolo personale gliele devo dire così, normalmente",
+   "vector_description": "congruenze così incongruenze titolo personale gliele devo dire normalmente esempio cose colpito alberto stasi Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi",
+   "summary": "congruenze? congruenze?…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:39",
+   "end": "01:53",
+   "topic": "Ancora oggi Alberto Stasi",
+   "vector_description": "giorni ancora oggi alberto stasi transennata giorno due prima perquisizione sequestro automobili alberto stasi Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi",
+   "summary": "ancora oggi Alberto Stasi. è stata transennata il giorno 18 due giorni prima della perquisizione e del sequestro delle automobili, che è avvenuto, tra l'altro– seconda osservazione così che mi viene spontanea– 7 giorni dopo il delitto, e"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:21",
+   "end": "02:34",
+   "topic": "Risulta dalla richiesta di revisione Il nodo centrale resta la perizia del professor",
+   "vector_description": "risulta richiesta revisione nodo centrale resta perizia professor testi possibile perito tale Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi Alberto Stasi",
+   "summary": "risulta dalla richiesta di revisione Il nodo centrale resta la perizia del professor Testi. È possibile che un perito di tale calibro non fosse a conoscenza di elementi fondamentali già denunciati anni prima?…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:33",
+   "end": "03:47",
+   "topic": "Le parole di Chiara sul posto confermano un clima di confusione operativa",
+   "vector_description": "parole roberto testi semplicemente confermato professionalità agli avvocati stasi ripeto scritte maniera Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi Alberto Stasi",
+   "summary": "me, per me, Roberto Testi ha semplicemente confermato la sua professionalità con le parole che ha detto agli avvocati di Stasi e che, ripeto, erano scritte in maniera magari leggermente diversa nelle conclusioni…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:54",
+   "end": "05:07",
+   "topic": "Gli avvocati Tacche e Cataliotti spiegano la posizione della difesa in merito alla",
+   "vector_description": "dichiarato sentendo adesso cambia solo divent passiamo ora altro aspetto delicato intercettazioni Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi Alberto Stasi",
+   "summary": "sentendo quello che ha dichiarato adesso con quello che ha dichiarato nel 2007 cambia solo che è divent Passiamo ora a un altro aspetto delicato, le intercettazioni. Gli avvocati Tacche e Cataliotti spiegano la posizione della difesa in merito alla"
+  },
+  {
+   "clip_id": 6,
+   "start": "06:46",
+   "end": "07:00",
+   "topic": "Fascicolo; aspettiamo che via che vi sia la possibilità di visionarlo tutto, poi",
+   "vector_description": "fascicolo aspettiamo via possibilità visionarlo tutto poi chiusura emerge tensione diritto cronaca Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi Alberto Stasi",
+   "summary": "fascicolo; aspettiamo che via che vi sia la possibilità di visionarlo tutto, poi. In chiusura, emerge la tensione tra il diritto di cronaca e il rispetto delle aule di giustizia…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:32",
+   "end": "02:42",
+   "topic": "Denunciati anni prima?",
+   "vector_description": "denunciati anni prima credibilità basi scientifiche dell indagine messa discussione definendo perizia Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi Alberto Stasi hook",
+   "summary": "denunciati anni prima? La credibilità delle basi scientifiche dell'indagine viene messa in discussione, definendo la perizia come una nota a margine…"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:28",
+   "end": "01:39",
+   "topic": "Sì, Via Carducci è stata transennata invece, Via Carducci è la via dove abita ancora",
+   "vector_description": "via transennata carducci sotto pioggia sollevano interrogativi pesanti professionalità operazioni iniziali invece alberto stasi Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi hook",
+   "summary": "sotto la pioggia sollevano interrogativi pesanti sulla professionalità delle operazioni iniziali. Transennata?…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:21",
+   "end": "03:28",
+   "topic": "Conclusioni non riteneva così granitiche le sue risultanze",
+   "vector_description": "testi conclusioni riteneva così granitiche sue risultanze attenzione perizia portata vessillo alcune Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi Alberto Stasi micro",
+   "summary": "conclusioni non riteneva così granitiche le sue risultanze. Attenzione, perché la perizia Testi viene portata a Vessillo da alcune persone, non dallo stesso Testi, dagli altri firmatari. Anzi, per"
+  },
+  {
+   "micro_id": 2,
+   "start": "05:30",
+   "end": "05:38",
+   "topic": "Lo stralcio delle intercettazioni considerate non rilevanti relative a Maria Rosa Poggi",
+   "vector_description": "stralcio intercettazioni considerate rilevanti relative maria rosa poggi avvocato mettica depositato istanza Garlasco Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi Alberto Stasi micro",
+   "summary": "quindi lo stralcio delle intercettazioni considerate non rilevanti relative a Maria Rosa Poggi. Quindi l'avvocato Mettica aveva depositato istanza per"
+  },
+  {
+   "micro_id": 3,
+   "start": "06:58",
+   "end": "07:02",
+   "topic": "Garlasco continua a insegnarci quanto sia fondamentale la precisione nelle indagini",
+   "vector_description": "garlasco continua insegnarci quanto fondamentale precisione indagini preliminari poiché errore iniziale rischia Delitto di Garlasco: le clamorose incongruenze nelle indagini che ancora oggi fanno discutere Chiara Poggi Alberto Stasi micro",
+   "summary": "Garlasco continua a insegnarci quanto sia fondamentale la precisione nelle indagini preliminari, poiché ogni errore iniziale rischia di compromettere"
+  }
+ ]
+}

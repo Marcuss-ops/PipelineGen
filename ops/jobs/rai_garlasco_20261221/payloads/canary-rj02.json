@@ -1,0 +1,87 @@
+{
+  "url": "https://www.youtube.com/watch?v=79KHZCkd_wk",
+  "strategy": "replace",
+  "concurrency": 4,
+  "force_keyframes": true,
+  "keep_audio": true,
+  "destination": {
+    "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+    "subfolder_name": "20261221-clips-79KHZCkd_wk",
+    "create_subfolder": true
+  },
+  "copyright": {
+    "zoom_percent": 5,
+    "mirror": true,
+    "old_tv_audio": true
+  },
+  "segments": [
+    {
+      "start": "00:18",
+      "end": "00:32",
+      "name": "RJ02 canary slug aggressivo diverso",
+      "category": "interview",
+      "source_title": "Garlasco, Cassese: \"Il pc di Stasi non è uscito dalla caserma\" - Ore 14 Sera 17/12/2026",
+      "source_channel": "Rai",
+      "summary": "Verifica che il replace aggiorni lo stesso oggetto Drive senza creare un duplicato.",
+      "topics": [
+        "Dice che c'è un testimone che addirittura ha visto",
+        "Rai",
+        "Ore",
+        "Sera",
+        "video",
+        "YouTube",
+        "accertamenti",
+        "procura",
+        "caserma",
+        "degli",
+        "poi",
+        "aspetteremo",
+        "vorrà",
+        "chiamare",
+        "chiarimenti",
+        "delucidazioni",
+        "andrò",
+        "ripetere",
+        "stesse",
+        "cose",
+        "escludo",
+        "computer",
+        "17/12/2026",
+        "Garlasco",
+        "Chiara"
+      ],
+      "tags": [
+        "Rai",
+        "Ore",
+        "Sera",
+        "video",
+        "YouTube",
+        "accertamenti",
+        "procura",
+        "caserma",
+        "degli",
+        "poi",
+        "aspetteremo",
+        "vorrà",
+        "chiamare",
+        "chiarimenti",
+        "delucidazioni",
+        "andrò",
+        "ripetere",
+        "stesse",
+        "cose",
+        "escludo",
+        "computer",
+        "17/12/2026",
+        "Garlasco",
+        "Chiara"
+      ],
+      "speakers": [],
+      "mentioned_people": [
+        "Chiara Poggi",
+        "Alberto Stasi",
+        "Andrea Sempio"
+      ]
+    }
+  ]
+}

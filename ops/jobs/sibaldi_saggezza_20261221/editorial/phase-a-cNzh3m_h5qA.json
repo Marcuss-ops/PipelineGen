@@ -1,0 +1,120 @@
+{
+ "group": "sibaldi",
+ "video_url": "https://www.youtube.com/watch?v=cNzh3m_h5qA",
+ "title": "Igor Sibaldi, il valore della disobbedienza - Allegro ma non troppo 06/12/2026",
+ "channel": "",
+ "celebrity": "Igor Sibaldi",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Igor Sibaldi"
+ ],
+ "folder_id": "1-ye-D1J-Lxu7gXwMySGNb6B6b6s7oL5Z",
+ "subfolder_name": "20261221-clips-cNzh3m_h5qA",
+ "max_clip": 40,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:12",
+   "end": "00:52",
+   "topic": "Deodato era l'autore, no, di Zarathustra",
+   "vector_description": "picasso spazio rondine meraviglioso zarathustra grande pensa andare orizzontale deodato autore invece Igor Sibaldi saggezza",
+   "summary": "Deodato era l'autore, no, di Zarathustra. Invece parlando dell'altro Zarathustra, Nietzsche ti faccio una domanda così secca, il più grande È lui il più grande disobbediente della storia?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "03:07",
+   "end": "03:47",
+   "topic": "Ragioniamo siamo in una situazione da ragazzina problematica",
+   "vector_description": "pensiero schemi commercialista problematica invece interessante ragione sempre usa esempio ragioniamo situazione Igor Sibaldi saggezza",
+   "summary": "ragioniamo siamo in una situazione da ragazzina problematica. problematica…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "04:16",
+   "end": "04:56",
+   "topic": "A che scopo esiste l'Italia?",
+   "vector_description": "italia diritto scopo esistono uniti america riteniamo autoevidente faccenda esiste risposta legge Igor Sibaldi saggezza",
+   "summary": "l'Italia. l'Italia…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "05:27",
+   "end": "06:07",
+   "topic": "Fondato sul lavoro",
+   "vector_description": "italia lavoro esiste risposta fondato salvo fondati fosse costituzione dicesse repubblica fondata Igor Sibaldi saggezza",
+   "summary": "fondato sul lavoro. Salvo noi, noi non siamo fondati sul lavoro…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "08:21",
+   "end": "09:01",
+   "topic": "Un'autorità e essere corteggiati",
+   "vector_description": "corteggiatore fatta donna prima lucifero genesi autorità corteggiati ribella diverso ben sai Igor Sibaldi saggezza",
+   "summary": "un'autorità e essere corteggiati. A un corteggiatore non ci si ribella gli si dice di no…",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "09:04",
+   "end": "09:43",
+   "topic": "Bibbia pagina tre",
+   "vector_description": "pagina tre angeli seguite bibbia dio uomo albero applauso libro degli all Igor Sibaldi saggezza",
+   "summary": "seguite. seguite…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "05:09",
+   "end": "05:19",
+   "topic": "Tedesca e la Repubblica tedesca è fondata sulla libertà, l'uguaglianza e la giustizia",
+   "vector_description": "tedesca repubblica fondata lavoro libertà uguaglianza giustizia italia Igor Sibaldi saggezza hook",
+   "summary": "tedesca e la Repubblica tedesca è fondata sulla libertà, l'uguaglianza e la giustizia. L'Italia è una Repubblica fondata sul lavoro…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "10:16",
+   "end": "10:26",
+   "topic": "Io non ci credevo",
+   "vector_description": "giorni dicendo nasce questi seguenti compiti partenza poi può vita vuole funziona Igor Sibaldi saggezza hook",
+   "summary": "di 5 giorni l'uno dicendo chi nasce in questi giorni ha i seguenti compiti da fare come partenza poi può fare la vita che vuole. E funziona?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "08:06",
+   "end": "08:14",
+   "topic": "Tuo tempo, io voglio il tuo voglio la tua casa, voglio il tuo letto",
+   "vector_description": "tuo voglio amore tempo tua casa letto prende può appassionante autorità Igor Sibaldi saggezza micro",
+   "summary": "tuo tempo, io voglio il tuo voglio la tua casa, voglio il tuo letto. Questo è l'amore che prende. Può essere appassionante. L'autorità è un'amore che",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "06:05",
+   "end": "06:12",
+   "topic": "Geograficamente sì però diciamo dal punto di vista politico, intellettuale, di libertà",
+   "vector_description": "libertà geograficamente diciamo punto vista politico intellettuale espressione analisi accaduto Igor Sibaldi saggezza micro",
+   "summary": "Ma geograficamente sì però diciamo dal punto di vista politico, intellettuale, di libertà di espressione, di libertà di analisi di quello che è accaduto",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "07:25",
+   "end": "07:33",
+   "topic": "Quando si ribella l'autorità l'autorità è un bel problema, grosso problema perché è una",
+   "vector_description": "autorità problema quelle ribella bel grosso cose funzioni mente cui Igor Sibaldi saggezza micro",
+   "summary": "Ma quando si ribella l'autorità l'autorità è un bel problema, grosso problema perché è una di quelle cose di quelle funzioni della mente di cui non",
+   "speakers": []
+  }
+ ]
+}

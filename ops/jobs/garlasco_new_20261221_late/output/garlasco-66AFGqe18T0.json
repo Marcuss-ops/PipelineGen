@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=66AFGqe18T0",
+ "title": "Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo”",
+ "channel": "Tg1",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:17",
+   "topic": "Il PM ha appena chiesto la consegna del fascicolo sul delitto di Garlasco",
+   "vector_description": "grassi fascicolo pomeriggio novembre legali andrea semprio soldani rientrano studio appena chiesto Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi",
+   "summary": "È il pomeriggio del 18 novembre 2026, gli ex legali di Andrea Semprio, Grassi e Soldani rientrano in studio. Il PM ha appena chiesto la consegna del fascicolo sul delitto di Garlasco…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:26",
+   "end": "00:40",
+   "topic": "Un mese fa Soldani in un'altra",
+   "vector_description": "ipotizza pagamento sempio contanti agli avvocati poi avrebbero impiegato parte soldi arrivare chiara poggi Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Alberto Stasi",
+   "summary": "ipotizza il pagamento da Sempio nel 2017 di €45.000 in contanti agli avvocati che poi avrebbero impiegato parte dei soldi per arrivare ad una rapida archiviazione della posizione di Andrea, indagato quell'anno per la prima volta per l'omicidio di Chiara Poggi…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:58",
+   "end": "01:11",
+   "topic": "Occupava delle indagini",
+   "vector_description": "occupava indagini massimo lovati altro legale sempio indagato false informazioni commenta così Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi",
+   "summary": "occupava delle indagini. Massimo Lovati l'altro ex legale di Sempio, indagato per false informazioni al PM, commenta così tramite il suo avvocato l'intercettazione sui soldi…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:19",
+   "end": "01:28",
+   "topic": "L'avvocato Soldani è indagato per induzione indebita, Grassi per false informazioni al",
+   "vector_description": "induzione indebita all ipotesi accusatoria procura dell sarebbero altre cifre purtroppo possono Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi",
+   "summary": "all'ipotesi accusatoria della procura dell'induzione indebita perché ci sarebbero altre cifre che purtroppo non possono essere giustificate. L'avvocato Soldani è indagato per induzione indebita, Grassi per false informazioni al PM…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:15",
+   "end": "00:26",
+   "topic": "Portare il fascicolo a Sempio",
+   "vector_description": "sempio portare fascicolo mettici mano devono vedere toglilo intercettazione sarebbe centrale filone Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi hook",
+   "summary": "portare il fascicolo a Sempio. Mettici mano a quello che non devono vedere toglilo\"…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:39",
+   "end": "00:46",
+   "topic": "Un mese fa Soldani in un'altra intercettazione racconta di aver distrutto il suo",
+   "vector_description": "mese soldani altra intercettazione racconta aver distrutto telefono gettandolo cestino san babila Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi micro",
+   "summary": "Un mese fa Soldani in un'altra intercettazione racconta di aver distrutto il suo telefono gettandolo in un cestino a San Babila prima della perquisizione in casa. \"Dove ci hanno"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:09",
+   "end": "01:17",
+   "topic": "Lui ha sempre confermato di aver preso €15.000",
+   "vector_description": "lui sempre confermato aver preso chiaro dichiarazione sembrerebbe confessoria darebbe spazio all Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi micro",
+   "summary": "Lui ha sempre confermato di aver preso €15.000. €15.000. È chiaro che questa eh dichiarazione che sembrerebbe confessoria darebbe spazio all'ipotesi accusatoria della procura"
+  }
+ ]
+}

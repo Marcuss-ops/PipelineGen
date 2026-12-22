@@ -1,0 +1,7978 @@
+{
+ "ok": false,
+ "jobs_total": 15,
+ "jobs_ok": 15,
+ "segments_total": 237,
+ "issues": [
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_23_36_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_58_72_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_103_117_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_118_132_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_172_186_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_72_82_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_186_190_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_36_44_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-VP0PNnmaYJ8: copyright missing per yt_VP0PNnmaYJ8_93_101_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_7_21_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_67_81_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_149_163_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_184_198_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_245_259_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_257_267_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_204_214_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_144_151_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-6dYg8Pn-Nzw: copyright missing per yt_6dYg8Pn-Nzw_161_168_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-CH_RBGTPIfk: copyright missing per yt_CH_RBGTPIfk_2_16_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-CH_RBGTPIfk: copyright missing per yt_CH_RBGTPIfk_38_52_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-CH_RBGTPIfk: copyright missing per yt_CH_RBGTPIfk_65_78_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-CH_RBGTPIfk: copyright missing per yt_CH_RBGTPIfk_82_92_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-CH_RBGTPIfk: copyright missing per yt_CH_RBGTPIfk_26_36_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-CH_RBGTPIfk: copyright missing per yt_CH_RBGTPIfk_58_65_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-CH_RBGTPIfk: copyright missing per yt_CH_RBGTPIfk_34_39_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Lr_ID1Xbf_Y: copyright missing per yt_Lr_ID1Xbf_Y_3_16_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Lr_ID1Xbf_Y: copyright missing per yt_Lr_ID1Xbf_Y_39_53_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Lr_ID1Xbf_Y: copyright missing per yt_Lr_ID1Xbf_Y_55_69_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Lr_ID1Xbf_Y: copyright missing per yt_Lr_ID1Xbf_Y_78_92_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Lr_ID1Xbf_Y: copyright missing per yt_Lr_ID1Xbf_Y_90_96_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Lr_ID1Xbf_Y: copyright missing per yt_Lr_ID1Xbf_Y_71_78_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Lr_ID1Xbf_Y: copyright missing per yt_Lr_ID1Xbf_Y_19_26_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_67_76_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_135_149_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_177_191_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_239_253_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_291_305_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_371_385_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_108_118_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_82_93_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_234_241_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_149_156_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-MSG27cUFsOA: copyright missing per yt_MSG27cUFsOA_117_124_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_21_35_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_55_69_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_87_101_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_109_122_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_149_163_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_167_174_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_100_109_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_47_54_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-PfGIcRDodVc: copyright missing per yt_PfGIcRDodVc_129_137_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_4_18_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_86_100_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_102_116_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_175_189_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_193_207_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_28_37_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_35_45_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_98_102_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-WG-r-aCGTMw: copyright missing per yt_WG-r-aCGTMw_21_28_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Y2vB6PFMOes: copyright missing per yt_Y2vB6PFMOes_27_41_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Y2vB6PFMOes: copyright missing per yt_Y2vB6PFMOes_60_74_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Y2vB6PFMOes: copyright missing per yt_Y2vB6PFMOes_87_101_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Y2vB6PFMOes: copyright missing per yt_Y2vB6PFMOes_110_124_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Y2vB6PFMOes: copyright missing per yt_Y2vB6PFMOes_99_112_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Y2vB6PFMOes: copyright missing per yt_Y2vB6PFMOes_122_128_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Y2vB6PFMOes: copyright missing per yt_Y2vB6PFMOes_72_79_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_18_32_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_91_104_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_120_134_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_198_211_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_217_231_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_104_118_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_55_65_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_102_106_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-ZmlaMktxfws: copyright missing per yt_ZmlaMktxfws_87_93_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC-vL01QO8Y: copyright missing per yt_aC-vL01QO8Y_10_21_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC-vL01QO8Y: copyright missing per yt_aC-vL01QO8Y_23_36_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC-vL01QO8Y: copyright missing per yt_aC-vL01QO8Y_44_55_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC-vL01QO8Y: copyright missing per yt_aC-vL01QO8Y_50_55_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC-vL01QO8Y: copyright missing per yt_aC-vL01QO8Y_34_44_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC-vL01QO8Y: copyright missing per yt_aC-vL01QO8Y_3_10_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_32_44_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_50_64_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_81_95_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_120_134_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_140_154_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_64_78_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_42_52_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_17_24_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-aC_2yahoU5A: copyright missing per yt_aC_2yahoU5A_94_101_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_11_25_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_69_83_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_202_214_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_248_262_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_299_313_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_214_227_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_46_60_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_5_12_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-axi4rsMfBEI: copyright missing per yt_axi4rsMfBEI_227_236_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-dKt-CfRqahk: copyright missing per yt_dKt-CfRqahk_10_24_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-dKt-CfRqahk: copyright missing per yt_dKt-CfRqahk_24_37_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-dKt-CfRqahk: copyright missing per yt_dKt-CfRqahk_26_39_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-dKt-CfRqahk: copyright missing per yt_dKt-CfRqahk_41_53_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-dKt-CfRqahk: copyright missing per yt_dKt-CfRqahk_3_12_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-dKt-CfRqahk: copyright missing per yt_dKt-CfRqahk_37_41_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-dKt-CfRqahk: copyright missing per yt_dKt-CfRqahk_51_55_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-f1R1GZ8qoTM: copyright missing per yt_f1R1GZ8qoTM_4_16_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-f1R1GZ8qoTM: copyright missing per yt_f1R1GZ8qoTM_43_57_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-f1R1GZ8qoTM: copyright missing per yt_f1R1GZ8qoTM_70_84_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-f1R1GZ8qoTM: copyright missing per yt_f1R1GZ8qoTM_86_98_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-f1R1GZ8qoTM: copyright missing per yt_f1R1GZ8qoTM_16_30_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-f1R1GZ8qoTM: copyright missing per yt_f1R1GZ8qoTM_38_45_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-f1R1GZ8qoTM: copyright missing per yt_f1R1GZ8qoTM_82_88_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Z7UmtQerlKI: copyright missing per yt_Z7UmtQerlKI_6_19_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Z7UmtQerlKI: copyright missing per yt_Z7UmtQerlKI_9_22_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Z7UmtQerlKI: copyright missing per yt_Z7UmtQerlKI_38_50_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Z7UmtQerlKI: copyright missing per yt_Z7UmtQerlKI_78_91_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Z7UmtQerlKI: copyright missing per yt_Z7UmtQerlKI_50_61_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Z7UmtQerlKI: copyright missing per yt_Z7UmtQerlKI_27_34_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)",
+  "ballando-Z7UmtQerlKI: copyright missing per yt_Z7UmtQerlKI_22_27_v1: copyright_receipt assente nei metadati (richiesta zoom=5.0 mirror=True old_tv_audio=True)"
+ ],
+ "jobs": {
+  "ballando-VP0PNnmaYJ8": {
+   "job_id": "job_1797849389796075817_a3cff161",
+   "video_id": "VP0PNnmaYJ8",
+   "expected": 9,
+   "folder_id": "1zXTzVAzeveuzDJvwRL5lDQSDtlxmXiK4",
+   "subfolder_name": "Ballando con le stelle",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "drive_folder_path": "Ballando con le stelle"
+  },
+  "ballando-6dYg8Pn-Nzw": {
+   "job_id": "job_1797849619552404443_d18a0774",
+   "video_id": "6dYg8Pn-Nzw",
+   "expected": 9,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-6dYg8Pn-Nzw",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1I_aXon61zyxIQPJuAh_xJQBPll4YM2wQ",
+   "drive_folder_path": "20261221-clips-6dYg8Pn-Nzw"
+  },
+  "ballando-CH_RBGTPIfk": {
+   "job_id": "job_1797849621561925546_136ff1fc",
+   "video_id": "CH_RBGTPIfk",
+   "expected": 7,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-CH_RBGTPIfk",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "153tiLxgsufRfGm8SQcnet0DadYbStGan",
+   "drive_folder_path": "20261221-clips-CH_RBGTPIfk"
+  },
+  "ballando-Lr_ID1Xbf_Y": {
+   "job_id": "job_1797849623571933925_3a9644d7",
+   "video_id": "Lr_ID1Xbf_Y",
+   "expected": 7,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-Lr_ID1Xbf_Y",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1KlodiYc6Z-HwTJSi5sMftk_g4Ura9-t7",
+   "drive_folder_path": "20261221-clips-Lr_ID1Xbf_Y"
+  },
+  "ballando-MSG27cUFsOA": {
+   "job_id": "job_1797849625584756938_566a08a4",
+   "video_id": "MSG27cUFsOA",
+   "expected": 11,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-MSG27cUFsOA",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 11,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 11,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "18WqTBs_rdgSl-ymIYEeDTeTbPfd-mOuF",
+   "drive_folder_path": "20261221-clips-MSG27cUFsOA"
+  },
+  "ballando-PfGIcRDodVc": {
+   "job_id": "job_1797849627595732095_f2d9498b",
+   "video_id": "PfGIcRDodVc",
+   "expected": 9,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-PfGIcRDodVc",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1uzqeJWAdW_78yqnPsEWkD7opy0impX09",
+   "drive_folder_path": "20261221-clips-PfGIcRDodVc"
+  },
+  "ballando-WG-r-aCGTMw": {
+   "job_id": "job_1797849629605973256_891a5c16",
+   "video_id": "WG-r-aCGTMw",
+   "expected": 9,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-WG-r-aCGTMw",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1N8aZaoOjU1jaxNEFuuQ6gYpqnnMBzfHb",
+   "drive_folder_path": "20261221-clips-WG-r-aCGTMw"
+  },
+  "ballando-Y2vB6PFMOes": {
+   "job_id": "job_1797849631616964861_1776dc70",
+   "video_id": "Y2vB6PFMOes",
+   "expected": 7,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-Y2vB6PFMOes",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1NU-WtnNbAAZ_YTA_5AmY2J1-ilSTHoBm",
+   "drive_folder_path": "20261221-clips-Y2vB6PFMOes"
+  },
+  "ballando-ZmlaMktxfws": {
+   "job_id": "job_1797849635644755218_53504969",
+   "video_id": "ZmlaMktxfws",
+   "expected": 9,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-ZmlaMktxfws",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1Rz5gfy0jryg-BQR-J6FtYRyEa2C0qZ7v",
+   "drive_folder_path": "20261221-clips-ZmlaMktxfws"
+  },
+  "ballando-aC-vL01QO8Y": {
+   "job_id": "job_1797849637661180540_05acb8a2",
+   "video_id": "aC-vL01QO8Y",
+   "expected": 6,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-aC-vL01QO8Y",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 6,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 6,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1DTo2uQ-6XXAEq_cbgw7l2k3pj-CWhfhx",
+   "drive_folder_path": "20261221-clips-aC-vL01QO8Y"
+  },
+  "ballando-aC_2yahoU5A": {
+   "job_id": "job_1797849639679230588_3505b150",
+   "video_id": "aC_2yahoU5A",
+   "expected": 9,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-aC_2yahoU5A",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1rbDvvEZj4-RJnMk2HyvbLWAeM-FkXL2_",
+   "drive_folder_path": "20261221-clips-aC_2yahoU5A"
+  },
+  "ballando-axi4rsMfBEI": {
+   "job_id": "job_1797849641702034643_556ec5ac",
+   "video_id": "axi4rsMfBEI",
+   "expected": 9,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-axi4rsMfBEI",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 9,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 9,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1veYkUSAnekMKj11S2bccTY1s-qvhmIje",
+   "drive_folder_path": "20261221-clips-axi4rsMfBEI"
+  },
+  "ballando-dKt-CfRqahk": {
+   "job_id": "job_1797849643712958206_407eabd5",
+   "video_id": "dKt-CfRqahk",
+   "expected": 7,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-dKt-CfRqahk",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1yIpd2chITteHSZLD104LkYTySkzx0zI9",
+   "drive_folder_path": "20261221-clips-dKt-CfRqahk"
+  },
+  "ballando-f1R1GZ8qoTM": {
+   "job_id": "job_1797849645722374196_60daa0d9",
+   "video_id": "f1R1GZ8qoTM",
+   "expected": 7,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-f1R1GZ8qoTM",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1GXRGzLN-s2251wVXVM-PDpbe11bkSVhm",
+   "drive_folder_path": "20261221-clips-f1R1GZ8qoTM"
+  },
+  "ballando-Z7UmtQerlKI": {
+   "job_id": "job_1797850860679950750_7bd7c691",
+   "video_id": "Z7UmtQerlKI",
+   "expected": 7,
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-Z7UmtQerlKI",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 7,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 7,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1G3cxnniuyA08Oeix33i4pcwaTEd0_E5r",
+   "drive_folder_path": "20261221-clips-Z7UmtQerlKI"
+  }
+ },
+ "folders": {
+  "1zXTzVAzeveuzDJvwRL5lDQSDtlxmXiK4|Ballando con le stelle": {
+   "folder_id": "1zXTzVAzeveuzDJvwRL5lDQSDtlxmXiK4",
+   "subfolder_name": "Ballando con le stelle",
+   "drive_folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "expected": 9,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-VP0PNnmaYJ8"
+   ],
+   "expected_keys": 9,
+   "search_count": 123,
+   "unique_assets": 123,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "matched_keys": 9,
+   "missing_keys": [],
+   "unexpected_keys": [
+    [
+     "6dYg8Pn-Nzw",
+     7,
+     21
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     67,
+     81
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     144,
+     151
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     149,
+     163
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     161,
+     168
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     184,
+     198
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     204,
+     214
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     245,
+     259
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     257,
+     267
+    ],
+    [
+     "CH_RBGTPIfk",
+     2,
+     16
+    ],
+    [
+     "CH_RBGTPIfk",
+     26,
+     36
+    ],
+    [
+     "CH_RBGTPIfk",
+     34,
+     39
+    ],
+    [
+     "CH_RBGTPIfk",
+     38,
+     52
+    ],
+    [
+     "CH_RBGTPIfk",
+     58,
+     65
+    ],
+    [
+     "CH_RBGTPIfk",
+     65,
+     78
+    ],
+    [
+     "CH_RBGTPIfk",
+     82,
+     92
+    ],
+    [
+     "Lr_ID1Xbf_Y",
+     3,
+     16
+    ],
+    [
+     "Lr_ID1Xbf_Y",
+     19,
+     26
+    ],
+    [
+     "Lr_ID1Xbf_Y",
+     39,
+     53
+    ],
+    [
+     "Lr_ID1Xbf_Y",
+     55,
+     69
+    ],
+    [
+     "Lr_ID1Xbf_Y",
+     71,
+     78
+    ],
+    [
+     "Lr_ID1Xbf_Y",
+     78,
+     92
+    ],
+    [
+     "Lr_ID1Xbf_Y",
+     90,
+     96
+    ],
+    [
+     "MSG27cUFsOA",
+     67,
+     76
+    ],
+    [
+     "MSG27cUFsOA",
+     82,
+     93
+    ],
+    [
+     "MSG27cUFsOA",
+     108,
+     118
+    ],
+    [
+     "MSG27cUFsOA",
+     117,
+     124
+    ],
+    [
+     "MSG27cUFsOA",
+     135,
+     149
+    ],
+    [
+     "MSG27cUFsOA",
+     149,
+     156
+    ],
+    [
+     "MSG27cUFsOA",
+     177,
+     191
+    ],
+    [
+     "MSG27cUFsOA",
+     234,
+     241
+    ],
+    [
+     "MSG27cUFsOA",
+     239,
+     253
+    ],
+    [
+     "MSG27cUFsOA",
+     291,
+     305
+    ],
+    [
+     "MSG27cUFsOA",
+     371,
+     385
+    ],
+    [
+     "PfGIcRDodVc",
+     21,
+     35
+    ],
+    [
+     "PfGIcRDodVc",
+     47,
+     54
+    ],
+    [
+     "PfGIcRDodVc",
+     55,
+     69
+    ],
+    [
+     "PfGIcRDodVc",
+     87,
+     101
+    ],
+    [
+     "PfGIcRDodVc",
+     100,
+     109
+    ],
+    [
+     "PfGIcRDodVc",
+     109,
+     122
+    ],
+    [
+     "PfGIcRDodVc",
+     129,
+     137
+    ],
+    [
+     "PfGIcRDodVc",
+     149,
+     163
+    ],
+    [
+     "PfGIcRDodVc",
+     167,
+     174
+    ],
+    [
+     "WG-r-aCGTMw",
+     4,
+     18
+    ],
+    [
+     "WG-r-aCGTMw",
+     21,
+     28
+    ],
+    [
+     "WG-r-aCGTMw",
+     28,
+     37
+    ],
+    [
+     "WG-r-aCGTMw",
+     35,
+     45
+    ],
+    [
+     "WG-r-aCGTMw",
+     86,
+     100
+    ],
+    [
+     "WG-r-aCGTMw",
+     98,
+     102
+    ],
+    [
+     "WG-r-aCGTMw",
+     102,
+     116
+    ],
+    [
+     "WG-r-aCGTMw",
+     175,
+     189
+    ],
+    [
+     "WG-r-aCGTMw",
+     193,
+     207
+    ],
+    [
+     "Y2vB6PFMOes",
+     27,
+     41
+    ],
+    [
+     "Y2vB6PFMOes",
+     60,
+     74
+    ],
+    [
+     "Y2vB6PFMOes",
+     72,
+     79
+    ],
+    [
+     "Y2vB6PFMOes",
+     87,
+     101
+    ],
+    [
+     "Y2vB6PFMOes",
+     99,
+     112
+    ],
+    [
+     "Y2vB6PFMOes",
+     110,
+     124
+    ],
+    [
+     "Y2vB6PFMOes",
+     122,
+     128
+    ],
+    [
+     "Z7UmtQerlKI",
+     6,
+     19
+    ],
+    [
+     "Z7UmtQerlKI",
+     9,
+     22
+    ],
+    [
+     "Z7UmtQerlKI",
+     22,
+     27
+    ],
+    [
+     "Z7UmtQerlKI",
+     27,
+     34
+    ],
+    [
+     "Z7UmtQerlKI",
+     38,
+     50
+    ],
+    [
+     "Z7UmtQerlKI",
+     50,
+     61
+    ],
+    [
+     "Z7UmtQerlKI",
+     78,
+     91
+    ],
+    [
+     "Z7UmtQerlKI",
+     91,
+     101
+    ],
+    [
+     "ZmlaMktxfws",
+     18,
+     32
+    ],
+    [
+     "ZmlaMktxfws",
+     55,
+     65
+    ],
+    [
+     "ZmlaMktxfws",
+     87,
+     93
+    ],
+    [
+     "ZmlaMktxfws",
+     91,
+     104
+    ],
+    [
+     "ZmlaMktxfws",
+     102,
+     106
+    ],
+    [
+     "ZmlaMktxfws",
+     104,
+     118
+    ],
+    [
+     "ZmlaMktxfws",
+     120,
+     134
+    ],
+    [
+     "ZmlaMktxfws",
+     198,
+     211
+    ],
+    [
+     "ZmlaMktxfws",
+     217,
+     231
+    ],
+    [
+     "aC-vL01QO8Y",
+     3,
+     10
+    ],
+    [
+     "aC-vL01QO8Y",
+     10,
+     21
+    ],
+    [
+     "aC-vL01QO8Y",
+     23,
+     36
+    ],
+    [
+     "aC-vL01QO8Y",
+     34,
+     44
+    ],
+    [
+     "aC-vL01QO8Y",
+     44,
+     55
+    ],
+    [
+     "aC-vL01QO8Y",
+     50,
+     55
+    ],
+    [
+     "aC_2yahoU5A",
+     17,
+     24
+    ],
+    [
+     "aC_2yahoU5A",
+     32,
+     44
+    ],
+    [
+     "aC_2yahoU5A",
+     42,
+     52
+    ],
+    [
+     "aC_2yahoU5A",
+     50,
+     64
+    ],
+    [
+     "aC_2yahoU5A",
+     64,
+     78
+    ],
+    [
+     "aC_2yahoU5A",
+     81,
+     95
+    ],
+    [
+     "aC_2yahoU5A",
+     94,
+     101
+    ],
+    [
+     "aC_2yahoU5A",
+     120,
+     134
+    ],
+    [
+     "aC_2yahoU5A",
+     140,
+     154
+    ],
+    [
+     "axi4rsMfBEI",
+     5,
+     12
+    ],
+    [
+     "axi4rsMfBEI",
+     11,
+     25
+    ],
+    [
+     "axi4rsMfBEI",
+     46,
+     60
+    ],
+    [
+     "axi4rsMfBEI",
+     69,
+     83
+    ],
+    [
+     "axi4rsMfBEI",
+     202,
+     214
+    ],
+    [
+     "axi4rsMfBEI",
+     214,
+     227
+    ],
+    [
+     "axi4rsMfBEI",
+     227,
+     236
+    ],
+    [
+     "axi4rsMfBEI",
+     248,
+     262
+    ],
+    [
+     "axi4rsMfBEI",
+     299,
+     313
+    ],
+    [
+     "dKt-CfRqahk",
+     3,
+     12
+    ],
+    [
+     "dKt-CfRqahk",
+     10,
+     24
+    ],
+    [
+     "dKt-CfRqahk",
+     24,
+     37
+    ],
+    [
+     "dKt-CfRqahk",
+     26,
+     39
+    ],
+    [
+     "dKt-CfRqahk",
+     37,
+     41
+    ],
+    [
+     "dKt-CfRqahk",
+     41,
+     53
+    ],
+    [
+     "dKt-CfRqahk",
+     51,
+     55
+    ],
+    [
+     "f1R1GZ8qoTM",
+     4,
+     16
+    ],
+    [
+     "f1R1GZ8qoTM",
+     16,
+     30
+    ],
+    [
+     "f1R1GZ8qoTM",
+     38,
+     45
+    ],
+    [
+     "f1R1GZ8qoTM",
+     43,
+     57
+    ],
+    [
+     "f1R1GZ8qoTM",
+     70,
+     84
+    ],
+    [
+     "f1R1GZ8qoTM",
+     82,
+     88
+    ],
+    [
+     "f1R1GZ8qoTM",
+     86,
+     98
+    ]
+   ],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 114,
+   "surrounding_assets": [
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      7,
+      21
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_7_21_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      67,
+      81
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_67_81_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      144,
+      151
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_144_151_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      149,
+      163
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_149_163_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      161,
+      168
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_161_168_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      184,
+      198
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_184_198_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      204,
+      214
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_204_214_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      245,
+      259
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_245_259_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      257,
+      267
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_257_267_v1"
+     ]
+    },
+    {
+     "key": [
+      "CH_RBGTPIfk",
+      2,
+      16
+     ],
+     "assets": [
+      "yt_CH_RBGTPIfk_2_16_v1"
+     ]
+    },
+    {
+     "key": [
+      "CH_RBGTPIfk",
+      26,
+      36
+     ],
+     "assets": [
+      "yt_CH_RBGTPIfk_26_36_v1"
+     ]
+    },
+    {
+     "key": [
+      "CH_RBGTPIfk",
+      34,
+      39
+     ],
+     "assets": [
+      "yt_CH_RBGTPIfk_34_39_v1"
+     ]
+    },
+    {
+     "key": [
+      "CH_RBGTPIfk",
+      38,
+      52
+     ],
+     "assets": [
+      "yt_CH_RBGTPIfk_38_52_v1"
+     ]
+    },
+    {
+     "key": [
+      "CH_RBGTPIfk",
+      58,
+      65
+     ],
+     "assets": [
+      "yt_CH_RBGTPIfk_58_65_v1"
+     ]
+    },
+    {
+     "key": [
+      "CH_RBGTPIfk",
+      65,
+      78
+     ],
+     "assets": [
+      "yt_CH_RBGTPIfk_65_78_v1"
+     ]
+    },
+    {
+     "key": [
+      "CH_RBGTPIfk",
+      82,
+      92
+     ],
+     "assets": [
+      "yt_CH_RBGTPIfk_82_92_v1"
+     ]
+    },
+    {
+     "key": [
+      "Lr_ID1Xbf_Y",
+      3,
+      16
+     ],
+     "assets": [
+      "yt_Lr_ID1Xbf_Y_3_16_v1"
+     ]
+    },
+    {
+     "key": [
+      "Lr_ID1Xbf_Y",
+      19,
+      26
+     ],
+     "assets": [
+      "yt_Lr_ID1Xbf_Y_19_26_v1"
+     ]
+    },
+    {
+     "key": [
+      "Lr_ID1Xbf_Y",
+      39,
+      53
+     ],
+     "assets": [
+      "yt_Lr_ID1Xbf_Y_39_53_v1"
+     ]
+    },
+    {
+     "key": [
+      "Lr_ID1Xbf_Y",
+      55,
+      69
+     ],
+     "assets": [
+      "yt_Lr_ID1Xbf_Y_55_69_v1"
+     ]
+    },
+    {
+     "key": [
+      "Lr_ID1Xbf_Y",
+      71,
+      78
+     ],
+     "assets": [
+      "yt_Lr_ID1Xbf_Y_71_78_v1"
+     ]
+    },
+    {
+     "key": [
+      "Lr_ID1Xbf_Y",
+      78,
+      92
+     ],
+     "assets": [
+      "yt_Lr_ID1Xbf_Y_78_92_v1"
+     ]
+    },
+    {
+     "key": [
+      "Lr_ID1Xbf_Y",
+      90,
+      96
+     ],
+     "assets": [
+      "yt_Lr_ID1Xbf_Y_90_96_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      67,
+      76
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_67_76_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      82,
+      93
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_82_93_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      108,
+      118
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_108_118_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      117,
+      124
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_117_124_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      135,
+      149
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_135_149_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      149,
+      156
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_149_156_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      177,
+      191
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_177_191_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      234,
+      241
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_234_241_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      239,
+      253
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_239_253_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      291,
+      305
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_291_305_v1"
+     ]
+    },
+    {
+     "key": [
+      "MSG27cUFsOA",
+      371,
+      385
+     ],
+     "assets": [
+      "yt_MSG27cUFsOA_371_385_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      21,
+      35
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_21_35_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      47,
+      54
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_47_54_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      55,
+      69
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_55_69_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      87,
+      101
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_87_101_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      100,
+      109
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_100_109_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      109,
+      122
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_109_122_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      129,
+      137
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_129_137_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      149,
+      163
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_149_163_v1"
+     ]
+    },
+    {
+     "key": [
+      "PfGIcRDodVc",
+      167,
+      174
+     ],
+     "assets": [
+      "yt_PfGIcRDodVc_167_174_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      4,
+      18
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_4_18_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      21,
+      28
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_21_28_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      28,
+      37
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_28_37_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      35,
+      45
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_35_45_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      86,
+      100
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_86_100_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      98,
+      102
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_98_102_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      102,
+      116
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_102_116_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      175,
+      189
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_175_189_v1"
+     ]
+    },
+    {
+     "key": [
+      "WG-r-aCGTMw",
+      193,
+      207
+     ],
+     "assets": [
+      "yt_WG-r-aCGTMw_193_207_v1"
+     ]
+    },
+    {
+     "key": [
+      "Y2vB6PFMOes",
+      27,
+      41
+     ],
+     "assets": [
+      "yt_Y2vB6PFMOes_27_41_v1"
+     ]
+    },
+    {
+     "key": [
+      "Y2vB6PFMOes",
+      60,
+      74
+     ],
+     "assets": [
+      "yt_Y2vB6PFMOes_60_74_v1"
+     ]
+    },
+    {
+     "key": [
+      "Y2vB6PFMOes",
+      72,
+      79
+     ],
+     "assets": [
+      "yt_Y2vB6PFMOes_72_79_v1"
+     ]
+    },
+    {
+     "key": [
+      "Y2vB6PFMOes",
+      87,
+      101
+     ],
+     "assets": [
+      "yt_Y2vB6PFMOes_87_101_v1"
+     ]
+    },
+    {
+     "key": [
+      "Y2vB6PFMOes",
+      99,
+      112
+     ],
+     "assets": [
+      "yt_Y2vB6PFMOes_99_112_v1"
+     ]
+    },
+    {
+     "key": [
+      "Y2vB6PFMOes",
+      110,
+      124
+     ],
+     "assets": [
+      "yt_Y2vB6PFMOes_110_124_v1"
+     ]
+    },
+    {
+     "key": [
+      "Y2vB6PFMOes",
+      122,
+      128
+     ],
+     "assets": [
+      "yt_Y2vB6PFMOes_122_128_v1"
+     ]
+    },
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      6,
+      19
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_6_19_v1"
+     ]
+    },
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      9,
+      22
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_9_22_v1"
+     ]
+    },
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      22,
+      27
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_22_27_v1"
+     ]
+    },
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      27,
+      34
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_27_34_v1"
+     ]
+    },
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      38,
+      50
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_38_50_v1"
+     ]
+    },
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      50,
+      61
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_50_61_v1"
+     ]
+    },
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      78,
+      91
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_78_91_v1"
+     ]
+    },
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      91,
+      101
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_91_101_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      18,
+      32
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_18_32_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      55,
+      65
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_55_65_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      87,
+      93
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_87_93_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      91,
+      104
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_91_104_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      102,
+      106
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_102_106_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      104,
+      118
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_104_118_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      120,
+      134
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_120_134_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      198,
+      211
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_198_211_v1"
+     ]
+    },
+    {
+     "key": [
+      "ZmlaMktxfws",
+      217,
+      231
+     ],
+     "assets": [
+      "yt_ZmlaMktxfws_217_231_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC-vL01QO8Y",
+      3,
+      10
+     ],
+     "assets": [
+      "yt_aC-vL01QO8Y_3_10_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC-vL01QO8Y",
+      10,
+      21
+     ],
+     "assets": [
+      "yt_aC-vL01QO8Y_10_21_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC-vL01QO8Y",
+      23,
+      36
+     ],
+     "assets": [
+      "yt_aC-vL01QO8Y_23_36_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC-vL01QO8Y",
+      34,
+      44
+     ],
+     "assets": [
+      "yt_aC-vL01QO8Y_34_44_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC-vL01QO8Y",
+      44,
+      55
+     ],
+     "assets": [
+      "yt_aC-vL01QO8Y_44_55_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC-vL01QO8Y",
+      50,
+      55
+     ],
+     "assets": [
+      "yt_aC-vL01QO8Y_50_55_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      17,
+      24
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_17_24_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      32,
+      44
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_32_44_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      42,
+      52
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_42_52_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      50,
+      64
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_50_64_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      64,
+      78
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_64_78_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      81,
+      95
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_81_95_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      94,
+      101
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_94_101_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      120,
+      134
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_120_134_v1"
+     ]
+    },
+    {
+     "key": [
+      "aC_2yahoU5A",
+      140,
+      154
+     ],
+     "assets": [
+      "yt_aC_2yahoU5A_140_154_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      5,
+      12
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_5_12_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      11,
+      25
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_11_25_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      46,
+      60
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_46_60_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      69,
+      83
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_69_83_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      202,
+      214
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_202_214_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      214,
+      227
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_214_227_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      227,
+      236
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_227_236_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      248,
+      262
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_248_262_v1"
+     ]
+    },
+    {
+     "key": [
+      "axi4rsMfBEI",
+      299,
+      313
+     ],
+     "assets": [
+      "yt_axi4rsMfBEI_299_313_v1"
+     ]
+    },
+    {
+     "key": [
+      "dKt-CfRqahk",
+      3,
+      12
+     ],
+     "assets": [
+      "yt_dKt-CfRqahk_3_12_v1"
+     ]
+    },
+    {
+     "key": [
+      "dKt-CfRqahk",
+      10,
+      24
+     ],
+     "assets": [
+      "yt_dKt-CfRqahk_10_24_v1"
+     ]
+    },
+    {
+     "key": [
+      "dKt-CfRqahk",
+      24,
+      37
+     ],
+     "assets": [
+      "yt_dKt-CfRqahk_24_37_v1"
+     ]
+    },
+    {
+     "key": [
+      "dKt-CfRqahk",
+      26,
+      39
+     ],
+     "assets": [
+      "yt_dKt-CfRqahk_26_39_v1"
+     ]
+    },
+    {
+     "key": [
+      "dKt-CfRqahk",
+      37,
+      41
+     ],
+     "assets": [
+      "yt_dKt-CfRqahk_37_41_v1"
+     ]
+    },
+    {
+     "key": [
+      "dKt-CfRqahk",
+      41,
+      53
+     ],
+     "assets": [
+      "yt_dKt-CfRqahk_41_53_v1"
+     ]
+    },
+    {
+     "key": [
+      "dKt-CfRqahk",
+      51,
+      55
+     ],
+     "assets": [
+      "yt_dKt-CfRqahk_51_55_v1"
+     ]
+    },
+    {
+     "key": [
+      "f1R1GZ8qoTM",
+      4,
+      16
+     ],
+     "assets": [
+      "yt_f1R1GZ8qoTM_4_16_v1"
+     ]
+    },
+    {
+     "key": [
+      "f1R1GZ8qoTM",
+      16,
+      30
+     ],
+     "assets": [
+      "yt_f1R1GZ8qoTM_16_30_v1"
+     ]
+    },
+    {
+     "key": [
+      "f1R1GZ8qoTM",
+      38,
+      45
+     ],
+     "assets": [
+      "yt_f1R1GZ8qoTM_38_45_v1"
+     ]
+    },
+    {
+     "key": [
+      "f1R1GZ8qoTM",
+      43,
+      57
+     ],
+     "assets": [
+      "yt_f1R1GZ8qoTM_43_57_v1"
+     ]
+    },
+    {
+     "key": [
+      "f1R1GZ8qoTM",
+      70,
+      84
+     ],
+     "assets": [
+      "yt_f1R1GZ8qoTM_70_84_v1"
+     ]
+    },
+    {
+     "key": [
+      "f1R1GZ8qoTM",
+      82,
+      88
+     ],
+     "assets": [
+      "yt_f1R1GZ8qoTM_82_88_v1"
+     ]
+    },
+    {
+     "key": [
+      "f1R1GZ8qoTM",
+      86,
+      98
+     ],
+     "assets": [
+      "yt_f1R1GZ8qoTM_86_98_v1"
+     ]
+    }
+   ],
+   "per_video": {
+    "VP0PNnmaYJ8": 9
+   },
+   "drive_files": 123,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-6dYg8Pn-Nzw": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-6dYg8Pn-Nzw",
+   "drive_folder_id": "1I_aXon61zyxIQPJuAh_xJQBPll4YM2wQ",
+   "expected": 9,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-6dYg8Pn-Nzw"
+   ],
+   "expected_keys": 9,
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "matched_keys": 9,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "6dYg8Pn-Nzw": 9
+   },
+   "drive_files": 9,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-CH_RBGTPIfk": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-CH_RBGTPIfk",
+   "drive_folder_id": "153tiLxgsufRfGm8SQcnet0DadYbStGan",
+   "expected": 7,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-CH_RBGTPIfk"
+   ],
+   "expected_keys": 7,
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "matched_keys": 7,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "CH_RBGTPIfk": 7
+   },
+   "drive_files": 7,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-Lr_ID1Xbf_Y": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-Lr_ID1Xbf_Y",
+   "drive_folder_id": "1KlodiYc6Z-HwTJSi5sMftk_g4Ura9-t7",
+   "expected": 7,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-Lr_ID1Xbf_Y"
+   ],
+   "expected_keys": 7,
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "matched_keys": 7,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "Lr_ID1Xbf_Y": 7
+   },
+   "drive_files": 7,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-MSG27cUFsOA": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-MSG27cUFsOA",
+   "drive_folder_id": "18WqTBs_rdgSl-ymIYEeDTeTbPfd-mOuF",
+   "expected": 11,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-MSG27cUFsOA"
+   ],
+   "expected_keys": 11,
+   "search_count": 11,
+   "unique_assets": 11,
+   "duplicates": 0,
+   "assembly_ready": 11,
+   "search_indexed": 11,
+   "matched_keys": 11,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "MSG27cUFsOA": 11
+   },
+   "drive_files": 11,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-PfGIcRDodVc": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-PfGIcRDodVc",
+   "drive_folder_id": "1uzqeJWAdW_78yqnPsEWkD7opy0impX09",
+   "expected": 9,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-PfGIcRDodVc"
+   ],
+   "expected_keys": 9,
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "matched_keys": 9,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "PfGIcRDodVc": 9
+   },
+   "drive_files": 9,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-WG-r-aCGTMw": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-WG-r-aCGTMw",
+   "drive_folder_id": "1N8aZaoOjU1jaxNEFuuQ6gYpqnnMBzfHb",
+   "expected": 9,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-WG-r-aCGTMw"
+   ],
+   "expected_keys": 9,
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "matched_keys": 9,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "WG-r-aCGTMw": 9
+   },
+   "drive_files": 9,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-Y2vB6PFMOes": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-Y2vB6PFMOes",
+   "drive_folder_id": "1NU-WtnNbAAZ_YTA_5AmY2J1-ilSTHoBm",
+   "expected": 7,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-Y2vB6PFMOes"
+   ],
+   "expected_keys": 7,
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "matched_keys": 7,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "Y2vB6PFMOes": 7
+   },
+   "drive_files": 7,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-ZmlaMktxfws": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-ZmlaMktxfws",
+   "drive_folder_id": "1Rz5gfy0jryg-BQR-J6FtYRyEa2C0qZ7v",
+   "expected": 9,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-ZmlaMktxfws"
+   ],
+   "expected_keys": 9,
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "matched_keys": 9,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "ZmlaMktxfws": 9
+   },
+   "drive_files": 9,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-aC-vL01QO8Y": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-aC-vL01QO8Y",
+   "drive_folder_id": "1DTo2uQ-6XXAEq_cbgw7l2k3pj-CWhfhx",
+   "expected": 6,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-aC-vL01QO8Y"
+   ],
+   "expected_keys": 6,
+   "search_count": 6,
+   "unique_assets": 6,
+   "duplicates": 0,
+   "assembly_ready": 6,
+   "search_indexed": 6,
+   "matched_keys": 6,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "aC-vL01QO8Y": 6
+   },
+   "drive_files": 6,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-aC_2yahoU5A": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-aC_2yahoU5A",
+   "drive_folder_id": "1rbDvvEZj4-RJnMk2HyvbLWAeM-FkXL2_",
+   "expected": 9,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-aC_2yahoU5A"
+   ],
+   "expected_keys": 9,
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "matched_keys": 9,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "aC_2yahoU5A": 9
+   },
+   "drive_files": 9,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-axi4rsMfBEI": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-axi4rsMfBEI",
+   "drive_folder_id": "1veYkUSAnekMKj11S2bccTY1s-qvhmIje",
+   "expected": 9,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-axi4rsMfBEI"
+   ],
+   "expected_keys": 9,
+   "search_count": 9,
+   "unique_assets": 9,
+   "duplicates": 0,
+   "assembly_ready": 9,
+   "search_indexed": 9,
+   "matched_keys": 9,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "axi4rsMfBEI": 9
+   },
+   "drive_files": 9,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-dKt-CfRqahk": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-dKt-CfRqahk",
+   "drive_folder_id": "1yIpd2chITteHSZLD104LkYTySkzx0zI9",
+   "expected": 7,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-dKt-CfRqahk"
+   ],
+   "expected_keys": 7,
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "matched_keys": 7,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "dKt-CfRqahk": 7
+   },
+   "drive_files": 7,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-f1R1GZ8qoTM": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-f1R1GZ8qoTM",
+   "drive_folder_id": "1GXRGzLN-s2251wVXVM-PDpbe11bkSVhm",
+   "expected": 7,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-f1R1GZ8qoTM"
+   ],
+   "expected_keys": 7,
+   "search_count": 7,
+   "unique_assets": 7,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "matched_keys": 7,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "f1R1GZ8qoTM": 7
+   },
+   "drive_files": 7,
+   "drive_files_scope": "full_folder_unfiltered"
+  },
+  "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9|20261221-clips-Z7UmtQerlKI": {
+   "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+   "subfolder_name": "20261221-clips-Z7UmtQerlKI",
+   "drive_folder_id": "1G3cxnniuyA08Oeix33i4pcwaTEd0_E5r",
+   "expected": 7,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "ballando-Z7UmtQerlKI"
+   ],
+   "expected_keys": 7,
+   "search_count": 8,
+   "unique_assets": 8,
+   "duplicates": 0,
+   "assembly_ready": 7,
+   "search_indexed": 7,
+   "matched_keys": 7,
+   "missing_keys": [],
+   "unexpected_keys": [
+    [
+     "Z7UmtQerlKI",
+     91,
+     101
+    ]
+   ],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 1,
+   "surrounding_assets": [
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      91,
+      101
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_91_101_v1"
+     ]
+    }
+   ],
+   "per_video": {
+    "Z7UmtQerlKI": 7
+   },
+   "drive_files": 8,
+   "drive_files_scope": "full_folder_unfiltered"
+  }
+ },
+ "inventory": {
+  "VP0PNnmaYJ8": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "6dYg8Pn-Nzw": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [
+    [
+     "6dYg8Pn-Nzw",
+     24,
+     32
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     48,
+     70
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     59,
+     70
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     82,
+     110
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     163,
+     189
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     172,
+     186
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     189,
+     204
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     204,
+     213
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     224,
+     257
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     245,
+     257
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     257,
+     293
+    ],
+    [
+     "6dYg8Pn-Nzw",
+     259,
+     267
+    ]
+   ],
+   "ambiguous_keys": [],
+   "surrounding_assets": [
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      24,
+      32
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_24_32_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      48,
+      70
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_48_70_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      59,
+      70
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_59_70_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      82,
+      110
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_82_110_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      163,
+      189
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_163_189_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      172,
+      186
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_172_186_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      189,
+      204
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_189_204_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      204,
+      213
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_204_213_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      224,
+      257
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_224_257_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      245,
+      257
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_245_257_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      257,
+      293
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_257_293_v1"
+     ]
+    },
+    {
+     "key": [
+      "6dYg8Pn-Nzw",
+      259,
+      267
+     ],
+     "assets": [
+      "yt_6dYg8Pn-Nzw_259_267_v1"
+     ]
+    }
+   ]
+  },
+  "CH_RBGTPIfk": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "Lr_ID1Xbf_Y": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "MSG27cUFsOA": {
+   "expected": 11,
+   "matched": 11,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "PfGIcRDodVc": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "WG-r-aCGTMw": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "Y2vB6PFMOes": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "ZmlaMktxfws": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "aC-vL01QO8Y": {
+   "expected": 6,
+   "matched": 6,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "aC_2yahoU5A": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "axi4rsMfBEI": {
+   "expected": 9,
+   "matched": 9,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "dKt-CfRqahk": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "f1R1GZ8qoTM": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  },
+  "Z7UmtQerlKI": {
+   "expected": 7,
+   "matched": 7,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [
+    [
+     "Z7UmtQerlKI",
+     91,
+     101
+    ]
+   ],
+   "ambiguous_keys": [],
+   "surrounding_assets": [
+    {
+     "key": [
+      "Z7UmtQerlKI",
+      91,
+      101
+     ],
+     "assets": [
+      "yt_Z7UmtQerlKI_91_101_v1"
+     ]
+    }
+   ]
+  }
+ },
+ "segments": [
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    23,
+    36
+   ],
+   "start": "00:23",
+   "end": "00:36",
+   "asset_id": "yt_VP0PNnmaYJ8_23_36_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_23_36_v1"
+   }
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    58,
+    72
+   ],
+   "start": "00:58",
+   "end": "01:12",
+   "asset_id": "yt_VP0PNnmaYJ8_58_72_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_58_72_v1"
+   }
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    103,
+    117
+   ],
+   "start": "01:43",
+   "end": "01:57",
+   "asset_id": "yt_VP0PNnmaYJ8_103_117_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_103_117_v1"
+   }
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    118,
+    132
+   ],
+   "start": "01:58",
+   "end": "02:12",
+   "asset_id": "yt_VP0PNnmaYJ8_118_132_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_118_132_v1"
+   }
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    172,
+    186
+   ],
+   "start": "02:52",
+   "end": "03:06",
+   "asset_id": "yt_VP0PNnmaYJ8_172_186_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_172_186_v1"
+   }
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    72,
+    82
+   ],
+   "start": "01:12",
+   "end": "01:22",
+   "asset_id": "yt_VP0PNnmaYJ8_72_82_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_72_82_v1"
+   }
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    186,
+    190
+   ],
+   "start": "03:06",
+   "end": "03:10",
+   "asset_id": "yt_VP0PNnmaYJ8_186_190_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_186_190_v1"
+   }
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    36,
+    44
+   ],
+   "start": "00:36",
+   "end": "00:44",
+   "asset_id": "yt_VP0PNnmaYJ8_36_44_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_36_44_v1"
+   }
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "video_id": "VP0PNnmaYJ8",
+   "key": [
+    "VP0PNnmaYJ8",
+    93,
+    101
+   ],
+   "start": "01:33",
+   "end": "01:41",
+   "asset_id": "yt_VP0PNnmaYJ8_93_101_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_VP0PNnmaYJ8_93_101_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    7,
+    21
+   ],
+   "start": "00:07",
+   "end": "00:21",
+   "asset_id": "yt_6dYg8Pn-Nzw_7_21_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_7_21_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    67,
+    81
+   ],
+   "start": "01:07",
+   "end": "01:21",
+   "asset_id": "yt_6dYg8Pn-Nzw_67_81_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_67_81_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    149,
+    163
+   ],
+   "start": "02:29",
+   "end": "02:43",
+   "asset_id": "yt_6dYg8Pn-Nzw_149_163_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_149_163_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    184,
+    198
+   ],
+   "start": "03:04",
+   "end": "03:18",
+   "asset_id": "yt_6dYg8Pn-Nzw_184_198_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_184_198_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    245,
+    259
+   ],
+   "start": "04:05",
+   "end": "04:19",
+   "asset_id": "yt_6dYg8Pn-Nzw_245_259_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_245_259_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    257,
+    267
+   ],
+   "start": "04:17",
+   "end": "04:27",
+   "asset_id": "yt_6dYg8Pn-Nzw_257_267_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_257_267_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    204,
+    214
+   ],
+   "start": "03:24",
+   "end": "03:34",
+   "asset_id": "yt_6dYg8Pn-Nzw_204_214_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_204_214_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    144,
+    151
+   ],
+   "start": "02:24",
+   "end": "02:31",
+   "asset_id": "yt_6dYg8Pn-Nzw_144_151_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_144_151_v1"
+   }
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "video_id": "6dYg8Pn-Nzw",
+   "key": [
+    "6dYg8Pn-Nzw",
+    161,
+    168
+   ],
+   "start": "02:41",
+   "end": "02:48",
+   "asset_id": "yt_6dYg8Pn-Nzw_161_168_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_6dYg8Pn-Nzw_161_168_v1"
+   }
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "video_id": "CH_RBGTPIfk",
+   "key": [
+    "CH_RBGTPIfk",
+    2,
+    16
+   ],
+   "start": "00:02",
+   "end": "00:16",
+   "asset_id": "yt_CH_RBGTPIfk_2_16_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_CH_RBGTPIfk_2_16_v1"
+   }
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "video_id": "CH_RBGTPIfk",
+   "key": [
+    "CH_RBGTPIfk",
+    38,
+    52
+   ],
+   "start": "00:38",
+   "end": "00:52",
+   "asset_id": "yt_CH_RBGTPIfk_38_52_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_CH_RBGTPIfk_38_52_v1"
+   }
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "video_id": "CH_RBGTPIfk",
+   "key": [
+    "CH_RBGTPIfk",
+    65,
+    78
+   ],
+   "start": "01:05",
+   "end": "01:18",
+   "asset_id": "yt_CH_RBGTPIfk_65_78_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_CH_RBGTPIfk_65_78_v1"
+   }
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "video_id": "CH_RBGTPIfk",
+   "key": [
+    "CH_RBGTPIfk",
+    82,
+    92
+   ],
+   "start": "01:22",
+   "end": "01:32",
+   "asset_id": "yt_CH_RBGTPIfk_82_92_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_CH_RBGTPIfk_82_92_v1"
+   }
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "video_id": "CH_RBGTPIfk",
+   "key": [
+    "CH_RBGTPIfk",
+    26,
+    36
+   ],
+   "start": "00:26",
+   "end": "00:36",
+   "asset_id": "yt_CH_RBGTPIfk_26_36_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_CH_RBGTPIfk_26_36_v1"
+   }
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "video_id": "CH_RBGTPIfk",
+   "key": [
+    "CH_RBGTPIfk",
+    58,
+    65
+   ],
+   "start": "00:58",
+   "end": "01:05",
+   "asset_id": "yt_CH_RBGTPIfk_58_65_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_CH_RBGTPIfk_58_65_v1"
+   }
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "video_id": "CH_RBGTPIfk",
+   "key": [
+    "CH_RBGTPIfk",
+    34,
+    39
+   ],
+   "start": "00:34",
+   "end": "00:39",
+   "asset_id": "yt_CH_RBGTPIfk_34_39_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_CH_RBGTPIfk_34_39_v1"
+   }
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "video_id": "Lr_ID1Xbf_Y",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    3,
+    16
+   ],
+   "start": "00:03",
+   "end": "00:16",
+   "asset_id": "yt_Lr_ID1Xbf_Y_3_16_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Lr_ID1Xbf_Y_3_16_v1"
+   }
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "video_id": "Lr_ID1Xbf_Y",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    39,
+    53
+   ],
+   "start": "00:39",
+   "end": "00:53",
+   "asset_id": "yt_Lr_ID1Xbf_Y_39_53_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Lr_ID1Xbf_Y_39_53_v1"
+   }
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "video_id": "Lr_ID1Xbf_Y",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    55,
+    69
+   ],
+   "start": "00:55",
+   "end": "01:09",
+   "asset_id": "yt_Lr_ID1Xbf_Y_55_69_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Lr_ID1Xbf_Y_55_69_v1"
+   }
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "video_id": "Lr_ID1Xbf_Y",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    78,
+    92
+   ],
+   "start": "01:18",
+   "end": "01:32",
+   "asset_id": "yt_Lr_ID1Xbf_Y_78_92_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Lr_ID1Xbf_Y_78_92_v1"
+   }
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "video_id": "Lr_ID1Xbf_Y",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    90,
+    96
+   ],
+   "start": "01:30",
+   "end": "01:36",
+   "asset_id": "yt_Lr_ID1Xbf_Y_90_96_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Lr_ID1Xbf_Y_90_96_v1"
+   }
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "video_id": "Lr_ID1Xbf_Y",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    71,
+    78
+   ],
+   "start": "01:11",
+   "end": "01:18",
+   "asset_id": "yt_Lr_ID1Xbf_Y_71_78_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Lr_ID1Xbf_Y_71_78_v1"
+   }
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "video_id": "Lr_ID1Xbf_Y",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    19,
+    26
+   ],
+   "start": "00:19",
+   "end": "00:26",
+   "asset_id": "yt_Lr_ID1Xbf_Y_19_26_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Lr_ID1Xbf_Y_19_26_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    67,
+    76
+   ],
+   "start": "01:07",
+   "end": "01:16",
+   "asset_id": "yt_MSG27cUFsOA_67_76_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_67_76_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    135,
+    149
+   ],
+   "start": "02:15",
+   "end": "02:29",
+   "asset_id": "yt_MSG27cUFsOA_135_149_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_135_149_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    177,
+    191
+   ],
+   "start": "02:57",
+   "end": "03:11",
+   "asset_id": "yt_MSG27cUFsOA_177_191_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_177_191_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    239,
+    253
+   ],
+   "start": "03:59",
+   "end": "04:13",
+   "asset_id": "yt_MSG27cUFsOA_239_253_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_239_253_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    291,
+    305
+   ],
+   "start": "04:51",
+   "end": "05:05",
+   "asset_id": "yt_MSG27cUFsOA_291_305_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_291_305_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    371,
+    385
+   ],
+   "start": "06:11",
+   "end": "06:25",
+   "asset_id": "yt_MSG27cUFsOA_371_385_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_371_385_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    108,
+    118
+   ],
+   "start": "01:48",
+   "end": "01:58",
+   "asset_id": "yt_MSG27cUFsOA_108_118_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_108_118_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    82,
+    93
+   ],
+   "start": "01:22",
+   "end": "01:33",
+   "asset_id": "yt_MSG27cUFsOA_82_93_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_82_93_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    234,
+    241
+   ],
+   "start": "03:54",
+   "end": "04:01",
+   "asset_id": "yt_MSG27cUFsOA_234_241_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_234_241_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    149,
+    156
+   ],
+   "start": "02:29",
+   "end": "02:36",
+   "asset_id": "yt_MSG27cUFsOA_149_156_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_149_156_v1"
+   }
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "video_id": "MSG27cUFsOA",
+   "key": [
+    "MSG27cUFsOA",
+    117,
+    124
+   ],
+   "start": "01:57",
+   "end": "02:04",
+   "asset_id": "yt_MSG27cUFsOA_117_124_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_MSG27cUFsOA_117_124_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    21,
+    35
+   ],
+   "start": "00:21",
+   "end": "00:35",
+   "asset_id": "yt_PfGIcRDodVc_21_35_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_21_35_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    55,
+    69
+   ],
+   "start": "00:55",
+   "end": "01:09",
+   "asset_id": "yt_PfGIcRDodVc_55_69_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_55_69_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    87,
+    101
+   ],
+   "start": "01:27",
+   "end": "01:41",
+   "asset_id": "yt_PfGIcRDodVc_87_101_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_87_101_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    109,
+    122
+   ],
+   "start": "01:49",
+   "end": "02:02",
+   "asset_id": "yt_PfGIcRDodVc_109_122_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_109_122_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    149,
+    163
+   ],
+   "start": "02:29",
+   "end": "02:43",
+   "asset_id": "yt_PfGIcRDodVc_149_163_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_149_163_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    167,
+    174
+   ],
+   "start": "02:47",
+   "end": "02:54",
+   "asset_id": "yt_PfGIcRDodVc_167_174_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_167_174_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    100,
+    109
+   ],
+   "start": "01:40",
+   "end": "01:49",
+   "asset_id": "yt_PfGIcRDodVc_100_109_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_100_109_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    47,
+    54
+   ],
+   "start": "00:47",
+   "end": "00:54",
+   "asset_id": "yt_PfGIcRDodVc_47_54_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_47_54_v1"
+   }
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "video_id": "PfGIcRDodVc",
+   "key": [
+    "PfGIcRDodVc",
+    129,
+    137
+   ],
+   "start": "02:09",
+   "end": "02:17",
+   "asset_id": "yt_PfGIcRDodVc_129_137_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_PfGIcRDodVc_129_137_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    4,
+    18
+   ],
+   "start": "00:04",
+   "end": "00:18",
+   "asset_id": "yt_WG-r-aCGTMw_4_18_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_4_18_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    86,
+    100
+   ],
+   "start": "01:26",
+   "end": "01:40",
+   "asset_id": "yt_WG-r-aCGTMw_86_100_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_86_100_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    102,
+    116
+   ],
+   "start": "01:42",
+   "end": "01:56",
+   "asset_id": "yt_WG-r-aCGTMw_102_116_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_102_116_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    175,
+    189
+   ],
+   "start": "02:55",
+   "end": "03:09",
+   "asset_id": "yt_WG-r-aCGTMw_175_189_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_175_189_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    193,
+    207
+   ],
+   "start": "03:13",
+   "end": "03:27",
+   "asset_id": "yt_WG-r-aCGTMw_193_207_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_193_207_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    28,
+    37
+   ],
+   "start": "00:28",
+   "end": "00:37",
+   "asset_id": "yt_WG-r-aCGTMw_28_37_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_28_37_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    35,
+    45
+   ],
+   "start": "00:35",
+   "end": "00:45",
+   "asset_id": "yt_WG-r-aCGTMw_35_45_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_35_45_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    98,
+    102
+   ],
+   "start": "01:38",
+   "end": "01:42",
+   "asset_id": "yt_WG-r-aCGTMw_98_102_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_98_102_v1"
+   }
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "video_id": "WG-r-aCGTMw",
+   "key": [
+    "WG-r-aCGTMw",
+    21,
+    28
+   ],
+   "start": "00:21",
+   "end": "00:28",
+   "asset_id": "yt_WG-r-aCGTMw_21_28_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_WG-r-aCGTMw_21_28_v1"
+   }
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "video_id": "Y2vB6PFMOes",
+   "key": [
+    "Y2vB6PFMOes",
+    27,
+    41
+   ],
+   "start": "00:27",
+   "end": "00:41",
+   "asset_id": "yt_Y2vB6PFMOes_27_41_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Y2vB6PFMOes_27_41_v1"
+   }
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "video_id": "Y2vB6PFMOes",
+   "key": [
+    "Y2vB6PFMOes",
+    60,
+    74
+   ],
+   "start": "01:00",
+   "end": "01:14",
+   "asset_id": "yt_Y2vB6PFMOes_60_74_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Y2vB6PFMOes_60_74_v1"
+   }
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "video_id": "Y2vB6PFMOes",
+   "key": [
+    "Y2vB6PFMOes",
+    87,
+    101
+   ],
+   "start": "01:27",
+   "end": "01:41",
+   "asset_id": "yt_Y2vB6PFMOes_87_101_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Y2vB6PFMOes_87_101_v1"
+   }
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "video_id": "Y2vB6PFMOes",
+   "key": [
+    "Y2vB6PFMOes",
+    110,
+    124
+   ],
+   "start": "01:50",
+   "end": "02:04",
+   "asset_id": "yt_Y2vB6PFMOes_110_124_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Y2vB6PFMOes_110_124_v1"
+   }
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "video_id": "Y2vB6PFMOes",
+   "key": [
+    "Y2vB6PFMOes",
+    99,
+    112
+   ],
+   "start": "01:39",
+   "end": "01:52",
+   "asset_id": "yt_Y2vB6PFMOes_99_112_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Y2vB6PFMOes_99_112_v1"
+   }
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "video_id": "Y2vB6PFMOes",
+   "key": [
+    "Y2vB6PFMOes",
+    122,
+    128
+   ],
+   "start": "02:02",
+   "end": "02:08",
+   "asset_id": "yt_Y2vB6PFMOes_122_128_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Y2vB6PFMOes_122_128_v1"
+   }
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "video_id": "Y2vB6PFMOes",
+   "key": [
+    "Y2vB6PFMOes",
+    72,
+    79
+   ],
+   "start": "01:12",
+   "end": "01:19",
+   "asset_id": "yt_Y2vB6PFMOes_72_79_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Y2vB6PFMOes_72_79_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    18,
+    32
+   ],
+   "start": "00:18",
+   "end": "00:32",
+   "asset_id": "yt_ZmlaMktxfws_18_32_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_18_32_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    91,
+    104
+   ],
+   "start": "01:31",
+   "end": "01:44",
+   "asset_id": "yt_ZmlaMktxfws_91_104_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_91_104_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    120,
+    134
+   ],
+   "start": "02:00",
+   "end": "02:14",
+   "asset_id": "yt_ZmlaMktxfws_120_134_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_120_134_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    198,
+    211
+   ],
+   "start": "03:18",
+   "end": "03:31",
+   "asset_id": "yt_ZmlaMktxfws_198_211_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_198_211_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    217,
+    231
+   ],
+   "start": "03:37",
+   "end": "03:51",
+   "asset_id": "yt_ZmlaMktxfws_217_231_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_217_231_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    104,
+    118
+   ],
+   "start": "01:44",
+   "end": "01:58",
+   "asset_id": "yt_ZmlaMktxfws_104_118_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_104_118_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    55,
+    65
+   ],
+   "start": "00:55",
+   "end": "01:05",
+   "asset_id": "yt_ZmlaMktxfws_55_65_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_55_65_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    102,
+    106
+   ],
+   "start": "01:42",
+   "end": "01:46",
+   "asset_id": "yt_ZmlaMktxfws_102_106_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_102_106_v1"
+   }
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "video_id": "ZmlaMktxfws",
+   "key": [
+    "ZmlaMktxfws",
+    87,
+    93
+   ],
+   "start": "01:27",
+   "end": "01:33",
+   "asset_id": "yt_ZmlaMktxfws_87_93_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_ZmlaMktxfws_87_93_v1"
+   }
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "video_id": "aC-vL01QO8Y",
+   "key": [
+    "aC-vL01QO8Y",
+    10,
+    21
+   ],
+   "start": "00:10",
+   "end": "00:21",
+   "asset_id": "yt_aC-vL01QO8Y_10_21_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC-vL01QO8Y_10_21_v1"
+   }
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "video_id": "aC-vL01QO8Y",
+   "key": [
+    "aC-vL01QO8Y",
+    23,
+    36
+   ],
+   "start": "00:23",
+   "end": "00:36",
+   "asset_id": "yt_aC-vL01QO8Y_23_36_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC-vL01QO8Y_23_36_v1"
+   }
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "video_id": "aC-vL01QO8Y",
+   "key": [
+    "aC-vL01QO8Y",
+    44,
+    55
+   ],
+   "start": "00:44",
+   "end": "00:55",
+   "asset_id": "yt_aC-vL01QO8Y_44_55_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC-vL01QO8Y_44_55_v1"
+   }
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "video_id": "aC-vL01QO8Y",
+   "key": [
+    "aC-vL01QO8Y",
+    50,
+    55
+   ],
+   "start": "00:50",
+   "end": "00:55",
+   "asset_id": "yt_aC-vL01QO8Y_50_55_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC-vL01QO8Y_50_55_v1"
+   }
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "video_id": "aC-vL01QO8Y",
+   "key": [
+    "aC-vL01QO8Y",
+    34,
+    44
+   ],
+   "start": "00:34",
+   "end": "00:44",
+   "asset_id": "yt_aC-vL01QO8Y_34_44_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC-vL01QO8Y_34_44_v1"
+   }
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "video_id": "aC-vL01QO8Y",
+   "key": [
+    "aC-vL01QO8Y",
+    3,
+    10
+   ],
+   "start": "00:03",
+   "end": "00:10",
+   "asset_id": "yt_aC-vL01QO8Y_3_10_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC-vL01QO8Y_3_10_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    32,
+    44
+   ],
+   "start": "00:32",
+   "end": "00:44",
+   "asset_id": "yt_aC_2yahoU5A_32_44_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_32_44_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    50,
+    64
+   ],
+   "start": "00:50",
+   "end": "01:04",
+   "asset_id": "yt_aC_2yahoU5A_50_64_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_50_64_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    81,
+    95
+   ],
+   "start": "01:21",
+   "end": "01:35",
+   "asset_id": "yt_aC_2yahoU5A_81_95_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_81_95_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    120,
+    134
+   ],
+   "start": "02:00",
+   "end": "02:14",
+   "asset_id": "yt_aC_2yahoU5A_120_134_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_120_134_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    140,
+    154
+   ],
+   "start": "02:20",
+   "end": "02:34",
+   "asset_id": "yt_aC_2yahoU5A_140_154_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_140_154_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    64,
+    78
+   ],
+   "start": "01:04",
+   "end": "01:18",
+   "asset_id": "yt_aC_2yahoU5A_64_78_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_64_78_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    42,
+    52
+   ],
+   "start": "00:42",
+   "end": "00:52",
+   "asset_id": "yt_aC_2yahoU5A_42_52_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_42_52_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    17,
+    24
+   ],
+   "start": "00:17",
+   "end": "00:24",
+   "asset_id": "yt_aC_2yahoU5A_17_24_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_17_24_v1"
+   }
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "video_id": "aC_2yahoU5A",
+   "key": [
+    "aC_2yahoU5A",
+    94,
+    101
+   ],
+   "start": "01:34",
+   "end": "01:41",
+   "asset_id": "yt_aC_2yahoU5A_94_101_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_aC_2yahoU5A_94_101_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    11,
+    25
+   ],
+   "start": "00:11",
+   "end": "00:25",
+   "asset_id": "yt_axi4rsMfBEI_11_25_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_11_25_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    69,
+    83
+   ],
+   "start": "01:09",
+   "end": "01:23",
+   "asset_id": "yt_axi4rsMfBEI_69_83_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_69_83_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    202,
+    214
+   ],
+   "start": "03:22",
+   "end": "03:34",
+   "asset_id": "yt_axi4rsMfBEI_202_214_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_202_214_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    248,
+    262
+   ],
+   "start": "04:08",
+   "end": "04:22",
+   "asset_id": "yt_axi4rsMfBEI_248_262_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_248_262_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    299,
+    313
+   ],
+   "start": "04:59",
+   "end": "05:13",
+   "asset_id": "yt_axi4rsMfBEI_299_313_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_299_313_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    214,
+    227
+   ],
+   "start": "03:34",
+   "end": "03:47",
+   "asset_id": "yt_axi4rsMfBEI_214_227_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_214_227_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    46,
+    60
+   ],
+   "start": "00:46",
+   "end": "01:00",
+   "asset_id": "yt_axi4rsMfBEI_46_60_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_46_60_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    5,
+    12
+   ],
+   "start": "00:05",
+   "end": "00:12",
+   "asset_id": "yt_axi4rsMfBEI_5_12_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_5_12_v1"
+   }
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "video_id": "axi4rsMfBEI",
+   "key": [
+    "axi4rsMfBEI",
+    227,
+    236
+   ],
+   "start": "03:47",
+   "end": "03:56",
+   "asset_id": "yt_axi4rsMfBEI_227_236_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_axi4rsMfBEI_227_236_v1"
+   }
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "video_id": "dKt-CfRqahk",
+   "key": [
+    "dKt-CfRqahk",
+    10,
+    24
+   ],
+   "start": "00:10",
+   "end": "00:24",
+   "asset_id": "yt_dKt-CfRqahk_10_24_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_dKt-CfRqahk_10_24_v1"
+   }
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "video_id": "dKt-CfRqahk",
+   "key": [
+    "dKt-CfRqahk",
+    24,
+    37
+   ],
+   "start": "00:24",
+   "end": "00:37",
+   "asset_id": "yt_dKt-CfRqahk_24_37_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_dKt-CfRqahk_24_37_v1"
+   }
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "video_id": "dKt-CfRqahk",
+   "key": [
+    "dKt-CfRqahk",
+    26,
+    39
+   ],
+   "start": "00:26",
+   "end": "00:39",
+   "asset_id": "yt_dKt-CfRqahk_26_39_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_dKt-CfRqahk_26_39_v1"
+   }
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "video_id": "dKt-CfRqahk",
+   "key": [
+    "dKt-CfRqahk",
+    41,
+    53
+   ],
+   "start": "00:41",
+   "end": "00:53",
+   "asset_id": "yt_dKt-CfRqahk_41_53_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_dKt-CfRqahk_41_53_v1"
+   }
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "video_id": "dKt-CfRqahk",
+   "key": [
+    "dKt-CfRqahk",
+    3,
+    12
+   ],
+   "start": "00:03",
+   "end": "00:12",
+   "asset_id": "yt_dKt-CfRqahk_3_12_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_dKt-CfRqahk_3_12_v1"
+   }
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "video_id": "dKt-CfRqahk",
+   "key": [
+    "dKt-CfRqahk",
+    37,
+    41
+   ],
+   "start": "00:37",
+   "end": "00:41",
+   "asset_id": "yt_dKt-CfRqahk_37_41_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_dKt-CfRqahk_37_41_v1"
+   }
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "video_id": "dKt-CfRqahk",
+   "key": [
+    "dKt-CfRqahk",
+    51,
+    55
+   ],
+   "start": "00:51",
+   "end": "00:55",
+   "asset_id": "yt_dKt-CfRqahk_51_55_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_dKt-CfRqahk_51_55_v1"
+   }
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "video_id": "f1R1GZ8qoTM",
+   "key": [
+    "f1R1GZ8qoTM",
+    4,
+    16
+   ],
+   "start": "00:04",
+   "end": "00:16",
+   "asset_id": "yt_f1R1GZ8qoTM_4_16_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_f1R1GZ8qoTM_4_16_v1"
+   }
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "video_id": "f1R1GZ8qoTM",
+   "key": [
+    "f1R1GZ8qoTM",
+    43,
+    57
+   ],
+   "start": "00:43",
+   "end": "00:57",
+   "asset_id": "yt_f1R1GZ8qoTM_43_57_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_f1R1GZ8qoTM_43_57_v1"
+   }
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "video_id": "f1R1GZ8qoTM",
+   "key": [
+    "f1R1GZ8qoTM",
+    70,
+    84
+   ],
+   "start": "01:10",
+   "end": "01:24",
+   "asset_id": "yt_f1R1GZ8qoTM_70_84_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_f1R1GZ8qoTM_70_84_v1"
+   }
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "video_id": "f1R1GZ8qoTM",
+   "key": [
+    "f1R1GZ8qoTM",
+    86,
+    98
+   ],
+   "start": "01:26",
+   "end": "01:38",
+   "asset_id": "yt_f1R1GZ8qoTM_86_98_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_f1R1GZ8qoTM_86_98_v1"
+   }
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "video_id": "f1R1GZ8qoTM",
+   "key": [
+    "f1R1GZ8qoTM",
+    16,
+    30
+   ],
+   "start": "00:16",
+   "end": "00:30",
+   "asset_id": "yt_f1R1GZ8qoTM_16_30_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_f1R1GZ8qoTM_16_30_v1"
+   }
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "video_id": "f1R1GZ8qoTM",
+   "key": [
+    "f1R1GZ8qoTM",
+    38,
+    45
+   ],
+   "start": "00:38",
+   "end": "00:45",
+   "asset_id": "yt_f1R1GZ8qoTM_38_45_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_f1R1GZ8qoTM_38_45_v1"
+   }
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "video_id": "f1R1GZ8qoTM",
+   "key": [
+    "f1R1GZ8qoTM",
+    82,
+    88
+   ],
+   "start": "01:22",
+   "end": "01:28",
+   "asset_id": "yt_f1R1GZ8qoTM_82_88_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_f1R1GZ8qoTM_82_88_v1"
+   }
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "video_id": "Z7UmtQerlKI",
+   "key": [
+    "Z7UmtQerlKI",
+    6,
+    19
+   ],
+   "start": "00:06",
+   "end": "00:19",
+   "asset_id": "yt_Z7UmtQerlKI_6_19_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Z7UmtQerlKI_6_19_v1"
+   }
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "video_id": "Z7UmtQerlKI",
+   "key": [
+    "Z7UmtQerlKI",
+    9,
+    22
+   ],
+   "start": "00:09",
+   "end": "00:22",
+   "asset_id": "yt_Z7UmtQerlKI_9_22_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Z7UmtQerlKI_9_22_v1"
+   }
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "video_id": "Z7UmtQerlKI",
+   "key": [
+    "Z7UmtQerlKI",
+    38,
+    50
+   ],
+   "start": "00:38",
+   "end": "00:50",
+   "asset_id": "yt_Z7UmtQerlKI_38_50_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Z7UmtQerlKI_38_50_v1"
+   }
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "video_id": "Z7UmtQerlKI",
+   "key": [
+    "Z7UmtQerlKI",
+    78,
+    91
+   ],
+   "start": "01:18",
+   "end": "01:31",
+   "asset_id": "yt_Z7UmtQerlKI_78_91_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Z7UmtQerlKI_78_91_v1"
+   }
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "video_id": "Z7UmtQerlKI",
+   "key": [
+    "Z7UmtQerlKI",
+    50,
+    61
+   ],
+   "start": "00:50",
+   "end": "01:01",
+   "asset_id": "yt_Z7UmtQerlKI_50_61_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Z7UmtQerlKI_50_61_v1"
+   }
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "video_id": "Z7UmtQerlKI",
+   "key": [
+    "Z7UmtQerlKI",
+    27,
+    34
+   ],
+   "start": "00:27",
+   "end": "00:34",
+   "asset_id": "yt_Z7UmtQerlKI_27_34_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Z7UmtQerlKI_27_34_v1"
+   }
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "video_id": "Z7UmtQerlKI",
+   "key": [
+    "Z7UmtQerlKI",
+    22,
+    27
+   ],
+   "start": "00:22",
+   "end": "00:27",
+   "asset_id": "yt_Z7UmtQerlKI_22_27_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "missing",
+    "cause": "copyright_receipt assente nei metadati",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": null,
+    "asset_id": "yt_Z7UmtQerlKI_22_27_v1"
+   }
+  }
+ ],
+ "copyright": [
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_23_36_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    23,
+    36
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_58_72_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    58,
+    72
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_103_117_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    103,
+    117
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_118_132_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    118,
+    132
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_172_186_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    172,
+    186
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_72_82_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    72,
+    82
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_186_190_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    186,
+    190
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_36_44_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    36,
+    44
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-VP0PNnmaYJ8",
+   "asset_id": "yt_VP0PNnmaYJ8_93_101_v1",
+   "key": [
+    "VP0PNnmaYJ8",
+    93,
+    101
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_7_21_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    7,
+    21
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_67_81_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    67,
+    81
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_149_163_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    149,
+    163
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_184_198_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    184,
+    198
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_245_259_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    245,
+    259
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_257_267_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    257,
+    267
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_204_214_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    204,
+    214
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_144_151_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    144,
+    151
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-6dYg8Pn-Nzw",
+   "asset_id": "yt_6dYg8Pn-Nzw_161_168_v1",
+   "key": [
+    "6dYg8Pn-Nzw",
+    161,
+    168
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "asset_id": "yt_CH_RBGTPIfk_2_16_v1",
+   "key": [
+    "CH_RBGTPIfk",
+    2,
+    16
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "asset_id": "yt_CH_RBGTPIfk_38_52_v1",
+   "key": [
+    "CH_RBGTPIfk",
+    38,
+    52
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "asset_id": "yt_CH_RBGTPIfk_65_78_v1",
+   "key": [
+    "CH_RBGTPIfk",
+    65,
+    78
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "asset_id": "yt_CH_RBGTPIfk_82_92_v1",
+   "key": [
+    "CH_RBGTPIfk",
+    82,
+    92
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "asset_id": "yt_CH_RBGTPIfk_26_36_v1",
+   "key": [
+    "CH_RBGTPIfk",
+    26,
+    36
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "asset_id": "yt_CH_RBGTPIfk_58_65_v1",
+   "key": [
+    "CH_RBGTPIfk",
+    58,
+    65
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-CH_RBGTPIfk",
+   "asset_id": "yt_CH_RBGTPIfk_34_39_v1",
+   "key": [
+    "CH_RBGTPIfk",
+    34,
+    39
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "asset_id": "yt_Lr_ID1Xbf_Y_3_16_v1",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    3,
+    16
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "asset_id": "yt_Lr_ID1Xbf_Y_39_53_v1",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    39,
+    53
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "asset_id": "yt_Lr_ID1Xbf_Y_55_69_v1",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    55,
+    69
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "asset_id": "yt_Lr_ID1Xbf_Y_78_92_v1",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    78,
+    92
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "asset_id": "yt_Lr_ID1Xbf_Y_90_96_v1",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    90,
+    96
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "asset_id": "yt_Lr_ID1Xbf_Y_71_78_v1",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    71,
+    78
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Lr_ID1Xbf_Y",
+   "asset_id": "yt_Lr_ID1Xbf_Y_19_26_v1",
+   "key": [
+    "Lr_ID1Xbf_Y",
+    19,
+    26
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_67_76_v1",
+   "key": [
+    "MSG27cUFsOA",
+    67,
+    76
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_135_149_v1",
+   "key": [
+    "MSG27cUFsOA",
+    135,
+    149
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_177_191_v1",
+   "key": [
+    "MSG27cUFsOA",
+    177,
+    191
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_239_253_v1",
+   "key": [
+    "MSG27cUFsOA",
+    239,
+    253
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_291_305_v1",
+   "key": [
+    "MSG27cUFsOA",
+    291,
+    305
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_371_385_v1",
+   "key": [
+    "MSG27cUFsOA",
+    371,
+    385
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_108_118_v1",
+   "key": [
+    "MSG27cUFsOA",
+    108,
+    118
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_82_93_v1",
+   "key": [
+    "MSG27cUFsOA",
+    82,
+    93
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_234_241_v1",
+   "key": [
+    "MSG27cUFsOA",
+    234,
+    241
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_149_156_v1",
+   "key": [
+    "MSG27cUFsOA",
+    149,
+    156
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-MSG27cUFsOA",
+   "asset_id": "yt_MSG27cUFsOA_117_124_v1",
+   "key": [
+    "MSG27cUFsOA",
+    117,
+    124
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_21_35_v1",
+   "key": [
+    "PfGIcRDodVc",
+    21,
+    35
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_55_69_v1",
+   "key": [
+    "PfGIcRDodVc",
+    55,
+    69
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_87_101_v1",
+   "key": [
+    "PfGIcRDodVc",
+    87,
+    101
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_109_122_v1",
+   "key": [
+    "PfGIcRDodVc",
+    109,
+    122
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_149_163_v1",
+   "key": [
+    "PfGIcRDodVc",
+    149,
+    163
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_167_174_v1",
+   "key": [
+    "PfGIcRDodVc",
+    167,
+    174
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_100_109_v1",
+   "key": [
+    "PfGIcRDodVc",
+    100,
+    109
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_47_54_v1",
+   "key": [
+    "PfGIcRDodVc",
+    47,
+    54
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-PfGIcRDodVc",
+   "asset_id": "yt_PfGIcRDodVc_129_137_v1",
+   "key": [
+    "PfGIcRDodVc",
+    129,
+    137
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_4_18_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    4,
+    18
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_86_100_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    86,
+    100
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_102_116_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    102,
+    116
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_175_189_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    175,
+    189
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_193_207_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    193,
+    207
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_28_37_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    28,
+    37
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_35_45_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    35,
+    45
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_98_102_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    98,
+    102
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-WG-r-aCGTMw",
+   "asset_id": "yt_WG-r-aCGTMw_21_28_v1",
+   "key": [
+    "WG-r-aCGTMw",
+    21,
+    28
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "asset_id": "yt_Y2vB6PFMOes_27_41_v1",
+   "key": [
+    "Y2vB6PFMOes",
+    27,
+    41
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "asset_id": "yt_Y2vB6PFMOes_60_74_v1",
+   "key": [
+    "Y2vB6PFMOes",
+    60,
+    74
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "asset_id": "yt_Y2vB6PFMOes_87_101_v1",
+   "key": [
+    "Y2vB6PFMOes",
+    87,
+    101
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "asset_id": "yt_Y2vB6PFMOes_110_124_v1",
+   "key": [
+    "Y2vB6PFMOes",
+    110,
+    124
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "asset_id": "yt_Y2vB6PFMOes_99_112_v1",
+   "key": [
+    "Y2vB6PFMOes",
+    99,
+    112
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "asset_id": "yt_Y2vB6PFMOes_122_128_v1",
+   "key": [
+    "Y2vB6PFMOes",
+    122,
+    128
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Y2vB6PFMOes",
+   "asset_id": "yt_Y2vB6PFMOes_72_79_v1",
+   "key": [
+    "Y2vB6PFMOes",
+    72,
+    79
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_18_32_v1",
+   "key": [
+    "ZmlaMktxfws",
+    18,
+    32
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_91_104_v1",
+   "key": [
+    "ZmlaMktxfws",
+    91,
+    104
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_120_134_v1",
+   "key": [
+    "ZmlaMktxfws",
+    120,
+    134
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_198_211_v1",
+   "key": [
+    "ZmlaMktxfws",
+    198,
+    211
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_217_231_v1",
+   "key": [
+    "ZmlaMktxfws",
+    217,
+    231
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_104_118_v1",
+   "key": [
+    "ZmlaMktxfws",
+    104,
+    118
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_55_65_v1",
+   "key": [
+    "ZmlaMktxfws",
+    55,
+    65
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_102_106_v1",
+   "key": [
+    "ZmlaMktxfws",
+    102,
+    106
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-ZmlaMktxfws",
+   "asset_id": "yt_ZmlaMktxfws_87_93_v1",
+   "key": [
+    "ZmlaMktxfws",
+    87,
+    93
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "asset_id": "yt_aC-vL01QO8Y_10_21_v1",
+   "key": [
+    "aC-vL01QO8Y",
+    10,
+    21
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "asset_id": "yt_aC-vL01QO8Y_23_36_v1",
+   "key": [
+    "aC-vL01QO8Y",
+    23,
+    36
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "asset_id": "yt_aC-vL01QO8Y_44_55_v1",
+   "key": [
+    "aC-vL01QO8Y",
+    44,
+    55
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "asset_id": "yt_aC-vL01QO8Y_50_55_v1",
+   "key": [
+    "aC-vL01QO8Y",
+    50,
+    55
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "asset_id": "yt_aC-vL01QO8Y_34_44_v1",
+   "key": [
+    "aC-vL01QO8Y",
+    34,
+    44
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC-vL01QO8Y",
+   "asset_id": "yt_aC-vL01QO8Y_3_10_v1",
+   "key": [
+    "aC-vL01QO8Y",
+    3,
+    10
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_32_44_v1",
+   "key": [
+    "aC_2yahoU5A",
+    32,
+    44
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_50_64_v1",
+   "key": [
+    "aC_2yahoU5A",
+    50,
+    64
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_81_95_v1",
+   "key": [
+    "aC_2yahoU5A",
+    81,
+    95
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_120_134_v1",
+   "key": [
+    "aC_2yahoU5A",
+    120,
+    134
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_140_154_v1",
+   "key": [
+    "aC_2yahoU5A",
+    140,
+    154
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_64_78_v1",
+   "key": [
+    "aC_2yahoU5A",
+    64,
+    78
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_42_52_v1",
+   "key": [
+    "aC_2yahoU5A",
+    42,
+    52
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_17_24_v1",
+   "key": [
+    "aC_2yahoU5A",
+    17,
+    24
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-aC_2yahoU5A",
+   "asset_id": "yt_aC_2yahoU5A_94_101_v1",
+   "key": [
+    "aC_2yahoU5A",
+    94,
+    101
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_11_25_v1",
+   "key": [
+    "axi4rsMfBEI",
+    11,
+    25
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_69_83_v1",
+   "key": [
+    "axi4rsMfBEI",
+    69,
+    83
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_202_214_v1",
+   "key": [
+    "axi4rsMfBEI",
+    202,
+    214
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_248_262_v1",
+   "key": [
+    "axi4rsMfBEI",
+    248,
+    262
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_299_313_v1",
+   "key": [
+    "axi4rsMfBEI",
+    299,
+    313
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_214_227_v1",
+   "key": [
+    "axi4rsMfBEI",
+    214,
+    227
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_46_60_v1",
+   "key": [
+    "axi4rsMfBEI",
+    46,
+    60
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_5_12_v1",
+   "key": [
+    "axi4rsMfBEI",
+    5,
+    12
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-axi4rsMfBEI",
+   "asset_id": "yt_axi4rsMfBEI_227_236_v1",
+   "key": [
+    "axi4rsMfBEI",
+    227,
+    236
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "asset_id": "yt_dKt-CfRqahk_10_24_v1",
+   "key": [
+    "dKt-CfRqahk",
+    10,
+    24
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "asset_id": "yt_dKt-CfRqahk_24_37_v1",
+   "key": [
+    "dKt-CfRqahk",
+    24,
+    37
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "asset_id": "yt_dKt-CfRqahk_26_39_v1",
+   "key": [
+    "dKt-CfRqahk",
+    26,
+    39
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "asset_id": "yt_dKt-CfRqahk_41_53_v1",
+   "key": [
+    "dKt-CfRqahk",
+    41,
+    53
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "asset_id": "yt_dKt-CfRqahk_3_12_v1",
+   "key": [
+    "dKt-CfRqahk",
+    3,
+    12
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "asset_id": "yt_dKt-CfRqahk_37_41_v1",
+   "key": [
+    "dKt-CfRqahk",
+    37,
+    41
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-dKt-CfRqahk",
+   "asset_id": "yt_dKt-CfRqahk_51_55_v1",
+   "key": [
+    "dKt-CfRqahk",
+    51,
+    55
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "asset_id": "yt_f1R1GZ8qoTM_4_16_v1",
+   "key": [
+    "f1R1GZ8qoTM",
+    4,
+    16
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "asset_id": "yt_f1R1GZ8qoTM_43_57_v1",
+   "key": [
+    "f1R1GZ8qoTM",
+    43,
+    57
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "asset_id": "yt_f1R1GZ8qoTM_70_84_v1",
+   "key": [
+    "f1R1GZ8qoTM",
+    70,
+    84
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "asset_id": "yt_f1R1GZ8qoTM_86_98_v1",
+   "key": [
+    "f1R1GZ8qoTM",
+    86,
+    98
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "asset_id": "yt_f1R1GZ8qoTM_16_30_v1",
+   "key": [
+    "f1R1GZ8qoTM",
+    16,
+    30
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "asset_id": "yt_f1R1GZ8qoTM_38_45_v1",
+   "key": [
+    "f1R1GZ8qoTM",
+    38,
+    45
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-f1R1GZ8qoTM",
+   "asset_id": "yt_f1R1GZ8qoTM_82_88_v1",
+   "key": [
+    "f1R1GZ8qoTM",
+    82,
+    88
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "asset_id": "yt_Z7UmtQerlKI_6_19_v1",
+   "key": [
+    "Z7UmtQerlKI",
+    6,
+    19
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "asset_id": "yt_Z7UmtQerlKI_9_22_v1",
+   "key": [
+    "Z7UmtQerlKI",
+    9,
+    22
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "asset_id": "yt_Z7UmtQerlKI_38_50_v1",
+   "key": [
+    "Z7UmtQerlKI",
+    38,
+    50
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "asset_id": "yt_Z7UmtQerlKI_78_91_v1",
+   "key": [
+    "Z7UmtQerlKI",
+    78,
+    91
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "asset_id": "yt_Z7UmtQerlKI_50_61_v1",
+   "key": [
+    "Z7UmtQerlKI",
+    50,
+    61
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "asset_id": "yt_Z7UmtQerlKI_27_34_v1",
+   "key": [
+    "Z7UmtQerlKI",
+    27,
+    34
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  },
+  {
+   "job": "ballando-Z7UmtQerlKI",
+   "asset_id": "yt_Z7UmtQerlKI_22_27_v1",
+   "key": [
+    "Z7UmtQerlKI",
+    22,
+    27
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": null,
+   "outcome": "missing",
+   "cause": "copyright_receipt assente nei metadati"
+  }
+ ],
+ "copyright_indeterminate": [],
+ "inventory_scope": "batch_subset"
+}

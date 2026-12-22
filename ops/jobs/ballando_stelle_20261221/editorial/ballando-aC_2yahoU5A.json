@@ -1,0 +1,104 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=aC_2yahoU5A",
+ "title": "Barbara D'Urso lascia Ballando con le Stelle",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Monica Guerritore",
+  "Milly Carlucci",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-aC_2yahoU5A",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:32",
+   "end": "00:44",
+   "topic": "Allora, è finita questa edizione di Ballando con le stelle",
+   "vector_description": "finita edizione ballando stelle rimasta pochino male devo dire verità stasera solo monica guerritore Ballando con le stelle Milly Carlucci",
+   "summary": "Allora, è finita questa edizione di Ballando con le stelle. Io sono rimasta un pochino male, devo dire la verità stasera…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:50",
+   "end": "01:04",
+   "topic": "Insieme a me ha portato tanta arte, tante cose diverse",
+   "vector_description": "portato deve valutare solo ultimo ballo parte ballato benissimo stasera tutto accaduto Ballando con le stelle Milly Carlucci",
+   "summary": "deve valutare solo l'ultimo ballo, a parte che ha ballato benissimo stasera però tutto quello che è accaduto l'interpretazione, le ha portato veramente, come è stato detto anche da tanti giudici, no? Insieme a me ha portato tanta arte, tante cose diverse…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:21",
+   "end": "01:35",
+   "topic": "Esperienze uniche",
+   "vector_description": "esperienza unica mai ripetuta esperienze uniche anni ballerina notte infatti anno scorso Ballando con le stelle Milly Carlucci",
+   "summary": "esperienze uniche. 2 anni fa ho fatto un'esperienza unica, che ballerina per una notte, infatti non ho mai ripetuta…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "02:00",
+   "end": "02:14",
+   "topic": "Io stimo moltissimo Milly e so che Milly stima per certo moltissimo anche me",
+   "vector_description": "milly moltissimo scritto dietro quinte corre buon sangue assolutamente vero stimo stima Ballando con le stelle Milly Carlucci",
+   "summary": "quello che hanno scritto che dietro le quinte io e Milly, non corre a buon sangue, non è assolutamente vero. Io stimo moltissimo Milly e so che Milly stima per certo moltissimo anche me…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "02:20",
+   "end": "02:34",
+   "topic": "Io sono felice di aver accettato perché è stata comunque un'esperienza bella, diversa",
+   "vector_description": "bella avermi felice aver accettato comunque esperienza diversa chiude famoso cerchio tre Ballando con le stelle Milly Carlucci",
+   "summary": "avermi lì. Io sono felice di aver accettato perché è stata comunque un'esperienza bella, diversa, bella…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:04",
+   "end": "01:18",
+   "topic": "Detto questo si chiude qua un cerchio, no?",
+   "vector_description": "portato teatro ballando stelle credo insomma raramente così accaduta prima quarto posto Ballando con le stelle Milly Carlucci hook",
+   "summary": "Ha portato il teatro a Ballando con le stelle e credo che, insomma, raramente una cosa così sia accaduta prima, quindi il quarto posto è proprio non c'è piaciuto, a me e a tante altre persone. Detto questo si chiude qua un cerchio, no?…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "00:42",
+   "end": "00:52",
+   "topic": "Non proprio non meritava il quarto posto",
+   "vector_description": "guerritore proprio meritava quarto posto parla percorso deve valutare solo ultimo ballo Ballando con le stelle Milly Carlucci hook",
+   "summary": "Guerritore non... non proprio non meritava il quarto posto…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:17",
+   "end": "00:24",
+   "topic": "Adesso, un'altra volta, sembro",
+   "vector_description": "mio naso chiuso finito effetto cortisone tutti antibiotici cose preso adesso altra Ballando con le stelle Milly Carlucci micro",
+   "summary": "sul mio naso chiuso, perché hanno finito di fare effetto il cortisone e tutti gli antibiotici e le cose che ho preso. Quindi adesso, un'altra volta, sembro",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:34",
+   "end": "01:41",
+   "topic": "È stato entusiasmante bellissimo",
+   "vector_description": "mio mai entusiasmante bellissimo quest anno esperienza unica ruolo Ballando con le stelle Milly Carlucci micro",
+   "summary": "mai fatto. È stato entusiasmante bellissimo. E anche quest'anno ho fatto un'esperienza unica, perché quello non è non è il mio ruolo, né è stato il mio",
+   "speakers": []
+  }
+ ]
+}

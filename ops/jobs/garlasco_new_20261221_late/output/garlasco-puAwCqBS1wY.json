@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=puAwCqBS1wY",
+ "title": "Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo”",
+ "channel": "Tg1",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:16",
+   "topic": "Il PM ha appena chiesto la consegna del fascicolo sul delitto di Garlasco",
+   "vector_description": "sempio grassi fascicolo pomeriggio novembre legali andrea soldani rientrano studio appena chiesto andrea sempio Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi",
+   "summary": "È il pomeriggio del 18 novembre 2026, gli ex legali di Andrea Sempio, Grassi e Soldani rientrano in studio. Il PM ha appena chiesto la consegna del fascicolo sul delitto di Garlasco…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:24",
+   "end": "00:37",
+   "topic": "Pagamento da Sempio nel 2017 di €45.000 in contanti agli avvocati, che poi avrebbero",
+   "vector_description": "pagamento sempio contanti agli avvocati poi avrebbero impiegato parte soldi arrivare rapida chiara poggi Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Alberto Stasi",
+   "summary": "pagamento da Sempio nel 2017 di €45.000 in contanti agli avvocati, che poi avrebbero impiegato parte dei soldi per arrivare ad una rapida archiviazione della posizione di Andrea, indagato quell'anno per la prima volta per l'omicidio di Chiara Poggi."
+  },
+  {
+   "clip_id": 3,
+   "start": "01:02",
+   "end": "01:16",
+   "topic": "Lui ha sempre confermato di aver preso €15.000",
+   "vector_description": "altro legale sempio indagato false informazioni commenta così tramite avvocato intercettazione sui Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi",
+   "summary": "l'altro ex legale di Sempio, indagato per false informazioni al PM, commenta così, tramite il suo avvocato l'intercettazione sui soldi. Lui ha sempre confermato di aver preso €15.000…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:19",
+   "end": "01:28",
+   "topic": "L'avvocato Soldani è indagato per induzione indebita, Grassi per false informazioni al",
+   "vector_description": "induzione indebita procura dell sarebbero altre cifre purtroppo possono giustificate avvocato soldani Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi",
+   "summary": "Procura dell'induzione indebita, perché ci sarebbero altre cifre che purtroppo non possono essere giustificate. L'avvocato Soldani è indagato per induzione indebita, Grassi per false informazioni al PM…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:35",
+   "end": "00:46",
+   "topic": "Della posizione di Andrea, indagato quell'anno per la prima volta per l'omicidio di",
+   "vector_description": "prima posizione andrea indagato quell anno volta omicidio chiara poggi mese soldani chiara poggi Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Alberto Stasi hook",
+   "summary": "della posizione di Andrea, indagato quell'anno per la prima volta per l'omicidio di Chiara Poggi…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:56",
+   "end": "01:04",
+   "topic": "All'ex luogotenente Sapone che si occupava delle indagini",
+   "vector_description": "all luogotenente sapone occupava indagini massimo lovati altro legale sempio indagato false Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi micro",
+   "summary": "all'ex luogotenente Sapone che si occupava delle indagini. Massimo Lovati l'altro ex legale di Sempio, indagato per false informazioni al PM, commenta"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:16",
+   "end": "00:24",
+   "topic": "Mettici mano a quello che non devono vedere, toglilo",
+   "vector_description": "sempio mettici mano devono vedere toglilo intercettazione sarebbe centrale filone inchiesta ipotizza Garlasco Nuove intercettazioni su Garlasco: “Fai sparire le carte dal fascicolo” Chiara Poggi Alberto Stasi micro",
+   "summary": "Sempio. Mettici mano a quello che non devono vedere, toglilo. Questa intercettazione sarebbe centrale nel filone d'inchiesta che ipotizza il pagamento da Sempio nel 2017 di €45.000"
+  }
+ ]
+}

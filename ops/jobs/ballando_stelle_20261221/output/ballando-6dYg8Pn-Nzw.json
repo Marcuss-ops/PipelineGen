@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=6dYg8Pn-Nzw",
+ "title": "RaiNews Ballando con le Stelle, Ravagnani contro D'Urso: Scorretta sui social",
+ "channel": "",
+ "subject": "Ballando con le stelle",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:21",
+   "topic": "Sabato è stato speciale per me perché mi sono sentito coinvolto",
+   "vector_description": "sabato speciale sentito coinvolto riuscito ballare connesso mia interiorità maniera meccanica obiettivo Ballando con le stelle Milly Carlucci",
+   "summary": "Sabato è stato speciale per me perché mi sono sentito coinvolto. Sono riuscito a ballare connesso con la mia interiorità e non in maniera meccanica…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:07",
+   "end": "01:21",
+   "topic": "Vale di più della dedica al fidanzato?",
+   "vector_description": "dedica vale fidanzato trauma all amico storia racconti aggiunge punti capisci Ballando con le stelle Milly Carlucci",
+   "summary": "vale di più della dedica al fidanzato? La dedica al fidanzato vale di più della dedica all'amico?…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:29",
+   "end": "02:43",
+   "topic": "Alla penultima puntata direi che è il momento di tirare fuori tutto il carattere che",
+   "vector_description": "poi fuori mariotto spinge affinché tiri lui fomenta rispondo vedo gode penultima Ballando con le stelle Milly Carlucci",
+   "summary": "Mariotto spinge affinché io poi tiri fuori questa, lui è lì che si fomenta quando io poi rispondo e vedo che gode, no? Alla penultima puntata direi che è il momento di tirare fuori tutto il carattere che c'ho, sì."
+  },
+  {
+   "clip_id": 4,
+   "start": "03:04",
+   "end": "03:18",
+   "topic": "È proprio corretto",
+   "vector_description": "otto momento proprio corretto prendiamo tutto sommato voti belli ballando stelle prendere Ballando con le stelle Milly Carlucci",
+   "summary": "è proprio corretto. Otto, otto…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:05",
+   "end": "04:19",
+   "topic": "Attraverso Ballando con le stelle ho",
+   "vector_description": "possiamo rovinare vediamo vedo rossella francesca simona fine puntata dicono bene adesso Ballando con le stelle Milly Carlucci",
+   "summary": "Io me le vedo Rossella, Francesca e Simona che a fine puntata dicono bene adesso possiamo rovinare tutto. Vediamo come possiamo rovinare la classifica vediamo come possiamo far sì che i voti della giuria non contino un cazzo, eh?…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "04:17",
+   "end": "04:27",
+   "topic": "Della giuria non contino un cazzo, eh?",
+   "vector_description": "giuria contino cazzo attraverso ballando stelle capito posso molto penso primo frenarmi Ballando con le stelle Milly Carlucci hook",
+   "summary": "della giuria non contino un cazzo, eh? Attraverso Ballando con le stelle ho capito che io posso essere molto di più di quello che penso di me…"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:24",
+   "end": "03:34",
+   "topic": "Cosa ti vuoi inventare?",
+   "vector_description": "ancora addominali vuoi inventare devo spogliare vedere magari funziona possiamo puntiamo Ballando con le stelle Milly Carlucci hook",
+   "summary": "Cosa ti vuoi inventare? Non so, allora mi devo spogliare…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "02:24",
+   "end": "02:31",
+   "topic": "Eh, doveva essere",
+   "vector_description": "doveva bisogna sempre sexy mariotto spinge affinché poi tiri fuori lui Ballando con le stelle Milly Carlucci micro",
+   "summary": "Eh, doveva essere. Non è che bisogna essere sempre sexy. Mariotto spinge affinché io poi tiri fuori questa, lui è lì che"
+  },
+  {
+   "micro_id": 2,
+   "start": "02:41",
+   "end": "02:48",
+   "topic": "Tutto il carattere che c'ho, sì",
+   "vector_description": "tutto carattere esempio sabato scorso durante diretta barbara urso pubblicato barbara d'urso Ballando con le stelle Milly Carlucci micro",
+   "summary": "tutto il carattere che c'ho, sì. Ad esempio, sabato scorso eh durante la diretta, Barbara d'Urso ha pubblicato"
+  }
+ ]
+}

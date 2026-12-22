@@ -1,0 +1,124 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=MEMVLG-CeqM",
+ "title": "GARLASCO: ECCO LA BOMBA!",
+ "channel": "Andrea Tosatto",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "GARLASCO: ECCO LA BOMBA!"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-MEMVLG-CeqM",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:14",
+   "end": "00:27",
+   "topic": "Porto a fare un viaggio",
+   "vector_description": "milano porto viaggio partiamo sicilia arriviamo napoli poi passando ridente località lomellinese Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi",
+   "summary": "porto a fare un viaggio. Partiamo dalla Sicilia, arriviamo a Napoli e poi passando per la ridente località lomellinese Garlasco, arriveremo fino a Milano perché Milano è Milano.",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "03:09",
+   "end": "03:21",
+   "topic": "Stava esaminando per la Procura di Palermo alcuni computer, quelli",
+   "vector_description": "febbraio processo appello depistaggio via amelio jenky dire mai raccontato prima stava Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi",
+   "summary": "febbraio del 2024, nel processo d'appello sul depistaggio di via D'Amelio, Jenky dice una cosa che, a suo dire non aveva mai raccontato prima. Stava esaminando per la Procura di Palermo alcuni computer, quelli",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "03:40",
+   "end": "03:54",
+   "topic": "Dottor Pansa, quando sep nominato consulente e stavo esaminando i computer degli",
+   "vector_description": "computer dottor pansa sep nominato consulente stavo esaminando degli sveglia precipita roma Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi",
+   "summary": "dottor Pansa, quando sep nominato consulente e stavo esaminando i computer degli sveglia, si precipita da Roma e viene nel mio ufficio e pretende di esaminare lui i computer e di avere",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "06:58",
+   "end": "07:10",
+   "topic": "Squillo di trombe, rullo di tamburi Tizzoni",
+   "vector_description": "tizzoni squillo trombe rullo tamburi avvocato storico famiglia poggi illegale garlasco studio GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi",
+   "summary": "Squillo di trombe, rullo di tamburi Tizzoni. Tizzoni…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "08:43",
+   "end": "08:55",
+   "topic": "Caltanissetta ci sono magistrati e sto pensando al lavoro della procura guidata",
+   "vector_description": "caltanissetta magistrati sto pensando lavoro procura guidata dall ottimo luca stanno cercando Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi",
+   "summary": "Caltanissetta ci sono magistrati e sto pensando al lavoro della procura guidata dall'ottimo De Luca che stanno cercando di fare luce su cose rimaste nell'oscurità per decenni a Pavia.",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "09:13",
+   "end": "09:27",
+   "topic": "Questo a Caltanissetta e a Pavia lo stanno facendo indipendentemente",
+   "vector_description": "verità rimettere discussione ritenute consolidate giudiziarie quelle tanto care all avvocato tizzoni Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi",
+   "summary": "rimettere in discussione anche le verità ritenute consolidate, le verità giudiziarie, quelle tanto care all'avvocato Tizzoni. Questo a Caltanissetta e a Pavia lo stanno facendo indipendentemente",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:03",
+   "end": "00:14",
+   "topic": "C'è un legame tra Caltanissetta e Garlasco?",
+   "vector_description": "legame caltanissetta garlasco qualcosa unisce grande luca grandissimi napoleone civardi scopriamolo insieme GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi hook",
+   "summary": "C'è un legame tra Caltanissetta e Garlasco? Qualcosa che unisce il grande PM De Luca e i grandissimi Napoleone e Civardi?…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "07:52",
+   "end": "08:01",
+   "topic": "Indovinate di chi è figlio?",
+   "vector_description": "pansa indovinate figlio alessandro andate prendere corriere sera scriveva già Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi hook",
+   "summary": "Pansa. Indovinate di chi è figlio?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "05:57",
+   "end": "06:04",
+   "topic": "Andiamo a Napoli, sempre seguendo il nostro Alessandro Pansa",
+   "vector_description": "alessandro pansa andiamo napoli sempre seguendo nostro gennaio infatti Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi micro",
+   "summary": "andiamo a Napoli, sempre seguendo il nostro Alessandro Pansa. Nel gennaio 2007, infatti, Alessandro Pansa viene",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "06:04",
+   "end": "06:11",
+   "topic": "2007, infatti, Alessandro Pansa viene nominato prefetto a Napoli su proposta",
+   "vector_description": "infatti alessandro pansa nominato prefetto napoli proposta Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi micro",
+   "summary": "2007, infatti, Alessandro Pansa viene nominato prefetto a Napoli su proposta",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "07:10",
+   "end": "07:17",
+   "topic": "Ora arriviamo ai giorni nostri",
+   "vector_description": "contro milano ora arriviamo giorni nostri centinaio querele presentate famiglie poggi giornalisti Garlasco GARLASCO: ECCO LA BOMBA! Chiara Poggi Alberto Stasi micro",
+   "summary": "Milano. E ora arriviamo ai giorni nostri. Un centinaio di querele presentate dalle famiglie Poggi e K contro giornalisti, contro blogger",
+   "speakers": []
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=fAenS4z9HP0",
+ "title": "Garlasco, il video dell'interrogatorio di Marco Poggi - Storie italiane 12/06/2026",
+ "channel": "Rai",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:07",
+   "end": "00:21",
+   "topic": "Intimi di sua sorella",
+   "vector_description": "intimi sorella circostanza emerge intercettazione abbiamo cui speri riferimento video chiara pensa Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi",
+   "summary": "intimi di sua sorella. Questa circostanza emerge da una intercettazione che abbiamo fatto in cui Speri fa riferimento a un video di Chiara…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:58",
+   "end": "01:12",
+   "topic": "Io ho ancora tutti i miei cellulari, se volete ve li do e li controllate",
+   "vector_description": "chiara mai ancora tutti miei cellulari volete controllate avuto mio cellulare video Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi",
+   "summary": "con Chiara. Io ho ancora tutti i miei cellulari, se volete ve li do e li controllate…"
+  },
+  {
+   "clip_id": 3,
+   "start": "02:38",
+   "end": "02:52",
+   "topic": "Questo lo dice No, no, lo dice Sempio",
+   "vector_description": "camera sempio senso siccome frase lascia presupporre certo dichiara esistesse chiavetta Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi",
+   "summary": "Questo lo dice No, no, lo dice Sempio. No, no, sì, sì…"
+  },
+  {
+   "clip_id": 4,
+   "start": "03:14",
+   "end": "03:28",
+   "topic": "So dare una spiegazione",
+   "vector_description": "penna usb dare sempio preso camera spiegazione devo unica plausibile seppur assurda Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi",
+   "summary": "so dare una spiegazione. Se la devo dare, l'unica plausibile, seppur assurda, è che Sempio ha preso in camera mia una penna USB che Sempio ha preso una penna USB che c'era in camera di Chiara e se l'è portata a casa…"
+  },
+  {
+   "clip_id": 5,
+   "start": "04:40",
+   "end": "04:51",
+   "topic": "Il PM legge l'intercettazione 3088 RIT 146 2025",
+   "vector_description": "video miei amici legge intercettazione rit risposta vale prima posso dirvi visto Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi",
+   "summary": "Il PM legge l'intercettazione 3088 RIT 146 2025. Risposta: \"Non so, vale quello che ho detto prima…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:19",
+   "end": "01:29",
+   "topic": "Detto nel verbale, va bene?",
+   "vector_description": "verbale bene domanda ripeto riteniamo andrea speri fosse possesso video intimi sorella Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi hook",
+   "summary": "detto nel verbale, va bene? Domanda: \"Le ripeto che noi riteniamo Andrea Speri fosse in possesso di video intimi di sua sorella Chiara…"
+  },
+  {
+   "hook_id": 2,
+   "start": "01:27",
+   "end": "01:37",
+   "topic": "Lei come è possibile che sia successo?\"",
+   "vector_description": "risposta camera chiara possibile successo preso mia portato casa oppure dare spiegazione Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi hook",
+   "summary": "lei come è possibile che sia successo?\". Risposta: Risposta: \"O ha preso in camera mia o in camera di Chiara e se l'è portato a casa oppure non mi so dare una spiegazione…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:10",
+   "end": "03:16",
+   "topic": "Lo dico Allora, l'ho precisato, guardi",
+   "vector_description": "dare dico precisato guardi spiegazione devo unica plausibile seppur assurda sempio preso Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi micro",
+   "summary": "lo dico Allora, l'ho precisato, guardi. Non mi so dare una spiegazione. Se la devo dare, l'unica plausibile, seppur assurda, è che Sempio ha preso in camera"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:46",
+   "end": "01:53",
+   "topic": "Poi qualcuno se ne sarebbe accorto",
+   "vector_description": "sarebbe accorta ruba qualcosa poi qualcuno accorto chiara invertirei frase senso sembra Garlasco Rai Garlasco, il video dell'interrogatorio d Chiara Poggi Alberto Stasi micro",
+   "summary": "e mi ruba qualcosa. Poi qualcuno se ne sarebbe accorto. Chiara se ne sarebbe accorta\". accorta\". Sì, invertirei la frase, nel senso che sembra che la mia prima risposta sia"
+  }
+ ]
+}

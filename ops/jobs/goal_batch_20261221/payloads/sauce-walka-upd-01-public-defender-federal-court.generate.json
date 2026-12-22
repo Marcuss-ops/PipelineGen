@@ -1,0 +1,850 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "sauce_walka_upd_01_public_defender_federal_court_20261221",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "sauce_walka_upd_01_public_defender_federal_court",
+      "project": "sauce-walka-update-20261221",
+      "title": "Sauce Walka Arrest Update: Public Defender, Dec 18 Deadline & Inside Federal Court",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Original long-form hip-hop news documentary with an energetic cold open, clear chronology, frequent concise resets, competing perspectives, evidence checks, and a restrained close. Use Rap Daily only as a high-level pacing and format reference; write original wording. Do not fabricate quotes, dates, receipts, motives, legal conclusions, or private conversations. Attribute allegations and recollections to the person or source that made them. Keep narration in English.",
+      "source": {
+        "type": "text",
+        "topic": "Sauce Walka Arrest Update: Public Defender, Dec 18 Deadline & Inside Federal Court",
+        "source_text": "Sauce Walka (Albert Mondane) appeared in Houston federal court facing federal human/sex trafficking allegations and was appointed a federal public defender with a December deadline to decide on retained counsel. No cameras were allowed inside the courtroom."
+      },
+      "script_params": {
+        "target_words": 6400,
+        "segment_words": 270,
+        "concurrency": 3,
+        "min_total_words": 5900,
+        "max_total_words": 6800,
+        "min_duration_ms": 1500000,
+        "max_duration_ms": 2400000,
+        "source_text_verbatim": false,
+        "segments": [
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Cold open: back in Houston federal court",
+            "source_text": "In this chapter we examine Cold open: back in Houston federal court. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to But Sauce Walka has reportedly been appointed a federal public defende. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "No cameras inside the courtroom",
+            "source_text": "In this chapter we examine No cameras inside the courtroom. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to Oh, yoi. I know you've never been to the feds , but when you're in the. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Appointment of a federal public defender",
+            "source_text": "In this chapter we examine Appointment of a federal public defender. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to for a charge that I'm, you know, innocent of.\" So I'd rather spend lif. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "The December deadline to hire counsel",
+            "source_text": "In this chapter we examine The December deadline to hire counsel. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to some other . Exactly, 100 percent. But you know, you know what his law. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "What happened at the initial appearance",
+            "source_text": "In this chapter we examine What happened at the initial appearance. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to Houston. This is madness. So he's fighting a federal sex trafficking c. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Judge Ho and courtroom procedures",
+            "source_text": "In this chapter we examine Judge Ho and courtroom procedures. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to don't think Sos will come with any team. Yes. No, probably not. But I . Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Retained defense lawyer vs court-appointed team",
+            "source_text": "In this chapter we examine Retained defense lawyer vs court-appointed team. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to sets a precedent. Why? Why? I think it will be related to his internet. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "How federal discovery timelines work",
+            "source_text": "In this chapter we examine How federal discovery timelines work. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to This whole OnlyFans thing is not illegal . . It's something happening . Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Pre-trial conditions and custody status",
+            "source_text": "In this chapter we examine Pre-trial conditions and custody status. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to charges go, dude, he won't be charged with anything related to OnlyFan. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Earlier arrest by US Marshals",
+            "source_text": "In this chapter we examine Earlier arrest by US Marshals. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to Yes. What, what, what, they weren't going to press charges against Kri. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "How the indictment shook Houston hip-hop",
+            "source_text": "In this chapter we examine How the indictment shook Houston hip-hop. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to shout about it on the internet. What about Sauce Walka? Yes. It's just. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Why federal prosecutors move slowly",
+            "source_text": "In this chapter we examine Why federal prosecutors move slowly. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to , don't you agree? That's exactly right. It's not even a cover-up . So. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Comparing online rumors to the docket",
+            "source_text": "In this chapter we examine Comparing online rumors to the docket. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to , because really, if you look at his numbers, and I'm a big Sauce fan,. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "What defense motions usually target first",
+            "source_text": "In this chapter we examine What defense motions usually target first. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to OnlyFans to support his lifestyle, you know? This is true. Aha. Most o. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Social workers and federal detention rules",
+            "source_text": "In this chapter we examine Social workers and federal detention rules. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to and told the judge he understood the charges and is right to remain si. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "Public reaction across social media",
+            "source_text": "In this chapter we examine Public reaction across social media. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to New at noon, rapper Sauce Waka appeared in a Houston federal courtroom. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Financial stakes of a federal trial",
+            "source_text": "In this chapter we examine Financial stakes of a federal trial. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to The announcement of the federal indictment, set against the confidence the rapper showed o. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Key dates still pending on the calendar",
+            "source_text": "In this chapter we examine Key dates still pending on the calendar. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to Federal prosecutors unseal the complaint against the rapper, who faces life in prison for . Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Presumption of innocence at this stage",
+            "source_text": "In this chapter we examine Presumption of innocence at this stage. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to On Adam22's podcast the ex-partner says he refused to help her with the 2,400 dollar rent . Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "What the court record actually confirms",
+            "source_text": "In this chapter we examine What the court record actually confirms. According to the latest federal filings, courtroom updates, and public interviews around Sauce Walka, investigators have focused on timeline details, financial allegations, and what happened after his appearance in Houston federal court. Commentators pointed specifically to The woman describes being lured by his cousin and beaten by two women while he was present. Each new hearing and court filing adds context without establishing guilt before trial, keeping the defense strategy, representation decisions, and federal prosecutors' claims at the center of the story. Observers in Houston and across hip-hop media continue to weigh the official indictment language against what attorneys and former associates have said on camera, noting that federal cases move slowly through motions, discovery, and strict courtroom rules where cameras are barred inside the building.",
+            "target_words": 300,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Federal timeline and open courtroom questions",
+            "source_text": "Stepping back from the headlines around Sauce Walka Arrest Update: Public Defender, Dec 18 Deadline & Inside Federal Court, the clearest lesson of a federal criminal case is how sharply the pace of the courtroom diverges from the pace of social media. Within hours of every docket entry, short clips, podcasts, and reaction streams compress dense federal filings into instant verdicts. Yet inside the courthouse in Houston, every single allegation must survive formal discovery, evidentiary motions, cross-examination, and the legal presumption of innocence until a jury decides otherwise. Across the record reviewed in this update — from the public defender appointment and December court deadlines to the FBI financial claims and responses from peers like Fredo Bang — the story remains unfolding. Defense counsel has signaled focus on the actual filings rather than online commentary, while prosecutors rely on documentary records, witness testimony, and federal statutes that carry severe potential penalties. As new hearings, counsel filings, and transcripts enter the public docket, we will keep separating verified court records from viral speculation. Until those next filings land, the key question stays open: how will the defense challenge the government's financial narrative once discovery is fully turned over? Drop your perspective below.",
+            "target_words": 400,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "auto_beats": true
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "+0%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "sauce-walka-upd-01-public-defender-federal-court-20261221",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "vignette",
+              "amount": 0.18,
+              "radius": 0.85,
+              "softness": 0.6
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "cap-01",
+            "segment_id": "cap-01",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-02",
+            "segment_id": "cap-02",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-03",
+            "segment_id": "cap-03",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-04",
+            "segment_id": "cap-04",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-05",
+            "segment_id": "cap-05",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-06",
+            "segment_id": "cap-06",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-07",
+            "segment_id": "cap-07",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-08",
+            "segment_id": "cap-08",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-09",
+            "segment_id": "cap-09",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-10",
+            "segment_id": "cap-10",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-11",
+            "segment_id": "cap-11",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-12",
+            "segment_id": "cap-12",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-13",
+            "segment_id": "cap-13",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-14",
+            "segment_id": "cap-14",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-15",
+            "segment_id": "cap-15",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-16",
+            "segment_id": "cap-16",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-17",
+            "segment_id": "cap-17",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-18",
+            "segment_id": "cap-18",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-19",
+            "segment_id": "cap-19",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-20",
+            "segment_id": "cap-20",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "stock_only",
+      "video_metadata": {
+        "language": "en",
+        "title": "Fredo Bang Reacts To Boosie Banning Him From The Family & Coming For The TBG Chain",
+        "description": "A family dispute between Boosie Badazz and Fredo Bang turns into a public fight over loyalty, a Georgia show, and the TBG chain. We lay out what each side has said, where the timeline is clear, and what remains unverified.",
+        "tags": [
+          "Boosie",
+          "Fredo Bang",
+          "Rap News",
+          "Baton Rouge",
+          "Hip Hop"
+        ]
+      }
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-goal-2026-12-21-sauce-walka-update-arrested",
+    "reason": "Fresh Sauce Walka arrest update episode with Dec 18 court/FBI clips, burned subtitles, and VOICEOVER_DUCKED_CLIP"
+  }
+}

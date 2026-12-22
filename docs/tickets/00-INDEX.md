@@ -1,6 +1,19 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-21
+**Aggiornato:** 2026-12-22
+
+## Chiusure del 22/12 — batch Ballando e Sibaldi
+
+[Ballando con le stelle](../../ops/jobs/ballando_stelle_20261221/REPORT.md) —
+15 video, 122 clip, 15/15 job SUCCEEDED, copyright 122/122 e verify
+`issues=0` con `--inventory-scope batch_subset` (cartella padre condivisa).
+
+[Igor Sibaldi — saggezza](../../ops/jobs/sibaldi_saggezza_20261221/REPORT.md) —
+10 video, 137 clip, 10/10 job SUCCEEDED, copyright 137/137 e verify
+`issues=0` con lo stesso scope. Ricevute riscritte come oggetti `copyright.v1`
+via `PatchAssetTx`, folder patched dai job result e gerarchia ricostruita
+(1.897 edge). Completano l'inventario YouTube del 21/12: 93 video, 1.399
+segmenti.
 
 ## Rai / Garlasco — 2026-12-21
 

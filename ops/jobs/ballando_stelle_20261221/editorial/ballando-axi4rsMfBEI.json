@@ -1,0 +1,110 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=axi4rsMfBEI",
+ "title": "Ballando con le Stelle, Noemi e Giovanni dopo la VITTORIA!",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Noemi Bocchi",
+  "Giovanni Pernice",
+  "Guillermo Mariotto",
+  "Nikita Perotti",
+  "Monica Guerritore",
+  "Francesco Totti",
+  "Mariotto",
+  "Milly Carlucci",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-axi4rsMfBEI",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:11",
+   "end": "00:25",
+   "topic": "Vittoria di Noemi Bocchi e Giovanni Pernice",
+   "vector_description": "vittoria pernice stelle noemi bocchi giovanni vedere alzare coppa vivificare inizio amore noemi bocchi giovanni pernice Ballando con le stelle Milly Carlucci",
+   "summary": "vittoria di Noemi Bocchi e Giovanni Pernice. Pernice…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:09",
+   "end": "01:23",
+   "topic": "Una sfida epica, augura Ramazzotti e Nikita Perotti contro Giovanni Pernice e Noemi",
+   "vector_description": "grazie sfida epica augura ramazzotti nikita perotti contro giovanni pernice noemi bocchi noemi bocchi giovanni pernice nikita perotti Ballando con le stelle Milly Carlucci",
+   "summary": "Grazie. Grazie…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "03:22",
+   "end": "03:34",
+   "topic": "Tutti 10 anche di Guillermo Mariotto",
+   "vector_description": "tango stelle noemi ritorna pista segue argentino tanto carolyn smith definito miglior guillermo mariotto mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "Noemi ritorna in pista e segue un tango argentino tanto che Carolyn Smith ha definito il miglior tango in assoluto in che non ha mai visto a Ballando con le stelle. stelle…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "04:08",
+   "end": "04:22",
+   "topic": "Rossella era dalla colpa a tutto questo a Maria De Filippi",
+   "vector_description": "colpa monica guerritore rossella tutto maria filippi palette mariotto seduta qua dietro monica guerritore Ballando con le stelle Milly Carlucci",
+   "summary": "Rossella era dalla colpa a tutto questo a Maria De Filippi. Perché per colpa della palette di Mariotto, Monica Guerritore è seduta qua dietro…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "04:59",
+   "end": "05:13",
+   "topic": "Un'esperienza bella, diversa, bella",
+   "vector_description": "esperienza fidanzato bella poi barbara annuncia via social ballando stelle finisce diversa Ballando con le stelle Milly Carlucci",
+   "summary": "fidanzato. fidanzato…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "03:34",
+   "end": "03:47",
+   "topic": "Tutti 10 anche di Guillermo Mariotto (2)",
+   "vector_description": "tutti stelle guillermo mariotto poi succede altro colpo scena davano favorita finale guillermo mariotto monica guerritore Ballando con le stelle Milly Carlucci hook",
+   "summary": "stelle. Tutti 10 anche di Guillermo Mariotto…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "00:46",
+   "end": "01:00",
+   "topic": "Dopo Ballando, cosa è successo?",
+   "vector_description": "grazie curiosi tutti dopo ballando successo ringraziamo abbiamo cuore scoppia gioia avete Ballando con le stelle Milly Carlucci hook",
+   "summary": "Ma dopo Ballando, cosa è successo? Siete curiosi?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:05",
+   "end": "00:12",
+   "topic": "Perché Che bello vedere Bianca Guaccero nel pubblico che applaude per la vittoria di",
+   "vector_description": "bello vedere bianca guaccero pubblico applaude vittoria noemi bocchi giovanni pernice noemi bocchi giovanni pernice Ballando con le stelle Milly Carlucci micro",
+   "summary": "Perché Che bello vedere Bianca Guaccero nel pubblico che applaude per la vittoria di Noemi Bocchi e Giovanni Pernice.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "03:47",
+   "end": "03:56",
+   "topic": "Alla finale Monica Guerritore",
+   "vector_description": "finale monica guerritore invece prete alberto ravagnani avanti pochissimi punti monica guerritore Ballando con le stelle Milly Carlucci micro",
+   "summary": "alla finale Monica Guerritore. Ma invece l'ex prete Alberto Ravagnani va avanti in finale per pochissimi punti.",
+   "speakers": []
+  }
+ ]
+}

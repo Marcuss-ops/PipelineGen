@@ -1,0 +1,124 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=XaezfutvCwg",
+ "title": "Garlasco, il racconto del primo interrogatorio di Alberto Stasi - Ore 14 Sera del 03/07/2025",
+ "channel": "Rai",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Rai Garlasco, il racconto del primo interrog"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-test-clips-XaezfutvCwg",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:15",
+   "topic": "Maresciallo Francesco Marchetto",
+   "vector_description": "stazione amola maresciallo francesco marchetto comandante garlasco all epoca dell omicidio chiara chiara poggi alberto stasi Rai Garlasco, il racconto del primo interrog",
+   "summary": "Amola. Maresciallo Francesco Marchetto…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "02:24",
+   "end": "02:38",
+   "topic": "Se posso fare una domanda io se Stasi fosse l'assassino di Chiara Poggi no?",
+   "vector_description": "chiara poggi posso domanda stasi fosse assassino avrebbe vista giù col volto chiara poggi Garlasco Rai Garlasco, il racconto del primo interrog Alberto Stasi",
+   "summary": "Ma se posso fare una domanda io se Stasi fosse l'assassino di Chiara Poggi no? L'avrebbe vista giù col volto insanguinato?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:59",
+   "end": "03:13",
+   "topic": "Sei, se posso spiegare, io sono l'unico giornalista che si è messo al posto della",
+   "vector_description": "posso spiegare unico giornalista messo posto povera chiara consenso mamma cui base Garlasco Rai Garlasco, il racconto del primo interrog Chiara Poggi Alberto Stasi",
+   "summary": "Sei, se posso spiegare, io sono l'unico giornalista che si è messo al posto della povera Chiara sul consenso della mamma, per cui c'è c'era in base alle prove della scientifica una chiazza di sangue sul quarto gradino, lei scende al",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "04:46",
+   "end": "05:00",
+   "topic": "In effetti in effetti Stasi non",
+   "vector_description": "effetti sarà capitato qualcuno trovarsi luogo incidente gente panico totalmente sta facendo Garlasco Rai Garlasco, il racconto del primo interrog Chiara Poggi Alberto Stasi",
+   "summary": "perché ce ne sono perché sarà capitato qualcuno di trovarsi su un luogo di un incidente c'è della gente che va nel panico totalmente non sa cosa sta facendo in quel momento e non riconosce quello che vede. E in effetti in effetti Stasi non",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "06:28",
+   "end": "06:42",
+   "topic": "Oggi ci dicono che il DNA che all'epoca non era",
+   "vector_description": "usando all epoca laser scanner lac misurazioni mano usato sistema campionamento tutti Garlasco Rai Garlasco, il racconto del primo interrog Chiara Poggi Alberto Stasi",
+   "summary": "usando il laser scanner eh usando lac non è che sono state misurazioni a mano, hanno usato un sistema di campionamento tutti i dati che all'epoca era avanzatissimo e che non è differentissimo. Oggi ci dicono che il DNA che all'epoca non era",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "07:37",
+   "end": "07:51",
+   "topic": "Tutto legittimo visto che ci viveva una persona",
+   "vector_description": "persona quella tutto legittimo visto viveva chiedo scusa dottoressa luce qualche interessa Garlasco Rai Garlasco, il racconto del primo interrog Chiara Poggi Alberto Stasi",
+   "summary": "tutto legittimo visto che ci viveva una persona. persona…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:13",
+   "end": "00:24",
+   "topic": "Alberto Stasi è arrivato lì alla stazione dei carabinieri?",
+   "vector_description": "stasi alberto arrivato stazione carabinieri concluso verbale portai mio ufficio feci domanda alberto stasi Garlasco Rai Garlasco, il racconto del primo interrog Chiara Poggi hook",
+   "summary": "Alberto Stasi è arrivato lì alla stazione dei carabinieri? Quando hanno concluso il verbale portai Stasi mio ufficio e gli feci una domanda…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "02:13",
+   "end": "02:24",
+   "topic": "Quante è stata archiviate",
+   "vector_description": "quante archiviate qualcuno condannata calunnia tutto qua posso domanda stasi fosse assassino chiara poggi Garlasco Rai Garlasco, il racconto del primo interrog Alberto Stasi hook",
+   "summary": "quante è stata archiviate. Qualcuno no una è stata condannata per calunnia…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:18",
+   "end": "01:26",
+   "topic": "Effettivamente o avesse dichiarato che il volto era bianco poi nella verbalizzazione",
+   "vector_description": "effettivamente avesse dichiarato volto bianco poi verbalizzazione successiva stasi avrebbe sbagliato nuovamente Garlasco Rai Garlasco, il racconto del primo interrog Chiara Poggi Alberto Stasi micro",
+   "summary": "effettivamente o avesse dichiarato che il volto era bianco poi nella verbalizzazione successiva Stasi non avrebbe sbagliato nuovamente a",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:59",
+   "end": "02:06",
+   "topic": "Stato condannato per fare leggimento alla prostituzione, per intercettazione abusiva",
+   "vector_description": "bicicletta condannato leggimento prostituzione intercettazione abusiva falsa testimonianza Garlasco Rai Garlasco, il racconto del primo interrog Chiara Poggi Alberto Stasi micro",
+   "summary": "stato condannato per fare leggimento alla prostituzione, per intercettazione abusiva, per la falsa testimonianza sulla bicicletta. la bicicletta",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "07:49",
+   "end": "07:55",
+   "topic": "No, quella di Tromello è quella di",
+   "vector_description": "quella tromello poggi tromel tromelle super testimone abitata comunque all epoca Garlasco Rai Garlasco, il racconto del primo interrog Chiara Poggi Alberto Stasi micro",
+   "summary": "della Poggi quella di Tromel di K, quella di Tromelle dove il super testimone Sì, quella di Tromello era abitata comunque all'epoca. No, quella di Tromello è quella di",
+   "speakers": []
+  }
+ ]
+}

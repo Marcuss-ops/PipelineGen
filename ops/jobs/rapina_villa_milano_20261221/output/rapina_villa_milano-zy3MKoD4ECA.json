@@ -1,0 +1,92 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=zy3MKoD4ECA",
+ "title": "Rapina in villa: l'assenza di sorpresa",
+ "channel": "Il Commissario Spina",
+ "subject": "Maria Sole Barbieri e Andrea Ruscica",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "L'analista: il video sulla rapina è quasi a 800.000 visualizzazioni",
+   "vector_description": "Il Commissario Spina analisi palle in TV rapina villa Milano video settecentottantamila visualizzazioni YouTube comunicazione non verbale Maria Sole Barbieri San Siro popolarità analisi tecnica f g g q q w h k",
+   "summary": "L'analista apre raccontando il successo del video sulla rapina: quasi 800.000 visualizzazioni su YouTube dopo 72 ore."
+  },
+  {
+   "clip_id": 2,
+   "start": "00:26",
+   "end": "00:45",
+   "topic": "La dinamica normale: la mano del malvivente che entra dalla porta finestra",
+   "vector_description": "Il Commissario Spina dinamica normale palestra casa allenamento accorgersi qualcuno introduzione stanza porta finestra aperta fotogramma mano malvivente volto signora Barbieri rapina villa Milano San Siro inizio azione w h k rapina villa",
+   "summary": "La dinamica normale di una rapina: la persona in palestra si accorge che qualcuno si introduce dalla porta finestra, e da lì inizia l'azione."
+  },
+  {
+   "clip_id": 3,
+   "start": "00:52",
+   "end": "01:06",
+   "topic": "L'emozione che dovrebbe comparire è la sorpresa",
+   "vector_description": "Il Commissario Spina emozione sorpresa evento inatteso psicologia volto reazione graduale gioia tristezza paura rapina villa Milano San Siro Maria Sole Barbieri analisi scientifica q q w h k rapina villa Milano San",
+   "summary": "Quando siamo colti da qualcosa di inatteso, l'emozione iniziale è la sorpresa, che poi si trasforma in gioia, tristezza o paura."
+  },
+  {
+   "clip_id": 4,
+   "start": "01:14",
+   "end": "01:34",
+   "topic": "Come si manifesta la sorpresa sul volto: sopracciglia, occhi, mandibola",
+   "vector_description": "Il Commissario Spina sorpresa manifestazione volto sopracciglia alzate occhi spalancati graduale bocca aperta sganciamento mandibola inferiore movimento motorio braccia intensità altissima rapina villa Milano San Siro Maria Sole Barbieri q q w k",
+   "summary": "La sorpresa sul volto ha caratteristiche precise: sopracciglia alzate, occhi spalancati, bocca aperta con mandibola sganciata e braccia che si allargano."
+  },
+  {
+   "clip_id": 5,
+   "start": "01:39",
+   "end": "01:52",
+   "topic": "Guarda il fotogramma: tutto quello che dovrebbe esserci sul suo volto non c'è",
+   "vector_description": "Il Commissario Spina fotogramma mano apre finestra volto signora Barbieri sorpresa assente movimento corpo reazione assente rapina villa Milano San Siro Maria Sole Barbieri indizi assenza u u q q w h k",
+   "summary": "Al fotogramma in cui la mano apre la finestra, sul volto di Maria Sole Barbieri manca tutto ciò che dovrebbe esserci in una sorpresa."
+  },
+  {
+   "clip_id": 6,
+   "start": "02:00",
+   "end": "02:13",
+   "topic": "Se non c'è sorpresa, l'evento era atteso? Subito dopo compare la paura",
+   "vector_description": "Il Commissario Spina assenza sorpresa evento atteso emozione successiva paura volto rapina villa Milano San Siro Maria Sole Barbieri domanda retorica analisi comportamentale f g g q q w h k rapina villa",
+   "summary": "Domanda cruciale dell'analista: se non c'è sorpresa, l'evento era atteso? E subito dopo sul volto compare la paura."
+  },
+  {
+   "clip_id": 7,
+   "start": "02:13",
+   "end": "02:31",
+   "topic": "La paura non è genuina: apre la bocca solo perché strilla",
+   "vector_description": "Il Commissario Spina paura non genuina espressione volto apertura bocca strillare mancanza simmetria profilo fotogramma sorpresa rapina villa Milano San Siro Maria Sole Barbieri segnalazione falsità d q q w h k rapina",
+   "summary": "La paura sul volto non è genuina: apre la bocca solo perché strilla, manca tutto il resto dell'espressione tipica."
+  },
+  {
+   "clip_id": 8,
+   "start": "02:43",
+   "end": "02:54",
+   "topic": "Se non compare la sorpresa, l'evento era atteso? E se era atteso, perché?",
+   "vector_description": "Il Commissario Spina domanda finale assenza sorpresa evento atteso perché motivo rapina villa Milano San Siro Maria Sole Barbieri conclusione analisi comunicazione non verbale mistero g g q q w k rapina villa",
+   "summary": "Chiusura dell'analisi: se non compare la sorpresa sul volto, l'evento era atteso? E se era atteso, perché?"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "02:00",
+   "end": "02:13",
+   "topic": "Se non c'è sorpresa, quello che è accaduto era atteso?",
+   "vector_description": "Il Commissario Spina assenza sorpresa evento atteso domanda retorica paura successiva volto rapina villa Milano San Siro Maria Sole Barbieri hook enigma analisi f q q w rapina villa Milano San Siro Maria",
+   "summary": "Hook-enigma: se non c'è sorpresa, quello che è accaduto era atteso? E subito dopo compare la paura."
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "03:54",
+   "end": "03:58",
+   "topic": "Il più pulito ha la rogna e qui non si fa il tifo",
+   "vector_description": "Il Commissario Spina frase criptica più pulito ha la rogna tifo competenza opinione libera commenti chiusi rapina villa Milano San Siro microclip citazione d q q w k rapina villa Milano San Siro",
+   "summary": "Frase criptica di chiusura: il più pulito ha la rogna e qui non si fa il tifo, soprattutto sulle cose tecniche."
+  }
+ ]
+}

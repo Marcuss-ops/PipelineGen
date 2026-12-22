@@ -1,0 +1,124 @@
+{
+ "status": "OK",
+ "elapsed_s": 225.5,
+ "exit_code": 0,
+ "done": [
+  {
+   "name": "garlasco-XaezfutvCwg",
+   "job_id": "job_1797844520468368768_3689a549",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-AaEC8JIq1S8",
+   "job_id": "job_1797844516448511034_b03037b2",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "garlasco-CG3rhYB4eU8",
+   "job_id": "job_1797844518456954594_39728eed",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "garlasco-AaEC8JIq1S8": {
+   "name": "garlasco-AaEC8JIq1S8",
+   "job_id": "job_1797844516448511034_b03037b2",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 7,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-CG3rhYB4eU8": {
+   "name": "garlasco-CG3rhYB4eU8",
+   "job_id": "job_1797844518456954594_39728eed",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "garlasco-XaezfutvCwg": {
+   "name": "garlasco-XaezfutvCwg",
+   "job_id": "job_1797844520468368768_3689a549",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 11,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

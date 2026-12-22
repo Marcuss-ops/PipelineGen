@@ -1,0 +1,31 @@
+{
+ "reason": "longform podcast sibaldi 40-110min: policy saggezza batch 2026-12-21",
+ "date": "2026-12-21",
+ "video_id": "NeYZq59V8sI",
+ "batch": "sibaldi-NeYZq59V8sI",
+ "report": {
+  "video_id": "NeYZq59V8sI",
+  "duration_s": 6489.0,
+  "clips": 10,
+  "hooks": 2,
+  "micros": 2,
+  "min_clips": 30,
+  "min_hooks": 5,
+  "min_micro": 5,
+  "bucket_min": 20,
+  "buckets_covered": 5,
+  "min_buckets": 5,
+  "max_gap_min": 18.6,
+  "missing_buckets": [
+   "100:00-120:00"
+  ],
+  "duplicate_topics": [],
+  "failures": [
+   "clips 10 < 30",
+   "hooks 2 < 5",
+   "micro 2 < 5"
+  ],
+  "soft_failures": [],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

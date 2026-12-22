@@ -1,0 +1,107 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=PfGIcRDodVc",
+ "title": "CLAMOROSO A BALLANDO CON LE STELLE: MANUELA MORENO SMASCHERA TUTTO",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Guillermo Mariotto",
+  "Manuela Moreno",
+  "Mariotto",
+  "Milly Carlucci",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-PfGIcRDodVc",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:21",
+   "end": "00:35",
+   "topic": "Ballato in gara in coppia con un maestro professionista",
+   "vector_description": "gioco ballato gara coppia maestro professionista prima eliminazione arrivata novembre dicembre presentatrice Ballando con le stelle Milly Carlucci",
+   "summary": "ballato in gara in coppia con un maestro professionista. Una prima eliminazione è arrivata il 28 novembre, ma il 5 dicembre la presentatrice è rientrata in gioco…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:55",
+   "end": "01:09",
+   "topic": "È andata in onda sabato 12 dicembre 2026",
+   "vector_description": "semifinale andata onda sabato dicembre concorrente affrontato due spareggi consecutivi primo vista Ballando con le stelle Milly Carlucci",
+   "summary": "semifinale. È andata in onda sabato 12 dicembre 2026…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:27",
+   "end": "01:41",
+   "topic": "Uscita di scena che arriva la notizia",
+   "vector_description": "uscita scena arriva notizia concorrente rilascia intervista quotidiano foglio decide parlare senza manuela moreno Ballando con le stelle Milly Carlucci",
+   "summary": "uscita di scena che arriva la notizia. La concorrente rilascia un'intervista al quotidiano Il Foglio e decide di parlare senza troppi giri di parole…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:49",
+   "end": "02:02",
+   "topic": "Il riferimento potrebbe essere al suo sfidante, Alberto Ravagnani e alla sua insegnante",
+   "vector_description": "quinte riferimento potrebbe sfidante alberto ravagnani insegnante due fotografati mentre scambiavano baci manuela moreno Ballando con le stelle Milly Carlucci",
+   "summary": "quinte. Il riferimento potrebbe essere al suo sfidante, Alberto Ravagnani e alla sua insegnante…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "02:29",
+   "end": "02:43",
+   "topic": "La conduttrice afferma, non so se il notaio ne ha tenuto conto e li ha rimessi",
+   "vector_description": "votarmi conduttrice afferma notaio tenuto conto rimessi tutto verificare magie social vai guillermo mariotto manuela moreno mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "votarmi. La conduttrice afferma, non so se il notaio ne ha tenuto conto e li ha rimessi…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "02:47",
+   "end": "02:57",
+   "topic": "Vede cosa votano gli altri e spariglia",
+   "vector_description": "tavola vede votano altri spariglia farei sedere volta posto diverso separatamente sui barbara d'urso manuela moreno Ballando con le stelle Milly Carlucci hook",
+   "summary": "tavola. Vede cosa votano gli altri e spariglia…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "01:40",
+   "end": "01:49",
+   "topic": "Ballando con le stelle [sbuffare] insieme a Carlo Aloia e ora rompe il silenzio",
+   "vector_description": "silenzio ballando stelle sbuffare insieme carlo aloia ora rompe intervistata michele masneri Ballando con le stelle Milly Carlucci hook",
+   "summary": "Ballando con le stelle [sbuffare] insieme a Carlo Aloia e ora rompe il silenzio. silenzio…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:47",
+   "end": "00:54",
+   "topic": "Vittoria in una sfida diretta con l'84% delle preferenze",
+   "vector_description": "vittoria sfida diretta preferenze corsa fermata definitivamente seconda semifinale Ballando con le stelle Milly Carlucci micro",
+   "summary": "vittoria in una sfida diretta con l'84% delle preferenze. La corsa si è fermata definitivamente nella seconda semifinale.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "02:09",
+   "end": "02:17",
+   "topic": "Ravagnani aggiunge, un tipo strano, non l'ho capito",
+   "vector_description": "ravagnani aggiunge tipo strano capito dichiarazioni forti riguardano votazioni social giornalista racconta Ballando con le stelle Milly Carlucci micro",
+   "summary": "Ravagnani aggiunge, un tipo strano, non l'ho capito. Ma le dichiarazioni più forti riguardano le votazioni social. La giornalista racconta un episodio avvenuto durante la semifinale. Dichiara, qualche",
+   "speakers": []
+  }
+ ]
+}

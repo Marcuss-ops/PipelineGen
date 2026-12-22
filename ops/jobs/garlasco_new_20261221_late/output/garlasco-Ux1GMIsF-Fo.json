@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=Ux1GMIsF-Fo",
+ "title": "Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano",
+ "channel": "Tg1",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:16",
+   "end": "00:30",
+   "topic": "Ricordiamo che l'ex comandante dei RIS è indagato per false",
+   "vector_description": "ris effettuati dai vennero mai comunicati difesa alberto stasi magistrati oggi pomeriggio alberto stasi luciano garofano Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi",
+   "summary": "effettuati dai RIS che però non vennero mai comunicati né alla difesa di Alberto Stasi, né ai magistrati. Oggi pomeriggio invece sarà la volta di Luciano Garofano che verrà in questo caso interrogato qui in procura a Pavia…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:47",
+   "end": "01:00",
+   "topic": "Falso in perizia a Milano è indagato il genetista forense Francesco De Stefano",
+   "vector_description": "stasi servizio falso perizia milano indagato genetista forense francesco stefano centro dell francesco de stefano Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi",
+   "summary": "servizio. Falso in perizia a Milano è indagato il genetista forense Francesco De Stefano…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:27",
+   "end": "01:41",
+   "topic": "Dopo la notizia della sua",
+   "vector_description": "già nessuna attività stefano condizionato condanna stasi tutte operazioni vennero svolte contraddittorio luciano garofano Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi",
+   "summary": "già nel 2014. Nessuna attività di De Stefano ha condizionato la condanna di Stasi e tutte le operazioni vennero svolte in contraddittorio tra le parti ha fatto sapere il legale del genetista…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:45",
+   "end": "01:56",
+   "topic": "Per false informazioni ai PM, era stato proprio lui a chiedere di parlare con i",
+   "vector_description": "false informazioni proprio lui chiedere parlare magistrati focus sugli esami comunicati dai alberto marino Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi",
+   "summary": "per false informazioni ai PM, era stato proprio lui a chiedere di parlare con i magistrati. Il focus è sugli esami del 2007 non comunicati dai RIS alla difesa di Stasi e alla procura…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:39",
+   "end": "00:49",
+   "topic": "Falso in perizia a Milano è indagato il genetista forense Francesco De Stefano (2)",
+   "vector_description": "inchiesta milano aperto parallelamente caso garlasco qui parte nostro servizio falso perizia francesco de stefano Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi hook",
+   "summary": "inchiesta che è stato aperto parallelamente a Milano sul caso Garlasco e da qui parte il nostro servizio. Falso in perizia a Milano è indagato il genetista forense Francesco De Stefano…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:58",
+   "end": "01:05",
+   "topic": "Sulle unghie di Chiara",
+   "vector_description": "unghie chiara processo appello bis portò condanna stasi definito tracce comparabili poteva Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "sulle unghie di Chiara. Nel processo di appello bis che portò alla condanna di Stasi, aveva definito le tracce non comparabili, ma aveva anche detto che non si poteva escludere il profilo"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:19",
+   "end": "01:29",
+   "topic": "Con la linea paterna di Andrea Sempio",
+   "vector_description": "linea paterna andrea sempio sospetto magistrati potesse giungere queste conclusioni già nessuna andrea sempio Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "con la linea paterna di Andrea Sempio. Il sospetto dei magistrati è che si potesse giungere a queste conclusioni già nel 2014…"
+  }
+ ]
+}

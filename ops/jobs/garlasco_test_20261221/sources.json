@@ -1,0 +1,38 @@
+{
+ "garlasco": {
+  "celebrity": "Garlasco",
+  "channel": "YouTube / TV",
+  "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+  "path": "Clips/Saggezza/Garlasco",
+  "requested_for": [
+   "Garlasco / Rai Garlasco, il racconto del primo interrog",
+   "Garlasco / Tg1 Garlasco, ecco il video della testimonia",
+   "Garlasco / Il Mattino Caso Garlasco, l'interrogatorio di Marco"
+  ],
+  "urls": [
+   "https://www.youtube.com/watch?v=XaezfutvCwg",
+   "https://www.youtube.com/watch?v=AaEC8JIq1S8",
+   "https://www.youtube.com/watch?v=CG3rhYB4eU8"
+  ],
+  "titles": [
+   "Garlasco, il racconto del primo interrogatorio di Alberto Stasi - Ore 14 Sera del 03/07/2025",
+   "Garlasco, ecco il video della testimonianza dell'ex capitano del Ris che tira in ballo Garofano",
+   "Caso Garlasco, l'interrogatorio di Marco Poggi: ecco cosa ha detto su Chiara e Andrea Sempio"
+  ],
+  "channels": [
+   "Rai",
+   "Tg1",
+   "Il Mattino"
+  ],
+  "durations": [
+   490,
+   112,
+   642
+  ],
+  "upload_dates": [
+   "20261221",
+   "20261221",
+   "20261221"
+  ]
+ }
+}

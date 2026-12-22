@@ -1,0 +1,90 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=51BLtLnkFbQ",
+ "title": "Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\"",
+ "channel": "Tg1",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\""
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Andrea Sempio",
+  "Federico Soldani",
+  "Simone Grassi",
+  "Chiara Poggi",
+  "Alberto Stasi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-51BLtLnkFbQ",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Lo spaccato in una toilette di San Babila buttato nel water",
+   "vector_description": "prima perquisito novembre scorso vigevano legale andrea sempio federico soldani scelto cuore andrea sempio federico soldani Garlasco Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\" Chiara Poggi Alberto Stasi",
+   "summary": "Prima di essere perquisito, il 30 novembre scorso, a Vigevano, l'ex legale di Andrea Sempio, Federico Soldani aveva scelto il cuore di Milano per sbarazzarsi del suo telefonino. Lo spaccato in una toilette di San Babila buttato nel water…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:25",
+   "end": "00:39",
+   "topic": "L'ultimo disarmante passaggio delle inchieste su Garlasco",
+   "vector_description": "ultimo disarmante passaggio inchieste garlasco altra intercettazione emersa ieri soldani altro legale andrea sempio simone grassi Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\" Chiara Poggi Alberto Stasi",
+   "summary": "L'ultimo disarmante passaggio delle inchieste su Garlasco. In un'altra intercettazione emersa ieri, Soldani e un altro ex legale di Andrea Sempio Simone Grassi, si sfogano dopo le perquisizioni di novembre…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:44",
+   "end": "00:58",
+   "topic": "Trio di avvocati Soldani, Grassi e Lovati, davanti ai PM, ha sostenuto di aver",
+   "vector_description": "sempio trio avvocati soldani grassi lovati davanti sostenuto aver percepito ipotesi procura Garlasco Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\" Chiara Poggi Alberto Stasi",
+   "summary": "trio di avvocati Soldani, Grassi e Lovati, davanti ai PM, ha sostenuto di aver percepito da Sempio. L'ipotesi della Procura di Pavia è che una parte dei soldi possa essere servita in realtà a favorire l'archiviazione per Sempio",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "00:51",
+   "end": "01:04",
+   "topic": "Aver percepito da Sempio",
+   "vector_description": "sempio aver percepito ipotesi procura pavia parte soldi possa servita realtà favorire Garlasco Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\" Chiara Poggi Alberto Stasi",
+   "summary": "aver percepito da Sempio. L'ipotesi della Procura di Pavia è che una parte dei soldi possa essere servita in realtà a favorire l'archiviazione per Sempio nell'inchiesta del 2017…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:16",
+   "end": "00:27",
+   "topic": "L'ho gettato in un cestino",
+   "vector_description": "gettato cestino così intercettato studio soldani racconta segretaria andato denuncia aggiunge ultimo Garlasco Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\" Chiara Poggi Alberto Stasi hook",
+   "summary": "l'ho gettato in un cestino. Così intercettato in studio, Soldani racconta a una segretaria…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:39",
+   "end": "00:46",
+   "topic": "Infilati per €5.000 molto meno dei €15.000 a testa che il trio di avvocati Soldani",
+   "vector_description": "infilati molto meno testa trio avvocati soldani grassi Garlasco Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\" Chiara Poggi Alberto Stasi micro",
+   "summary": "infilati per €5.000 molto meno dei €15.000 a testa che il trio di avvocati Soldani, Grassi e",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:04",
+   "end": "01:08",
+   "topic": "TGI uno, né lui, né il suo legale hanno rilasciato dichiarazioni",
+   "vector_description": "tgi lui legale rilasciato dichiarazioni devo scusare Garlasco Garlasco, intercettato ex avvocato di Sempio: \"Ho rotto e buttato il cellulare\" Chiara Poggi Alberto Stasi micro",
+   "summary": "TGI uno, né lui, né il suo legale hanno rilasciato dichiarazioni. Devo scusare",
+   "speakers": []
+  }
+ ]
+}

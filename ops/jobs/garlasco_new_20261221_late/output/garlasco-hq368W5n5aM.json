@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=hq368W5n5aM",
+ "title": "ZURLO: «GARLASCO, VICENDE INCREDIBILI, TELEFONINO BUTTATO NEL WATER E FOGLI STRAPPATI»",
+ "channel": "AGENZIA ITALIA NEWS",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:16",
+   "topic": "Segue l'indagine su Garlasco, diversi filoni e l'ultimo che abbiamo visto è quello",
+   "vector_description": "avvocato segue indagine garlasco diversi filoni ultimo abbiamo visto degli avvocati vicende ZURLO: «GARLASCO, VICENDE INCREDIBILI, TELEFONINO BUTTATO NEL WATER E FOGLI STRAPPATI» Chiara Poggi Alberto Stasi",
+   "summary": "Segue l'indagine su Garlasco, diversi filoni e l'ultimo che abbiamo visto è quello degli avvocati con le vicende incredibili che riguardano l'avvocato Soldani, l'avvocato Grassi, i dialoghi fra di loro, i fogli strappati e poi naturalmente il telefonino buttato"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:24",
+   "end": "00:38",
+   "topic": "Dire e dire il falso e dire che si era smarrito questo telefonino",
+   "vector_description": "dire filone poi sta sviluppando falso smarrito telefonino corruzione induzione indebita ris Garlasco ZURLO: «GARLASCO, VICENDE INCREDIBILI, TELEFONINO BUTTATO NEL WATER E FOGLI STRAPPATI» Chiara Poggi Alberto Stasi",
+   "summary": "dire e dire il falso e dire che si era smarrito questo telefonino. è il filone della corruzione che poi l'induzione indebita si sta sviluppando ma si sta sviluppando anche il filone del RIS e poi naturalmente abbiamo gli"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:40",
+   "end": "00:54",
+   "topic": "Insomma, la vicina di Garlasco",
+   "vector_description": "verso appuntamenti cadenzati indagine riguarda sempio ormai udienza preliminare febbraio diciamo procedimento Garlasco ZURLO: «GARLASCO, VICENDE INCREDIBILI, TELEFONINO BUTTATO NEL WATER E FOGLI STRAPPATI» Chiara Poggi Alberto Stasi",
+   "summary": "appuntamenti cadenzati per l'indagine che riguarda Sempio, che però ormai va verso l'udienza preliminare di febbraio e diciamo il procedimento che va verso la revisione a Brescia. Insomma, la vicina di Garlasco"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:57",
+   "end": "01:02",
+   "topic": "Laterali, collaterali che illuminano retroscena, che ci inquietano e ci preoccupano",
+   "vector_description": "laterali collaterali illuminano retroscena inquietano preoccupano naturalmente parleremo domani sera verità nascoste Garlasco ZURLO: «GARLASCO, VICENDE INCREDIBILI, TELEFONINO BUTTATO NEL WATER E FOGLI STRAPPATI» Chiara Poggi Alberto Stasi",
+   "summary": "laterali, collaterali che illuminano retroscena, che ci inquietano e ci preoccupano. E di questo naturalmente parleremo domani sera Le verità nascoste"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:16",
+   "end": "00:24",
+   "topic": "Poi naturalmente il telefonino buttato in un bagno, in un vater di San Babila a Milano",
+   "vector_description": "dire poi naturalmente telefonino buttato bagno vater san babila milano prima andare Garlasco ZURLO: «GARLASCO, VICENDE INCREDIBILI, TELEFONINO BUTTATO NEL WATER E FOGLI STRAPPATI» Chiara Poggi Alberto Stasi hook",
+   "summary": "e poi naturalmente il telefonino buttato in un bagno, in un vater di San Babila a Milano prima di andare dai carabinieri e dire e dire il falso e dire che si era"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:52",
+   "end": "00:57",
+   "topic": "Insomma, la vicina di Garlasco continua, ma si arricchisce di episodi laterali",
+   "vector_description": "brescia insomma vicina garlasco continua arricchisce episodi laterali collaterali illuminano ZURLO: «GARLASCO, VICENDE INCREDIBILI, TELEFONINO BUTTATO NEL WATER E FOGLI STRAPPATI» Chiara Poggi Alberto Stasi micro",
+   "summary": "Brescia. Insomma, la vicina di Garlasco continua, ma si arricchisce di episodi laterali, collaterali che illuminano"
+  }
+ ]
+}

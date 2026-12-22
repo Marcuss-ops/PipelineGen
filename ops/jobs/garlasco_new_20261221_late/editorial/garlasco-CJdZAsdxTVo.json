@@ -1,0 +1,88 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=CJdZAsdxTVo",
+ "title": "Garlasco, Zanella spiega il caso De Stefano | Orso Bruno",
+ "channel": "Galt Media",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Garlasco, Zanella spiega il caso De Stefano | Orso Bruno"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-CJdZAsdxTVo",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:15",
+   "end": "00:28",
+   "topic": "Riserva cose sinceramente incredibili",
+   "vector_description": "riserva cose sinceramente incredibili vari andato garofano sentiti altri consulenti difesa stasi Garlasco Garlasco, Zanella spiega il caso De Stefano | Orso Bruno Chiara Poggi Alberto Stasi",
+   "summary": "riserva cose sinceramente incredibili. Tra i vari s'è andato Garofano…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:05",
+   "end": "01:18",
+   "topic": "Proviamo a fare un riepilogo?",
+   "vector_description": "estefano proprio grazie tuo lavoro vennero fuori cose molto interessanti oggi ritornano chiara poggi Garlasco Garlasco, Zanella spiega il caso De Stefano | Orso Bruno Alberto Stasi",
+   "summary": "D'Estefano? Proprio nel 2022 grazie al tuo lavoro vennero fuori delle cose molto interessanti che oggi ritornano…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:32",
+   "end": "01:45",
+   "topic": "Complicato, quindi cercherò di farla breve",
+   "vector_description": "breve incaricato complicato cercherò farla estefano perito durante processo appello bis carico alberto stasi Garlasco Garlasco, Zanella spiega il caso De Stefano | Orso Bruno Chiara Poggi",
+   "summary": "complicato, quindi cercherò di farla breve. breve…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:56",
+   "end": "02:09",
+   "topic": "Perché nel processo di",
+   "vector_description": "opportunità analizzare margini ungueali vittima chiara poggi distanza anni probabilmente nuove tecniche chiara poggi Garlasco Garlasco, Zanella spiega il caso De Stefano | Orso Bruno Alberto Stasi",
+   "summary": "l'opportunità di analizzare i margini ungueali della vittima di Chiara Poggi a distanza di 7 anni 2007 perché probabilmente con le nuove tecniche scientifiche sarebbe stato possibile capire se lì se lì c'era del DNA maschile. Questo perché?…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:16",
+   "end": "01:25",
+   "topic": "No, del DNA sotto le unghie di Chiara Poggi",
+   "vector_description": "spiegare dna sotto unghie chiara poggi proviamo riepilogo francesco ehm storia estefano chiara poggi Garlasco Garlasco, Zanella spiega il caso De Stefano | Orso Bruno Alberto Stasi hook",
+   "summary": "no, del DNA sotto le unghie di Chiara Poggi. Proviamo a fare un riepilogo?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:26",
+   "end": "00:36",
+   "topic": "Tra i vari è stato sentito anche il perito D'Estefano, che ha una vicenda",
+   "vector_description": "consulenti difesa stasi molto dire appunto questioni corse comunicate vari sentito perito Garlasco Garlasco, Zanella spiega il caso De Stefano | Orso Bruno Chiara Poggi Alberto Stasi micro",
+   "summary": "eh... consulenti della difesa Stasi, che hanno molto da dire, appunto, sulle questioni delle corse non comunicate. E tra i vari è stato sentito anche il perito D'Estefano, che ha una vicenda",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:04",
+   "end": "00:11",
+   "topic": "Settimana della moda, le sfilate sono in procura a Pavia per il caso Garlasco che",
+   "vector_description": "settimana moda sfilate procura pavia caso garlasco riserva cose sinceramente incredibili Garlasco, Zanella spiega il caso De Stefano | Orso Bruno Chiara Poggi Alberto Stasi micro",
+   "summary": "settimana della moda, le sfilate sono in procura a Pavia per il caso Garlasco che riserva cose sinceramente incredibili.",
+   "speakers": []
+  }
+ ]
+}

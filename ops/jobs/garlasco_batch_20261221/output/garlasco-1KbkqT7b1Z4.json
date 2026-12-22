@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=1KbkqT7b1Z4",
+ "title": "Garlasco, dubbi sull'interrogatorio di Sempio - 1mattina News 11/05/2026",
+ "channel": "Rai",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:08",
+   "end": "00:22",
+   "topic": "Ammette di aver sbagliato l'ex comandante dei Carabinieri di Vigevano",
+   "vector_description": "sempio avrei ammesso potesse tornare quel giorno dell interrogatorio stesse cose avrebbe andrea sempio Garlasco Rai Garlasco, dubbi sull'interrogatorio di S Chiara Poggi Alberto Stasi",
+   "summary": "Se lei potesse tornare al a quel giorno dell'interrogatorio a Sempio Avrei fatto le stesse cose. Non avrebbe cambiato L'unica cosa che avrei fatto l'orario di sospensione perché quello va ammesso…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:32",
+   "end": "00:46",
+   "topic": "Lei si ricorda se durante quell'interrogatorio come sembra da alcuni atti Sempio si",
+   "vector_description": "verbale traccia unica contestazione mossa dai magistrati pavia ipotizzano reato false informazioni Garlasco Rai Garlasco, dubbi sull'interrogatorio di S Chiara Poggi Alberto Stasi",
+   "summary": "nel verbale non c'è traccia e non è l'unica contestazione mossa dai magistrati di Pavia che ipotizzano il reato di false informazioni al PM. Lei si ricorda se durante quell'interrogatorio come sembra da alcuni atti Sempio si sentì male al punto da chiamare un'ambulanza?…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:48",
+   "end": "01:02",
+   "topic": "Punto da chiamare un'ambulanza?",
+   "vector_description": "ricordo ero punto chiamare ambulanza particolare modo assoluto sta dicendo davanti sempio Garlasco Rai Garlasco, dubbi sull'interrogatorio di S Chiara Poggi Alberto Stasi",
+   "summary": "punto da chiamare un'ambulanza? Allora non ricordo questo particolare ma non lo ricordo nel modo più assoluto…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:10",
+   "end": "01:24",
+   "topic": "Potrebbe essere iscritto nel registro degli indagati può fare una verifica?",
+   "vector_description": "iscritto escludo categoricamente oggi fino ore aver mai ricevuto informazione garanzia potrebbe Garlasco Rai Garlasco, dubbi sull'interrogatorio di S Chiara Poggi Alberto Stasi",
+   "summary": "No. Escludo categoricamente ad oggi fino alle ore 15:50 di aver mai ricevuto un'informazione di garanzia…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:22",
+   "end": "00:34",
+   "topic": "Interrogare Andrea Sempio allora solo testimone",
+   "vector_description": "interrogare andrea sempio solo testimone diciannovenne chiese andare casa recuperare biglietto diventerà andrea sempio Garlasco Rai Garlasco, dubbi sull'interrogatorio di S Chiara Poggi Alberto Stasi hook",
+   "summary": "interrogare Andrea Sempio allora solo testimone. Il diciannovenne chiese di andare a casa per recuperare il biglietto che diventerà il suo alibi ma nel verbale non c'è traccia e non è l'unica contestazione mossa dai"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:06",
+   "end": "00:10",
+   "topic": "Non avrebbe cambiato L'unica cosa che avrei fatto",
+   "vector_description": "avrei potesse tornare quel giorno dell interrogatorio sempio stesse cose avrebbe cambiato Garlasco Rai Garlasco, dubbi sull'interrogatorio di S Chiara Poggi Alberto Stasi micro",
+   "summary": "Se lei potesse tornare al a quel giorno dell'interrogatorio a Sempio Avrei fatto le stesse cose. Non avrebbe cambiato L'unica cosa che avrei fatto"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:22",
+   "end": "01:28",
+   "topic": "Quello sicuramente posso essere iscritto",
+   "vector_description": "sicuramente posso iscritto quella mancata verbalizzazione insieme sospetta contemporaneità altri interrogatori alimentano Garlasco Rai Garlasco, dubbi sull'interrogatorio di S Chiara Poggi Alberto Stasi micro",
+   "summary": "quello sicuramente posso essere iscritto. Quella mancata verbalizzazione insieme alla sospetta contemporaneità di altri interrogatori alimentano oggi i"
+  }
+ ]
+}

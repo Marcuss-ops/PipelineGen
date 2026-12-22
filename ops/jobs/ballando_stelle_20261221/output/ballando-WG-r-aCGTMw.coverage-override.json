@@ -1,0 +1,27 @@
+{
+ "reason": "short 61-264s ballando: buckets 1, policy batch 2026-12-21",
+ "date": "2026-12-21",
+ "video_id": "WG-r-aCGTMw",
+ "batch": "ballando-WG-r-aCGTMw",
+ "report": {
+  "video_id": "WG-r-aCGTMw",
+  "duration_s": 237.0,
+  "clips": 5,
+  "hooks": 2,
+  "micros": 2,
+  "min_clips": 3,
+  "min_hooks": 0,
+  "min_micro": 0,
+  "bucket_min": 10,
+  "buckets_covered": 1,
+  "min_buckets": 2,
+  "max_gap_min": 1.4,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "buckets 1 < 2"
+  ],
+  "soft_failures": [],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

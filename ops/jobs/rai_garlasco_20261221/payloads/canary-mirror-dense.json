@@ -1,0 +1,28 @@
+{
+ "url": "https://www.youtube.com/watch?v=SySsrVAyYR8",
+ "probe": true,
+ "register": false,
+ "strategy": "replace",
+ "concurrency": 3,
+ "keep_audio": true,
+ "segments": [
+  {
+   "start": "00:00",
+   "end": "00:40",
+   "name": "mirror cold 1",
+   "category": "interview"
+  },
+  {
+   "start": "00:56",
+   "end": "01:36",
+   "name": "mirror cold 2",
+   "category": "interview"
+  },
+  {
+   "start": "01:52",
+   "end": "02:32",
+   "name": "mirror cold 3",
+   "category": "interview"
+  }
+ ]
+}

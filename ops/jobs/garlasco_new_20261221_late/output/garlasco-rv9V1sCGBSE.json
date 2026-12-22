@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=rv9V1sCGBSE",
+ "title": "ZURLO: «GARLASCO, DOCUMENTI SCONVOLGETI E RITORNA IL TEMA DELLA CORRUZIONE»",
+ "channel": "AGENZIA ITALIA NEWS",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:12",
+   "end": "00:26",
+   "topic": "Federica Panicucci e con Emanuele Canta collegato da Piazza San Babila",
+   "vector_description": "federica panicucci emanuele canta collegato piazza san babila avvocati grassi soldani mese Garlasco ZURLO: «GARLASCO, DOCUMENTI SCONVOLGETI E RITORNA IL TEMA DELLA CORRUZIONE» Chiara Poggi Alberto Stasi",
+   "summary": "Federica Panicucci e con Emanuele Canta collegato da Piazza San Babila…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:16",
+   "end": "00:30",
+   "topic": "Beh, gli avvocati Grassi e Soldani che un mese fa [schiarire la voce] eh discutono",
+   "vector_description": "soldani avvocati grassi mese schiarire voce discutono ancora vicenda filone corruzione garlasco ZURLO: «GARLASCO, DOCUMENTI SCONVOLGETI E RITORNA IL TEMA DELLA CORRUZIONE» Chiara Poggi Alberto Stasi",
+   "summary": "Beh, gli avvocati Grassi e Soldani che un mese fa [schiarire la voce] eh discutono ancora della vicenda del filone della corruzione di Garlasco quello che riguarderebbe la polizia giudiziaria nell'indagine sul sente del 2017 e poi, incredibile, Soldani che va in un bar…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:33",
+   "end": "00:45",
+   "topic": "Water una un'immagine che ricorda Mani Pulite, l'incidente Mani Pulite con Mario",
+   "vector_description": "water mani pulite butta immagine ricorda incidente mario chiesa cellulare cui evidentemente Garlasco ZURLO: «GARLASCO, DOCUMENTI SCONVOLGETI E RITORNA IL TEMA DELLA CORRUZIONE» Chiara Poggi Alberto Stasi",
+   "summary": "water una un'immagine che ricorda Mani Pulite, l'incidente Mani Pulite con Mario Chiesa, butta nel water il cellulare in cui evidentemente ci sono elementi compromettenti e butta poi altri pezzi nei cestini della piazza e"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:51",
+   "end": "01:04",
+   "topic": "Grassi che dice \"Il tutto questo l'abbiamo fatto per €5.000 di M.\" È davvero eh",
+   "vector_description": "insomma grassi tutto abbiamo davvero resta senza parole pensare ancora siano svolgimento Garlasco ZURLO: «GARLASCO, DOCUMENTI SCONVOLGETI E RITORNA IL TEMA DELLA CORRUZIONE» Chiara Poggi Alberto Stasi",
+   "summary": "Grassi che dice \"Il tutto questo l'abbiamo fatto per €5.000 di M.\" È davvero eh insomma, insomma, si resta un po' senza parole a pensare che ancora siano in svolgimento manovre, maneggi e magheggi nella vicenda di Garlasco che"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:43",
+   "end": "00:53",
+   "topic": "Elementi compromettenti e butta poi altri pezzi nei cestini della piazza e poi parla di",
+   "vector_description": "poi elementi compromettenti butta altri pezzi cestini piazza parla storia corruzione qualche Garlasco ZURLO: «GARLASCO, DOCUMENTI SCONVOLGETI E RITORNA IL TEMA DELLA CORRUZIONE» Chiara Poggi Alberto Stasi hook",
+   "summary": "elementi compromettenti e butta poi altri pezzi nei cestini della piazza e poi parla di questa storia eh della corruzione in qualche modo con Grassi che dice \"Il tutto questo l'abbiamo fatto per €5.000 di M.\""
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:01",
+   "end": "01:05",
+   "topic": "Senza parole a pensare che ancora siano in svolgimento manovre, maneggi e magheggi",
+   "vector_description": "senza parole pensare ancora siano svolgimento manovre maneggi magheggi vicenda garlasco trascina ZURLO: «GARLASCO, DOCUMENTI SCONVOLGETI E RITORNA IL TEMA DELLA CORRUZIONE» Chiara Poggi Alberto Stasi micro",
+   "summary": "senza parole a pensare che ancora siano in svolgimento manovre, maneggi e magheggi nella vicenda di Garlasco che si trascina da 20 anni e continua ad"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:05",
+   "end": "00:12",
+   "topic": "Immagini sconvolgenti, quelle che abbiamo visto questa mattina",
+   "vector_description": "abbiamo immagini sconvolgenti quelle visto mattina partecipato mattino cinque federica panicucci emanuele Garlasco ZURLO: «GARLASCO, DOCUMENTI SCONVOLGETI E RITORNA IL TEMA DELLA CORRUZIONE» Chiara Poggi Alberto Stasi micro",
+   "summary": "immagini sconvolgenti, quelle che abbiamo visto questa mattina. Abbiamo Ho partecipato a Mattino Cinque con Federica Panicucci e con Emanuele Canta"
+  }
+ ]
+}

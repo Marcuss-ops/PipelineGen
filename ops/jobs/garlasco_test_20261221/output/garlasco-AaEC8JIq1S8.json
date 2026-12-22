@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=AaEC8JIq1S8",
+ "title": "Garlasco, ecco il video della testimonianza dell'ex capitano del Ris che tira in ballo Garofano",
+ "channel": "Tg1",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:24",
+   "end": "00:38",
+   "topic": "Al centro le due analisi con esito negativo sui pedali della bici di Alberto Stasi",
+   "vector_description": "procura parte qui mette sotto lente kindago delitto garlasco nucleo ris guidato alberto stasi luciano garofano Tg1 Garlasco, ecco il video della testimonia Chiara Poggi",
+   "summary": "La Procura parte da qui e mette sotto la lente Kindago sul delitto di Garlasco nel 2007, il nucleo del RIS guidato da Luciano Garofano. Al centro le due analisi con esito negativo sui pedali della bici di Alberto Stasi eseguite dal"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:41",
+   "end": "00:54",
+   "topic": "Colonnello Marino il 20 settembre 2007 e che non risultano negli atti del vecchio",
+   "vector_description": "marino colonnello settembre risultano negli atti vecchio procedimento magistrati convocato giorni scorsi Garlasco Tg1 Garlasco, ecco il video della testimonia Chiara Poggi Alberto Stasi",
+   "summary": "Colonnello Marino il 20 settembre 2007 e che non risultano negli atti del vecchio procedimento. I magistrati hanno convocato nei giorni scorsi il gruppo di lavoro dell'epoca, oltre a Garofano e Marino, anche Pizzamiglio e Portera…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:16",
+   "end": "01:29",
+   "topic": "Un nuovo fascicolo",
+   "vector_description": "nuovo fascicolo momento nessun appartenente ris risulta indagato poi nodo degli eventuali Garlasco Tg1 Garlasco, ecco il video della testimonia Chiara Poggi Alberto Stasi",
+   "summary": "un nuovo fascicolo. Al momento però nessun appartenente al RIS risulta indagato…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:31",
+   "end": "01:45",
+   "topic": "Come il falso ideologico, l'ostacolo è la prescrizione",
+   "vector_description": "falso ideologico ostacolo prescrizione raccontano alcune indiscrezioni sarebbero verificando eventuali condotte successive Garlasco Tg1 Garlasco, ecco il video della testimonia Chiara Poggi Alberto Stasi",
+   "summary": "come il falso ideologico, l'ostacolo è la prescrizione. Ma i PM, raccontano alcune indiscrezioni, sarebbero verificando anche eventuali condotte successive e autonome…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:11",
+   "end": "00:24",
+   "topic": "Cioè, la domanda è: discussione particolare e ricordo specifico?",
+   "vector_description": "ricordo verità probabilmente quelle due corse negative sentite problema domanda discussione particolare Garlasco Tg1 Garlasco, ecco il video della testimonia Chiara Poggi Alberto Stasi hook",
+   "summary": "Cioè, la verità è che probabilmente quelle due corse negative non sono state sentite come un problema. Cioè, la domanda è: discussione particolare e ricordo specifico?…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:36",
+   "end": "00:41",
+   "topic": "Analisi con esito negativo sui pedali della bici di Alberto Stasi eseguite dal",
+   "vector_description": "analisi esito negativo sui pedali bici alberto stasi eseguite colonnello marino settembre alberto stasi Garlasco Tg1 Garlasco, ecco il video della testimonia Chiara Poggi micro",
+   "summary": "analisi con esito negativo sui pedali della bici di Alberto Stasi eseguite dal Colonnello Marino il 20 settembre 2007 e"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:52",
+   "end": "00:59",
+   "topic": "Marino, anche Pizzamiglio e Portera",
+   "vector_description": "sapeva marino pizzamiglio portera testimonianze incrociate carte relazioni dati grezzi ricostruire Garlasco Tg1 Garlasco, ecco il video della testimonia Chiara Poggi Alberto Stasi micro",
+   "summary": "Marino, anche Pizzamiglio e Portera. Testimonianze incrociate con carte relazioni e dati grezzi per ricostruire chi sapeva, che cosa sapeva e perché"
+  }
+ ]
+}

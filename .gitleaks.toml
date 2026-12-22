@@ -106,4 +106,8 @@ regexes = [
   "rai-garlasco-20261221-v1",  # ops/jobs/rai_garlasco_20261221/submit.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
   "rai-garlasco-20261221-v2",  # ops/jobs/rai_garlasco_20261221/submit-v2.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
   "rapina-villa-milano-20261221-a",  # ops/jobs/rapina_villa_milano_20261221/submit.py:14 — deterministic job idempotency key prefix in an ops job submit script, not a credential
+  "ballando-stelle-20261221-a",  # ops/jobs/ballando_stelle_20261221/submit.py:14 — deterministic job idempotency key prefix, not a credential
+  "ballando-stelle-20261221-r2",  # ops/jobs/ballando_stelle_20261221/submit_r2.py:14 — deterministic r2 retry key prefix, not a credential
+  "garlasco-test-20261221",  # ops/jobs/garlasco_test_20261221/submit.py:14 — deterministic job idempotency key prefix, not a credential
+  "sibaldi-saggezza-20261221-a",  # ops/jobs/sibaldi_saggezza_20261221/submit.py:14 — deterministic job idempotency key prefix, not a credential
 ]

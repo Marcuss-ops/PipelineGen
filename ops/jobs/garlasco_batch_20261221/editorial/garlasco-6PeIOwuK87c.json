@@ -1,0 +1,106 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=6PeIOwuK87c",
+ "title": "Napoleone ed Alberto Stasi 🔴 INTERROGATORIO 2025 #garlasco",
+ "channel": "Vespera",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Andrea Sempio",
+  "Chiara Poggi",
+  "Alberto Stasi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-6PeIOwuK87c",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:17",
+   "end": "00:31",
+   "topic": "Che viene che è classificata nelle No, ma il contrario",
+   "vector_description": "corrispondenze classificata contrario impronta sarebbe risultanze senso sbuffare Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi",
+   "summary": "che viene che è classificata nelle No, ma il contrario. impronta 33 che sarebbe questa…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:00",
+   "end": "01:14",
+   "topic": "Vabbè, se ho avuto questo dato nel 2007",
+   "vector_description": "vabbè avuto dato ehm personale sicuramente appreso queste telefonate risultano effettuate giorni Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi",
+   "summary": "Vabbè, se ho avuto questo dato nel 2007. No, no, vabbè, ehm è una cosa personale…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:30",
+   "end": "01:44",
+   "topic": "Lei è ha già dichiarato su un punto",
+   "vector_description": "quel momento avesse puntato importante magari avrebbe saprei dire dare motivo sicuramente Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi",
+   "summary": "in quel momento l'avesse puntato importante, magari me l'avrebbe detto o saprei dire dare un motivo del perché non me l'ha detto, però sicuramente non me l'ha detto. Lei è ha già dichiarato su un punto",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "02:07",
+   "end": "02:21",
+   "topic": "Fratello, perché comunque andavamo spesso al cimitero insieme",
+   "vector_description": "fratello comunque andavamo spesso cimitero insieme attardò pochino rispetto suoi genitori stavano Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi",
+   "summary": "fratello, perché comunque andavamo spesso al cimitero insieme. Il fratello si attardò un pochino rispetto ai suoi genitori che stavano parlando con i miei, prendendomi quasi da parte e mi chiese se era vero che c'erano dei video sessuali, diciamo così, tra me e Chiara.",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "02:27",
+   "end": "02:41",
+   "topic": "Dentro di lei un sospetto su questa persona?",
+   "vector_description": "persona dentro sospetto prima leggere sit sapevo esistesse chiamava andrea sempio avevo andrea sempio Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi",
+   "summary": "dentro di lei un sospetto su questa persona? persona?…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:50",
+   "end": "02:00",
+   "topic": "È al corrente se questi video sono circolati almeno?",
+   "vector_description": "corrente questi video circolati almeno sappia fratello chiara mai parlato adesso chiese Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi hook",
+   "summary": "È al corrente se questi video sono circolati almeno? Che io sappia no…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "02:20",
+   "end": "02:28",
+   "topic": "Così, tra me e Chiara",
+   "vector_description": "così chiara mai maturato dentro sospetto persona Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi hook",
+   "summary": "così, tra me e Chiara. Ha mai maturato dentro di lei un sospetto su questa persona?",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:29",
+   "end": "00:36",
+   "topic": "Ci sono 15 corrispondenze, quindi 15 corrispondenze sono per loro attribuzione certa",
+   "vector_description": "corrispondenze attribuzione certa Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi micro",
+   "summary": "ci sono 15 corrispondenze, quindi 15 corrispondenze sono per loro attribuzione certa. E",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:44",
+   "end": "01:50",
+   "topic": "Lei è ha già dichiarato su un punto di aver girato dei video",
+   "vector_description": "già dichiarato punto aver girato video corrente Garlasco Vespera Napoleone ed Alberto Stasi 🔴 INTERROGATO Chiara Poggi Alberto Stasi micro",
+   "summary": "Lei è ha già dichiarato su un punto di aver girato dei video. Sì. È al corrente",
+   "speakers": []
+  }
+ ]
+}

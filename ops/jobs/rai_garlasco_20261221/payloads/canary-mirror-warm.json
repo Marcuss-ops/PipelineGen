@@ -1,0 +1,16 @@
+{
+ "url": "https://www.youtube.com/watch?v=SySsrVAyYR8",
+ "probe": true,
+ "register": false,
+ "strategy": "replace",
+ "concurrency": 1,
+ "keep_audio": true,
+ "segments": [
+  {
+   "start": "00:10",
+   "end": "00:24",
+   "name": "mirror warm canary",
+   "category": "interview"
+  }
+ ]
+}

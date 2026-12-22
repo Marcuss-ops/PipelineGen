@@ -1,0 +1,2409 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "villa_milano_02_longform_v2_live_20261222",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "villa_milano_02_longform_v2",
+      "project": "villa-milano-serie-20261222",
+      "title": "Rapina Villa Milano: i 60.000€ cash, il video senza sorpresa e il processo alla vittima",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, circa 40–48 minuti. Apri con cinque clip originali brevi. Alterna raccordi narrati brevi e clip originali integrali con il loro audio. Chiudi con un solo epilogo completo di circa 10–15 minuti. Tono prudente, nessun verdetto: distingui sempre richieste, ipotesi delle parti e accertamenti giudiziari.",
+      "source": {
+        "type": "clips",
+        "topic": "Rapina Villa Milano: i 60.000€ cash, il video senza sorpresa e il processo alla vittima",
+        "source_text": "Ricostruzione completa e tagliente della rapina nella villa di Maria Sole Barbieri a Milano: l'irruzione alle 18 con l'allarme spento, la tata che salva il bambino di 19 mesi, il giallo dei contanti (100.000€ vs 60.000€ in piccoli tagli), l'attacco su antiriciclaggio e social, l'analisi del fotogramma senza sorpresa e l'inseguimento finale con tamponamento.",
+        "clip_ids": [
+          "yt_19adRCC03i0_4_15_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 4037,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 3787,
+        "max_total_words": 4337,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 4353266,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "capitolo-01-apertura-shock",
+            "kind": "narration",
+            "topic": "Alle sei di sera ti entrano in casa — e poi sul banco degli imputati finisci tu",
+            "source_text": "Fermiamoci un secondo e guardiamo in faccia l'assurdità di questa storia. Milano, zona San Siro, una villa di lusso. Non sono le tre del mattino, non è una casa vuota. Sono le sei del pomeriggio, c'è luce, la gente torna dal lavoro, e cinque uomini armati ti entrano dentro come se avessero le chiavi. E sai qual è la parte ancora più incredibile che sta mandando fuori di testa l'Italia? Che nel giro di ventiquattr'ore dai fatti, sui social si è smesso quasi subito di parlare dei rapinatori e si è aperto un processo popolare direttamente contro le vittime. Come siamo arrivati a ribaltare tutto così in fretta? Mettiti comodo, perché oggi smontiamo questa vicenda pezzo per pezzo, frame dopo frame, senza fare sconti a nessuno.",
+            "target_words": 126,
+            "clip_ids": [
+              "yt_19adRCC03i0_4_15_v1",
+              "yt_7pVMy2EuX0k_3_16_v1",
+              "yt_6qUJlO4XGhk_8_22_v1",
+              "yt_NvN20PiwvMo_44_58_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-02-il-bambino-e-la-tata",
+            "kind": "narration",
+            "topic": "Il dettaglio che gela il sangue: il bambino di 19 mesi e il sangue freddo della tata",
+            "source_text": "Prima di partire con tutte le polemiche da tastiera, partiamo da una cosa che dovrebbe zittire qualsiasi ironia facile. In quella casa, proprio mentre al piano di sopra scoppiava l'inferno, c'era un bambino di diciannove mesi. Diciannove mesi! Non stiamo parlando di un set cinematografico vuoto. Qui la persona che probabilmente ha evitato il peggio ha un ruolo preciso: la tata. Appena sente le urla, non si blocca, non apre la porta per curiosare: prende il piccolo, lo porta al sicuro al piano inferiore e compone il 112. Pensaci un attimo a cosa vuol dire mantenere quella lucidità mentre sopra ti urlando addosso con una pistola e delle spranghe. Su tutto il resto si può discutere all'infinito, ma su quella chiamata ai Carabinieri non c'è discussione che tenga.",
+            "target_words": 128,
+            "clip_ids": [
+              "yt_19adRCC03i0_15_24_v1",
+              "yt_7pVMy2EuX0k_1124_1135_v1",
+              "yt_NvN20PiwvMo_83_97_v1",
+              "yt_NvN20PiwvMo_114_127_v1",
+              "yt_NvN20PiwvMo_129_142_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-03-non-era-notte",
+            "kind": "narration",
+            "topic": "Perché l'assalto alle 18 cambia completamente la lettura del colpo",
+            "source_text": "Un ladro d'appartamento normale, quello che vuole rubare e sparire senza rogne, sceglie la casa vuota. Controlla che le luci siano spente, che la famiglia sia fuori a cena, che nessuno possa vederlo in faccia. Qui invece succede esattamente l'opposto: entrano alle sei di sera sapendo benissimo che dentro c'è gente. Perché? Perché se vuoi aprire una cassaforte in pochi minuti senza stare ore con il flessibile, ti serve il proprietario presente. E guarda che coincidenza inquietante: proprio dalle 17:30 alle 18:00 è la mezz'ora in cui la coppia resta scoperta. Quando i rapinatori scelgono proprio quella finestra lì, il dubbio che qualcuno conoscesse abitudini e orari salta subito fuori, e infatti è una delle domande più pesanti che rimbalzano ovunque.",
+            "target_words": 121,
+            "clip_ids": [
+              "yt_19adRCC03i0_26_38_v1",
+              "yt_19adRCC03i0_458_466_v1",
+              "yt_6qUJlO4XGhk_27_37_v1",
+              "yt_6qUJlO4XGhk_37_50_v1",
+              "yt_6qUJlO4XGhk_52_62_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-04-bottino-e-furia-zanzara",
+            "kind": "narration",
+            "topic": "Bottino milionario e la miccia accesa in diretta alla Zanzara",
+            "source_text": "Quando la storia arriva ai microfoni della Zanzara, scatta il classico effetto benzina sul fuoco. Da una parte c'è la stima shock del bottino: si parla di una cifra vicina al milione tra orologi di lusso, gioielli e contanti. Dall'altra c'è lo sfogo rabbioso sulla sicurezza domestica, con ospiti che invocano la linea durissima e ricordano i traumi che una famiglia si porta dietro per anni dopo una rapina del genere. Attenzione però: questo è esattamente il punto in cui il dibattito italiano si spacca in due tribù che non si ascoltano più. Una tribù urla 'basta criminali liberi', l'altra risponde 'sì, però qualcosa non mi quadra'. E mentre le due curve si urlano addosso, la verità tecnica rischia di restare schiacciata sotto il tifo.",
+            "target_words": 125,
+            "clip_ids": [
+              "yt_19adRCC03i0_60_74_v1",
+              "yt_19adRCC03i0_130_142_v1",
+              "yt_6qUJlO4XGhk_64_74_v1",
+              "yt_teE0CHVbf18_2_10_v1",
+              "yt_teE0CHVbf18_43_57_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-05-carabinieri-e-immagini",
+            "kind": "narration",
+            "topic": "La fuga, i Carabinieri e il video che ha fatto esplodere il web",
+            "source_text": "Eccole le immagini che hanno fatto il giro di tutta Italia in poche ore. Una persona immobilizzata, la tata che mette in salvo il piccolo, la casa violata sotto gli occhi delle telecamere interne. E in studio scatta subito la reazione istintiva: 'vergogna a chi nega il problema sicurezza, speriamo che i Carabinieri li prendano tutti'. Però — fermati un secondino — fai attenzione alla potenza visiva di un filmato del genere. Quando vedi con i tuoi occhi un'intrusione in diretta, la pancia reagisce prima del cervello. E proprio per questo quel video ha generato due effetti opposti e violentissimi: per metà Paese è la prova definitiva dell'emergenza criminalità a Milano; per l'altra metà è l'inizio di mille sospetti, analisi al rallentatore e domande scomode su perché sia finito subito online.",
+            "target_words": 131,
+            "clip_ids": [
+              "yt_19adRCC03i0_334_348_v1",
+              "yt_19adRCC03i0_345_350_v1",
+              "yt_19adRCC03i0_363_376_v1",
+              "yt_teE0CHVbf18_73_87_v1",
+              "yt_teE0CHVbf18_90_102_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-06-chi-e-maria-sole",
+            "kind": "narration",
+            "topic": "Chi è Maria Sole Barbieri e la finestra lasciata aperta in palestra",
+            "source_text": "Chi è la donna finita al centro della tempesta? Maria Sole Barbieri, imprenditrice e influencer di fitness, abituata a vivere ogni giorno davanti all'obiettivo. Si sta allenando nella palestra di casa con la finestra aperta — e poi racconta che li seguivano già da tempo. Aspetta: ragiona su quell'immagine. Ti stai allenando tranquillamente a casa tua, pensando al tuo allenamento, con l'idea che il cancello e le mura ti proteggano da tutto il resto del mondo. Poi senti un movimento, ti giri, e quella finestra diventa un varco aperto verso l'incubo. È esattamente il momento in cui finisce la bolla social e comincia la cronaca nera vera, quella sporca, brutale, senza filtri.",
+            "target_words": 112,
+            "clip_ids": [
+              "yt_19adRCC03i0_404_413_v1",
+              "yt_19adRCC03i0_429_437_v1",
+              "yt_RnpLCSxz77U_4_17_v1",
+              "yt_RnpLCSxz77U_19_29_v1",
+              "yt_RnpLCSxz77U_64_78_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-07-pistole-spranghe-est",
+            "kind": "narration",
+            "topic": "Cinque professionisti coperti: 'pistola e spranghe, preparatissimi'",
+            "source_text": "Lei non descrive balordi improvvisati. Parla di cinque uomini completamente coperti, velocissimi, preparatissimi, con pistola e spranghe puntate addosso. E nelle analisi successive si ripete la stessa espressione: un'azione coordinata, quasi militare, dove nessuno perde tempo e ognuno sa esattamente quale stanza controllare. Chi lavora nella sicurezza privata lo dice sempre: quando una banda muove cinque persone contemporaneamente in pieno pomeriggio, non sta improvvisando una spaccata al tabacchino. Sta eseguendo un piano studiato su bersaglio preciso. E se è davvero così, significa che questa storia non nasce alle sei di sera del giorno della rapina: nasce giorni, forse settimane prima, con appostamenti e osservazione silenziosa.",
+            "target_words": 105,
+            "clip_ids": [
+              "yt_19adRCC03i0_473_487_v1",
+              "yt_19adRCC03i0_487_492_v1",
+              "yt_RnpLCSxz77U_81_92_v1",
+              "yt_-ED-FCFYXpA_313_324_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-08-processo-alla-vittima",
+            "kind": "narration",
+            "topic": "Il ribaltamento totale: i 100.000 euro in cassaforte e le accuse social",
+            "source_text": "Ed ecco il momento esatto in cui Internet perde completamente la testa. Esce la notizia del bottino — un milione di euro tra Patek, Rolex e circa centomila euro in contanti in cassaforte — e bam! Partono le sentenze senza appello. 'Ma perché tieni tutti quei soldi in casa?' 'Ostenti la ricchezza su Instagram e poi ti stupisci?' C'è qualcosa di ipocrita e affascinante insieme nel modo in cui l'opinione pubblica italiana reagisce al denaro altrui. Da una parte è assolutamente legittimo farsi domande sull'origine di certe cifre e sull'opportunità di mostrarle al mondo. Dall'altra, trasformare la vittima di un sequestro in casa nel principale imputato mediatico è un salto logico che dovrebbe farci riflettere parecchio su che Paese siamo diventati.",
+            "target_words": 121,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_65_75_v1",
+              "yt_7pVMy2EuX0k_140_154_v1",
+              "yt_-ED-FCFYXpA_353_367_v1",
+              "yt_-ED-FCFYXpA_443_457_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-09-pubblicare-il-video-indagini",
+            "kind": "narration",
+            "topic": "Pubblicare quel video ha aiutato oppure ha bruciato le indagini?",
+            "source_text": "Questa non è una critica da hater nei commenti, questa arriva persino da giornalisti che di cronaca giudiziaria ne hanno masticata per decenni. La domanda è secchissima: ha senso sbattere in rete le immagini interne di una rapina mentre i responsabili sono ancora in fuga? Da un lato c'è chi dice: no, perché così mostri ai ladri esattamente quali angoli coprono le telecamere, quali dettagli sono rimasti impressi e dai loro il tempo di far sparire auto, vestiti e telefoni. Dall'altro lato, Maria Sole risponde con una logica completamente diversa, da creator pura: raramente si riesce a documentare la violenza reale, e farlo vedere serve a svegliare chi crede ancora di essere intoccabile. Due mondi che parlano due lingue opposte: il codice dell'inchiesta contro il codice della visibilità.",
+            "target_words": 128,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_75_86_v1",
+              "yt_7pVMy2EuX0k_1285_1295_v1",
+              "yt_-ED-FCFYXpA_482_496_v1",
+              "yt_LJetayjy8y4_11_25_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-10-solita-reazione-italiana",
+            "kind": "narration",
+            "topic": "Non è solo Milano: perché il web adora guardare i ricchi cadere",
+            "source_text": "Diciamolo chiaro senza girarci intorno: se questa rapina fosse successa a un pensionato in periferia, la sezione commenti sarebbe stata una marcia unanime di solidarietà. Quando succede in una villa di San Siro a chi guida supercar e porta orologi da decine di migliaia di euro, scatta una miscela esplosiva di invidia sociale, diffidenza e voyeurismo. E persino lei lo riconosce parlando del divario sempre più profondo tra chi non arriva a fine mese e chi ostenta il lusso ogni giorno. Attenzione però: riconoscere che la rabbia sociale esiste non giustifica mai una banda armata che entra in casa davanti a un neonato. Allo stesso tempo, ignorare quanto certi contenuti accendano attenzioni pericolosissime sarebbe ingenuo da morire.",
+            "target_words": 117,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_339_351_v1",
+              "yt_7pVMy2EuX0k_1419_1430_v1",
+              "yt_LJetayjy8y4_47_61_v1",
+              "yt_LJetayjy8y4_74_88_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-11-i-contanti-sono-fatturati",
+            "kind": "narration",
+            "topic": "La replica secca di lei: 'La rapina è finta? I contanti sono soldi fatturati'",
+            "source_text": "Maria Sole non resta zitta a incassare i colpi: prende il telefono, va in diretta e risponde punto per punto alle insinuazioni più pesanti. Alla teoria della rapina finta replica con freddezza; sul cash in cassaforte sostiene che sono soldi regolarmente fatturati, e che per il loro tenore di vita tenerli lì è una scelta normale. E sul perché abbia reso pubblico tutto spiega di voler avvertire chi conduce una vita agiata: non date mai per scontato di essere al sicuro. Adesso però mettiti nei panni di chi ascolta da casa con uno stipendio da millecinquecento euro: sentire che centomila o sessantamila euro in contanti in casa 'è una cosa normale' suona come un pianeta alieno. È lì che scatta lo scontro culturale che ha reso questo caso virale.",
+            "target_words": 129,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_373_388_v1",
+              "yt_7pVMy2EuX0k_416_428_v1",
+              "yt_LJetayjy8y4_213_227_v1",
+              "yt_LJetayjy8y4_320_334_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-12-velocita-paramilitare",
+            "kind": "narration",
+            "topic": "Maschere, velocità, zero esitazioni: radiografia dell'irruzione",
+            "source_text": "Guarda la sequenza fredda dell'aggressione. Prima entrano in tre, poi gli altri due. La caricano in spalla, la portano via dal centro della stanza, le bloccano mani e piedi. Tutto in una manciata di secondi, con una determinazione che non lascia spazio al panico da parte loro. Quando si parla di azione 'paramilitare' magari si esagera un po' nel linguaggio televisivo, ma la realtà operativa resta spaventosa: questa gente sa gestire una vittima che urla, sa dividersi i compiti e sa muoversi in uno spazio grande come una villa senza perdere l'orientamento. E questo ti fa capire il terrore psicologico di quei minuti interminabili.",
+            "target_words": 104,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_442_453_v1",
+              "yt_7pVMy2EuX0k_1170_1179_v1",
+              "yt_B1j6h4yxVLk_3_17_v1",
+              "yt_B1j6h4yxVLk_17_26_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-13-natale-regala-perimetrale",
+            "kind": "narration",
+            "topic": "Tra provocazione e realtà: 'a Natale regala l'arma o il perimetrale'",
+            "source_text": "Alla Zanzara sanno benissimo come trasformare un dramma in uno slogan che spakka i social: 'per Natale regala un'arma' contro il ben più pragmatico 'regala il perimetrale'. Dietro l'ironia pesante della radio però c'è una domanda serissima che tantissimi italiani si stanno facendo davanti alla TV: se hai i soldi per blindarti casa, per mettere sensori ovunque e pagare la vigilanza, e riescono comunque a entrarti dentro alle sei di sera, allora un cittadino normale cosa dovrebbe fare? È la sensazione di vulnerabilità che fa esplodere il dibattito politico ogni volta che esce un video del genere.",
+            "target_words": 97,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_506_520_v1",
+              "yt_7pVMy2EuX0k_648_658_v1",
+              "yt_7pVMy2EuX0k_779_784_v1",
+              "yt_B1j6h4yxVLk_25_39_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-14-in-diretta-sto-mettendo-pezzi",
+            "kind": "narration",
+            "topic": "Maria Sole in diretta: 'Sto mettendo insieme i pezzi'",
+            "source_text": "Quando entra finalmente in diretta audio, cambia il tono di tutta la puntata. Non ci sono più solo opinionisti che parlano sopra una clip: c'è la voce diretta di chi quella serata l'ha vissuta sulla pelle. Dice di stare recuperando, che sta cercando lentamente di rimettere insieme i pezzi. E nota una cosa interessante da osservatore di comunicazione: la sua calma apparente, quel modo controllato di raccontare l'accaduto, è esattamente ciò che divide il pubblico. Per chi empatizza è lucidità dopo lo shock; per gli scettici di Internet è la miccia che riaccende tutti i sospetti.",
+            "target_words": 96,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_965_980_v1",
+              "yt_7pVMy2EuX0k_1016_1020_v1",
+              "yt_B1j6h4yxVLk_63_77_v1",
+              "yt_B1j6h4yxVLk_83_97_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-15-lividi-e-costola-incrinata",
+            "kind": "narration",
+            "topic": "La prova fisica contro le teorie del web: lividi e una costola incrinata",
+            "source_text": "Ecco la risposta più dura che lancia a chi l'accusa di essersi inventata la rapina per l'assicurazione: parla di lividi su tutta la schiena e sul collo, e di una costola incrinata. E sul sorriso mostrato in alcuni momenti pubblici, spiega che si può reagire allo shock anche cercando di non crollare davanti alle telecamere. Qui vale una regola sacrosanta del giornalismo serio: le voci di 'finta rapina' sono accuse gravissime. Fino a quando non esiste un'indagine formale, un referto contestato o un atto della procura che sostenga una cosa simile, restano speculazioni da rete, mentre le lesioni dichiarate e i filmati vanno verificati dagli inquirenti con estremo rigore.",
+            "target_words": 109,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_994_1005_v1",
+              "yt_7pVMy2EuX0k_1047_1062_v1",
+              "yt_q53RJPPOOgQ_4_17_v1",
+              "yt_q53RJPPOOgQ_17_30_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-16-il-giallo-dei-60k",
+            "kind": "narration",
+            "topic": "Aspetta un attimo: da 100.000 a 60.000 euro 'in piccoli tagli per farli trovare'",
+            "source_text": "Stop! Ferma tutto e riascolta bene questo passaggio perché è una delle frasi più discusse dell'intera intervista. Prima nei titoli dei giornali rimbalza la cifra di centomila euro in cassaforte. Poi lei in diretta precisa: non erano centomila, erano circa sessantamila euro, in piccoli tagli — scelti apposta come una sorta di 'esca' per dare subito qualcosa ai rapinatori e farli andare via prima senza farsi ammazzare. Fermati e ragiona: c'è chi in questa strategia vede una cinica ma lucidissima tecnica di sopravvivenza usata anche da altri imprenditori ricchi; e c'è chi, sul web, alza immediatamente il sopracciglio chiedendo perché cambiare versione sulla cifra e tenere comunque sessantamila euro cash in salotto.",
+            "target_words": 112,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1073_1083_v1",
+              "yt_q53RJPPOOgQ_30_44_v1",
+              "yt_q53RJPPOOgQ_64_78_v1",
+              "yt_q53RJPPOOgQ_112_126_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-17-entrati-dicendo-ti-ammazzo",
+            "kind": "narration",
+            "topic": "Il terrore puro: 'Sono entrati ripetendo ti ammazzo'",
+            "source_text": "Togli per un attimo il rumore di fondo di Internet, dei follower, degli orologi e delle polemiche. Rimani da solo dentro quella frase: 'sono entrati ripetendo ti ammazzo'. Quando senti qualcuno che ti grida quello mentre ti blocca fisicamente, il cervello smette di fare calcoli sui soldi e pensa soltanto a sopravvivere e a proteggere tuo figlio al piano di sotto. E chi minimizza con leggerezza da dietro lo schermo del cellulare dimentica quanto possa essere devastante una minaccia di morte urlata in faccia a un metro di distanza.",
+            "target_words": 89,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1147_1156_v1",
+              "yt_P_bc9GVgSfc_3_17_v1",
+              "yt_P_bc9GVgSfc_27_41_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-18-lallarme-spento-per-piscina",
+            "kind": "narration",
+            "topic": "L'errore fatale: perché l'allarme era spento proprio tra le 17:30 e le 18:00",
+            "source_text": "Adesso guarda il dettaglio tecnico che ogni investigatore sottolineerebbe con l'evidenziatore rosso. L'allarme non era rotto e non mancava in villa: era spento. Perché? Perché c'erano dei lavoranti alla piscina che andavano e venivano, e proprio in quella mezz'ora tra le 17:30 e le 18:00 la casa è rimasta sguarnita. Coincidenza sfortunatissima? Oppure è un segnale che i rapinatori hanno colto osservando i movimenti attorno alla villa, magari notando l'uscita degli operai? Quando un colpo entra esattamente nella fessura di trenta minuti in cui la sicurezza è disattivata, è inevitabile che le indagini vadano a spulciare ogni accesso e ogni movimento della giornata.",
+            "target_words": 103,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1215_1229_v1",
+              "yt_P_bc9GVgSfc_41_51_v1",
+              "yt_P_bc9GVgSfc_55_69_v1",
+              "yt_P_bc9GVgSfc_79_92_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-19-pedinati-prima-del-colpo",
+            "kind": "narration",
+            "topic": "Instagram o pedinamenti reali? Lei ribalta la narrazione",
+            "source_text": "Un altro luogo comune che lei smonta in due frasi è l'idea che basti guardare un profilo Instagram per trovare una casa e rapinarla. Secondo il suo racconto, li avevano pedinati davvero: conoscevano spostamenti, tempi e abitudini quotidiane della coppia. E ribadisce perché ha pubblicato il filmato: far vedere a tutti che tempi e che modalità usa oggi una banda professionale. Però la domanda che resta sospesa è una sola: quanto pesa allora l'esibizione online? Perché se è vero che Instagram non ti fornisce il numero civico, è altrettanto vero che Instagram fa da enorme vetrina per selezionare chi vale la pena iniziare a pedinare.",
+            "target_words": 105,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1303_1317_v1",
+              "yt_7pVMy2EuX0k_1393_1405_v1",
+              "yt__aN97Nukq_c_5_15_v1",
+              "yt__aN97Nukq_c_28_42_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-20-guardia-armata-e-inseguimento",
+            "kind": "narration",
+            "topic": "Il colpo di scena finale: 'Non è finita come volevano loro — tamponamento e fuga'",
+            "source_text": "Quando ormai sembra che l'intervista abbia già detto tutto, arriva la doppia bomba finale. Prima, alla domanda sulle armi in casa, lei taglia corto: abbiamo la guardia armata, e poi armarsi personalmente a cosa serve, ad andare in galera? È la fotografia esatta della sfiducia nella legittima difesa. Ma la vera sorpresa arriva subito dopo: dice che 'non è finita come volevano loro' perché ci sarebbe stato un inseguimento, un tamponamento e una fuga a piedi. Questo cambia completamente il ritmo del finale: non una semplice passeggiata di uscita, ma un epilogo concitato su cui adesso si concentrano le ricerche delle forze dell'ordine per trovare tracce, targhe e impronte decisive.",
+            "target_words": 110,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1471_1480_v1",
+              "yt_7pVMy2EuX0k_1477_1481_v1",
+              "yt_7pVMy2EuX0k_1512_1525_v1",
+              "yt_7pVMy2EuX0k_1525_1530_v1",
+              "yt__aN97Nukq_c_56_70_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-21-laccusa-antiriciclaggio",
+            "kind": "narration",
+            "topic": "Il fronte durissimo del web: '100.000 euro cash? In banca non te li danno!'",
+            "source_text": "Adesso cambiamo completamente prospettiva e sentiamo la voce di chi ha spaccato l'algoritmo con un commento spietato. L'attacco è frontale e punta tutto sul portafoglio: 'Avere centomila euro in contanti in casa è un problema enorme, perché in banca quella cifra non te la danno così, ti fanno mille controlli!'. Ed ecco il veleno che circola a tonnellate nei commenti sotto ogni video sul caso: il sospetto di economia sommersa, soldi non tracciati o affari poco trasparenti. Chiariamolo subito per onestà: tenere contanti legalmente guadagnati non è automaticamente un reato, e spetta eventualmente solo alle autorità fiscali verificare; ma è proprio questo cortocircuito tra stile di vita milionario e vita quotidiana della gente comune che ha incendiato la rete.",
+            "target_words": 119,
+            "clip_ids": [
+              "yt_YClHv0iDBIM_23_38_v1",
+              "yt_YClHv0iDBIM_47_59_v1",
+              "yt_YClHv0iDBIM_52_59_v1",
+              "yt__aN97Nukq_c_83_96_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-22-societa-dimagrimento-e-finanza",
+            "kind": "narration",
+            "topic": "L'azienda da 300 dipendenti, i sospetti di nero e la chiamata alla Finanza",
+            "source_text": "Il commentatore va giù ancora più pesante: ricorda che la coppia gestisce una società di dimagrimento importante — si parla di trecento dipendenti e numeri milionari — ma allo stesso tempo auspica apertamente controlli antiriciclaggio e l'intervento della Guardia di Finanza. È il paradosso perfetto del tribunale dei social: da una parte hai una villa moderna a San Siro che trasuda successo imprenditoriale, dall'altra un coro infinito di persone che davanti a qualsiasi grande somma in contanti vede subito un'ombra. Resta la linea netta che dobbiamo tenere: una cosa sono le polemiche e gli auspici di un creator online, un'altra sono gli accertamenti ufficiali della magistratura.",
+            "target_words": 106,
+            "clip_ids": [
+              "yt_YClHv0iDBIM_61_76_v1",
+              "yt_YClHv0iDBIM_373_386_v1",
+              "yt_YClHv0iDBIM_398_410_v1",
+              "yt__aN97Nukq_c_102_116_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-23-trappola-dellesibizionismo",
+            "kind": "narration",
+            "topic": "'O fai vedere i gioielli o non ti caga nessuno' — il prezzo dell'algoritmo",
+            "source_text": "Qui, piaccia o no, il commento centra un nervo scopertissimo di tutta la creator economy. Se il tuo modello di business è vendere sogno, forma fisica, lusso e status symbol, l'algoritmo ti premia quando mostri orologi, borse, ville e viaggi. Nel momento in cui diventi normale e discreto, sparisci dal feed. 'O fai vedere i gioielli o non ti guarda nessuno.' È una trappola micidiale: per tenere alti i numeri sei quasi obbligato a esporre tutto, ma ogni storia pubblicata in palestra o in salotto è anche un biglietto da visita gratuito per chi cerca bersagli facili. Conviene davvero pagare quel prezzo?",
+            "target_words": 102,
+            "clip_ids": [
+              "yt_YClHv0iDBIM_152_165_v1",
+              "yt_YClHv0iDBIM_169_177_v1",
+              "yt_YClHv0iDBIM_273_287_v1",
+              "yt_GaUyLEBhufQ_17_31_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-24-ancora-gioielli-e-assicurazione",
+            "kind": "narration",
+            "topic": "Continuare a mostrare tutto dopo la rapina: sfida o paranoia?",
+            "source_text": "Quando lei dice che continuerà comunque a mostrare la sua vita e i suoi gioielli, il commentatore ci mette il carico da novanta buttando lì persino l'ombra della truffa assicurativa — un'accusa che, lo ripetiamo forte, lei ha respinto nettamente e per cui non esiste alcuna prova pubblica. Ma la domanda psicologica resta enorme: dopo cinque uomini armati che ti legano in casa alle sei di sera, la reazione più umana è chiudere il profilo e blindare la famiglia, oppure rivendicare la libertà di non farsi cambiare la vita dai criminali? Su questo punto il pubblico è diviso esattamente a metà.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_YClHv0iDBIM_220_233_v1",
+              "yt_YClHv0iDBIM_416_424_v1",
+              "yt_YClHv0iDBIM_427_439_v1",
+              "yt_YClHv0iDBIM_438_442_v1",
+              "yt_GaUyLEBhufQ_193_207_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-25-800k-views-analista",
+            "kind": "narration",
+            "topic": "Il video da quasi 800.000 views: entra in scena l'analista del volto",
+            "source_text": "E adesso arriviamo al pezzo più virale e discusso di tutta la seconda settimana dopo la rapina: un video di analisi del linguaggio del corpo che in sole settantadue ore schizza vicino alle ottocentomila visualizzazioni. Perché milioni di persone si sono fiondate su questa clip? Perché l'analista non parla di soldi, non parla di politica e non parla di ladri: ferma il video sul millisecondo esatto in cui la mano del malvivente apre la porta finestra mentre lei si allena in palestra. E da quel singolo secondo tira fuori una domanda che ha lasciato tutti a bocca aperta.",
+            "target_words": 98,
+            "clip_ids": [
+              "yt_zy3MKoD4ECA_2_16_v1",
+              "yt_zy3MKoD4ECA_26_45_v1",
+              "yt_6qUJlO4XGhk_8_22_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-26-la-scienza-della-sorpresa",
+            "kind": "narration",
+            "topic": "Sopracciglia, occhi, mandibola: cosa dovrebbe succedere in una vera sorpresa",
+            "source_text": "La spiegazione che dà è semplice ma ipnotica. Quando succede qualcosa di totalmente inaspettato — una mano estranea che spalanca la finestra della tua villa — il cervello umano lancia prima un riflesso universale, istintivo, impossibile da trattenere: la sorpresa. Solo una frazione di secondo dopo arriva la paura, la rabbia o la paralisi. E come si vede la sorpresa? Sopracciglia che schizzano in alto, occhi spalancati, mandibola che si apre verso il basso, braccia che si allargano d'istinto. È la grammatica di base della mimica facciale, che su YouTube affascina sempre tantissimo il pubblico.",
+            "target_words": 95,
+            "clip_ids": [
+              "yt_zy3MKoD4ECA_52_66_v1",
+              "yt_zy3MKoD4ECA_74_94_v1",
+              "yt_NvN20PiwvMo_44_58_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-27-manca-la-sorpresa",
+            "kind": "narration",
+            "topic": "Il fotogramma esplosivo: 'Se non c'è sorpresa, l'evento era atteso?'",
+            "source_text": "Ecco la bomba sganciata davanti a ottocentomila persone. Secondo l'analista, in quel fotogramma chiave sul volto di Maria Sole manca tutto il pacchetto tipico della sorpresa genuina: e da lì formula la sua provocazione pesantissima — 'se non compare la sorpresa, quello che è accaduto era atteso?'. Frena subito e usa la testa da vero investigatore: l'analisi facciale su un video compresso e tagliato da telecamera di sicurezza non è una prova scientifica da aula di tribunale. Le persone sotto shock, o magari già allertate da un rumore un secondo prima che la mano entrasse nell'inquadratura, possono saltare direttamente alla paura o alla reazione difensiva. Però ammettiamolo: è il tipo di clip che accende una miccia impossibile da spegnere sui social.",
+            "target_words": 121,
+            "clip_ids": [
+              "yt_zy3MKoD4ECA_99_112_v1",
+              "yt_zy3MKoD4ECA_120_133_v1",
+              "yt_NvN20PiwvMo_83_97_v1",
+              "yt_NvN20PiwvMo_114_127_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "capitolo-28-paura-non-genuina-o-shock",
+            "kind": "narration",
+            "topic": "Apre la bocca solo per strillare? I limiti reali di leggere una faccia in 240p",
+            "source_text": "L'analista rincara la dose sostenendo che neppure la paura sembrerebbe del tutto genuina, perché la bocca si aprirebbe solo per urlare senza il resto dei muscoli tipici dell'orrore. E chiude lasciando il pubblico con un enorme punto interrogativo: 'e se era atteso, perché?'. Qui bisogna essere doppiamente lucidi. Da un lato è doveroso mostrare perché questa ipotesi è diventata virale ovunque; dall'altro sarebbe gravissimo spacciarla come una verità accertata. Una micro-espressione letta su un file di videosorveglianza non può mai sostituire tabulati, DNA, celle telefoniche, referti medici e indagini dei Carabinieri. Sono esattamente questi due livelli — viralità da Internet e prova giudiziaria — che continuano a scontrarsi senza tregua in tutta la vicenda.",
+            "target_words": 114,
+            "clip_ids": [
+              "yt_zy3MKoD4ECA_133_151_v1",
+              "yt_zy3MKoD4ECA_163_174_v1",
+              "yt_zy3MKoD4ECA_234_238_v1",
+              "yt_NvN20PiwvMo_129_142_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Le tre verità a confronto: sicurezza, social e il fotogramma virale",
+            "source_text": "Mettiamoci adesso un attimo in silenzio, togliamo il rumore dei commenti più velenosi e guardiamo questa intera storia dall'alto, come una scacchiera completa. Nel giro di pochi giorni, una rapina violentissima consumata alle sei di sera in una villa di Milano si è trasformata in uno degli specchi più spietati di quello che è l'Italia di oggi. Non c'è solo un fatto di cronaca nera: ci sono tre narrazioni completamente diverse che si combattono a colpi di milioni di visualizzazioni. La prima narrazione è quella della vittima e dell'emergenza sicurezza. Cinque professionisti incappucciati, con pistola e spranghe, che aspettano esattamente la finestra di mezz'ora in cui l'allarme è spento per i lavoranti in piscina. Entrano con la casa piena, non di notte. Le urla, le minacce di morte ripetute in faccia, una donna caricata in spalla e legata con lividi su schiena e collo e una costola incrinata. Un bambino di diciannove mesi salvato dalla lucidità straordinaria della tata che lo nasconde al piano di sotto e chiama il 112. E infine un epilogo rocambolesco: un inseguimento, un tamponamento, una fuga a piedi. Dentro questa lettura, la questione è brutale nella sua semplicità: se nemmeno una villa moderna con vigilanza e telecamere basta a fermare una banda organizzata in pieno pomeriggio, quanto può sentirsi davvero al sicuro chiunque altro? Poi però c'è la seconda narrazione, quella che nasce dalle strade di Internet e dai commenti di chi guarda il lusso da fuori. Qui il dito si sposta rapidamente dai ladri all'esibizionismo social. Non per giustificare un crimine — cosa inaccettabile sempre e comunque — ma per porre una domanda scomodissima: fino a che punto il business dell'ostentazione ti dipinge un bersaglio fluorescente sulla schiena? Orologi da collezione, auto di lusso, interni della villa mostrati con orgoglio, e poi quel numero che fa saltare i nervi a mezza Italia: prima si parla di centomila euro in cassaforte, poi in diretta alla Zanzara lei parla di circa sessantamila euro in piccoli tagli messi lì appositamente per far trovare qualcosa ai rapinatori. Per chi lavora otto ore al giorno e fa i conti con il mutuo, sentire raccontare quel meccanismo come una misura di sicurezza domestica crea un abisso culturale gigantesco. Ed è proprio in quell'abisso che attecchiscono le richieste di controlli antiriciclaggio, le battute amare sulla Guardia di Finanza e la polemica infinita su chi ha scelto di pubblicare le immagini dell'assalto mentre le indagini sono ancora aperte. Infine c'è la terza narrazione, la più scivolosa e virale in assoluto: la pista dello scetticismo estremo, alimentata dal video dell'analista del linguaggio del corpo arrivato quasi a ottocentomila visualizzazioni in settantadue ore. Fermare quel singolo fotogramma della mano alla porta finestra e chiedersi 'dove sta la sorpresa?' ha ipnotizzato il web perché promette un colpo di scena da film giallo. Ma qui dobbiamo essere onesti fino in fondo con chi ci guarda, altrimenti facciamo solo cattiva informazione: un fermo immagine analizzato su YouTube non condanna e non smaschera nessuno. Chi si è appena voltato dopo aver sentito un rumore, o chi è travolto da un picco improvviso di adrenalina, non reagisce sempre come un manuale di psicologia disegnato a tavolino. E accusare una persona di essersi messa in scena la rapina per l'assicurazione senza avere in mano un solo atto della procura, senza una prova forense e davanti a lesioni dichiarate e a un bambino in casa, significa varcare un confine molto pericoloso. Se c'è una verità incontestabile oggi, è questa: la verità vera non uscirà mai da una sezione commenti di TikTok né da un sondaggio in diretta radio. Uscirà soltanto dal lavoro silenzioso degli inquirenti. Dai tabulati telefonici, dalle targhe riprese dalle telecamere stradali lungo il percorso di fuga e di quel tamponamento, dalle impronte lasciate su quella finestra, dagli accertamenti sulla finestra esatta di trenta minuti in cui l'allarme era spento, e dall'analisi integrale — non tagliata — dei filmati originali di videosorveglianza. È su quei riscontri freddi che si capirà se parliamo davvero di una banda seriale dell'Est già attiva su altri colpi, se ci sono state soffiate dall'interno o semplici appostamenti durati settimane, e come siano andate davvero le cose dal primo secondo fino alla fuga a piedi. Fino a quel momento, resta una lezione enorme per tutti quelli che vivono online — che siano imprenditori milionari o semplici spettatori. La prima riguarda il prezzo invisibile della visibilità: mostrare ogni dettaglio del proprio successo paga benissimo finché va tutto bene, ma attira occhi che non applaudono soltanto, osservano in silenzio e prendono appunti. La seconda riguarda noi che guardiamo da casa: la rabbia sociale e il sospetto fanno clic facili, fanno sentire furbi dietro lo schermo, ma la cronaca vera chiede equilibrio, pazienza e rispetto per i fatti verificabili. Adesso la palla passa a te, e sono curioso davvero di leggere un'opinione argomentata, non il solito insulto da due parole. Guardando tutti i pezzi messi insieme sul tavolo oggi — le cinque ombre alle sei del pomeriggio, la tata che salva il piccolo, il cambio di cifra sui contanti, la pubblicazione del video e l'analisi del fotogramma — qual è il dettaglio che ti ha colpito o lasciato più dubbioso in assoluto? Pensi che l'esibizione sui social abbia davvero giocato un ruolo decisivo in questa storia, oppure credi che una banda professionale ti colpirebbe comunque appena scopre la tua casa? Scrivimelo qui sotto nei commenti, perché i prossimi sviluppi ufficiali delle indagini potrebbero ancora cambiare completamente la lettura di questo caso.",
+            "target_words": 913,
+            "clip_ids": [
+              "yt_19adRCC03i0_4_15_v1",
+              "yt_19adRCC03i0_15_24_v1",
+              "yt_19adRCC03i0_26_38_v1",
+              "yt_19adRCC03i0_60_74_v1",
+              "yt_19adRCC03i0_130_142_v1",
+              "yt_19adRCC03i0_334_348_v1",
+              "yt_19adRCC03i0_363_376_v1",
+              "yt_19adRCC03i0_404_413_v1",
+              "yt_19adRCC03i0_429_437_v1",
+              "yt_19adRCC03i0_458_466_v1",
+              "yt_19adRCC03i0_473_487_v1",
+              "yt_7pVMy2EuX0k_3_16_v1",
+              "yt_7pVMy2EuX0k_65_75_v1",
+              "yt_7pVMy2EuX0k_75_86_v1",
+              "yt_7pVMy2EuX0k_140_154_v1",
+              "yt_7pVMy2EuX0k_339_351_v1",
+              "yt_7pVMy2EuX0k_373_388_v1",
+              "yt_7pVMy2EuX0k_416_428_v1",
+              "yt_7pVMy2EuX0k_442_453_v1",
+              "yt_7pVMy2EuX0k_965_980_v1",
+              "yt_7pVMy2EuX0k_994_1005_v1",
+              "yt_7pVMy2EuX0k_1047_1062_v1",
+              "yt_7pVMy2EuX0k_1073_1083_v1",
+              "yt_7pVMy2EuX0k_1124_1135_v1",
+              "yt_7pVMy2EuX0k_1147_1156_v1",
+              "yt_7pVMy2EuX0k_1170_1179_v1",
+              "yt_7pVMy2EuX0k_1215_1229_v1",
+              "yt_7pVMy2EuX0k_1303_1317_v1",
+              "yt_7pVMy2EuX0k_1393_1405_v1",
+              "yt_7pVMy2EuX0k_1471_1480_v1",
+              "yt_7pVMy2EuX0k_1512_1525_v1",
+              "yt_YClHv0iDBIM_23_38_v1",
+              "yt_YClHv0iDBIM_47_59_v1",
+              "yt_YClHv0iDBIM_61_76_v1",
+              "yt_YClHv0iDBIM_152_165_v1",
+              "yt_YClHv0iDBIM_220_233_v1",
+              "yt_YClHv0iDBIM_273_287_v1",
+              "yt_YClHv0iDBIM_373_386_v1",
+              "yt_YClHv0iDBIM_398_410_v1",
+              "yt_YClHv0iDBIM_427_439_v1",
+              "yt_zy3MKoD4ECA_2_16_v1",
+              "yt_zy3MKoD4ECA_26_45_v1",
+              "yt_zy3MKoD4ECA_52_66_v1",
+              "yt_zy3MKoD4ECA_74_94_v1",
+              "yt_zy3MKoD4ECA_99_112_v1",
+              "yt_zy3MKoD4ECA_120_133_v1",
+              "yt_zy3MKoD4ECA_133_151_v1",
+              "yt_zy3MKoD4ECA_163_174_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 3737
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "Villa Milano 02 - Longform v2 Commenti Vivi - 2026-12-22",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 27500,
+          "clips": [
+            {
+              "asset_id": "yt_LJetayjy8y4_36_45_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_LJetayjy8y4_191_204_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_LJetayjy8y4_412_425_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_LJetayjy8y4_557_571_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_LJetayjy8y4_715_729_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "capitolo-01-apertura-shock",
+            "mode": "manual",
+            "target_duration_ms": 52000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_4_15_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_3_16_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_6qUJlO4XGhk_8_22_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_NvN20PiwvMo_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-02-il-bambino-e-la-tata",
+            "mode": "manual",
+            "target_duration_ms": 60000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_15_24_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1124_1135_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_NvN20PiwvMo_83_97_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_NvN20PiwvMo_114_127_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_NvN20PiwvMo_129_142_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-03-non-era-notte",
+            "mode": "manual",
+            "target_duration_ms": 53000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_26_38_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_458_466_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_6qUJlO4XGhk_27_37_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_6qUJlO4XGhk_37_50_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_6qUJlO4XGhk_52_62_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-04-bottino-e-furia-zanzara",
+            "mode": "manual",
+            "target_duration_ms": 58000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_60_74_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_130_142_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_6qUJlO4XGhk_64_74_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_teE0CHVbf18_2_10_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_teE0CHVbf18_43_57_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-05-carabinieri-e-immagini",
+            "mode": "manual",
+            "target_duration_ms": 58000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_334_348_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_345_350_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_363_376_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_teE0CHVbf18_73_87_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_teE0CHVbf18_90_102_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-06-chi-e-maria-sole",
+            "mode": "manual",
+            "target_duration_ms": 54000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_404_413_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_429_437_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_RnpLCSxz77U_4_17_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_RnpLCSxz77U_19_29_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_RnpLCSxz77U_64_78_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-07-pistole-spranghe-est",
+            "mode": "manual",
+            "target_duration_ms": 41000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_473_487_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_487_492_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_RnpLCSxz77U_81_92_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_-ED-FCFYXpA_313_324_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-08-processo-alla-vittima",
+            "mode": "manual",
+            "target_duration_ms": 52000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_65_75_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_140_154_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_-ED-FCFYXpA_353_367_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_-ED-FCFYXpA_443_457_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-09-pubblicare-il-video-indagini",
+            "mode": "manual",
+            "target_duration_ms": 49000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_75_86_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1285_1295_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_-ED-FCFYXpA_482_496_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_LJetayjy8y4_11_25_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-10-solita-reazione-italiana",
+            "mode": "manual",
+            "target_duration_ms": 51000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_339_351_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1419_1430_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_LJetayjy8y4_47_61_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_LJetayjy8y4_74_88_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-11-i-contanti-sono-fatturati",
+            "mode": "manual",
+            "target_duration_ms": 55000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_373_388_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_416_428_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_LJetayjy8y4_213_227_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_LJetayjy8y4_320_334_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-12-velocita-paramilitare",
+            "mode": "manual",
+            "target_duration_ms": 43000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_442_453_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1170_1179_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B1j6h4yxVLk_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_B1j6h4yxVLk_17_26_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-13-natale-regala-perimetrale",
+            "mode": "manual",
+            "target_duration_ms": 43000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_506_520_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_648_658_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_779_784_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_B1j6h4yxVLk_25_39_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-14-in-diretta-sto-mettendo-pezzi",
+            "mode": "manual",
+            "target_duration_ms": 47000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_965_980_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1016_1020_v1",
+                "start_ms": 0,
+                "duration_ms": 4000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B1j6h4yxVLk_63_77_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_B1j6h4yxVLk_83_97_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-15-lividi-e-costola-incrinata",
+            "mode": "manual",
+            "target_duration_ms": 52000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_994_1005_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1047_1062_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_q53RJPPOOgQ_4_17_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_q53RJPPOOgQ_17_30_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-16-il-giallo-dei-60k",
+            "mode": "manual",
+            "target_duration_ms": 52000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1073_1083_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_q53RJPPOOgQ_30_44_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_q53RJPPOOgQ_64_78_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_q53RJPPOOgQ_112_126_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-17-entrati-dicendo-ti-ammazzo",
+            "mode": "manual",
+            "target_duration_ms": 37000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1147_1156_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_P_bc9GVgSfc_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_P_bc9GVgSfc_27_41_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-18-lallarme-spento-per-piscina",
+            "mode": "manual",
+            "target_duration_ms": 51000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1215_1229_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_P_bc9GVgSfc_41_51_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_P_bc9GVgSfc_55_69_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_P_bc9GVgSfc_79_92_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-19-pedinati-prima-del-colpo",
+            "mode": "manual",
+            "target_duration_ms": 50000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1303_1317_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1393_1405_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt__aN97Nukq_c_5_15_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt__aN97Nukq_c_28_42_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-20-guardia-armata-e-inseguimento",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1471_1480_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1477_1481_v1",
+                "start_ms": 0,
+                "duration_ms": 4000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1512_1525_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1525_1530_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt__aN97Nukq_c_56_70_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-21-laccusa-antiriciclaggio",
+            "mode": "manual",
+            "target_duration_ms": 47000,
+            "clips": [
+              {
+                "asset_id": "yt_YClHv0iDBIM_23_38_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_47_59_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_52_59_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt__aN97Nukq_c_83_96_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-22-societa-dimagrimento-e-finanza",
+            "mode": "manual",
+            "target_duration_ms": 54000,
+            "clips": [
+              {
+                "asset_id": "yt_YClHv0iDBIM_61_76_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_373_386_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_398_410_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt__aN97Nukq_c_102_116_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-23-trappola-dellesibizionismo",
+            "mode": "manual",
+            "target_duration_ms": 49000,
+            "clips": [
+              {
+                "asset_id": "yt_YClHv0iDBIM_152_165_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_169_177_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_273_287_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_GaUyLEBhufQ_17_31_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-24-ancora-gioielli-e-assicurazione",
+            "mode": "manual",
+            "target_duration_ms": 51000,
+            "clips": [
+              {
+                "asset_id": "yt_YClHv0iDBIM_220_233_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_416_424_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_427_439_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_438_442_v1",
+                "start_ms": 0,
+                "duration_ms": 4000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_GaUyLEBhufQ_193_207_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-25-800k-views-analista",
+            "mode": "manual",
+            "target_duration_ms": 47000,
+            "clips": [
+              {
+                "asset_id": "yt_zy3MKoD4ECA_2_16_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_26_45_v1",
+                "start_ms": 0,
+                "duration_ms": 19000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_6qUJlO4XGhk_8_22_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-26-la-scienza-della-sorpresa",
+            "mode": "manual",
+            "target_duration_ms": 48000,
+            "clips": [
+              {
+                "asset_id": "yt_zy3MKoD4ECA_52_66_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_74_94_v1",
+                "start_ms": 0,
+                "duration_ms": 20000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_NvN20PiwvMo_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-27-manca-la-sorpresa",
+            "mode": "manual",
+            "target_duration_ms": 53000,
+            "clips": [
+              {
+                "asset_id": "yt_zy3MKoD4ECA_99_112_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_120_133_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_NvN20PiwvMo_83_97_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_NvN20PiwvMo_114_127_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "capitolo-28-paura-non-genuina-o-shock",
+            "mode": "manual",
+            "target_duration_ms": 46000,
+            "clips": [
+              {
+                "asset_id": "yt_zy3MKoD4ECA_133_151_v1",
+                "start_ms": 0,
+                "duration_ms": 18000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_163_174_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_234_238_v1",
+                "start_ms": 0,
+                "duration_ms": 4000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_NvN20PiwvMo_129_142_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "epilogo-finale",
+            "mode": "manual",
+            "target_duration_ms": 605000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_4_15_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_15_24_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_26_38_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_60_74_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_130_142_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_334_348_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_363_376_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_404_413_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_429_437_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_458_466_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_473_487_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 10
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_3_16_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 11
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_65_75_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 12
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_75_86_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 13
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_140_154_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 14
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_339_351_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 15
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_373_388_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 16
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_416_428_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 17
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_442_453_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 18
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_965_980_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 19
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_994_1005_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 20
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1047_1062_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 21
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1073_1083_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 22
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1124_1135_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 23
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1147_1156_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 24
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1170_1179_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 25
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1215_1229_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 26
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1303_1317_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 27
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1393_1405_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 28
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1471_1480_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 29
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1512_1525_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 30
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_23_38_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 31
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_47_59_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 32
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_61_76_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 33
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_152_165_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 34
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_220_233_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 35
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_273_287_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 36
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_373_386_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 37
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_398_410_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 38
+              },
+              {
+                "asset_id": "yt_YClHv0iDBIM_427_439_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 39
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_2_16_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 40
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_26_45_v1",
+                "start_ms": 0,
+                "duration_ms": 19000,
+                "locked": true,
+                "position": 41
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_52_66_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 42
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_74_94_v1",
+                "start_ms": 0,
+                "duration_ms": 20000,
+                "locked": true,
+                "position": 43
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_99_112_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 44
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_120_133_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 45
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_133_151_v1",
+                "start_ms": 0,
+                "duration_ms": 18000,
+                "locked": true,
+                "position": 46
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_163_174_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 47
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1",
+      "editorial_gate_policy": "warn"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-request-2026-12-22-villa-milano-02-longform-v2",
+    "reason": "Rebuilt Villa Milano 02 to full 35-42 min longform with vivid, clip-specific Italian commentary replacing short boilerplate cut"
+  }
+}

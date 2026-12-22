@@ -1,0 +1,122 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=MSG27cUFsOA",
+ "title": "I veleni in giuria a Ballando con le stelle - La volta buona 11/12/2025",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Mariotto",
+  "Milly Carlucci",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-MSG27cUFsOA",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "01:07",
+   "end": "01:16",
+   "topic": "Tante concorrenti, tante altre ballerine ballano, secondo me, molto meglio di te",
+   "vector_description": "tante concorrenti altre ballerine ballano secondo molto meglio vuoi tutore casa avanza Ballando con le stelle Milly Carlucci",
+   "summary": "Tante concorrenti, tante altre ballerine ballano, secondo me, molto meglio di te. Io, se vuoi, c'ho un tutore a casa che m'avanza.",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "02:15",
+   "end": "02:29",
+   "topic": "Li metterai sabato?",
+   "vector_description": "bene mariotto metterai sabato spero domani migliorata situazione sta belli son fighi Ballando con le stelle Milly Carlucci",
+   "summary": "Eh? Li metterai sabato?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:57",
+   "end": "03:11",
+   "topic": "Dopodiché gliel'ho portata la seconda volta, gli ho detto \"Voglio gli occhiali nuovi\"",
+   "vector_description": "dopodiché gliel portata seconda volta voglio occhiali nuovi dato questi gatta presi Ballando con le stelle Milly Carlucci",
+   "summary": "Ah, ecco. Dopodiché gliel'ho portata la seconda volta, gli ho detto \"Voglio gli occhiali nuovi\"…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "03:59",
+   "end": "04:13",
+   "topic": "Quinte di Ballando con le stelle per capire se stato questo riavvicinamento",
+   "vector_description": "quinte ballando stelle capire riavvicinamento cara barbara scesa tuo terreno congeniale social Ballando con le stelle Milly Carlucci",
+   "summary": "quinte di Ballando con le stelle per capire se stato questo riavvicinamento. Cara Barbara, sono scesa sul tuo terreno, quello che ti è più congeniale quello dei social",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "04:51",
+   "end": "05:05",
+   "topic": "Sai quello che succede?",
+   "vector_description": "cose simona diciamo lamenta spesso oggetto attacco coordinato sui social sai succede Ballando con le stelle Milly Carlucci",
+   "summary": "Io so che una delle cose che Simona eh diciamo lamenta è il fatto che lei spesso sia stata oggetto di un attacco coordinato sui social. Sai quello che succede?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 6,
+   "start": "06:11",
+   "end": "06:25",
+   "topic": "Dico in televisione e te le dico in faccia",
+   "vector_description": "dico molto televisione faccia cose dici dietro diversa figlia porta casa infatti Ballando con le stelle Milly Carlucci",
+   "summary": "dico in televisione e te le dico in faccia. Tu le cose le dici dietro, è una cosa molto diversa…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:48",
+   "end": "01:58",
+   "topic": "Ex concorrenti con i loro maestri sono immagino, un po' gelosi, no?",
+   "vector_description": "mio ritirato concorrenti maestri immagino gelosi vedono ballare altra gelosia dire sta Ballando con le stelle Milly Carlucci hook",
+   "summary": "ex concorrenti con i loro maestri sono immagino, un po' gelosi, no? Quando li vedono ballare con un'altra…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "01:22",
+   "end": "01:33",
+   "topic": "Parliamo di umanità?",
+   "vector_description": "sta ritirando parliamo umanità applauso vabbè dai Ballando con le stelle Milly Carlucci hook",
+   "summary": "sta ritirando. Parliamo di umanità?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "03:54",
+   "end": "04:01",
+   "topic": "Oh, ecco, questo stavo dicendo",
+   "vector_description": "stavo dicendo creiamo ancora invece omar rocchi andato dietro quinte ballando stelle Ballando con le stelle Milly Carlucci micro",
+   "summary": "Oh, ecco, questo stavo dicendo. Non creiamo ancora perché Invece lo fa. C'è Omar Rocchi che è andato dietro le quinte di Ballando con le stelle per",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "02:29",
+   "end": "02:36",
+   "topic": "Questi di Mariotto sono E li rompe tutti",
+   "vector_description": "questi mariotto rompe tutti scusate gattina nuova tre mesi pazza buttati giù Ballando con le stelle Milly Carlucci micro",
+   "summary": "Questi di Mariotto sono E li rompe tutti. Scusate. C'è la gattina nuova, c'ha tre mesi. È una pazza. Me li ha buttati giù, se messi a giocare.",
+   "speakers": []
+  },
+  {
+   "micro_id": 3,
+   "start": "01:57",
+   "end": "02:04",
+   "topic": "Ritirato Il mio no, perché si è ritirato me",
+   "vector_description": "ritirato visto mio questi occhiali averli usati già fabio fazio son Ballando con le stelle Milly Carlucci micro",
+   "summary": "ritirato Il mio no, perché si è ritirato me. Io sono anche di questi occhiali, visto che ti ho visto averli usati già da Fabio Fazio. Quindi son",
+   "speakers": []
+  }
+ ]
+}

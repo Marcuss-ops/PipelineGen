@@ -1,0 +1,1322 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "villa_milano_02_zanzara_bottino_atleti_20261221",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "villa_milano_02_zanzara_bottino_atleti",
+      "project": "villa-milano-serie-20261221",
+      "title": "Rapina Villa Milano: il bottino milionario, i racconti in studio e il caso sicurezza",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario longform in italiano, circa 40–48 minuti. Apri con cinque clip originali brevi. Alterna raccordi narrati brevi e clip originali integrali con il loro audio. Chiudi con un solo epilogo completo di circa 10–15 minuti. Tono prudente, nessun verdetto: distingui sempre richieste, ipotesi delle parti e accertamenti giudiziari.",
+      "source": {
+        "type": "clips",
+        "topic": "Rapina Villa Milano: il bottino milionario, i racconti in studio e il caso sicurezza",
+        "source_text": "Nuova analisi della rapina in casa dell'influencer Maria Sole Barbieri a Milano con le clip inedite da La Zanzara e i commenti sulla dinamica e sul bottino.",
+        "clip_ids": [
+          "yt_19adRCC03i0_130_142_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 778,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 628,
+        "max_total_words": 1028,
+        "min_duration_ms": 706200,
+        "max_duration_ms": 1800000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "clip-description-001",
+            "kind": "narration",
+            "topic": "Non bisogna avere pietà dei rapinatori: i traumi che una famiglia subi",
+            "source_text": "In questo passaggio esaminiamo: Non bisogna avere pietà dei rapinatori: i traumi che una famiglia subi. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_19adRCC03i0_130_142_v1",
+              "yt_19adRCC03i0_15_24_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-002",
+            "kind": "narration",
+            "topic": "Parenzo sottolinea che l'assalto è avvenuto alle 18 di pomeriggio con ",
+            "source_text": "In questo passaggio esaminiamo: Parenzo sottolinea che l'assalto è avvenuto alle 18 di pomeriggio con . Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_19adRCC03i0_26_38_v1",
+              "yt_19adRCC03i0_334_348_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-003",
+            "kind": "narration",
+            "topic": "Frase di Benvenuti sull'inseguimento dei rapinatori: se qualcuno spara",
+            "source_text": "In questo passaggio esaminiamo: Frase di Benvenuti sull'inseguimento dei rapinatori: se qualcuno spara. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_19adRCC03i0_345_350_v1",
+              "yt_19adRCC03i0_363_376_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-004",
+            "kind": "narration",
+            "topic": "La donna immobilizzata dentro quella casa a Milano si chiama Mariasole",
+            "source_text": "In questo passaggio esaminiamo: La donna immobilizzata dentro quella casa a Milano si chiama Mariasole. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 33,
+            "clip_ids": [
+              "yt_19adRCC03i0_404_413_v1",
+              "yt_19adRCC03i0_429_437_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-005",
+            "kind": "narration",
+            "topic": "Era alle 6 di sera, l'unico momento in cui la coppia era scoperta dall",
+            "source_text": "In questo passaggio esaminiamo: Era alle 6 di sera, l'unico momento in cui la coppia era scoperta dall. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 36,
+            "clip_ids": [
+              "yt_19adRCC03i0_458_466_v1",
+              "yt_19adRCC03i0_473_487_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-006",
+            "kind": "narration",
+            "topic": "Maria Sole Barbieri definisce i rapinatori: erano anche atleti, immobi",
+            "source_text": "In questo passaggio esaminiamo: Maria Sole Barbieri definisce i rapinatori: erano anche atleti, immobi. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 32,
+            "clip_ids": [
+              "yt_19adRCC03i0_487_492_v1",
+              "yt_19adRCC03i0_4_15_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-007",
+            "kind": "narration",
+            "topic": "Il bottino della rapina è forse milionario: Benvenuti sostiene che la ",
+            "source_text": "In questo passaggio esaminiamo: Il bottino della rapina è forse milionario: Benvenuti sostiene che la . Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_19adRCC03i0_60_74_v1",
+              "yt_zy3MKoD4ECA_120_133_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-008",
+            "kind": "narration",
+            "topic": "La paura sul volto non è genuina: apre la bocca solo perché strilla, m",
+            "source_text": "In questo passaggio esaminiamo: La paura sul volto non è genuina: apre la bocca solo perché strilla, m. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 36,
+            "clip_ids": [
+              "yt_zy3MKoD4ECA_133_151_v1",
+              "yt_zy3MKoD4ECA_163_174_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-009",
+            "kind": "narration",
+            "topic": "Frase criptica di chiusura: il più pulito ha la rogna e qui non si fa ",
+            "source_text": "In questo passaggio esaminiamo: Frase criptica di chiusura: il più pulito ha la rogna e qui non si fa . Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 38,
+            "clip_ids": [
+              "yt_zy3MKoD4ECA_234_238_v1",
+              "yt_zy3MKoD4ECA_26_45_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-010",
+            "kind": "narration",
+            "topic": "L'analista apre raccontando il successo del video sulla rapina: quasi ",
+            "source_text": "In questo passaggio esaminiamo: L'analista apre raccontando il successo del video sulla rapina: quasi . Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 33,
+            "clip_ids": [
+              "yt_zy3MKoD4ECA_2_16_v1",
+              "yt_zy3MKoD4ECA_52_66_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-011",
+            "kind": "narration",
+            "topic": "La sorpresa sul volto ha caratteristiche precise: sopracciglia alzate,",
+            "source_text": "In questo passaggio esaminiamo: La sorpresa sul volto ha caratteristiche precise: sopracciglia alzate,. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_zy3MKoD4ECA_74_94_v1",
+              "yt_zy3MKoD4ECA_99_112_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-012",
+            "kind": "narration",
+            "topic": "Frase criptica di Maria Sole Barbieri ai critici: pensieri facili per ",
+            "source_text": "In questo passaggio esaminiamo: Frase criptica di Maria Sole Barbieri ai critici: pensieri facili per . Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1016_1020_v1",
+              "yt_7pVMy2EuX0k_1047_1062_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-013",
+            "kind": "narration",
+            "topic": "Svelato il dettaglio dei contanti: non erano 100.000 ma circa 60.000 e",
+            "source_text": "In questo passaggio esaminiamo: Svelato il dettaglio dei contanti: non erano 100.000 ma circa 60.000 e. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 34,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1073_1083_v1",
+              "yt_7pVMy2EuX0k_1124_1135_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-014",
+            "kind": "narration",
+            "topic": "Hook drammatico: i rapinatori sono entrati ripetendo ti ammazzo, e lei",
+            "source_text": "In questo passaggio esaminiamo: Hook drammatico: i rapinatori sono entrati ripetendo ti ammazzo, e lei. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 33,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1147_1156_v1",
+              "yt_7pVMy2EuX0k_1170_1179_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-015",
+            "kind": "narration",
+            "topic": "Spiegazione dell'allarme spento: lavoranti in piscina andavano e veniv",
+            "source_text": "In questo passaggio esaminiamo: Spiegazione dell'allarme spento: lavoranti in piscina andavano e veniv. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 31,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1215_1229_v1",
+              "yt_7pVMy2EuX0k_1285_1295_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-016",
+            "kind": "narration",
+            "topic": "Maria Sole Barbieri spiega di aver pubblicato il video perché rarament",
+            "source_text": "In questo passaggio esaminiamo: Maria Sole Barbieri spiega di aver pubblicato il video perché rarament. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 33,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_1303_1317_v1",
+              "yt_7pVMy2EuX0k_1393_1405_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "clip-description-017",
+            "kind": "narration",
+            "topic": "I giornali sono sconvolti dal bottino: un milione di euro tra cui 100.",
+            "source_text": "In questo passaggio esaminiamo: I giornali sono sconvolti dal bottino: un milione di euro tra cui 100.. Le immagini e i commenti aiutano a ricostruire la sequenza dei fatti e i dettagli emersi nel dibattito.",
+            "target_words": 35,
+            "clip_ids": [
+              "yt_7pVMy2EuX0k_140_154_v1",
+              "yt_7pVMy2EuX0k_1419_1430_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo finale e punti ancora aperti",
+            "source_text": "Guardando alla rapina in villa a Milano nel suo insieme, il caso di Maria Sole Barbieri ha aperto due dibattiti paralleli: da un lato la ricostruzione tecnica dell'irruzione e del bottino stimato, dall'altro la reazione dell'opinione pubblica e della politica su sicurezza domestica e legittima difesa. I racconti emersi nei programmi radiofonici e televisivi mettono in luce un copione che gli investigatori analizzano con estrema prudenza: tempi di ingresso, conoscenza degli spazi, movimenti dei responsabili e riscontri oggettivi raccolti dalle forze dell'ordine. Finché le verifiche non sono concluse, ogni valutazione sulla dinamica esatta e sull'entità reale del danno resta legata agli atti ufficiali e non alle dichiarazioni più forti rilasciate in diretta. In studio e sui social, la stessa sequenza genera interpretazioni opposte: c'è chi invoca pene più severe e strumenti più ampi per chi subisce un'intrusione in casa, e chi richiama la necessità di evitare escalation incontrollate lasciando l'accertamento ai magistrati. Quel che resta fermo è l'impatto umano dell'episodio su chi vive la propria casa come luogo sicuro. Nei prossimi aggiornamenti conteranno soprattutto i risultati delle indagini: eventuali identificazioni, tracciamenti e conferme sui movimenti prima e dopo la fuga. Secondo te, quale aspetto di questa vicenda pesa di più nel dibattito sulla sicurezza in Italia?",
+            "target_words": 206,
+            "clip_ids": [
+              "yt_19adRCC03i0_130_142_v1",
+              "yt_19adRCC03i0_15_24_v1",
+              "yt_19adRCC03i0_26_38_v1",
+              "yt_19adRCC03i0_334_348_v1",
+              "yt_19adRCC03i0_345_350_v1",
+              "yt_19adRCC03i0_363_376_v1",
+              "yt_19adRCC03i0_404_413_v1",
+              "yt_19adRCC03i0_429_437_v1",
+              "yt_19adRCC03i0_458_466_v1",
+              "yt_19adRCC03i0_473_487_v1",
+              "yt_19adRCC03i0_487_492_v1",
+              "yt_19adRCC03i0_4_15_v1",
+              "yt_19adRCC03i0_60_74_v1",
+              "yt_zy3MKoD4ECA_120_133_v1",
+              "yt_zy3MKoD4ECA_133_151_v1",
+              "yt_zy3MKoD4ECA_163_174_v1",
+              "yt_zy3MKoD4ECA_234_238_v1",
+              "yt_zy3MKoD4ECA_26_45_v1",
+              "yt_zy3MKoD4ECA_2_16_v1",
+              "yt_zy3MKoD4ECA_52_66_v1",
+              "yt_zy3MKoD4ECA_74_94_v1",
+              "yt_zy3MKoD4ECA_99_112_v1",
+              "yt_7pVMy2EuX0k_1016_1020_v1",
+              "yt_7pVMy2EuX0k_1047_1062_v1",
+              "yt_7pVMy2EuX0k_1073_1083_v1",
+              "yt_7pVMy2EuX0k_1124_1135_v1",
+              "yt_7pVMy2EuX0k_1147_1156_v1",
+              "yt_7pVMy2EuX0k_1170_1179_v1",
+              "yt_7pVMy2EuX0k_1215_1229_v1",
+              "yt_7pVMy2EuX0k_1285_1295_v1",
+              "yt_7pVMy2EuX0k_1303_1317_v1",
+              "yt_7pVMy2EuX0k_1393_1405_v1",
+              "yt_7pVMy2EuX0k_140_154_v1",
+              "yt_7pVMy2EuX0k_1419_1430_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 578
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "villa-milano-02-zanzara-bottino-atleti-20261221",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 27500,
+          "clips": [
+            {
+              "asset_id": "yt_LJetayjy8y4_36_45_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_LJetayjy8y4_191_204_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_LJetayjy8y4_412_425_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_LJetayjy8y4_557_571_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_LJetayjy8y4_715_729_v1",
+              "start_ms": 1,
+              "duration_ms": 5500,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "clip-description-001",
+            "mode": "manual",
+            "target_duration_ms": 21000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_130_142_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_15_24_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-002",
+            "mode": "manual",
+            "target_duration_ms": 26000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_26_38_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_334_348_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-003",
+            "mode": "manual",
+            "target_duration_ms": 18000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_345_350_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_363_376_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-004",
+            "mode": "manual",
+            "target_duration_ms": 17000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_404_413_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_429_437_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-005",
+            "mode": "manual",
+            "target_duration_ms": 22000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_458_466_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_473_487_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-006",
+            "mode": "manual",
+            "target_duration_ms": 16000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_487_492_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_4_15_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-007",
+            "mode": "manual",
+            "target_duration_ms": 27000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_60_74_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_120_133_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-008",
+            "mode": "manual",
+            "target_duration_ms": 29000,
+            "clips": [
+              {
+                "asset_id": "yt_zy3MKoD4ECA_133_151_v1",
+                "start_ms": 0,
+                "duration_ms": 18000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_163_174_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-009",
+            "mode": "manual",
+            "target_duration_ms": 23000,
+            "clips": [
+              {
+                "asset_id": "yt_zy3MKoD4ECA_234_238_v1",
+                "start_ms": 0,
+                "duration_ms": 4000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_26_45_v1",
+                "start_ms": 0,
+                "duration_ms": 19000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-010",
+            "mode": "manual",
+            "target_duration_ms": 28000,
+            "clips": [
+              {
+                "asset_id": "yt_zy3MKoD4ECA_2_16_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_52_66_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-011",
+            "mode": "manual",
+            "target_duration_ms": 33000,
+            "clips": [
+              {
+                "asset_id": "yt_zy3MKoD4ECA_74_94_v1",
+                "start_ms": 0,
+                "duration_ms": 20000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_99_112_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-012",
+            "mode": "manual",
+            "target_duration_ms": 19000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1016_1020_v1",
+                "start_ms": 0,
+                "duration_ms": 4000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1047_1062_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-013",
+            "mode": "manual",
+            "target_duration_ms": 21000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1073_1083_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1124_1135_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-014",
+            "mode": "manual",
+            "target_duration_ms": 18000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1147_1156_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1170_1179_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-015",
+            "mode": "manual",
+            "target_duration_ms": 24000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1215_1229_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1285_1295_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-016",
+            "mode": "manual",
+            "target_duration_ms": 26000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1303_1317_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1393_1405_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "clip-description-017",
+            "mode": "manual",
+            "target_duration_ms": 25000,
+            "clips": [
+              {
+                "asset_id": "yt_7pVMy2EuX0k_140_154_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1419_1430_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "epilogo-finale",
+            "mode": "manual",
+            "target_duration_ms": 393000,
+            "clips": [
+              {
+                "asset_id": "yt_19adRCC03i0_130_142_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_15_24_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_26_38_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_334_348_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_345_350_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_363_376_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_404_413_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_429_437_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_458_466_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_473_487_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_487_492_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 10
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_4_15_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 11
+              },
+              {
+                "asset_id": "yt_19adRCC03i0_60_74_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 12
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_120_133_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 13
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_133_151_v1",
+                "start_ms": 0,
+                "duration_ms": 18000,
+                "locked": true,
+                "position": 14
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_163_174_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 15
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_234_238_v1",
+                "start_ms": 0,
+                "duration_ms": 4000,
+                "locked": true,
+                "position": 16
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_26_45_v1",
+                "start_ms": 0,
+                "duration_ms": 19000,
+                "locked": true,
+                "position": 17
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_2_16_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 18
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_52_66_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 19
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_74_94_v1",
+                "start_ms": 0,
+                "duration_ms": 20000,
+                "locked": true,
+                "position": 20
+              },
+              {
+                "asset_id": "yt_zy3MKoD4ECA_99_112_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 21
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1016_1020_v1",
+                "start_ms": 0,
+                "duration_ms": 4000,
+                "locked": true,
+                "position": 22
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1047_1062_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 23
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1073_1083_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 24
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1124_1135_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 25
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1147_1156_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 26
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1170_1179_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 27
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1215_1229_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 28
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1285_1295_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 29
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1303_1317_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 30
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1393_1405_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 31
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_140_154_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 32
+              },
+              {
+                "asset_id": "yt_7pVMy2EuX0k_1419_1430_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 33
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1",
+      "editorial_gate_policy": "warn"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-goal-2026-12-21-villa-milano-02",
+    "reason": "Goal batch 2026-12-21: Rapina Villa Milano: il bottino milionario, i racconti in studio e il caso sicurezza (subtitles.enabled=true, VOICEOVER_DUCKED_CLIP, start_ms=0)"
+  }
+}

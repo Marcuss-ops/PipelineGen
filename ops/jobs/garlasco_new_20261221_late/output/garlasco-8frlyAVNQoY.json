@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=8frlyAVNQoY",
+ "title": "Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano",
+ "channel": "Tg1",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:16",
+   "end": "00:29",
+   "topic": "Ricordiamo che l'ex comandante dei RIS è",
+   "vector_description": "ris effettuati dai vennero mai comunicati difesa alberto stasi magistrati oggi pomeriggio alberto stasi luciano garofano Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi",
+   "summary": "effettuati dai RIS, che però non vennero mai comunicati né alla difesa di Alberto Stasi né ai magistrati. Oggi pomeriggio invece, sarà la volta di Luciano Garofano che verrà, in questo caso interrogato qui in Procura a Pavia…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:45",
+   "end": "00:59",
+   "topic": "Falso in perizia a Milano ha indagato il genetista forense Francesco De Stefano",
+   "vector_description": "servizio falso perizia milano indagato genetista forense francesco stefano centro dell inchiesta francesco de stefano Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi",
+   "summary": "servizio. servizio…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:27",
+   "end": "01:41",
+   "topic": "Intanto a Pavia continua il lavoro della Procura",
+   "vector_description": "già nessuna attività stefano condizionato condanna stasi tutte operazioni vennero svolte contraddittorio luciano garofano Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi",
+   "summary": "già nel 2014. Nessuna attività di De Stefano ha condizionato la condanna di Stasi e tutte le operazioni vennero svolte in contraddittorio tra le parti ha fatto sapere il legale del genetista…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:45",
+   "end": "01:56",
+   "topic": "Per false informazioni ai PM, era stato proprio lui a chiedere di parlare con i",
+   "vector_description": "false informazioni proprio lui chiedere parlare magistrati focus sugli esami comunicati dai alberto marino Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi",
+   "summary": "per false informazioni ai PM, era stato proprio lui a chiedere di parlare con i magistrati. Il focus è sugli esami del 2007 non comunicati dai RIS alla difesa di Stasi e alla Procura…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:05",
+   "end": "00:18",
+   "topic": "Consulente di Alberto Stasi",
+   "vector_description": "alberto consulente stasi sentito persona informata sui fatti testimone attenzione magistrati sempre alberto stasi Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi hook",
+   "summary": "consulente di Alberto Stasi. È stato sentito come persona informata sui fatti, cioè come testimone…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:19",
+   "end": "01:29",
+   "topic": "Con la linea paterna di Andrea Sempio",
+   "vector_description": "linea paterna andrea sempio sospetto magistrati potesse giungere queste conclusioni già nessuna andrea sempio Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "con la linea paterna di Andrea Sempio. Il sospetto dei magistrati è che si potesse giungere a queste conclusioni già nel 2014…"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:57",
+   "end": "01:03",
+   "topic": "Nel processo di Appello bis che portò alla condanna di Stasi, aveva definito le tracce",
+   "vector_description": "chiara processo appello bis portò condanna stasi definito tracce comparabili Garlasco Garlasco, oggi l'interrogatorio dell'ex comandante RIS Garofano Chiara Poggi Alberto Stasi micro",
+   "summary": "di Chiara. Nel processo di Appello bis che portò alla condanna di Stasi, aveva definito le tracce non comparabili, ma aveva"
+  }
+ ]
+}

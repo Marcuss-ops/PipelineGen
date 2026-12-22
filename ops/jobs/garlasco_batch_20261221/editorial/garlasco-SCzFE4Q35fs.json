@@ -1,0 +1,89 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=SCzFE4Q35fs",
+ "title": "Garlasco, sentito in Procura Marco Poggi che difende Sempio",
+ "channel": "Tg1",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Tg1 Garlasco, sentito in Procura Marco Poggi"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Andrea Sempio",
+  "Marco Poggi",
+  "Chiara Poggi",
+  "Alberto Stasi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-SCzFE4Q35fs",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "Le telecamere non riescono a cogliere la sua espressione mentre lascia la procura",
+   "vector_description": "telecamere riescono cogliere espressione mentre lascia procura andrea sempio guida dell auto andrea sempio Garlasco Tg1 Garlasco, sentito in Procura Marco Poggi Chiara Poggi Alberto Stasi",
+   "summary": "Le telecamere non riescono a cogliere la sua espressione mentre lascia la procura. Andrea Sempio è alla guida dell'auto su cui ci sono anche i suoi legali…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:27",
+   "end": "00:40",
+   "topic": "Secondo la difesa non ci sarebbe stata",
+   "vector_description": "crimine lui vediamo possono collocare scena commesso proprio aspettavano confessione oggi confessa Garlasco Tg1 Garlasco, sentito in Procura Marco Poggi Chiara Poggi Alberto Stasi",
+   "summary": "vediamo come mi possono collocare in una scena del crimine che io un crimine che io non ho commesso\". Quindi lui è proprio non so, si aspettavano una confessione oggi, ma lui non confessa quello che non ha fatto…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:59",
+   "end": "01:13",
+   "topic": "Sede opportuna quando voi legali mi direte di chiarire le situazioni\"",
+   "vector_description": "sede opportuna legali direte chiarire situazioni pistola fumante crede innocenza marco poggi marco poggi Garlasco Tg1 Garlasco, sentito in Procura Marco Poggi Chiara Poggi Alberto Stasi",
+   "summary": "sede opportuna quando voi legali mi direte di chiarire le situazioni\". Questa per voi non è la pistola fumante?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:07",
+   "end": "01:20",
+   "topic": "\"Non l'ho mai visto né aperto in compagnia di Sempio\"",
+   "vector_description": "crede innocenza marco poggi fratello chiara convocato persona informata sui fatti ore marco poggi Garlasco Tg1 Garlasco, sentito in Procura Marco Poggi Chiara Poggi Alberto Stasi",
+   "summary": "No. Crede nella sua innocenza Marco Poggi il fratello di Chiara convocato come persona informata sui fatti…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:46",
+   "end": "00:57",
+   "topic": "Trasmissione televisiva, un soliloquio pur sapendo di essere ascoltato dagli",
+   "vector_description": "trasmissione televisiva soliloquio pur sapendo ascoltato dagli investigatori uscito calma vabbè elementi Garlasco Tg1 Garlasco, sentito in Procura Marco Poggi Chiara Poggi Alberto Stasi hook",
+   "summary": "trasmissione televisiva, un soliloquio pur sapendo di essere ascoltato dagli investigatori. Quando è uscito con calma ha detto \"Vabbè, ma gli elementi sono questi?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:16",
+   "end": "00:24",
+   "topic": "Lui continua a dire",
+   "vector_description": "vero assassino garlasco frasi intercettate anticipate tg1 confessione lui continua dire Tg1 Garlasco, sentito in Procura Marco Poggi Chiara Poggi Alberto Stasi micro",
+   "summary": "il vero assassino di Garlasco, che nelle frasi intercettate anticipate dal TG1 ci sia la confessione. Lui continua a dire",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:38",
+   "end": "00:44",
+   "topic": "Non confessa quello che non ha fatto",
+   "vector_description": "confessa secondo difesa sarebbe alcuna ammissione frasi intercettate sarebbero sorta commento Garlasco Tg1 Garlasco, sentito in Procura Marco Poggi Chiara Poggi Alberto Stasi micro",
+   "summary": "non confessa quello che non ha fatto. Secondo la difesa non ci sarebbe stata alcuna ammissione, le frasi intercettate sarebbero una sorta di commento ad una",
+   "speakers": []
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=aC-vL01QO8Y",
+ "title": "Il dopo cena ballando con le stelle...dove è finita barbara D'Urso?",
+ "channel": "",
+ "subject": "Ballando con le stelle",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:10",
+   "end": "00:21",
+   "topic": "Pozzi John, 10!",
+   "vector_description": "pozzi john andiamo Ballando con le stelle Milly Carlucci",
+   "summary": "10! Pozzi John, 10!…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:23",
+   "end": "00:36",
+   "topic": "Piove, è presto e noi già abbiamo del vino rosso?",
+   "vector_description": "già smesso ripreso capisco piove presto abbiamo vino rosso bene perfetto tutto Ballando con le stelle Milly Carlucci",
+   "summary": "Ma capisco. Piove, è presto e noi già abbiamo del vino rosso?…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:44",
+   "end": "00:55",
+   "topic": "Buongiorno e questa è alta è una delle ultime pillole della cena di Ballando con le",
+   "vector_description": "giorno buongiorno alta ultime pillole cena ballando stelle vogliamo sapere dov finita barbara d'urso Ballando con le stelle Milly Carlucci",
+   "summary": "Giorno. Buongiorno e questa è alta è una delle ultime pillole della cena di Ballando con le stelle e anche vogliamo sapere dov'è finita Barbara D'Urso, come mai è"
+  },
+  {
+   "clip_id": 4,
+   "start": "00:50",
+   "end": "00:55",
+   "topic": "Lasciate un commento",
+   "vector_description": "buongiorno alta ultime pillole cena ballando stelle vogliamo sapere dov finita barbara barbara d'urso Ballando con le stelle Milly Carlucci",
+   "summary": "Buongiorno e questa è alta è una delle ultime pillole della cena di Ballando con le stelle e anche vogliamo sapere dov'è finita Barbara D'Urso, come mai è andata via e qual è il nuovo lavoro che sta facendo. Lasciate un commento."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:34",
+   "end": "00:44",
+   "topic": "Io invece ho smesso di ballare 5 giorni fa e ancora sono viva",
+   "vector_description": "ciao giorno ripreso invece smesso ballare giorni ancora viva tornata buongiorno Ballando con le stelle Milly Carlucci hook",
+   "summary": "ripreso. Io invece ho smesso di ballare 5 giorni fa e ancora sono viva…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:03",
+   "end": "00:10",
+   "topic": "Un brindisi a Pozzi John che non è stato ingraziato",
+   "vector_description": "pozzi john ingraziato brindisi Ballando con le stelle Milly Carlucci micro",
+   "summary": "Un brindisi a Pozzi John che non è stato ingraziato. ingraziato. 10! 10! Pozzi John, 10!"
+  }
+ ]
+}

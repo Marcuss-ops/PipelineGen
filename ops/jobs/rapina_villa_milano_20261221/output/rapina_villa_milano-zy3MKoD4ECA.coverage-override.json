@@ -1,0 +1,27 @@
+{
+ "reason": "video Il Commissario Spina di 4:35: contenuto tecnico interamente nei primi 3 minuti, coda promo corso esclusa di proposito dal progetto editoriale",
+ "date": "2026-12-21",
+ "video_id": "zy3MKoD4ECA",
+ "batch": "rapina_villa_milano-zy3MKoD4ECA",
+ "report": {
+  "video_id": "zy3MKoD4ECA",
+  "duration_s": 275.0,
+  "clips": 8,
+  "hooks": 1,
+  "micros": 1,
+  "min_clips": 3,
+  "min_hooks": 0,
+  "min_micro": 0,
+  "bucket_min": 10,
+  "buckets_covered": 1,
+  "min_buckets": 2,
+  "max_gap_min": 1.7,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "buckets 1 < 2"
+  ],
+  "soft_failures": [],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

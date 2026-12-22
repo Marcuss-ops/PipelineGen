@@ -1,0 +1,109 @@
+{
+  "updated_at": "2026-12-21T20:15:00Z",
+  "drive_parent": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+  "goal": "2 Fredo Bang + 3 Sauce Walka update arrested + 2 Villa Milano + 3 Riccardo Argint (plus Subway Attack 01 v20 subs+audio)",
+  "already_delivered_before_goal": [
+    {
+      "slug": "villa-milano-01-v34",
+      "drive_file_id": "1LBxQ4BUvTaTuyXYgh_v1ca7sLSLa6Ljj",
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true
+    },
+    {
+      "slug": "subway-attack-01-v19-no-subs",
+      "drive_file_id": "1w_hQdnoUCph-ShOoyh_ktn3io-wgcA2p",
+      "audio_silence_s": 0.0,
+      "subtitles_verified": false,
+      "note": "Replaced by subway-attack-01-v20 (subtitles.enabled=true)"
+    }
+  ],
+  "active": [
+    {
+      "group": "argint",
+      "slug": "argint-01-v20",
+      "job_id": "job_1797882439018818885_f8dabaaa",
+      "payload": "refactored/ops/jobs/batch_20261219/payloads-clean-20261221/argint-01-ricostruzione-indagine-v20.generate.json",
+      "stock_enabled": "disabled",
+      "subtitles_enabled": true,
+      "audio_silence_s": 0.0
+    },
+    {
+      "group": "subway",
+      "slug": "subway-attack-01-v20",
+      "job_id": "job_1797883143894540829_0d7bc251",
+      "payload": "refactored/ops/jobs/batch_20261219/payloads-clean-20261221/subway-attack-01-jacky-liang-v20.generate.json",
+      "stock_enabled": "disabled",
+      "subtitles_enabled": true
+    }
+  ],
+  "queue_ready_preflight_ok": [
+    {
+      "group": "villa",
+      "slug": "villa-milano-02-zanzara-bottino-atleti",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/villa-milano-02-zanzara-bottino-atleti.generate.json",
+      "stock_enabled": "disabled",
+      "subtitles_enabled": true
+    },
+    {
+      "group": "villa",
+      "slug": "villa-milano-03-reazioni-indagini-dibattito",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/villa-milano-03-reazioni-indagini-dibattito.generate.json",
+      "stock_enabled": "disabled",
+      "subtitles_enabled": true
+    },
+    {
+      "group": "argint",
+      "slug": "argint-02-via-dezza-cinquecento-metri",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/argint-02-via-dezza-cinquecento-metri.generate.json",
+      "stock_enabled": "disabled",
+      "subtitles_enabled": true
+    },
+    {
+      "group": "argint",
+      "slug": "argint-03-memoriale-voci-punti-aperti",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/argint-03-memoriale-voci-punti-aperti.generate.json",
+      "stock_enabled": "disabled",
+      "subtitles_enabled": true
+    },
+    {
+      "group": "fredo",
+      "slug": "boosie-fredo-01-family-ban-tbg-chain",
+      "payload": "refactored/ops/jobs/boosie_fredo_rapdaily_20261219/payloads-longform-v3-20261221/boosie-fredo-01-family-ban-tbg-chain.longform-v3-subs-audio.generate.json",
+      "stock_enabled": "enabled",
+      "stock_folder_id": "13WTrQ08LtF4du7LjjOTnU8PAHMTVF4Gb",
+      "subtitles_enabled": true
+    },
+    {
+      "group": "fredo",
+      "slug": "boosie-fredo-02-80k-loan-vladtv-war",
+      "payload": "refactored/ops/jobs/boosie_fredo_rapdaily_20261219/payloads-longform-v3-20261221/boosie-fredo-02-80k-loan-vladtv-war.longform-v3-subs-audio.generate.json",
+      "stock_enabled": "enabled",
+      "stock_folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
+      "subtitles_enabled": true
+    },
+    {
+      "group": "sauce_walka",
+      "slug": "sauce-walka-upd-01-public-defender-federal-court",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-01-public-defender-federal-court.generate.json",
+      "stock_enabled": "enabled",
+      "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+      "subtitles_enabled": true
+    },
+    {
+      "group": "sauce_walka",
+      "slug": "sauce-walka-upd-02-fbi-1m-claims-court-docs",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-02-fbi-1m-claims-court-docs.generate.json",
+      "stock_enabled": "enabled",
+      "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+      "subtitles_enabled": true
+    },
+    {
+      "group": "sauce_walka",
+      "slug": "sauce-walka-upd-03-fredo-bang-hiphop-reacts",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-03-fredo-bang-hiphop-reacts.generate.json",
+      "stock_enabled": "enabled",
+      "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+      "subtitles_enabled": true
+    }
+  ]
+}

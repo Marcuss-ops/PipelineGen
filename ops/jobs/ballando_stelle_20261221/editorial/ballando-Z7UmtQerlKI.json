@@ -1,0 +1,87 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=Z7UmtQerlKI",
+ "title": "Ballando con le Stelle, colpo di scena in finale! Noemi Bocchi tra dol",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Noemi Bocchi",
+  "Giovanni Pernice",
+  "Milly Carlucci",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-Z7UmtQerlKI",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:19",
+   "topic": "Stasera per la finale di Ballando con le stelle c'è stato un problema",
+   "vector_description": "finale gamba stasera ballando stelle problema mentre noemi bocchi stava scaldando giovanni noemi bocchi giovanni pernice Ballando con le stelle Milly Carlucci",
+   "summary": "Stasera per la finale di Ballando con le stelle c'è stato un problema. Mentre Noemi Bocchi si stava scaldando con Giovanni Pernice ha avuto una contrattura nella parte alta della gamba…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:09",
+   "end": "00:22",
+   "topic": "Stasera per la finale di Ballando con le stelle c'è stato un problema (2)",
+   "vector_description": "finale gamba stasera ballando stelle problema mentre noemi bocchi stava scaldando giovanni noemi bocchi giovanni pernice Ballando con le stelle Milly Carlucci",
+   "summary": "Stasera per la finale di Ballando con le stelle c'è stato un problema. Mentre Noemi Bocchi si stava scaldando con Giovanni Pernice ha avuto una contrattura nella parte alta della gamba…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:38",
+   "end": "00:50",
+   "topic": "Non si arrendono mai",
+   "vector_description": "arrendono mai ballo tango argentino giovanni pernice orgoglioso allieva tutto percorso saranno giovanni pernice Ballando con le stelle Milly Carlucci",
+   "summary": "Non si arrendono mai. Il loro ballo è il tango argentino e Giovanni Pernice è orgoglioso della sua allieva e di tutto il loro percorso…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:18",
+   "end": "01:31",
+   "topic": "È andata, è andata alla grande",
+   "vector_description": "andata grande quella balla meglio tutte coraggiosa ritornare pista migliore tango argentino Ballando con le stelle Milly Carlucci",
+   "summary": "È andata, è andata alla grande. È quella che balla meglio di tutte ed è stata coraggiosa a ritornare in pista…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:50",
+   "end": "01:01",
+   "topic": "Saranno loro i vincitori di Ballando?",
+   "vector_description": "saranno vincitori ballando pensiamo proprio nonostante contrattura bravi serata Ballando con le stelle Milly Carlucci hook",
+   "summary": "Saranno loro i vincitori di Ballando? Pensiamo proprio di sì, perché nonostante la contrattura sono stati i più bravi della serata.",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:27",
+   "end": "00:34",
+   "topic": "Favoriti della finale e stasera scendono in pista per ultimi, ma con una grinta enorme",
+   "vector_description": "favoriti finale stasera scendono pista ultimi grinta enorme Ballando con le stelle Milly Carlucci micro",
+   "summary": "favoriti della finale e stasera scendono in pista per ultimi, ma con una grinta enorme.",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:22",
+   "end": "00:27",
+   "topic": "Poverina, proprio in finale, ma ha ballato lo stesso",
+   "vector_description": "finale gamba poverina proprio ballato stesso favoriti stasera scendono pista Ballando con le stelle Milly Carlucci micro",
+   "summary": "gamba. Poverina, proprio in finale, ma ha ballato lo stesso. Loro sono tra i favoriti della finale e stasera scendono in pista",
+   "speakers": []
+  }
+ ]
+}

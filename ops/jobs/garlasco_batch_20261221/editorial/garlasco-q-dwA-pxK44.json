@@ -1,0 +1,88 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=q-dwA-pxK44",
+ "title": "Garlasco, il presunto depistaggio dei RIS -  \"Si assumano la loro responsabilità\"",
+ "channel": "Tg1",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "Tg1 Garlasco, il presunto depistaggio dei RI"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Chiara Poggi",
+  "Alberto Stasi",
+  "Andrea Sempio"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-q-dwA-pxK44",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:22",
+   "end": "00:35",
+   "topic": "Legali dell'unico condannato che Alberto Stasi, l'ex fidanzato di Chiara Poggi e gli",
+   "vector_description": "alberto stasi legali dell unico condannato fidanzato chiara poggi atti consentiranno completare chiara poggi alberto stasi Garlasco Tg1 Garlasco, il presunto depistaggio dei RI",
+   "summary": "legali dell'unico condannato che Alberto Stasi, l'ex fidanzato di Chiara Poggi e gli atti consentiranno loro di completare la richiesta di revisione per il loro assistito. Il giorno dopo la clamorosa svolta gli avvocati di Alberto Stasi entrano in procura per ritirare",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:49",
+   "end": "01:03",
+   "topic": "Ha sbagliato, chi ha fatto quello che ha fatto, le proprie responsabilità",
+   "vector_description": "sbagliato proprie responsabilità magistrati pavia chiamare causa vertici ris parma avrebbero nascosto Garlasco Tg1 Garlasco, il presunto depistaggio dei RI Chiara Poggi Alberto Stasi",
+   "summary": "ha sbagliato, chi ha fatto quello che ha fatto, le proprie responsabilità. Sono i magistrati di Pavia a chiamare in causa i vertici del RIS di Parma del 2007…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:05",
+   "end": "01:19",
+   "topic": "Io non mi sono mai occupato di valutazione, tant'è vero di interpretazione dei profili",
+   "vector_description": "stasi genetista ufficiale dell arma giorgio portera nega lui eseguire quegli esami Garlasco Tg1 Garlasco, il presunto depistaggio dei RI Chiara Poggi Alberto Stasi",
+   "summary": "Stasi. Il genetista ed ex ufficiale dell'arma Giorgio Portera nega di essere stato lui ad eseguire quegli esami…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:33",
+   "end": "01:47",
+   "topic": "Della vittima contesta convinta che la verità sia già scritta nella sentenza della",
+   "vector_description": "vittima contesta convinta verità già scritta sentenza cassazione difesa nuovo indagato intanto andrea sempio Garlasco Tg1 Garlasco, il presunto depistaggio dei RI Chiara Poggi Alberto Stasi",
+   "summary": "della vittima contesta convinta che la verità sia già scritta nella sentenza della Cassazione. La difesa del nuovo indagato intanto prepara le contromosse partendo dall'impronta a pallini sulla scena del delitto…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:11",
+   "end": "00:24",
+   "topic": "Lo fanno, hanno ritirato gli atti anche i legali dell'unico condannato che Alberto",
+   "vector_description": "legali unico difendono indagato andrea sempio giorni tempo preparare controdeduzioni ribattere accuse chiara poggi alberto stasi andrea sempio Garlasco Tg1 Garlasco, il presunto depistaggio dei RI hook",
+   "summary": "legali che difendono l'unico indagato cioè Andrea Sempio, hanno 20 giorni di tempo per preparare le loro controdeduzioni per ribattere alle accuse proprio dei magistrati pavesi…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:33",
+   "end": "00:43",
+   "topic": "Clamorosa svolta gli avvocati di Alberto Stasi entrano in procura per ritirare gli",
+   "vector_description": "clamorosa svolta avvocati alberto stasi entrano procura ritirare ultimi atti dell inchiesta alberto stasi Garlasco Tg1 Garlasco, il presunto depistaggio dei RI Chiara Poggi micro",
+   "summary": "clamorosa svolta gli avvocati di Alberto Stasi entrano in procura per ritirare gli ultimi atti dell'inchiesta…",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:01",
+   "end": "01:07",
+   "topic": "Negativi sulla presenza del DNA della vittima sui pedali della bicicletta di Stasi",
+   "vector_description": "negativi presenza dna vittima sui pedali bicicletta stasi genetista ufficiale Garlasco Tg1 Garlasco, il presunto depistaggio dei RI Chiara Poggi Alberto Stasi micro",
+   "summary": "negativi sulla presenza del DNA della vittima sui pedali della bicicletta di Stasi. Il genetista ed ex ufficiale",
+   "speakers": []
+  }
+ ]
+}

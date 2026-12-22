@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=ChdKdby2wfQ",
+ "title": "Garlasco, la mail di Marino: \"Mi assumo la responsabilità\"",
+ "channel": "DarkSide - Storia Segreta d'Italia",
+ "subject": "Garlasco",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:20",
+   "topic": "Arriviamo al punto forse più caldo di un documento che già di per sé è rovente",
+   "vector_description": "inviata arriviamo punto forse caldo documento già rovente giorno prima vergare queste Garlasco Garlasco, la mail di Marino: \"Mi assumo la responsabilità\" Chiara Poggi Alberto Stasi",
+   "summary": "E arriviamo al punto forse più caldo di un documento che già di per sé è rovente. Il giorno prima di vergare queste parole, i magistrati acquisiscono un'email inviata da Marino al Colonnello Donghi…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:33",
+   "end": "00:47",
+   "topic": "Precisamente Marino scrive, aperte",
+   "vector_description": "condotta quantificazione leggiamo dunque tale email indagato ammette aver alterato tabella originale Garlasco Garlasco, la mail di Marino: \"Mi assumo la responsabilità\" Chiara Poggi Alberto Stasi",
+   "summary": "quantificazione. Leggiamo dunque che in tale email l'indagato ammette di aver alterato la tabella originale, fornendo una spiegazione inverosimile della sua condotta…"
+  },
+  {
+   "clip_id": 3,
+   "start": "00:53",
+   "end": "01:07",
+   "topic": "All'epoca l'interesse del PM sembrava relativo unicamente alla suggestiva, tra",
+   "vector_description": "parentesi relazione campione bup bis faccia riferimento lavaggio provetta residuo chiusa all Garlasco Garlasco, la mail di Marino: \"Mi assumo la responsabilità\" Chiara Poggi Alberto Stasi",
+   "summary": "relazione al campione BUP bis e non so a cosa faccia riferimento, tra parentesi un lavaggio in provetta? Un residuo?…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:14",
+   "end": "01:26",
+   "topic": "Picogrammi per microlitro e in quell'ottica abbiamo trasmesso i dati",
+   "vector_description": "picogrammi microlitro quell ottica abbiamo trasmesso dati assumo pienamente responsabilità averlo escluso Garlasco Garlasco, la mail di Marino: \"Mi assumo la responsabilità\" Chiara Poggi Alberto Stasi",
+   "summary": "picogrammi per microlitro e in quell'ottica abbiamo trasmesso i dati. Mi assumo pienamente la responsabilità di averlo escluso dal report."
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:24",
+   "end": "00:35",
+   "topic": "Stampa della notizia in merito alla difformità delle tue tabelle di quantificazione",
+   "vector_description": "quantificazione stampa notizia merito difformità tue tabelle leggiamo dunque tale email indagato Garlasco Garlasco, la mail di Marino: \"Mi assumo la responsabilità\" Chiara Poggi Alberto Stasi hook",
+   "summary": "stampa della notizia in merito alla difformità delle tue tabelle di quantificazione. quantificazione…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:47",
+   "end": "00:53",
+   "topic": "Precisamente Marino scrive, aperte virgolette, è stato escluso dalla trasmissione",
+   "vector_description": "condotta precisamente marino scrive aperte virgolette escluso trasmissione esiste relazione campione bup Garlasco Garlasco, la mail di Marino: \"Mi assumo la responsabilità\" Chiara Poggi Alberto Stasi micro",
+   "summary": "condotta. Precisamente Marino scrive, aperte virgolette, è stato escluso dalla trasmissione perché non esiste in relazione al campione BUP bis e non so a"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:05",
+   "end": "01:10",
+   "topic": "Unicamente alla suggestiva, tra virgolette, questione del medesimo valore di",
+   "vector_description": "unicamente suggestiva virgolette questione medesimo valore quantificazione campioni Garlasco Garlasco, la mail di Marino: \"Mi assumo la responsabilità\" Chiara Poggi Alberto Stasi micro",
+   "summary": "unicamente alla suggestiva, tra virgolette, questione del medesimo valore di quantificazione per i campioni"
+  }
+ ]
+}

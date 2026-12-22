@@ -1,0 +1,92 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=CH_RBGTPIfk",
+ "title": "Monica Guerritore eliminata da Ballando 2026: la replica a Mariotto",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Noemi Bocchi",
+  "Barbara D'Urso",
+  "Guillermo Mariotto",
+  "Milly Carlucci",
+  "Aurora Ramazzotti",
+  "Monica Guerritore",
+  "Mariotto",
+  "Rossella Erra",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-CH_RBGTPIfk",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:02",
+   "end": "00:16",
+   "topic": "Monica Guerritore non trattiene una stoccata a Guillermo Mariotto dopo la sua clamorosa",
+   "vector_description": "monica guerritore trattiene stoccata guillermo mariotto dopo clamorosa eliminazione ballando stelle attrice guillermo mariotto monica guerritore Ballando con le stelle Milly Carlucci",
+   "summary": "Monica Guerritore non trattiene una stoccata a Guillermo Mariotto dopo la sua clamorosa eliminazione a Ballando con le stelle…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:38",
+   "end": "00:52",
+   "topic": "D'Urso ha manifestato il suo disappunto dichiarando che avrebbe preferito un podio",
+   "vector_description": "guerritore bocchi urso manifestato disappunto dichiarando avrebbe preferito podio composto monica aurora noemi bocchi aurora ramazzotti monica guerritore mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "D'Urso ha manifestato il suo disappunto dichiarando che avrebbe preferito un podio composto da Monica Guerritore, Aurora Ramazzotti e Noemi Bocchi. Bocchi…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "01:05",
+   "end": "01:18",
+   "topic": "Ha ringraziato i telespettatori, Milly Carlucci, tutta la squadra di Ballando e",
+   "vector_description": "guerritore dopo finale attrice condiviso sui social numerosi messaggi solidarietà ricevuti pubblico milly carlucci Ballando con le stelle",
+   "summary": "Guerritore. Eh, ma va!…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:22",
+   "end": "01:36",
+   "topic": "Poi annunciato Ci ritroverete in piazza con le nostre storie e i nostri balli",
+   "vector_description": "poi annunciato ritroverete piazza nostre storie nostri balli conclusione elegante avventura conquistato guillermo mariotto monica guerritore mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "poi annunciato Ci ritroverete in piazza con le nostre storie e i nostri balli. Una conclusione elegante per un'avventura che ha conquistato tantissimi spettatori…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:26",
+   "end": "00:36",
+   "topic": "Tutti i giurati avevano espresso la loro preferenza per l'attrice, tranne Guillermo",
+   "vector_description": "punti tutti giurati espresso preferenza attrice tranne guillermo mariotto decisione infuriare rossella guillermo mariotto rossella erra Ballando con le stelle Milly Carlucci hook",
+   "summary": "669 punti. Tutti i giurati avevano espresso la loro preferenza per l'attrice, tranne Guillermo Mariotto…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:58",
+   "end": "01:05",
+   "topic": "Da bordo pista è arrivata una risposta tanto breve quanto pungente, attribuita proprio",
+   "vector_description": "bordo pista arrivata risposta tanto breve quanto pungente attribuita proprio monica guerritore monica guerritore Ballando con le stelle Milly Carlucci micro",
+   "summary": "Ma da bordo pista è arrivata una risposta tanto breve quanto pungente, attribuita proprio a Monica Guerritore. Eh, ma va! Dopo la finale",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:34",
+   "end": "00:39",
+   "topic": "Anche Barbara D'Urso ha manifestato il suo disappunto",
+   "vector_description": "rossella erra secondo proprio quella paletta avrebbe cambiato destino guerritore barbara urso barbara d'urso rossella erra Ballando con le stelle Milly Carlucci micro",
+   "summary": "Rossella Erra, secondo la quale proprio quella paletta avrebbe cambiato il destino della Guerritore. Anche Barbara D'Urso ha manifestato il suo disappunto",
+   "speakers": []
+  }
+ ]
+}

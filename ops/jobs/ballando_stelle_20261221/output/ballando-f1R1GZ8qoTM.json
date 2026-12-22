@@ -1,0 +1,68 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=f1R1GZ8qoTM",
+ "title": "Ballando con le stelle, BUFERA su Mariotto: scoppia la polemica",
+ "channel": "",
+ "subject": "Ballando con le stelle",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:16",
+   "topic": "49 punti su 50, quattro giudici a favore e niente, fuori dalla gara",
+   "vector_description": "mariotto punti quattro giudici favore niente fuori gara ballando stelle scherzi parte guillermo mariotto monica guerritore Ballando con le stelle Milly Carlucci",
+   "summary": "49 punti su 50, quattro giudici a favore e niente, fuori dalla gara. Ma siamo a Ballando con le stelle o su Scherzi a parte?…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:43",
+   "end": "00:57",
+   "topic": "Mai se aspettarti un passo di danza o un botta e risposta",
+   "vector_description": "mai aspettarti passo danza botta risposta mariotto sta replica guerritore eliminata voto Ballando con le stelle Milly Carlucci",
+   "summary": "mai se aspettarti un passo di danza o un botta e risposta. Mariotto però non ci sta e replica…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:10",
+   "end": "01:24",
+   "topic": "Completamente differenti",
+   "vector_description": "parte completamente differenti cambiare preferenza mica reato insomma palette premiano monica pubblico guillermo mariotto mariotto rossella erra Ballando con le stelle Milly Carlucci",
+   "summary": "completamente differenti. Cambiare preferenza non è mica un reato…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:26",
+   "end": "01:38",
+   "topic": "O da quella di Rossella Erra?",
+   "vector_description": "quella rossella erra ancora sazi scoop invito guardare video sicuramente farà riflettere rossella erra Ballando con le stelle Milly Carlucci",
+   "summary": "o da quella di Rossella Erra? Ma se non siete ancora sazi di scoop, vi invito a guardare questo video, che sicuramente vi farà riflettere e non poco…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:16",
+   "end": "00:30",
+   "topic": "Decisivo, Mariotto aveva dato un bel 10 a Monica Guerritore e Luca Urso",
+   "vector_description": "monica decisivo mariotto dato bel guerritore luca urso poi scontro alberto ravagnani monica guerritore rossella erra Ballando con le stelle Milly Carlucci hook",
+   "summary": "decisivo, Mariotto aveva dato un bel 10 a Monica Guerritore e Luca Urso. Poi nello scontro con Alberto Ravagnani ed Erika Martinelli, cambia preferenza…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:38",
+   "end": "00:45",
+   "topic": "Secondo me il bello di Ballando, ormai, è anche questo",
+   "vector_description": "niente male secondo bello ballando ormai sai mai aspettarti passo danza botta mariotto Ballando con le stelle Milly Carlucci micro",
+   "summary": "niente male. Secondo me il bello di Ballando, ormai, è anche questo. Non sai mai se aspettarti un passo di danza o un botta e risposta. Mariotto però non ci sta e replica."
+  },
+  {
+   "micro_id": 2,
+   "start": "01:22",
+   "end": "01:28",
+   "topic": "Questo ambaradan, da che parte state?",
+   "vector_description": "parte ambaradan guillermo mariotto quella rossella erra guillermo mariotto rossella erra Ballando con le stelle Milly Carlucci micro",
+   "summary": "questo ambaradan, da che parte state? Siete dalla parte di Guillermo Mariotto o da quella di Rossella Erra? Ma se non"
+  }
+ ]
+}

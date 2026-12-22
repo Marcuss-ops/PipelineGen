@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=WG-r-aCGTMw",
+ "title": "Ballando con le Stelle: vincono Noemi Bocchi e Giovanni Pernice",
+ "channel": "",
+ "subject": "Ballando con le stelle",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:04",
+   "end": "00:18",
+   "topic": "I vincitori di Ballando con le stelle",
+   "vector_description": "giovanni poi lui credo tutto speravamo vincitori ballando stelle credevate prima noemia Ballando con le stelle Milly Carlucci",
+   "summary": "I vincitori di Ballando con le stelle. Ci credevate prima Noemia e poi Giovanni…"
+  },
+  {
+   "clip_id": 2,
+   "start": "01:26",
+   "end": "01:40",
+   "topic": "Fatto grazie a lui, né solo editamente",
+   "vector_description": "tutti maestro persona speciale ringrazio arrivata tutto ricevuto questi complimenti positivi giuria Ballando con le stelle Milly Carlucci",
+   "summary": "te. No, è stato un maestro, una persona speciale e lo ringrazio perché se sono arrivata a fare tutto questo se ho ricevuto tutti questi complimenti positivi dalla giuria e da tutti colori…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:42",
+   "end": "01:56",
+   "topic": "Sei stata veramente una bravissima",
+   "vector_description": "grazie poter allieva lui credevo sapevo proprio mettere due passi insieme ringrazio Ballando con le stelle Milly Carlucci",
+   "summary": "grazie a lui perché io ne ci credevo e né sapevo proprio di poter f di poter mettere due passi insieme. Grazie…"
+  },
+  {
+   "clip_id": 4,
+   "start": "02:55",
+   "end": "03:09",
+   "topic": "Stato veramente così la doccia fredda che ci ha fatto tremare veramente perché ho detto",
+   "vector_description": "veramente così doccia fredda tremare succederà perdiamo nostre principali concorrenti proprio quasi Ballando con le stelle Milly Carlucci",
+   "summary": "stato veramente così la doccia fredda che ci ha fatto tremare veramente perché ho detto che succederà perdiamo una delle nostre principali eh concorrenti proprio così sul quasi quando siamo arrivati a finale e invece ce l'ha fatta. Mira"
+  },
+  {
+   "clip_id": 5,
+   "start": "03:13",
+   "end": "03:27",
+   "topic": "Com'è stata per te questa edizione dei record?",
+   "vector_description": "edizione record tutto andato bene credo ancora volta pubblico ballo voglia divertimento Ballando con le stelle Milly Carlucci",
+   "summary": "sia tutto è andato bene e credo che ancora una volta per il pubblico, il ballo, la voglia di fare divertimento. Com'è stata per te questa edizione dei record?…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "00:28",
+   "end": "00:37",
+   "topic": "Alla fine ha vinto ha vinto il ballo",
+   "vector_description": "vinto vittoria fine ballo ballerai continuerai ballare soprattutto dedichi Ballando con le stelle Milly Carlucci hook",
+   "summary": "e alla fine ha vinto ha vinto il ballo. Ballerai, continuerai a ballare e soprattutto questa vittoria a chi la dedichi?…"
+  },
+  {
+   "hook_id": 2,
+   "start": "00:35",
+   "end": "00:45",
+   "topic": "Soprattutto questa vittoria a chi la dedichi?",
+   "vector_description": "vittoria soprattutto dedichi miei figli sin dall inizio iniziato tutto regalargli leggerezza Ballando con le stelle Milly Carlucci hook",
+   "summary": "soprattutto questa vittoria a chi la dedichi? Allora, questa vittoria l'ha detto ai miei figli, l'ho detto sin dall'inizio, è iniziato tutto questo per loro per regalargli un po' di leggerezza e di eh qualche sorriso e continuerò a"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "01:38",
+   "end": "01:42",
+   "topic": "Positivi dalla giuria e da tutti colori",
+   "vector_description": "grazie lui positivi giuria tutti colori solo editamente credevo Ballando con le stelle Milly Carlucci micro",
+   "summary": "positivi dalla giuria e da tutti colori. Fatto grazie a lui, né solo editamente grazie a lui perché io ne ci credevo e"
+  },
+  {
+   "micro_id": 2,
+   "start": "00:21",
+   "end": "00:28",
+   "topic": "Risultato, come tutti gli altri sicuramente",
+   "vector_description": "vinto risultato tutti altri sicuramente sempre nemy allieva suol dire fine ballo Ballando con le stelle Milly Carlucci micro",
+   "summary": "risultato, come tutti gli altri sicuramente. Io ho sempre detto che Nemy è stata una un'allieva, come suol dire e alla fine ha vinto ha vinto il ballo."
+  }
+ ]
+}

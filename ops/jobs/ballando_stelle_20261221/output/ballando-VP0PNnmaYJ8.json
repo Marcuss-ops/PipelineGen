@@ -1,0 +1,84 @@
+{
+ "video_url": "https://www.youtube.com/watch?v=VP0PNnmaYJ8",
+ "title": "RaiNews Ballando con le stelle: Noemi Bocchi e Giovanni Pernice vincono la ventunesima edizione",
+ "channel": "",
+ "subject": "Ballando con le stelle",
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:23",
+   "end": "00:36",
+   "topic": "Vince [urlo] Noemi Bocchi col 52% dei voti!",
+   "vector_description": "noemi urlo vince bocchi col voti grande secondo posto aurora ramazzotti nikita noemi bocchi aurora ramazzotti nikita perotti Ballando con le stelle Milly Carlucci",
+   "summary": "Noemi! E vince [urlo] Noemi Bocchi col 52% dei voti!…"
+  },
+  {
+   "clip_id": 2,
+   "start": "00:58",
+   "end": "01:12",
+   "topic": "Procediamo alla premiazione prima di tutto, dei secondi classificati",
+   "vector_description": "secondi classificati qua procediamo premiazione prima tutto alberto matano barbara urso consegnano barbara d'urso aurora ramazzotti alberto matano Ballando con le stelle Milly Carlucci",
+   "summary": "Da là. Qua…"
+  },
+  {
+   "clip_id": 3,
+   "start": "01:43",
+   "end": "01:57",
+   "topic": "Momento di brindare!",
+   "vector_description": "momento brindare adesso consegnano coppa ivan zazzaroni guillermo mariotto qui noemi bocchi noemi bocchi giovanni pernice guillermo mariotto ivan zazzaroni Ballando con le stelle Milly Carlucci",
+   "summary": "momento di brindare! Adesso consegnano la coppa Ivan Zazzaroni e Guillermo Mariotto…"
+  },
+  {
+   "clip_id": 4,
+   "start": "01:58",
+   "end": "02:12",
+   "topic": "Simone di Pasquale, brindisi per i nostri vincitori!",
+   "vector_description": "pronto andiamo brindisi eccolo mettiamo dai simone pasquale nostri vincitori Ballando con le stelle Milly Carlucci",
+   "summary": "Eccolo! Pronto?…"
+  },
+  {
+   "clip_id": 5,
+   "start": "02:52",
+   "end": "03:06",
+   "topic": "Complimenti alla coppia vincitrice!",
+   "vector_description": "libera grazie complimenti coppia vincitrice meritato veramente percorso durissimo bravi sentite adesso Ballando con le stelle Milly Carlucci",
+   "summary": "No! Complimenti alla coppia vincitrice!…"
+  }
+ ],
+ "hook_clips": [
+  {
+   "hook_id": 1,
+   "start": "01:12",
+   "end": "01:22",
+   "topic": "Classificati ad Aurora Ramazzotti e Nikita Perotti",
+   "vector_description": "complimenti classificati aurora ramazzotti nikita perotti eccovi qua consegna coppa aurora ramazzotti nikita perotti Ballando con le stelle Milly Carlucci hook",
+   "summary": "classificati ad Aurora Ramazzotti e Nikita Perotti. Complimenti!…"
+  },
+  {
+   "hook_id": 2,
+   "start": "03:06",
+   "end": "03:10",
+   "topic": "Grazie a tutti voi, grazie veramente",
+   "vector_description": "grazie orgoglioso basta tutti veramente giovanni zola finalmente ballo vinto Ballando con le stelle Milly Carlucci hook",
+   "summary": "Basta! Grazie a tutti voi, grazie veramente…"
+  }
+ ],
+ "micro_clips": [
+  {
+   "micro_id": 1,
+   "start": "00:36",
+   "end": "00:44",
+   "topic": "Ramazzotti e Nikita Perotti!",
+   "vector_description": "complimenti ramazzotti nikita perotti noemi giovanni avanziamo nikita perotti Ballando con le stelle Milly Carlucci micro",
+   "summary": "Ramazzotti e Nikita Perotti! Complimenti, complimenti a Noemi e a Giovanni! E allora avanziamo"
+  },
+  {
+   "micro_id": 2,
+   "start": "01:33",
+   "end": "01:41",
+   "topic": "Adesso [applauso] [applauso] vi prego, accomodatevi a bordo campo",
+   "vector_description": "adesso applauso prego accomodatevi bordo campo sale podio coppia asp Ballando con le stelle Milly Carlucci micro",
+   "summary": "E adesso [applauso] [applauso] vi prego, accomodatevi a bordo campo. E adesso sale sul podio la coppia di Asp"
+  }
+ ]
+}

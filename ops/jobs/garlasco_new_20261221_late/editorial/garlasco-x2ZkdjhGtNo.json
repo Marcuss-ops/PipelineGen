@@ -1,0 +1,88 @@
+{
+ "group": "garlasco",
+ "video_url": "https://www.youtube.com/watch?v=x2ZkdjhGtNo",
+ "title": "GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO?",
+ "channel": "Canale 122 - Fatti di Nera",
+ "celebrity": "Garlasco",
+ "editorial_topics": [
+  "GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO?"
+ ],
+ "speakers": [],
+ "mentioned_people": [
+  "Andrea Sempio",
+  "Chiara Poggi",
+  "Alberto Stasi"
+ ],
+ "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+ "subfolder_name": "20261221-clips-x2ZkdjhGtNo",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:06",
+   "end": "00:20",
+   "topic": "Andrea Sempio non sarebbe andato a processo?",
+   "vector_description": "processo lui andrea sempio sarebbe andato ritengo molto difficile massimo continua sostenere andrea sempio Garlasco GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO? Chiara Poggi Alberto Stasi",
+   "summary": "Andrea Sempio non sarebbe andato a processo? processo?…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:23",
+   "end": "00:37",
+   "topic": "Offrirebbe naturalmente il suo contributo",
+   "vector_description": "spot confidato spera ancora ritornare difesa sempio farebbe molto volentieri offrirebbe naturalmente Garlasco GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO? Chiara Poggi Alberto Stasi",
+   "summary": "suo, perché me l'ha confidato, spera ancora di ritornare nella difesa di Sempio, lo farebbe molto volentieri. Offrirebbe naturalmente il suo contributo…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:41",
+   "end": "00:54",
+   "topic": "Proprio che lui avesse la voglia di voler continuare a difendere Andrea Sempio",
+   "vector_description": "lui sempio andrea proprio avesse voglia voler continuare difendere sta aspettando quella andrea sempio Garlasco GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO? Chiara Poggi Alberto Stasi",
+   "summary": "proprio che lui avesse la voglia di voler continuare a difendere Andrea Sempio. Lui sta aspettando da quella telefonata che Sempio fece quando eravamo a tavola io e lui, quando vidi sul display Andrea Sempio che comunicava",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "00:57",
+   "end": "01:06",
+   "topic": "A lui con due battute non la mia famiglia non si avvale, io non mi avvalgo più della",
+   "vector_description": "lui due battute mia famiglia avvale avvalgo difesa sta ancora aspettando studio Garlasco GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO? Chiara Poggi Alberto Stasi",
+   "summary": "a lui con due battute non la mia famiglia non si avvale, io non mi avvalgo più della sua difesa. Lui lo sta ancora aspettando a studio da quel messaggino da e da quella telefonata che ricevette in un",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "00:54",
+   "end": "00:59",
+   "topic": "Sul display Andrea Sempio che comunicava a lui con due battute non la mia famiglia non",
+   "vector_description": "display andrea sempio comunicava lui due battute mia famiglia avvale avvalgo difesa andrea sempio Garlasco GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO? Chiara Poggi Alberto Stasi hook",
+   "summary": "sul display Andrea Sempio che comunicava a lui con due battute non la mia famiglia non si avvale, io non mi avvalgo più della sua difesa.",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "00:03",
+   "end": "00:07",
+   "topic": "Se Massimo Lovati avesse continuato ad avere la difesa di Andrea Sempio, oggi Andrea",
+   "vector_description": "andrea sempio massimo lovati avesse continuato difesa oggi sarebbe andato processo andrea sempio Garlasco GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO? Chiara Poggi Alberto Stasi micro",
+   "summary": "se Massimo Lovati avesse continuato ad avere la difesa di Andrea Sempio, oggi Andrea Sempio non sarebbe andato a processo?",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:18",
+   "end": "00:25",
+   "topic": "Rifacimento delle vecchie",
+   "vector_description": "rifacimento vecchie lui cuor confidato spera ancora ritornare difesa Garlasco GARLASCO, LOVATI DIFENDEREBBE ANCORA ANDREA SEMPIO? Chiara Poggi Alberto Stasi micro",
+   "summary": "rifacimento delle vecchie. Lui in cuor suo, perché me l'ha confidato, spera ancora di ritornare nella difesa di",
+   "speakers": []
+  }
+ ]
+}

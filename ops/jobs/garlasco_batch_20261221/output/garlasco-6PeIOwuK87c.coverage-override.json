@@ -1,0 +1,27 @@
+{
+ "reason": "short/longform garlasco: windows ancorate alle cue, copertura parziale accettata (policy batch 2026-12-21)",
+ "date": "2026-12-21",
+ "video_id": "6PeIOwuK87c",
+ "batch": "garlasco-6PeIOwuK87c",
+ "report": {
+  "video_id": "6PeIOwuK87c",
+  "duration_s": 176.0,
+  "clips": 5,
+  "hooks": 2,
+  "micros": 2,
+  "min_clips": 3,
+  "min_hooks": 0,
+  "min_micro": 0,
+  "bucket_min": 10,
+  "buckets_covered": 1,
+  "min_buckets": 2,
+  "max_gap_min": 0.7,
+  "missing_buckets": [],
+  "duplicate_topics": [],
+  "failures": [
+   "buckets 1 < 2"
+  ],
+  "soft_failures": [],
+  "status": "COVERAGE_INSUFFICIENT"
+ }
+}

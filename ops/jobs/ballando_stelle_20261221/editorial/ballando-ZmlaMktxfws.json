@@ -1,0 +1,108 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=ZmlaMktxfws",
+ "title": "Ballando con le stelle, chi vincerà la finale? Ecco le coppie favorite",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Noemi Bocchi",
+  "Giovanni Pernice",
+  "Milly Carlucci",
+  "Nikita Perotti",
+  "Monica Guerritore",
+  "Mariotto",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-ZmlaMktxfws",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:18",
+   "end": "00:32",
+   "topic": "Come rito collettivo del sabato sera",
+   "vector_description": "personaggi rito collettivo sabato sera palco pronte giocarsi finale sette coppie mostrato monica guerritore Ballando con le stelle Milly Carlucci",
+   "summary": "come rito collettivo del sabato sera. Sul palco, pronte a giocarsi la finale sette coppie che c'hanno mostrato non solo i passi perfetti, ma anche la verità dietro le maschere dei personaggi…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "01:31",
+   "end": "01:44",
+   "topic": "When you hit the dance floor E per finire, la sorpresa Noemi Bocchi",
+   "vector_description": "alberto ravagnani sacerdote ballando erica martinelli poi regalato partecipazioni insolite discusse edizione noemi bocchi Ballando con le stelle Milly Carlucci",
+   "summary": "Alberto Ravagnani, ex sacerdote ballando con Erica Martinelli ci ha poi regalato una delle partecipazioni più insolite e discusse di questa edizione definendo la danza un modo per riappropriarsi del suo corpo e dargli voce…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "02:00",
+   "end": "02:14",
+   "topic": "Questa è una specie di prefinale",
+   "vector_description": "milly casa carlucci padrona regista silenziosa capace sempre tenere insieme maniera esemplare milly carlucci Ballando con le stelle",
+   "summary": "lei, Milly Carlucci, padrona di casa e regista silenziosa, capace come sempre di tenere insieme in maniera esemplare il ballo, le scintille della giuria e soprattutto le emozioni di chi guarda da casa. Milly!…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "03:18",
+   "end": "03:31",
+   "topic": "Prima dei 90 anni verrà a fare il ballerino per una notte",
+   "vector_description": "libera comunque lui mano prima anni verrà ballerino notte ridacchiare sarà così mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "prima dei 90 anni verrà a fare il ballerino per una notte. Non ridacchiare perché sarà così…",
+   "speakers": []
+  },
+  {
+   "clip_id": 5,
+   "start": "03:37",
+   "end": "03:51",
+   "topic": "Dell'educazione che deve essere portata",
+   "vector_description": "deve fai dell educazione portata trovo tutto scorretto voti ultimo pare così Ballando con le stelle Milly Carlucci",
+   "summary": "dell'educazione che deve essere portata. Io trovo del tutto scorretto che tu voti per ultimo e che fai quello che ti pare fai così, ti, pi, pi, pi, pi e uno deve affidare la propria sorte Allora…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:44",
+   "end": "01:58",
+   "topic": "When you hit the dance floor E per finire, la sorpresa Noemi Bocchi che, assieme a",
+   "vector_description": "when you hit the dance floor finire sorpresa noemi bocchi assieme giovanni noemi bocchi giovanni pernice milly carlucci Ballando con le stelle hook",
+   "summary": "When you hit the dance floor E per finire, la sorpresa Noemi Bocchi che, assieme a Giovanni Pernice, è riuscita a passare da una notorietà legata soprattutto alla sua vita privata a una presenza televisiva in prima persona che non ha…",
+   "speakers": []
+  },
+  {
+   "hook_id": 2,
+   "start": "00:55",
+   "end": "01:05",
+   "topic": "Red balls of fire!",
+   "vector_description": "aurore ramazzotti invece grazie guida nikita perotti saputo spogliarsi etichetta familiare raccontare nikita perotti Ballando con le stelle Milly Carlucci hook",
+   "summary": "Aurore Ramazzotti, invece, grazie anche alla guida di Nikita Perotti, ha saputo spogliarsi di ogni etichetta familiare per raccontare finalmente se stessa e la sua emotività, anche rispetto al rapporto con i genitori. Red balls of fire!",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:42",
+   "end": "01:46",
+   "topic": "When you hit the dance floor E per finire, la sorpresa Noemi Bocchi che, assieme a (2)",
+   "vector_description": "when you hit the dance floor finire sorpresa noemi bocchi assieme giovanni noemi bocchi giovanni pernice Ballando con le stelle Milly Carlucci micro",
+   "summary": "When you hit the dance floor E per finire, la sorpresa Noemi Bocchi che, assieme a Giovanni Pernice, è",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "01:27",
+   "end": "01:33",
+   "topic": "Coordinazione atletica in ritmo e leggerezza",
+   "vector_description": "leggerezza coordinazione atletica ritmo life alberto ravagnani sacerdote ballando erica martinelli poi Ballando con le stelle Milly Carlucci micro",
+   "summary": "coordinazione atletica in ritmo e leggerezza. leggerezza. It's my life Alberto Ravagnani, ex sacerdote ballando con Erica Martinelli ci ha poi regalato una delle partecipazioni più",
+   "speakers": []
+  }
+ ]
+}

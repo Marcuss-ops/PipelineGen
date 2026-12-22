@@ -1,0 +1,88 @@
+{
+ "group": "ballando",
+ "video_url": "https://www.youtube.com/watch?v=Lr_ID1Xbf_Y",
+ "title": "Ballando con le Stelle, Guillermo Mariotto contro Barbara d'Urso",
+ "channel": "",
+ "celebrity": "Ballando con le stelle",
+ "editorial_topics": [],
+ "speakers": [],
+ "mentioned_people": [
+  "Barbara D'Urso",
+  "Guillermo Mariotto",
+  "Milly Carlucci",
+  "Mariotto",
+  "Paolo Belli"
+ ],
+ "folder_id": "10AyqXm6tJ_orBhsXdg3AF21u-2B-4VE9",
+ "subfolder_name": "20261221-clips-Lr_ID1Xbf_Y",
+ "max_clip": 14,
+ "clips": [
+  {
+   "clip_id": 1,
+   "start": "00:03",
+   "end": "00:16",
+   "topic": "Tutto comincia quando Barbara prende la",
+   "vector_description": "barbara guillermo mariotto risparmia urso nemmeno durante finale ballando stelle smorfie frecciatine barbara d'urso guillermo mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "Guillermo Mariotto non risparmia Barbara D'Urso nemmeno durante la finale di Ballando con le stelle. Tra smorfie frecciatine e gesti di esultanza, il comportamento dello stilista nei confronti della collega sta facendo discutere il pubblico…",
+   "speakers": []
+  },
+  {
+   "clip_id": 2,
+   "start": "00:39",
+   "end": "00:53",
+   "topic": "Proprio a Barbara D'Urso",
+   "vector_description": "barbara tutto proprio urso alberto ravagnani accusa averlo nemmeno guardato faccia mariotto barbara d'urso milly carlucci Ballando con le stelle",
+   "summary": "proprio a Barbara D'Urso. Ma non è tutto…",
+   "speakers": []
+  },
+  {
+   "clip_id": 3,
+   "start": "00:55",
+   "end": "01:09",
+   "topic": "Muti, da quando sei andata via, la luce si è spenta sulla giuria",
+   "vector_description": "muti poco dopo milly carlucci saluta concorrenti presenti studio scambia qualche parola milly carlucci mariotto Ballando con le stelle",
+   "summary": "poco dopo. Milly Carlucci saluta gli ex concorrenti presenti in studio e scambia qualche parola con Ornella Muti…",
+   "speakers": []
+  },
+  {
+   "clip_id": 4,
+   "start": "01:18",
+   "end": "01:32",
+   "topic": "Semplici provocazioni televisive oppure qualcosa di più?",
+   "vector_description": "oppure comportamento solleva interrogativi rapporto due giurati già protagonisti diverse tensioni corso barbara d'urso guillermo mariotto mariotto Ballando con le stelle Milly Carlucci",
+   "summary": "Un comportamento che solleva interrogativi sul rapporto tra i due giurati, già protagonisti di diverse tensioni nel corso dell'edizione. Semplici provocazioni televisive oppure qualcosa di più?…",
+   "speakers": []
+  }
+ ],
+ "hooks": [
+  {
+   "hook_id": 1,
+   "start": "01:30",
+   "end": "01:38",
+   "topic": "Oppure il suo atteggiamento fa semplicemente parte del personaggio?",
+   "vector_description": "parte secondo guillermo mariotto superato limite rispetto confronti barbara urso oppure atteggiamento barbara d'urso guillermo mariotto Ballando con le stelle Milly Carlucci hook",
+   "summary": "Secondo voi, Guillermo Mariotto ha superato il limite del rispetto nei confronti di Barbara D'Urso? Oppure il suo atteggiamento fa semplicemente parte del personaggio?…",
+   "speakers": []
+  }
+ ],
+ "micro": [
+  {
+   "micro_id": 1,
+   "start": "01:11",
+   "end": "01:18",
+   "topic": "Si è spenta sulla giuria",
+   "vector_description": "spenta giuria tutto indicando proprio barbara urso studio cala silenzio imbarazzante comportamento barbara d'urso Ballando con le stelle Milly Carlucci micro",
+   "summary": "si è spenta sulla giuria. Il tutto indicando proprio Barbara D'Urso. In studio cala un silenzio imbarazzante. Un comportamento che solleva",
+   "speakers": []
+  },
+  {
+   "micro_id": 2,
+   "start": "00:19",
+   "end": "00:26",
+   "topic": "Parola per commentare l'esibizione di Anna Safroncik e Leonardo Lini",
+   "vector_description": "parola commentare esibizione anna safroncik leonardo lini conduttrice nemmeno tempo definirli bravissimi mariotto Ballando con le stelle Milly Carlucci micro",
+   "summary": "parola per commentare l'esibizione di Anna Safroncik e Leonardo Lini. La conduttrice non fa nemmeno in tempo a definirli bravissimi che Mariotto inizia",
+   "speakers": []
+  }
+ ]
+}
