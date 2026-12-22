@@ -64,3 +64,12 @@ PY
 
 **Resta per la chiusura:** Operatore approva (o richiede) le soglie su uno schema Sauce-like; i warning appaiono nel piano prima del fan-out.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Operatore approva (o richiede) le soglie su uno schema Sauce-like; i warning appaiono nel piano prima del fan-out.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

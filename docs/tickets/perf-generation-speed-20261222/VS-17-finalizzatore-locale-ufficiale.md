@@ -92,3 +92,12 @@ go test ./internal/capabilities/scripts/finaljob -run 'Cancel|Receipt|Plan' -cou
 
 **Resta per la chiusura:** Runner che usa il finalizzatore al posto del watcher `watch_local_job.py`; un solo publisher per output in un job reale.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Runner che usa il finalizzatore al posto del watcher `watch_local_job.py`; un solo publisher per output in un job reale.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

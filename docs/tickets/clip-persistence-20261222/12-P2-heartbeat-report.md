@@ -125,3 +125,13 @@ reale.
 
 **Rimane da fare:** confermare il heartbeat in un wait reale e confrontare il
 report generato con i report storici (che non vanno riscritti).
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** APERTO · P2 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Il heartbeat va osservato in un batch reale.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

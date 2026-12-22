@@ -155,3 +155,13 @@ senza interventi manuali.
 
 Solo dopo questi passi la wave può passare a `RISOLTA`. Nessun job storico è
 stato toccato.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PARZIALE · P0 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Ambiente isolato con PostgreSQL strumentato e trace `CommitTxRaw`/`metadata_json`; replay dei sei batch; canary reale 5–10 clip con `extract.calls` costante e zero duplicati; `clips_finalize.py --dry-run` con `changed=0` e `clips_verify.py --inventory-scope batch_subset` con `issues=0`.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

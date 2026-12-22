@@ -90,4 +90,12 @@ Rischio principale: un falso hit che brucia sottotitoli vecchi. Mitigazione: chi
 
 **Verifica:** `go test ./internal/kernel/digest ./internal/capabilities/scripts/... ./internal/capabilities/finalization -count=1` → tutti i package OK.
 
+---
 
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Emissione reale di `RENDER_PLAN_COMPILED` e replay Sauce 01 con `placements=185`, `render_requests≤40`, byte finali invariati.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

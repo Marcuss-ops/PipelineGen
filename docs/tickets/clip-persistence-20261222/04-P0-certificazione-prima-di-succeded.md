@@ -159,3 +159,13 @@ make verify-main
 **Rimane da fare:** canary reale con ricevute obbligatorie complete e nessun
 intervento manuale; `probe`/`register=false` devono essere confermati in
 contesto operativo.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PARZIALE · P0 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Chiusura finale subordinata a CP-14.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

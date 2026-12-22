@@ -145,3 +145,13 @@ make verify-main
 **Rimane da fare:** canary con zero duplicati e report storico read-only dei
 sei batch (già inventariati: 241 item ripetuti su Ballando/Sibaldi), senza
 riscrivere i job chiusi.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PARZIALE · P0 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Chiusura finale subordinata a CP-14.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

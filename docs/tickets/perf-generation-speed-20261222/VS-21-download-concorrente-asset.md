@@ -72,4 +72,12 @@ go test ./internal/capabilities/scripts/finaljob ./internal/capabilities/localiz
 
 **Verifica:** `go test ./internal/kernel/digest ./internal/capabilities/scripts/... ./internal/capabilities/finalization -count=1` → tutti i package OK.
 
+---
 
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Canary reale con 33 download invece di 185 e cache disco condivisa tra i tentativi.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

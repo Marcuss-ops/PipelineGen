@@ -112,3 +112,13 @@ python3 -m pytest ops/tools/tests/test_idempotency_keys.py -q
 
 **Rimane da fare:** nessuna azione bloccante; mantenere la regex stretta e non
 aggiungere eccezioni per file generati al di fuori dei due path noti.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PARZIALE · P2 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Allineare lo stato del file (ancora `PARZIALE`) con la tabella dell’indice (`IMPLEMENTATO`) e mantenere la regex gitleaks ristretta ai due path generati; nessuna azione bloccante, ma serve coerenza documentale.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

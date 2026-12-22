@@ -71,3 +71,14 @@ nvidia-smi --query-gpu=name,memory.total,memory.used,utilization.gpu,utilization
 
 **Resta per la chiusura:** Campionamento reale su `/metrics`: una serie per lane, VRAM e frame/s coerenti con il benchmark VS-07.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Campionamento reale su `/metrics`: una serie per lane, VRAM e frame/s coerenti con il benchmark VS-07.
+
+**Nota di verifica:** Il comando storico cita `internal/workermetrics`/`internal/metricnames`, non presenti in questo checkout; la verifica dichiarata non è riproducibile qui. Serve il campionamento reale su `/metrics` o un riferimento aggiornato.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

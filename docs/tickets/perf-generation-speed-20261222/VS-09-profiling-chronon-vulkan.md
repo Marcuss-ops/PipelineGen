@@ -74,3 +74,12 @@ grep -n 'encode_preset\|no_dirty_rects\|mode:' config.yaml | head -20
 
 **Resta per la chiusura:** Raccogliere timer Vulkan per passaggio su 20 clip reali e decidere se il collo è encode, overlay o canonicalizzazione.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** BLOCCATO — serve binary strumentato e canary — **non chiuso**.
+
+**Manca per la chiusura:** Raccogliere timer Vulkan per passaggio su 20 clip reali e decidere se il collo è encode, overlay o canonicalizzazione.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

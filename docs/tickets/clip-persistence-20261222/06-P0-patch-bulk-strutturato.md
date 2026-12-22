@@ -181,3 +181,13 @@ manifest reale.
 
 **Rimane da fare:** dry-run su un manifest reale, seconda esecuzione con zero
 modifiche e verifica che nessuna patch tecnica cancelli cartelle o ricevute.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** APERTO · P0 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Serve la prova operativa con un manifest reale.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

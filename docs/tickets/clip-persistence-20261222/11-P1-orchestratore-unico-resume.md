@@ -155,3 +155,13 @@ python3 -m pytest ops/tools/tests/test_clips_batch.py -q
 
 **Rimane da fare:** eseguire un ciclo reale interrotto e ripreso, con report
 unico generato e nessun job duplicato.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** APERTO · P1 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Serve la prova operativa `run`/ `resume`/`verify`.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

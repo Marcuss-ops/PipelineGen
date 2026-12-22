@@ -129,3 +129,13 @@ amministrativo.
 
 **Rimane da fare:** eseguire `media-backend-status` con l'ambiente reale e
 confermare che non sia possibile il fallback SQLite per i comandi media.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** APERTO · P0 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Serve la prova operativa sull'host amministrativo.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

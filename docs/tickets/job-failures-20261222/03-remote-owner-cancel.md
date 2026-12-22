@@ -154,3 +154,13 @@ questa sessione perché richiede il deploy Master 51.
 - [x] I tre job del 21/12 sono spiegati dal motivo remoto, non da un errore unknown.
 - [x] Nessun retry automatico ri-invia lo stesso `PREPARE` dopo un cancel dell'owner.
 - [ ] Prova live sul Master 51 con motivo visibile, come richiesto dal ticket 06.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato dichiarato:** PARZIALE · Producer allineato dal 22/12; prova live Master 51 ancora esterna. **Verdetto:** chiusura non completata secondo la regola della wave (serve anche prova su job reale).
+
+**Manca per la chiusura:** Prova live sul Master 51: `REMOTE_JOB_CANCELLED` con motivo remoto visibile e nessun risubmit automatico di `PREPARE`; job ID e trace. Deploy ≥ `3dc96533b` non presente (`/health` a `77ee35eeb`).
+
+**Evidenza disponibile:** test mirati verdi e codice nel commit `3dc96533b`; i job storici conservano ancora i vecchi codici. Riepilogo in `00-INDEX.md`.

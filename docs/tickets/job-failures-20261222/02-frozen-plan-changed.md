@@ -106,3 +106,13 @@ go test ./internal/capabilities/scripts/jobs -run 'MeasuredMessages' -count=1
 - [x] Classe `FailureDeterministic`, nessun retry identico.
 - [x] I figli in volo vengono chiusi quando il join rileva la ricevuta cambiata.
 - [x] Test di regressione verdi e revisione registrata nel ticket.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato dichiarato:** RISOLTO · guardia typed e completamento tardivo controllato dal 22/12. **Verdetto:** chiusura non completata secondo la regola della wave (serve anche prova su job reale).
+
+**Manca per la chiusura:** Un job reale post-deploy con `FROZEN_PLAN_CHANGED` terminale, figli in volo chiusi, ricevuta e zero retry identici. Deploy ≥ `3dc96533b` non presente (`/health` a `77ee35eeb`).
+
+**Evidenza disponibile:** test mirati verdi e codice nel commit `3dc96533b`; i job storici conservano ancora i vecchi codici. Riepilogo in `00-INDEX.md`.

@@ -89,4 +89,12 @@ I cinque codici deterministici ora vivono in `mediapreflight.StableCodes`; `deri
 
 **Verifica:** `go test ./internal/kernel/digest ./internal/capabilities/scripts/... ./internal/capabilities/finalization -count=1` → tutti i package OK.
 
+---
 
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Replay di Fredo 01: `SUBTITLE_TRANSLATOR_UNAVAILABLE` emesso in <1s prima di qualunque TTS/GPU, senza `VOICEOVER_FAILED` generico.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

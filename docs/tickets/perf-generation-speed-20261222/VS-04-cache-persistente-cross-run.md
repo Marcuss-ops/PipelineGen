@@ -87,3 +87,12 @@ curl -sS "${VELOX_BASE_URL:-http://127.0.0.1:8000}/metrics" | grep localized_ren
 
 **Resta per la chiusura:** Hit reale tra due episodi Sauce con `localized_render_reuse_total{result="hit"}` e SHA finali uguali; richiede SHA distribuito ≥ `3ff228b71`.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Hit reale tra due episodi Sauce con `localized_render_reuse_total{result="hit"}` e SHA finali uguali; richiede SHA distribuito ≥ `3ff228b71`.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

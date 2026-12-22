@@ -70,3 +70,12 @@ go test ./internal/capabilities/scripts/jobs -run 'FailureClass' -count=1
 
 **Resta per la chiusura:** Replay di un Fredo fallito con ricevuta di recupero persistita e zero GPU spesi sulle varianti già certificate.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Replay di un Fredo fallito con ricevuta di recupero persistita e zero GPU spesi sulle varianti già certificate.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

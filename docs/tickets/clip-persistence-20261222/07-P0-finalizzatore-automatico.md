@@ -170,3 +170,13 @@ scripts/with-velox-auth python3 ops/tools/clips_finalize.py --job-dir ops/jobs/m
 
 **Rimane da fare:** prova di apply con ricevute mancanti su un batch canary,
 se si vuole validare il percorso `VELOX_FINALIZE_EXEC_APPLY=1` end-to-end.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** APERTO · P0 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Serve la prova operativa sul canary.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

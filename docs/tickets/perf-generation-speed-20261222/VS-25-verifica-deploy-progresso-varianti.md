@@ -62,3 +62,12 @@ curl -sS "${VELOX_BASE_URL:-http://127.0.0.1:8000}/metrics" | grep -E 'localized
 
 **Resta per la chiusura:** Distribuire ≥ `3dc96533b`, confermare `/health` e osservare un job reale con `Completed/Reused/Failed/Total` invece di `render N/5`.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** BLOCCATO — ticket di verifica, deploy non avvenuto — **non chiuso**.
+
+**Manca per la chiusura:** Distribuire ≥ `3dc96533b`, confermare `/health` e osservare un job reale con `Completed/Reused/Failed/Total` invece di `render N/5`.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

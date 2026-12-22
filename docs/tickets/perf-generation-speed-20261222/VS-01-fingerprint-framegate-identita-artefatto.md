@@ -115,3 +115,12 @@ curl -sS "${VELOX_BASE_URL:-http://127.0.0.1:8000}/health" | jq '.git_sha, .buil
 
 **Resta per la chiusura:** Verificare `/health` con SHA ≥ `3ff228b71` e raccogliere almeno un job reale con fingerprint stabile; i 319 duplicati intra-episodio restano imputati a VS-02.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Verificare `/health` con SHA ≥ `3ff228b71` e raccogliere almeno un job reale con fingerprint stabile; i 319 duplicati intra-episodio restano imputati a VS-02.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

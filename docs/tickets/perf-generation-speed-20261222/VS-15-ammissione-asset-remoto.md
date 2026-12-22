@@ -71,3 +71,12 @@ refactored/scripts/with-velox-auth bash -c 'curl -sS "${VELOX_BASE_URL:-http://1
 
 **Resta per la chiusura:** Replay del Fredo con `asset_not_registered`: errore typed prima del fan-out, con asset ID e fonte nel payload.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Replay del Fredo con `asset_not_registered`: errore typed prima del fan-out, con asset ID e fonte nel payload.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

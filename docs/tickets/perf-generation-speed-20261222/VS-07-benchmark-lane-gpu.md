@@ -81,3 +81,12 @@ systemctl status chronon3d{,-b,-c,-d,-e,-f}.service renderinggen-worker.service 
 
 **Resta per la chiusura:** Eseguire `preflight --gate` e poi `d2` con 30 clip reali, 1/2/3 lane e lo stesso carico; riportare frame/s, p95, VRAM peak e video/ora.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** BLOCCATO — serve finestra hardware senza job attivi — **non chiuso**.
+
+**Manca per la chiusura:** Eseguire `preflight --gate` e poi `d2` con 30 clip reali, 1/2/3 lane e lo stesso carico; riportare frame/s, p95, VRAM peak e video/ora.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

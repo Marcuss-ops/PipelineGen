@@ -197,3 +197,13 @@ reale.
 
 **Rimane da fare:** usare questi strumenti come unico percorso per i batch
 nuovi (nessun `gen.py`/`submit.py` copiato) e non modificare i batch storici.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** APERTO · P1 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Serve la prova con una `batch.json` reale.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

@@ -110,3 +110,13 @@ go test ./internal/capabilities/scripts/jobs -run 'MeasuredMessages' -count=1
 - [x] Il nuovo codice è deterministico e ferma il run al primo tentativo.
 - [x] I sei job sono riconciliati come rifiuti di certificazione sorgente, non come outage TTS.
 - [x] Test di regressione verdi e revisione registrata nel ticket.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato dichiarato:** RISOLTO · certificazione pre-TTS e codice stabile dal 22/12. **Verdetto:** chiusura non completata secondo la regola della wave (serve anche prova su job reale).
+
+**Manca per la chiusura:** Un job reale post-deploy con certificazione sorgente verificata, `VISUAL_SOURCE_DURATION_UNVERIFIED` assente, job ID e assenza di retry identici. Deploy ≥ `3dc96533b` non presente (`/health` a `77ee35eeb`).
+
+**Evidenza disponibile:** test mirati verdi e codice nel commit `3dc96533b`; i job storici conservano ancora i vecchi codici. Riepilogo in `00-INDEX.md`.

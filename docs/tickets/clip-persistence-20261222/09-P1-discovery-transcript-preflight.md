@@ -153,3 +153,13 @@ reali.
 **Rimane da fare:** rieseguire la discovery sui 14 candidati Malanga con le
 fonti transcript reali; i 3 candidati inutilizzabili devono restare
 classificati, non silenziosamente scartati.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** APERTO · P1 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Serve l'esecuzione con transcript reali.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

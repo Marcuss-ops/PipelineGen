@@ -73,3 +73,12 @@ go test ./internal/overlay -run 'Subtitle|PlanShape' -count=1
 
 **Resta per la chiusura:** Attivare `shadow` su 20 clip, provare equivalenza visiva e ottenere guadagno ≥10% prima di passare a `on`.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PARZIALE — classificatore pronto, rollout bloccato da VS-09 — **non chiuso**.
+
+**Manca per la chiusura:** Attivare `shadow` su 20 clip, provare equivalenza visiva e ottenere guadagno ≥10% prima di passare a `on`.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

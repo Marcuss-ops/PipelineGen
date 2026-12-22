@@ -68,3 +68,12 @@ go test ./internal/capabilities/scripts/adapters/processor/artifacts -run 'Drive
 
 **Resta per la chiusura:** Pubblicazione Drive reale con file ID, link e metodo di verifica nella ricevuta; ritentativo non crea una seconda copia.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Pubblicazione Drive reale con file ID, link e metodo di verifica nella ricevuta; ritentativo non crea una seconda copia.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

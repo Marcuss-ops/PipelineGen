@@ -75,3 +75,14 @@ grep -R "assert " -n scripts/ | head -20
 
 **Resta per la chiusura:** MP4 finale verificato su disco con hash registrato e soglia audio esplicita, senza `assert` Python.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** MP4 finale verificato su disco con hash registrato e soglia audio esplicita, senza `assert` Python.
+
+**Nota di verifica:** Il comando storico cita `internal/overlay`, non presente in questo checkout. I due errori hard sui digest sono stati corretti dal commit `4a36c384a` (16:17Z) e `make verify-architecture` è PASS; resta la verifica finale sull'MP4 su disco.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

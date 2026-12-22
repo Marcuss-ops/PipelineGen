@@ -80,4 +80,12 @@ VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh ops/jobs/goal_batch_20261221/p
 
 **Verifica:** `go test ./internal/kernel/digest ./internal/capabilities/scripts/... ./internal/capabilities/finalization -count=1` → tutti i package OK.
 
+---
 
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Un job reale rifiutato dal gate con `enqueued=0` e report preflight persistito, anche in presenza di TTS già pronti.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

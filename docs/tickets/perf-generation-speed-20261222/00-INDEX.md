@@ -121,3 +121,13 @@ Rimosse duplicazioni reali emerse durante la wave: (1) `digest.CanonicalJSONSHA2
 - I contatori SG-41 non vanno duplicati: [VS-25](VS-25-verifica-deploy-progresso-varianti.md) verifica solo che la versione distribuita sia `3dc96533b` e che la telemetria mostri `varianti uniche < render richiesti`.
 - I fallimenti già classificati nella wave JF non vanno riaperti: [JF-01](../job-failures-20261222/01-visual-source-duration-unverified.md) e [JF-04](../job-failures-20261222/04-frame-grid-mismatch.md) sono risolti; VS-13/VS-16 estendono il preflight, non riscrivono la classificazione.
 - La preservazione delle certificazioni dopo upsert è di competenza [CP-01](../clip-persistence-20261222/01-P0-upsert-preservazione-certificazioni.md); VS-05 si limita al recupero GPU post-failure.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+- **26 ticket:** 21 `PRONTI`, 1 `PARZIALE` (VS-10), 4 `BLOCCATI` live (VS-07/09/11/25). Nessuno chiuso: servono codice + test + evidenza live con job ID e metriche reali.
+- **Comandi eseguiti:** 40 comandi `go test` univoci tratti dai ticket → 35 OK; 5 falliscono solo per package obsoleti (VS-08, VS-11, VS-12, VS-22, VS-23). VS-23 è stato riverificato con `go test ./internal/capabilities/scripts/phasescheduler -count=1` → OK.
+- **Manca trasversalmente:** deploy ≥ `3dc96533b`/`3ff228b71` (`/health` a `77ee35eeb`) e canary/GPU reali. Il dettaglio per ticket è nella sezione «Verifica chiusura» aggiunta a ogni file.
+- **Gate:** `make verify-architecture` → PASS (16 warning, 0 errori hard) dopo i commit `cd148038a` (16:08Z, budget LOC) e `4a36c384a` (16:17Z, SSOT digest per VS-22 e allowlist delle due chiavi `copyright_receipt`). `make verify-main` completo non è stato rieseguito dopo quei commit.
+- **Nota:** i commit della wave (`2d8d5ab95`, `cd148038a`, `4a36c384a`) sono ora su `origin/main` (`main` allineato, 0 commit di distanza).

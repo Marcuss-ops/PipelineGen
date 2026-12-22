@@ -75,3 +75,14 @@ go test ./internal/capabilities/scripts/finaljob -run 'Avcc|Mixed|DryRun' -count
 
 **Resta per la chiusura:** Popolare `pipeline.native_avcc_sha256` con hash stabile e canary 100 clip senza degrado avcC.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** BLOCCATO — serve whitelist certificata, non codice — **non chiuso**.
+
+**Manca per la chiusura:** Popolare `pipeline.native_avcc_sha256` con hash stabile e canary 100 clip senza degrado avcC.
+
+**Nota di verifica:** Il comando storico cita `internal/processor`, non presente in questo checkout; la verifica dichiarata «nel repo RenderingGen» non è riproducibile qui. Serve rieseguirla nel repo corretto o aggiornare il riferimento del ticket.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

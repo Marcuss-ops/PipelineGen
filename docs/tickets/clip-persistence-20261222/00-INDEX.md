@@ -183,3 +183,12 @@ Nessun file di queste directory è stato scritto in questa sessione.
 Un ticket diventa `RISOLTO` solo con: codice o script nel repository, test di
 regressione verde, comando con output allegato e canary reale. Un ticket con sola
 diagnosi resta `APERTO`. Nessun ticket autorizza la modifica dei sei batch chiusi.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+- **14 ticket:** la tabella riporta 13 `IMPLEMENTATO` e CP-14 `PARZIALE`; l’header storico «6 PARZIALI · 8 APERTI» è obsoleto e non è più lo stato di chiusura.
+- **Manca per tutti:** canary reale 5–10 clip, trace PostgreSQL isolata (`CommitTxRaw`/`metadata_json`), riproduzione CP-14 e prove operative sugli host (Agent Drive non disponibile in questa sessione).
+- **Disponibile:** test Go e `pytest ops/tools/tests` → 134 passed; hash dei sei batch storici corrispondono a quelli registrati; `gitleaks` → no leaks.
+- **Verdetto:** wave **APERTA**; nessun ticket da chiudere finché CP-14 non è verde. Vedi la sezione aggiunta in ciascun ticket.

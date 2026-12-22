@@ -107,4 +107,12 @@ La chiave che genera le statistiche di variante passa per un’unica funzione di
 
 **Verifica:** `go test ./internal/kernel/digest ./internal/capabilities/scripts/... ./internal/capabilities/finalization -count=1` → tutti i package OK.
 
+---
 
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** `RENDER_PLAN_COMPILED` persistito per un job reale e conteggi confrontati con `localized_render_reuse_total` su `/metrics`.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.

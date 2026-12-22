@@ -142,3 +142,13 @@ Drive, non disponibile in questa sessione.
 **Rimane da fare:** rigenerare lo stato con Agent Drive quando disponibile
 (sostituendo `local_only`) e rivedere la riconciliazione con approvazione
 esplicita; i `verify-result.json` verdi restano intatti.
+
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** APERTO · P1 · proposto il 2026-12-22 — **non chiuso**.
+
+**Manca per la chiusura:** Rimane la rigenerazione con Agent Drive, non disponibile in questa sessione.
+
+**Evidenza disponibile:** test Go e `pytest ops/tools/tests` verdi (134 passed) e hash dei sei batch storici invariati; restano le prove operative/canary fuori dal repository. Riepilogo in `00-INDEX.md`.

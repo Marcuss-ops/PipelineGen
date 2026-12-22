@@ -59,3 +59,12 @@ grep -n 'handoff_at' /home/pierone/.gemini/antigravity-cli/brain/e712683d-1b88-4
 
 **Resta per la chiusura:** Nessun `time.sleep(90)` nel percorso di chiusura: il runs termina all’evento o con timeout tipizzato, mai per polling cieco.
 
+---
+
+## Verifica chiusura — 22/12 16:20 UTC
+
+**Stato al controllo:** PRONTO — codice/test completati; chiusura live bloccata — **non chiuso**.
+
+**Manca per la chiusura:** Nessun `time.sleep(90)` nel percorso di chiusura: il runs termina all’evento o con timeout tipizzato, mai per polling cieco.
+
+**Evidenza del controllo:** i comandi offline del ticket sono stati eseguiti il 22/12; non risulta l’evidenza live richiesta (job ID, metriche, deploy). Riepilogo e gate in `00-INDEX.md`.
