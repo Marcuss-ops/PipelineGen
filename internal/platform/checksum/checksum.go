@@ -25,6 +25,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"hash"
 	"io"
 	"os"
 	"regexp"
@@ -39,6 +40,12 @@ var ErrInvalidProviderMD5 = errors.New("invalid provider MD5 checksum: expected 
 
 // providerMD5Re matches a canonical 32-character hexadecimal MD5 digest.
 var providerMD5Re = regexp.MustCompile(`^[0-9a-fA-F]{32}$`)
+
+// NewLegacyMD5 returns the canonical MD5 hash for callers that must compute
+// SHA-256 and the compatibility checksum in ONE streaming pass with
+// io.MultiWriter. The caller still owns the pass; this package remains the
+// only owner of the MD5 algorithm. Compatibility-only: never an identity.
+func NewLegacyMD5() hash.Hash { return md5.New() }
 
 // LegacyMD5String returns the lowercase hex MD5 digest of an in-memory string.
 // Compatibility-only: never use for identity or dedup.

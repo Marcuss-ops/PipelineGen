@@ -1,12 +1,13 @@
 package finalization
 
 import (
-	"crypto/md5" // #nosec G501 -- compatibility checksum only; SHA256 is the identity
-	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
-	"hash"
 	"io"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/checksum"
 )
 
 // Typed delivery failures replace Python `assert`, which disappears under
@@ -30,13 +31,13 @@ type Hashes struct {
 // (compatibility) together. Callers must not re-read the file for a second
 // digest: every other stage consumes this result.
 func HashOnce(r io.Reader) (Hashes, error) {
-	sha, md := sha256.New(), md5.New()
+	sha, md := digest.NewSHA256(), checksum.NewLegacyMD5()
 	writers := io.MultiWriter(sha, md)
 	n, err := io.Copy(writers, r)
 	if err != nil {
 		return Hashes{}, err
 	}
-	return Hashes{SHA256: fmt.Sprintf("%x", sha.Sum(nil)), MD5: fmt.Sprintf("%x", md.Sum(nil)), Bytes: n}, nil
+	return Hashes{SHA256: hex.EncodeToString(sha.Sum(nil)), MD5: hex.EncodeToString(md.Sum(nil)), Bytes: n}, nil
 }
 
 // VerifyBytes is the common gate for a fetched asset and for the assembled
@@ -68,7 +69,3 @@ func (g AudioQualityGates) Validate(deltaMS, silenceSec float64) error {
 	}
 	return nil
 }
-
-// ensure hash is referenced as an interface in one place for future swappable
-// digest implementations.
-var _ hash.Hash = sha256.New()

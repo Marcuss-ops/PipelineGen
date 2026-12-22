@@ -68,3 +68,5 @@ cmd/admin/internal/soundeffects/index_provided_sound_effects.go # owner=cmd/admi
 cmd/admin/internal/soundeffects/index_sound_effects_drive.go # owner=cmd/admin/internal/soundeffects deadline=2027-03-31 removal=migrate-to-namespaced-keys
 cmd/admin/internal/soundeffects/reorganize_and_index_sfx.go # owner=cmd/admin/internal/soundeffects deadline=2027-03-31 removal=migrate-to-namespaced-keys
 internal/capabilities/youtube/jobs/certification_verifier.go # owner=internal/capabilities/youtube deadline=2027-03-31 removal=migrate-to-namespaced-keys
+ops/jobs/bugalalla_garlasco_latest2_20261222/apply_copyright_receipts.go # owner=ops/jobs deadline=2027-03-31 removal=migrate-to-namespaced-keys
+ops/jobs/malanga_interviste_20261222/apply_copyright_receipts.go # owner=ops/jobs deadline=2027-03-31 removal=migrate-to-namespaced-keys
