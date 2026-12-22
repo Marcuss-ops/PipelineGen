@@ -520,7 +520,60 @@ func (r *Runner) writeJobStage(ctx context.Context, jobID string, stage job.Stag
 // voiceover stage with hundreds of TTS items stayed at progress=0 for its
 // whole run (the r14-r16 "parent progress frozen" report). The counter is
 // best-effort: a sink failure is logged, never allowed to fail the run.
+// renderProgressSnapshot is the structured render-fan-out projection. The
+// four counters are kept separate so an operator can distinguish a genuinely
+// rendered unit from a cache hit or a failure; Terminal is always the sum of
+// the three and never exceeds Total.
+type renderProgressSnapshot struct {
+	Completed int // freshly certified render units
+	Reused    int // cache hits that still produced a certified unit
+	Failed    int // failed render units
+	Total     int // full planned/dispatched matrix, always >= Terminal
+}
+
+func (p renderProgressSnapshot) Terminal() int { return p.Completed + p.Reused + p.Failed }
+
+func (p renderProgressSnapshot) Detail() string {
+	return fmt.Sprintf("%d/%d (cache %d, fail %d)", p.Terminal(), p.Total, p.Reused, p.Failed)
+}
+
 func (r *Runner) writeJobStageProgress(ctx context.Context, runID string, stage job.StageName, completed, total int) {
+	r.writeJobStageProgressDetailed(ctx, runID, stage, completed, total,
+		fmt.Sprintf("%d/%d", completed, total),
+		map[string]any{"stage": string(stage), "completed": completed, "total": total})
+}
+
+// writeRenderProgress projects the four SG-41 counters onto the render stage.
+// It is the only render-stage writer: the legacy two-counter call remains for
+// TTS and script stages, which have their own unit definitions.
+func (r *Runner) writeRenderProgress(ctx context.Context, runID string, snap renderProgressSnapshot) {
+	if r == nil || snap.Terminal() <= 0 {
+		return
+	}
+	if snap.Total <= 0 || snap.Terminal() > snap.Total {
+		if r.log != nil {
+			r.log.Warn("render progress invariant violated",
+				zap.String("run_id", runID),
+				zap.Int("completed", snap.Completed),
+				zap.Int("reused", snap.Reused),
+				zap.Int("failed", snap.Failed),
+				zap.Int("total", snap.Total))
+		}
+		if snap.Total < snap.Terminal() {
+			snap.Total = snap.Terminal()
+		}
+	}
+	r.writeJobStageProgressDetailed(ctx, runID, job.StageRender, snap.Terminal(), snap.Total, snap.Detail(), map[string]any{
+		"stage":     string(job.StageRender),
+		"completed": snap.Completed,
+		"reused":    snap.Reused,
+		"failed":    snap.Failed,
+		"total":     snap.Total,
+		"terminal":  snap.Terminal(),
+	})
+}
+
+func (r *Runner) writeJobStageProgressDetailed(ctx context.Context, runID string, stage job.StageName, completed, total int, detail string, data map[string]any) {
 	if r == nil || total <= 0 {
 		return
 	}
@@ -545,7 +598,7 @@ func (r *Runner) writeJobStageProgress(ctx context.Context, runID string, stage 
 	if r.jobStageSink != nil {
 		rec := job.JobStageStatus{
 			JobID: state.jobID, Stage: stage, Status: job.StageRunning, Progress: pct,
-			Detail: fmt.Sprintf("%d/%d", completed, total), UpdatedAt: time.Now().UTC(),
+			Detail: detail, UpdatedAt: time.Now().UTC(),
 		}
 		if err := r.jobStageSink.UpsertJobStageStatus(ctx, rec); err != nil && r.log != nil {
 			r.log.Warn("job stage progress write failed",
@@ -564,9 +617,7 @@ func (r *Runner) writeJobStageProgress(ctx context.Context, runID string, stage 
 	if aggregate > ceiling {
 		aggregate = ceiling
 	}
-	r.writeJobProgress(ctx, state.jobID, stage, aggregate, fmt.Sprintf("%s %d/%d", stage, completed, total), map[string]any{
-		"stage": string(stage), "completed": completed, "total": total,
-	})
+	r.writeJobProgress(ctx, state.jobID, stage, aggregate, fmt.Sprintf("%s %s", stage, detail), data)
 }
 
 // writeJobProgress is the single projection onto jobs.progress. The structured

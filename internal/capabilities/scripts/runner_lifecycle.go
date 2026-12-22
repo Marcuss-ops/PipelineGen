@@ -58,6 +58,19 @@ func (r *Runner) settleFinalJob(ctx context.Context, runID string, result *contr
 				"remote final job %s is still %s: %w", receipt.JobID, receipt.Status, ErrFinalJobPending))
 			return false
 		}
+		if errors.Is(err, ErrRemoteJobCancelled) {
+			// An explicit owner cancellation of the FINALIZE is terminal for
+			// this run. Do NOT archive it as a stale receipt: that would rotate
+			// the idempotency key and start a preparation nobody asked for.
+			if !finalJobReceiptTerminal(&remote) {
+				remote.Status = "CANCELLED"
+			}
+			recordFinalJobReport(ctx, &remote)
+			if r.log != nil {
+				r.log.Warn("remote final job was cancelled by its owner; no fresh identity will be prepared",
+					zap.String("run_id", runID), zap.String("remote_job_id", remote.JobID), zap.Error(err))
+			}
+		}
 		if errors.Is(err, ErrFinalJobStaleReceipt) {
 			// The Master will never accept another FINALIZE for this identity
 			// (canceled preparation, or a lease held elsewhere). Archive it as

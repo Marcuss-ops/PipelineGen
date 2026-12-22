@@ -167,7 +167,7 @@ func resultFrom(jobID string, state jobEnvelope) Result {
 	if artifact.SizeBytes == 0 {
 		artifact.SizeBytes = state.ArtifactSizeBytes
 	}
-	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, DeliveryStatus: artifact.DeliveryStatus, DriveFileID: artifact.DriveFileID, ArtifactSizeBytes: artifact.SizeBytes, Deliveries: deliveriesFrom(state.Deliveries), Timing: timingFromState(state)}
+	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, DeliveryStatus: artifact.DeliveryStatus, DriveFileID: artifact.DriveFileID, ArtifactSizeBytes: artifact.SizeBytes, CancelReason: state.CancelReason, CancelSource: state.CancelSource, CancelledBy: state.CancelledBy, CancelledAt: state.CancelledAt, Deliveries: deliveriesFrom(state.Deliveries), Timing: timingFromState(state)}
 }
 
 // deliveriesFrom projects the Master's per-destination list. A Master that

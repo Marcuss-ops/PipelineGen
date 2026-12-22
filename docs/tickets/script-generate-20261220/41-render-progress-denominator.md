@@ -1,8 +1,13 @@
 # SG-41 · Contatore progresso `render 6/5..38/5` superiore al denominatore
 
-**Stato:** Aperto  
-**Priorità:** P1  
-**Area:** `internal/capabilities/scripts/scene_ready_coordinator.go`, `internal/capabilities/scripts/runner_stage_heartbeat.go`  
+**Stato:** PARZIALE · migrazione strutturale completata il 22/12; resta solo la verifica live su un job Villa Milano reale
+
+**Priorità:** P1
+
+**Area:** `internal/capabilities/scripts/scene_ready_coordinator.go`, `internal/capabilities/scripts/runner_localized_render.go`, `internal/capabilities/scripts/runner_stage_heartbeat.go`
+
+**Evidenza:** `TestRenderProgressNeverReportsMoreCompletedThanTotal`, `TestSG41FixedMediaDispatchIsSingleSourceOfTruth`, `TestSG41PlannedTotalCoversWholeFanOut`, `TestSG41StructuredRenderProjection`, `TestSG41ProjectionNeverClaimsCompletedAboveTotal`, `TestSG41ResultSnapshotSeparatesCacheHits`. Comando: `go test ./internal/capabilities/scripts/... -run 'SG41|RenderProgress' -count=1` → OK.
+
 **Correlati:** SG-28 (contatore run), `docs/tickets/2026-12-20-finaljob-audio-encode-timeout.md`
 
 ## Problema ed evidenza verificata
@@ -56,9 +61,38 @@ In `internal/capabilities/scripts/scene_ready_coordinator.go`:
 2. Test su `runner_stage_heartbeat.go`:
    - Asserire formato di `detail` e campi JSON strutturati (`completed`, `reused`, `failed`, `total`) senza sforamento della banda percentuale.
 
+## Aggiornamento 22/12 — fail-safe immediato
+
+Il caso `render 169/5` del job `job_1797926967692216037_02c70028` non può
+più essere emesso: sia `sceneReadyCoordinator.renderProgress()` sia
+`localizedRenderProgressLocked()` crescono il denominatore fino al numero di
+unità terminali osservate. Il test
+`TestRenderProgressNeverReportsMoreCompletedThanTotal` riproduce il valore
+169 con denominatori storici pari a 5 su entrambi i punti di proiezione.
+
+## Migrazione strutturale completata (22/12)
+
+- `launchFixedMediaRenderNow` non stima più `units * langs`: il conteggio
+  avviene solo in `fixedMediaRenderSink.OnDispatched`, chiamato nello stesso
+  punto in cui vengono legati `OnRendered`/`OnFailed`.
+- `sceneReadyCoordinator.recordRenderDispatched()` è l'unico incremento di
+  `rendersDispatched`, usato sia dal percorso regolare sia da quello fixed.
+- `wait()` calcola `plannedRenders = expectedRenderUnits(req, scenes)`
+  all'apertura della barriera: il denominatore iniziale copre intro e body.
+- `renderProgressSnapshot` espone `completed`, `reused`, `failed`, `total` e
+  `terminal`; `writeRenderProgress` emette `detail` leggibile
+  (`"50/124 (cache 12, fail 0)"`) e i campi strutturati nel progress event.
+- L'invariante `terminal <= total` è difesa in due punti (snapshot e
+  proiezione) con warning strutturato; il test con `169/5` verifica il clamp.
+
+Resta fuori dal repository la sola verifica osservativa su un job di
+produzione: nessun job reale è stato rilanciato o modificato.
+
 ## Criteri di chiusura
 
-- [ ] Rimossa la stima duplicata `units * langs` in `launchFixedMediaRenderNow`.
-- [ ] Un solo punto di verità incrementa `rendersDispatched` in simmetria 1:1 con i callback del sink.
-- [ ] `total` riflette l'intero piano (intro + body) sin dall'inizio del fan-out.
-- [ ] Su un job Villa Milano reale non compare mai `completed > total` in `jobs.current_detail` o negli eventi `progress`.
+- [x] Rimossa la stima duplicata `units * langs` in `launchFixedMediaRenderNow`.
+- [x] Un solo punto di verità incrementa `rendersDispatched` in simmetria 1:1 con i callback del sink.
+- [x] `total` riflette l'intero piano (intro + body) sin dall'inizio del fan-out.
+- [x] Campi strutturati `completed`/`reused`/`failed`/`total` e warning sull'invariante.
+- [x] Regressione `169/5` clampata in snapshot e proiezione, con test verde.
+- [ ] Su un job Villa Milano reale non compare mai `completed > total` in `jobs.current_detail` o negli eventi `progress` (verifica live esterna).

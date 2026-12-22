@@ -7,12 +7,14 @@ package scriptgeneration
 // is enqueued.
 
 import (
+	"context"
 	"fmt"
 	"math"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
+	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 )
 
 // visualCoverageToleranceMS is the single-frame final-frame hold the muxer is
@@ -57,8 +59,8 @@ func validateNarrationVisualCoverage(scene contract.Scene, audioDurationMS int64
 				clipID = unit.Clip.ID
 			}
 			return fmt.Errorf(
-				"VISUAL_SOURCE_DURATION_UNVERIFIED: scene %q clip %q has a narration-estimated window but no measured physical duration; certify the source before render",
-				scene.ID, clipID)
+				"%w: scene %q clip %q has a narration-estimated window but no measured physical duration; certify the source before render",
+				ErrVisualSourceDurationUnverified, scene.ID, clipID)
 		}
 		if physicalDurationMS > 0 {
 			physicalWindowMS := physicalDurationMS - sourceInMS
@@ -140,4 +142,77 @@ func resolveEstimatedNarrationWindow(scene *contract.Scene, audioDurationMS int6
 		scene.Audio.TimelineDurationUS = scene.DurationUS
 	}
 	return true
+}
+
+// visual_source_preflight.go — the pre-TTS half of the JF-01 fix.
+//
+// The post-TTS coverage guard in visual_coverage.go is correct but late: by the
+// time it fires, every scene has already paid for synthesized audio. This file
+// resolves the physical source duration BEFORE TTS for narration-estimated
+// windows, from the certified asset registry only. A clip ID, its file name,
+// the narration estimate and the selected playback window are never used as
+// substitutes for a measured asset duration.
+
+func visualSourcePhysicalDurationUS(asset capabilityaudio.ResolvedAudioAsset) int64 {
+	// A video clip's audio stream may end before its last frame. Visual
+	// coverage must use the video/container extent when the resolver measured
+	// it; the audio duration is the historical fallback for older adapters.
+	if asset.VideoDurationUS > 0 {
+		return asset.VideoDurationUS
+	}
+	return asset.DurationUS
+}
+
+// certifyVisualSourceDurationsBeforeTTS fills the certified total duration of
+// every narration-estimated clip that still lacks one. It returns the stable
+// VISUAL_SOURCE_DURATION_UNVERIFIED error when the registry cannot certify the
+// source, so the voiceover phase stops before calling the TTS provider.
+func (r *Runner) certifyVisualSourceDurationsBeforeTTS(ctx context.Context, result *contract.GenerateResult) error {
+	if result == nil {
+		return nil
+	}
+	var source contract.ClipAudioAssetSource
+	if r != nil {
+		source, _ = r.audioAssetSource.(contract.ClipAudioAssetSource)
+	}
+	for i := range result.Scenes {
+		scene := &result.Scenes[i]
+		if scene.Stock != nil || scene.ExecutionMode.IsFixedMedia() {
+			continue
+		}
+		for _, unit := range renderunits.RenderUnitsForScene(*scene) {
+			clip := unit.Clip
+			if clip == nil || !renderunits.LocalizedRenderUnitWindowIsEstimated(unit) {
+				continue
+			}
+			if clip.DurationUS > 0 || clip.Duration > 0 {
+				continue
+			}
+			physicalUS := int64(0)
+			if result.AudioPrefetch != nil {
+				if asset, ok := result.AudioPrefetch.ResolvedAudio[clip.ID]; ok {
+					physicalUS = visualSourcePhysicalDurationUS(asset)
+				}
+			}
+			if physicalUS <= 0 && source != nil {
+				asset, err := source.ResolveClipAudioAsset(ctx, clip.ID)
+				if err == nil {
+					physicalUS = visualSourcePhysicalDurationUS(asset)
+				}
+			}
+			if physicalUS <= 0 {
+				return fmt.Errorf("%w: scene %q clip %q could not be certified before TTS",
+					ErrVisualSourceDurationUnverified, scene.ID, clip.ID)
+			}
+			clip.DurationUS = physicalUS
+			clip.Duration = float64(physicalUS) / 1e6
+			clip.DurationSource = kernelasset.DurationProbe
+			if clip.SourceOutMS > 0 && clip.SourceOutMS*1000 > physicalUS {
+				// The narration estimate is not an editorial trim: an honest
+				// estimated window may show at most the whole certified source.
+				clip.SourceOutMS = physicalUS / 1000
+			}
+		}
+	}
+	return nil
 }

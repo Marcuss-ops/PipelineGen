@@ -414,6 +414,7 @@ const (
 
 var (
 	ErrFinalJobCapabilityMissing    = finaljob.ErrFinalJobCapabilityMissing
+	ErrFinalJobFrameGridMismatch    = finaljob.ErrFinalJobFrameGridMismatch
 	ErrFinalJobInvalidPlan          = finaljob.ErrFinalJobInvalidPlan
 	ErrFinalJobPending              = finaljob.ErrFinalJobPending
 	ErrFinalJobReceiptCheckpoint    = finaljob.ErrFinalJobReceiptCheckpoint

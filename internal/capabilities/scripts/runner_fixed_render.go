@@ -16,8 +16,13 @@ import (
 // coordinator's own slices, the voiceover phase's GenerateResult), so the sink
 // is injected instead of the fan-out owning a collector.
 type fixedMediaRenderSink struct {
-	OnRendered func(contract.LocalizedRenderResult) error
-	OnFailed   func(contract.LocalizedRenderFailure) error
+	// OnDispatched is called exactly once, at the same point the unit's
+	// OnRendered/OnFailed sink is bound. It is the single denominator source
+	// for the render barrier (SG-41); callers that do not own a counter leave
+	// it nil.
+	OnDispatched func()
+	OnRendered   func(contract.LocalizedRenderResult) error
+	OnFailed     func(contract.LocalizedRenderFailure) error
 }
 
 // launchFixedMediaRenders dispatches the localized render matrix of ONE fixed
@@ -61,6 +66,9 @@ func (r *Runner) launchFixedMediaRenders(
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
+				if sink.OnDispatched != nil {
+					sink.OnDispatched()
+				}
 				if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
 					RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, FinalJob: req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
 					JobID:   exec.JobID,

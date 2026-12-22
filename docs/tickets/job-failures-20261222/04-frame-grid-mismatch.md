@@ -1,8 +1,9 @@
 # JF-04 · Finestra da 336 frame su un asset da 168 classificata sconosciuta
 
-**Stato:** APERTO
+**Stato:** RISOLTO · validazione locale e replay V28 dal 22/12
 **Priorità:** P1
-**Area:** `internal/capabilities/scripts/jobs/failure_class.go`, validazione final_job source windows, preflight
+**Area:** `internal/capabilities/scripts/jobs/failure_class.go`, `internal/capabilities/scripts/finaljob/`, validazione final_job source windows, preflight
+**Evidenza:** `TestJF04ReplaysV28Segment0211`, `TestPlanRejects336FrameRequestFrom168FrameAsset`, `TestPlanAssetsAllows336FrameSourceWithTwo168FrameWindows`, `failure_class_test.go`.
 
 [Indice della wave](00-INDEX.md) · Correlati: [SG-02 · finestre audio/video](../script-generate-20261220/02-finestre-audio-video.md), [SG-10 · budget durata](../script-generate-20261220/10-budget-durata.md), [12 · finestra oltre sorgente](../audit-2026-12-09-strutturale/12-window-past-source-durata-non-frame-allineata.md)
 
@@ -73,9 +74,39 @@ go test ./internal/capabilities/scripts/jobs -run 'FailureClass' -count=1
 go test ./internal/capabilities/scripts -run 'Preflight|FrameGrid' -count=1
 ```
 
+## Implementazione del 22/12
+
+1. `finaljob/final_job_plan_source_range.go` avvolge il rifiuto in
+   `ErrFinalJobFrameGridMismatch` (alias esportato anche da
+   `public_aliases.go`). `deriveErrorCode` restituisce
+   `SOURCE_FRAME_GRID_MISMATCH` prima delle euristiche generiche e
+   `classifyRunFailure` lo classifica `FailureDeterministic`.
+2. Il controllo vive in `AlignFinalJobSegmentSourceWindows`, quindi è
+   eseguito dal preflight locale del piano `final_job`, prima del costoso
+   fan-out GPU e del handoff al Master. Il messaggio conserva segmento, ID
+   asset, frame richiesti/disponibili, `source_in_us`,
+   `source_duration_us` e `fps`.
+3. `TestJF04ReplaysV28Segment0211` usa lo SHA esatto del DB
+   (`5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367`),
+   un asset da 14 s/168 frame a 24 fps e la richiesta di 336 frame del
+   segmento `segment-0211`; verifica `errors.Is` sul sentinel e tutti i
+   token del messaggio storico.
+4. `TestPlanAssetsAllows336FrameSourceWithTwo168FrameWindows` e
+   `TestPlanRejects336FrameRequestFrom168FrameAsset` distinguono le due
+   finestre legittime da una singola finestra doppia: non è stata introdotta
+   una regressione sui loop dichiarati.
+5. Il commit `f9c20c111` (`isolate localized MP4 variants and reject
+   incoherent final-job assets`) era già presente sulla baseline; il replay
+   conferma che la guardia è attiva sul codice corrente.
+
+```bash
+go test ./internal/capabilities/scripts/finaljob -run 'JF04|PlanRejects|Allows336|ReconcileRejects' -count=1
+go test ./internal/capabilities/scripts/jobs -run 'MeasuredMessages' -count=1
+```
+
 ## Criteri di chiusura
 
-- [ ] Codice stabile e classe deterministica per il caso osservato.
-- [ ] Nessun retry identico dopo il rifiuto della griglia.
-- [ ] La violazione viene intercettata dal preflight locale, non solo dal Master.
-- [ ] Test di regressione verdi e revisione registrata nel ticket.
+- [x] Codice stabile e classe deterministica per il caso osservato.
+- [x] Nessun retry identico dopo il rifiuto della griglia.
+- [x] La violazione viene intercettata dal preflight locale, non solo dal Master.
+- [x] Test di regressione verdi e revisione registrata nel ticket.

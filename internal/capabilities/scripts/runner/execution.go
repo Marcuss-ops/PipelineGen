@@ -388,7 +388,12 @@ func (e *Execution) sceneTextReady() bool {
 
 	ok := e.parallelFanOut()
 	if ok {
-		e.result.SourceTrace = e.host.SourceTraceFromResult(e.result)
+		// The render branch can still be certifying units while this post-join
+		// projection runs. Project under the shared result lock so a checkpoint
+		// copy never observes a half-written SourceTrace (ORCH-07 race).
+		e.host.WithResultLock(func() {
+			e.result.SourceTrace = e.host.SourceTraceFromResult(e.result)
+		})
 	}
 	return ok
 }

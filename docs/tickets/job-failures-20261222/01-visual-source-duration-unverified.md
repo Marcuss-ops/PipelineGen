@@ -1,8 +1,9 @@
 # JF-01 · Durata visiva non certificata travestita da errore provider
 
-**Stato:** APERTO
+**Stato:** RISOLTO · certificazione pre-TTS e codice stabile dal 22/12
 **Priorità:** P0
-**Area:** `internal/capabilities/scripts/visual_coverage.go`, `internal/capabilities/scripts/runner_retry.go`, `internal/capabilities/scripts/jobs/failure_class.go`
+**Area:** `internal/capabilities/scripts/visual_coverage.go`, `internal/capabilities/scripts/visual_source_preflight.go`, `internal/capabilities/scripts/runner_retry.go`, `internal/capabilities/scripts/jobs/failure_class.go`
+**Evidenza:** test `visual_source_preflight_test.go`, `runner_retry_error_code_test.go`, `failure_class_test.go`; replay dei sei job con scene/clip esatti e zero provider call.
 
 [Indice della wave](00-INDEX.md) · Correlati: [SG-01](../script-generate-20261220/01-durata-sorgente.md), [SG-02](../script-generate-20261220/02-finestre-audio-video.md), [SG-11](../script-generate-20261220/11-errori-terminali.md)
 
@@ -73,9 +74,39 @@ go test ./internal/capabilities/scripts -run 'VisualCoverage' -count=1
 go test ./internal/capabilities/scripts/jobs -run 'FailureClass' -count=1
 ```
 
+## Implementazione del 22/12
+
+1. `visual_coverage.go` avvolge il rifiuto in `ErrVisualSourceDurationUnverified`
+   (`runner_stable_failures.go`). `deriveErrorCode` intercetta il codice
+   typed prima dell'euristica `voiceover`, restituendo
+   `VISUAL_SOURCE_DURATION_UNVERIFIED`. `classifyRunFailure` lo classifica
+   `FailureDeterministic`, non `FailureProvider`.
+2. `visual_source_preflight.go` certifica la durata fisica della sorgente
+   prima di ogni sintesi TTS: usa solo `VideoDurationUS`/`DurationUS` con
+   `DurationSource = kernelasset.DurationProbe`; non deduce durate da stime
+   o dal nome del clip; limita `SourceOutMS` alla durata certificata e
+   rifiuta le sorgenti non certificabili con lo stesso errore typed.
+3. La verifica storica post-TTS resta intacta come seconda linea di difesa.
+   Il commit `858a02bee` (`honor post-segment visual plans before TTS
+   coverage`) copre già i binding leggeri post-segmento con piano visivo
+   esplicito; il replay dei sei job conferma che non richiedono una nuova
+   chiamata TTS.
+4. `visual_source_preflight_test.go` usa le sei identità reali
+   (`yt_NvN20PiwvMo_44_58_v1`, `yt_LJetayjy8y4_320_334_v1`,
+   `yt_-ED-FCFYXpA_313_324_v1`, `yt_B1j6h4yxVLk_3_17_v1`,
+   `yt_teE0CHVbf18_2_10_v1`, `yt_LJetayjy8y4_11_25_v1`) e verifica
+   `VISUAL_SOURCE_DURATION_UNVERIFIED` sul run, `TTSCalls == 0` e zero
+   render inviati per una sorgente non certificabile.
+
+```bash
+go test ./internal/capabilities/scripts -run 'VisualSourcePreflight' -count=1
+go test ./internal/capabilities/scripts -run 'RetryErrorCode' -count=1
+go test ./internal/capabilities/scripts/jobs -run 'MeasuredMessages' -count=1
+```
+
 ## Criteri di chiusura
 
-- [ ] Nessun job del 21/12 con questo messaggio viene più classificato `VOICEOVER_FAILED`.
-- [ ] Il nuovo codice è deterministico e ferma il run al primo tentativo.
-- [ ] I sei job sono riconciliati come rifiuti di certificazione sorgente, non come outage TTS.
-- [ ] Test di regressione verdi e revisione registrata nel ticket.
+- [x] Nessun job del 21/12 con questo messaggio viene più classificato `VOICEOVER_FAILED`.
+- [x] Il nuovo codice è deterministico e ferma il run al primo tentativo.
+- [x] I sei job sono riconciliati come rifiuti di certificazione sorgente, non come outage TTS.
+- [x] Test di regressione verdi e revisione registrata nel ticket.

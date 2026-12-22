@@ -1,10 +1,12 @@
 # SG-11 — Fermare i job con errori deterministici e mostrare la causa
 
-**Stato:** PARZIALE · `WORD_BUDGET_FAILED` ora è deterministico in `927380f47`; concorrenza render e conteggio retry ancora aperti
+**Stato:** RISOLTO · `WORD_BUDGET_FAILED` deterministico in `927380f47`, fail-fast tipizzato e propagazione al padre verificati il 22/12
 
 **Priorità:** P0
 
 **Area:** Runner e osservabilità
+
+**Evidenza:** `TestSceneReadyStopsDispatchOnFirstEnqueueFailure`, `TestVoiceoverPhaseFailsParentOnRenderEnqueueError`, `TestSceneReadyWaitReportsDistinctBarriers`; `LOCALIZED_RENDER_ENQUEUE_FAILED` classificato deterministico e senza retry.
 
 **Dipendenze per la chiusura:** nessuna
 
@@ -51,8 +53,28 @@ go test ./internal/capabilities/scripts/jobs -count=1
 go test -race ./internal/capabilities/scripts -run 'SceneReady|FixedMedia|Retry|Failure' -count=1
 ```
 
+## Aggiornamento 22/12 — chiusura
+
+- L'invio di un'unità localized render è ora un punto di verità unico: gli
+  errori dell'adattatore e del coalescer sono avvolti in
+  `ErrSceneReadyRenderEnqueueFailed` con codice stabile
+  `LOCALIZED_RENDER_ENQUEUE_FAILED`; i guasti di trasporto tipizzati
+  `retry.TransientInfrastructureError` mantengono il codice storico
+  `LOCALIZED_RENDER_FAILED` e restano retryable.
+- `scene_ready_coordinator.go` usa un contesto figlio cancellabile: al primo
+  errore definitivo `recordFatal()` ferma `dispatchPendingRenders()`, chiude
+  i figli in volo e restituisce la **prima** causa, non un nudo
+  `context.Canceled`. Il test concorrente con cinque invii e callback tardive
+  verifica che le unità successive non vengano dispatchate.
+- `TestVoiceoverPhaseFailsParentOnRenderEnqueueError` completa la catena
+  fino al ledger: il run passa a `FAILED` con codice e messaggio della
+  prima causa e `NextRetryAt == nil`, senza annullamento manuale.
+- Le barriere `scene_ready_wait_tts`, `scene_ready_wait_nlp` e
+  `scene_ready_wait_localized_renders` restano distinte e non entrano nel
+  contatore errori (`TestSceneReadyWaitReportsDistinctBarriers`).
+
 ## Criteri di chiusura
 
-- [ ] Un rifiuto deterministico arriva al padre senza intervento manuale né un nuovo tentativo uguale.
-- [ ] Le attese non consumano il contatore degli errori e il riepilogo è interpretabile.
-- [ ] Il test concorrente termina entro la scadenza della fixture e passa con il rilevatore di race.
+- [x] Un rifiuto deterministico arriva al padre senza intervento manuale né un nuovo tentativo uguale.
+- [x] Le attese non consumano il contatore degli errori e il riepilogo è interpretabile.
+- [x] Il test concorrente termina entro la scadenza della fixture e passa con il rilevatore di race.

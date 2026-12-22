@@ -1,8 +1,9 @@
 # JF-02 · Violazione del piano congelata classificata come errore sconosciuto
 
-**Stato:** APERTO
+**Stato:** RISOLTO · guardia typed e completamento tardivo controllato dal 22/12
 **Priorità:** P0
 **Area:** `internal/capabilities/scripts/runner_dag_join_binding.go`, `internal/capabilities/scripts/runner_retry.go`, `internal/capabilities/scripts/jobs/failure_class.go`
+**Evidenza:** test `runner_dag_join_binding_test.go` (sette scenari), `runner_retry_error_code_test.go`, `failure_class_test.go`; nessun retry identico dopo `FROZEN_PLAN_CHANGED`.
 
 [Indice della wave](00-INDEX.md) · Correlati: [ticket #146](../perf-forensic-20261218/README.md), [SG-11](../script-generate-20261220/11-errori-terminali.md), [SG-40](../script-generate-20261220/40-post-segment-idempotency-and-order.md)
 
@@ -72,9 +73,36 @@ go test ./internal/capabilities/scripts -run 'DAGJoin|Frozen' -count=1
 go test ./internal/capabilities/scripts/jobs -run 'FailureClass' -count=1
 ```
 
+## Implementazione del 22/12
+
+1. `errDAGJoinBinding` è ora `dagJoinBindingError{}` typed, con
+   `StableFailureCode() == "FROZEN_PLAN_CHANGED"`. `deriveErrorCode` lo
+   intercetta tramite l'interfaccia `stableFailureCoder` prima delle
+   euristiche testuali: il job reale non produce più `ENQUEUE_FAILED`.
+2. `classifyRunFailure` riconosce il codice e l'anchor
+   `frozen plan changed` come `FailureDeterministic`, con il caso specifico
+   prima del ramo generico `ENQUEUE_FAILED`.
+3. Il ciclo di vita della ricevuta è stato reso esplicito: una ricevuta con
+   SHA e `RenderJobID` già certificati deve essere presente al freeze; se
+   arriva dopo il freeze può completare **una sola volta** solo con gli
+   stessi valori. Qualsiasi sostituzione di SHA, dell'impronta certificata o
+   del `RenderJobID` resta un rifiuto fail-closed.
+4. I sette scenari in `runner_dag_join_binding_test.go` coprono ricevuta
+   identica, completamento prima/dopo il freeze, SHA cambiato, impronta
+   certificata cambiata, `RenderJobID` sostituito e adozione seguita da
+   mutazione tardiva. Quando la guardia scatta, l'audio/render join è già
+   l'unico punto di sincronizzazione: non restano figli da chiudere e il
+   run termina con il codice stabile.
+
+```bash
+go test ./internal/capabilities/scripts -run 'DAGJoin|Frozen' -count=1
+go test ./internal/capabilities/scripts -run 'RetryErrorCode' -count=1
+go test ./internal/capabilities/scripts/jobs -run 'MeasuredMessages' -count=1
+```
+
 ## Criteri di chiusura
 
-- [ ] Codice stabile `FROZEN_PLAN_CHANGED` visibile nel polling e nel DB.
-- [ ] Classe `FailureDeterministic`, nessun retry identico.
-- [ ] I figli in volo vengono chiusi quando il join rileva la ricevuta cambiata.
-- [ ] Test di regressione verdi e revisione registrata nel ticket.
+- [x] Codice stabile `FROZEN_PLAN_CHANGED` visibile nel polling e nel DB.
+- [x] Classe `FailureDeterministic`, nessun retry identico.
+- [x] I figli in volo vengono chiusi quando il join rileva la ricevuta cambiata.
+- [x] Test di regressione verdi e revisione registrata nel ticket.

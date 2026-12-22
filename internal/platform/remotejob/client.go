@@ -63,6 +63,13 @@ type Result struct {
 	DeliveryStatus    string
 	DriveFileID       string `json:"-"`
 	ArtifactSizeBytes int64
+	// A terminal cancellation keeps its structured Master facts. The free-text
+	// error alone cannot distinguish an owner's explicit stop from a worker
+	// shutdown, and a retry bot must never treat the two alike.
+	CancelReason string `json:"cancel_reason,omitempty"`
+	CancelSource string `json:"cancel_source,omitempty"`
+	CancelledBy  string `json:"cancelled_by,omitempty"`
+	CancelledAt  string `json:"cancelled_at,omitempty"`
 	// Deliveries is the per-destination outcome of the job's delivery plan.
 	// A job published to several channels reports one entry each, which is
 	// what lets a caller retry the channel that failed instead of re-rendering
@@ -171,6 +178,10 @@ type jobEnvelope struct {
 	// kept being polled. Absent on older Masters: classification then falls
 	// back to the diagnostic token in Error.
 	ErrorCode            string `json:"error_code"`
+	CancelReason         string `json:"cancel_reason"`
+	CancelSource         string `json:"cancel_source"`
+	CancelledBy          string `json:"cancelled_by"`
+	CancelledAt          string `json:"cancelled_at"`
 	DispatchStatus       string `json:"dispatch_status"`
 	FinalizationStatus   string `json:"finalization_status"`
 	RuntimeAssetsPending bool   `json:"runtime_assets_pending"`
@@ -580,7 +591,17 @@ func (c *Client) pollWithWait(ctx context.Context, jobID string, awaitDelivery b
 			return resultFrom(jobID, state), fmt.Errorf("remote job %s is awaiting artifact delivery: %w", jobID, ErrRemotePending)
 		}
 		return resultFrom(jobID, state), nil
-	case "FAILED", "CANCELED", "CANCELLED", "REJECTED":
+	case "CANCELED", "CANCELLED":
+		return resultFrom(jobID, state), &CanceledJobError{
+			JobID:        jobID,
+			Status:       state.Status,
+			Reason:       remoteFirstNonEmpty(state.CancelReason, state.Error),
+			Source:       state.CancelSource,
+			Actor:        state.CancelledBy,
+			CancelledAt:  state.CancelledAt,
+			OwnerMachine: strings.Contains(strings.ToLower(strings.TrimSpace(state.CancelReason+" "+state.Error)), "owner"),
+		}
+	case "FAILED", "REJECTED":
 		return resultFrom(jobID, state), fmt.Errorf("remote job %s ended %s: %s", jobID, state.Status, state.Error)
 	}
 	return resultFrom(jobID, state), fmt.Errorf("remote job %s is still %s: %w", jobID, state.Status, ErrRemotePending)

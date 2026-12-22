@@ -19,6 +19,7 @@ func TestFailureClassRetryabilityIsExplicit(t *testing.T) {
 	}{
 		{job.FailureDeterministic, false},
 		{job.FailureConfiguration, false},
+		{job.FailureRemoteCancelled, false},
 		{job.FailureProvider, true},
 		{job.FailureRemoteNotFound, true},
 		{job.FailureDeadline, true},

@@ -87,7 +87,7 @@ func (r *Runner) AudioCompilePhase(ctx context.Context, runID string, req contra
 	if join == nil || !r.audioRenderOverlap {
 		return r.audioCompilePhase(ctx, runID, req, routing, exec, resumeIdx, result)
 	}
-	compiledResult, err := detachCheckpointResult(result)
+	compiledResult, err := r.detachResultUnderRenderLock(result)
 	if err != nil {
 		join.cancel()
 		_ = r.finishLocalizedRenderJoin(ctx, join, true)
@@ -106,7 +106,7 @@ func (r *Runner) AudioCompilePhase(ctx context.Context, runID string, req contra
 	}
 	joined := r.finishLocalizedRenderJoin(ctx, join, !compiled)
 	mergeCompiledAudioResult(result, compiledResult)
-	if snapshot, snapshotErr := detachCheckpointResult(result); snapshotErr == nil && snapshot != nil {
+	if snapshot, snapshotErr := r.detachResultUnderRenderLock(result); snapshotErr == nil && snapshot != nil {
 		_ = r.checkpoint(ctx, runID, snapshot)
 	} else if snapshotErr != nil {
 		r.log.Warn("audio/render DAG checkpoint snapshot failed", zap.String("run_id", runID), zap.Error(snapshotErr))
@@ -207,3 +207,30 @@ func (r *Runner) ApplyLocalizedAnnotations(result *contract.GenerateResult, loca
 }
 
 func (r *Runner) VoiceoverPublishDrainer() interface{ Wait() } { return r.voiceoverPublishDrainer }
+
+// WithResultLock is the execution-facing half of the shared result mutex.
+// The localized renderer holds the same lock while appending certified
+// units, so phase projections and checkpoint snapshots cannot interleave
+// with a render write (ORCH-07 / JF-02 race).
+func (r *Runner) WithResultLock(fn func()) {
+	if r == nil || fn == nil {
+		return
+	}
+	r.localizedRenderMu.Lock()
+	defer r.localizedRenderMu.Unlock()
+	fn()
+}
+
+// detachResultUnderRenderLock serialises the full-result marshal against the
+// render recorder. The audio/render overlap path takes this snapshot while
+// sibling render callbacks can still be appending to result.LocalizedRenders.
+func (r *Runner) detachResultUnderRenderLock(result *contract.GenerateResult) (*contract.GenerateResult, error) {
+	var (
+		snapshot *contract.GenerateResult
+		err      error
+	)
+	r.WithResultLock(func() {
+		snapshot, err = detachCheckpointResult(result)
+	})
+	return snapshot, err
+}

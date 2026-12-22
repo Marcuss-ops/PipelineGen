@@ -749,6 +749,13 @@ func finalJobWaitError(err error) error {
 		// class so the run fails on the plan instead of rotating the attempt.
 		return fmt.Errorf("%w: %w", scriptgen.ErrFinalJobInvalidPlan, err)
 	}
+	if errors.Is(err, remotejob.ErrRemoteJobCancelled) {
+		// A cancelled FINALIZE is the owner's terminal verdict. Unlike a
+		// cancelled PREPARE (stale receipt, fresh identity allowed), replaying
+		// the same durable run must never start a new preparation. Both
+		// sentinels stay in the chain so the structured Master fields survive.
+		return fmt.Errorf("%w: %w", scriptgen.ErrRemoteJobCancelled, err)
+	}
 	if errors.Is(err, remotejob.ErrRemoteStaleJob) {
 		return fmt.Errorf("%w: %w", scriptgen.ErrFinalJobStaleReceipt, err)
 	}

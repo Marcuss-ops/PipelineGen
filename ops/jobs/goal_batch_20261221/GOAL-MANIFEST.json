@@ -1,109 +1,192 @@
 {
-  "updated_at": "2026-12-21T20:15:00Z",
+  "updated_at": "2026-12-22T13:21:40Z",
   "drive_parent": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
-  "goal": "2 Fredo Bang + 3 Sauce Walka update arrested + 2 Villa Milano + 3 Riccardo Argint (plus Subway Attack 01 v20 subs+audio)",
-  "already_delivered_before_goal": [
+  "goal": "2 Fredo Bang + 3 Sauce Walka update arrested + 2 Villa Milano + 3 Riccardo Argint (all ~32-42 min punchy longform @ 1.1x)",
+  "delivered": [
     {
+      "group": "villa_extra",
       "slug": "villa-milano-01-v34",
+      "drive_folder_id": "103yGCSkkoawE3DMx-qnZEw6SUesQeUwj",
       "drive_file_id": "1LBxQ4BUvTaTuyXYgh_v1ca7sLSLa6Ljj",
+      "duration_min": 38.0,
       "audio_silence_s": 0.0,
       "subtitles_verified": true
     },
     {
-      "slug": "subway-attack-01-v19-no-subs",
-      "drive_file_id": "1w_hQdnoUCph-ShOoyh_ktn3io-wgcA2p",
+      "group": "villa",
+      "slug": "villa-milano-02-v2",
+      "drive_folder_id": "1ibB06digZrdnbOADHkEGIAocA65hoNC5",
+      "drive_file_id": "1mzaIe865lCNrhZ5QGUX-inLsLKVoWjT5",
+      "duration_min": 57.5,
+      "delta_ms": 0.0,
       "audio_silence_s": 0.0,
-      "subtitles_verified": false,
-      "note": "Replaced by subway-attack-01-v20 (subtitles.enabled=true)"
-    }
-  ],
-  "active": [
+      "subtitles_verified": true,
+      "tts_rate": "1.1x"
+    },
+    {
+      "group": "villa",
+      "slug": "villa-milano-03-v2",
+      "drive_folder_id": "1fdi7Fgweis9IZjca3DEOqNWTrjyT04ju",
+      "drive_file_id": "15OZ8OUH7UkwU8wHRxAfsmPdEzScEe21z",
+      "duration_min": 35.7,
+      "delta_ms": 0.0,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x"
+    },
     {
       "group": "argint",
       "slug": "argint-01-v20",
-      "job_id": "job_1797882439018818885_f8dabaaa",
-      "payload": "refactored/ops/jobs/batch_20261219/payloads-clean-20261221/argint-01-ricostruzione-indagine-v20.generate.json",
-      "stock_enabled": "disabled",
-      "subtitles_enabled": true,
-      "audio_silence_s": 0.0
+      "drive_folder_id": "1hEKtG2gk6HcUSly-8buWMbORF3yDmFj4",
+      "drive_file_id": "1VJKgJS83mrQU489THppiiguH-aOWzbpn",
+      "duration_min": 40.2,
+      "delta_ms": 0.67,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x"
     },
     {
-      "group": "subway",
-      "slug": "subway-attack-01-v20",
-      "job_id": "job_1797883143894540829_0d7bc251",
-      "payload": "refactored/ops/jobs/batch_20261219/payloads-clean-20261221/subway-attack-01-jacky-liang-v20.generate.json",
-      "stock_enabled": "disabled",
-      "subtitles_enabled": true
+      "group": "argint",
+      "slug": "argint-02-v2",
+      "drive_folder_id": "1Fsb4_eQi0kT9GqG5bbQZf0tvopS4Sd66",
+      "drive_file_id": "13-WrULmXiKisq35EYguf70qLmB3j96sO",
+      "duration_min": 35.5,
+      "delta_ms": 0.67,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x"
+    },
+    {
+      "group": "argint",
+      "slug": "argint-03-v2",
+      "drive_folder_id": "1OBf__rdgT_S8rCyt_iruLBFhKAvdGeIG",
+      "drive_file_id": "1QcB2FloUkVaTqKpj3_qQfVTT9dLa7b-t",
+      "duration_min": 32.7,
+      "delta_ms": 40.0,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x"
+    },
+    {
+      "group": "fredo",
+      "slug": "boosie-fredo-01-v4",
+      "drive_folder_id": "1ZkoGESvB93zCTt7up6lvFjX4teziLGwA",
+      "drive_file_id": "1RaanvQOQRIijhzcm3BWlW4DaORS3cQ6F",
+      "duration_min": 34.9,
+      "delta_ms": 31.7,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x",
+      "bgm": "bgm5"
+    },
+    {
+      "group": "fredo",
+      "slug": "boosie-fredo-02-v4",
+      "drive_folder_id": "14nTXma_ra2f3e4vU7lU9zH_LWWXTf4nU",
+      "drive_file_id": "1rdcfXUz6S6B662hatADn4JePuGm0ORyn",
+      "duration_min": 32.6,
+      "delta_ms": 33.0,
+      "audio_silence_s": 2.28,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x",
+      "bgm": "bgm2"
+    },
+    {
+      "group": "sauce_walka",
+      "slug": "sauce-walka-upd-01-v4",
+      "drive_folder_id": "1SONAoFcaiavzR0EhYcN38qsGrz0UUJqL",
+      "drive_file_id": "1X4werpWGu8AsExqmHi_Ed5y4Jmi7hbit",
+      "duration_min": 33.1,
+      "delta_ms": 0.67,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x",
+      "bgm": "bgm1"
+    },
+    {
+      "group": "subway_extra",
+      "slug": "subway-attack-01-v19-no-subs",
+      "drive_folder_id": "12xvzRYXeX9xyGmbFbdpMb-_qWVow-Igc",
+      "drive_file_id": "1w_hQdnoUCph-ShOoyh_ktn3io-wgcA2p",
+      "duration_min": 38.5,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": false,
+      "note": "Audio fixed; 51 clips [track_unusable] block burned subs"
     }
   ],
-  "queue_ready_preflight_ok": [
+  "queue_ready_preflight_ok_1p1x": [
     {
-      "group": "villa",
-      "slug": "villa-milano-02-zanzara-bottino-atleti",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/villa-milano-02-zanzara-bottino-atleti.generate.json",
+      "group": "argint",
+      "slug": "argint-02-via-dezza-500-euro-v2",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/argint-02-via-dezza-500-euro-v2.generate.json",
       "stock_enabled": "disabled",
-      "subtitles_enabled": true
-    },
-    {
-      "group": "villa",
-      "slug": "villa-milano-03-reazioni-indagini-dibattito",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/villa-milano-03-reazioni-indagini-dibattito.generate.json",
-      "stock_enabled": "disabled",
-      "subtitles_enabled": true
+      "subtitles_enabled": true,
+      "tts_rate": "1.1x",
+      "est_min": 35.1
     },
     {
       "group": "argint",
-      "slug": "argint-02-via-dezza-cinquecento-metri",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/argint-02-via-dezza-cinquecento-metri.generate.json",
+      "slug": "argint-03-memoriale-bande-punti-aperti-v2",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/argint-03-memoriale-bande-punti-aperti-v2.generate.json",
       "stock_enabled": "disabled",
-      "subtitles_enabled": true
-    },
-    {
-      "group": "argint",
-      "slug": "argint-03-memoriale-voci-punti-aperti",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/argint-03-memoriale-voci-punti-aperti.generate.json",
-      "stock_enabled": "disabled",
-      "subtitles_enabled": true
+      "subtitles_enabled": true,
+      "tts_rate": "1.1x",
+      "est_min": 32.3
     },
     {
       "group": "fredo",
-      "slug": "boosie-fredo-01-family-ban-tbg-chain",
-      "payload": "refactored/ops/jobs/boosie_fredo_rapdaily_20261219/payloads-longform-v3-20261221/boosie-fredo-01-family-ban-tbg-chain.longform-v3-subs-audio.generate.json",
+      "slug": "boosie-fredo-01-family-ban-tbg-chain-1p1x-v2",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/boosie-fredo-01-family-ban-tbg-chain-1p1x-v2.generate.json",
       "stock_enabled": "enabled",
       "stock_folder_id": "13WTrQ08LtF4du7LjjOTnU8PAHMTVF4Gb",
-      "subtitles_enabled": true
+      "bgm": "bgm5",
+      "subtitles_enabled": true,
+      "tts_rate": "1.1x"
     },
     {
       "group": "fredo",
-      "slug": "boosie-fredo-02-80k-loan-vladtv-war",
-      "payload": "refactored/ops/jobs/boosie_fredo_rapdaily_20261219/payloads-longform-v3-20261221/boosie-fredo-02-80k-loan-vladtv-war.longform-v3-subs-audio.generate.json",
+      "slug": "boosie-fredo-02-80k-loan-vladtv-war-1p1x-v2",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/boosie-fredo-02-80k-loan-vladtv-war-1p1x-v2.generate.json",
       "stock_enabled": "enabled",
       "stock_folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
-      "subtitles_enabled": true
+      "bgm": "bgm2",
+      "subtitles_enabled": true,
+      "tts_rate": "1.1x"
     },
     {
       "group": "sauce_walka",
-      "slug": "sauce-walka-upd-01-public-defender-federal-court",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-01-public-defender-federal-court.generate.json",
+      "slug": "sauce-walka-upd-01-public-defender-1p1x-v2",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-01-public-defender-1p1x-v2.generate.json",
       "stock_enabled": "enabled",
       "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
-      "subtitles_enabled": true
+      "bgm": "bgm1",
+      "subtitles_enabled": true,
+      "tts_rate": "1.1x"
     },
     {
       "group": "sauce_walka",
-      "slug": "sauce-walka-upd-02-fbi-1m-claims-court-docs",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-02-fbi-1m-claims-court-docs.generate.json",
+      "slug": "sauce-walka-upd-02-fbi-1m-claims-1p1x-v2",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-02-fbi-1m-claims-1p1x-v2.generate.json",
       "stock_enabled": "enabled",
       "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
-      "subtitles_enabled": true
+      "bgm": "bgm3",
+      "subtitles_enabled": true,
+      "tts_rate": "1.1x"
     },
     {
       "group": "sauce_walka",
-      "slug": "sauce-walka-upd-03-fredo-bang-hiphop-reacts",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-03-fredo-bang-hiphop-reacts.generate.json",
+      "slug": "sauce-walka-upd-03-fredo-bang-reacts-1p1x-v2",
+      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-03-fredo-bang-reacts-1p1x-v2.generate.json",
       "stock_enabled": "enabled",
       "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
-      "subtitles_enabled": true
+      "bgm": "bgm4",
+      "subtitles_enabled": true,
+      "tts_rate": "1.1x"
     }
+  ],
+  "deprecated_drive_files_pending_user_confirm_trash": [
+    "1j5u28ra6ppF8FnjZ_FgGJB2Sy-C9Tv7f",
+    "1idFvbmPFrsYqkPvH6pr_Yd4xX9K96Z8F",
+    "1v856gwXp3METzu4uj1Abna7EHr6AOX5E"
   ]
 }

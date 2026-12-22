@@ -48,6 +48,10 @@ const (
 	// can reconcile the forwarding or resubmit with the SAME idempotency key.
 	// It is never a contract verdict on the payload.
 	FailureRemoteNotFound FailureClass = "remote_not_found"
+	// FailureRemoteCancelled is an explicit terminal cancellation by the owner
+	// of a remote job. A new attempt cannot revive the same remote identity;
+	// only a fresh caller intent with a new idempotency key may create one.
+	FailureRemoteCancelled FailureClass = "remote_cancelled"
 	// FailureDeadline is a cancellation or deadline (including a parent
 	// context that died), which may succeed when the contention is gone.
 	FailureDeadline FailureClass = "deadline"
@@ -64,7 +68,7 @@ const (
 // excluded; everything else keeps the historical retry behaviour.
 func (c FailureClass) Retryable() bool {
 	switch c {
-	case FailureDeterministic, FailureConfiguration:
+	case FailureDeterministic, FailureConfiguration, FailureRemoteCancelled:
 		return false
 	default:
 		return true

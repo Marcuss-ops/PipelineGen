@@ -149,6 +149,52 @@ func (e *JobGoneError) Unwrap() []error {
 	return []error{ErrRemoteJobGone, e.Cause}
 }
 
+// ErrRemoteJobCancelled is the sentinel behind a terminal Master
+// cancellation. It is neither a transport fault nor a stale identity: the job
+// exists, has ended, and a replay of the same FINALIZE can never revive it.
+var ErrRemoteJobCancelled = errors.New("remote job cancelled")
+
+// CanceledJobError is the structured terminal cancellation outcome. The Master
+// may expose the reason/source/actor/at fields; older Masters only put them in
+// the free-text error, so Reason falls back to that text rather than inventing
+// a cause. OwnerMachine reports whether the reason names an owner, which is
+// what decides that no automatic preparation may follow.
+type CanceledJobError struct {
+	JobID        string
+	Status       string
+	Reason       string
+	Source       string
+	Actor        string
+	CancelledAt  string
+	OwnerMachine bool
+}
+
+func (e *CanceledJobError) Error() string {
+	if e == nil {
+		return ErrRemoteJobCancelled.Error()
+	}
+	reason := strings.TrimSpace(e.Reason)
+	if reason == "" {
+		reason = "no reason reported"
+	}
+	return fmt.Sprintf("remote job %s ended %s: %s", e.JobID, e.Status, reason)
+}
+
+func (e *CanceledJobError) Unwrap() error { return ErrRemoteJobCancelled }
+
+// StableFailureCode makes the Producer's durable error code independent of
+// the Master's prose and of the wrapping layers above this adapter.
+func (e *CanceledJobError) StableFailureCode() string { return "REMOTE_JOB_CANCELLED" }
+
+func remoteFirstNonEmpty(values ...string) string {
+	for _, value := range values {
+		if trimmed := strings.TrimSpace(value); trimmed != "" {
+			return trimmed
+		}
+	}
+	return ""
+}
+
 // InvalidPlanError carries the Master code that proved the rejection.
 type InvalidPlanError struct {
 	JobID  string

@@ -49,4 +49,10 @@ type Host interface {
 	ApplyLocalizedAnnotations(result *contract.GenerateResult, localized map[int]map[contract.Language]*scriptpkg.SceneAnnotations)
 
 	VoiceoverPublishDrainer() interface{ Wait() }
+
+	// WithResultLock serialises writes to the shared GenerateResult against
+	// the localized-render recorder. It is used by the execution phases that
+	// project fields (e.g. SourceTrace) into the same result while render
+	// callbacks are still certified in flight.
+	WithResultLock(fn func())
 }

@@ -64,7 +64,7 @@ func AlignFinalJobSegmentSourceWindows(plan *FinalJobCompiledPlan, sourceLockedS
 			shortfall := segment.FrameCount - totalFrames
 			startFrame := FinalJobFrameAtUS(segment.SourceInUS, fpsNum, fpsDen)
 			if shortfall > 1 || (shortfall == 1 && startFrame != 0) {
-				return fmt.Errorf("segment %q asks for %d frames from asset %q, which carries %d (source_in_us=%d source_duration_us=%d asset_duration_us=%d fps=%d/%d)", segment.SegmentID, segment.FrameCount, asset.AssetID, totalFrames, segment.SourceInUS, segment.SourceDurationUS, asset.DurationUS, fpsNum, fpsDen)
+				return fmt.Errorf("%w: segment %q asks for %d frames from asset %q, which carries %d (source_in_us=%d source_duration_us=%d asset_duration_us=%d fps=%d/%d)", ErrFinalJobFrameGridMismatch, segment.SegmentID, segment.FrameCount, asset.AssetID, totalFrames, segment.SourceInUS, segment.SourceDurationUS, asset.DurationUS, fpsNum, fpsDen)
 			}
 			if shortfall == 1 {
 				// The source carries one frame fewer than the scene asked for

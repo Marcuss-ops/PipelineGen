@@ -90,6 +90,17 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 		return false
 	}
 	needsVoiceover := mode == capabilityaudio.AudioModeChunkedVoiceover || mode == capabilityaudio.AudioModeCombinedTimeline
+	// JF-01: certify every estimated visual source BEFORE the first TTS call.
+	// The old guard only ran after synthesis, so six Villa Milano jobs on
+	// 2026-12-21 paid for voiceover and failed on an uncertified clip.
+	if needsVoiceover {
+		if err := r.certifyVisualSourceDurationsBeforeTTS(ctx, result); err != nil {
+			cause := fmt.Errorf("voiceover phase: visual source certification: %w", err)
+			r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, cause)
+			r.failRunWithRetry(ctx, runID, StageGeneratingVoiceovers, cause)
+			return false
+		}
+	}
 	// On retry, scenes that already have a voiceover for a language
 	// are skipped, so a retry never duplicates TTS work.
 	voiceoverSkipped := stageSkipped(resumeIdx, StageGeneratingVoiceovers) || r.voiceoverGen == nil || !needsVoiceover

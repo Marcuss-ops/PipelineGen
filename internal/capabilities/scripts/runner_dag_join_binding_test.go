@@ -69,6 +69,74 @@ func TestDAGJoinBindingAllowsNewRendersButRejectsRewrites(t *testing.T) {
 	require.Contains(t, err.Error(), "render receipt")
 }
 
+func TestDAGJoinBindingFingerprintCompletionScenarios(t *testing.T) {
+	result := func(sha, fingerprint, renderJob string) *contract.GenerateResult {
+		return &contract.GenerateResult{LocalizedRenders: []contract.LocalizedRenderResult{{
+			SceneID: "scene-intro", Language: "it", ClipID: "yt_OykoWBpNl8Y_122_136_v1", PlacementIndex: 2,
+			SHA256: sha, CheckpointFingerprint: fingerprint, RenderJobID: renderJob,
+		}}}
+	}
+	cases := []struct {
+		name       string
+		frozen     *contract.GenerateResult
+		live       *contract.GenerateResult
+		wantReject bool
+	}{
+		{
+			name:   "identical receipt",
+			frozen: result("sha-a", "fp-a", "job-a"),
+			live:   result("sha-a", "fp-a", "job-a"),
+		},
+		{
+			name:   "fingerprint completed before freeze",
+			frozen: result("sha-a", "fp-a", "job-a"),
+			live:   result("sha-a", "fp-a", "job-a"),
+		},
+		{
+			// JF-02: SHA256 and RenderJobID are byte-identical; only the
+			// checkpoint metadata arrives after the fan-out froze.
+			name:   "resume from checkpoint completes the fingerprint after freeze",
+			frozen: result("sha-a", "", "job-a"),
+			live:   result("sha-a", "fp-a", "job-a"),
+		},
+		{
+			name:       "certified content changed",
+			frozen:     result("sha-a", "", "job-a"),
+			live:       result("sha-b", "fp-a", "job-a"),
+			wantReject: true,
+		},
+		{
+			name:       "already certified fingerprint changed",
+			frozen:     result("sha-a", "fp-a", "job-a"),
+			live:       result("sha-a", "fp-b", "job-a"),
+			wantReject: true,
+		},
+		{
+			name:       "render identity replaced",
+			frozen:     result("sha-a", "", "job-a"),
+			live:       result("sha-a", "fp-a", "job-b"),
+			wantReject: true,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			binding := freezeDAGJoinBinding(tc.frozen)
+			err := binding.validateRenderReceipts(tc.live)
+			if tc.wantReject {
+				require.ErrorIs(t, err, errDAGJoinBinding)
+				return
+			}
+			require.NoError(t, err)
+		})
+	}
+
+	// A legitimate late completion must not become a permanent exemption:
+	// once adopted, a different fingerprint is still a frozen-plan violation.
+	binding := freezeDAGJoinBinding(result("sha-a", "", "job-a"))
+	require.NoError(t, binding.validateRenderReceipts(result("sha-a", "fp-a", "job-a")))
+	require.ErrorIs(t, binding.validateRenderReceipts(result("sha-a", "fp-b", "job-a")), errDAGJoinBinding)
+}
+
 func TestDAGJoinBindingIgnoresEmptyPlanIdentity(t *testing.T) {
 	// Legacy runs without a compiled plan keep the pre-certification behaviour:
 	// an empty frozen identity cannot reject an empty compiled snapshot.

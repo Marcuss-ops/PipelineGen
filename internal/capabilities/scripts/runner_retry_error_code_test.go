@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
 
@@ -37,5 +38,49 @@ func TestDeriveErrorCode_ContentMismatchIsNotTransient(t *testing.T) {
 	wrapped := fmt.Errorf("asset deadbeef: %w", kernelasset.ErrContentAddressMismatch)
 	if retry.IsTransient(wrapped) {
 		t.Fatal("a content-address mismatch must not be retried as a transient failure")
+	}
+}
+
+// TestDeriveErrorCode_WaveStableCodes pins the four typed identities added for
+// the 11 historical job failures. Each one must survive wrapping through the
+// Producer's stage envelope and must stay out of the transient retry gate.
+func TestDeriveErrorCode_WaveStableCodes(t *testing.T) {
+	cases := []struct {
+		name string
+		err  error
+		want string
+	}{
+		{
+			name: "visual source duration",
+			err:  fmt.Errorf("voiceover generation failed: %w", ErrVisualSourceDurationUnverified),
+			want: "VISUAL_SOURCE_DURATION_UNVERIFIED",
+		},
+		{
+			name: "frozen plan",
+			err:  fmt.Errorf("audio/render DAG join: %w", errDAGJoinBinding),
+			want: "FROZEN_PLAN_CHANGED",
+		},
+		{
+			name: "owner cancellation",
+			err: fmt.Errorf("remote final job: %w", &remotejob.CanceledJobError{
+				JobID: "job_1", Status: "CANCELLED", Reason: "cancelled by job owner", OwnerMachine: true,
+			}),
+			want: "REMOTE_JOB_CANCELLED",
+		},
+		{
+			name: "frame grid mismatch",
+			err:  fmt.Errorf("align final_job source windows: %w", ErrFinalJobFrameGridMismatch),
+			want: "SOURCE_FRAME_GRID_MISMATCH",
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := deriveErrorCode(tc.err, StageGeneratingVoiceovers); got != tc.want {
+				t.Fatalf("deriveErrorCode = %q, want %q", got, tc.want)
+			}
+			if retry.IsTransient(tc.err) {
+				t.Fatalf("%s must not enter the transient retry gate", tc.name)
+			}
+		})
 	}
 }

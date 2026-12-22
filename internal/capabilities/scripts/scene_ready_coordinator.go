@@ -2,6 +2,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	"sort"
@@ -15,6 +16,7 @@ import (
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
+	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 	"go.uber.org/zap"
 )
 
@@ -27,7 +29,11 @@ type sceneReadyCoordinator struct {
 	req     contract.GenerateRequest
 	routing scriptpkg.ArtifactRoutingContext
 	ctx     context.Context
-	exec    ExecutionContext
+	// cancel is called by the first definitive render-enqueue failure. It
+	// stops dependent dispatch and lets wait() surface the real cause instead
+	// of a bare context.Canceled.
+	cancel context.CancelFunc
+	exec   ExecutionContext
 
 	mu             sync.Mutex
 	results        map[int]contract.Scene
@@ -60,10 +66,14 @@ type sceneReadyCoordinator struct {
 	nlpSlots  concurrent.Semaphore
 
 	// rendersDispatched counts the localized render units this coordinator
-	// spawned (scene fan-out + fixed-media fan-out). It is the denominator of
-	// the render barrier, so the heartbeat can say "12 of 65" instead of
-	// leaving the operator to guess which of the three waits is blocked.
+	// spawned (scene fan-out + fixed-media fan-out). Every increment goes
+	// through recordRenderDispatched, the same point that binds an OnRendered/
+	// OnFailed sink, so the denominator can never be guessed twice (SG-41).
 	rendersDispatched int
+	// plannedRenders is the full intro+body matrix computed once when wait()
+	// starts. The denominator must not jump from 5 to 124 while the fan-out is
+	// already running: the initial display is the entire plan.
+	plannedRenders int
 
 	// waitObserver receives the barrier the wait is currently parked on.
 	// It is nil-safe: tests and callers that do not own a heartbeat leave it
@@ -107,8 +117,10 @@ func poolSize(value, fallback int) int {
 }
 
 func newSceneReadyCoordinator(ctx context.Context, runner *Runner, runID string, req contract.GenerateRequest, routing scriptpkg.ArtifactRoutingContext, exec ExecutionContext) *sceneReadyCoordinator {
+	workCtx, cancel := context.WithCancel(ctx)
 	return &sceneReadyCoordinator{
-		ctx:       ctx,
+		ctx:       workCtx,
+		cancel:    cancel,
 		runner:    runner,
 		runID:     runID,
 		req:       req,
@@ -503,7 +515,34 @@ func (c *sceneReadyCoordinator) launchFixedMediaRenders(scene contract.Scene) {
 	c.mu.Unlock()
 }
 
+// recordFatal stores the FIRST definitive failure and cancels the remaining
+// dependent work. Later cancellations cannot overwrite the useful cause.
+func (c *sceneReadyCoordinator) recordFatal(err error) {
+	if c == nil || err == nil {
+		return
+	}
+	c.mu.Lock()
+	if len(c.errors) == 0 {
+		c.errors = append(c.errors, err)
+	}
+	c.mu.Unlock()
+	if c.cancel != nil {
+		c.cancel()
+	}
+}
+
+func (c *sceneReadyCoordinator) hasFatal() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return len(c.errors) > 0
+}
+
 func (c *sceneReadyCoordinator) dispatchPendingRenders() {
+	if c.hasFatal() {
+		// The first failed enqueue already canceled the work context. Do not
+		// send any further unit to the renderer after a definitive failure.
+		return
+	}
 	c.mu.Lock()
 	regular := append([]pendingSceneLocalizedRender(nil), c.pendingRenders...)
 	fixed := append([]contract.Scene(nil), c.pendingFixed...)
@@ -518,41 +557,55 @@ func (c *sceneReadyCoordinator) dispatchPendingRenders() {
 	})
 	sort.SliceStable(fixed, func(i, j int) bool { return fixed[i].Index < fixed[j].Index })
 	for _, scene := range fixed {
+		if c.hasFatal() {
+			break
+		}
 		c.launchFixedMediaRenderNow(scene)
 	}
 	for _, pending := range regular {
+		if c.hasFatal() {
+			break
+		}
 		c.enqueueSceneLocalizedRender(pending.input)
 	}
 }
 
-func (c *sceneReadyCoordinator) enqueueSceneLocalizedRender(input LocalizedRenderInput) {
+// recordRenderDispatched is the SINGLE counter increment for the render
+// fan-out. Both the regular enqueue path and the fixed-media sink call it at
+// the moment an OnRendered/OnFailed sink is bound, so one dispatched unit
+// always accounts for exactly one terminal callback (SG-41).
+func (c *sceneReadyCoordinator) recordRenderDispatched() {
 	c.mu.Lock()
 	c.rendersDispatched++
 	c.mu.Unlock()
+}
+
+func (c *sceneReadyCoordinator) enqueueSceneLocalizedRender(input LocalizedRenderInput) {
+	c.recordRenderDispatched()
+	// Enqueue synchronously: a definitive refusal must be known before the
+	// next unit is handed to the renderer. The enqueue call only publishes
+	// work (the GPU wait happens in the render barrier), so this does not
+	// serialize the expensive part of the fan-out.
 	c.renderWg.Add(1)
-	go func() {
-		defer c.renderWg.Done()
-		if err := c.runner.enqueueLocalizedRender(c.ctx, input); err != nil {
-			c.runner.log.Error("streaming localized render enqueue failed", zap.String("scene_id", input.SceneID), zap.String("clip_id", input.ClipID), zap.Error(err))
-			c.mu.Lock()
-			c.failures = append(c.failures, contract.LocalizedRenderFailure{
-				SceneID: input.SceneID, Language: input.Language, ClipID: input.ClipID,
-				ErrorCode: "LOCALIZED_RENDER_ENQUEUE_FAILED", Error: err.Error(),
-			})
-			c.mu.Unlock()
-		}
-	}()
+	err := c.runner.enqueueLocalizedRender(c.ctx, input)
+	c.renderWg.Done()
+	if err == nil {
+		return
+	}
+	c.runner.log.Error("streaming localized render enqueue failed", zap.String("scene_id", input.SceneID), zap.String("clip_id", input.ClipID), zap.Error(err))
+	c.mu.Lock()
+	c.failures = append(c.failures, contract.LocalizedRenderFailure{
+		SceneID: input.SceneID, Language: input.Language, ClipID: input.ClipID,
+		ErrorCode: "LOCALIZED_RENDER_ENQUEUE_FAILED", Error: err.Error(),
+	})
+	c.mu.Unlock()
+	c.recordFatal(&sceneReadyRenderEnqueueError{cause: fmt.Errorf(
+		"scene %s language %s clip %s: %w", input.SceneID, input.Language, input.ClipID, err)})
 }
 
 func (c *sceneReadyCoordinator) launchFixedMediaRenderNow(scene contract.Scene) {
-	if c.req.Render.Enabled && fixedMediaNeedsLocalizedRender(c.req, scene) {
-		if units, langs := len(RenderUnitsForScene(scene)), len(fixedRenderLanguages(c.req, scene)); units > 0 && langs > 0 {
-			c.mu.Lock()
-			c.rendersDispatched += units * langs
-			c.mu.Unlock()
-		}
-	}
 	c.runner.launchFixedMediaRenders(c.ctx, c.runID, c.req, c.routing, c.exec, scene, &c.renderWg, nil, fixedMediaRenderSink{
+		OnDispatched: c.recordRenderDispatched,
 		OnRendered: func(rendered contract.LocalizedRenderResult) error {
 			c.mu.Lock()
 			c.rendered = append(c.rendered, rendered)
@@ -563,12 +616,30 @@ func (c *sceneReadyCoordinator) launchFixedMediaRenderNow(scene contract.Scene) 
 			c.mu.Lock()
 			c.failures = append(c.failures, failure)
 			c.mu.Unlock()
+			if failure.ErrorCode == "LOCALIZED_RENDER_ENQUEUE_FAILED" {
+				c.recordFatal(&sceneReadyRenderEnqueueError{cause: fmt.Errorf(
+					"fixed scene %s language %s clip %s: %s", failure.SceneID, failure.Language, failure.ClipID, failure.Error)})
+			}
 			return nil
 		},
 	})
 }
 
 func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scene) ([]contract.Scene, *contract.TranslationPipelineMetrics, *contract.AudioPipelineMetrics, error) {
+	// Some direct unit tests construct the coordinator literal without the
+	// constructor. Give them the same cancellable context the runner wires.
+	if c.ctx == nil {
+		c.ctx = ctx
+	}
+	if c.cancel == nil {
+		c.ctx, c.cancel = context.WithCancel(c.ctx)
+	}
+	defer c.cancel()
+	c.mu.Lock()
+	if plan := renderunits.ExpectedRenderUnits(c.req, scenes); plan > c.plannedRenders {
+		c.plannedRenders = plan
+	}
+	c.mu.Unlock()
 	// The three barriers below have completely different owners and failure
 	// modes (TTS provider, NLP analysis, GPU render fan-out). Report each one
 	// by name so an operator watching the heartbeat knows which wait is
@@ -629,8 +700,16 @@ renderWait:
 		select {
 		case <-renderDone:
 			break renderWait
-		case <-ctx.Done():
-			return nil, nil, nil, ctx.Err()
+		case <-c.ctx.Done():
+			// An internal fail-fast cancel must surface the first definitive
+			// unit failure, not the cancellation it triggered.
+			if c.hasFatal() {
+				c.mu.Lock()
+				err := c.errors[0]
+				c.mu.Unlock()
+				return nil, nil, nil, err
+			}
+			return nil, nil, nil, c.ctx.Err()
 		case <-ticker.C:
 			reportRenders()
 		}
@@ -715,9 +794,36 @@ func (c *sceneReadyCoordinator) observeWait(operation string, completed, total i
 // under the coordinator mutex. Failures count as completed: the barrier is
 // about work that reached a terminal outcome, not about success.
 func (c *sceneReadyCoordinator) renderProgress() (int, int) {
+	snap := c.renderProgressSnapshot()
+	return snap.Terminal(), snap.Total
+}
+
+// renderProgressSnapshot is the structured SG-41 view of the fan-out. The
+// denominator is max(full initial plan, real dispatches, terminal units): a
+// coalesced fan-out can certify more callbacks than the dispatcher counted,
+// but it can never make the display claim completed > total.
+func (c *sceneReadyCoordinator) renderProgressSnapshot() renderProgressSnapshot {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return len(c.rendered) + len(c.failures), c.rendersDispatched
+	reused := 0
+	for _, rendered := range c.rendered {
+		if rendered.Reused {
+			reused++
+		}
+	}
+	snap := renderProgressSnapshot{
+		Completed: len(c.rendered) - reused,
+		Reused:    reused,
+		Failed:    len(c.failures),
+		Total:     c.plannedRenders,
+	}
+	if c.rendersDispatched > snap.Total {
+		snap.Total = c.rendersDispatched
+	}
+	if snap.Terminal() > snap.Total {
+		snap.Total = snap.Terminal()
+	}
+	return snap
 }
 
 // renderedVideos returns the certified produced videos accumulated from the
@@ -764,4 +870,47 @@ func sealedSceneDurationMS(explicitMS int64, mode capabilityaudio.AudioMode, cli
 		return explicitMS
 	}
 	return explicitMS
+}
+
+// ErrSceneReadyRenderEnqueueFailed marks a render unit that the coordinator
+// could not hand to the renderer at all. It is distinct from a render that was
+// accepted and then failed: no dependent work may be dispatched after this
+// verdict, and the parent must see it without waiting for a manual cancel.
+var ErrSceneReadyRenderEnqueueFailed = errors.New("LOCALIZED_RENDER_ENQUEUE_FAILED")
+
+// stable code for the durable run ledger. The concrete cause stays in the
+// wrapped message so the classifier can still separate deterministic plan
+// defects from renderer transport faults.
+type sceneReadyRenderEnqueueError struct{ cause error }
+
+func newSceneReadyRenderEnqueueError(cause error) error {
+	if cause == nil {
+		return ErrSceneReadyRenderEnqueueFailed
+	}
+	return &sceneReadyRenderEnqueueError{cause: cause}
+}
+
+func (e *sceneReadyRenderEnqueueError) Error() string {
+	return ErrSceneReadyRenderEnqueueFailed.Error() + ": " + e.cause.Error()
+}
+
+func (e *sceneReadyRenderEnqueueError) Unwrap() []error {
+	if e == nil || e.cause == nil {
+		return []error{ErrSceneReadyRenderEnqueueFailed}
+	}
+	return []error{ErrSceneReadyRenderEnqueueFailed, e.cause}
+}
+func (e *sceneReadyRenderEnqueueError) StableFailureCode() string {
+	if e != nil && e.cause != nil {
+		var transient *retry.TransientInfrastructureError
+		message := strings.ToLower(e.cause.Error())
+		// A renderer transport fault is infrastructure and stays retryable
+		// under the historic code. Only a deterministic enqueue verdict gets
+		// the new stable identity (SG-11).
+		if errors.As(e.cause, &transient) || strings.Contains(message, "ipc dial") ||
+			strings.Contains(message, "ipc timeout") || strings.Contains(message, "connection refused") {
+			return "LOCALIZED_RENDER_FAILED"
+		}
+	}
+	return "LOCALIZED_RENDER_ENQUEUE_FAILED"
 }

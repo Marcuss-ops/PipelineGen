@@ -18,6 +18,18 @@ import (
 // must be re-verified.
 var ErrFinalJobAssetIntegrity = errors.New("final_job asset integrity conflict")
 
+// ErrFinalJobFrameGridMismatch marks a placement that asks for more certified
+// frames than its source carries. The V28 replay (2026-12-22, JF-04) showed
+// that the physical certificate already rejects this; the typed identity makes
+// the durable run code and retry decision match the local guard instead of
+// falling through to PUBLISHING_DOCUMENTS_FAILED/unknown.
+type finalJobFrameGridMismatchError struct{}
+
+func (finalJobFrameGridMismatchError) Error() string             { return "SOURCE_FRAME_GRID_MISMATCH" }
+func (finalJobFrameGridMismatchError) StableFailureCode() string { return "SOURCE_FRAME_GRID_MISMATCH" }
+
+var ErrFinalJobFrameGridMismatch error = finalJobFrameGridMismatchError{}
+
 // finalJobAssetPhysicalFacts describes the physical fields of one asset
 // certificate. Placement windows belong to the segment and are never compared
 // here.

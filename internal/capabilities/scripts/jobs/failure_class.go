@@ -87,6 +87,22 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		return job.FailureDeterministic
 	}
 
+	// 2026-12-22 job-failure wave. The first four cases are the typed codes
+	// emitted by deriveErrorCode; the text anchors keep the 11 historical rows
+	// (which only carry stage/code/message) classifiable without a replay.
+	if code == "VISUAL_SOURCE_DURATION_UNVERIFIED" || has("visual_source_duration_unverified") {
+		return job.FailureDeterministic
+	}
+	if code == "FROZEN_PLAN_CHANGED" || has("frozen plan changed") {
+		return job.FailureDeterministic
+	}
+	if code == "SOURCE_FRAME_GRID_MISMATCH" || has("align final_job source windows", " frames from asset ", "which carries") {
+		return job.FailureDeterministic
+	}
+	if code == "REMOTE_JOB_CANCELLED" || has("cancelled by job owner", "canceled by job owner", "ended cancelled", "ended canceled") {
+		return job.FailureRemoteCancelled
+	}
+
 	switch code {
 	case "EMPTY_RESULT", "SEMANTIC_CERTIFICATION_FAILED", "DOCUMENT_FAILED", "IMAGE_PREFLIGHT_FAILED":
 		// Certification/contract: the same inputs produce the same verdict.
@@ -118,6 +134,15 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 			// full render; surface it as a configuration gap, not a provider
 			// outage.
 			return job.FailureConfiguration
+		}
+	case "LOCALIZED_RENDER_ENQUEUE_FAILED":
+		// A duplicate scene id is a deterministic projection defect: another
+		// attempt of the same plan would reproduce the same duplicate.
+		if has("duplicate scene id", "invalid plan", "unknown, retired") {
+			return job.FailureDeterministic
+		}
+		if has("ipc dial", "dial unix", "connection refused") {
+			return job.FailureInfrastructure
 		}
 	case "ENQUEUE_FAILED":
 		if has("plan compilation failed", "invalid plan", "unknown, retired", "compile v2", "seal:") {

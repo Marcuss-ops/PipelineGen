@@ -26,6 +26,29 @@ func TestRecordRenderStageProgressCountsTheRealFanOut(t *testing.T) {
 // TestRecordRenderStageProgressUpsertsTheSameUnit pins the identity: the ready
 // path and the published path both see the same render, so recording it twice
 // converges instead of inflating the parent's fan-out count.
+// SG-41: a stale expectation must never produce `render 169/5`. Both the
+// coordinator's heartbeat and the job stage projection grow the denominator
+// to the observed terminal unit count.
+func TestRenderProgressNeverReportsMoreCompletedThanTotal(t *testing.T) {
+	result := &GenerateResult{ExpectedRenderCount: 5}
+	for i := 0; i < 169; i++ {
+		result.LocalizedRenders = append(result.LocalizedRenders,
+			LocalizedRenderResult{SceneID: "scene-intro", ClipID: "clip-" + string(rune('a'+i%26)), Language: "it"})
+	}
+	completed, total := localizedRenderProgressLocked(result)
+	assert.Equal(t, 169, completed)
+	assert.Equal(t, 169, total)
+
+	coordinator := &sceneReadyCoordinator{rendersDispatched: 5}
+	for i := 0; i < 169; i++ {
+		coordinator.rendered = append(coordinator.rendered,
+			LocalizedRenderResult{SceneID: "scene-intro", ClipID: "clip" + string(rune('a'+i%26)), Language: "it"})
+	}
+	completed, total = coordinator.renderProgress()
+	assert.Equal(t, 169, completed)
+	assert.Equal(t, 169, total)
+}
+
 func TestRecordRenderStageProgressUpsertsTheSameUnit(t *testing.T) {
 	result := &GenerateResult{}
 	rendered := LocalizedRenderResult{SceneID: "scene-1", Language: "it", ClipID: "clip-7", Status: "RENDERED"}

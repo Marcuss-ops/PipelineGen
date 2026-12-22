@@ -8,7 +8,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	"go.uber.org/zap"
 )
 
@@ -43,7 +42,10 @@ func (r *Runner) enqueueLocalizedRender(ctx context.Context, input LocalizedRend
 	// The coalescer fans the artifact out to each scene; non-coalescable
 	// requests (burn-in, fixed media, resumed units) execute directly.
 	if coalescer := r.localizedRenderCoalescer(); coalescer != nil && localizedRenderCoalescable(input) {
-		return coalescer.enqueue(ctx, input)
+		if err := coalescer.enqueue(ctx, input); err != nil {
+			return newSceneReadyRenderEnqueueError(err)
+		}
+		return nil
 	}
 	return r.enqueueLocalizedRenderDirect(ctx, input)
 }
@@ -124,10 +126,16 @@ func (r *Runner) preflightLocalizedRenderWave(ctx context.Context, inputs []Loca
 func (r *Runner) enqueueLocalizedRenderDirect(ctx context.Context, input LocalizedRenderInput) error {
 	if input.ResumeFrom != nil {
 		if recovery, ok := r.localizedRenderEnqueuer.(LocalizedRenderRecoveryEnqueuer); ok {
-			return recovery.UploadRendered(ctx, input, *input.ResumeFrom)
+			if err := recovery.UploadRendered(ctx, input, *input.ResumeFrom); err != nil {
+				return newSceneReadyRenderEnqueueError(err)
+			}
+			return nil
 		}
 	}
-	return r.localizedRenderEnqueuer.EnqueueLocalizedRender(ctx, input)
+	if err := r.localizedRenderEnqueuer.EnqueueLocalizedRender(ctx, input); err != nil {
+		return newSceneReadyRenderEnqueueError(err)
+	}
+	return nil
 }
 
 // Chronon renders locally; the remote final worker assembles and publishes.
@@ -165,16 +173,14 @@ func (r *Runner) recordLocalizedRenderReady(ctx context.Context, runID string, e
 	// parent-visible `render` stage is reported completed here too: the upload
 	// stage separately owns the publication that has not happened yet.
 	recordRenderStageProgress(result, rendered)
-	renderCompleted, renderTotal := localizedRenderProgressLocked(result)
+	renderProgress := localizedRenderProgressSnapshotLocked(result)
 	// Copy for checkpoint outside lock.
 	snapshot := *result
 	r.localizedRenderMu.Unlock()
 	// The durable job row is the surface an operator polls while the run is
 	// silent. Project the same certified-unit counter onto it so a render
 	// fan-out is not stuck at the voiceover percentage until it finishes.
-	if renderTotal > 0 {
-		r.writeJobStageProgress(ctx, runID, job.StageRender, renderCompleted, renderTotal)
-	}
+	r.writeRenderProgress(ctx, runID, renderProgress)
 
 	if err := r.saveLocalizedRenderArtifactCheckpoint(ctx, runID, exec.Attempt, rendered); err != nil {
 		return err
@@ -202,10 +208,32 @@ func (r *Runner) localizedRenderProducedForPlacement(result *contract.GenerateRe
 // localizedRenderProgressLocked returns the number of certified render units
 // and the expected total. The caller must hold localizedRenderMu.
 func localizedRenderProgressLocked(result *contract.GenerateResult) (int, int) {
-	if result == nil || result.ExpectedRenderCount <= 0 {
-		return 0, 0
+	snap := localizedRenderProgressSnapshotLocked(result)
+	return snap.Completed + snap.Reused, snap.Total
+}
+
+// localizedRenderProgressSnapshotLocked splits the certified render units
+// into fresh/cache/failed counters while preserving the fail-safe invariant.
+// The caller must hold localizedRenderMu.
+func localizedRenderProgressSnapshotLocked(result *contract.GenerateResult) renderProgressSnapshot {
+	if result == nil {
+		return renderProgressSnapshot{}
 	}
-	return len(result.LocalizedRenders), result.ExpectedRenderCount
+	snap := renderProgressSnapshot{Total: result.ExpectedRenderCount}
+	for _, rendered := range result.LocalizedRenders {
+		if rendered.Reused {
+			snap.Reused++
+		} else {
+			snap.Completed++
+		}
+	}
+	snap.Failed = len(result.LocalizedRenderFailures)
+	// Never emit `render 169/5`: a stale or under-counted expectation must
+	// yield to the observed terminal unit count (SG-41).
+	if snap.Terminal() > snap.Total {
+		snap.Total = snap.Terminal()
+	}
+	return snap
 }
 
 // recordLocalizedRender records one certified produced video of the
@@ -227,7 +255,7 @@ func (r *Runner) recordLocalizedRender(ctx context.Context, runID string, exec E
 	}
 	// Snapshot in-memory mutation under lock, release before durable I/O.
 	var snapshot *contract.GenerateResult
-	renderCompleted, renderTotal := 0, 0
+	renderProgress := renderProgressSnapshot{}
 	if result != nil {
 		r.localizedRenderMu.Lock()
 		removeStagedLocalizedRenderLocked(result, rendered)
@@ -249,14 +277,12 @@ func (r *Runner) recordLocalizedRender(ctx context.Context, runID string, exec E
 		}
 		accumulateLocalizedRenderMetrics(result, rendered)
 		recordRenderStageProgress(result, rendered)
-		renderCompleted, renderTotal = localizedRenderProgressLocked(result)
+		renderProgress = localizedRenderProgressSnapshotLocked(result)
 		snap := *result
 		snapshot = &snap
 		r.localizedRenderMu.Unlock()
 	}
-	if renderTotal > 0 {
-		r.writeJobStageProgress(ctx, runID, job.StageRender, renderCompleted, renderTotal)
-	}
+	r.writeRenderProgress(ctx, runID, renderProgress)
 	// Durable lineage: the produced video is an OperationRender artifact
 	// joinable on (scene_id, language, asset_id) like every other produced
 	// artifact of the run. No lock held — recorder serialises internally.

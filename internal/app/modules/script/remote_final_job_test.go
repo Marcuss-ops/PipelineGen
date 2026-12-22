@@ -128,6 +128,27 @@ func TestFinalJobWaitErrorMapsTheTransportSentinel(t *testing.T) {
 	}
 }
 
+func TestFinalJobWaitErrorMapsOwnerCancellationTerminal(t *testing.T) {
+	cancelled := &remotejob.CanceledJobError{
+		JobID: "master-owner-cancel", Status: "CANCELLED",
+		Reason: "cancelled by job owner", Source: "jobs.cancel", Actor: "operator-1", OwnerMachine: true,
+	}
+	mapped := finalJobWaitError(cancelled)
+	if !errors.Is(mapped, scriptgen.ErrRemoteJobCancelled) {
+		t.Fatalf("mapped error %v does not match the capability cancellation sentinel", mapped)
+	}
+	if !errors.Is(mapped, remotejob.ErrRemoteJobCancelled) {
+		t.Fatalf("mapped error %v lost the transport cancellation sentinel", mapped)
+	}
+	if errors.Is(mapped, scriptgen.ErrFinalJobStaleReceipt) {
+		t.Fatal("an owner cancellation must not be downgraded to a stale identity that rotates the key")
+	}
+	var structured *remotejob.CanceledJobError
+	if !errors.As(mapped, &structured) || structured.Actor != "operator-1" {
+		t.Fatalf("structured cancellation fields were lost: %v", mapped)
+	}
+}
+
 // TestFinalJobResultKeepsTheHandleWhenTheWaitFails: the Master job exists
 // whether or not the wait observed it finish, so the receipt must always carry
 // its id. Losing it is what turns a resumable render into a duplicate one.

@@ -116,6 +116,41 @@ func TestStaleRemotePreparationIsArchivedAndRotatedByTheNextAttempt(t *testing.T
 	}
 }
 
+// TestOwnerCancelledFinalJobIsTerminalWithoutKeyRotation separates the two
+// cancellation classes: a cancelled PREPARE is stale and rotates the identity,
+// while an owner-cancelled FINALIZE is the end of this run. The receipt is
+// archived for diagnosis but no fresh PREPARE is allowed.
+func TestOwnerCancelledFinalJobIsTerminalWithoutKeyRotation(t *testing.T) {
+	const runID = "run-owner-cancel"
+	submitter := &stubStaleThenFresh{
+		startResults: []RemoteFinalJobResult{{JobID: "master-owner-cancel", Status: "CANCELLED"}},
+		startErrs: []error{fmt.Errorf(
+			"remote job master-owner-cancel ended CANCELLED: cancelled by job owner: %w", ErrRemoteJobCancelled)},
+	}
+	result := &GenerateResult{}
+	runner, repo := newFinalJobRunner(submitter, runID, nil)
+	if ok := runner.submitFinalJob(context.Background(), runID, defaultTestRequest(), result); ok {
+		t.Fatal("an owner-cancelled final job must not report success")
+	}
+	run, err := repo.Get(context.Background(), runID)
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	if run.ErrorCode != "REMOTE_JOB_CANCELLED" {
+		t.Fatalf("error code = %q, want REMOTE_JOB_CANCELLED", run.ErrorCode)
+	}
+	if run.NextRetryAt != nil {
+		t.Fatal("an explicit owner cancellation is terminal: no automatic retry")
+	}
+	if submitter.startCalls != 1 || len(submitter.attempts) != 1 {
+		t.Fatalf("PREPARE calls = %d, attempts = %v; a cancelled FINALIZE must not rotate the key",
+			submitter.startCalls, submitter.attempts)
+	}
+	if result.RemoteFinalJob == nil || result.RemoteFinalJob.Status != "CANCELLED" {
+		t.Fatalf("durable receipt = %+v, want the cancelled Master job archived", result.RemoteFinalJob)
+	}
+}
+
 // TestStaleRemoteIdentityRotatesThePreparedIdempotencyKey pins the wire half
 // of the rotation: the PREPARE and FINALIZE idempotency keys embed the durable
 // attempt, so a retry after a stale preparation asks the Master for a NEW

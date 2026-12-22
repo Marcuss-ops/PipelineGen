@@ -171,8 +171,46 @@ func TestPlanRejects336FrameRequestFrom168FrameAsset(t *testing.T) {
 			{SegmentID: "s0", AssetID: "clip-168", SHA256: sha, TimelineStartFrame: 0, FrameCount: 336, SourceInUS: 0, SourceDurationUS: 14_000_000},
 		}}},
 	}
-	if err := AlignFinalJobSegmentSourceWindows(&plan); err == nil {
+	err := AlignFinalJobSegmentSourceWindows(&plan)
+	if err == nil {
 		t.Fatal("a 336-frame request was accepted from a 168-frame asset")
+	}
+	if !errors.Is(err, ErrFinalJobFrameGridMismatch) {
+		t.Fatalf("error %v does not carry ErrFinalJobFrameGridMismatch", err)
+	}
+	if !strings.Contains(err.Error(), "asks for 336 frames") || !strings.Contains(err.Error(), "carries 168") {
+		t.Fatalf("error lost the frame-grid coordinates: %v", err)
+	}
+}
+
+// JF-04 offline replay of the exact 2026-12-21 V28 failure. The asset's
+// certificate (14s but 168 frames at 24fps) incoherent; the current guard
+// rejects the 336-frame placement locally, before any Master handoff.
+func TestJF04ReplaysV28Segment0211(t *testing.T) {
+	const sha = "5ffef3ae70d136bef041fc2525a82d8929d336fc1fd4245c27957ea2aa537367"
+	plan := FinalJobCompiledPlan{
+		Output:     FinalJobPlanOutputBlock(),
+		DurationUS: 14_000_000,
+		Assets: []FinalJobPlanAsset{{
+			AssetID: "clip-0211", SHA256: sha, SizeBytes: 2048, Kind: "video",
+			DurationUS: 14_000_000, FrameCount: 168,
+		}},
+		VideoTracks: []FinalJobPlanVideoTrack{{TrackID: "main-video", Segments: []FinalJobPlanSegment{
+			{SegmentID: "segment-0211", AssetID: "clip-0211", SHA256: sha,
+				TimelineStartFrame: 0, FrameCount: 336, SourceInUS: 0, SourceDurationUS: 14_000_000},
+		}}},
+	}
+	err := AlignFinalJobSegmentSourceWindows(&plan)
+	if err == nil {
+		t.Fatal("the V28 incoherent certificate is no longer rejected")
+	}
+	if !errors.Is(err, ErrFinalJobFrameGridMismatch) {
+		t.Fatalf("error %v does not carry the stable frame-grid code", err)
+	}
+	for _, token := range []string{"segment-0211", "asks for 336 frames", "carries 168", "source_duration_us=14000000", "fps=24/1"} {
+		if !strings.Contains(err.Error(), token) {
+			t.Fatalf("error %q lost token %q", err, token)
+		}
 	}
 }
 

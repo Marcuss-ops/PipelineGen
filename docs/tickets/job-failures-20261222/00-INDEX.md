@@ -1,6 +1,6 @@
 # Wave job-failures — 21/22 dicembre 2026
 
-**Aggiornato:** 2026-12-22 · **4 ticket aperti** · 2 P0 · 2 P1
+**Aggiornato:** 2026-12-22 · **4 ticket** · 3 RISOLTI · 1 PARZIALE · 2 P0 · 2 P1
 
 [Indice generale](../00-INDEX.md) · [Script Generate 20/12](../script-generate-20261220/00-INDEX.md)
 
@@ -41,12 +41,42 @@ In parallelo era presente 1 `script.generate` `RUNNING` (`job_179793028395238563
 
 ## Ticket nuovi
 
-| Ticket | Priorità | Causa osservata | Job |
-|---|---|---|---:|
-| [JF-01 · durata visiva non certificata classificata come provider](01-visual-source-duration-unverified.md) | P0 | `VISUAL_SOURCE_DURATION_UNVERIFIED` → `VOICEOVER_FAILED` → retry inutile | 6 |
-| [JF-02 · frozen plan change classificato sconosciuto](02-frozen-plan-changed.md) | P0 | `frozen plan changed` → `ENQUEUE_FAILED` → retry su piano identico | 1 |
-| [JF-03 · cancel remoto dell'owner non tipizzato](03-remote-owner-cancel.md) | P1 | `cancelled by job owner` → `PUBLISHING_DOCUMENTS_FAILED` → classe `unknown` | 3 |
-| [JF-04 · griglia frame violate dopo il render](04-frame-grid-mismatch.md) | P1 | 336 frame richiesti su asset da 168 → classe `unknown` | 1 |
+| Ticket | Priorità | Stato | Causa osservata | Job |
+|---|---|---|---|---:|
+| [JF-01 · durata visiva non certificata classificata come provider](01-visual-source-duration-unverified.md) | P0 | RISOLTO | `VISUAL_SOURCE_DURATION_UNVERIFIED` → `VOICEOVER_FAILED` → retry inutile | 6 |
+| [JF-02 · frozen plan change classificato sconosciuto](02-frozen-plan-changed.md) | P0 | RISOLTO | `frozen plan changed` → `ENQUEUE_FAILED` → retry su piano identico | 1 |
+| [JF-03 · cancel remoto dell'owner non tipizzato](03-remote-owner-cancel.md) | P1 | PARZIALE | `cancelled by job owner` → `PUBLISHING_DOCUMENTS_FAILED` → classe `unknown` | 3 |
+| [JF-04 · griglia frame violate dopo il render](04-frame-grid-mismatch.md) | P1 | RISOLTO | 336 frame richiesti su asset da 168 → classe `unknown` | 1 |
+
+## Stato implementativo del 22/12
+
+- **JF-01 — RISOLTO.** Errore typed `ErrVisualSourceDurationUnverified`, codice
+  `VISUAL_SOURCE_DURATION_UNVERIFIED`, classe deterministica e certificazione
+  pre-TTS in `visual_source_preflight.go`. Replay dei sei job con le identità
+  scene/clip esatte; zero nuove chiamate TTS/render per sorgente non certificabile.
+- **JF-02 — RISOLTO.** `errDAGJoinBinding` ora è typed con codice
+  `FROZEN_PLAN_CHANGED`; la ricevuta può completare al massimo una volta
+  dopo il freeze solo con SHA e `RenderJobID` identici. Ogni mutazione
+  successiva resta fail-closed.
+- **JF-03 — PARZIALE.** Producer: `REMOTE_JOB_CANCELLED`, outcome strutturato
+  (`cancel_reason/source/by/at`) e run padre terminale senza rotazione di
+  chiave. Resta esterna al repository la prova live sul Master 51 richiesta
+  dal ticket 06 del postmortem.
+- **JF-04 — RISOLTO.** `ErrFinalJobFrameGridMismatch`, codice
+  `SOURCE_FRAME_GRID_MISMATCH`, validazione locale del piano final_job e
+  replay offline del messaggio V28 esatto con lo SHA del DB.
+
+I codici sono ora emessi da `runner_stable_failures.go`, derivati in
+`runner_retry.go` e classificati in `jobs/failure_class.go`. I test di regressione
+sono elencati nei singoli ticket; la verifica canonicale resta `make verify-main`.
+
+**Aggiornamento cross-wave (22/12):** i test mirati di questa wave restano
+verdi. `make verify-main` non è ancora verde perché `verify-architecture`
+è cresciuto per modifiche concorrenti non legate a JF-01…04
+(`media_identity_no_location_budget_grown` 164 → 165 e `warning_budget`
+195/31). La wave [clip-persistence](../clip-persistence-20261222/00-INDEX.md)
+ha 13 ticket `IMPLEMENTATI` e CP-14 `PARZIALE`; restano trace isolata,
+canary reale e prove operative. Nessun job chiuso è stato toccato.
 
 ## Convenzione di verifica
 

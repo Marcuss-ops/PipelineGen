@@ -26,6 +26,19 @@ func deriveErrorCode(err error, stage Stage) string {
 	}
 	errStr := err.Error()
 
+	// The four 2026-12-22 wave failures carry explicit stable identities.
+	// errors.As follows wrapping, so a cancellation raised in the remotejob
+	// adapter keeps its code through the Producer's final-job envelope.
+	var stable stableFailureCoder
+	if errors.As(err, &stable) {
+		switch code := stable.StableFailureCode(); code {
+		case "VISUAL_SOURCE_DURATION_UNVERIFIED", "FROZEN_PLAN_CHANGED",
+			"REMOTE_JOB_CANCELLED", "SOURCE_FRAME_GRID_MISMATCH",
+			"LOCALIZED_RENDER_ENQUEUE_FAILED":
+			return code
+		}
+	}
+
 	// Typed errors take precedence over message heuristics so the durable
 	// error code remains stable even when provider details change.
 	if errors.Is(err, ErrMediaPreflight) {
@@ -166,3 +179,43 @@ func containsAny(s string, substrs ...string) bool {
 	}
 	return false
 }
+
+// runner_stable_failures.go — the four stable failure identities introduced by
+// the 2026-12-22 job-failure wave.
+//
+// The codes are carried by typed errors with a StableFailureCode() method so
+// deriveErrorCode can branch on errors.As without parsing prose. Historical
+// rows still only have stage/code/message, so jobs.classifyRunFailure keeps a
+// narrow text anchor for each code; that is a compatibility path, not the
+// primary one.
+//
+// None of these errors implements retry.RetryableError: every one of them is
+// terminal for the immutable durable attempt.
+
+// stableFailureCoder is deliberately distinct from the repository's generic
+// Code() interfaces. Only errors that opt into this method participate in the
+// durable-run failure taxonomy.
+type stableFailureCoder interface {
+	StableFailureCode() string
+}
+
+type stableFailureSentinel struct{ code string }
+
+func (e *stableFailureSentinel) Error() string { return e.code }
+func (e *stableFailureSentinel) StableFailureCode() string {
+	if e == nil {
+		return ""
+	}
+	return e.code
+}
+
+var (
+	// ErrVisualSourceDurationUnverified is raised when a narration-estimated
+	// window has no certified physical duration for its clip. It is a source
+	// certification verdict, not a TTS provider outage.
+	ErrVisualSourceDurationUnverified error = &stableFailureSentinel{code: "VISUAL_SOURCE_DURATION_UNVERIFIED"}
+	// ErrRemoteJobCancelled marks an explicit terminal cancellation of a remote
+	// final job. The Producer must not prepare a new identity without a new
+	// caller intent.
+	ErrRemoteJobCancelled error = &stableFailureSentinel{code: "REMOTE_JOB_CANCELLED"}
+)

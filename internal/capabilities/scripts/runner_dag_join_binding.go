@@ -1,7 +1,6 @@
 package scriptgeneration
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -13,7 +12,15 @@ import (
 // join (ticket #146). A join across two different plan revisions would mux
 // audio compiled for revision N with render bytes from revision N-1; that is
 // never a recoverable partial result, so the run fails closed instead.
-var errDAGJoinBinding = errors.New("audio/render DAG join: frozen plan changed")
+//
+// The typed code keeps the guard out of the generic ENQUEUE_FAILED bucket:
+// replaying the same plan cannot repair a receipt that changed after freeze.
+type dagJoinBindingError struct{}
+
+func (dagJoinBindingError) Error() string             { return "audio/render DAG join: frozen plan changed" }
+func (dagJoinBindingError) StableFailureCode() string { return "FROZEN_PLAN_CHANGED" }
+
+var errDAGJoinBinding error = dagJoinBindingError{}
 
 // dagJoinBinding is the identity captured when the render fan-out is deferred
 // and the audio compile starts on its isolated snapshot. It covers the audio
@@ -92,11 +99,38 @@ func (b dagJoinBinding) validateRenderReceipts(live *contract.GenerateResult) er
 		if !frozen {
 			continue
 		}
-		if got := localizedRenderReceiptValue(rendered); got != want {
-			return fmt.Errorf("%w: render receipt %q changed from %q to %q", errDAGJoinBinding, key, want, got)
+		got := localizedRenderReceiptValue(rendered)
+		if got == want {
+			continue
 		}
+		// A checkpoint fingerprint is metadata about the SAME certified bytes.
+		// The fan-out intentionally freezes before render callbacks finish, so
+		// an empty -> populated fingerprint is a legitimate completion, not a
+		// plan rewrite (2026-12-22 JF-02 / Argint 02). Accept it exactly once:
+		// adopting the completed value keeps a later fingerprint swap fail-closed.
+		frozenSHA, frozenFP, frozenJob := splitLocalizedRenderReceipt(want)
+		gotSHA, gotFP, gotJob := splitLocalizedRenderReceipt(got)
+		if frozenFP == "" && gotFP != "" && frozenSHA == gotSHA && frozenJob == gotJob {
+			b.renderReceipts[key] = got
+			continue
+		}
+		return fmt.Errorf("%w: render receipt %q changed from %q to %q", errDAGJoinBinding, key, want, got)
 	}
 	return nil
+}
+
+func splitLocalizedRenderReceipt(value string) (sha, fingerprint, renderJob string) {
+	parts := strings.Split(value, "\x00")
+	if len(parts) > 0 {
+		sha = parts[0]
+	}
+	if len(parts) > 1 {
+		fingerprint = parts[1]
+	}
+	if len(parts) > 2 {
+		renderJob = parts[2]
+	}
+	return sha, fingerprint, renderJob
 }
 
 func localizedRenderReceiptKey(rendered contract.LocalizedRenderResult) string {
