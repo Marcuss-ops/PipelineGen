@@ -20,11 +20,17 @@ import sys
 from collections import defaultdict
 
 REVISION = re.compile(r"-v(\d+)(?:-|$)")
+EPISODE = re.compile(r"^(.*?)(?:-v\d+)(?:-.*)?$")
 
 
 def revision_of(slug: str) -> str:
     m = REVISION.search(slug)
     return "v" + m.group(1) if m else ""
+
+
+def episode_of(slug: str) -> str:
+    m = EPISODE.match(slug)
+    return m.group(1) if m else slug
 
 
 def sha256_file(path: str) -> str:
@@ -54,6 +60,7 @@ def validate(doc: dict, path: str = "") -> list[str]:
         return ["delivered and queue_ready_preflight_ok_1p1x must be arrays"]
 
     by_episode: dict[str, list[str]] = defaultdict(list)
+    active_revisions: dict[str, str] = {}
     seen_slugs: set[str] = set()
     for entry in delivered + queue:
         slug = entry.get("slug", "")
@@ -65,7 +72,7 @@ def validate(doc: dict, path: str = "") -> list[str]:
         seen_slugs.add(slug)
         # The episode key removes the trailing revision, so v2/v3/v4 of one
         # episode cannot all be treated as active.
-        episode = REVISION.sub("", slug)
+        episode = episode_of(slug)
         by_episode[episode].append(revision_of(slug))
 
     for episode, revisions in by_episode.items():
@@ -83,6 +90,7 @@ def validate(doc: dict, path: str = "") -> list[str]:
             errors.append(f"{slug}: active_revision {active!r} != slug revision {revision}")
         if not active:
             errors.append(f"{slug}: delivered entry has no active_revision")
+        active_revisions[episode_of(slug)] = revision
         if not entry.get("payload"):
             errors.append(f"{slug}: delivered entry has no payload")
             continue
@@ -97,6 +105,13 @@ def validate(doc: dict, path: str = "") -> list[str]:
             errors.append(f"{slug}: payload_sha256 mismatch")
 
     for entry in queue:
+        slug = entry.get("slug", "")
+        episode = episode_of(slug)
+        if episode in active_revisions and revision_of(slug) != active_revisions[episode]:
+            errors.append(
+                f"{episode}: queued revision {revision_of(slug)} "
+                f"is not the delivered active revision {active_revisions[episode]}"
+            )
         payload = entry.get("payload", "")
         expected = entry.get("payload_sha256", "")
         if not payload:

@@ -18,6 +18,7 @@ verify-tickets:
 	@bash scripts/ci/check-tickets.sh
 	@bash scripts/tests/validate-goal-manifest_test.sh
 	@python3 scripts/validate-goal-manifest.py ops/jobs/goal_batch_20261221/GOAL-MANIFEST.json
+	@bash scripts/tests/validate-goal-manifest_test.sh
 
 # verify-artifacts — ticket 11 hygiene: no >1 MB test binary and no orphan
 # SQLite database in the repository root. Build dirs and /var/tmp are left to

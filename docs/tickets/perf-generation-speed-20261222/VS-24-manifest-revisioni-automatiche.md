@@ -129,7 +129,8 @@ bash scripts/ci/check-tickets.sh
 python3 scripts/reconcile-goal-manifest.py
 python3 scripts/validate-goal-manifest.py ops/jobs/goal_batch_20261221/GOAL-MANIFEST.json   # OK 12 delivered, 0 queued
 python3 scripts/validate-goal-manifest.py .cache/bad-manifest.json                         # exit 1: SHA mismatch + coda v2 vs attiva v4
-make verify-tickets                                                                        # OK 19 file + manifest valido
+make verify-tickets                                                                        # OK 19 file + manifest valido + selftest 3/3
+bash scripts/tests/validate-goal-manifest_test.sh                                            # 3 controlli PASS
 ```
 
 **SHA dei payload canonici registrati:**
