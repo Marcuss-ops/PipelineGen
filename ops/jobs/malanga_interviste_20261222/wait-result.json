@@ -1,0 +1,428 @@
+{
+ "status": "OK",
+ "elapsed_s": 3960.0,
+ "exit_code": 0,
+ "done": [
+  {
+   "name": "malanga-Mhk0zdEoJ2s",
+   "job_id": "job_1797930568521859626_76402219",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 28,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 28,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-KHAlGKZEaHU",
+   "job_id": "job_1797930564483098565_deeda884",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-BtwRqdCMGj4",
+   "job_id": "job_1797930562465752317_092e6c85",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-LIz2GaZOkgs",
+   "job_id": "job_1797930566502340057_8a495a27",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-RKTem1p_gog",
+   "job_id": "job_1797930570538020573_ec3edcd3",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-ZfcVfnYPMBo",
+   "job_id": "job_1797930572555399749_5354b4cc",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-o1lKY-KZegY",
+   "job_id": "job_1797930576587558861_70f54628",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-xkOdZvrjXjY",
+   "job_id": "job_1797930582664538387_769476ba",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-nSGgTISx3w0",
+   "job_id": "job_1797930574570849969_85febcb7",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-pN-Lj5G8Y2Y",
+   "job_id": "job_1797930578618808460_c9a166e3",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  {
+   "name": "malanga-pstZklJDFUo",
+   "job_id": "job_1797930580645194744_d231de6a",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "malanga-BtwRqdCMGj4": {
+   "name": "malanga-BtwRqdCMGj4",
+   "job_id": "job_1797930562465752317_092e6c85",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-KHAlGKZEaHU": {
+   "name": "malanga-KHAlGKZEaHU",
+   "job_id": "job_1797930564483098565_deeda884",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-LIz2GaZOkgs": {
+   "name": "malanga-LIz2GaZOkgs",
+   "job_id": "job_1797930566502340057_8a495a27",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-Mhk0zdEoJ2s": {
+   "name": "malanga-Mhk0zdEoJ2s",
+   "job_id": "job_1797930568521859626_76402219",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 28,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 28,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-RKTem1p_gog": {
+   "name": "malanga-RKTem1p_gog",
+   "job_id": "job_1797930570538020573_ec3edcd3",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-ZfcVfnYPMBo": {
+   "name": "malanga-ZfcVfnYPMBo",
+   "job_id": "job_1797930572555399749_5354b4cc",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-nSGgTISx3w0": {
+   "name": "malanga-nSGgTISx3w0",
+   "job_id": "job_1797930574570849969_85febcb7",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-o1lKY-KZegY": {
+   "name": "malanga-o1lKY-KZegY",
+   "job_id": "job_1797930576587558861_70f54628",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-pN-Lj5G8Y2Y": {
+   "name": "malanga-pN-Lj5G8Y2Y",
+   "job_id": "job_1797930578618808460_c9a166e3",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-pstZklJDFUo": {
+   "name": "malanga-pstZklJDFUo",
+   "job_id": "job_1797930580645194744_d231de6a",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  },
+  "malanga-xkOdZvrjXjY": {
+   "name": "malanga-xkOdZvrjXjY",
+   "job_id": "job_1797930582664538387_769476ba",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

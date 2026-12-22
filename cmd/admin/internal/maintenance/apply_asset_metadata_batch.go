@@ -46,6 +46,9 @@ func RunApplyAssetMetadataBatch(args []string) error {
 		return err
 	}
 	defer cleanup()
+	if err := cli.RequireMediaPostgres(cfg); err != nil {
+		return err
+	}
 	root, _, rootCleanup, err := wiring.InitComposition(cfg, log)
 	if err != nil {
 		return fmt.Errorf("initialize composition: %w", err)

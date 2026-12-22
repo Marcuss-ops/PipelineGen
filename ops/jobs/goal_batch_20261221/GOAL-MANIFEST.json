@@ -1,5 +1,6 @@
 {
-  "updated_at": "2026-12-22T13:21:40Z",
+  "updated_at": "2026-12-22T14:26:10Z",
+  "goal_status": "COMPLETED_10_OF_10",
   "drive_parent": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
   "goal": "2 Fredo Bang + 3 Sauce Walka update arrested + 2 Villa Milano + 3 Riccardo Argint (all ~32-42 min punchy longform @ 1.1x)",
   "delivered": [
@@ -104,6 +105,30 @@
       "bgm": "bgm1"
     },
     {
+      "group": "sauce_walka",
+      "slug": "sauce-walka-upd-02-v4",
+      "drive_folder_id": "1sx6pv_8n0i0h6lpm3i-6sNNBI7HcffnV",
+      "drive_file_id": "1sSjng2ctiGWZiXwvdI2u3KlFQgnAe5Wb",
+      "duration_min": 33.8,
+      "delta_ms": 34.33,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x",
+      "bgm": "bgm3"
+    },
+    {
+      "group": "sauce_walka",
+      "slug": "sauce-walka-upd-03-v4",
+      "drive_folder_id": "1N83Ge-JG9NnUm3yw_HU7sj4j1E-nRwFM",
+      "drive_file_id": "1mIKWvodyUXwDZ5QQw2B4pMZtsv_xj0HN",
+      "duration_min": 33.1,
+      "delta_ms": 33.0,
+      "audio_silence_s": 0.0,
+      "subtitles_verified": true,
+      "tts_rate": "1.1x",
+      "bgm": "bgm4"
+    },
+    {
       "group": "subway_extra",
       "slug": "subway-attack-01-v19-no-subs",
       "drive_folder_id": "12xvzRYXeX9xyGmbFbdpMb-_qWVow-Igc",
@@ -114,76 +139,7 @@
       "note": "Audio fixed; 51 clips [track_unusable] block burned subs"
     }
   ],
-  "queue_ready_preflight_ok_1p1x": [
-    {
-      "group": "argint",
-      "slug": "argint-02-via-dezza-500-euro-v2",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/argint-02-via-dezza-500-euro-v2.generate.json",
-      "stock_enabled": "disabled",
-      "subtitles_enabled": true,
-      "tts_rate": "1.1x",
-      "est_min": 35.1
-    },
-    {
-      "group": "argint",
-      "slug": "argint-03-memoriale-bande-punti-aperti-v2",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/argint-03-memoriale-bande-punti-aperti-v2.generate.json",
-      "stock_enabled": "disabled",
-      "subtitles_enabled": true,
-      "tts_rate": "1.1x",
-      "est_min": 32.3
-    },
-    {
-      "group": "fredo",
-      "slug": "boosie-fredo-01-family-ban-tbg-chain-1p1x-v2",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/boosie-fredo-01-family-ban-tbg-chain-1p1x-v2.generate.json",
-      "stock_enabled": "enabled",
-      "stock_folder_id": "13WTrQ08LtF4du7LjjOTnU8PAHMTVF4Gb",
-      "bgm": "bgm5",
-      "subtitles_enabled": true,
-      "tts_rate": "1.1x"
-    },
-    {
-      "group": "fredo",
-      "slug": "boosie-fredo-02-80k-loan-vladtv-war-1p1x-v2",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/boosie-fredo-02-80k-loan-vladtv-war-1p1x-v2.generate.json",
-      "stock_enabled": "enabled",
-      "stock_folder_id": "1jphdXyn4y2TURd6LvW_fd3kc6_E3kkuB",
-      "bgm": "bgm2",
-      "subtitles_enabled": true,
-      "tts_rate": "1.1x"
-    },
-    {
-      "group": "sauce_walka",
-      "slug": "sauce-walka-upd-01-public-defender-1p1x-v2",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-01-public-defender-1p1x-v2.generate.json",
-      "stock_enabled": "enabled",
-      "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
-      "bgm": "bgm1",
-      "subtitles_enabled": true,
-      "tts_rate": "1.1x"
-    },
-    {
-      "group": "sauce_walka",
-      "slug": "sauce-walka-upd-02-fbi-1m-claims-1p1x-v2",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-02-fbi-1m-claims-1p1x-v2.generate.json",
-      "stock_enabled": "enabled",
-      "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
-      "bgm": "bgm3",
-      "subtitles_enabled": true,
-      "tts_rate": "1.1x"
-    },
-    {
-      "group": "sauce_walka",
-      "slug": "sauce-walka-upd-03-fredo-bang-reacts-1p1x-v2",
-      "payload": "refactored/ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-03-fredo-bang-reacts-1p1x-v2.generate.json",
-      "stock_enabled": "enabled",
-      "stock_folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
-      "bgm": "bgm4",
-      "subtitles_enabled": true,
-      "tts_rate": "1.1x"
-    }
-  ],
+  "queue_ready_preflight_ok_1p1x": [],
   "deprecated_drive_files_pending_user_confirm_trash": [
     "1j5u28ra6ppF8FnjZ_FgGJB2Sy-C9Tv7f",
     "1idFvbmPFrsYqkPvH6pr_Yd4xX9K96Z8F",

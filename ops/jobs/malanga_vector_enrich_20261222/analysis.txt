@@ -1,0 +1,68 @@
+total_clips: 666 (videos with clips: 33 of 33)
+non_indexed: 0
+stale_index: 363
+no_transcript: 25
+with_metadata_description: 0
+with_metadata_vector_description: 0
+search_text_words: min=4 avg=51.6 max=131 under_30=237
+title_under_3_words: 4
+topics_under_5_words: 238
+empty_summary: 238
+embedding_models: map[:363 intfloat/multilingual-e5-base:303]
+-- by_batch
+  malanga_interviste_20261222: 428
+  saggezza_garlasco_garofano_malanga_20261214: 34
+  saggezza_malanga2_20261214: 60
+  saggezza_malanga3_20261214: 70
+  saggezza_malanga_20261214: 35
+  saggezza_malanga_redronnie_biglino_galimberti_20261215: 39
+-- by_day
+  2026-12-18: 238
+  2026-12-22: 428
+-- by_channel
+  "": 238
+  "Centro Studi Akhenaton": 40
+  "Corrado Malanga Conferences": 40
+  "EVIDEON - Corrado Malanga": 40
+  "EXPEDITION -Nicole Ciccolo-": 40
+  "Il Metodo Naturale Official": 40
+  "Ipnosi Naturale - Caruso Colzi": 40
+  "L'Opinione – Emanuela Fancelli": 40
+  "Mario Lorenzini - Interviste": 28
+  "MePiù: domande fondamentali": 80
+  "Punto di Svolta": 40
+-- by_video
+  4s7AR9k6Rck: 8  ()
+  62MsZzQdbcw: 7  ()
+  6nCMU6UupQQ: 13  ()
+  85VTLeMxttQ: 5  ()
+  8CC3P4l1Huw: 14  ()
+  92wcHUYU22s: 14  ()
+  BtwRqdCMGj4: 40  (MePiù: domande fondamentali)
+  FC_WZAGpPyE: 9  ()
+  HFGDKlo5RUs: 9  ()
+  Hjp_5esMDJw: 7  ()
+  I2vaPdSLRfI: 9  ()
+  KHAlGKZEaHU: 40  (Centro Studi Akhenaton)
+  LIz2GaZOkgs: 40  (L'Opinione – Emanuela Fancelli)
+  Mhk0zdEoJ2s: 28  (Mario Lorenzini - Interviste)
+  OlTggTqzwwI: 14  ()
+  RKTem1p_gog: 40  (Punto di Svolta)
+  SnmA2n8xkVQ: 14  ()
+  TPp1Uydq9fY: 8  ()
+  ZfcVfnYPMBo: 40  (Corrado Malanga Conferences)
+  fHoSJjoheM8: 6  ()
+  fJkLLRZiMhQ: 8  ()
+  hCseWofk_Uo: 14  ()
+  lTkQscFN7Go: 34  ()
+  nSGgTISx3w0: 40  (EVIDEON - Corrado Malanga)
+  o1lKY-KZegY: 40  (Il Metodo Naturale Official)
+  o7PWAT53ytQ: 7  ()
+  p6rI-kD9Ozo: 14  ()
+  pN-Lj5G8Y2Y: 40  (MePiù: domande fondamentali)
+  pstZklJDFUo: 40  (EXPEDITION -Nicole Ciccolo-)
+  uiQMlzO3rgM: 7  ()
+  xTmWkJP2JAE: 8  ()
+  xkOdZvrjXjY: 40  (Ipnosi Naturale - Caruso Colzi)
+  ye-Fa5_UIjE: 9  ()
+snapshot: ops/jobs/malanga_vector_enrich_20261222/analysis-snapshot.json

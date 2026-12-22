@@ -423,7 +423,8 @@ func localizedRenderCoalescable(in LocalizedRenderInput) bool {
 // localizedRenderCoalesceKey is the identity of a shareable render: the source
 // clip bytes, the language, the render treatment and the publication lane. It
 // deliberately excludes the scene identity and the requested window, which are
-// the two fields the coalescer exists to reconcile.
+// the two fields the coalescer exists to reconcile. RunID is excluded as well
+// (VS-02): it certifies a use of the artifact, not the rendered pixels.
 func localizedRenderCoalesceKey(in LocalizedRenderInput) (string, bool) {
 	if !localizedRenderCoalescable(in) {
 		return "", false
@@ -437,7 +438,6 @@ func localizedRenderCoalesceKey(in LocalizedRenderInput) (string, bool) {
 		return "", false
 	}
 	doc := struct {
-		RunID                   string `json:"run_id"`
 		ClipID                  string `json:"clip_id"`
 		ClipAssetID             string `json:"clip_asset_id"`
 		ClipSHA256              string `json:"clip_sha256"`
@@ -450,7 +450,6 @@ func localizedRenderCoalesceKey(in LocalizedRenderInput) (string, bool) {
 		Render                  string `json:"render"`
 		Overlays                string `json:"overlays"`
 	}{
-		RunID:                   in.RunID,
 		ClipID:                  in.ClipID,
 		ClipAssetID:             in.ClipAssetID,
 		ClipSHA256:              in.ClipSHA256,
@@ -463,9 +462,9 @@ func localizedRenderCoalesceKey(in LocalizedRenderInput) (string, bool) {
 		Render:                  string(render),
 		Overlays:                string(overlays),
 	}
-	body, err := json.Marshal(doc)
+	hash, err := digest.CanonicalJSONSHA256(doc)
 	if err != nil {
 		return "", false
 	}
-	return digest.SHA256String(string(body)), true
+	return hash, true
 }

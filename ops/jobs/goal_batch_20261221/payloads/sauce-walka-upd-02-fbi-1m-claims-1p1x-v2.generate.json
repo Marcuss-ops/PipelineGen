@@ -1,0 +1,848 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "sauce_walka_upd_02_1p1x_v2_20261222",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "sauce_walka_upd_02_fbi_1m_claims_court_docs",
+      "project": "sauce-walka-update-20261221",
+      "title": "Sauce Walka Arrest Update: FBI Claims Nearly $1M Taken — Inside The Unsealed Court Docs",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Sharp, lively, engaging, fast-paced investigative hip-hop storytelling — grounded in attributed facts.",
+      "style": "High-energy, sharp, original long-form hip-hop news documentary built for strong retention. Punchy cold open, conversational authority, tight chronology, clear stakes, vivid contrasts between competing accounts, and crisp handoffs between chapters. Zero stiff academic language, zero repetitive phrasing, zero filler. Attribute allegations, recollections, and claims clearly to the people or public records that made them; never invent quotes, dates, receipts, motives, or legal outcomes. Natural spoken English for 1.1x voiceover.",
+      "source": {
+        "type": "text",
+        "topic": "Sauce Walka Arrest Update: FBI Claims Nearly $1M Taken — Inside The Unsealed Court Docs",
+        "source_text": "Newly released federal court documents and KPRC 2 reporting detail FBI testimony alleging Sauce Walka exploited an alleged victim for nearly $1 million over nearly three years in Harris County. All allegations remain unproven prior to trial."
+      },
+      "script_params": {
+        "target_words": 6600,
+        "segment_words": 270,
+        "concurrency": 3,
+        "min_total_words": 6100,
+        "max_total_words": 7000,
+        "min_duration_ms": 1440000,
+        "max_duration_ms": 2700000,
+        "source_text_verbatim": false,
+        "segments": [
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "Cold open: unsealed court documents",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Open straight on the moment court documents unsealed and a headline figure shook the entire hip-hop timeline: federal allegations pointing to nearly one million dollars. Frame the tension immediately — explosive allegation versus untested trial proof.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "The nearly $1 million FBI allegation",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Dissect that nearly $1M figure cited in reporting. Where does a number that big come from in a federal filing, and why do dollar totals hit public opinion harder than almost any legal statute?",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Timeline spanning Harris County records",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Trace the reported timeline stretching across Harris County records, connecting older local paperwork with the much heavier federal case now on the docket.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "What KPRC 2 reporters confirmed live",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Examine what KPRC 2 and local Houston reporters confirmed on air — highlighting the difference between verified broadcast reporting from filings and second-hand YouTube recaps.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "How federal agents build financial cases",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Pull back the curtain on how federal agents actually build financial cases: months of tracing cash flows, business accounts, travel records, and witness timelines long before handcuffs appear.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Bank records, wires, and testimony claims",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Talk through bank records, wire transfers, and disputed testimony claims. Explain why paper trails are prosecutors' favorite weapon — and how defense lawyers still find gaps inside them.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Separating affidavit claims from trial proof",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Draw a razor-sharp line between an arrest affidavit and proof beyond a reasonable doubt. One side writes the affidavit to secure charges; a trial tests every sentence under cross-examination.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Prosecutorial framing vs defense response",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Contrast how prosecutors frame alleged financial schemes with how defense counsel pushes back against inflated totals, double-counting, and assumptions about business revenue.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "Three-year scope cited in the complaint",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Break down the reported multi-year window cited in the complaint and why a three-year timeframe instantly multiplies both sentencing exposure and discovery complexity.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "Role of federal task force investigators",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Explain how federal task forces blend local Houston investigators, FBI agents, and federal prosecutors into one coordinated case-building machine.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Why indictments trigger media shockwaves",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Look at why high-dollar federal indictments trigger instant media shockwaves across rap blogs, podcasts, and mainstream news at the exact same hour.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "Legal elements prosecutors must prove",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Walk through the legal elements prosecutors actually have to prove at trial — intent, knowledge, and direct links — instead of just flashing a dramatic total on a slide.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Defense options on financial attribution",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Explore classic defense strategies on financial attribution: lawful income streams, cash-heavy entertainment businesses, third-party involvement, and separating lifestyle optics from criminal proceeds.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "Impact on bookings and business ties",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Analyze the immediate real-world fallout on bookings, promoters, brand ties, and independent business deals the second federal filings hit the web.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Previous viral clips under renewed scrutiny",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Show how old viral clips, podcast brags, and flash-money posts suddenly get replayed under a harsh federal microscope even when originally filmed for entertainment.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "What witness credibility means in court",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Break down witness credibility in federal court: cooperating witnesses, inconsistent statements, plea incentives, and how juries actually weigh human testimony against spreadsheets.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Media coverage across Houston TV stations",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Compare how Houston TV stations covered the unsealed records versus national hip-hop channels — speed, tone, and what details each side chose to emphasize.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "How grand jury proceedings differ from trial",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Demystify the grand jury in ninety seconds: no defense lawyer in the room, low probable-cause bar, and why an indictment starts the war rather than ending it.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Open evidentiary questions ahead",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: List the biggest open evidentiary questions still missing from the public filings: missing exhibits, unredacted context, and which financial claims hold up once discovery drops.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "Summary of verified facts in the filings",
+            "source_text": "Write one punchy, natural spoken chapter for a lively hip-hop documentary at 1.1x voiceover pace. Open straight on the core tension or turning point — never say 'In this chapter we examine'. Keep sentences tight, vivid, and rhythmic so it sounds like a sharp host speaking directly to the viewer, not reading a legal memo. Stick strictly to attributed facts and public statements; clearly separate allegations from proven outcomes and avoid inventing quotes or private conversations. End with a crisp hook into the next beat.\nChapter angle: Deliver a crisp verified-vs-alleged scoreboard before heading into the epilogue so viewers leave knowing exactly what the unsealed documents prove today — and what they don't.",
+            "target_words": 285,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Federal timeline and open courtroom questions",
+            "source_text": "Write one compelling, authoritative closing epilogue chapter of roughly 900 spoken words for a lively hip-hop documentary at 1.1x voiceover pace. Zero headings, zero bullet lists, zero robotic recap phrasing. Build momentum through clear contrast, verified-vs-alleged discipline, and a memorable final question. Epilogue angle: Step back from the shock value of the nearly one-million-dollar headline and show the full architecture of a federal financial case. Contrast what unsealed court documents and local Houston reporting put on the table against the much higher bar prosecutors must clear in front of twelve jurors. Highlight how Harris County timelines, bank records, old viral clips, and potential witness testimony collide with defense arguments around legitimate entertainment income and attribution. Keep every allegation clearly labeled as alleged, keep the presumption of innocence intact, and finish by spotlighting the key filings viewers should watch next: unsealed exhibits, financial tracing disputes, and defense motions challenging the government's math.",
+            "target_words": 900,
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "auto_beats": true
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "Sauce Walka Update 02 - FBI 1M Claims and Court Docs 1.1x v2 - 2026-12-22",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "cap-01",
+            "segment_id": "cap-01",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-02",
+            "segment_id": "cap-02",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-03",
+            "segment_id": "cap-03",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-04",
+            "segment_id": "cap-04",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-05",
+            "segment_id": "cap-05",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-06",
+            "segment_id": "cap-06",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-07",
+            "segment_id": "cap-07",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-08",
+            "segment_id": "cap-08",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-09",
+            "segment_id": "cap-09",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-10",
+            "segment_id": "cap-10",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-11",
+            "segment_id": "cap-11",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-12",
+            "segment_id": "cap-12",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-13",
+            "segment_id": "cap-13",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-14",
+            "segment_id": "cap-14",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-15",
+            "segment_id": "cap-15",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-16",
+            "segment_id": "cap-16",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-17",
+            "segment_id": "cap-17",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-18",
+            "segment_id": "cap-18",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-19",
+            "segment_id": "cap-19",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "cap-20",
+            "segment_id": "cap-20",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          },
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "folder_link": "https://drive.google.com/drive/folders/1GnK8z2-qAoasUrJ0uishXPw-n_btIIvb",
+            "start_ms": 0,
+            "end_ms": 5000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm3",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "stock_only",
+      "video_metadata": {
+        "language": "en",
+        "title": "Fredo Bang Reacts To Boosie Banning Him From The Family & Coming For The TBG Chain",
+        "description": "A family dispute between Boosie Badazz and Fredo Bang turns into a public fight over loyalty, a Georgia show, and the TBG chain. We lay out what each side has said, where the timeline is clear, and what remains unverified.",
+        "tags": [
+          "Boosie",
+          "Fredo Bang",
+          "Rap News",
+          "Baton Rouge",
+          "Hip Hop"
+        ]
+      }
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-request-2026-12-22-sauce-walka-1p1x-v2",
+    "reason": "Eliminate boilerplate 'In this chapter we examine' prompts, sharpen lively Rap Daily commentary, raise epilogue to 900w, set tts_rate to 1.1x"
+  }
+}

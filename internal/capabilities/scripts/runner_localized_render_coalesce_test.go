@@ -200,6 +200,39 @@ func TestLocalizedRenderCoalescerMergesSameClipLanguage(t *testing.T) {
 	require.Equal(t, collector.renderedSHAs[0], collector.renderedSHAs[1], "both scenes receive the same bytes")
 }
 
+// TestLocalizedRenderCoalescerIgnoresRunID pins VS-02: run identity is
+// certification metadata, not rendered content. Two episodes using the same
+// clip/language/treatment must not pay for two renders when they overlap.
+func TestLocalizedRenderCoalescerIgnoresRunID(t *testing.T) {
+	exec := &coalesceExec{}
+	c := newLocalizedRenderCoalescer(time.Hour, exec.exec)
+	var collector coalesceCollector
+	first := collector.attach(coalesceInput("scene-01", "clip-shared", "en", 6000))
+	first.RunID = "episode-01"
+	second := collector.attach(coalesceInput("scene-02", "clip-shared", "en", 10000))
+	second.RunID = "episode-02"
+	k1, ok1 := localizedRenderCoalesceKey(first)
+	k2, ok2 := localizedRenderCoalesceKey(second)
+	require.True(t, ok1 && ok2)
+	require.Equal(t, k1, k2, "RunID must not enter the coalescing key")
+
+	var wg sync.WaitGroup
+	errs := make([]error, 2)
+	for i, in := range []LocalizedRenderInput{first, second} {
+		wg.Add(1)
+		go func(i int, in LocalizedRenderInput) {
+			defer wg.Done()
+			errs[i] = c.enqueue(context.Background(), in)
+		}(i, in)
+	}
+	waitForCoalesceMembers(t, c, k1, 2)
+	c.flushNow(k1)
+	wg.Wait()
+	require.NoError(t, errs[0])
+	require.NoError(t, errs[1])
+	require.Len(t, exec.inputs(), 1, "cross-episode equivalents must share the render")
+}
+
 // TestLocalizedRenderCoalescerSeparatesLanguages keeps the language as part of
 // the render identity: a translated variant burns different text.
 func TestLocalizedRenderCoalescerSeparatesLanguages(t *testing.T) {

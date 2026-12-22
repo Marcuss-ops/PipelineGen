@@ -154,5 +154,19 @@ scripts/with-velox-auth python3 ops/tools/clips_finalize.py --job-dir ops/jobs/m
 - Verifica: `python3 -m pytest ops/tools/tests/test_clips_finalize.py -q` →
   **4 passed**.
 
-**Rimane da fare:** esecuzione reale con `changed=0` su 5–10 clip nuove e
-conferma che i sei batch chiusi restino byte-identici alla baseline.
+### Correzioni 22/12 (secondo passo)
+
+- `write_manifest()` escludeva le azioni `receipt_reconstructed`: il `--apply`
+  non scriveva nulla quando la ricevuta mancava del tutto. Ora include sia
+  `receipt_restored` sia `receipt_reconstructed`, con `evidence` esplicita.
+- `_rebuild_receipt()` usava una policy fissa (zoom 5, mirror, old TV audio):
+  ora legge il blocco `copyright` dei payload del batch, quindi la ricevuta
+  ricostruita passa `clips_verify.py` anche per politiche diverse.
+- Test: `python3 -m pytest ops/tools/tests/test_clips_finalize.py -q` →
+  **6 passed** (aggiunti casi policy da payload e manifest ricostruito).
+- **Prova reale:** `bugalalla_garlasco_latest2_20261222`, 40 clip nuove con
+  ricevute già riparate: `finalize: jobs=1 checked=40 changed=0 anomalies=0`
+  dry-run, cioè idempotente sullo stato consegnato.
+
+**Rimane da fare:** prova di apply con ricevute mancanti su un batch canary,
+se si vuole validare il percorso `VELOX_FINALIZE_EXEC_APPLY=1` end-to-end.

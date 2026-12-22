@@ -19,6 +19,7 @@ package jobs
 import (
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/mediapreflight"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 )
 
@@ -101,6 +102,12 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 	}
 	if code == "REMOTE_JOB_CANCELLED" || has("cancelled by job owner", "canceled by job owner", "ended cancelled", "ended canceled") {
 		return job.FailureRemoteCancelled
+	}
+
+	// VS-13/14/15 stable codes are owned by mediapreflight.StableCodes, the
+	// same list deriveErrorCode uses. One list, one verdict.
+	if mediapreflight.StableCodeIn(code+" "+message) != "" {
+		return job.FailureDeterministic
 	}
 
 	switch code {

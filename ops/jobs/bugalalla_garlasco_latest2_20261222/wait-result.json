@@ -1,0 +1,49 @@
+{
+ "status": "OK",
+ "elapsed_s": 616.2,
+ "exit_code": 0,
+ "deferred_count": 0,
+ "done": [
+  {
+   "name": "bugalalla-RcxlPOdvvXY",
+   "job_id": "job_1797946585875671864_6bcda1a6",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ ],
+ "pending": [],
+ "jobs": {
+  "bugalalla-RcxlPOdvvXY": {
+   "name": "bugalalla-RcxlPOdvvXY",
+   "job_id": "job_1797946585875671864_6bcda1a6",
+   "status": "SUCCEEDED",
+   "terminal": true,
+   "drive": {
+    "uploaded": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "index": {
+    "indexed": 40,
+    "pending": 0,
+    "failed": 0,
+    "required": true
+   },
+   "error": ""
+  }
+ }
+}

@@ -1,0 +1,1907 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "sauce_walka_upd_02_verbatim_bgm3_v4_20261222",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "sauce_walka_upd_02_verbatim_bgm3_v4_20261222",
+      "project": "sauce-walka-upd-serie-20261222",
+      "title": "Sauce Walka Arrest Update: Unsealed Court Docs, $1M Claims & Multi-Year Allegations",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Sharp, lively, legally careful, strictly attributed to public court filings and reported statements.",
+      "style": "High-energy, sharp federal-case hip-hop documentary in English at 1.1x pace with burned subtitles and unique bgm3 soundtrack.",
+      "source": {
+        "type": "clips",
+        "topic": "Sauce Walka Arrest Update: Unsealed Court Docs, $1M Claims & Multi-Year Allegations",
+        "source_text": "Breaking down the unsealed federal court filings, multi-year timeline, financial allegations, and affidavit vs trial proof — strictly attributed.",
+        "clip_ids": [
+          "yt_mkhYN7mKd9w_2_12_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1982,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1782,
+        "max_total_words": 2232,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 2700000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "When the court documents unsealed and shocked the timeline",
+            "source_text": "Every federal case has a moment where vague rumors collide with stark black-and-white paperwork. For Sauce Walka, that flashpoint arrived the second court documents unsealed — laying out prosecutors' allegations about money, timelines, and claims stretching back years. Headlines immediately blasted eye-popping dollar figures and dramatic phrases across every feed. Today we slow down and read what the released filings actually allege — keeping every single accusation clearly labeled as unproven until tested at trial.",
+            "target_words": 75,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_2_12_v1",
+              "yt_rQ9GZ1wkp2k_44_58_v1",
+              "yt_OjMP_sCjq6M_924_934_v1",
+              "yt_OjMP_sCjq6M_254_266_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "The nearly one-million-dollar figure and why big numbers dominate news",
+            "source_text": "Nothing grabs eyeballs faster than a giant dollar total. Allegations claiming funds were taken or embezzled across a prolonged period instantly shift public opinion — turning a courtroom story into a financial thriller. Yet seasoned defense attorneys always warn viewers: government totals in early filings are allegations, not audited jury verdicts, and math fights happen constantly once discovery opens.",
+            "target_words": 59,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_44_58_v1",
+              "yt_mkhYN7mKd9w_2_12_v1",
+              "yt_OjMP_sCjq6M_295_308_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "Mapping the multi-year window cited in released filings",
+            "source_text": "Notice the long timeline referenced in the unsealed documents — stretching all the way back to April 2020. A multi-year allegation window changes everything: it multiplies the bank records, travel logs, messages, and witness memories prosecutors must stitch together, and it also gives defense teams way more spots to hunt for contradictions, missing dates, or alternative explanations.",
+            "target_words": 57,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_16_27_v1",
+              "yt_rQ9GZ1wkp2k_30_42_v1",
+              "yt_OjMP_sCjq6M_730_744_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "How allegations from AV-1 anchor early affidavits",
+            "source_text": "In federal court paperwork, anonymous labels like 'AV-1' shield alleged victims while investigators build their case. Those affidavits outline serious claims of coercion, violence inside a vehicle, and financial control. Still, read that word carefully: outlined in an affidavit. At trial, any disputed account has to survive tough cross-examination, corroborating records, and skepticism from twelve independent jurors.",
+            "target_words": 57,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_44_58_v1",
+              "yt_mkhYN7mKd9w_44_55_v1",
+              "yt_OjMP_sCjq6M_449_459_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "The 'so-called harem' phrase and how media framing works",
+            "source_text": "Watch how one sensational phrase in a filing — reporters quoting claims of a 'so-called harem' — jumps straight into every YouTube thumbnail within twenty minutes. Sensational vocabulary locks in clicks, yet jurors aren't asked to vote on dramatic nicknames. They are instructed to check legal elements, timeline consistency, and hard evidence one count at a time.",
+            "target_words": 57,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_57_70_v1",
+              "yt_mkhYN7mKd9w_2_12_v1",
+              "yt_OjMP_sCjq6M_181_193_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Flight risk and interference: the detention memo argument",
+            "source_text": "Court documents didn't stop at past allegations; they also carried prosecutors' pitch for keeping Mondane behind bars pending trial — citing risk of flight or potential interference with the ongoing investigation. That dual argument hits hard with federal magistrate judges whenever witness safety or financial reach enters the record.",
+            "target_words": 49,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_72_84_v1",
+              "yt_rQ9GZ1wkp2k_114_127_v1",
+              "yt_OjMP_sCjq6M_747_759_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Bank records, wires, and tracing contested money",
+            "source_text": "Why do federal agents love financial trails? Because spreadsheets don't forget dates or get nervous on the witness stand. Investigators trace deposits, transfers, business accounts, and spending patterns to argue their version of the timeline. Defense teams fire back just as hard — examining lawful entertainment income, cash-heavy industries, shared expenses, and third-party revenue.",
+            "target_words": 54,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_44_58_v1",
+              "yt_OjMP_sCjq6M_938_951_v1",
+              "yt_OjMP_sCjq6M_645_658_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "Affidavit vs trial proof: the most misunderstood gap in law",
+            "source_text": "Here is the single biggest mistake casual commentators make with unsealed PDFs: treating a probable-cause affidavit like a finished verdict. An affidavit is written by one side to justify charges or detention; it doesn't include the defense's evidence, rebuttal witnesses, or cross-examination. Reading it critically isn't defending bad behavior — it's basic literacy.",
+            "target_words": 53,
+            "clip_ids": [
+              "yt_nfUh17LiT-0_202_212_v1",
+              "yt_dOtbngKlPkw_16_27_v1",
+              "yt_mkhYN7mKd9w_16_27_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "What local Houston TV got right vs viral recap channels",
+            "source_text": "Compare straight broadcast reporting from Houston newsrooms to wild commentary videos chasing views. Broadcast desks carefully note what accusations are NOT included — for example clarifying specific lines of investigation that aren't charged — and keep words like 'alleged' and 'accused' front and center. Viral recap channels routinely drop those caveats in the first ten seconds.",
+            "target_words": 56,
+            "clip_ids": [
+              "yt_dOtbngKlPkw_3_14_v1",
+              "yt_rQ9GZ1wkp2k_68_81_v1",
+              "yt_mkhYN7mKd9w_44_55_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "The precedent question around internet platforms",
+            "source_text": "Analysts watching the filings immediately asked whether this case sets a wider precedent around online monetization. Look closely at what commentators clarified: lawful adult creator platforms aren't what federal trafficking charges target on their own — prosecutors focus on alleged coercion, threats, or unlawful diversion of funds outside legal platforms.",
+            "target_words": 50,
+            "clip_ids": [
+              "yt_OjMP_sCjq6M_575_586_v1",
+              "yt_OjMP_sCjq6M_645_658_v1",
+              "yt_mkhYN7mKd9w_57_70_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Why grand juries indict without a defense lawyer in the room",
+            "source_text": "Remember how the federal system starts: a grand jury listens strictly to prosecutors' presentation under a low probable-cause threshold, with zero defense cross-examination in the room. That explains why veteran defense lawyers say an indictment isn't the end of the war — it's literally the opening whistle.",
+            "target_words": 47,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_3_17_v1",
+              "yt_OjMP_sCjq6M_36_49_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "How old viral clips suddenly get replayed under a microscope",
+            "source_text": "Every rapper loves talking flash, lifestyle, and dominance on podcasts when views are flying. The instant federal paperwork unseals, those exact old clips get clipped side-by-side against court paragraphs — turning harmless bragging into awkward optics even when the context was originally pure entertainment.",
+            "target_words": 44,
+            "clip_ids": [
+              "yt_OjMP_sCjq6M_832_844_v1",
+              "yt_OjMP_sCjq6M_938_951_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Witness credibility: the battlefield nobody sees yet",
+            "source_text": "When cases involve disputed relationships spanning multiple years, witness credibility becomes decisive. Juries look carefully at timelines, independent corroboration, recorded messages, financial logs, and consistency between early statements and trial testimony. Every discrepancy gets magnified under cross-examination.",
+            "target_words": 37,
+            "clip_ids": [
+              "yt_nfUh17LiT-0_137_150_v1",
+              "yt_nfUh17LiT-0_243_256_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "What prosecutors must actually prove element by element",
+            "source_text": "Federal trafficking and financial counts aren't proven by vibes or outrage. Prosecutors must satisfy every statutory element beyond a reasonable doubt — intent, force or coercion where charged, timing, and direct linkage to the defendant. Failing even one core element on a count can blow a giant hole in the government's theory.",
+            "target_words": 52,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_30_42_v1",
+              "yt_nfUh17LiT-0_85_96_v1",
+              "yt_nfUh17LiT-0_37_50_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Immediate fallout on touring, business ties, and reputation",
+            "source_text": "Even before any trial date exists, unsealed allegations hammer real-world revenue instantly. Promoters freeze deposits, venues pause posters, collaborators go quiet, and distribution partners review morality clauses. The financial damage of a federal accusation begins on day one — completely separate from the eventual legal outcome.",
+            "target_words": 46,
+            "clip_ids": [
+              "yt_OjMP_sCjq6M_924_934_v1",
+              "yt_OjMP_sCjq6M_449_459_v1",
+              "yt_nfUh17LiT-0_52_63_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "What's still missing from the public PDFs",
+            "source_text": "Keep track of what the public still hasn't seen: full unredacted exhibits, complete banking ledgers, defense counter-filings, verified phone extractions, and any response directly challenging the government's timeline. Judging an entire federal trial off an initial slice of public paperwork guarantees blind spots.",
+            "target_words": 43,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_2_12_v1",
+              "yt_OjMP_sCjq6M_295_308_v1",
+              "yt_nfUh17LiT-0_85_96_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "When defense lawyers attack financial attribution",
+            "source_text": "Watch for defense arguments separating legitimate entertainment earnings and voluntary online platforms from alleged illicit proceeds. In cash-intensive music careers, proving cleanly where every single dollar originated — and who spent it — often becomes the sharpest accounting battle of the entire trial.",
+            "target_words": 43,
+            "clip_ids": [
+              "yt_OjMP_sCjq6M_730_744_v1",
+              "yt_OjMP_sCjq6M_645_658_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "Verified scoreboard heading into the next unsealed drop",
+            "source_text": "Close the notebook with a clean split. Confirmed on the public docket: released filings outline serious multi-year accusations involving coercion and large contested sums, and prosecutors pushed to keep Mondane detained. Still untested: every single contested allegation awaiting discovery, motions, and a jury.",
+            "target_words": 43,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_68_81_v1",
+              "yt_mkhYN7mKd9w_72_84_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Why multi-year cases create mountains of phone and travel data",
+            "source_text": "Any time federal filings span from April 2020 forward, investigators don't stop at one interview. They pull flight itineraries, hotel invoices, cash-app records, cell-site location pings, and archived messages. Every single date stamp becomes a chess piece — either backing up an allegation or opening up a contradiction for cross-examination.",
+            "target_words": 50,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_16_27_v1",
+              "yt_OjMP_sCjq6M_938_951_v1",
+              "yt_nfUh17LiT-0_137_150_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "How defense teams dissect 'financial control' accusations",
+            "source_text": "In court, broad headlines about nearly one million dollars break down line by line. Defense accountants ask concrete questions: whose account received each transfer, which expenses were shared voluntarily, what revenue came from lawful platforms, and which amounts can't be traced directly to any alleged illegal act at all.",
+            "target_words": 49,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_44_58_v1",
+              "yt_OjMP_sCjq6M_730_744_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Why local broadcast wording is safer than viral summaries",
+            "source_text": "Compare a ninety-second Houston TV desk report to a forty-minute reaction stream. The news desk sticks strictly to what is inside the released filing and explicitly clarifies what is NOT accused. Keeping that exact discipline separates solid reporting from wild internet speculation that falls apart the next week.",
+            "target_words": 48,
+            "clip_ids": [
+              "yt_dOtbngKlPkw_3_14_v1",
+              "yt_rQ9GZ1wkp2k_68_81_v1",
+              "yt_nfUh17LiT-0_202_212_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "What unsealing reveals — and what remains tightly sealed",
+            "source_text": "Even when documents hit the press labeled 'unsealed,' major portions stay hidden behind redactions and protective orders: witness identities, full exhibits, underlying recordings, and defense responses not yet filed. Reading the cover memo is never the same as seeing the entire trial file.",
+            "target_words": 43,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_2_12_v1",
+              "yt_OjMP_sCjq6M_295_308_v1",
+              "yt_nfUh17LiT-0_243_256_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "The sentencing shadow hanging over every federal allegation",
+            "source_text": "Why do federal trafficking and high-dollar claims scare every camp in hip-hop? Because federal sentencing guidelines climb brutally fast when multi-year timeframes and large alleged dollar amounts stack up. That exact exposure explains why every early evidentiary dispute carries career-defining weight.",
+            "target_words": 41,
+            "clip_ids": [
+              "yt_OjMP_sCjq6M_254_266_v1",
+              "yt_rQ9GZ1wkp2k_3_17_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-24",
+            "kind": "narration",
+            "topic": "Four records worth checking when the next PDF unseals",
+            "source_text": "Keep your checklist tight for the next court drop: first, verified financial exhibits rather than summary estimates; second, defense motions challenging the affidavit timeline; third, any unsealed hearing transcripts explaining custody rulings; fourth, exact wording of any amended counts or stipulations.",
+            "target_words": 41,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_44_58_v1",
+              "yt_mkhYN7mKd9w_72_84_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-25",
+            "kind": "narration",
+            "topic": "Why corroboration matters more than dollar headlines",
+            "source_text": "In high-profile financial prosecutions, big round numbers grab the morning headlines — yet twelve jurors never vote on a headline estimate alone. They look for bank records that actually match testimony, dates that actually line up with travel logs, and independent proof connecting each contested transaction directly to the charged offense.",
+            "target_words": 51,
+            "clip_ids": [
+              "yt_rQ9GZ1wkp2k_44_58_v1",
+              "yt_OjMP_sCjq6M_938_951_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-26",
+            "kind": "narration",
+            "topic": "The trap of reading only page one of a federal filing",
+            "source_text": "Page one of an affidavit is built to summarize the government's strongest framing in crisp, dramatic sentences. The real legal battle always hides deeper down — inside footnotes, missing exhibits, caveats about what investigators have not yet verified, and the exact statutory language prosecutors still have to satisfy months later.",
+            "target_words": 50,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_2_12_v1",
+              "yt_dOtbngKlPkw_16_27_v1",
+              "yt_nfUh17LiT-0_278_290_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-27",
+            "kind": "narration",
+            "topic": "What defense forensic audits actually look for",
+            "source_text": "When a serious financial defense team gets handed years of records, they don't start with slogans — they start with spreadsheets. Double-counted transfers, lawful show money mixed into shared accounts, third-party expenses, and voluntary online earnings all get separated line by line so the jury sees real math instead of guesswork.",
+            "target_words": 51,
+            "clip_ids": [
+              "yt_OjMP_sCjq6M_730_744_v1",
+              "yt_OjMP_sCjq6M_645_658_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Unsealed filings vs trial proof",
+            "source_text": "Look closely at what happens the moment unsealed federal documents hit the internet in a high-profile hip-hop case like Sauce Walka's. Giant headline numbers, stark multi-year windows stretching back to April 2020, anonymous witness designations like AV-1, and dramatic phrases about cars, money, and alleged control immediately drown out every shred of legal nuance. Yet if you read those documents like a sharp journalist instead of a reaction streamer chasing outrage, a much clearer picture emerges. Right now, the public record gives us the government's opening narrative — detailed, serious, and consequential enough to trigger detention arguments citing flight risk and investigative integrity. What it does NOT give us yet is the complete evidentiary battlefield: unredacted banking spreadsheets, full phone histories, travel logs, independent corroboration, and the defense's full factual rebuttal once discovery turns over. Notice how huge that gap is when lawful online platforms like OnlyFans collide with off-platform federal claims, and when entertainment careers blur cash flow, lifestyle optics, and disputed business arrangements. In court, vague headlines about 'nearly a million dollars' or sensational nicknames like a 'so-called harem' vanish quickly once accountants and trial lawyers begin dissecting every single transaction, date stamp, and statutory element one count at a time. Remember too that grand juries and probable-cause affidavits operate under a dramatically lower standard than twelve jurors deciding guilt beyond a reasonable doubt. That is why disciplined coverage matters twice as much when the stakes are this heavy. Calling an unsealed affidavit 'proven guilt' destroys the rule of law; brushing off detailed federal allegations as 'nothing' insults basic critical thinking. Both traps fail the audience — and both traps collapse the second actual trial exhibits hit the screen. As more filings move from sealed envelopes onto the public Houston docket, watch the specifics over the slogans: verified ledgers, corroborated timelines, and real defense motions responding directly to the government's math. Across every filing and every reaction surrounding Albert Walker Mondane — professionally known as Sauce Walka — the sharpest rule stays unchanged: allegations in federal court documents are not convictions, and viral commentary is never evidence. Prosecutors carry the heavy burden of proving every single statutory element beyond a reasonable doubt in front of a jury. Defense counsel gets full discovery, evidentiary challenges, and cross-examination when the schedule moves forward inside Houston federal court. Until new unsealed motions, counsel appearances, or transcripts enter the official docket, we keep separating confirmed courtroom facts from rumor cycles online — with zero shortcuts and zero premature verdicts. Look back at every high-profile federal indictment across hip-hop over the last decade and the pattern repeats with uncanny precision: massive day-one shock, frantic hot takes from commentators who never opened a docket PDF, weeks of silence while lawyers battle privately over protective orders and discovery schedules, and then a slow courtroom reckoning where only admissible evidence counts. Keeping your standards high right now isn't taking a side — it's respecting both the seriousness of federal charges and the basic constitutional guarantee owed to every defendant until twelve jurors speak. That is also why we deliberately skip sensational guesses about secret pleas, unverified jailhouse leaks, or invented private conversations. Every major federal case brings a flood of impatient voices eager to declare the ending during the first act. In real life, the decisive chapters always happen quietly on paper: counsel appearances entered formally, full discovery reviewed line by line, financial timelines audited against verified records, contested testimony tested under sworn cross-examination, and pretrial rulings signed by a federal judge rather than voted on inside a comment section. Follow those milestones carefully and you will always be two steps ahead of the loudest reaction stream on your feed. Which piece of missing evidence will matter most once discovery drops: the full financial ledger, the travel timeline, or the witness cross-examination?",
+            "target_words": 636,
+            "clip_ids": [
+              "yt_mkhYN7mKd9w_2_12_v1",
+              "yt_rQ9GZ1wkp2k_44_58_v1",
+              "yt_rQ9GZ1wkp2k_68_81_v1",
+              "yt_rQ9GZ1wkp2k_114_127_v1",
+              "yt_OjMP_sCjq6M_832_844_v1",
+              "yt_rQ9GZ1wkp2k_3_17_v1",
+              "yt_rQ9GZ1wkp2k_30_42_v1",
+              "yt_mkhYN7mKd9w_72_84_v1",
+              "yt_OjMP_sCjq6M_16_28_v1",
+              "yt_nfUh17LiT-0_19_30_v1",
+              "yt_dOtbngKlPkw_3_14_v1",
+              "yt_OjMP_sCjq6M_938_951_v1",
+              "yt_OjMP_sCjq6M_575_586_v1",
+              "yt_OjMP_sCjq6M_36_49_v1",
+              "yt_OjMP_sCjq6M_924_934_v1",
+              "yt_OjMP_sCjq6M_254_266_v1",
+              "yt_OjMP_sCjq6M_295_308_v1",
+              "yt_OjMP_sCjq6M_730_744_v1",
+              "yt_OjMP_sCjq6M_449_459_v1",
+              "yt_OjMP_sCjq6M_181_193_v1",
+              "yt_OjMP_sCjq6M_747_759_v1",
+              "yt_OjMP_sCjq6M_645_658_v1",
+              "yt_dOtbngKlPkw_16_27_v1",
+              "yt_mkhYN7mKd9w_16_27_v1",
+              "yt_mkhYN7mKd9w_44_55_v1",
+              "yt_mkhYN7mKd9w_57_70_v1",
+              "yt_nfUh17LiT-0_37_50_v1",
+              "yt_nfUh17LiT-0_52_63_v1",
+              "yt_nfUh17LiT-0_85_96_v1",
+              "yt_nfUh17LiT-0_137_150_v1",
+              "yt_nfUh17LiT-0_202_212_v1",
+              "yt_nfUh17LiT-0_243_256_v1",
+              "yt_nfUh17LiT-0_278_290_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 1732
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "Sauce Walka Update 02 - Unsealed Docs and Financial Claims 1.1x v4 - 2026-12-22",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm3",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 45000,
+          "clips": [
+            {
+              "asset_id": "yt_OjMP_sCjq6M_254_266_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_OjMP_sCjq6M_295_308_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_OjMP_sCjq6M_730_744_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_OjMP_sCjq6M_181_193_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_OjMP_sCjq6M_747_759_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "cap-01",
+            "mode": "manual",
+            "target_duration_ms": 46000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_2_12_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_924_934_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_254_266_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-02",
+            "mode": "manual",
+            "target_duration_ms": 37000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_2_12_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_295_308_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-03",
+            "mode": "manual",
+            "target_duration_ms": 37000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_16_27_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_30_42_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_730_744_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-04",
+            "mode": "manual",
+            "target_duration_ms": 35000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_44_55_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_449_459_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-05",
+            "mode": "manual",
+            "target_duration_ms": 35000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_57_70_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_2_12_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_181_193_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-06",
+            "mode": "manual",
+            "target_duration_ms": 37000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_72_84_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_114_127_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_747_759_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-07",
+            "mode": "manual",
+            "target_duration_ms": 40000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_938_951_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_645_658_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-08",
+            "mode": "manual",
+            "target_duration_ms": 32000,
+            "clips": [
+              {
+                "asset_id": "yt_nfUh17LiT-0_202_212_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_dOtbngKlPkw_16_27_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_16_27_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-09",
+            "mode": "manual",
+            "target_duration_ms": 35000,
+            "clips": [
+              {
+                "asset_id": "yt_dOtbngKlPkw_3_14_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_68_81_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_44_55_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-10",
+            "mode": "manual",
+            "target_duration_ms": 37000,
+            "clips": [
+              {
+                "asset_id": "yt_OjMP_sCjq6M_575_586_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_645_658_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_57_70_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-11",
+            "mode": "manual",
+            "target_duration_ms": 27000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_36_49_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-12",
+            "mode": "manual",
+            "target_duration_ms": 25000,
+            "clips": [
+              {
+                "asset_id": "yt_OjMP_sCjq6M_832_844_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_938_951_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-13",
+            "mode": "manual",
+            "target_duration_ms": 26000,
+            "clips": [
+              {
+                "asset_id": "yt_nfUh17LiT-0_137_150_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_243_256_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-14",
+            "mode": "manual",
+            "target_duration_ms": 36000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_30_42_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_85_96_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_37_50_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-15",
+            "mode": "manual",
+            "target_duration_ms": 31000,
+            "clips": [
+              {
+                "asset_id": "yt_OjMP_sCjq6M_924_934_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_449_459_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_52_63_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-16",
+            "mode": "manual",
+            "target_duration_ms": 34000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_2_12_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_295_308_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_85_96_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-17",
+            "mode": "manual",
+            "target_duration_ms": 27000,
+            "clips": [
+              {
+                "asset_id": "yt_OjMP_sCjq6M_730_744_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_645_658_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-18",
+            "mode": "manual",
+            "target_duration_ms": 25000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_68_81_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_72_84_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-19",
+            "mode": "manual",
+            "target_duration_ms": 37000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_16_27_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_938_951_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_137_150_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-20",
+            "mode": "manual",
+            "target_duration_ms": 28000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_730_744_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-21",
+            "mode": "manual",
+            "target_duration_ms": 34000,
+            "clips": [
+              {
+                "asset_id": "yt_dOtbngKlPkw_3_14_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_68_81_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_202_212_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-22",
+            "mode": "manual",
+            "target_duration_ms": 36000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_2_12_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_295_308_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_243_256_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-23",
+            "mode": "manual",
+            "target_duration_ms": 26000,
+            "clips": [
+              {
+                "asset_id": "yt_OjMP_sCjq6M_254_266_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-24",
+            "mode": "manual",
+            "target_duration_ms": 26000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_72_84_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-25",
+            "mode": "manual",
+            "target_duration_ms": 27000,
+            "clips": [
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_938_951_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-26",
+            "mode": "manual",
+            "target_duration_ms": 33000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_2_12_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_dOtbngKlPkw_16_27_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_278_290_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-27",
+            "mode": "manual",
+            "target_duration_ms": 27000,
+            "clips": [
+              {
+                "asset_id": "yt_OjMP_sCjq6M_730_744_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_645_658_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "segment_id": "epilogo-finale",
+            "mode": "manual",
+            "target_duration_ms": 396000,
+            "clips": [
+              {
+                "asset_id": "yt_mkhYN7mKd9w_2_12_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_44_58_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_68_81_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_114_127_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_832_844_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_rQ9GZ1wkp2k_30_42_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_72_84_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_16_28_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_19_30_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "yt_dOtbngKlPkw_3_14_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 10
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_938_951_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 11
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_575_586_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 12
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_36_49_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 13
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_924_934_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 14
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_254_266_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 15
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_295_308_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 16
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_730_744_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 17
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_449_459_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 18
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_181_193_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 19
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_747_759_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 20
+              },
+              {
+                "asset_id": "yt_OjMP_sCjq6M_645_658_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 21
+              },
+              {
+                "asset_id": "yt_dOtbngKlPkw_16_27_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 22
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_16_27_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 23
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_44_55_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 24
+              },
+              {
+                "asset_id": "yt_mkhYN7mKd9w_57_70_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 25
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_37_50_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 26
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_52_63_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 27
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_85_96_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 28
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_137_150_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 29
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_202_212_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 30
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_243_256_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 31
+              },
+              {
+                "asset_id": "yt_nfUh17LiT-0_278_290_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 32
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-request-2026-12-22-sauce_walka_upd_02_verbatim_bgm3_v4_20261222",
+    "reason": "Verbatim sharp Sauce Walka English longform (clip_only, burned subs, unique intro, unique BGM, 1.1x)"
+  }
+}

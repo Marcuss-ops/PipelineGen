@@ -47,6 +47,11 @@ paths = [
   '''ops/jobs/batch_20261219/payloads-clean-20261221/v28-diagnostics-20261221/v28_offline_compiled_plan\.json''',
   '''ops/jobs/batch_20261219/payloads-clean-20261221/v28-diagnostics-20261221/variant-revisions\.json''',
   '''ops/jobs/batch_20261219/payloads-clean-20261221/v28-diagnostics-20261221/v28_full\.json''',
+  # CP-13: generated job registries hold only deterministic idempotency keys
+  # produced by ops/tools/clips_submit.py. Path-scoped so the secret rules
+  # stay active everywhere else.
+  '''ops/jobs/.*/jobs\.json$''',
+  '''ops/jobs/.*/attempts\.jsonl$''',
 ]
 regexes = [
   "1Qatr7H-NoKiolIFh6SIrhM19nlYWdOPj",  # cmd/admin/internal/cleanup/cleanup_delete_folders.go:76 — Google Drive folder IDs (resource identifiers in the cleanup allowlist), not credentials

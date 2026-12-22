@@ -1,0 +1,11 @@
+{"event": "discovery_and_destination_gate", "ts": 1797946344, "elapsed_s": 24}
+{"event": "transcripts_default", "ts": 1797946363, "elapsed_s": 43}
+{"event": "editorial_generated", "ts": 1797946459, "elapsed_s": 139}
+{"event": "payload_built", "ts": 1797946561, "elapsed_s": 241}
+{"event": "submitted", "ts": 1797946587, "elapsed_s": 267}
+{"event": "job_terminal", "ts": 1797947207, "elapsed_s": 887}
+{"event": "copyright_receipts_repaired", "ts": 1797947367, "elapsed_s": 1047}
+{"event": "verify_green", "ts": 1797947396, "elapsed_s": 1076}
+{"event": "vector_enrichment_applied", "ts": 1797947396, "elapsed_s": 1076}
+{"event": "vector_enrich_indexed", "ts": 1797947451, "elapsed_s": 1131}
+{"event": "final_verify_green", "ts": 1797947492, "elapsed_s": 1172}

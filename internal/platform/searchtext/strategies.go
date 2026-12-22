@@ -32,9 +32,14 @@ const (
 // youtubeStrategy builds the canonical YouTube clip search text from
 // the full set of available SearchTextInput fields:
 //
-//	title + summary + transcript(s) + channel + description + tags +
-//	detected_entities + hook + speakers + mentioned_people + topics +
-//	source_url
+//	title + summary + description + channel + topics + mentioned_people +
+//	speakers + hook + transcript(s) + tags + detected_entities + source_url
+//
+// Field order maximizes semantic density inside the E5 embedding window
+// (512 tokens): the semantic-bearing fields (what the clip says, which
+// channel/interview it comes from, who it mentions, its topics) precede the
+// long transcript, which is truncated first by the tokenizer. Every field
+// of the historical envelope stays present (superset contract).
 //
 // Fields that are not applicable (zero-value) are silently dropped.
 // The strategy reads Additional keys for YouTube-specific metadata_json
@@ -89,15 +94,15 @@ func youtubeStrategy(input appsearchtext.SearchTextInput) string {
 	return joinNonEmpty(" ",
 		input.Title,
 		summary,
-		joinNonEmpty(" ", transcriptParts...),
-		input.Channel,
 		truncate(input.Description, maxDescriptionChars),
+		input.Channel,
+		topics,
+		mentionedPeople,
+		speakers,
+		hook,
+		joinNonEmpty(" ", transcriptParts...),
 		joinTags(input.Tags),
 		joinTags(input.DetectedEntities),
-		hook,
-		speakers,
-		mentionedPeople,
-		topics,
 		sourceURL,
 	)
 }

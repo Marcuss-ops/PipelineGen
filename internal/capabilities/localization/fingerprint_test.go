@@ -57,6 +57,48 @@ func TestFingerprintFrameGateIgnoresPlacementIdentity(t *testing.T) {
 	}
 }
 
+// TestFingerprint_CertificateMSIsPhysicalDuration documents the VS-01
+// decision: CertificateMS is cert.DurationMS (framegate.go:321), i.e. the
+// certified PHYSICAL duration of the source window, not a certification
+// timestamp. A different value bounds a different number of frames and must
+// therefore keep changing the artifact identity.
+func TestFingerprint_CertificateMSIsPhysicalDuration(t *testing.T) {
+	base := basePlan()
+	base.FrameGateReceipt = &framegate.Receipt{
+		Version: framegate.ReceiptVersion, Gate: "gate2",
+		PlanRevision: "run-a:scene-a",
+		Scenes: []framegate.SceneReceipt{{SceneID: "scene-a", ClipID: "clip-1", SourceSHA256: strings.Repeat("c", 64),
+			SourceInMS: 0, SourceOutMS: 10000, StartFrame: 0, EndFrame: 240,
+			RequestedFrames: 240, FPSNum: 24, FPSDen: 1, CertificateMS: 10000}},
+	}
+	changed := base
+	receipt := *base.FrameGateReceipt
+	receipt.Scenes = append([]framegate.SceneReceipt(nil), receipt.Scenes...)
+	receipt.Scenes[0].CertificateMS = 9998 // two frames shorter
+	changed.FrameGateReceipt = &receipt
+	if Fingerprint(base) == Fingerprint(changed) {
+		t.Fatal("certified physical duration is render content and must change the fingerprint")
+	}
+}
+
+// TestFingerprint_RunAndSceneIdentityAreNotContent pins the VS-01 split:
+// run/scene identity belongs to certification, never to the rendered bytes.
+func TestFingerprint_RunAndSceneIdentityAreNotContent(t *testing.T) {
+	a := basePlan()
+	b := basePlan()
+	a.JobID, a.SceneID = "job-a", "scene-a"
+	b.JobID, b.SceneID = "job-b", "scene-b"
+	a.FrameGateReceipt = &framegate.Receipt{Version: framegate.ReceiptVersion, Gate: "gate2", PlanRevision: "run-a:scene-a",
+		Scenes: []framegate.SceneReceipt{{SceneID: "scene-a", SourceSHA256: strings.Repeat("c", 64), SourceInMS: 0,
+			SourceOutMS: 10000, StartFrame: 0, EndFrame: 240, CertificateMS: 10000}}}
+	b.FrameGateReceipt = &framegate.Receipt{Version: framegate.ReceiptVersion, Gate: "gate2", PlanRevision: "run-b:scene-b",
+		Scenes: []framegate.SceneReceipt{{SceneID: "scene-b", SourceSHA256: strings.Repeat("c", 64), SourceInMS: 0,
+			SourceOutMS: 10000, StartFrame: 0, EndFrame: 240, CertificateMS: 10000}}}
+	if Fingerprint(a) != Fingerprint(b) {
+		t.Fatal("RunID/SceneID/PlanRevision must not change the visual artifact identity")
+	}
+}
+
 // TestFingerprint_Deterministic verifies the digest is a stable 64-hex
 // SHA-256 for identical inputs.
 func TestFingerprint_Deterministic(t *testing.T) {
@@ -345,6 +387,31 @@ func TestFingerprint_OverlayContentChangesDigest(t *testing.T) {
 			p.Overlays = overlays
 			if got := Fingerprint(p); got == ref {
 				t.Fatalf("changing overlay.%s must change the fingerprint", tc.name)
+			}
+		})
+	}
+}
+
+func TestIsSubtitleSimpleIsRestrictive(t *testing.T) {
+	p := basePlan()
+	if !IsSubtitleSimple(p) {
+		t.Fatal("a plain subtitle-burn plan must be classifiable")
+	}
+	mutations := map[string]func(*LocalizedClipPlan){
+		"effects":         func(p *LocalizedClipPlan) { p.Effects = []cliprender.ClipEffectSpec{{}} },
+		"grid":            func(p *LocalizedClipPlan) { p.Grid = &cliprender.ClipGridSpec{} },
+		"overlay":         func(p *LocalizedClipPlan) { p.Overlays = []cliprender.OverlayRefSpec{{RenderKey: "x"}} },
+		"watermark":       func(p *LocalizedClipPlan) { p.WatermarkSpec = &cliprender.WatermarkSpec{} },
+		"background blur": func(p *LocalizedClipPlan) { p.BackgroundMode = "blur_source" },
+		"no subtitles":    func(p *LocalizedClipPlan) { p.DisableSubtitleBurn = true },
+		"no profile":      func(p *LocalizedClipPlan) { p.OutputProfileHash = "" },
+	}
+	for name, mutate := range mutations {
+		t.Run(name, func(t *testing.T) {
+			m := basePlan()
+			mutate(&m)
+			if IsSubtitleSimple(m) {
+				t.Fatalf("%s must keep the general render path", name)
 			}
 		})
 	}

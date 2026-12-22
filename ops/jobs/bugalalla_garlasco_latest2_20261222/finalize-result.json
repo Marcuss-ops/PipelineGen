@@ -1,0 +1,12 @@
+{
+  "actions": [],
+  "allow_reconstructed": false,
+  "anomalies": [],
+  "changed": 0,
+  "checked": 40,
+  "duplicates": [],
+  "job_dir": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/refactored/ops/jobs/bugalalla_garlasco_latest2_20261222",
+  "jobs": 1,
+  "schema_version": 1,
+  "verification": "run clips_verify.py independently after apply"
+}

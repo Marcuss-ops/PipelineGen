@@ -1,0 +1,15 @@
+description_min_30_words: 666
+embedding_model_stamped: 666
+has_channel: 666
+has_description: 666
+has_in_clip_quote: 666
+has_source_attribution: 666
+has_tags: 666
+has_topics: 666
+index_fresh: 666
+index_state:INDEXED: 666
+total: 666
+description_words min=61 max=158 avg=106.9
+search_text_words min=105 avg=237.5
+channels=30 embedding_models=map[intfloat/multilingual-e5-base:666]
+report: ops/jobs/malanga_vector_enrich_20261222/verify-final.json

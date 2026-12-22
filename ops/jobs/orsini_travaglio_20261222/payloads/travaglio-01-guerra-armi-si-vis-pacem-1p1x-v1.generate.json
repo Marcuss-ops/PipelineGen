@@ -1,0 +1,1204 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "travaglio-01-guerra-armi-si-vis-pacem-1p1x-v1-20261222",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "travaglio-01-guerra-armi-si-vis-pacem-1p1x-v1",
+      "project": "travaglio_01_guerra_armi_si_vis_pacem_20261222",
+      "title": "Marco Travaglio: Armi, Diplomazia e l'Inganno del Si Vis Pacem",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Sarcastico, lucido, serrato e polemico, zero filler.",
+      "style": "Longform italiano tagliente su Marco Travaglio: corsa agli armamenti, falsi paragoni storici, diplomazia e politica italiana.",
+      "source": {
+        "type": "clips",
+        "topic": "Marco Travaglio: Armi, Diplomazia e l'Inganno del Si Vis Pacem",
+        "source_text": "",
+        "clip_ids": [
+          "yt_JCy5gQWUkBU_1559_1593_v1"
+        ],
+        "num_clips": 29,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1429,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1179,
+        "max_total_words": 1729,
+        "min_words": 1129,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 2700000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "cap-01-si-vis-pacem",
+            "kind": "narration",
+            "topic": "L'inganno antico del 'si vis pacem para bellum'",
+            "source_text": "C'è una frase latina che i politici ripetono ogni volta che vogliono aumentare le spese militari senza discutere: 'si vis pacem, para bellum' — se vuoi la pace, prepara la guerra. Marco Travaglio la prende di petto e la smonta come una delle più colossali mistificazioni della storia moderna. Perché la storia reale racconta quasi sempre l'esatto contrario: quando tutti i blocchi si armano fino ai denti, si guardano con sospetto e accumulano arsenali giganteschi ai confini, prima o poi una scintilla fa esplodere esattamente la guerra che tutti giuravano di voler evitare.",
+            "target_words": 93,
+            "clip_ids": [
+              "yt_beAgkBpLs84_1605_1638_v1",
+              "yt_btaErPiNmBU_1852_1883_v1",
+              "yt_a5cliWGNCig_1943_1977_v1",
+              "yt_JCy5gQWUkBU_1559_1593_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02-biden-terza-guerra",
+            "kind": "narration",
+            "topic": "L'escalation americana e il rischio della terza guerra mondiale",
+            "source_text": "Travaglio ricorda con la sua solita ironia feroce come, per mesi, qualsiasi critica alla linea dell'escalation venisse respinta con l'accusa di disfattismo. Intanto le forniture militari salivano di livello passo dopo passo, trasformando un conflitto regionale in una guerra per procura tra potenze dotate di arsenale nucleare. La domanda che il direttore del Fatto Quotidiano mette sul tavolo è elementare: com'è possibile che parlare di tregua e di diplomazia sia diventato più scandaloso che evocare uno scontro diretto tra superpotenze?",
+            "target_words": 80,
+            "clip_ids": [
+              "yt_btaErPiNmBU_2763_2798_v1",
+              "yt_btaErPiNmBU_1839_1852_v1",
+              "yt_beAgkBpLs84_361_393_v1",
+              "yt_JCy5gQWUkBU_2208_2242_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03-opinioni-pubbliche",
+            "kind": "narration",
+            "topic": "Opinioni pubbliche contagiate dalla psicosi di guerra",
+            "source_text": "Prima di mobilitare un Paese verso il riarmo, bisogna sempre preparare la testa delle persone. Travaglio analizza con precisione chirurgica il contagio emotivo che trasforma in pochi mesi un'opinione pubblica pacifista in un pubblico assuefatto ai bollettini militari quotidiani, alle mappe colorate dei fronti e ai talk show dove si discute di missili come fossero formazioni calcistiche. È una regressione culturale che spegne lo spirito critico e rende più facile far digerire qualsiasi scelta impopolare.",
+            "target_words": 75,
+            "clip_ids": [
+              "yt_beAgkBpLs84_361_393_v1",
+              "yt_JCy5gQWUkBU_1559_1593_v1",
+              "yt_UVEyRtBlEcs_302_337_v1",
+              "yt_UVEyRtBlEcs_3_17_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04-kit-72-ore",
+            "kind": "narration",
+            "topic": "Il kit di sopravvivenza da 72 ore: tragicommedia europea",
+            "source_text": "E arriviamo a uno dei momenti più paradossali degli ultimi anni: la raccomandazione di Bruxelles di tenere pronto in casa uno zainetto di sopravvivenza per settantadue ore. Travaglio la racconta con il sarcasmo affilato di chi non crede ai propri occhi. Mentre la politica europea fallisce miseramente nel promuovere un solo negoziato serio, chiede ai cittadini di comprare torce, acqua e scatolette in attesa del peggio. È il ritratto perfetto di una classe dirigente che ha smarrito insieme la diplomazia e il senso del ridicolo.",
+            "target_words": 85,
+            "clip_ids": [
+              "yt_btaErPiNmBU_3142_3158_v1",
+              "yt_beAgkBpLs84_2074_2088_v1",
+              "yt_JCy5gQWUkBU_1860_1894_v1",
+              "yt_a5cliWGNCig_1405_1439_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05-sistema-globale",
+            "kind": "narration",
+            "topic": "Più armi nel mondo e la lunga scia delle ingerenze",
+            "source_text": "Allargando lo sguardo oltre l'Europa, Travaglio ricorda che la geografia della doppia morale non è nata ieri. Da decenni assistiamo a un sistema globale in cui alcune violazioni del diritto internazionale vengono punite con sanzioni implacabili e altre vengono coperte dal silenzio o giustificate come necessità strategica. Ogni volta che l'Occidente invoca regole valide soltanto per i nemici, regala al resto del mondo la prova perfetta della propria incoerenza.",
+            "target_words": 69,
+            "clip_ids": [
+              "yt_a5cliWGNCig_1943_1977_v1",
+              "yt_a5cliWGNCig_1983_1996_v1",
+              "yt_beAgkBpLs84_894_929_v1",
+              "yt_a5cliWGNCig_669_703_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06-cecoslovacchia-parallelo",
+            "kind": "narration",
+            "topic": "I falsi paragoni storici usati per zittire la diplomazia",
+            "source_text": "Una delle armi preferite dei falchi televisivi è tirare fuori il 1938 e Monaco ogni volta che qualcuno nomina la parola 'negoziato'. Travaglio smonta questa impostura storica con precisione da cronista: ogni epoca ha rapporti di forza, confini, armi e responsabilità completamente diversi. Usare un'analogia storica forzata per vietare di ragionare sul presente non è cultura storica, è intimidazione retorica — e spesso finisce per spingere i popoli verso il disastro opposto a quello che dice di scongiurare.",
+            "target_words": 78,
+            "clip_ids": [
+              "yt_beAgkBpLs84_2074_2088_v1",
+              "yt_beAgkBpLs84_806_818_v1",
+              "yt_beAgkBpLs84_1605_1638_v1",
+              "yt_beAgkBpLs84_361_393_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07-trump-negoziato",
+            "kind": "narration",
+            "topic": "Trump, Macron e il brusco risveglio delle cancellerie europee",
+            "source_text": "Quando l'amministrazione americana ha ribaltato il tavolo parlando apertamente di negoziazione, molte cancellerie europee si sono ritrovate completamente spiazzate. Travaglio descrive questo cortocircuito con gusto giornalistico: fino al giorno prima ci dicevano che trattare era un tradimento; il giorno dopo si scopre che i grandi decidono tra loro mentre gli europei restano a guardare fuori dalla porta, con il conto delle armi e dell'energia già saldato.",
+            "target_words": 66,
+            "clip_ids": [
+              "yt_JCy5gQWUkBU_1860_1894_v1",
+              "yt_JCy5gQWUkBU_192_205_v1",
+              "yt_JCy5gQWUkBU_2084_2098_v1",
+              "yt_btaErPiNmBU_1839_1852_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08-guerra-civile-otto-anni",
+            "kind": "narration",
+            "topic": "Le radici rimosse di un conflitto lungo otto anni",
+            "source_text": "Se elimini i primi otto anni di una crisi dal racconto serale, tutto sembra inspiegabile e infantile. Travaglio riporta l'attenzione sulle tensioni civili, sugli accordi di Minsk mai davvero rispettati e sulle responsabilità incrociate che hanno preceduto l'invasione. Ricostruire i fatti prima del giorno zero non giustifica nulla — ma è l'unico modo per capire perché fermare la guerra richiede diplomazia reale e non slogan morali ripetuti a memoria.",
+            "target_words": 69,
+            "clip_ids": [
+              "yt_beAgkBpLs84_806_818_v1",
+              "yt_beAgkBpLs84_894_929_v1",
+              "yt_JCy5gQWUkBU_2208_2242_v1",
+              "yt_JCy5gQWUkBU_192_205_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09-corsa-armamenti",
+            "kind": "narration",
+            "topic": "Chi ci guadagna davvero quando corre l'industria bellica",
+            "source_text": "Basta seguire il denaro per cambiare prospettiva in cinque secondi. Quando si annunciano centinaia di miliardi in nuovi armamenti, in borsa volano immediatamente i titoli dell'industria militare, mentre si taglia sulla sanità, sulla scuola e sulla prevenzione del territorio. Il vero conflitto di interesse del nostro tempo è tutto lì: una minoranza lucra sulla tensione permanente, mentre la maggioranza paga il conto in tasse, inflazione e insicurezza.",
+            "target_words": 67,
+            "clip_ids": [
+              "yt_btaErPiNmBU_1852_1883_v1",
+              "yt_a5cliWGNCig_1943_1977_v1",
+              "yt_btaErPiNmBU_774_786_v1",
+              "yt_UVEyRtBlEcs_129_164_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10-opposizione-assente",
+            "kind": "narration",
+            "topic": "Che fine ha fatto l'opposizione in Italia sui temi di guerra?",
+            "source_text": "Travaglio non risparmia nessuno, nemmeno il campo politico che dovrebbe rappresentare la pace, il lavoro e la Costituzione. Confronta il silenzio di oggi con le grandi piazze e i movimenti di anni fa, quando c'era un'opposizione capace di mobilitare milioni di persone senza paura di risultare scomoda. Oggi, invece, troppe forze politiche preferiscono inseguire il consenso degli studi televisivi invece di guidare il sentimento reale della maggioranza del Paese.",
+            "target_words": 69,
+            "clip_ids": [
+              "yt_btaErPiNmBU_5157_5171_v1",
+              "yt_UVEyRtBlEcs_302_337_v1",
+              "yt_JCy5gQWUkBU_2208_2242_v1",
+              "yt_UVEyRtBlEcs_482_516_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11-storia-prossima-guerra",
+            "kind": "narration",
+            "topic": "Un libro, un avvertimento e la memoria corta dell'Occidente",
+            "source_text": "Il dialogo con Alessandro Barbero su 'Storia della prossima guerra mondiale' è un campanello d'allarme potentissimo. Due voci diverse, lo storico e il giornalista, arrivano alla stessa identica conclusione: le grandi catastrofi non nascono quasi mai perché qualcuno si sveglia volendo distruggere il mondo, ma perché una catena di errori, arroganze e sottovalutazioni spinge i leader dentro un vicolo cieco da cui nessuno sa più uscire salvando la faccia.",
+            "target_words": 69,
+            "clip_ids": [
+              "yt_beAgkBpLs84_2074_2088_v1",
+              "yt_beAgkBpLs84_1605_1638_v1",
+              "yt_a5cliWGNCig_1983_1996_v1",
+              "yt_a5cliWGNCig_503_515_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12-giornalismo-elmetto",
+            "kind": "narration",
+            "topic": "Dal giornalismo con la schiena dritta al giornalismo con l'elmetto",
+            "source_text": "Il nodo finale è sempre la qualità dell'informazione. Un giornalista che indossa l'elmetto e ripete a pappagallo le veline dei ministeri non aiuta il Paese: tradisce il patto con il lettore. Il mestiere vero è fare verifiche, dubitare delle versioni ufficiali di entrambe le parti, ricordare ciò che è stato detto sei mesi prima e pretendere responsabilità dai potenti. Senza giornalisti indipendenti, la democrazia diventa un'etichetta vuota.",
+            "target_words": 67,
+            "clip_ids": [
+              "yt_JCy5gQWUkBU_1559_1593_v1",
+              "yt_a5cliWGNCig_1405_1439_v1",
+              "yt_a5cliWGNCig_669_703_v1",
+              "yt_beAgkBpLs84_2074_2088_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo: le clip originali di Marco Travaglio su guerra, armi e diplomazia",
+            "source_text": "Siamo all'epilogo finale, interamente costruito con lo stock originale di Marco Travaglio. Ripercorrere questi passaggi uno dopo l'altro restituisce una lezione di lucidità rara: smontare la retorica del 'si vis pacem para bellum', rifiutare i falsi paragoni storici usati per intimidire chi chiede diplomazia, guardare i bilanci reali del riarmo e pretendere una stampa che faccia domande invece di recitare comunicati. Quando in tutta Europa si ricomincia a parlare di kit di sopravvivenza per settantadue ore, piani militari decennali e spese per la difesa sempre più alte mentre scricchiolano sanità, istruzione e potere d'acquisto, la domanda non è più ideologica: è di pura sopravvivenza razionale. Quante guerre lunghe nella storia si sono chiuse grazie all'ennesimo pacchetto di armi e quante invece si sono trascinate fino allo sfinimento prima di finire comunque attorno a un tavolo negoziale? Travaglio ci costringe a fare i conti con la memoria corta di una classe politica che cambia idea nel giro di una settimana appena Washington sposta la linea, ma non ammette mai di essersi sbagliata un solo giorno prima. Ci ricorda anche il ruolo insostituibile della stampa indipendente: in tempo di crisi il conformismo sembra sempre la strada più comoda, quella che ti evita critiche, insulti e processi mediatici; eppure è proprio quando tutti ripetono la stessa identica frase che un cronista vero deve fermarsi, controllare le fonti, ricordare ciò che era stato promesso sei mesi prima e chiedere conto degli errori a chi governa. In anni in cui la paura viene usata come scorciatoia per sospendere il buon senso, la voce scomoda diventa un bene prezioso — anche e soprattutto quando costringe a rimettere in discussione le proprie certezze. Inoltre, il dialogo tra cronaca e storia mette in chiaro come la rimozione delle cause profonde — dalle tensioni degli otto anni precedenti fino agli equilibri energetici e industriali — porti inevitabilmente a scelte miopi pagate dalle generazioni future. E mentre le borse festeggiano ogni nuovo annuncio di forniture belliche, resta sempre il dovere elementare di seguire i soldi, capire chi trae beneficio dalla tensione permanente e pretendere trasparenza totale sui costi che ricadono sui contribuenti europei e italiani. Non dimentichiamo poi la lezione più dura sulla nostra vita politica interna: l'assenza di un'opposizione coerente su temi di pace, Costituzione e interesse nazionale lascia un vuoto enorme che viene puntualmente riempito dalla propaganda dei palazzi. Quando nessuno alza la mano per chiedere dove stiamo andando e quale piano reale esista per chiudere una crisi prima che diventi irreversibile, tutti diventiamo più esposti agli errori dei leader del momento. Non importa quali siano le vostre convinzioni di partenza: misurate la differenza tra lo slogan da talk show e la realtà concreta della vita delle persone, tra chi rischia il proprio futuro al fronte e chi invoca lo scontro fino all'ultimo respiro comodamente seduto dietro una scrivania. Lasciamo ora lo spazio conclusivo alle immagini e alle parole dirette di Marco Travaglio: ascoltate senza filtri, verificate le date, confrontate ciò che veniva promesso con quello che è accaduto sul terreno, guardate chi guadagna davvero dall'escalation permanente e difendete sempre il vostro diritto di pensare con la vostra testa, perché una cittadinanza sveglia è l'unico vero argine contro la propaganda di guerra e contro il silenzio complice della prima serata.",
+            "target_words": 542,
+            "clip_ids": [
+              "yt_JCy5gQWUkBU_1559_1593_v1",
+              "yt_JCy5gQWUkBU_1860_1894_v1",
+              "yt_JCy5gQWUkBU_192_205_v1",
+              "yt_JCy5gQWUkBU_2084_2098_v1",
+              "yt_JCy5gQWUkBU_2208_2242_v1",
+              "yt_JCy5gQWUkBU_3_16_v1",
+              "yt_UVEyRtBlEcs_129_164_v1",
+              "yt_UVEyRtBlEcs_302_337_v1",
+              "yt_UVEyRtBlEcs_3_17_v1",
+              "yt_UVEyRtBlEcs_411_425_v1",
+              "yt_UVEyRtBlEcs_482_516_v1",
+              "yt_UVEyRtBlEcs_82_94_v1",
+              "yt_a5cliWGNCig_1405_1439_v1",
+              "yt_a5cliWGNCig_1943_1977_v1",
+              "yt_a5cliWGNCig_1983_1996_v1",
+              "yt_a5cliWGNCig_503_515_v1",
+              "yt_a5cliWGNCig_669_703_v1",
+              "yt_beAgkBpLs84_1605_1638_v1",
+              "yt_beAgkBpLs84_2074_2088_v1",
+              "yt_beAgkBpLs84_2_15_v1",
+              "yt_beAgkBpLs84_361_393_v1",
+              "yt_beAgkBpLs84_806_818_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "Travaglio 01 - Guerra Armi e Si Vis Pacem 1.1x v1 - 2026-12-22",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "bloom",
+              "radius": 13,
+              "intensity": 0.36,
+              "threshold": 0.74
+            },
+            {
+              "type": "scanlines",
+              "amount": 0.12,
+              "wavelength": 0.02
+            },
+            {
+              "type": "glitch",
+              "amount": 0.35,
+              "seed": 53
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm3",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 45000,
+          "clips": [
+            {
+              "asset_id": "yt_JCy5gQWUkBU_1559_1593_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_UVEyRtBlEcs_129_164_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_a5cliWGNCig_1405_1439_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_beAgkBpLs84_2074_2088_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_btaErPiNmBU_1852_1883_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "cap-01-si-vis-pacem",
+            "mode": "manual",
+            "target_duration_ms": 132000,
+            "clips": [
+              {
+                "asset_id": "yt_beAgkBpLs84_1605_1638_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_btaErPiNmBU_1852_1883_v1",
+                "start_ms": 0,
+                "duration_ms": 31000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1943_1977_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_1559_1593_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-02-biden-terza-guerra",
+            "mode": "manual",
+            "target_duration_ms": 114000,
+            "clips": [
+              {
+                "asset_id": "yt_btaErPiNmBU_2763_2798_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_btaErPiNmBU_1839_1852_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_361_393_v1",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_2208_2242_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-03-opinioni-pubbliche",
+            "mode": "manual",
+            "target_duration_ms": 115000,
+            "clips": [
+              {
+                "asset_id": "yt_beAgkBpLs84_361_393_v1",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_1559_1593_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_302_337_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-04-kit-72-ore",
+            "mode": "manual",
+            "target_duration_ms": 98000,
+            "clips": [
+              {
+                "asset_id": "yt_btaErPiNmBU_3142_3158_v1",
+                "start_ms": 0,
+                "duration_ms": 16000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_2074_2088_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_1860_1894_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1405_1439_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-05-sistema-globale",
+            "mode": "manual",
+            "target_duration_ms": 116000,
+            "clips": [
+              {
+                "asset_id": "yt_a5cliWGNCig_1943_1977_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1983_1996_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_894_929_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_669_703_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-06-cecoslovacchia-parallelo",
+            "mode": "manual",
+            "target_duration_ms": 91000,
+            "clips": [
+              {
+                "asset_id": "yt_beAgkBpLs84_2074_2088_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_806_818_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_1605_1638_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_361_393_v1",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-07-trump-negoziato",
+            "mode": "manual",
+            "target_duration_ms": 74000,
+            "clips": [
+              {
+                "asset_id": "yt_JCy5gQWUkBU_1860_1894_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_192_205_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_2084_2098_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_btaErPiNmBU_1839_1852_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-08-guerra-civile-otto-anni",
+            "mode": "manual",
+            "target_duration_ms": 94000,
+            "clips": [
+              {
+                "asset_id": "yt_beAgkBpLs84_806_818_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_894_929_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_2208_2242_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_192_205_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-09-corsa-armamenti",
+            "mode": "manual",
+            "target_duration_ms": 112000,
+            "clips": [
+              {
+                "asset_id": "yt_btaErPiNmBU_1852_1883_v1",
+                "start_ms": 0,
+                "duration_ms": 31000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1943_1977_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_btaErPiNmBU_774_786_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_129_164_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-10-opposizione-assente",
+            "mode": "manual",
+            "target_duration_ms": 117000,
+            "clips": [
+              {
+                "asset_id": "yt_btaErPiNmBU_5157_5171_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_302_337_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_2208_2242_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_482_516_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-11-storia-prossima-guerra",
+            "mode": "manual",
+            "target_duration_ms": 72000,
+            "clips": [
+              {
+                "asset_id": "yt_beAgkBpLs84_2074_2088_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_1605_1638_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1983_1996_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_503_515_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-12-giornalismo-elmetto",
+            "mode": "manual",
+            "target_duration_ms": 116000,
+            "clips": [
+              {
+                "asset_id": "yt_JCy5gQWUkBU_1559_1593_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1405_1439_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_669_703_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_2074_2088_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "epilogo-finale",
+            "mode": "manual",
+            "target_duration_ms": 517000,
+            "clips": [
+              {
+                "asset_id": "yt_JCy5gQWUkBU_1559_1593_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_1860_1894_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_192_205_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_2084_2098_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_2208_2242_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_JCy5gQWUkBU_3_16_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_129_164_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_302_337_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_3_17_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_411_425_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_482_516_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 10
+              },
+              {
+                "asset_id": "yt_UVEyRtBlEcs_82_94_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 11
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1405_1439_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 12
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1943_1977_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 13
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_1983_1996_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 14
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_503_515_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 15
+              },
+              {
+                "asset_id": "yt_a5cliWGNCig_669_703_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 16
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_1605_1638_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 17
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_2074_2088_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 18
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_2_15_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 19
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_361_393_v1",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 20
+              },
+              {
+                "asset_id": "yt_beAgkBpLs84_806_818_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 21
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-request-2026-12-22-argint-02-v2",
+    "reason": "Rebuilt Argint longform episode (~35-38 min, 1.1x TTS, lively clip-specific commentary, zero boilerplate)"
+  }
+}

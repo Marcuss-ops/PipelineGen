@@ -38,6 +38,8 @@ var commandRegistry = map[string]commandHandler{
 	"apply-asset-metadata":           maintenance.RunApplyAssetMetadata,
 	"audit-matt-damon-assets":        audit.RunMattDamonAssetsAudit,
 	"apply-asset-metadata-batch":     maintenance.RunApplyAssetMetadataBatch,
+	"media-backend-status":           maintenance.RunMediaBackendStatus,
+	"patch-asset-metadata-batch":     maintenance.RunPatchAssetMetadataBatch,
 	"apply-additional-sound-effects": soundeffects.RunApplyAdditionalSoundEffects,
 	"backfill-asset-embeddings":      backfill.RunBackfillAssetEmbeddings,
 	"backfill-embedding-contract":    backfill.RunBackfillEmbeddingContract,

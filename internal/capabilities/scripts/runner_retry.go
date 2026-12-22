@@ -4,6 +4,7 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/mediapreflight"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -37,6 +38,13 @@ func deriveErrorCode(err error, stage Stage) string {
 			"LOCALIZED_RENDER_ENQUEUE_FAILED":
 			return code
 		}
+	}
+
+	// VS-13/14/15 preflight codes are deterministic and must not be swallowed
+	// by the generic MEDIA_PREFLIGHT_FAILED bucket: a translator, font, backend
+	// or registration failure cannot change on retry.
+	if code := mediapreflight.StableCodeIn(errStr); code != "" {
+		return code
 	}
 
 	// Typed errors take precedence over message heuristics so the durable

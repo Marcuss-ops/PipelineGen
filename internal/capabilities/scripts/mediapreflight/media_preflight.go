@@ -100,6 +100,49 @@ type AudioDurationProber interface {
 	ProbeAudioDurationUS(ctx context.Context, path string) (int64, error)
 }
 
+// TranslationCapabilityProbe certifies that the requested language pair can
+// actually be materialised before the GPU fan-out (VS-13). It must fail when
+// the wired materializer is an unavailableTranslationPort.
+type TranslationCapabilityProbe interface {
+	ProbeTranslation(ctx context.Context, sourceLang, targetLang string) error
+}
+
+// FontCapabilityProbe certifies a declared font is installed in the renderer's
+// font registry. A missing font is deterministic, not a transient provider issue.
+type FontCapabilityProbe interface {
+	ProbeFont(ctx context.Context, fontID string) error
+}
+
+// BackendCapabilityProbe certifies the requested output profile can be emitted
+// by the configured Chronon backend before any clip is rendered.
+type BackendCapabilityProbe interface {
+	ProbeRenderBackend(ctx context.Context, profileID, backend string) error
+}
+
+// RemoteAssetAdmissionProbe verifies that an asset is registered in the Media
+// SSOT and publishable under the run's policy (VS-15).
+type RemoteAssetAdmissionProbe interface {
+	ProbeRemoteAsset(ctx context.Context, assetID, sha256 string) error
+}
+
+type LanguagePair struct {
+	Source, Target, ClipID string
+}
+
+type RemoteAssetRef struct {
+	AssetID, SHA256 string
+}
+
+// WindowBudget is the pre-TTS physical coverage of a plan (VS-14).
+// CertificateMS values must come from a DurationProbe, never from estimates.
+type WindowBudget struct {
+	CertifiedCoverageMS int64
+	NarrationEstimateMS int64
+	FixedSectionsMS     int64
+	MinDurationMS       int64
+	MaxDurationMS       int64
+}
+
 // MediaPreflightInput carries everything needed to verify media
 // requirements for one run.
 type FixedClipPreflight struct {
@@ -159,6 +202,18 @@ type MediaPreflightInput struct {
 	// declared 30-to-45-minute final-video range is rejected here,
 	// before any LLM/TTS work.
 	DurationEstimate *duration.DurationEstimate
+	// VS-13/14/15 gates. All are fail-closed when the plan depends on them
+	// and the corresponding probe is missing.
+	TranslationProbe TranslationCapabilityProbe
+	TranslationPairs []LanguagePair
+	FontProbe        FontCapabilityProbe
+	FontIDs          []string
+	BackendProbe     BackendCapabilityProbe
+	ProfileID        string
+	RenderBackend    string
+	RemoteAssetProbe RemoteAssetAdmissionProbe
+	RemoteAssets     []RemoteAssetRef
+	WindowBudget     *WindowBudget
 }
 
 // RunMediaPreflight executes all independent asset checks concurrently and
@@ -183,6 +238,11 @@ func RunMediaPreflight(ctx context.Context, in MediaPreflightInput) PreflightRes
 	if failure := validateDurationEstimate(in.DurationEstimate); failure != nil {
 		collector.fail(*failure)
 	}
+	if failure := validateWindowBudget(in.WindowBudget); failure != nil {
+		collector.fail(*failure)
+	}
+	probeCapabilities(ctx, in, collector)
+	probeRemoteAssets(ctx, in, collector)
 
 	probeClipExistence(ctx, in, collector)
 	probeClipSubtitles(ctx, in, collector)
@@ -215,6 +275,119 @@ func RunMediaPreflight(ctx context.Context, in MediaPreflightInput) PreflightRes
 		Failures: collector.wait(),
 		WallMS:   time.Since(started).Milliseconds(),
 	}
+}
+
+// validateWindowBudget rejects a plan whose physical coverage cannot hold the
+// estimated narration. It runs before text/TTS/GPU work; the post-TTS check
+// remains a second line of defence with the same arithmetic.
+func validateWindowBudget(b *WindowBudget) *PreflightFailure {
+	if b == nil {
+		return nil
+	}
+	available := b.CertifiedCoverageMS - b.FixedSectionsMS
+	required := b.NarrationEstimateMS + b.FixedSectionsMS
+	if available <= 0 || required > b.CertifiedCoverageMS {
+		return &PreflightFailure{Category: "window_budget_shortfall",
+			Detail: fmt.Sprintf("certified physical coverage %dms cannot hold %dms of narration + %dms of fixed sections",
+				b.CertifiedCoverageMS, b.NarrationEstimateMS, b.FixedSectionsMS)}
+	}
+	if b.MinDurationMS > 0 && b.CertifiedCoverageMS < b.MinDurationMS {
+		return &PreflightFailure{Category: "window_budget_shortfall",
+			Detail: fmt.Sprintf("certified coverage %dms below minimum duration %dms", b.CertifiedCoverageMS, b.MinDurationMS)}
+	}
+	if b.MaxDurationMS > 0 && b.CertifiedCoverageMS > b.MaxDurationMS {
+		return &PreflightFailure{Category: "window_budget_shortfall",
+			Detail: fmt.Sprintf("certified coverage %dms above maximum duration %dms", b.CertifiedCoverageMS, b.MaxDurationMS)}
+	}
+	return nil
+}
+
+// probeCapabilities runs the deterministic capability gates. A missing probe
+// is itself a failure: the plan says the run depends on the capability.
+func probeCapabilities(ctx context.Context, in MediaPreflightInput, c *preflightCollector) {
+	seen := make(map[string]struct{}, len(in.TranslationPairs))
+	for _, pair := range in.TranslationPairs {
+		if strings.TrimSpace(pair.Source) == "" || strings.EqualFold(pair.Source, pair.Target) {
+			continue
+		}
+		key := pair.Source + "→" + pair.Target
+		if _, dup := seen[key]; dup {
+			continue
+		}
+		seen[key] = struct{}{}
+		pair := pair
+		c.goRun(func() {
+			if in.TranslationProbe == nil {
+				c.fail(PreflightFailure{Category: "subtitle_translator_unavailable", AssetID: pair.ClipID,
+					Detail: "plan needs " + key + " but no translation capability probe is wired"})
+				return
+			}
+			if err := in.TranslationProbe.ProbeTranslation(ctx, pair.Source, pair.Target); err != nil {
+				c.fail(PreflightFailure{Category: "subtitle_translator_unavailable", AssetID: pair.ClipID,
+					Detail: fmt.Sprintf("%s: %v", key, err)})
+			}
+		})
+	}
+	for _, font := range uniqueStrings(in.FontIDs) {
+		font := font
+		c.goRun(func() {
+			if in.FontProbe == nil {
+				c.fail(PreflightFailure{Category: "font_unavailable", AssetID: font, Detail: "no font capability probe is wired"})
+				return
+			}
+			if err := in.FontProbe.ProbeFont(ctx, font); err != nil {
+				c.fail(PreflightFailure{Category: "font_unavailable", AssetID: font, Detail: err.Error()})
+			}
+		})
+	}
+	if strings.TrimSpace(in.ProfileID) != "" {
+		c.goRun(func() {
+			if in.BackendProbe == nil {
+				c.fail(PreflightFailure{Category: "backend_unavailable", Detail: "no render backend capability probe is wired"})
+				return
+			}
+			if err := in.BackendProbe.ProbeRenderBackend(ctx, in.ProfileID, in.RenderBackend); err != nil {
+				c.fail(PreflightFailure{Category: "backend_unavailable", Detail: err.Error()})
+			}
+		})
+	}
+}
+
+func probeRemoteAssets(ctx context.Context, in MediaPreflightInput, c *preflightCollector) {
+	seen := make(map[string]struct{}, len(in.RemoteAssets))
+	for _, asset := range in.RemoteAssets {
+		if _, dup := seen[asset.AssetID]; dup {
+			continue
+		}
+		seen[asset.AssetID] = struct{}{}
+		asset := asset
+		c.goRun(func() {
+			if in.RemoteAssetProbe == nil {
+				c.fail(PreflightFailure{Category: "asset_not_registered", AssetID: asset.AssetID, Detail: "no remote asset admission probe is wired"})
+				return
+			}
+			if err := in.RemoteAssetProbe.ProbeRemoteAsset(ctx, asset.AssetID, asset.SHA256); err != nil {
+				c.fail(PreflightFailure{Category: "asset_not_registered", AssetID: asset.AssetID, Detail: err.Error()})
+			}
+		})
+	}
+}
+
+func uniqueStrings(in []string) []string {
+	seen := make(map[string]struct{}, len(in))
+	out := make([]string, 0, len(in))
+	for _, v := range in {
+		v = strings.TrimSpace(v)
+		if v == "" {
+			continue
+		}
+		if _, dup := seen[v]; dup {
+			continue
+		}
+		seen[v] = struct{}{}
+		out = append(out, v)
+	}
+	return out
 }
 
 // preflightCollector serialises the concurrent probe fan-out. Every append goes

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "batch_id": "bugalalla-garlasco-latest2-20261222",
+  "editorial": {
+    "subject": "Garlasco",
+    "fallback_prefix": "Garlasco",
+    "language": "it",
+    "people": [
+      "Chiara Poggi",
+      "Alberto Stasi",
+      "Andrea Sempio",
+      "Luigi Grimaldi",
+      "Luciano Garofano"
+    ],
+    "keywords": [
+      "garlasco",
+      "sasso",
+      "bagno dei Poggi",
+      "lesione N7",
+      "intercettazioni",
+      "perizia"
+    ]
+  },
+  "discovery": {
+    "exclude_known": true,
+    "require_original_transcript": true
+  },
+  "limits": {
+    "max_segments_per_video": 40,
+    "clip_max_s": 40,
+    "hook_max_s": 15,
+    "micro_max_s": 10,
+    "subfolder_prefix": "20261222-clips-"
+  },
+  "copyright": {
+    "zoom_percent": 5,
+    "mirror": true,
+    "old_tv_audio": true
+  },
+  "verification": {
+    "inventory_scope": "batch_subset",
+    "require_drive": true,
+    "require_index": true,
+    "allow_missing_receipt": false
+  },
+  "revision": 1
+}

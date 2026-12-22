@@ -1,0 +1,1627 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "argint_03_memoriale_bande_punti_aperti_v2_20261222",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "argint_03_memoriale_bande_punti_aperti_v2",
+      "project": "argint-serie-20261222",
+      "title": "Riccardo Argint: la veglia, la paura del quartiere e i quattro nodi ancora aperti",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, chiaro, prudente, attribuito alle fonti.",
+      "style": "Documentario civile e d'inchiesta in italiano, circa 35–40 minuti, voce 1.1x. Racconta la veglia, le voci dei residenti, i dati sulle armi bianche, il dibattito mediatico e le domande ancora senza risposta.",
+      "source": {
+        "type": "clips",
+        "topic": "Riccardo Argint: la veglia, la paura del quartiere e i quattro nodi ancora aperti",
+        "source_text": "Il giorno dopo l'omicidio di Riccardo Argint a Milano: le 350 persone alla veglia, la lettera degli amici, l'aggressione denunciata in ottobre, i dati della Procura minorile sulle lame, le parole dei legali e i quattro riscontri investigativi decisivi.",
+        "clip_ids": [
+          "yt_2oI7RL8N624_55_63_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2347,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 2147,
+        "max_total_words": 2597,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 2700000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "cap-01-350-alla-veglia",
+            "kind": "narration",
+            "topic": "Trecentocinquanta persone in strada: quando la paura rompe il silenzio",
+            "source_text": "A volte un numero vale più di dieci editoriali: trecentocinquanta. È il numero di persone che hanno camminato insieme alla veglia di preghiera a Milano per Riccardo Argint, prima di spostarsi a gruppi nel parco di via Dezza, a Porta Genova, tra fiori, lumini e lacrime. Non erano solo compagni di scuola. C'erano genitori, residenti storici, ventenni del quartiere che quel parco lo attraversano ogni sera per tornare a casa. Quando vedi negli occhi di un quartiere intero lo stesso identico miscuglio di sgomento e rabbia, capisci che non siamo davanti al solito fatto di cronaca destinato a scomparire in quarantott'ore.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_2oI7RL8N624_55_63_v1",
+              "yt_2oI7RL8N624_28_42_v1",
+              "yt_2oI7RL8N624_72_86_v1",
+              "yt_noBJODuQBho_125_137_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02-il-tuo-futuro-era-da-scrivere",
+            "kind": "narration",
+            "topic": "Le lettere sulla panchina: la voce spezzata dei compagni di scuola",
+            "source_text": "Sulle panchine accanto alle quali Riccardo si è accasciato restano fogli scritti a mano, mazzi di fiori e candele consumate dal freddo di dicembre. Una lettera colpisce più di tutte: 'Ciao Riccardo, il tuo futuro era ancora tutto da scrivere, invece siamo qui a piangerti'. Chi lo vedeva ogni mattina sui banchi resta in silenzio davanti alle telecamere, incredulo. È la frattura più dura da raccontare: mentre i giornali giustamente indagano su tutto ciò che non torna nel fascicolo giudiziario, per decine di adolescenti di sedici anni quel ragazzo era semplicemente un amico da aspettare fuori da scuola la mattina dopo.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_s74W8XTuHQA_10_24_v1",
+              "yt_s74W8XTuHQA_27_41_v1",
+              "yt_y6HkVn8S1aQ_12_26_v1",
+              "yt_noBJODuQBho_119_125_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03-non-puo-tornare-da-sola",
+            "kind": "narration",
+            "topic": "Il terrore quotidiano: 'Quando torna la sera non può camminare da sola'",
+            "source_text": "Ascolta le parole dei genitori intervistati proprio davanti ai giardini di via Dezza. Una madre dice una frase che riassume meglio di qualsiasi statistica il clima di Milano: 'Quando torna non può tornar da sola, non può uscir da sola'. Un altro padre guarda suo figlio di ventun anni, che quel parco lo frequenta da una vita, e confessa di non spiegarsi né come né perché sia potuto succedere proprio lì, in una zona residenziale considerata tranquilla fino a pochi anni fa. Quando cambia la percezione di sicurezza sotto il portone di casa tua, il danno alla comunità dura molti anni.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_2oI7RL8N624_53_66_v1",
+              "yt_2oI7RL8N624_2_16_v1",
+              "yt_2oI7RL8N624_61_66_v1",
+              "yt_noBJODuQBho_106_119_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04-la-residente-di-ottobre",
+            "kind": "narration",
+            "topic": "L'avvertimento ignorato? 'Mio figlio aggredito già in ottobre qui fuori'",
+            "source_text": "Ma è davvero arrivato tutto come un fulmine a ciel sereno? Una residente racconta una scena che fa suonare un campanello d'allarme enorme: suo figlio, dice, era già stato aggredito nello stesso identico posto ad ottobre. Avevano chiamato la polizia, avevano segnalato il gruppo misto di ragazzi che girava lì la sera. Eppure due mesi dopo, su quelle stesse panchine, è morto un sedicenne. Ecco la domanda politica e amministrativa che nessuno può scansare: quante segnalazioni arrivano dai residenti prima che un problema di micro-degrado si trasformi in una croce sull'asfalto?",
+            "target_words": 91,
+            "clip_ids": [
+              "yt_QZwqmrqwYYI_9_23_v1",
+              "yt_QZwqmrqwYYI_70_77_v1",
+              "yt_s74W8XTuHQA_16_24_v1",
+              "yt_noBJODuQBho_101_106_v1",
+              "yt_noBJODuQBho_88_101_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05-i-dati-della-procura-minorile",
+            "kind": "narration",
+            "topic": "L'emergenza lame: cosa dicono i numeri della Procura per i minorenni",
+            "source_text": "Qui non stiamo parlando di un'impressione da bar o di allarmismo televisivo. I dati resi pubblici dalla Procura per i minorenni di Milano sulle armi bianche parlano chiarissimo: uscire la sera con un coltello in tasca è diventato, in troppe fasce giovanili, un riflesso quasi normale. Qualcuno lo porta per sentirsi forte, qualcuno per 'difendersi dagli altri', qualcuno perché sa già che prima o poi ci sarà una discussione. Il risultato statistico però è matematico: più lame girano nei giardini e fuori dalle discoteche, più una banale spinta o una lite per due grammi si trasforma in un omicidio definitivo.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_DZzTnQPDfQo_651_658_v1",
+              "yt_DZzTnQPDfQo_1277_1285_v1",
+              "yt_y6HkVn8S1aQ_18_26_v1",
+              "yt_noBJODuQBho_49_56_v1",
+              "yt_noBJODuQBho_31_45_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06-porro-esplode-in-diretta",
+            "kind": "narration",
+            "topic": "Lo scontro mediatico: 'Con una coltellata ti ammazzano a Milano'",
+            "source_text": "Inevitabilmente il caso esplode nei talk show nazionali. Nicola Porro alza la voce e fotografa la rabbia di una fetta enorme del pubblico: regolamenti di conti tra giovanissimi per due dosi che finiscono in un dramma unico, 'con una coltellata ti ammazzano a Milano'. E aggiunge la richiesta classica: serve pugno duro contro i malviventi che girano davvero armati per strada. Dall'altra parte c'è chi invita a non ridurre tutto a slogan elettorali e a studiare il disagio sociale che cova nelle periferie e nei quartieri misti. È lo scontro eterno della cronaca italiana: ordine pubblico subito contro prevenzione sociale.",
+            "target_words": 100,
+            "clip_ids": [
+              "yt_noBJODuQBho_106_119_v1",
+              "yt_noBJODuQBho_119_125_v1",
+              "yt_noBJODuQBho_125_137_v1",
+              "yt_noBJODuQBho_13_27_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07-perche-due-mondi-si-scontrano",
+            "kind": "narration",
+            "topic": "Case popolari e zona bene: la frontiera invisibile tra via Solari e via Dezza",
+            "source_text": "Chi conosce Milano sa che spesso non serve attraversare mezza città per cambiare completamente realtà: bastano quattrocento metri. Da una parte palazzi d'epoca, uffici, ristoranti e famiglie che credono di vivere in una bolla protetta; dall'altra case popolari dove gli stessi abitanti denunciano che la pace era finita da tempo. È proprio su quel confine che ragazzi provenienti da mondi vicinissimi si incrociano, si misurano, competono per status e soldi facili — e finiscono per far saltare gli equilibri di entrambi i quartieri.",
+            "target_words": 83,
+            "clip_ids": [
+              "yt_3trnXjZqqLQ_68_79_v1",
+              "yt_Ejvz9ODOJKI_18_28_v1",
+              "yt_noBJODuQBho_49_56_v1",
+              "yt_noBJODuQBho_3_13_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08-i-legali-ragazzi-distrutti",
+            "kind": "narration",
+            "topic": "'Sono devastati': la narrazione umana delle difese sotto processo social",
+            "source_text": "Quando l'avvocata Claudia Michela e i difensori escono dagli interrogatori, l'immagine che consegnano alle telecamere fa infuriare una parte del pubblico e riflettere un'altra: parlano di due giovani 'devastati', travolti da qualcosa 'molto, molto più grande di loro'. È comprensibile che a caldo tanta gente respinga quella frase pensando al dolore irrimediabile della famiglia di Riccardo. Eppure in un tribunale serio la fragilità e l'immaturità degli indagati non cancellano la responsabilità, né assolvono nessuno: servono a capire perché due ventenni abbiano scelto di affrontare un conflitto portandosi dietro acciaio e manganelli.",
+            "target_words": 91,
+            "clip_ids": [
+              "yt_m2mrrwdnuaY_7_17_v1",
+              "yt_zCVMjmFU3RA_21_33_v1",
+              "yt_zCVMjmFU3RA_2_12_v1",
+              "yt_kfg77u-yY_I_401_415_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09-lamicizia-spezzata-da-un-errore",
+            "kind": "narration",
+            "topic": "Il lato oscuro dei gruppi: come due amici finiscono insieme a San Vittore",
+            "source_text": "C'è una tragedia secondaria dentro la tragedia principale: la dinamica del branco o della coppia inseparabile. David Gatti e Gennaro Tufano non erano due sconosciuti incrociati quella sera; erano amici stretti. E nel giro di un solo incontro al buio si ritrovano entrambi accusati di omicidio in carcere. Quante volte nel racconto della cronaca giovanile sentiamo la stessa frase? 'Non volevo andare oltre, stavo solo andando con il mio amico'. La lealtà cieca verso chi ha un coltello in tasca è una delle trappole più letali della strada.",
+            "target_words": 88,
+            "clip_ids": [
+              "yt_LIi3P-8ocSI_17_24_v1",
+              "yt_5quWTY--32o_63_72_v1",
+              "yt_t1S6z1jSqHY_4_13_v1",
+              "yt_kfg77u-yY_I_356_367_v1",
+              "yt_kfg77u-yY_I_332_345_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10-la-domanda-sulle-famiglie",
+            "kind": "narration",
+            "topic": "Cosa sanno davvero i genitori quando un sedicenne chiude la porta di casa?",
+            "source_text": "Nessuno qui punta il dito contro la famiglia di Riccardo, che sta vivendo un dolore impossibile da immaginare. Proprio per rispetto bisogna però guardare in faccia la domanda che migliaia di genitori si sono posti dopo questa notizia: quanto riesce davvero un adulto a vedere la vita parallela di un ragazzo di sedici anni tra smartphone, gruppi privati, uscite serali e conoscenze di quartiere? I segnali della doppia vita spesso non arrivano urlando: arrivano sotto forma di silenzio, cambi d'orario, piccoli soldi senza spiegazione. Intercettarli in tempo è la sfida educativa più difficile del nostro tempo.",
+            "target_words": 96,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_46_52_v1",
+              "yt_t1S6z1jSqHY_54_68_v1",
+              "yt_y6HkVn8S1aQ_28_42_v1",
+              "yt_kfg77u-yY_I_303_314_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11-i-punti-oscuri-delle-2230",
+            "kind": "narration",
+            "topic": "Cosa manca ancora nel film dei 10 minuti tra l'arrivo e la chiamata al 118",
+            "source_text": "Riprendi l'orologio e guarda la zona d'ombra che resta tra le ventidue e venti e le ventidue e quaranta. I coetanei trovano Riccardo esanime e chiamano i soccorsi, ma chi ha assistito all'istante esatto della coltellata? Quanto tempo è passato tra il colpo al petto e la chiamata all'ambulanza? In quei minuti decisivi si nascondono risposte essenziali non solo sul piano umano, ma anche per valutare la condotta di chi si è allontanato senza chiedere aiuto — una differenza enorme in termini di dolo e umanità.",
+            "target_words": 86,
+            "clip_ids": [
+              "yt_AH6f4zdvwSw_5_18_v1",
+              "yt_AH6f4zdvwSw_5_11_v1",
+              "yt_OykoWBpNl8Y_5_13_v1",
+              "yt_kfg77u-yY_I_293_303_v1",
+              "yt_kfg77u-yY_I_251_265_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12-tutto-quello-che-non-torna-arma",
+            "kind": "narration",
+            "topic": "Quattro indizi senza risposta: coltello, chat, telecamere e ruolo del complice",
+            "source_text": "Facciamo l'elenco crudo dei buchi che restano aperti mentre i due indagati aspettano gli sviluppi dal carcere. Primo: il coltello non è ancora saltato fuori. Secondo: la compatibilità tra le ferite sul corpo della vittima e il racconto di difesa fatto da Gatti. Terzo: il contenuto integrale delle chat scambiate prima e dopo le dieci e mezza per capire chi ha convocato Riccardo al parco. Quarto: il ruolo materiale di Tufano rispetto al manganello trovato sull'erba. Senza chiudere questi quattro punti, ogni giudizio definitivo è puro rumore.",
+            "target_words": 87,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_117_131_v1",
+              "yt_kfg77u-yY_I_324_332_v1",
+              "yt_m2mrrwdnuaY_36_43_v1",
+              "yt_kfg77u-yY_I_171_185_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13-cosa-insegnano-i-convalidati",
+            "kind": "narration",
+            "topic": "Perché le frasi fuori dal tribunale non bastano davanti ai riscontri",
+            "source_text": "Ogni grande caso di cronaca vive due processi paralleli: quello mediatico, che si accende e si spegne in sette giorni a colpi di titoli forti, e quello vero in aula, fatto di perizie lente, verbalizzazioni, impugnazioni e riscontri scientifici. Oggi l'eco mediatica si sta già spostando sul caso successivo, ma per la Procura di Milano il lavoro grosso è appena cominciato. Ed è proprio la lentezza del processo a garantire che la verità giudiziaria non dipenda da chi grida più forte in televisione.",
+            "target_words": 83,
+            "clip_ids": [
+              "yt_fsKH2nZwHMo_14_21_v1",
+              "yt_zCVMjmFU3RA_2_9_v1",
+              "yt_LgpL082E5k8_216_223_v1",
+              "yt_kfg77u-yY_I_128_142_v1",
+              "yt_kfg77u-yY_I_5_18_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14-il-peso-del-quartiere-dopo-la-veglia",
+            "kind": "narration",
+            "topic": "Spente le candele, cosa resta davvero a Porta Genova e via Dezza?",
+            "source_text": "Quando l'ultimo servizio del telegiornale avrà tolto le telecamere da via Dezza e le candele del memoriale si saranno spente, quel parco resterà ancora lì, identico a prima. La domanda vera è cosa succederà la prossima sera alle dieci e mezza: tornerà la pattuglia fissa? Torneranno i genitori a lasciare uscire i figli senza ansia? Oppure tutto si richiuderà lentamente fino al prossimo titolo di cronaca? La sicurezza vera di una città si misura esattamente il giorno dopo la fine dell'attenzione mediatica.",
+            "target_words": 82,
+            "clip_ids": [
+              "yt_2oI7RL8N624_28_42_v1",
+              "yt_y6HkVn8S1aQ_73_86_v1",
+              "yt_s74W8XTuHQA_71_83_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15-la-scelta-degli-adolescenti",
+            "kind": "narration",
+            "topic": "Il bivio generazionale: soldi facili, paura di perdere la faccia e coltelli",
+            "source_text": "C'è una parola che attraversa in silenzio tutta la storia di Riccardo, di David e di Gennaro: reputazione. Cinquecento euro contano, lo spaccio conta — ma in queste micro-faide giovanili conta ancora di più non sembrare deboli davanti al gruppo. Un debito piccolo diventa un affronto pubblico; un affronto pubblico diventa una spedizione punitiva; e la spedizione punitiva diventa un morto sul prato e due ragazzi chiusi a San Vittore. Spezzare quel meccanismo significa togliere valore all'idea tossica che il rispetto si guadagni con la lama.",
+            "target_words": 86,
+            "clip_ids": [
+              "yt_-DBl-EFdoB8_540_546_v1",
+              "yt_DZzTnQPDfQo_651_658_v1",
+              "yt_noBJODuQBho_106_119_v1",
+              "yt_Xx11ZancfiU_881_895_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16-riccardo-non-e-un-hashtag",
+            "kind": "narration",
+            "topic": "Oltre la polemica politica: cosa dobbiamo davvero alla memoria di Riccardo",
+            "source_text": "Troppo spesso in Italia le tragedie giovanili finiscono spremute per una settimana come munizione politica e poi dimenticate senza che cambi nulla. Riccardo Argint aveva sedici anni. Se una storia così dura deve lasciare qualcosa che non sia solo rabbia sterile, quel qualcosa deve essere chiarezza assoluta su tre fronti: giustizia trasparente basata solo sulle prove, presidio reale nei quartieri dove i residenti segnalano pericoli da mesi, e coraggio di parlare senza ipocrisie del mondo sommerso delle armi bianche e del piccolo spaccio tra minorenni.",
+            "target_words": 85,
+            "clip_ids": [
+              "yt_y6HkVn8S1aQ_45_59_v1",
+              "yt_s74W8XTuHQA_27_41_v1",
+              "yt_2oI7RL8N624_55_63_v1",
+              "yt_Xx11ZancfiU_755_768_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17-lallarme-dimenticato-dei-residenti",
+            "kind": "narration",
+            "topic": "Quando la città si accorge del problema solo dopo il nastro bianco e rosso",
+            "source_text": "C'è un copione che si ripete quasi uguale in ogni grande città italiana: per mesi i residenti chiamano, mandano email, segnalano gruppetti aggressivi sulle panchine, chiedono un passaggio in più delle volanti dopo il tramonto. E per mesi ricevono la risposta che tutto rientra nella media statistica. Poi scatta la sera sbagliata, compare il nastro bianco e rosso attorno ai giardini, e in quarantott'ore arrivano telecamere, ministri, sindaci e promesse di controlli straordinari. L'aggressione subita già a ottobre dal figlio di una residente di via Dezza non è una nota a margine: è il simbolo esatto di quanto costi ignorare i piccoli segnali prima che diventino cronaca nera.",
+            "target_words": 108,
+            "clip_ids": [
+              "yt_QZwqmrqwYYI_9_23_v1",
+              "yt_2oI7RL8N624_53_66_v1",
+              "yt_3trnXjZqqLQ_68_79_v1",
+              "yt_Xx11ZancfiU_676_689_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18-la-paura-che-cambia-le-abitudini",
+            "kind": "narration",
+            "topic": "La ferita invisibile: quando un parco di quartiere smette di essere di tutti",
+            "source_text": "Le conseguenze vere di un omicidio così non stanno solo nelle statistiche del tribunale, ma nelle piccole rinunce quotidiane delle famiglie. I genitori che cambiano orario per andare a prendere i figli fuori dalla metro; i ragazzi che smettono di fermarsi a chiacchierare sulle panchine dopo le otto di sera; gli anziani che evitano il giardino sotto casa non appena fa buio. È una forma silenziosa di resa del territorio. Quando la gente perbene si ritira dentro casa, lo spazio pubblico non resta vuoto: viene occupato immediatamente da chi non rispetta nessuna regola e trasforma quattro panchine in una zona franca.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_2oI7RL8N624_2_16_v1",
+              "yt_2oI7RL8N624_72_86_v1",
+              "yt_y6HkVn8S1aQ_12_26_v1",
+              "yt_Xx11ZancfiU_527_541_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19-social-lame-e-silenzio",
+            "kind": "narration",
+            "topic": "Il lato che nessun talk show racconta: la normalizzazione della violenza",
+            "source_text": "C'è un dettaglio culturale enorme che scivola sempre via durante gli urli da studio televisivo: come siamo arrivati al punto che un ragazzo esce di casa convinto che portare una lama o un manganello sia normale? Non basta dare la colpa a una singola canzone trap o a un singolo video su TikTok — sarebbe una scusa troppo comoda. È un intreccio velenoso fatto di noia, ricerca di status, soldi facili nel piccolo spaccio, paura di apparire deboli davanti al gruppo e assenza totale di conseguenze percepite. Finché gli adolescenti credono che la strada premi chi spaventa di più, i dati sulle armi bianche continueranno a salire.",
+            "target_words": 107,
+            "clip_ids": [
+              "yt_DZzTnQPDfQo_651_658_v1",
+              "yt_DZzTnQPDfQo_1277_1285_v1",
+              "yt_OykoWBpNl8Y_122_136_v1",
+              "yt_Xx11ZancfiU_475_488_v1",
+              "yt_Xx11ZancfiU_248_262_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Spente le candele: la verifica che Milano deve fare davvero",
+            "source_text": "In questo terzo capitolo siamo usciti per un momento dall'anatomia tecnica del fendente per guardare quello che resta attorno alla panchina di via Dezza: una veglia con trecentocinquanta persone, lettere scritte a mano dai compagni di scuola che piangono un futuro spezzato a sedici anni, genitori che confessano di non lasciare più rientrare da soli i figli la sera, e la testimonianza pesante di una residente che racconta un'aggressione avvenuta già ad ottobre nello stesso punto. Messa insieme ai dati ufficiali della Procura per i minorenni sulla diffusione delle armi bianche tra i giovanissimi, questa storia smette di essere una semplice disgrazia isolata e diventa lo specchio fedele di un problema che cresce sotto traccia anche nei quartieri più tranquilli di Milano. Da una parte c'è la rabbia di chi chiede tolleranza zero immediata nei talk show, come lo sfogo duro di Nicola Porro contro chi gira armato per regolamenti di conti legati a poche dosi. Dall'altra parte c'è il richiamo prudente dei legali e dei magistrati a giudicare solo sulle prove raccolte e a leggere fino in fondo il contesto di due ventenni chiusi nel carcere di San Vittore con l'accusa di concorso in omicidio. Queste due esigenze non si escludono affatto: pretendere rigore sulle strade non significa fare processi sommari sui social, e rispettare le garanzie costituzionali in aula non significa minimizzare la morte assurda di un sedicenne. E mentre l'opinione pubblica si sposta velocemente verso la polemica successiva, sul tavolo degli investigatori restano ancora aperti i quattro nodi tecnici che decideranno davvero la verità definitiva: primo, il ritrovamento del coltello scomparso nella fuga dopo l'otto dicembre; secondo, la perizia medico-legale e biologica sulle presunte ferite difensive di David Gatti e sulle tracce trovate sul manganello telescopico; terzo, l'estrazione integrale delle chat e dei tabulati telefonici per capire chi abbia fissato quell'appuntamento al buio e con quali parole; quarto, il ruolo materiale ricoperto da Gennaro Tufano nei minuti decisivi prima della chiamata ai soccorsi da parte dei coetanei. Ma c'è anche una quinta verifica, meno giudiziaria e più civile, che la città deve fare davanti allo specchio: capire cosa succederà in via Dezza tra un mese, quando le telecamere saranno sparite e i fiori sul prato saranno ormai secchi. Tornerà un presidio visibile che permetta alle famiglie di riprendersi quel giardino dopo il tramonto? Verranno ascoltate sul serio le segnalazioni che arrivano dai residenti prima che un degrado annunciato si trasformi in una tragedia irreversibile? E riusciremo come adulti — genitori, scuole, società sportive, istituzioni — a intercettare in tempo quella zona grigia in cui troppi adolescenti vivono divisi tra i banchi di scuola di mattina e i coltelli nascosti in tasca la sera? Nessun debito da cinquecento euro e nessun orgoglio di quartiere valgono una vita spenta sull'asfalto o vent'anni persi dietro una sbarra. Finché quei quattro riscontri tecnici non entreranno ufficialmente negli atti del processo e finché le istituzioni non daranno risposte concrete oltre la durata di un telegiornale, il modo più serio di onorare la memoria di Riccardo Argint resta uno solo: guardare i fatti in faccia senza scorciatoie, senza ipocrisie e senza abbassare l'attenzione il giorno dopo la veglia. Perché una comunità sana non si riconosce soltanto dal numero di candele che accende la sera dopo una tragedia, ma dalla costanza silenziosa con cui pretende giustizia in aula, protegge i propri spazi pubblici e non lascia mai soli i propri ragazzi davanti alla violenza.",
+            "target_words": 570,
+            "clip_ids": [
+              "yt_2oI7RL8N624_55_63_v1",
+              "yt_2oI7RL8N624_28_42_v1",
+              "yt_s74W8XTuHQA_10_24_v1",
+              "yt_s74W8XTuHQA_27_41_v1",
+              "yt_2oI7RL8N624_53_66_v1",
+              "yt_QZwqmrqwYYI_9_23_v1",
+              "yt_DZzTnQPDfQo_651_658_v1",
+              "yt_DZzTnQPDfQo_1277_1285_v1",
+              "yt_noBJODuQBho_106_119_v1",
+              "yt_3trnXjZqqLQ_68_79_v1",
+              "yt_m2mrrwdnuaY_7_17_v1",
+              "yt_LIi3P-8ocSI_17_24_v1",
+              "yt_AH6f4zdvwSw_5_18_v1",
+              "yt_-DBl-EFdoB8_117_131_v1",
+              "yt_kfg77u-yY_I_324_332_v1",
+              "yt_2oI7RL8N624_72_86_v1",
+              "yt_Xx11ZancfiU_184_198_v1",
+              "yt_Xx11ZancfiU_51_63_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 2097
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "Argint 03 - Memoriale Paura e Punti Aperti v2 - 2026-12-22",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 50000,
+          "clips": [
+            {
+              "asset_id": "yt_Gc5-cWVRwO0_4_19_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_-DBl-EFdoB8_320_335_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_OykoWBpNl8Y_122_136_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_s74W8XTuHQA_10_24_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_QZwqmrqwYYI_9_23_v1",
+              "start_ms": 1000,
+              "duration_ms": 10000,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "cap-01-350-alla-veglia",
+            "mode": "manual",
+            "target_duration_ms": 48000,
+            "clips": [
+              {
+                "asset_id": "yt_2oI7RL8N624_55_63_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_28_42_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_72_86_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_125_137_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-02-il-tuo-futuro-era-da-scrivere",
+            "mode": "manual",
+            "target_duration_ms": 48000,
+            "clips": [
+              {
+                "asset_id": "yt_s74W8XTuHQA_10_24_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_27_41_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_12_26_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_119_125_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-03-non-puo-tornare-da-sola",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_2oI7RL8N624_53_66_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_2_16_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_61_66_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_106_119_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-04-la-residente-di-ottobre",
+            "mode": "manual",
+            "target_duration_ms": 47000,
+            "clips": [
+              {
+                "asset_id": "yt_QZwqmrqwYYI_9_23_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_QZwqmrqwYYI_70_77_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_16_24_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_101_106_v1",
+                "start_ms": 0,
+                "duration_ms": 5000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_88_101_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-05-i-dati-della-procura-minorile",
+            "mode": "manual",
+            "target_duration_ms": 44000,
+            "clips": [
+              {
+                "asset_id": "yt_DZzTnQPDfQo_651_658_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_1277_1285_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_18_26_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_49_56_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_31_45_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-06-porro-esplode-in-diretta",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_noBJODuQBho_106_119_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_119_125_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_125_137_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_13_27_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-07-perche-due-mondi-si-scontrano",
+            "mode": "manual",
+            "target_duration_ms": 38000,
+            "clips": [
+              {
+                "asset_id": "yt_3trnXjZqqLQ_68_79_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_Ejvz9ODOJKI_18_28_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_49_56_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_3_13_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-08-i-legali-ragazzi-distrutti",
+            "mode": "manual",
+            "target_duration_ms": 46000,
+            "clips": [
+              {
+                "asset_id": "yt_m2mrrwdnuaY_7_17_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zCVMjmFU3RA_21_33_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_zCVMjmFU3RA_2_12_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_401_415_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-09-lamicizia-spezzata-da-un-errore",
+            "mode": "manual",
+            "target_duration_ms": 49000,
+            "clips": [
+              {
+                "asset_id": "yt_LIi3P-8ocSI_17_24_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_5quWTY--32o_63_72_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_t1S6z1jSqHY_4_13_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_356_367_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_332_345_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-10-la-domanda-sulle-famiglie",
+            "mode": "manual",
+            "target_duration_ms": 45000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_46_52_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_t1S6z1jSqHY_54_68_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_28_42_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_303_314_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-11-i-punti-oscuri-delle-2230",
+            "mode": "manual",
+            "target_duration_ms": 51000,
+            "clips": [
+              {
+                "asset_id": "yt_AH6f4zdvwSw_5_18_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_AH6f4zdvwSw_5_11_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_5_13_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_293_303_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_251_265_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-12-tutto-quello-che-non-torna-arma",
+            "mode": "manual",
+            "target_duration_ms": 43000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_117_131_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_324_332_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_m2mrrwdnuaY_36_43_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_171_185_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-13-cosa-insegnano-i-convalidati",
+            "mode": "manual",
+            "target_duration_ms": 48000,
+            "clips": [
+              {
+                "asset_id": "yt_fsKH2nZwHMo_14_21_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_zCVMjmFU3RA_2_9_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_LgpL082E5k8_216_223_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_128_142_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_5_18_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-14-il-peso-del-quartiere-dopo-la-veglia",
+            "mode": "manual",
+            "target_duration_ms": 39000,
+            "clips": [
+              {
+                "asset_id": "yt_2oI7RL8N624_28_42_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_73_86_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_71_83_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-15-la-scelta-degli-adolescenti",
+            "mode": "manual",
+            "target_duration_ms": 40000,
+            "clips": [
+              {
+                "asset_id": "yt_-DBl-EFdoB8_540_546_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_651_658_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_106_119_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_881_895_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-16-riccardo-non-e-un-hashtag",
+            "mode": "manual",
+            "target_duration_ms": 49000,
+            "clips": [
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_45_59_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_27_41_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_55_63_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_755_768_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-17-lallarme-dimenticato-dei-residenti",
+            "mode": "manual",
+            "target_duration_ms": 51000,
+            "clips": [
+              {
+                "asset_id": "yt_QZwqmrqwYYI_9_23_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_53_66_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_68_79_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_676_689_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-18-la-paura-che-cambia-le-abitudini",
+            "mode": "manual",
+            "target_duration_ms": 56000,
+            "clips": [
+              {
+                "asset_id": "yt_2oI7RL8N624_2_16_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_72_86_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_y6HkVn8S1aQ_12_26_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_527_541_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-19-social-lame-e-silenzio",
+            "mode": "manual",
+            "target_duration_ms": 56000,
+            "clips": [
+              {
+                "asset_id": "yt_DZzTnQPDfQo_651_658_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_1277_1285_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_OykoWBpNl8Y_122_136_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_475_488_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_248_262_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 4
+              }
+            ]
+          },
+          {
+            "segment_id": "epilogo-finale",
+            "mode": "manual",
+            "target_duration_ms": 208000,
+            "clips": [
+              {
+                "asset_id": "yt_2oI7RL8N624_55_63_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_28_42_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_10_24_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_s74W8XTuHQA_27_41_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_53_66_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_QZwqmrqwYYI_9_23_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_651_658_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "yt_DZzTnQPDfQo_1277_1285_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "yt_noBJODuQBho_106_119_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "yt_3trnXjZqqLQ_68_79_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "yt_m2mrrwdnuaY_7_17_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 10
+              },
+              {
+                "asset_id": "yt_LIi3P-8ocSI_17_24_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 11
+              },
+              {
+                "asset_id": "yt_AH6f4zdvwSw_5_18_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 12
+              },
+              {
+                "asset_id": "yt_-DBl-EFdoB8_117_131_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 13
+              },
+              {
+                "asset_id": "yt_kfg77u-yY_I_324_332_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 14
+              },
+              {
+                "asset_id": "yt_2oI7RL8N624_72_86_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 15
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_184_198_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 16
+              },
+              {
+                "asset_id": "yt_Xx11ZancfiU_51_63_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 17
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-request-2026-12-22-argint-03-v2",
+    "reason": "Rebuilt Argint longform episode (~35-38 min, 1.1x TTS, lively clip-specific commentary, zero boilerplate)"
+  }
+}

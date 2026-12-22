@@ -1,0 +1,256 @@
+total_clips: 2361 (videos with clips: 195 of 195)
+non_indexed: 24
+stale_index: 1015
+no_transcript: 0
+with_metadata_description: 154
+with_metadata_vector_description: 0
+search_text_words: min=6 avg=42.9 max=279 under_30=1140
+title_under_3_words: 26
+topics_under_5_words: 989
+empty_summary: 989
+embedding_models: map[:988 intfloat/multilingual-e5-base:1373]
+-- by_batch
+  : 2361
+-- by_day
+  : 27
+  2026-11-24: 154
+  2026-12-18: 962
+  2026-12-19: 117
+  2026-12-21: 1101
+-- by_channel
+  "": 989
+  "AGENZIA ITALIA NEWS": 22
+  "Andrea Tosatto": 11
+  "Approfondimento": 30
+  "Archivio True Crime | Gian Guido Zurli": 96
+  "Bugalalla Crime": 116
+  "Canale 122 - Fatti di Nera": 47
+  "DarkSide - Storia Segreta d'Italia": 54
+  "Fanpage.it": 7
+  "GTA Mattia": 120
+  "Galt Media": 42
+  "Goat Crime Curry": 40
+  "Il Mattino": 11
+  "Intervista": 40
+  "La Stanza Undici": 29
+  "La7 Attualità": 16
+  "Laura Marinaro_La Zia in Giallo": 12
+  "Milano Pavia NEWS, l'informazione di MilanoPaviaTV": 14
+  "Mister Ross": 40
+  "Notizieoggiofficial": 11
+  "Occultatum Libera": 7
+  "Oltre La Tempesta": 80
+  "Rai": 162
+  "RaiNews": 7
+  "Segreti": 15
+  "Sergio Spinnato": 28
+  "Sette Vite, il podcast di Hoara Borselli": 4
+  "Storie e Leggende": 11
+  "Storie italiane": 13
+  "TG La7": 7
+  "TG1": 45
+  "Tag24": 29
+  "Telecittà Official Channel": 40
+  "Tg1": 91
+  "The Social Post": 16
+  "Tutti contro Tutti": 11
+  "Vespera": 9
+  "Vita in diretta": 11
+  "“Amarcorda” di Andrea Corda": 28
+-- by_video
+  -7UEXYVauyo: 12  ()
+  -Kc53aJl3ds: 9  ()
+  09OQepWLPwA: 11  ()
+  0A1AhWl2FqI: 5  ()
+  0Xj12Bcqta0: 6  ()
+  0anjtaDinTk: 9  ()
+  0jvsQanhKxQ: 40  (Telecittà Official Channel)
+  0qYStIsqLOo: 5  ()
+  1KbkqT7b1Z4: 7  (Rai)
+  1PKna7AKrAs: 40  (GTA Mattia)
+  1jKqbXRrvfE: 4  ()
+  1wI6YuJ4zWg: 7  (Tg1)
+  2AccDiqJTUM: 6  ()
+  2Qt9fMfo8T0: 5  ()
+  2rRJCBgPVJA: 40  (Oltre La Tempesta)
+  2zR6T7tA0_k: 7  (La7 Attualità)
+  35JYkgN-ubY: 11  ()
+  3L6fqRn2WrA: 32  (TG1)
+  3sd22hENcLE: 6  ()
+  44Uz5oCPRxU: 29  (La Stanza Undici)
+  4LYk8VbFG9g: 6  ()
+  4VgY1zHqU3M: 9  ()
+  51BLtLnkFbQ: 7  (Tg1)
+  5mTDifNHBqM: 9  (La7 Attualità)
+  5s69Sp0sD0U: 6  ()
+  66AFGqe18T0: 7  (Tg1)
+  6PeIOwuK87c: 9  (Vespera)
+  70WYk7CAedw: 7  ()
+  72jOi7zcPkc: 12  ()
+  79KHZCkd_wk: 14  (Rai)
+  7OfS7QktN1s: 6  ()
+  8UlZIU4-ycs: 11  ()
+  8frlyAVNQoY: 7  (Tg1)
+  9kGw6JuWdHY: 4  ()
+  AD1ELapph_4: 4  (Sette Vite, il podcast di Hoara Borselli)
+  AaEC8JIq1S8: 7  (Tg1)
+  B03vJ7BCF1k: 6  ()
+  Bu3wqhZPR48: 16  (Intervista)
+  BxpA8jKYUKc: 12  (Bugalalla Crime)
+  CCWXJtufuXA: 12  ()
+  CG3rhYB4eU8: 11  (Il Mattino)
+  CHn2h59EptE: 20  ()
+  CJdZAsdxTVo: 7  (Galt Media)
+  CVrde2Qtoow: 12  ()
+  ChdKdby2wfQ: 7  (DarkSide - Storia Segreta d'Italia)
+  D2Arcq3sZKw: 6  ()
+  DB45rwbWUGY: 12  ()
+  EIxdAnNa4Rk: 28  (Galt Media)
+  Ebq8OM03UQs: 9  (Rai)
+  F8zzY6Uwrgk: 28  (“Amarcorda” di Andrea Corda)
+  G8WaQduUNRo: 5  ()
+  GFTvB4IUHGk: 6  ()
+  GNxDNM72Hk4: 31  ()
+  GPdIulkvPTo: 12  (Rai)
+  GZwkAV_1u7Q: 7  ()
+  GiFZe0Gm62E: 11  ()
+  Gz_gebKfn4Q: 7  ()
+  HHf3cejWd4A: 9  ()
+  HqshVryJ6lg: 11  (Vita in diretta)
+  Hy_ZyslOgFk: 10  ()
+  JBmuYqg3yuk: 28  (Sergio Spinnato)
+  JQcQsGYAkWI: 7  (The Social Post)
+  JRoket8i0AU: 40  (Archivio True Crime | Gian Guido Zurli)
+  JfytWNzrDCk: 6  ()
+  Jggdmg5NFgc: 8  ()
+  KY2REyCqGBI: 42  ()
+  KfPuur9SZN4: 40  (GTA Mattia)
+  Koa43BvVe2w: 15  (Segreti)
+  L0Ej3-WGXdY: 7  (Tg1)
+  M521rd7e5OA: 11  ()
+  MEMVLG-CeqM: 11  (Andrea Tosatto)
+  MF1K4_1iQss: 6  ()
+  Mbc4ll5FZoQ: 12  (Mister Ross)
+  Mo8kbFXojUY: 4  ()
+  MtbBKKKxu6E: 14  ()
+  MuOrF_s8g_o: 7  ()
+  NCJIazNMW9M: 29  (Tag24)
+  NnaoioJ0yIc: 9  ()
+  NsewauSNyck: 5  ()
+  O1XIAoBAOpc: 7  ()
+  PfYm8NltfT0: 20  ()
+  PoewNW13DoY: 6  ()
+  QBHqElqvrI4: 5  ()
+  QEOCLO-FZR4: 4  ()
+  QhEQgGQ0Oco: 6  ()
+  QtQ2n5_QjL0: 11  ()
+  SCzFE4Q35fs: 7  (Tg1)
+  SEe2YzbubDQ: 33  ()
+  SGMSVe6K-ho: 7  (Milano Pavia NEWS, l'informazione di MilanoPaviaTV)
+  Sjd_Lm7CYpc: 9  ()
+  SySsrVAyYR8: 11  (Rai)
+  TNLEHpPKeos: 7  (Occultatum Libera)
+  TXHrtibkGfs: 10  ()
+  T_NSz5NWkaM: 7  (Tg1)
+  Tc876B0H8O8: 15  (Rai)
+  TftYdACwiSI: 11  ()
+  UYhJ9StL3hk: 6  ()
+  Ux1GMIsF-Fo: 7  (Tg1)
+  VHR5x1pon_k: 5  ()
+  VY-2RNagvJM: 7  ()
+  WBS2YDn7mBw: 10  ()
+  WPha387WvG4: 7  (DarkSide - Storia Segreta d'Italia)
+  WQg_v_4tzQM: 6  ()
+  X6caFkueZ_o: 12  (Bugalalla Crime)
+  XTDz1c46SZw: 40  (Canale 122 - Fatti di Nera)
+  XVcRtGfctOw: 6  ()
+  XaezfutvCwg: 11  (Rai)
+  Xgu1elSm5z4: 5  ()
+  YJ6NTtHPEt8: 9  (Intervista)
+  YOIXSWktMGc: 12  (Laura Marinaro_La Zia in Giallo)
+  YSSEx-9Zmeo: 9  (Rai)
+  ZC-FebEjcL4: 9  ()
+  ZGvupSmNEww: 6  ()
+  ZLELrjz1DBI: 10  ()
+  ZPcV8zyw_Os: 9  ()
+  ZS29-m69XXk: 5  ()
+  ZnY9bYSM3s8: 40  (Bugalalla Crime)
+  _2rUd7i88mI: 5  ()
+  _KE11xuGyiA: 9  (AGENZIA ITALIA NEWS)
+  ayV2PB8R6BA: 13  (Rai)
+  bHZNiiCAA4c: 10  ()
+  cPyeW7Nu8VA: 6  ()
+  dbiVM2ZKv-U: 7  ()
+  duwyeAab8Co: 6  ()
+  eWxxe_qs7mQ: 12  ()
+  eiiI0Mfadvw: 7  (TG La7)
+  eitbH6sSnU8: 6  ()
+  emoYCTfXshs: 6  ()
+  f7eiAYfVgtI: 11  (Rai)
+  fAenS4z9HP0: 9  (Rai)
+  fM948-DVeQg: 9  ()
+  fUKfkuEEjCA: 9  (Rai)
+  g3Rft3UMqP4: 7  ()
+  gH37Fc4EBfE: 6  ()
+  gV-lVES4ymE: 4  ()
+  ge1TWn2MT-M: 4  ()
+  h8KXeCYZAZQ: 48  ()
+  hgT-uhf1iNM: 7  ()
+  hq368W5n5aM: 6  (AGENZIA ITALIA NEWS)
+  i7JuMHA7Gvs: 9  (The Social Post)
+  iHRqdhy5W9c: 4  ()
+  iVc4srNfwFk: 6  ()
+  jVZ43xiJD_k: 6  ()
+  jYlmNTO3dl4: 7  (Fanpage.it)
+  jdr5-Qx479g: 13  (Storie italiane)
+  kbjhBdsNkKE: 7  (Tg1)
+  lU7ixPfVoAw: 6  ()
+  mIJE0jrQivU: 10  ()
+  n6T3XXUkZtI: 7  (Rai)
+  nLuoB1be3TI: 12  (Bugalalla Crime)
+  nNnu1n1HzMo: 6  ()
+  nnF8Z2o27u8: 15  (Intervista)
+  o7RqneY0p7Y: 42  ()
+  ow8PnMgaOk8: 11  (Notizieoggiofficial)
+  p6Cd-FIr9A0: 8  ()
+  pD6XHFkgaCQ: 7  (Milano Pavia NEWS, l'informazione di MilanoPaviaTV)
+  pKKQ0esWcPk: 6  ()
+  puAwCqBS1wY: 7  (Tg1)
+  pv8cHX1BgF4: 6  ()
+  q-dwA-pxK44: 7  (Tg1)
+  qAw_xOxW2kQ: 40  (DarkSide - Storia Segreta d'Italia)
+  qiWBSgY1ZlU: 12  ()
+  qkp1IwW7vvQ: 26  ()
+  rBpcMB5jTD8: 9  ()
+  rqBvN605vGU: 6  ()
+  rv9V1sCGBSE: 7  (AGENZIA ITALIA NEWS)
+  ry3fbMaFPJY: 40  (GTA Mattia)
+  s7S91UnmOBw: 5  ()
+  sNMLIvyLSWc: 6  ()
+  sRQe2TUqRS0: 5  ()
+  sf5ZrrVqY3Q: 16  (Approfondimento)
+  snikhPqvtv8: 6  ()
+  tFRLHDpIcZU: 28  (Archivio True Crime | Gian Guido Zurli)
+  tQSG4RrmzM8: 7  (RaiNews)
+  vIDUVoKggjU: 10  ()
+  vPxiN18SMS0: 40  (Oltre La Tempesta)
+  vR20fwDsaQc: 9  ()
+  vSo36Nvdu2k: 14  (Rai)
+  vY3UYwP48CQ: 40  (Goat Crime Curry)
+  wXCyNzsPrHo: 40  (Bugalalla Crime)
+  wjwqfB8NaBU: 11  (Tutti contro Tutti)
+  x263oSGvb2k: 6  ()
+  x2ZkdjhGtNo: 7  (Canale 122 - Fatti di Nera)
+  x2bssSZHnXI: 28  (Mister Ross)
+  xV4Q0RhJe4c: 28  (Archivio True Crime | Gian Guido Zurli)
+  xtW4k4GvJW0: 11  (Rai)
+  xxpJfbMG7Oo: 13  (TG1)
+  yGmiQweCXls: 7  (Tg1)
+  yaRtOgOrkTU: 6  ()
+  ywYI_xI0dQY: 11  (Storie e Leggende)
+  yzN_iub7JGo: 6  ()
+  z9op1FyoeMY: 6  ()
+  zRUtp4vsic0: 7  (Galt Media)
+  zUQjfW4JPhs: 6  ()
+  zldJjKZqbZE: 14  (Approfondimento)
+snapshot: /tmp/garlasco_snapshot.json

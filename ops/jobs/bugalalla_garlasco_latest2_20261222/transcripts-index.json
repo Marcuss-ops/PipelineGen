@@ -1,0 +1,20 @@
+[
+ {
+  "group": "bugalalla",
+  "url": "https://www.youtube.com/watch?v=RcxlPOdvvXY",
+  "title": "Garlasco News: Luigi Grimaldi - Un sasso nel bagno dei Poggi mai repertato o analizzato - Lesione N7",
+  "video_id": "RcxlPOdvvXY",
+  "ok": true,
+  "language": "it",
+  "source_language": "it",
+  "source_type": "auto_caption",
+  "provenance": "auto_original",
+  "is_original": true,
+  "translated": false,
+  "provider": "yt-dlp:auto-fallback",
+  "cues": 1569,
+  "requested_language": null,
+  "cached": false,
+  "attempts": 2
+ }
+]

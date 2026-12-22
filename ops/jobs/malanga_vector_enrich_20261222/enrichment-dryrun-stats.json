@@ -1,0 +1,122 @@
+{
+ "total": 666,
+ "min_words": 61,
+ "max_words": 158,
+ "sum_words": 71168,
+ "under_30": 0,
+ "under_45": 0,
+ "changed_keys": {
+  "description": 666,
+  "vector_description": 666,
+  "topics": 666,
+  "tags": 666,
+  "summary": 666,
+  "source_title": 666,
+  "source_channel": 666,
+  "mentioned_people": 666,
+  "speakers": 224
+ },
+ "warnings": [
+  {
+   "asset_id": "yt_6nCMU6UupQQ_1680_1719_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_1920_1957_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_2980_3019_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_2984_2989_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_3016_3029_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_3360_3386_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_3368_3381_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_4554_4588_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_4560_4572_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_4664_4677_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_6nCMU6UupQQ_4677_4689_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_1045_1054_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_1165_1175_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_1165_1185_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_3351_3387_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_3369_3378_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_3594_3633_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_3623_3633_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_3882_3910_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_4112_4121_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_4943_4982_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_5401_5434_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_699_736_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_703_717_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_OlTggTqzwwI_997_1036_v1",
+   "warning": "no_transcript"
+  }
+ ],
+ "avg_words": 106.9
+}

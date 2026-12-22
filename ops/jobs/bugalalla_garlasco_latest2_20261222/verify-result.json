@@ -1,0 +1,2482 @@
+{
+ "ok": true,
+ "jobs_total": 1,
+ "jobs_ok": 1,
+ "segments_total": 40,
+ "issues": [],
+ "jobs": {
+  "bugalalla-RcxlPOdvvXY": {
+   "job_id": "job_1797946585875671864_6bcda1a6",
+   "video_id": "RcxlPOdvvXY",
+   "expected": 40,
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261222-clips-RcxlPOdvvXY - Garlasco News: Luigi Grimaldi - Un sasso nel bagno dei Poggi mai repertato o analizzato - Lesione N7",
+   "status": "SUCCEEDED",
+   "drive_uploaded": 40,
+   "drive_failed": 0,
+   "drive_pending": 0,
+   "index_indexed": 40,
+   "index_failed": 0,
+   "index_pending": 0,
+   "terminal": true,
+   "drive_folder_id": "1OEwt173l5lhUcZvhS-O_oWV6HEpOYQ0i",
+   "drive_folder_path": "20261222-clips-RcxlPOdvvXY - Garlasco News_ Luigi Grimaldi - Un sasso nel bagno dei Poggi mai repertato o analizzato - Lesione N7"
+  }
+ },
+ "folders": {
+  "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp|20261222-clips-RcxlPOdvvXY - Garlasco News: Luigi Grimaldi - Un sasso nel bagno dei Poggi mai repertato o analizzato - Lesione N7": {
+   "folder_id": "1N-Y9TuhrMZ8Iyzq1zD0wACLbudpglGOp",
+   "subfolder_name": "20261222-clips-RcxlPOdvvXY - Garlasco News: Luigi Grimaldi - Un sasso nel bagno dei Poggi mai repertato o analizzato - Lesione N7",
+   "drive_folder_id": "1OEwt173l5lhUcZvhS-O_oWV6HEpOYQ0i",
+   "expected": 40,
+   "inventory_scope": "batch_subset",
+   "jobs": [
+    "bugalalla-RcxlPOdvvXY"
+   ],
+   "expected_keys": 40,
+   "search_count": 40,
+   "unique_assets": 40,
+   "duplicates": 0,
+   "assembly_ready": 40,
+   "search_indexed": 40,
+   "matched_keys": 40,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": [],
+   "surrounding_asset_count": 0,
+   "per_video": {
+    "RcxlPOdvvXY": 40
+   },
+   "drive_files": 40,
+   "drive_files_scope": "full_folder_unfiltered"
+  }
+ },
+ "inventory": {
+  "RcxlPOdvvXY": {
+   "expected": 40,
+   "matched": 40,
+   "bad_index_state": 0,
+   "not_ready": 0,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "ambiguous_keys": []
+  }
+ },
+ "segments": [
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    9,
+    23
+   ],
+   "start": "00:09",
+   "end": "00:23",
+   "asset_id": "yt_RcxlPOdvvXY_9_23_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "90210a2781bc903521af12a8b9735d024ad6b731b4043eb4aaf3884ac31f3022",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_9_23_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    246,
+    285
+   ],
+   "start": "04:06",
+   "end": "04:45",
+   "asset_id": "yt_RcxlPOdvvXY_246_285_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "30f7c553b0baed8f8353b4e7213be4719d43c0a485c3f10ce300a398eee94fe9",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_246_285_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    358,
+    397
+   ],
+   "start": "05:58",
+   "end": "06:37",
+   "asset_id": "yt_RcxlPOdvvXY_358_397_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "84d1a24118a40ee397f65741a8f7d483ffd36cc8f7fd799a23ab9be196f32678",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_358_397_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    413,
+    452
+   ],
+   "start": "06:53",
+   "end": "07:32",
+   "asset_id": "yt_RcxlPOdvvXY_413_452_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "87d989de507b704f51ae629be96b8f9de5cf0fbe3e32a8329938eb7396eb77aa",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_413_452_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    584,
+    624
+   ],
+   "start": "09:44",
+   "end": "10:24",
+   "asset_id": "yt_RcxlPOdvvXY_584_624_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "2240a9523497644198eb0bcdcb7794c995a87fffbf0c626320c107d790f4cbcd",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_584_624_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    700,
+    740
+   ],
+   "start": "11:40",
+   "end": "12:20",
+   "asset_id": "yt_RcxlPOdvvXY_700_740_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "887e0a5c8d399f78ac4a99bcee198416c7b9382643a7123763dcf41e1df5d49b",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_700_740_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    913,
+    952
+   ],
+   "start": "15:13",
+   "end": "15:52",
+   "asset_id": "yt_RcxlPOdvvXY_913_952_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "224c7e49a0ec48b5bd7014e22e0e81f69ffde1c8b36753584dc1aaf5251842ef",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_913_952_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1050,
+    1088
+   ],
+   "start": "17:30",
+   "end": "18:08",
+   "asset_id": "yt_RcxlPOdvvXY_1050_1088_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "ede3cd6e680dadebc53dde0aecbb020ab02a9ed685b11c671fa03904026bec5f",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1050_1088_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1168,
+    1208
+   ],
+   "start": "19:28",
+   "end": "20:08",
+   "asset_id": "yt_RcxlPOdvvXY_1168_1208_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "a389313d0f523e6c6c5530bf916c8f35802246f448f25f85dbbe24a07bf30be5",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1168_1208_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1210,
+    1242
+   ],
+   "start": "20:10",
+   "end": "20:42",
+   "asset_id": "yt_RcxlPOdvvXY_1210_1242_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "4fb2c390c95e93fca3ab7831131951b0b81de72c785fc5f74ce0159a5e3e5ebc",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1210_1242_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1454,
+    1491
+   ],
+   "start": "24:14",
+   "end": "24:51",
+   "asset_id": "yt_RcxlPOdvvXY_1454_1491_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "42cb21e19ac571793c285f27dca6cddaac46bc55d46813c1879eae4d4c29d64e",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1454_1491_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1544,
+    1584
+   ],
+   "start": "25:44",
+   "end": "26:24",
+   "asset_id": "yt_RcxlPOdvvXY_1544_1584_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "1c778f987a50aa176765a8a014fc3dbb73a5066d93919f282e09a0cbb7a2f3fe",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1544_1584_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1607,
+    1625
+   ],
+   "start": "26:47",
+   "end": "27:05",
+   "asset_id": "yt_RcxlPOdvvXY_1607_1625_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "adb47d57efc0c7c00425b4cff61818e4ae1e6d5e296e34648cb455e6f41a2227",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1607_1625_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1753,
+    1792
+   ],
+   "start": "29:13",
+   "end": "29:52",
+   "asset_id": "yt_RcxlPOdvvXY_1753_1792_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "f6f9c9f5b887fb658eb2e8db6cebfce212f65e60c1c370286e458c7d57c4f3c5",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1753_1792_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1973,
+    2013
+   ],
+   "start": "32:53",
+   "end": "33:33",
+   "asset_id": "yt_RcxlPOdvvXY_1973_2013_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "7ef0082859b18110192e3ad8a47578223b40889a57baf08ac3d711163a8cfeaf",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1973_2013_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    2122,
+    2161
+   ],
+   "start": "35:22",
+   "end": "36:01",
+   "asset_id": "yt_RcxlPOdvvXY_2122_2161_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "79411662c557a1d0c6c7c623411de29c74dc6c85511609f16d7ee005b7b98134",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_2122_2161_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    2254,
+    2294
+   ],
+   "start": "37:34",
+   "end": "38:14",
+   "asset_id": "yt_RcxlPOdvvXY_2254_2294_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "4b82e7f462034403111c515bf90756bc83ad69ee86d6e9d1837f9139b007219a",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_2254_2294_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    2345,
+    2383
+   ],
+   "start": "39:05",
+   "end": "39:43",
+   "asset_id": "yt_RcxlPOdvvXY_2345_2383_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "4551d582650540dfc9725b1bb527665c5cd133f4236dbe2de5e5346452253db3",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_2345_2383_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    2408,
+    2424
+   ],
+   "start": "40:08",
+   "end": "40:24",
+   "asset_id": "yt_RcxlPOdvvXY_2408_2424_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "d43de2bc166dbcee6f3be3e7a2a6565fb0e5abf305ed1c6afa5c819b3747f0e8",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_2408_2424_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    2626,
+    2665
+   ],
+   "start": "43:46",
+   "end": "44:25",
+   "asset_id": "yt_RcxlPOdvvXY_2626_2665_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "f4fc1451bb40565e4e9464b7a9459dc10b4f6641d84b22dcbb7d89322ba7b37a",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_2626_2665_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    2728,
+    2768
+   ],
+   "start": "45:28",
+   "end": "46:08",
+   "asset_id": "yt_RcxlPOdvvXY_2728_2768_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "968f16cc44634ffc605ed5aed3f33c5b00a4fdcb1e77e4852c21ea94a979c9bd",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_2728_2768_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    2919,
+    2959
+   ],
+   "start": "48:39",
+   "end": "49:19",
+   "asset_id": "yt_RcxlPOdvvXY_2919_2959_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "2ddf036edefe5d249a6b3a6f027415404e60cca2b87b32b341e4afdb029d45d6",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_2919_2959_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    2961,
+    2976
+   ],
+   "start": "49:21",
+   "end": "49:36",
+   "asset_id": "yt_RcxlPOdvvXY_2961_2976_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "5f032b51a8eadf975b089fea11c21b071cd55873eb0615bad289b1187ef48111",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_2961_2976_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3131,
+    3171
+   ],
+   "start": "52:11",
+   "end": "52:51",
+   "asset_id": "yt_RcxlPOdvvXY_3131_3171_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "02ee51304741305d2fe61071cf2b3b277b1651a4169ae850e33877d5fc815276",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3131_3171_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3213,
+    3241
+   ],
+   "start": "53:33",
+   "end": "54:01",
+   "asset_id": "yt_RcxlPOdvvXY_3213_3241_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "4d9dbec304e62c8999a387e0f0a07e7d4bcea7b5cfdce4adb8960bf1191c56bc",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3213_3241_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3458,
+    3497
+   ],
+   "start": "57:38",
+   "end": "58:17",
+   "asset_id": "yt_RcxlPOdvvXY_3458_3497_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "67c794ddee67c82fce1986644daab6e2f8d994256d06fc19800492859f5a2a65",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3458_3497_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3528,
+    3567
+   ],
+   "start": "58:48",
+   "end": "59:27",
+   "asset_id": "yt_RcxlPOdvvXY_3528_3567_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "f6e5b608fd0ec61bb82af8761605db034ad176fdf5fc94f6e64a8c6193588cf0",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3528_3567_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3665,
+    3705
+   ],
+   "start": "61:05",
+   "end": "61:45",
+   "asset_id": "yt_RcxlPOdvvXY_3665_3705_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "e0d29e702e73f89f65c5f3112fa56a53fc8bffd9f1ce2ae62ea583a6acb82542",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3665_3705_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3818,
+    3857
+   ],
+   "start": "63:38",
+   "end": "64:17",
+   "asset_id": "yt_RcxlPOdvvXY_3818_3857_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "3c93bff4a658e24234dfdd79cff0dc99ec1e1622ba84c41fb119a926eb919d92",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3818_3857_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3882,
+    3896
+   ],
+   "start": "64:42",
+   "end": "64:56",
+   "asset_id": "yt_RcxlPOdvvXY_3882_3896_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "d45f66fbc2d85675527bba4e0ba6aec1d85d4c06ce35bdb01f4cfe2251474f69",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3882_3896_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1091,
+    1101
+   ],
+   "start": "18:11",
+   "end": "18:21",
+   "asset_id": "yt_RcxlPOdvvXY_1091_1101_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "012c538d783aab3b99a6de96e36a7b486c1974410d062ec8ba322b014d63d03c",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1091_1101_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1029,
+    1043
+   ],
+   "start": "17:09",
+   "end": "17:23",
+   "asset_id": "yt_RcxlPOdvvXY_1029_1043_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "ed887ced8256d314a86ce6c874df22317ed28b3913a2a8ce46019686b1e94430",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1029_1043_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3495,
+    3505
+   ],
+   "start": "58:15",
+   "end": "58:25",
+   "asset_id": "yt_RcxlPOdvvXY_3495_3505_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "9c9cfb5d5b0b7d3dd928876d09eac669f44e4368dd976f259f1eceed118fd582",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3495_3505_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3714,
+    3723
+   ],
+   "start": "61:54",
+   "end": "62:03",
+   "asset_id": "yt_RcxlPOdvvXY_3714_3723_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "5403790f643a5ace33a216fc0d581c8a18aef0db87f3e18ebae538d7a3d22d3b",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3714_3723_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1017,
+    1027
+   ],
+   "start": "16:57",
+   "end": "17:07",
+   "asset_id": "yt_RcxlPOdvvXY_1017_1027_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "8b2f5d9200f9c556946a15ad48c81d7b4002b833fd1c0a68991104d638a148d8",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1017_1027_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    309,
+    316
+   ],
+   "start": "05:09",
+   "end": "05:16",
+   "asset_id": "yt_RcxlPOdvvXY_309_316_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "a50fff267dbefa49f2c5a9dc73744ac6d48753f05b15fa754a4a945ae321124d",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_309_316_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    627,
+    635
+   ],
+   "start": "10:27",
+   "end": "10:35",
+   "asset_id": "yt_RcxlPOdvvXY_627_635_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "969b931dbb7f94fb91fad75278fb971e55189ada87a664a30f0f80f676107943",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_627_635_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    3660,
+    3667
+   ],
+   "start": "61:00",
+   "end": "61:07",
+   "asset_id": "yt_RcxlPOdvvXY_3660_3667_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "73210fb700409a5e4ea12d0bc9715b32c8bd24dfef08bdd9222cc7136b5fec6a",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_3660_3667_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    283,
+    289
+   ],
+   "start": "04:43",
+   "end": "04:49",
+   "asset_id": "yt_RcxlPOdvvXY_283_289_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "181105cf963716744b959dd63db07eabea59a532db57b132d563bbb3218ebb4c",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_283_289_v1"
+   }
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "video_id": "RcxlPOdvvXY",
+   "key": [
+    "RcxlPOdvvXY",
+    1041,
+    1047
+   ],
+   "start": "17:21",
+   "end": "17:27",
+   "asset_id": "yt_RcxlPOdvvXY_1041_1047_v1",
+   "outcome": "matched",
+   "cause": "processed",
+   "copyright": {
+    "outcome": "verified",
+    "cause": "",
+    "requested": {
+     "zoom_percent": 5.0,
+     "mirror": true,
+     "old_tv_audio": true
+    },
+    "receipt": {
+     "audio_filter_applied": true,
+     "audio_status": "applied",
+     "mirror": true,
+     "old_tv_audio": true,
+     "output_sha256": "f975a917cd2d29a014ed8866fa857d87dbc821e658d8c168dd3d7e1d15d96782",
+     "profile_revision": "copyright.v1",
+     "video_filter_applied": true,
+     "zoom_percent": 5
+    },
+    "asset_id": "yt_RcxlPOdvvXY_1041_1047_v1"
+   }
+  }
+ ],
+ "copyright": [
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_9_23_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    9,
+    23
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "90210a2781bc903521af12a8b9735d024ad6b731b4043eb4aaf3884ac31f3022",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_246_285_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    246,
+    285
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "30f7c553b0baed8f8353b4e7213be4719d43c0a485c3f10ce300a398eee94fe9",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_358_397_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    358,
+    397
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "84d1a24118a40ee397f65741a8f7d483ffd36cc8f7fd799a23ab9be196f32678",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_413_452_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    413,
+    452
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "87d989de507b704f51ae629be96b8f9de5cf0fbe3e32a8329938eb7396eb77aa",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_584_624_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    584,
+    624
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "2240a9523497644198eb0bcdcb7794c995a87fffbf0c626320c107d790f4cbcd",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_700_740_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    700,
+    740
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "887e0a5c8d399f78ac4a99bcee198416c7b9382643a7123763dcf41e1df5d49b",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_913_952_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    913,
+    952
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "224c7e49a0ec48b5bd7014e22e0e81f69ffde1c8b36753584dc1aaf5251842ef",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1050_1088_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1050,
+    1088
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "ede3cd6e680dadebc53dde0aecbb020ab02a9ed685b11c671fa03904026bec5f",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1168_1208_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1168,
+    1208
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "a389313d0f523e6c6c5530bf916c8f35802246f448f25f85dbbe24a07bf30be5",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1210_1242_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1210,
+    1242
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "4fb2c390c95e93fca3ab7831131951b0b81de72c785fc5f74ce0159a5e3e5ebc",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1454_1491_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1454,
+    1491
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "42cb21e19ac571793c285f27dca6cddaac46bc55d46813c1879eae4d4c29d64e",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1544_1584_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1544,
+    1584
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "1c778f987a50aa176765a8a014fc3dbb73a5066d93919f282e09a0cbb7a2f3fe",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1607_1625_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1607,
+    1625
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "adb47d57efc0c7c00425b4cff61818e4ae1e6d5e296e34648cb455e6f41a2227",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1753_1792_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1753,
+    1792
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "f6f9c9f5b887fb658eb2e8db6cebfce212f65e60c1c370286e458c7d57c4f3c5",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1973_2013_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1973,
+    2013
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "7ef0082859b18110192e3ad8a47578223b40889a57baf08ac3d711163a8cfeaf",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_2122_2161_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    2122,
+    2161
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "79411662c557a1d0c6c7c623411de29c74dc6c85511609f16d7ee005b7b98134",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_2254_2294_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    2254,
+    2294
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "4b82e7f462034403111c515bf90756bc83ad69ee86d6e9d1837f9139b007219a",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_2345_2383_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    2345,
+    2383
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "4551d582650540dfc9725b1bb527665c5cd133f4236dbe2de5e5346452253db3",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_2408_2424_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    2408,
+    2424
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "d43de2bc166dbcee6f3be3e7a2a6565fb0e5abf305ed1c6afa5c819b3747f0e8",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_2626_2665_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    2626,
+    2665
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "f4fc1451bb40565e4e9464b7a9459dc10b4f6641d84b22dcbb7d89322ba7b37a",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_2728_2768_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    2728,
+    2768
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "968f16cc44634ffc605ed5aed3f33c5b00a4fdcb1e77e4852c21ea94a979c9bd",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_2919_2959_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    2919,
+    2959
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "2ddf036edefe5d249a6b3a6f027415404e60cca2b87b32b341e4afdb029d45d6",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_2961_2976_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    2961,
+    2976
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "5f032b51a8eadf975b089fea11c21b071cd55873eb0615bad289b1187ef48111",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3131_3171_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3131,
+    3171
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "02ee51304741305d2fe61071cf2b3b277b1651a4169ae850e33877d5fc815276",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3213_3241_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3213,
+    3241
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "4d9dbec304e62c8999a387e0f0a07e7d4bcea7b5cfdce4adb8960bf1191c56bc",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3458_3497_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3458,
+    3497
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "67c794ddee67c82fce1986644daab6e2f8d994256d06fc19800492859f5a2a65",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3528_3567_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3528,
+    3567
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "f6e5b608fd0ec61bb82af8761605db034ad176fdf5fc94f6e64a8c6193588cf0",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3665_3705_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3665,
+    3705
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "e0d29e702e73f89f65c5f3112fa56a53fc8bffd9f1ce2ae62ea583a6acb82542",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3818_3857_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3818,
+    3857
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "3c93bff4a658e24234dfdd79cff0dc99ec1e1622ba84c41fb119a926eb919d92",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3882_3896_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3882,
+    3896
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "d45f66fbc2d85675527bba4e0ba6aec1d85d4c06ce35bdb01f4cfe2251474f69",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1091_1101_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1091,
+    1101
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "012c538d783aab3b99a6de96e36a7b486c1974410d062ec8ba322b014d63d03c",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1029_1043_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1029,
+    1043
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "ed887ced8256d314a86ce6c874df22317ed28b3913a2a8ce46019686b1e94430",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3495_3505_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3495,
+    3505
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "9c9cfb5d5b0b7d3dd928876d09eac669f44e4368dd976f259f1eceed118fd582",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3714_3723_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3714,
+    3723
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "5403790f643a5ace33a216fc0d581c8a18aef0db87f3e18ebae538d7a3d22d3b",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1017_1027_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1017,
+    1027
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "8b2f5d9200f9c556946a15ad48c81d7b4002b833fd1c0a68991104d638a148d8",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_309_316_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    309,
+    316
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "a50fff267dbefa49f2c5a9dc73744ac6d48753f05b15fa754a4a945ae321124d",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_627_635_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    627,
+    635
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "969b931dbb7f94fb91fad75278fb971e55189ada87a664a30f0f80f676107943",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_3660_3667_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    3660,
+    3667
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "73210fb700409a5e4ea12d0bc9715b32c8bd24dfef08bdd9222cc7136b5fec6a",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_283_289_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    283,
+    289
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "181105cf963716744b959dd63db07eabea59a532db57b132d563bbb3218ebb4c",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  },
+  {
+   "job": "bugalalla-RcxlPOdvvXY",
+   "asset_id": "yt_RcxlPOdvvXY_1041_1047_v1",
+   "key": [
+    "RcxlPOdvvXY",
+    1041,
+    1047
+   ],
+   "requested": {
+    "zoom_percent": 5.0,
+    "mirror": true,
+    "old_tv_audio": true
+   },
+   "receipt": {
+    "audio_filter_applied": true,
+    "audio_status": "applied",
+    "mirror": true,
+    "old_tv_audio": true,
+    "output_sha256": "f975a917cd2d29a014ed8866fa857d87dbc821e658d8c168dd3d7e1d15d96782",
+    "profile_revision": "copyright.v1",
+    "video_filter_applied": true,
+    "zoom_percent": 5
+   },
+   "outcome": "verified",
+   "cause": ""
+  }
+ ],
+ "copyright_indeterminate": [],
+ "inventory_scope": "batch_subset",
+ "suppressed_unexpected_issues": 0,
+ "inventory_state": {
+  "path": "/home/pierone/src/go-master/projects/Pyt/VeloxEditing/ops/drive_inventory/latest/state.json",
+  "available": true,
+  "fresh": true,
+  "reason": "ok",
+  "generated_at": "2026-12-22T11:21:59.223591+00:00",
+  "asset_count": 4259,
+  "scope": "batch_subset",
+  "unexpected_issues_suppressed": 0
+ }
+}

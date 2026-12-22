@@ -84,3 +84,15 @@ func TestDeriveErrorCode_WaveStableCodes(t *testing.T) {
 		})
 	}
 }
+
+func TestDeriveErrorCode_VSPreflightCodes(t *testing.T) {
+	for _, code := range []string{
+		"SUBTITLE_TRANSLATOR_UNAVAILABLE", "WINDOW_BUDGET_SHORTFALL",
+		"ASSET_NOT_REGISTERED", "FONT_UNAVAILABLE", "BACKEND_UNAVAILABLE",
+	} {
+		err := fmt.Errorf("preflight: [%s] clip-intro: capability missing", code)
+		if got := deriveErrorCode(err, "GENERATING_VOICEOVERS"); got != code {
+			t.Errorf("deriveErrorCode(%s) = %q, want the typed code", code, got)
+		}
+	}
+}

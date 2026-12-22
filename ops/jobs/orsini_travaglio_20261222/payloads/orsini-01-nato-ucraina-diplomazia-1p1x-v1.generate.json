@@ -1,0 +1,1271 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "orsini-01-nato-ucraina-diplomazia-1p1x-v1-20261222",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "orsini-01-nato-ucraina-diplomazia-1p1x-v1",
+      "project": "orsini_01_nato_ucraina_diplomazia_20261222",
+      "title": "Alessandro Orsini: NATO, Ucraina e la Guerra che Nessuno Vuole Fermare",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Vivace, diretto, polemico e analitico, zero filler.",
+      "style": "Longform italiano tagliente e analitico su Alessandro Orsini: NATO, guerra in Ucraina, diplomazia, energia e ruolo dell'Italia.",
+      "source": {
+        "type": "clips",
+        "topic": "Alessandro Orsini: NATO, Ucraina e la Guerra che Nessuno Vuole Fermare",
+        "source_text": "",
+        "clip_ids": [
+          "yt_9FHlllwVmaE_1575_1587_v1"
+        ],
+        "num_clips": 165,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 1999,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1749,
+        "max_total_words": 2299,
+        "min_words": 1699,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 2700000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "cap-01-apertura-realismo",
+            "kind": "narration",
+            "topic": "L'apertura che spiazza i salotti televisivi",
+            "source_text": "Fermatevi un secondo e ascoltate la differenza tra fare tifo e fare analisi geopolitica. Quando Alessandro Orsini si siede davanti al microfono non cerca l'applauso dello studio e non recita il comunicato stampa di turno. Prende la carta geografica, guarda i rapporti di forza reali sul terreno, conta i missili, le munizioni, gli uomini e la capacità industriale — e mette sul tavolo una domanda brutalmente semplice: cosa succede davvero se si rifiuta la diplomazia a oltranza? In questa puntata ricostruiamo dall'inizio i passaggi più tesi delle sue dirette, da come la guerra in Ucraina si è trasformata in una logorante prova di forza fino al nodo più scomodo di tutti: chi ha davvero la convenienza, e la forza politica, per fermarla.",
+            "target_words": 122,
+            "clip_ids": [
+              "yt_9FHlllwVmaE_774_811_v1",
+              "yt_s9lb7aeJyK8_1251_1265_v1",
+              "yt_giRXh0DuaGs_1500_1535_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02-allargamento-nato",
+            "kind": "narration",
+            "topic": "Come la NATO e la Russia sono arrivate al punto di rottura",
+            "source_text": "La versione comoda racconta una storia iniziata dal nulla in una mattina di febbraio. Ma ogni studioso serio di relazioni internazionali sa che le grandi crisi non esplodono mai nel vuoto. Orsini torna sistematicamente alla stagione della fine della Guerra Fredda, quando Washington e gli alleati dovettero decidere come ridisegnare la sicurezza europea dopo il crollo sovietico. Spostare i confini militari sempre più a est non è un gesto neutro: in geopolitica ogni azione produce una reazione, esattamente come avviene in fisica. Capire perché un avversario si sente accerchiato non significa giustificare una guerra o assolvere un invasore; significa semplicemente smettere di essere ingenui e prevedere le mosse del nemico prima che sia troppo tardi.",
+            "target_words": 115,
+            "clip_ids": [
+              "yt_GkzHwd_AX8Y_767_801_v1",
+              "yt_lwKhJ7gxR-Q_717_751_v1",
+              "yt_SgxsnV4VVX0_635_649_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03-munizioni-e-realtà",
+            "kind": "narration",
+            "topic": "Il conto freddo delle munizioni e dell'industria bellica",
+            "source_text": "Poi arrivano i numeri, quelli che nessuna diretta emotiva riesce a cancellare. Le guerre di attrito non si vincono con gli slogan nei talk show, né con gli hashtag solidali la sera prima del telegiornale. Si vincono con l'acciaio, con i proiettili da centocinquantacinque millimetri, con le batterie antimissile e con le fabbriche che girano ventiquattro ore su ventiquattro. Quando Orsini sottolinea la crisi delle forniture di Patriot e la fatica dell'Occidente nel reggere il ritmo di produzione russo, non sta tifando per Mosca: sta fotografando una sproporzione che molti analisti militari ripetono a porte chiuse già da mesi, ma che in pubblico resta quasi sempre un tabù.",
+            "target_words": 108,
+            "clip_ids": [
+              "yt_QxrvWK5YIk8_801_837_v1",
+              "yt_HMv2sddRTfE_374_388_v1",
+              "yt_FipPwMFHJzo_74_111_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04-zelensky-inverno",
+            "kind": "narration",
+            "topic": "L'inverno di Zelensky e il peso delle città sotto attacco",
+            "source_text": "Sul terreno, intanto, il prezzo più alto non lo pagano mai i commentatori seduti nei salotti climatizzati di Roma, Bruxelles o Washington. Lo paga una popolazione civile sfinita dai bombardamenti sulle infrastrutture energetiche, dal freddo invernale, dai blackout e da un fronte che continua a inghiottire giovani di entrambe le parti. Orsini insiste su questo punto con una durezza che fa infuriare i suoi critici: la retorica della vittoria totale suona eroica quando la pronuncia chi è al sicuro a duemila chilometri di distanza, ma diventa tragicamente irresponsabile se non esiste un piano credibile per raggiungerla senza devastare un intero Paese.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_hhb8ZPIYHG4_1349_1363_v1",
+              "yt_ssBagcRPMOU_1585_1618_v1",
+              "yt_xZT-syn17Og_1446_1482_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05-ombre-nucleari",
+            "kind": "narration",
+            "topic": "La soglia nucleare: perché l'escalation non è un gioco",
+            "source_text": "C'è una parola che negli anni Ottanta toglieva il sonno a un'intera generazione e che oggi, invece, viene trattata con una leggerezza inquietante: nucleare. Quando un conflitto convenzionale coinvolge direttamente o indirettamente una potenza atomica, la scala dell'escalation non ha mai un interruttore di sicurezza garantito. Ogni volta che si attraversa una linea rossa senza conseguenze immediate, qualcuno si convince che la linea successiva non esista nemmeno. È il meccanismo più pericoloso della storia moderna, ed è esattamente la ragione per cui i realisti continuano a ripetere che i negoziati vanno aperti quando si è ancora in tempo, non dopo l'irreparabile.",
+            "target_words": 101,
+            "clip_ids": [
+              "yt_9anmRk2bPms_1150_1184_v1",
+              "yt_c2xW46HteIs_1084_1117_v1",
+              "yt_ssBagcRPMOU_1147_1181_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06-trump-reset",
+            "kind": "narration",
+            "topic": "Il fattore Trump e il terremoto nelle capitali europee",
+            "source_text": "E poi entra in scena la variabile che scombina ogni copione preparato a Bruxelles: il ritorno di Donald Trump alla Casa Bianca. Improvvisamente, tutto quello che fino al giorno prima veniva bollato come eresia — parlare direttamente con Mosca, mettere in discussione gli aiuti illimitati, guardare prima agli interessi economici e energetici americani — diventa linea ufficiale della prima potenza mondiale. Chi aveva giurato fedeltà assoluta alla strategia precedente si ritrova scoperto da una settimana all'altra. In politica estera, ricorda Orsini, le grandi potenze non hanno amici eterni: hanno soltanto interessi permanenti, e chi lo dimentica finisce sempre per restare col cerino in mano.",
+            "target_words": 104,
+            "clip_ids": [
+              "yt_b-Y54OWpqbY_502_516_v1",
+              "yt_lwKhJ7gxR-Q_1200_1235_v1",
+              "yt_QxrvWK5YIk8_1000_1012_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07-diesel-energia",
+            "kind": "narration",
+            "topic": "Il paradosso energetico: sanzioni di facciata e affari reali",
+            "source_text": "Se volete misurare la distanza tra le dichiarazioni pubbliche e la realtà materiale, guardate i flussi dell'energia. Da una parte si annunciano pacchetti di sanzioni sempre più solenni; dall'altra il carburante, il gas liquefatto e le materie prime continuano a viaggiare lungo triangolazioni commerciali perfettamente note a chi governa. È la classica ipocrisia geopolitica che colpisce soprattutto l'industria europea e le bollette delle famiglie italiane, mentre altri attori globali comprano a sconto e rivendono con margine. Raccontare questa contraddizione non piace a nessuno, ma è la fotografia più nitida di come funzionano davvero gli equilibri mondiali.",
+            "target_words": 96,
+            "clip_ids": [
+              "yt_b-Y54OWpqbY_1025_1037_v1",
+              "yt_eR-MV115mTo_1184_1217_v1",
+              "yt_LetO-hHwkZI_1114_1126_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08-italia-sovranita",
+            "kind": "narration",
+            "topic": "Il ruolo dell'Italia: potenza media o gregario automatico?",
+            "source_text": "E arriviamo finalmente a casa nostra, perché la politica estera non è un documentario lontano: decide quanto paghi l'energia, dove finiscono le tasse e a quali rischi militari esponi il tuo Paese. La domanda che Orsini martella puntata dopo puntata è semplice e tagliata con l'accetta: l'Italia sta difendendo il proprio interesse nazionale oppure esegue in automatico decisioni prese altrove? Storicamente, quando Roma ha saputo mantenere un profilo diplomatico autonomo nel Mediterraneo e verso Est, ha pesato molto di più. Quando si limita a firmare senza negoziare, diventa spettatrice dei costi e invisibile nei benefici.",
+            "target_words": 95,
+            "clip_ids": [
+              "yt_LetO-hHwkZI_1564_1596_v1",
+              "yt_xZT-syn17Og_1446_1482_v1",
+              "yt_t8CgW4fnDLE_1924_1937_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09-etichetta-putinista",
+            "kind": "narration",
+            "topic": "Come si uccide un dibattito: l'etichetta automatica del dissidente",
+            "source_text": "A un certo punto della crisi, chiunque provasse a dire 'forse questa strategia non sta funzionando' si è ritrovato incollato addosso un marchio infamante. È una tecnica vecchia quanto la politica: invece di rispondere agli argomenti con altri argomenti, si delegittima chi parla. Così il confronto sulle opzioni diplomatiche viene sostituito da un processo alle intenzioni. Ma la verità, soprattutto in guerra, è testarda: se censuri le voci critiche, non elimini i problemi sul campo di battaglia; ti togli soltanto gli occhi per vederli arrivare.",
+            "target_words": 85,
+            "clip_ids": [
+              "yt_HMv2sddRTfE_374_388_v1",
+              "yt_oq_etVGj0tw_1025_1037_v1",
+              "yt_9FHlllwVmaE_1575_1587_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10-bivi-mancati",
+            "kind": "narration",
+            "topic": "I negoziati sfumati e le occasioni perse sul tavolo diplomatico",
+            "source_text": "Ogni conflitto prolungato lascia dietro di sé una scia di occasioni mancate che nessuno ama ricordare quando il conto delle vittime continua a salire. Dai primi tentativi negoziali fino agli scambi di bozze sulla neutralità, la grande spaccatura resta sempre la stessa: negoziare prima significa accettare un compromesso doloroso; rifiutare il compromesso significa rischiare, mesi o anni dopo, di dover negoziare comunque da una posizione militare e politica molto peggiore. Questa non è una tesi ideologica, è una legge storica ripetuta decine di volte.",
+            "target_words": 84,
+            "clip_ids": [
+              "yt_FipPwMFHJzo_74_111_v1",
+              "yt_s9lb7aeJyK8_1251_1265_v1",
+              "yt_9FHlllwVmaE_1575_1587_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11-crosetto-difesa",
+            "kind": "narration",
+            "topic": "Difesa europea, riarmo e il conto che arriverà ai cittadini",
+            "source_text": "Mentre i vertici internazionali alzano l'asticella delle spese militari, in Italia si apre un conto che riguarda ogni ospedale, ogni scuola e ogni infrastruttura pubblica. I bilanci statali non sono infiniti: ogni miliardo spostato su nuove commesse belliche è un miliardo che non va altrove. Prima di impegnare il Paese in una corsa agli armamenti decennale, i cittadini avrebbero diritto a un dibattito trasparente, con numeri veri e obiettivi chiari — non a decisioni calate dall'alto dietro lo spauracchio permanente dell'emergenza.",
+            "target_words": 81,
+            "clip_ids": [
+              "yt_LetO-hHwkZI_1564_1596_v1",
+              "yt_eR-MV115mTo_458_473_v1",
+              "yt_xZT-syn17Og_1446_1482_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12-fronte-donbas",
+            "kind": "narration",
+            "topic": "Il Donbas, la stanchezza del fronte e la matematica del territorio",
+            "source_text": "Guardando la mappa giorno dopo giorno, l'entusiasmo delle controffensive lampo lascia spazio a una realtà durissima fatta di trincee, droni, artiglieria e avanzamenti lenti ma costanti. I media spesso alternano euforia improvvisa e silenzio imbarazzato, ma i soldati al fronte conoscono benissimo il peso di ogni chilometro quadrato. Ecco perché il realismo geopolitico serve proprio nei momenti più accesi: costringe tutti a distinguere tra ciò che si desidera e ciò che è materialmente possibile.",
+            "target_words": 74,
+            "clip_ids": [
+              "yt_ssBagcRPMOU_1147_1181_v1",
+              "yt_giRXh0DuaGs_1500_1535_v1",
+              "yt_9FHlllwVmaE_774_811_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13-bivio-europa",
+            "kind": "narration",
+            "topic": "L'Europa senza bussole strategiche tra Washington e il resto del mondo",
+            "source_text": "Forse il dato più impressionante di questi anni è l'assenza politica dell'Unione Europea come vero attore autonomo. Economicamente enorme, diplomaticamente fragile, militarmente dipendente: l'Europa si è ritrovata a subire l'onda d'urto energetica, l'inflazione e la perdita di competitività senza riuscire a costruire una sola iniziativa di pace credibile. Un continente con secoli di storia diplomatica ridotto a ripetere formule scritte in altri continenti è il vero paradosso strategico di questo decennio.",
+            "target_words": 71,
+            "clip_ids": [
+              "yt_yzZ2NLBRdPY_417_431_v1",
+              "yt_SgxsnV4VVX0_635_649_v1",
+              "yt_oq_etVGj0tw_1501_1534_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14-cognitiva",
+            "kind": "narration",
+            "topic": "La guerra cognitiva: come si modella il consenso in tempo reale",
+            "source_text": "Non si combatte mai soltanto con i carri armati: si combatte prima di tutto nella testa delle persone. La guerra cognitiva lavora sulla paura, sulla semplificazione estrema, sul bisogno umano di dividere il mondo in buoni assoluti e mostri assoluti. Quando un'opinione pubblica è spaventata, accetta molto più facilmente di rinunciare a domande scomode e di fidarsi a occhi chiusi delle scelte dei governi. Riconoscere questo meccanismo è l'unico vero antidoto democratico che ci resta.",
+            "target_words": 75,
+            "clip_ids": [
+              "yt_9FHlllwVmaE_1575_1587_v1",
+              "yt_oq_etVGj0tw_1501_1534_v1",
+              "yt_HMv2sddRTfE_1275_1311_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15-testate-nucleari",
+            "kind": "narration",
+            "topic": "Il rischio delle dichiarazioni spericolate e della memoria corta",
+            "source_text": "Quando si parla pubblicamente di spostare testate o inviare istruttori sempre più vicino alla linea di contatto, ogni parola ha un peso diplomatico enorme. La diplomazia seria vive di cautela, di ambiguità misurata e di canali aperti anche nei momenti peggiori. La politica spettacolo, invece, premia la frase ad effetto che fa il giro dei social in dieci minuti. Mettere la logica dei social network al comando della sicurezza nucleare è un rischio che nessuna democrazia dovrebbe mai correre.",
+            "target_words": 79,
+            "clip_ids": [
+              "yt_yzZ2NLBRdPY_417_431_v1",
+              "yt_9anmRk2bPms_755_768_v1",
+              "yt_c2xW46HteIs_1084_1117_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16-lezioni-storia",
+            "kind": "narration",
+            "topic": "Cosa ci insegna la storia delle grandi potenze in crisi",
+            "source_text": "Le guerre lunghe finiscono quasi sempre in uno di due modi: con una tregua negoziata quando entrambi capiscono che il costo supera qualsiasi possibile guadagno, oppure con un crollo catastrofico. Nella storia moderna i trionfi totali sono l'eccezione rarissima, mentre i compromessi imperfetti sono la regola. Chi rifiuta di studiare i precedenti finisce inevitabilmente per ripetere gli stessi errori, convincendosi ogni volta che stavolta sarà diverso.",
+            "target_words": 66,
+            "clip_ids": [
+              "yt_GkzHwd_AX8Y_767_801_v1",
+              "yt_lwKhJ7gxR-Q_717_751_v1",
+              "yt_giRXh0DuaGs_1126_1141_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo: l'analisi completa di Alessandro Orsini su guerra, NATO e futuro dell'Europa",
+            "source_text": "Arriviamo adesso alla parte conclusiva, dove lasciamo scorrere interamente le clip e il ragionamento di Alessandro Orsini senza interruzioni superflue, per tirare le somme con la testa fredda. Se mettiamo insieme tutti i tasselli visti fino ad ora, emerge un quadro estremamente coerente che vale la pena rivedere senza filtri ideologici. Primo punto: la geopolitica non premia le buone intenzioni ma la lucidità. Puoi avere tutta la simpatia morale del mondo per chi soffre, e devi averla, ma questo non ti dispensa mai dal dovere di misurare i rapporti di forza reali sul terreno. Secondo punto: il tabù della diplomazia è stato il più grande autogol dell'Occidente negli ultimi anni. In una crisi così pericolosa, parlare con l'avversario non è un segno di debolezza o di resa: è esattamente ciò che fecero Kennedy e Kruscev sull'orlo dell'abisso nucleare per salvare il pianeta. Terzo punto: l'Europa e l'Italia non possono permettersi di continuare a navigare a vista. Finché il dibattito pubblico resterà prigioniero delle etichette e della polarizzazione emotiva, saranno sempre i cittadini a pagare il conto economico, sociale e strategico di scelte mai davvero discusse in Parlamento e nelle piazze. Quarto punto: l'informazione libera non serve a confermare quello che il potere vuole sentirsi dire; serve a porre le domande scomode prima che sia troppo tardi. Quando qualcuno vi ripete che non c'è alternativa alla guerra prolungata, chiedetegli sempre quale sia il piano realistico di uscita, quanto costerà in vite umane e chi risponderà degli errori se quella strategia dovesse fallire. Quinto punto: la storia delle grandi crisi insegna che la distanza tra una dichiarazione irresponsabile e una reazione a catena incontrollabile è spesso sottilissima. Chi governa dovrebbe ricordare ogni giorno che le decisioni prese oggi sulle armi, sulle sanzioni e sulle alleanze peseranno per decenni sulle tasche, sulla sicurezza e sulla stabilità delle famiglie italiane. Sesto punto: il conformismo editoriale è il miglior alleato dell'errore politico. Quando ogni voce dissenziente viene spenta in partenza con un insulto o con un marchio automatico, la democrazia perde il suo unico vero sistema di allarme. Se non accettiamo di ascoltare anche chi la pensa in modo radicalmente diverso dal coro ufficiale, diventiamo ciechi proprio nel momento in cui avremmo più bisogno di vederci chiaro. Non importa da che parte politica ciascuno osservi il mondo: i fatti restano fatti, i bilanci pubblici restano bilanci pubblici, il prezzo dell'energia e il costo della vita colpiscono tutti allo stesso modo e il pericolo nucleare non guarda in faccia nessuno. E ancora: quando la potenza guida cambia linea dall'oggi al domani, chi non ha mai coltivato una propria autonomia diplomatica si ritrova improvvisamente scoperto, senza piano B e con i costi industriali già scaricati sui propri cittadini. Riconoscere questo limite oggi non è disfattismo ma puro realismo strategico. Per questo l'epilogo finale torna interamente alle immagini originali e alle parole dirette di Alessandro Orsini: valutate voi i fatti, confrontate le previsioni passate con ciò che sta accadendo oggi, misurate la coerenza tra ciò che veniva promesso nei salotti televisivi e quello che è successo realmente sul campo di battaglia e costruitevi un'opinione indipendente, lontana dal rumore di fondo e dalla propaganda di qualsiasi segno. Ogni cittadino informato vale più di cento slogan ripetuti a memoria in prima serata.",
+            "target_words": 542,
+            "clip_ids": [
+              "yt_9FHlllwVmaE_501_534_v1",
+              "yt_9FHlllwVmaE_750_765_v1",
+              "yt_9FHlllwVmaE_750_786_v1",
+              "yt_9FHlllwVmaE_774_811_v1",
+              "yt_9anmRk2bPms_1150_1184_v1",
+              "yt_9anmRk2bPms_1275_1287_v1",
+              "yt_9anmRk2bPms_1391_1424_v1",
+              "yt_9anmRk2bPms_1545_1558_v1",
+              "yt_9anmRk2bPms_314_344_v1",
+              "yt_9anmRk2bPms_679_718_v1",
+              "yt_9anmRk2bPms_6_18_v1",
+              "yt_9anmRk2bPms_755_768_v1",
+              "yt_FipPwMFHJzo_174_210_v1",
+              "yt_FipPwMFHJzo_1925_1936_v1",
+              "yt_FipPwMFHJzo_225_239_v1",
+              "yt_FipPwMFHJzo_225_261_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "Orsini 01 - NATO Ucraina e Diplomazia 1.1x v1 - 2026-12-22",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "bloom",
+              "radius": 14,
+              "intensity": 0.38,
+              "threshold": 0.72
+            },
+            {
+              "type": "scanlines",
+              "preset": "crt_subtle"
+            },
+            {
+              "type": "glitch",
+              "amount": 0.35,
+              "seed": 11
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm6",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 45000,
+          "clips": [
+            {
+              "asset_id": "yt_9FHlllwVmaE_1575_1587_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_FipPwMFHJzo_1925_1936_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_HMv2sddRTfE_1451_1485_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_QxrvWK5YIk8_1875_1911_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_b-Y54OWpqbY_502_534_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "cap-01-apertura-realismo",
+            "mode": "manual",
+            "target_duration_ms": 86000,
+            "clips": [
+              {
+                "asset_id": "yt_9FHlllwVmaE_774_811_v1",
+                "start_ms": 0,
+                "duration_ms": 37000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_s9lb7aeJyK8_1251_1265_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_giRXh0DuaGs_1500_1535_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-02-allargamento-nato",
+            "mode": "manual",
+            "target_duration_ms": 82000,
+            "clips": [
+              {
+                "asset_id": "yt_GkzHwd_AX8Y_767_801_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_lwKhJ7gxR-Q_717_751_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_SgxsnV4VVX0_635_649_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-03-munizioni-e-realtà",
+            "mode": "manual",
+            "target_duration_ms": 87000,
+            "clips": [
+              {
+                "asset_id": "yt_QxrvWK5YIk8_801_837_v1",
+                "start_ms": 0,
+                "duration_ms": 36000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_HMv2sddRTfE_374_388_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_FipPwMFHJzo_74_111_v1",
+                "start_ms": 0,
+                "duration_ms": 37000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-04-zelensky-inverno",
+            "mode": "manual",
+            "target_duration_ms": 83000,
+            "clips": [
+              {
+                "asset_id": "yt_hhb8ZPIYHG4_1349_1363_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_ssBagcRPMOU_1585_1618_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_xZT-syn17Og_1446_1482_v1",
+                "start_ms": 0,
+                "duration_ms": 36000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-05-ombre-nucleari",
+            "mode": "manual",
+            "target_duration_ms": 101000,
+            "clips": [
+              {
+                "asset_id": "yt_9anmRk2bPms_1150_1184_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_c2xW46HteIs_1084_1117_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_ssBagcRPMOU_1147_1181_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-06-trump-reset",
+            "mode": "manual",
+            "target_duration_ms": 61000,
+            "clips": [
+              {
+                "asset_id": "yt_b-Y54OWpqbY_502_516_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_lwKhJ7gxR-Q_1200_1235_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_QxrvWK5YIk8_1000_1012_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-07-diesel-energia",
+            "mode": "manual",
+            "target_duration_ms": 57000,
+            "clips": [
+              {
+                "asset_id": "yt_b-Y54OWpqbY_1025_1037_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_eR-MV115mTo_1184_1217_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_LetO-hHwkZI_1114_1126_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-08-italia-sovranita",
+            "mode": "manual",
+            "target_duration_ms": 81000,
+            "clips": [
+              {
+                "asset_id": "yt_LetO-hHwkZI_1564_1596_v1",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_xZT-syn17Og_1446_1482_v1",
+                "start_ms": 0,
+                "duration_ms": 36000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_t8CgW4fnDLE_1924_1937_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-09-etichetta-putinista",
+            "mode": "manual",
+            "target_duration_ms": 38000,
+            "clips": [
+              {
+                "asset_id": "yt_HMv2sddRTfE_374_388_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_oq_etVGj0tw_1025_1037_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_9FHlllwVmaE_1575_1587_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-10-bivi-mancati",
+            "mode": "manual",
+            "target_duration_ms": 63000,
+            "clips": [
+              {
+                "asset_id": "yt_FipPwMFHJzo_74_111_v1",
+                "start_ms": 0,
+                "duration_ms": 37000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_s9lb7aeJyK8_1251_1265_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_9FHlllwVmaE_1575_1587_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-11-crosetto-difesa",
+            "mode": "manual",
+            "target_duration_ms": 83000,
+            "clips": [
+              {
+                "asset_id": "yt_LetO-hHwkZI_1564_1596_v1",
+                "start_ms": 0,
+                "duration_ms": 32000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_eR-MV115mTo_458_473_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_xZT-syn17Og_1446_1482_v1",
+                "start_ms": 0,
+                "duration_ms": 36000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-12-fronte-donbas",
+            "mode": "manual",
+            "target_duration_ms": 106000,
+            "clips": [
+              {
+                "asset_id": "yt_ssBagcRPMOU_1147_1181_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_giRXh0DuaGs_1500_1535_v1",
+                "start_ms": 0,
+                "duration_ms": 35000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_9FHlllwVmaE_774_811_v1",
+                "start_ms": 0,
+                "duration_ms": 37000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-13-bivio-europa",
+            "mode": "manual",
+            "target_duration_ms": 61000,
+            "clips": [
+              {
+                "asset_id": "yt_yzZ2NLBRdPY_417_431_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_SgxsnV4VVX0_635_649_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_oq_etVGj0tw_1501_1534_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-14-cognitiva",
+            "mode": "manual",
+            "target_duration_ms": 81000,
+            "clips": [
+              {
+                "asset_id": "yt_9FHlllwVmaE_1575_1587_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_oq_etVGj0tw_1501_1534_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_HMv2sddRTfE_1275_1311_v1",
+                "start_ms": 0,
+                "duration_ms": 36000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-15-testate-nucleari",
+            "mode": "manual",
+            "target_duration_ms": 60000,
+            "clips": [
+              {
+                "asset_id": "yt_yzZ2NLBRdPY_417_431_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_755_768_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_c2xW46HteIs_1084_1117_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-16-lezioni-storia",
+            "mode": "manual",
+            "target_duration_ms": 83000,
+            "clips": [
+              {
+                "asset_id": "yt_GkzHwd_AX8Y_767_801_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_lwKhJ7gxR-Q_717_751_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_giRXh0DuaGs_1126_1141_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "epilogo-finale",
+            "mode": "manual",
+            "target_duration_ms": 404000,
+            "clips": [
+              {
+                "asset_id": "yt_9FHlllwVmaE_501_534_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_9FHlllwVmaE_750_765_v1",
+                "start_ms": 0,
+                "duration_ms": 15000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_9FHlllwVmaE_750_786_v1",
+                "start_ms": 0,
+                "duration_ms": 36000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_9FHlllwVmaE_774_811_v1",
+                "start_ms": 0,
+                "duration_ms": 37000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_1150_1184_v1",
+                "start_ms": 0,
+                "duration_ms": 34000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_1275_1287_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_1391_1424_v1",
+                "start_ms": 0,
+                "duration_ms": 33000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_1545_1558_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_314_344_v1",
+                "start_ms": 0,
+                "duration_ms": 30000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_679_718_v1",
+                "start_ms": 0,
+                "duration_ms": 39000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_6_18_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 10
+              },
+              {
+                "asset_id": "yt_9anmRk2bPms_755_768_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 11
+              },
+              {
+                "asset_id": "yt_FipPwMFHJzo_174_210_v1",
+                "start_ms": 0,
+                "duration_ms": 36000,
+                "locked": true,
+                "position": 12
+              },
+              {
+                "asset_id": "yt_FipPwMFHJzo_1925_1936_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 13
+              },
+              {
+                "asset_id": "yt_FipPwMFHJzo_225_239_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 14
+              },
+              {
+                "asset_id": "yt_FipPwMFHJzo_225_261_v1",
+                "start_ms": 0,
+                "duration_ms": 36000,
+                "locked": true,
+                "position": 15
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-request-2026-12-22-argint-02-v2",
+    "reason": "Rebuilt Argint longform episode (~35-38 min, 1.1x TTS, lively clip-specific commentary, zero boilerplate)"
+  }
+}

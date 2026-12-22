@@ -401,3 +401,15 @@ func TestClassifyRunFailure_EmptyInputsDoNotPanic(t *testing.T) {
 		t.Fatalf("nil run must be a plain terminal error, got %v", err)
 	}
 }
+
+func TestClassifyRunFailure_VSPreflightCodesAreDeterministic(t *testing.T) {
+	for _, code := range []string{
+		"SUBTITLE_TRANSLATOR_UNAVAILABLE", "WINDOW_BUDGET_SHORTFALL",
+		"ASSET_NOT_REGISTERED", "FONT_UNAVAILABLE", "BACKEND_UNAVAILABLE",
+	} {
+		got := classifyRunFailure("GENERATING_VOICEOVERS", code, "preflight rejected the plan")
+		if got != job.FailureDeterministic {
+			t.Errorf("%s classified as %s, want deterministic", code, got)
+		}
+	}
+}

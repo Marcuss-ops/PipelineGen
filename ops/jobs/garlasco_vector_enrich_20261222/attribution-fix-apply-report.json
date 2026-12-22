@@ -1,0 +1,126 @@
+{
+ "schema_version": 1,
+ "applied": true,
+ "rows": [
+  {
+   "asset_id": "yt_vR20fwDsaQc_0_14_v1",
+   "status": "applied",
+   "old_index_revision": "f41a9043201768d2bfe412f2e3f00f052049eb4f4877878d1fabe231ef1f5af1",
+   "new_index_revision": "cabfd8879bfede1461d158d5f9aa1b7f8ecb476b548b85185a852e3d3e54f4bd",
+   "old_semantic_hash": "097ea2d81eb1a71d9295ac18ef4a826f50ffd696846563735a874661d83ebc89",
+   "new_semantic_hash": "d990b9a847d331f44d645ead8fa90fb5ea9dbeb59734bbf160f1c6cd0c772b98",
+   "old_search_text_hash": "238259430cce45e7ca80f58eb8ce01159a67414a2945f26f95cc892c029bdaef",
+   "new_search_text_hash": "760a2f29169fa55ff1a02cb75e0eb5f611320af36328d46dd690ae453f92907e",
+   "content_hash": "08435c5930968f89d3634e60bea895dd84eebdcddb2d5d739a8a03213c90dbb0",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_0_14_v1:cabfd8879bfede1461d158d5f9aa1b7f8ecb476b548b85185a852e3d3e54f4bd",
+   "index_state": "PENDING"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_102_139_v1",
+   "status": "applied",
+   "old_index_revision": "7cb8089df0f321bf6833591fd46da1821312f4729eddb453d59039518860c093",
+   "new_index_revision": "c23bddab9c305d8129cf6b420540e05d767b5412307f6b8e73fda7c6fac96560",
+   "old_semantic_hash": "014b0daabf07b061b32ceeb312532a8a7abfa730c461b945c41942390d070e45",
+   "new_semantic_hash": "20ce0868f82a57c48a546d65f2836b527c4449cb24e24fdb364be1fa4521cfdc",
+   "old_search_text_hash": "f2eedd82451e275216e1d0ba120f921a603c4f6826a20650f101472c0836fb93",
+   "new_search_text_hash": "d42932df18ef5d1737139ea9ecf8abb4ac70d3296a65ab03b4d5fd76e0be2336",
+   "content_hash": "977dde2802528e711ad9611a39e6b51d804a27f11077e0b2e8277641f854abef",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_102_139_v1:c23bddab9c305d8129cf6b420540e05d767b5412307f6b8e73fda7c6fac96560",
+   "index_state": "PENDING"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_14_53_v1",
+   "status": "applied",
+   "old_index_revision": "4c1d29e9a0bb662f35e1bed6540db133f2c932aae32cef46fce49fb2c9055e34",
+   "new_index_revision": "f911ee1927656ab84f3418f6b436d4bbe153c69c76b5edcd95b503335b1448fc",
+   "old_semantic_hash": "3d4d1c8acd4eedee902e1b8cea600de04cfe87e6182a414d39a052bfee841799",
+   "new_semantic_hash": "9dd8a15b6eb21806f4a94d7a5ab1e57e55fed3d7a45d4b34158552b6d8663187",
+   "old_search_text_hash": "adf84b8f4aec252b104f8119ab3473037e15b50f0e94c29230c22044b2348e2f",
+   "new_search_text_hash": "beb50ab2ce5dc0709b61ca22b5d5f19f14d38cc98412aa636b67d74ec354d0c5",
+   "content_hash": "ac09cc9fc3552e23a1d8c36bb5854770be44ba225f69a6a020404b637e92c7db",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_14_53_v1:f911ee1927656ab84f3418f6b436d4bbe153c69c76b5edcd95b503335b1448fc",
+   "index_state": "PENDING"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_158_171_v1",
+   "status": "applied",
+   "old_index_revision": "7c2789d75e57952e2f6daff29e8792b4e6cd82984187e24c64af31cd3212c038",
+   "new_index_revision": "2257810b32929ae7d0097dba6cdce70dafc886db1b2cdb1a6c1ab0e5e97b6c14",
+   "old_semantic_hash": "120b906da9a6a43d63679cb7c46bc91c72b9e919d524d676bc0029a613792102",
+   "new_semantic_hash": "bccbfc8cb81075c40f7f7872ebfe58a0c3cae40aca8d09f1712768fb84017af3",
+   "old_search_text_hash": "331e403ff098cb371134626dd101451fb0fc76b8dc0952f960904f12fddb9f9c",
+   "new_search_text_hash": "2979899976e854604aeacedf87ae71a94ae32690d6ec1e1302fe281f538e76df",
+   "content_hash": "338b01c73dc02ada10f1ab7260cbf3bd814b84f40ae4a19beaaf80f3a2b6b889",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_158_171_v1:2257810b32929ae7d0097dba6cdce70dafc886db1b2cdb1a6c1ab0e5e97b6c14",
+   "index_state": "PENDING"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_195_201_v1",
+   "status": "applied",
+   "old_index_revision": "241464007ed436945ab0585936a7e0343f63e2d06cf859fd9e395f7fd40db8ee",
+   "new_index_revision": "c2a9ec88c3115cba6fa5e946b56f1dc25749c663e43e36c44e069fbc9ccce1c6",
+   "old_semantic_hash": "ca07b9be2dd8b398680222c6fa0ac4842a8ddf05a13e216656d22bd832661a23",
+   "new_semantic_hash": "a86366d01d439fdaf7da2583ceb7c3ace4a3d2c9318933db9d3c098bea8c1c62",
+   "old_search_text_hash": "9c191af2787fa220beebf1888d35ff728f26a977a26cf32ac5bca1bee4067039",
+   "new_search_text_hash": "13f2ae4a98be82580f6dda31c447cc6fc02d2446e8c641247022c2f811ad4bc3",
+   "content_hash": "991d4bd0737ea5b4e2ac5df468655bd5493ba956aeeab5221fd52de4c6989253",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_195_201_v1:c2a9ec88c3115cba6fa5e946b56f1dc25749c663e43e36c44e069fbc9ccce1c6",
+   "index_state": "PENDING"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_47_85_v1",
+   "status": "applied",
+   "old_index_revision": "422e3a4a7516befb19c5f5027e8b9dc1b68cc80c2850e34772de8860fdba6351",
+   "new_index_revision": "bd69a145958ba43cec7c470be8597532d5a763331c70fdb4313b6f4c9945f796",
+   "old_semantic_hash": "10dfc7e06d3c59d091536e9a3d35f03eeb0774d8534d6851ba5d6e2c6e95c752",
+   "new_semantic_hash": "ca3d16a210ee05bcf94cc07b55b5b9311c14ff9b66a45666f837c253a770746b",
+   "old_search_text_hash": "a43bba5d75cee9824810f8f03677e8c3d829598486ab003e2810c4f1b5ed8411",
+   "new_search_text_hash": "0e3c5bce1625253da0ddc6621d1683ab2555cb3a390cd7907964ce8e5e5d31bc",
+   "content_hash": "1238968373b82ce519306758dd06f3f97897ec3f73b8fd776fccbc5d9d3d1fa5",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_47_85_v1:bd69a145958ba43cec7c470be8597532d5a763331c70fdb4313b6f4c9945f796",
+   "index_state": "PENDING"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_67_76_v1",
+   "status": "applied",
+   "old_index_revision": "0c56ef2be37377f19cabfc18f6cde2d6a5931bf5427b350d9413f173fcbe4fc0",
+   "new_index_revision": "adead610b132e5e95c401cb3062dc9850e1efcfa3fdba26b3df59f70476d52d3",
+   "old_semantic_hash": "3c11c9c6ae5f8c1e81c20bcf8a3b150c0cda70f95e058a893eaa66684354bdd4",
+   "new_semantic_hash": "dbacb92e407f1410f3439f81e1a8e2fb4e0697a6ff040f6897f10a19dfd3f050",
+   "old_search_text_hash": "3e10ef1c1929640f0d72c06febc3e849808390e7987b480a3fe7f1dabafac32a",
+   "new_search_text_hash": "b55b082da6386525d9ab1f6deebda2dbffa6e7a370745865a766d841e0d97b79",
+   "content_hash": "71a96624b208338bc4eceee4ddc8d1965bf7a8beda66ef46c659868714a70e6c",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_67_76_v1:adead610b132e5e95c401cb3062dc9850e1efcfa3fdba26b3df59f70476d52d3",
+   "index_state": "PENDING"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_70_108_v1",
+   "status": "applied",
+   "old_index_revision": "9627611a074a4038238a0e958dd239b98cbfffa95211085ddab592119f8f3e55",
+   "new_index_revision": "c0f76c5c4132552e31aac52e194da16429f0dc653e958ec251ab7fa12704affa",
+   "old_semantic_hash": "7de3877d76eb5c8cda04634d7b764c613c2e51d069630991c6f146b0185dd3a9",
+   "new_semantic_hash": "0bdeda7eff19b0056bbfe41c8723c0377e51e67445c74a40b326830f85fa7044",
+   "old_search_text_hash": "78f446071d58bfadb59d6930ed4054d7d1a1700cea657207a9967f79f03fe2b5",
+   "new_search_text_hash": "24091482fb5cc144156ab1a69ccd92d6a4488bc356a2890590fe62fec8cc5cc6",
+   "content_hash": "ef73755b708319aecda67e13091abcb0c7c7ae7c86cccad622d9a4dc993ebbe3",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_70_108_v1:c0f76c5c4132552e31aac52e194da16429f0dc653e958ec251ab7fa12704affa",
+   "index_state": "PENDING"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_86_101_v1",
+   "status": "applied",
+   "old_index_revision": "541faef0b73d7ad264a2868f2eb7204fa443e7234ebe280b149934d4112623df",
+   "new_index_revision": "db182960a254ba648e48bbb5663d8daf414766c62409639b748b0dc216ab40d3",
+   "old_semantic_hash": "f1c471633cf2719387f66e4ca34f49b21a3eefee2d66a5fff048d4708a690805",
+   "new_semantic_hash": "b949c0790adbb5182370ebf73c86ba4f375f16b66ca59111cba70c81e8b5924f",
+   "old_search_text_hash": "5e6f89e97712af8f2633c699030ac540471c17aeadcaa9ebbbdc2237a89fc3de",
+   "new_search_text_hash": "7eeba315c996746eccd907891282e6afe9b1eef7254e34b6afd179e7bdc9688f",
+   "content_hash": "344d5f35d91ec2897738b01e70a92fe5f5c337d8f2a4a77eee7a8fce2e9afd43",
+   "event_key": "metadata:reindex:yt_vR20fwDsaQc_86_101_v1:db182960a254ba648e48bbb5663d8daf414766c62409639b748b0dc216ab40d3",
+   "index_state": "PENDING"
+  }
+ ],
+ "counts": {
+  "applied": 9
+ }
+}

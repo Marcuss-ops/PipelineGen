@@ -2,6 +2,7 @@ package overlays
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
 )
@@ -119,4 +120,34 @@ func TestGPUGateSerializesAndHonorsCancellation(t *testing.T) {
 		t.Fatal(err)
 	}
 	release2()
+}
+
+func TestValidateGPUParityWithSockets(t *testing.T) {
+	cases := []struct {
+		name    string
+		lanes   int
+		slots   int
+		sockets int
+		wantErr string
+	}{
+		{"one lane one socket", 1, 1, 1, ""},
+		{"six healthy daemons one lane", 1, 1, 6, ""},
+		{"slots diverged", 1, 3, 6, "RENDERINGGEN_GPU_SLOTS"},
+		{"over admission", 3, 3, 1, "healthy Chronon sockets"},
+		{"zero sockets", 1, 1, 0, "healthy Chronon sockets"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := ValidateGPUParityWithSockets(tc.lanes, tc.slots, tc.sockets)
+			if tc.wantErr == "" {
+				if err != nil {
+					t.Fatalf("unexpected error: %v", err)
+				}
+				return
+			}
+			if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
+				t.Fatalf("got %v, want error containing %q", err, tc.wantErr)
+			}
+		})
+	}
 }

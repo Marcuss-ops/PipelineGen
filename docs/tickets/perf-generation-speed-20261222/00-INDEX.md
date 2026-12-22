@@ -1,0 +1,123 @@
+# Wave VS — Velocità di generazione video · 2026-12-22
+
+**Stato:** 21 PRONTI (codice+test) · 1 PARZIALE · 4 BLOCCATI (live) · 26 ticket (15 P0, 9 P1, 2 P2) · nessuna modifica a servizi, config o job in esecuzione
+**Scopo:** eliminare il lavoro GPU ripetuto, certificare il parallelismo, spostare i fallimenti prima del fan-out e sostituire la finalizzazione artigianale con un percorso ufficiale.
+**Fonti:** audit del 22/12 sui sette video consegnati, sui log PipelineGen/RenderingGen/Chronon3D e su Sauce Walka 02 in esecuzione. I numeri sono evidenze, non benchmark post-fix.
+
+[Indice generale](../00-INDEX.md) · [Payload/schema](../../operations/script-generate-payload-schema.md) · [SG-41](../script-generate-20261220/41-render-progress-denominator.md) · [JF wave](../job-failures-20261222/00-INDEX.md) · [CP wave](../clip-persistence-20261222/00-INDEX.md)
+
+## Si legga prima: stato del repository rispetto all'audit
+
+L'audit è stato campionato alle 13:35:50 UTC. Il repository è cambiato **dopo** quel campionamento:
+
+| Commit | Ora UTC | Impatto sui ticket della wave |
+|---|---|---|
+| `3dc96533b` | 13:23:03 | SG-41: progresso `render` a quattro contatori (`Completed/Reused/Failed/Total`) e fail-safe `Terminal <= Total`. Il servizio attivo alle 13:35 era però avviato alle 07:58: il formato vecchio `58/5` era atteso. → **VS-25 è solo verifica di deployment**, non un nuovo refactoring. |
+| `3ff228b71` | 13:43:43 | VS-01: `fingerprint.go` ora serializza una proiezione (`framegateRenderFacts`) che esclude `PlanRevision` e `SceneID` dalla ricevuta. Il meccanismo segnalato dall'audit è **già mitigato in HEAD**. → VS-01 diventa "certificare e completare", non riscrivere da zero. |
+| `c14b6c7bc` | 13:23:26 | CP wave: certificazioni e upsert preservati. Rilevante per VS-05 e VS-19 (riutilizzo artefatti dopo failure). |
+
+Regola di chiusura di questa wave: ogni ticket riporta (1) il commit o il file che contiene la modifica, (2) il comando che la verifica, (3) l'evidenza live (job ID e metrica). Un ticket resta APERTO finché manca uno dei tre.
+
+## Aggiornamento stato — 22/12 15:10 UTC
+
+21 ticket sono **PRONTI**: codice e test sono nel repository e le verifiche sono state eseguite; manca solo l’evidenza live (deploy, job ID, metriche) richiesta dalla regola qui sopra. VS-10 è **PARZIALE** (classificatore pronto, rollout `shadow` da approvare). VS-07, VS-09, VS-11 e VS-25 sono **BLOCCATI** da finestre GPU, binary strumentato, whitelist certificata o deploy.
+
+Nessun ticket è stato chiuso solo perché un test verde: la chiusura resta subordinata a `/health` ≥ `3dc96533b`/`3ff228b71` e a un canary reale. Dettagli per ticket nel paragrafo «Stato operativo aggiornato» e in [GOAL.md](GOAL.md).
+
+## Pulizia del codice doppio — 22/12 15:25 UTC
+
+Rimosse duplicazioni reali emerse durante la wave: (1) `digest.CanonicalJSONSHA256` è l’unica primitiva di hashing per `VariantKey` e per la chiave del coalescer; (2) `itoa` locale sostituito da `strconv.FormatInt`; (3) `mediapreflight.StableCodes`/`StableCodeIn` sono l’unica lista di codici preflight usata sia da `deriveErrorCode` sia da `classifyRunFailure`; (4) `FetchPlanFromEvent` riutilizza `FinalPlanEvent.AssetSHAs()`. Nessun hash, ordine editoriale o classificazione è cambiato. Ticket toccati: VS-02, VS-03, VS-06, VS-13, VS-16, VS-21. Report: [code-dedup-20261222.md](../../operations/code-dedup-20261222.md).
+
+## Evidenze quantitative di partenza
+
+| Fenomeno | Misura | Dove |
+|---|---:|---|
+| Render duplicati nello stesso episodio | 319/840 → 81m 17s GPU | §3 dell'audit |
+| Render duplicati rispetto a job/tentativi precedenti | 172/840 → 38m 50s GPU | §5 dell'audit |
+| Totale lavoro ripetuto | 491/840 (58,5%) → 120m 07s GPU | §5 dell'audit |
+| Sauce Walka 02 durante il campionamento | 56/58 render già visti → 13m 19s GPU | §5 dell'audit |
+| Sauce Walka 01 | 112 render richiesti, 38 varianti uniche | §3, §15 dell'audit |
+| Tempo GPU sul totale | 216m 41s / 256m 29s (84,5%) | §2 dell'audit |
+| Lane effettive | 1 attiva, 6 daemon healthy | §6 dell'audit |
+| Lane occupata | 99,6% della finestra rendering su Sauce 01 | §7 dell'audit |
+| Tempo chronon su clip da 10 s | 11.486 ms render / 11.661 ms wall | §8 dell'audit |
+| Canonicalizzazione post-NVENC | 3,2–5,6 s per clip | §9 dell'audit |
+| Fredo 01 | fallimento dopo 26m 26s per Argos assente | §10 dell'audit |
+| Chiusura Sauce 01 | 3m 51s tra ultimo render e cancel | §12 dell'audit |
+
+## Mappa dei ticket
+
+### Wave A — eliminare il lavoro duplicato (VS-01…VS-06)
+
+| ID | Ticket | Priorità | Stato | Dipendenze |
+|---|---|---|---|---|
+| [VS-01](VS-01-fingerprint-framegate-identita-artefatto.md) | Separare identità visiva e ricevuta FrameGate | P0 | PRONTO (codice+test; live da certificare) | — |
+| [VS-02](VS-02-deduplicazione-preventiva-piano.md) | Deduplicazione preventiva delle varianti render | P0 | PRONTO (codice+test; live da certificare) | VS-01 |
+| [VS-03](VS-03-singleflight-render-equivalenti.md) | Singleflight dei render equivalenti in volo | P0 | PRONTO (codice+test; live da certificare) | VS-01, VS-02 |
+| [VS-04](VS-04-cache-persistente-cross-run.md) | Cache persistente cross-run e cross-episodio | P0 | PRONTO (codice+test; live da certificare) | VS-01, VS-02 |
+| [VS-05](VS-05-recupero-artefatti-post-failure.md) | Recupero artefatti certificati dopo failure | P0 | PRONTO (codice+test; live da certificare) | VS-04 |
+| [VS-06](VS-06-telemetria-cache-miss.md) | Telemetria dei motivi di cache miss e delle varianti | P0 | PRONTO (codice+test; live da certificare) | VS-01 |
+
+### Wave B — sfruttare meglio la GPU (VS-07…VS-12)
+
+| ID | Ticket | Priorità | Stato | Dipendenze |
+|---|---|---|---|---|
+| [VS-07](VS-07-benchmark-lane-gpu.md) | Benchmark certificato lane 1/2/3 | P0 | BLOCCATO (live) | VS-02 (misurare dopo dedup) |
+| [VS-08](VS-08-allineamento-admission-worker-socket.md) | Allineamento admission, worker e socket effettivi | P0 | PRONTO (codice+test; live da certificare) | VS-07 |
+| [VS-09](VS-09-profiling-chronon-vulkan.md) | Profiling Chronon Vulkan per passaggio | P1 | BLOCCATO (live) | VS-07 |
+| [VS-10](VS-10-percorso-sottotitoli-specializzato.md) | Percorso specializzato clip con sottotitoli | P1 | PARZIALE (classificatore pronto) | VS-09 |
+| [VS-11](VS-11-emissione-avcc-canonico.md) | Emissione diretta del profilo avcC canonico | P1 | BLOCCATO (live) | VS-09 |
+| [VS-12](VS-12-metriche-gpu-per-lane.md) | Misurazione delle risorse GPU per singola lane | P1 | PRONTO (codice+test; live da certificare) | VS-07 |
+
+### Wave C — evitare fallimenti tardivi (VS-13…VS-16)
+
+| ID | Ticket | Priorità | Stato | Dipendenze |
+|---|---|---|---|---|
+| [VS-13](VS-13-preflight-transcript-subtitle-translator.md) | Preflight transcript, sottotitoli e traduttori | P0 | PRONTO (codice+test; live da certificare) | — |
+| [VS-14](VS-14-finestre-fisiche-e-durata.md) | Certificazione finestre fisiche e durata | P0 | PRONTO (codice+test; live da certificare) | VS-13 |
+| [VS-15](VS-15-ammissione-asset-remoto.md) | Verifica preventiva asset admission remoto | P0 | PRONTO (codice+test; live da certificare) | VS-13 |
+| [VS-16](VS-16-gate-preflight-unico-fan-out.md) | Validazione durata e requisiti prima del fan-out | P0 | PRONTO (codice+test; live da certificare) | VS-13, VS-14, VS-15 |
+
+### Wave D — eliminare il lavoro manuale (VS-17…VS-24)
+
+| ID | Ticket | Priorità | Stato | Dipendenze |
+|---|---|---|---|---|
+| [VS-17](VS-17-finalizzatore-locale-ufficiale.md) | Finalizzatore locale ufficiale | P0 | PRONTO (codice+test; live da certificare) | VS-18, VS-19 |
+| [VS-18](VS-18-piano-finale-strutturato.md) | Piano finale strutturato e vincolato al run | P0 | PRONTO (codice+test; live da certificare) | — |
+| [VS-19](VS-19-consegna-drive-ricevuta.md) | Consegna Drive con ricevuta persistente | P0 | PRONTO (codice+test; live da certificare) | VS-18 |
+| [VS-20](VS-20-attesa-90-secondi.md) | Eliminazione attesa artificiale dei 90 secondi | P1 | PRONTO (codice+test; live da certificare) | VS-17, VS-18 |
+| [VS-21](VS-21-download-concorrente-asset.md) | Recupero locale e download concorrente degli asset | P1 | PRONTO (codice+test; live da certificare) | VS-18 |
+| [VS-22](VS-22-verifiche-audio-integrita.md) | Consolidamento verifiche audio e integrità | P1 | PRONTO (codice+test; live da certificare) | VS-21 |
+| [VS-23](VS-23-scheduler-longform-sovrapposizione.md) | Scheduler longform con sovrapposizione delle fasi | P1 | PRONTO (codice+test; live da certificare) | VS-17, VS-02 |
+| [VS-24](VS-24-manifest-revisioni-automatiche.md) | Manifest automatico e gestione revisioni | P1 | PRONTO (codice+test; live da certificare) | VS-17, VS-19 |
+
+### Wave E — verifiche e qualità editoriale (VS-25…VS-26)
+
+| ID | Ticket | Priorità | Stato | Dipendenze |
+|---|---|---|---|---|
+| [VS-25](VS-25-verifica-deploy-progresso-varianti.md) | Verifica deploy SG-41 e contatori varianti | P2 | BLOCCATO (live) | deploy `3dc96533b` |
+| [VS-26](VS-26-varieta-editoriale.md) | Controllo varietà visiva e distanza riutilizzi | P2 | PRONTO (codice+test; live da certificare) | VS-02 |
+
+## Ordine operativo consigliato
+
+1. **Non toccare il job in esecuzione.** Nessun restart, nessun `gpu_lanes`, nessun cancel: l'audit non ha modificato nulla e la wave eredita questa regola.
+2. **VS-01 → VS-06 → VS-04/VS-05**: prima si stabilizza l'identità, poi si deduplica, poi si misura. Senza VS-01 una cache cross-episodio è un rischio di riutilizzo sbagliato; senza VS-06 non si dimostra il risparmio.
+3. **VS-13…VS-16** in parallelo sulla sola fase preflight: sono interventi a basso rischio GPU e impediscono il fallimento da 26 minuti.
+4. **VS-18 → VS-17 → VS-19 → VS-20/21/22**: il watcher non va sostituito finché non esiste un piano finale strutturato e un proprietario unico della consegna.
+5. **VS-07/08/12** solo in finestra senza job attivi o su host di benchmark; misurare prima e dopo la deduplicazione, altrimenti si benchmarka il lavoro ripetuto.
+6. **VS-23/24/26** dopo che la finalizzazione è ufficiale: prima di allora il scheduler many-job amplifica la contaminazione degli asset tra job.
+
+## Regole di sicurezza condivise
+
+- Ogni riutilizzo deve verificare SHA-256, dimensione, avcC/estradata, finestra frame e profilo; un hit non verificato è un MISS.
+- La validazione FrameGate resta **per ogni utilizzo**: si separa l'identità dell'artefatto dalla certificazione, non si rimuove il gate.
+- L'ordine editoriale e le ripetizioni intenzionali della timeline sono invarianti: la deduplicazione agisce sulle richieste GPU, non sui placement.
+- Un solo responsabile della pubblicazione per output (locale **oppure** remoto): mai entrambi.
+- Nessun `assert` Python come controllo di produzione: errori espliciti e fail-closed.
+- Ogni ticket che propone un cambio di configurazione deve includere rollback e prova di stabilità dei daemon.
+
+## Collegamenti trasversali
+
+- I contatori SG-41 non vanno duplicati: [VS-25](VS-25-verifica-deploy-progresso-varianti.md) verifica solo che la versione distribuita sia `3dc96533b` e che la telemetria mostri `varianti uniche < render richiesti`.
+- I fallimenti già classificati nella wave JF non vanno riaperti: [JF-01](../job-failures-20261222/01-visual-source-duration-unverified.md) e [JF-04](../job-failures-20261222/04-frame-grid-mismatch.md) sono risolti; VS-13/VS-16 estendono il preflight, non riscrivono la classificazione.
+- La preservazione delle certificazioni dopo upsert è di competenza [CP-01](../clip-persistence-20261222/01-P0-upsert-preservazione-certificazioni.md); VS-05 si limita al recupero GPU post-failure.

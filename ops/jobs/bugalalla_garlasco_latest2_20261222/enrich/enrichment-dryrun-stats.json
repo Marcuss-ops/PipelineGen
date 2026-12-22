@@ -1,0 +1,20 @@
+{
+ "total": 40,
+ "min_words": 89,
+ "max_words": 145,
+ "sum_words": 4767,
+ "under_30": 0,
+ "under_45": 0,
+ "changed_keys": {
+  "description": 40,
+  "vector_description": 40,
+  "topics": 40,
+  "tags": 40,
+  "summary": 40,
+  "source_title": 40,
+  "source_channel": 40,
+  "mentioned_people": 40
+ },
+ "warnings": [],
+ "avg_words": 119.2
+}

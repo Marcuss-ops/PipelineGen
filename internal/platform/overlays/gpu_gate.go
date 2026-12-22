@@ -82,6 +82,21 @@ func ConfiguredGPUGateConfig() (path string, slots int) {
 	return path, slots
 }
 
+// ValidateGPUParityWithSockets is the complete VS-08 startup rule: the
+// admission slots must match the worker lanes AND the worker must have at
+// least as many healthy Chronon render sockets as lanes. A host with six
+// healthy daemons but gpu_lanes=1 is NOT evidence that six lanes are safe;
+// conversely three declared lanes with one socket is over-admission.
+func ValidateGPUParityWithSockets(workerLanes, admissionSlots, healthySockets int) error {
+	if err := ValidateGPUSlotParity(workerLanes, admissionSlots); err != nil {
+		return err
+	}
+	if healthySockets < workerLanes {
+		return fmt.Errorf("GPU socket parity: worker.gpu_lanes=%d but only %d healthy Chronon sockets; add sockets to chronon.socket_paths or lower gpu_lanes", workerLanes, healthySockets)
+	}
+	return nil
+}
+
 // NewConfiguredGPUGate builds a gate using the shared host-wide environment
 // contract, returning the resolved values for diagnostics and tests.
 func NewConfiguredGPUGate() (*GPUGate, string, int, error) {

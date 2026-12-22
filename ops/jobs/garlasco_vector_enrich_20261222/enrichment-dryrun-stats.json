@@ -1,0 +1,62 @@
+{
+ "total": 2337,
+ "min_words": 67,
+ "max_words": 159,
+ "sum_words": 281107,
+ "under_30": 0,
+ "under_45": 0,
+ "changed_keys": {
+  "description": 2337,
+  "vector_description": 2337,
+  "topics": 2337,
+  "tags": 2337,
+  "summary": 2337,
+  "source_title": 2337,
+  "source_channel": 2337,
+  "mentioned_people": 2337,
+  "speakers": 959
+ },
+ "warnings": [
+  {
+   "asset_id": "yt_jdr5-Qx479g_189_204_v1",
+   "warning": "no_transcript"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_0_14_v1",
+   "warning": "no_channel"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_102_139_v1",
+   "warning": "no_channel"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_14_53_v1",
+   "warning": "no_channel"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_158_171_v1",
+   "warning": "no_channel"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_195_201_v1",
+   "warning": "no_channel"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_47_85_v1",
+   "warning": "no_channel"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_67_76_v1",
+   "warning": "no_channel"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_70_108_v1",
+   "warning": "no_channel"
+  },
+  {
+   "asset_id": "yt_vR20fwDsaQc_86_101_v1",
+   "warning": "no_channel"
+  }
+ ],
+ "avg_words": 120.3
+}

@@ -178,5 +178,22 @@ reale.
 - Verifica: `python3 -m pytest ops/tools/tests/test_clips_generate_submit.py -q`
   → **6 passed**.
 
-**Rimane da fare:** validare una configurazione reale end-to-end e migrare
-eventuali batch futuri senza toccare i sei batch storici.
+### Validazione reale 22/12 (secondo passo)
+
+- `batch.json` reale in `ops/jobs/bugalalla_garlasco_latest2_20261222/`:
+  `clips_generate.py --dry-run` → `validated batch=… sources=1`;
+  `clips_submit.py` dry-run → chiave
+  `bugalalla-garlasco-latest2-20261222-r1-RcxlPOdvvXY-05ad5cbd93b4f86b`.
+- `validate_config()` ora rifiuta hook/micro oltre il tetto canonico di 15 s;
+  `load_sources()` converte i `sources.json` storici a gruppi con array
+  paralleli `urls`/`titles`; il piano include `subfolder_name` con il titolo
+  del video (`20261222-clips-<vid> - <titolo>`) e path sanitizzato.
+- Nuovo `ops/tools/clips_enrich_editorial.py`: genera descrizioni vettoriali
+  dense (≥30 parole, canale/titolo, frase reale della trascrizione) **prima**
+  del payload builder, eliminando il secondo ciclo di arricchimento e reindex
+  dopo la consegna. Test dedicato: `test_clips_enrich_editorial.py`.
+- Test: `pytest ops/tools/tests/test_clips_generate_submit.py` +
+  `test_clips_enrich_editorial.py` → **8 passed**.
+
+**Rimane da fare:** usare questi strumenti come unico percorso per i batch
+nuovi (nessun `gen.py`/`submit.py` copiato) e non modificare i batch storici.

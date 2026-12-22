@@ -1,0 +1,61 @@
+# VS-20 · Eliminazione attesa artificiale dei 90 secondi
+
+**Stato:** PRONTO — codice/test completati; chiusura live bloccata
+**Priorità:** P1
+**Area:** `scripts/watch_local_job.py` (scratch fuori repo), `finalization/` outbox event, `runner_stage_heartbeat.go`
+**Evidenza:** `elif time.time() - handoff_at >= 90: break`. Su Sauce 01: ultimo render 13:17:41, piano segmenti 13:17:58, inventario asset 13:18:20, audio pronto 13:20:05, download 13:20:13, MP4 13:20:27, cancel 13:21:32. 3m51s totali, di cui 90 s di attesa fissa.
+
+[Indice della wave](00-INDEX.md) · Correlati: [VS-17](VS-17-finalizzatore-locale-ufficiale.md), [VS-18](VS-18-piano-finale-strutturato.md)
+
+## Problema ed evidenza verificata
+
+Il watcher dorme 90 secondi dopo l'handoff per "dare tempo" al final job remoto di produrre l'inventario degli asset nei log. È una pausa cieca: se il piano è pronto in 17 secondi (come Sauce 01), l'operatore aspetta 73 secondi inutili; se il piano non è pronto, 90 secondi non bastano e il watcher cerca un inventario parziale.
+
+La causa è l'assenza di un evento strutturato: il watcher non ha un modo per sapere che il piano è pronto.
+
+## Soluzione passo per passo
+
+1. **Sostituire il polling temporale con `FINAL_PLAN_READY` (VS-18)**: il consumatore resta in attesa dell'evento con contesto e deadline, non di `time.time() - handoff_at >= 90`.
+2. **Mantenere un timeout reale**, non una pausa: `deadline = handoff_at + budget_configurato` con errore esplicito `FINAL_PLAN_TIMEOUT` se scade. Il budget va nella config (per esempio 180 s), non hardcoded.
+3. **Distinguere tre stati dell'handoff**:
+   - `WAITING_FINAL_PLAN` — evento non arrivato;
+   - `FINALIZING` — evento ricevuto, finalizzatore locale al lavoro;
+   - `DELIVERING` / `DELIVERED` — ricevuta VS-19.
+   Ogni stato ha un timestamp nel progresso del job.
+4. **Eliminare la lettura `journalctl` da questo points**: con l'evento non serve più controllare periodicamente i log per vedere se l'inventario è comparso. L'unico uso legittimo dei log resta il debug, non il controllo di flusso.
+5. **Verificare la sovrapposizione con VS-17**: la fine del render e l'inizio dell'assemblaggio devono potersi sovrapporre: appena l'ultimo segmento è certificato e il piano è sealed, si parte. Non aspettare il cancel del job remoto.
+6. **Misurare il nuovo timeline** su un canary e aggiornare la tabella dei 13:17–13:21: target: assemblaggio iniziato entro pochi secondi dal piano pronto, cancel sparito.
+7. **Modalità legacy**: se `finalization.mode=remote`, il vecchio watcher può restare con la sua attesa, ma deve loggare `legacy_90s_wait=true`: così le misure future non confondono le due modalità.
+
+## Test da aggiungere
+
+- `finalization_wait_test.go`: evento emesso a T+17 s → consumatore parte a T+17 s, non a T+90 s.
+- `finalization_timeout_test.go`: evento assente → errore typed `FINAL_PLAN_TIMEOUT` e job non chiuso falsamente.
+- `legacy_flag_test.go`: modalità remote conserva il comportamento e lo dichiara.
+
+```bash
+cd refactored
+go test ./internal/capabilities/finalization -run 'Wait|Timeout|Event' -count=1
+grep -n 'handoff_at' /home/pierone/.gemini/antigravity-cli/brain/e712683d-1b88-4f87-8bd2-30cca275b64d/scratch/watch_local_job.py
+```
+
+## Criteri di chiusura
+
+- [ ] Nessun `>= 90` nel percorso locale.
+- [ ] Timeout configurabile e typed.
+- [ ] Canary con tempi misurati e riduzione della coda di 73+ secondi.
+- [ ] Stati dell'handoff visibili nel progresso del job.
+
+## Non fare
+
+- Non sostituire i 90 secondi con 30: resta una pausa cieca.
+- Non far partire l'assemblaggio prima che il piano sia sealed: si rischia di usare un inventario incompleto.
+
+## Stato operativo aggiornato — 22/12 15:10 UTC
+
+**Completato:** `WaitForFinalPlan` event-driven con `ErrFinalPlanTimeout` tipizzato e isolamento per run in `event_wait.go`.
+
+**Verifica eseguita:** `go test ./internal/capabilities/finalization -count=1` → OK.
+
+**Resta per la chiusura:** Nessun `time.sleep(90)` nel percorso di chiusura: il runs termina all’evento o con timeout tipizzato, mai per polling cieco.
+

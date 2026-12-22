@@ -1,0 +1,1839 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "boosie_fredo_02_verbatim_bgm2_v4_20261222",
+  "force_refresh": false,
+  "final_job": true,
+  "items": [
+    {
+      "id": "boosie_fredo_02_verbatim_bgm2_v4_20261222",
+      "project": "boosie-fredo-serie-20261222",
+      "title": "Fredo Bang, Boosie & VladTV: The $80K Dispute, Podcast War & Personal Blows",
+      "language": "en",
+      "model": "gemma4:e4b",
+      "tone": "Sharp, lively, engaging hip-hop documentary storytelling grounded strictly in public claims.",
+      "style": "High-energy, sharp hip-hop documentary in English at 1.1x pace with burned subtitles and unique bgm2 soundtrack.",
+      "source": {
+        "type": "clips",
+        "topic": "Fredo Bang, Boosie & VladTV: The $80K Dispute, Podcast War & Personal Blows",
+        "source_text": "Breakdown of the disputed $80,000 figure, VladTV interview war, personal jabs, and Fredo Bang's composed counterplay, clearly separating claims from missing financial documentation.",
+        "clip_ids": [
+          "yt_vcFKZVzgXv4_273_285_v1"
+        ],
+        "num_clips": 1,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2040,
+        "segment_words": 150,
+        "concurrency": 3,
+        "min_total_words": 1840,
+        "max_total_words": 2290,
+        "min_duration_ms": 1800000,
+        "max_duration_ms": 2700000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "cap-01",
+            "kind": "narration",
+            "topic": "One number that ignited a war: eighty thousand dollars",
+            "source_text": "Sometimes an entire rap feud boils down to one explosive number. Here it's eighty thousand dollars — and the moment it hit the internet, two completely different stories slammed into each other head-on. One version frames it like an unpaid loan; the other frames it around booking business and disputed math. Add VladTV, podcast rivalries, and Boosie Badazz firing unfiltered shots from the hip, and suddenly a financial disagreement turned into full-scale media warfare. Today we lay out both versions cleanly, without picking a winner without receipts, and look at why this exact clash spiraled way past money.",
+            "target_words": 98,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_273_285_v1",
+              "yt_vcFKZVzgXv4_686_698_v1",
+              "yt_vcFKZVzgXv4_778_792_v1",
+              "yt_vcFKZVzgXv4_362_373_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-02",
+            "kind": "narration",
+            "topic": "How a private business dispute exploded into public content",
+            "source_text": "In almost every industry on earth, an eighty-thousand-dollar disagreement gets handled quietly by two accountants, two managers, or a lawyer sending a polite email. In hip-hop media, it turns into an interview headline by noon and a meme war by midnight. Notice how quickly the argument stopped being about invoices and started being about intelligence, loyalty, and who owns the bigger audience. That shift is classic internet escalation: when nobody drops verifiable paperwork, insults immediately fill the empty space.",
+            "target_words": 79,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_646_656_v1",
+              "yt_vcFKZVzgXv4_686_698_v1",
+              "yt_vcFKZVzgXv4_725_737_v1",
+              "yt_vcFKZVzgXv4_233_246_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-03",
+            "kind": "narration",
+            "topic": "The loan version vs the booking version: why receipts decide everything",
+            "source_text": "Put the two explanations side by side like a real auditor. If it's a personal loan, you'd expect a clear agreement, a repayment date, and proof of funds moving directly between two parties. If it's a booking or appearance dispute, you'd expect promoter terms, deposits, canceled dates, or commission splits. Without unredacted public documents, outsiders literally cannot verify which version matches the bank statement — and pretending otherwise is just fan fiction dressed up as news.",
+            "target_words": 76,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_778_792_v1",
+              "yt_vcFKZVzgXv4_646_656_v1",
+              "yt_vcFKZVzgXv4_249_262_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-04",
+            "kind": "narration",
+            "topic": "Enter VladTV: the interview machine that turned tension into traffic",
+            "source_text": "Love VladTV or hate it, nobody understands the viral interview economy better. Every question is built to pull a clippable quote, and once an interview goes up right after a rival's interview, the internet instantly smells blood in the water. When Vlad and Boosie's relationship fractured over business, podcasts, and pride, every past favor and every old complaint got dragged straight under the bright studio lights for millions of spectators.",
+            "target_words": 70,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_646_656_v1",
+              "yt_vcFKZVzgXv4_362_373_v1",
+              "yt_vcFKZVzgXv4_740_749_v1",
+              "yt_vcFKZVzgXv4_202_212_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-05",
+            "kind": "narration",
+            "topic": "The podcast gamble: why launching your own platform isn't easy",
+            "source_text": "One of the sharpest jabs in the whole exchange targeted podcasting itself — the idea that Boosie tried building his own platform and quickly learned how brutal digital distribution really is. Having millions of fans as a rapper doesn't automatically translate into running a weekly interview business. Algorithms, retention curves, editing budgets, sponsors, and constant scheduling turn media into a completely different grind than recording hit verses.",
+            "target_words": 67,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_362_373_v1",
+              "yt_vcFKZVzgXv4_711_720_v1",
+              "yt_vcFKZVzgXv4_753_764_v1",
+              "yt_vcFKZVzgXv4_306_317_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-06",
+            "kind": "narration",
+            "topic": "Personal blows: when the argument hits education and pride",
+            "source_text": "This is the exact moment the beef crossed from business trash talk into uncomfortable territory. Bringing up Boosie dropping out of school at fifteen or cracking jokes about a spelling bee against ten-year-olds landed hard on social media — pulling huge laughs from critics and fierce backlash from defenders who said low blows about schooling cross the line. Once pride gets bruised in public, every future negotiation dies on the spot.",
+            "target_words": 71,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_233_246_v1",
+              "yt_vcFKZVzgXv4_249_262_v1",
+              "yt_B0Y2v2zL8Xk_159_171_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-07",
+            "kind": "narration",
+            "topic": "Name three Fredo songs: the dismissive jab that backfired online",
+            "source_text": "Asking someone to 'name three songs' is one of the oldest dismissals in rap culture, meant to shrink a rival down to background noise. Sometimes it sticks; here it sparked immediate pushback from fans who rattled off Fredo Bang hits within two seconds and flipped the joke right back at the host. More importantly, Fredo kept his reply crisp and confident — refusing to act rattled by gatekeeping.",
+            "target_words": 68,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_740_749_v1",
+              "yt_vcFKZVzgXv4_753_764_v1",
+              "yt_B0Y2v2zL8Xk_206_220_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-08",
+            "kind": "narration",
+            "topic": "The audience size flex: clout math in 2026",
+            "source_text": "Notice how every media war eventually collapses into scoreboard flexing: who has twice the audience, ten times the reach, or the bigger platform 365 days a year. Numbers matter in business negotiations, sure — but reach alone doesn't prove who is telling the truth about eighty thousand dollars. Being louder only guarantees more people hear your side first, not that your side holds up best under scrutiny.",
+            "target_words": 67,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_711_720_v1",
+              "yt_vcFKZVzgXv4_202_212_v1",
+              "yt_B0Y2v2zL8Xk_354_366_v1",
+              "yt_B0Y2v2zL8Xk_66_76_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-09",
+            "kind": "narration",
+            "topic": "The prison snitching accusation line: the third rail in hip-hop",
+            "source_text": "If there is one line you can never throw around casually in rap culture, it's accusing somebody of trying to put another person in prison. That accusation hits way differently than jokes about podcasts or spelling bees. Once words like that enter the transcript, listeners stop treating the fight like funny internet drama and start wondering whether real bridges just burned forever.",
+            "target_words": 62,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_306_317_v1",
+              "yt_B0Y2v2zL8Xk_206_220_v1",
+              "yt_B0Y2v2zL8Xk_83_93_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-10",
+            "kind": "narration",
+            "topic": "How Fredo Bang positioned himself between two giant egos",
+            "source_text": "Catch the smart positioning here: while Boosie and media hosts threw haymakers about platforms, reach, and insults, Fredo Bang never looked desperate for validation. Answering Boosie's diss with direct energy — 'we can get it from the shoulders up' — while letting Boosie and Vlad tear each other apart kept the spotlight squarely on Fredo's composure and music brand.",
+            "target_words": 59,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_753_764_v1",
+              "yt_vcFKZVzgXv4_740_749_v1",
+              "yt_B0Y2v2zL8Xk_495_506_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-11",
+            "kind": "narration",
+            "topic": "Why nobody shows full bank receipts on YouTube",
+            "source_text": "Every time somebody shouts 'show the receipts!' on Twitter, there is a reason the full PDF never appears. Real contracts contain NDAs, payment routing, third-party promoter fees, and tax details nobody wants floating around on Reddit. So instead of clean records, audiences get cropped screenshots, verbal recollections, and ten-minute rants — which is why eighty-thousand-dollar debates never truly die online.",
+            "target_words": 60,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_778_792_v1",
+              "yt_vcFKZVzgXv4_686_698_v1",
+              "yt_B0Y2v2zL8Xk_95_108_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-12",
+            "kind": "narration",
+            "topic": "The hidden cost of turning allies into viral enemies",
+            "source_text": "Think about how much money gets made when artists and big media platforms work together smoothly: exclusive rollouts, massive documentary views, tour hype, and millions of free impressions. Now compare that to the aftermath of a public breakup: lawsuits, burned relationships, divided audiences, and zero upside except a quick spike of drama clicks that fades in seventy-two hours.",
+            "target_words": 58,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_646_656_v1",
+              "yt_B0Y2v2zL8Xk_495_506_v1",
+              "yt_d9MhuLPoXh0_202_214_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-13",
+            "kind": "narration",
+            "topic": "Fans are tired of half-stories — here is what actually stands up",
+            "source_text": "Let's run a sharp reality check before heading toward the finish. What do we actually know for certain? The eighty-thousand-dollar figure became a major public flashpoint; Boosie's fallout with VladTV exploded into bitter, personal jokes about education, podcasts, and audience size; and Fredo Bang's name stayed right in the crossfire. What remains unproven? Every private financial term behind that eighty-thousand-dollar number until complete, verified documentation surfaces.",
+            "target_words": 66,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_778_792_v1",
+              "yt_vcFKZVzgXv4_202_212_v1",
+              "yt_-XlJY3L6Gsc_168_178_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-14",
+            "kind": "narration",
+            "topic": "What the spelling-bee meme era reveals about rap discourse",
+            "source_text": "Laughs travel faster than nuance. A ten-second joke about a spelling bee against ten-year-olds gets clipped fifty times on Reels and Shorts, burying the serious business dispute underneath it. That is the double-edged sword of modern hip-hop coverage: everybody remembers the nastiest one-liner, and almost nobody remembers whether the original claim actually had any proof behind it.",
+            "target_words": 57,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_725_737_v1",
+              "yt_vcFKZVzgXv4_249_262_v1",
+              "yt_B0Y2v2zL8Xk_9_18_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-15",
+            "kind": "narration",
+            "topic": "Reputation vs revenue: who actually came out ahead?",
+            "source_text": "So ask the cold business question: after weeks of interviews, clips, and brutal clapbacks, who actually won? Platforms got massive short-term clicks, sure. Boosie kept every eye in rap locked on his next clip, as always. Yet turning a disputed business figure into an endless insult battle rarely creates long-term leverage — while calm, consistent artists quietly keep stacking streams, shows, and loyal listeners.",
+            "target_words": 64,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_362_373_v1",
+              "yt_vcFKZVzgXv4_711_720_v1",
+              "yt_B0Y2v2zL8Xk_476_487_v1",
+              "yt_guH_BTLInOc_2681_2694_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-16",
+            "kind": "narration",
+            "topic": "What separates smart media beef from permanent damage",
+            "source_text": "There is a thin line between playful hip-hop rivalry and permanent scorched earth. Rivalry sells tickets and gets people excited for the next album drop. Personal humiliation, allegations tied to prison, and bitter financial wars leave scars that outlast every trend cycle. Once you cross that line in front of millions of strangers, walking back into the same room becomes nearly impossible.",
+            "target_words": 62,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_306_317_v1",
+              "yt_B0Y2v2zL8Xk_159_171_v1",
+              "yt_YoWqNUYbD7k_108_116_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-17",
+            "kind": "narration",
+            "topic": "Where all three sides go next",
+            "source_text": "Right now, the smoke is still drifting over all three camps. Boosie keeps moving fast and unfiltered; VladTV keeps cranking out daily interviews that feed the machine; and Fredo Bang keeps pushing forward with his own catalog and brand. Until actual paperwork enters the public record on that eighty-thousand-dollar dispute, every new video mentioning it will keep spinning the same unanswered loop.",
+            "target_words": 62,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_686_698_v1",
+              "yt_vcFKZVzgXv4_740_749_v1",
+              "yt_3bQXH0byGdE_93_105_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-18",
+            "kind": "narration",
+            "topic": "The golden rule of watching hip-hop money wars",
+            "source_text": "If this entire saga teaches viewers one habit, make it this: whenever somebody puts a huge dollar amount on a feud — eighty thousand, half a million, ten million — pause and ask one simple question before picking a side: 'Where is the signed paper?' Passion makes great entertainment. Only documentation turns a claim into a fact.",
+            "target_words": 57,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_202_212_v1",
+              "yt_vcFKZVzgXv4_778_792_v1",
+              "yt_-XlJY3L6Gsc_209_221_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-19",
+            "kind": "narration",
+            "topic": "Why interviewers stay bulletproof while artists take the heat",
+            "source_text": "Notice the asymmetry baked into every viral platform beef. When an artist slips up and says something reckless, sponsors pause, fans turn, and lawyers send letters. When a podcast host drops a sharp jab or edits a spicy teaser, it just drives another million views to the back catalog. Understanding that business model changes how you watch every single interview.",
+            "target_words": 60,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_646_656_v1",
+              "yt_vcFKZVzgXv4_362_373_v1",
+              "yt_YoWqNUYbD7k_204_214_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-20",
+            "kind": "narration",
+            "topic": "How money fights rewrite friendships overnight",
+            "source_text": "One minute two guys are laughing in the same studio, building viral moments together and trading compliments. The next minute an unpaid invoice or a disputed eighty-thousand-dollar arrangement turns years of goodwill into bitter mockery. Money rarely creates brand-new resentment; it usually just shines a spotlight on cracks that were already hiding underneath.",
+            "target_words": 53,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_686_698_v1",
+              "yt_vcFKZVzgXv4_273_285_v1",
+              "yt_B0Y2v2zL8Xk_231_240_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-21",
+            "kind": "narration",
+            "topic": "Why owning your own audience is harder than it looks",
+            "source_text": "Every rapper eventually hears the same advice: stop giving free content to big channels and build your own network. Sounds simple on paper until you actually hire editors, book reliable guests, manage ad sales, fight copyright claims, and keep viewers clicking fifty-two weeks a year. That grind explains why independent platforms earn real respect once they actually scale.",
+            "target_words": 58,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_362_373_v1",
+              "yt_vcFKZVzgXv4_711_720_v1",
+              "yt_YoWqNUYbD7k_240_249_v1",
+              "yt_-XlJY3L6Gsc_153_164_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-22",
+            "kind": "narration",
+            "topic": "Fredo Bang's blueprint: let the bigger names waste the oxygen",
+            "source_text": "Go back and compare the energy spent by all three camps. While insults flew across interviews about schooling, audience ratios, and old business favors, Fredo Bang kept his messaging sharp and minimal. You don't win internet wars by posting the longest rant — you win by walking away with your dignity, your fan base, and your momentum untouched.",
+            "target_words": 58,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_740_749_v1",
+              "yt_vcFKZVzgXv4_753_764_v1",
+              "yt_B0Y2v2zL8Xk_279_292_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "cap-23",
+            "kind": "narration",
+            "topic": "What happens when the hype cycle finally moves on",
+            "source_text": "Give any rap drama thirty days and watch what vanishes first: the outrage, the meme templates, and the certainty of strangers pretending they saw the contracts. What actually survives is reputation, business relationships, and the music catalogs people still press play on years later. That is the only scoreboard that really counts once the trending tab resets.",
+            "target_words": 57,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_778_792_v1",
+              "yt_B0Y2v2zL8Xk_454_465_v1",
+              "yt_B0Y2v2zL8Xk_298_309_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Eighty thousand dollars, three egos, zero receipts",
+            "source_text": "Zoom out from the jokes, the viral clips, and the angry timestamps around the eighty-thousand-dollar clash between Boosie Badazz, VladTV, and Fredo Bang, and you are staring straight at a textbook portrait of modern hip-hop media. One disputed figure kicked the door open — eighty thousand dollars — framed as a loan by one camp and tied to booking business by another. In a healthy business world, that disagreement dies quietly inside a conference room with two contracts sitting on the table. Inside the 2026 internet ecosystem, it detonated across every feed in hours, morphing from math into ego, from ego into low blows about education and podcast numbers, and finally into accusations serious enough to rattle decades of street and industry credibility. Look closely at the trade-offs every single side paid. VladTV got undeniable short-term attention — the exact currency a daily interview platform runs on — yet risked looking petty whenever the conversation swung away from journalism into personal insults about Boosie dropping out of school or joking about spelling bees. Boosie brought the raw, fearless fire that made him a Southern legend, yet once again discovered how brutally difficult it is to separate veteran pride from a media cycle designed to keep him reacting every single week — and how tough building a weekly platform from scratch actually is compared to recording classic albums. And Fredo Bang — caught right in the crossfire with dismissive 'name three songs' chatter — reminded everyone why composure wins long rounds: answer sharply, don't beg for permission, and let the other side spend the extra energy fighting the algorithm. Still, we have to keep our journalism honest right through the final minute. No viral clip, no dramatic thumbnail, and no loud argument over audience size replaces primary financial documentation. Without signed agreements, booking terms, cancellation clauses, and complete payment records placed openly on the table, the eighty-thousand-dollar claim stays strictly what it is right now: a heavily disputed allegation with sharply different interpretations. Notice also how quickly audiences forget the rules of evidence the second a funny one-liner drops. Laughs travel faster than contracts, and reaction clips flatten months of complicated business into a thirty-second meme that almost nobody bothers to fact-check. What stays proven is the cultural lesson sitting right in front of us. Money disputes expose how fragile rap alliances really are the moment cameras reward confrontation over resolution — and how fast years of collaboration can collapse into scorched earth once both sides decide pride is worth more than peace. Until full receipts ever surface — or all three sides quietly turn the page and move back to business — the smartest move for any listener is simple: stay entertained, stay skeptical, keep your eye on the difference between loud voices and hard proof, and judge every artist and platform by the work they leave behind once the internet moves on. Tell us where you land in the comments: do you buy the loan framing, the booking framing, or do you think nobody comes out completely clean without showing the actual paperwork? Either way, the rule stays the same whenever big numbers hit the timeline: slow down the outrage, check every date and every source, and wait for primary records before turning a viral clip into a permanent verdict.",
+            "target_words": 551,
+            "clip_ids": [
+              "yt_vcFKZVzgXv4_273_285_v1",
+              "yt_7xBSO5OpXXQ_205_217_v1",
+              "yt_-XlJY3L6Gsc_110_121_v1",
+              "yt_d9MhuLPoXh0_158_166_v1",
+              "yt_B0Y2v2zL8Xk_454_465_v1",
+              "yt_B0Y2v2zL8Xk_123_136_v1",
+              "yt_YoWqNUYbD7k_78_91_v1",
+              "yt_3bQXH0byGdE_242_253_v1",
+              "yt_d9MhuLPoXh0_239_252_v1",
+              "yt_d9MhuLPoXh0_4_10_v1",
+              "yt_-XlJY3L6Gsc_182_195_v1",
+              "yt_d9MhuLPoXh0_262_271_v1",
+              "yt_3bQXH0byGdE_189_201_v1",
+              "yt_KywZ2LH_j90_244_258_v1",
+              "yt_KywZ2LH_j90_143_154_v1",
+              "yt_KywZ2LH_j90_222_235_v1",
+              "yt_3bQXH0byGdE_298_309_v1",
+              "yt_-XlJY3L6Gsc_198_208_v1",
+              "yt_3bQXH0byGdE_219_232_v1",
+              "yt_3bQXH0byGdE_6_18_v1",
+              "yt_d9MhuLPoXh0_78_89_v1",
+              "yt_d9MhuLPoXh0_93_106_v1",
+              "yt_d9MhuLPoXh0_35_42_v1",
+              "yt_7xBSO5OpXXQ_3_14_v1",
+              "yt_7xBSO5OpXXQ_74_87_v1",
+              "yt_7xBSO5OpXXQ_391_402_v1",
+              "yt_7xBSO5OpXXQ_341_351_v1",
+              "yt_d9MhuLPoXh0_44_57_v1",
+              "yt_-XlJY3L6Gsc_263_274_v1",
+              "yt_d9MhuLPoXh0_60_67_v1",
+              "yt_7xBSO5OpXXQ_180_192_v1",
+              "yt_-XlJY3L6Gsc_294_301_v1",
+              "yt_-XlJY3L6Gsc_123_136_v1",
+              "yt_7xBSO5OpXXQ_165_177_v1",
+              "yt_3bQXH0byGdE_475_487_v1"
+            ],
+            "overlay_categories": {
+              "phrases": "disabled",
+              "images": "disabled",
+              "numbers": "disabled",
+              "quotes": "disabled",
+              "brand_text": "disabled",
+              "maps": "disabled",
+              "charts": "disabled",
+              "recaps": "disabled",
+              "titles": "disabled",
+              "bullets": "disabled",
+              "entities": "disabled"
+            }
+          }
+        ],
+        "min_words": 1790
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "en"
+        ],
+        "tts_rate": "1.1x",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "disabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "Fredo Bang 02 - 80K Loan and VladTV War 1.1x v4 - 2026-12-22",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "blur_source",
+            "blur_px": 24,
+            "zoom": 1.08
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#FFFFFF",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#7C2D12",
+                "opacity": 0.66,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "foreground",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 3
+            }
+          ],
+          "source_frame": {
+            "border": {
+              "width_px": 5,
+              "color": "#EDEDED",
+              "radius_px": 28
+            },
+            "stroke": {
+              "width_px": 2,
+              "color": "#FFFFFF"
+            },
+            "clip_radius_px": 22
+          }
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "disabled"
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "en"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "VOICEOVER_DUCKED_CLIP",
+        "random_sfx_on_clip_start": true,
+        "background_music": [
+          {
+            "asset_id": "bgm2",
+            "end": "video_end",
+            "loop": true,
+            "gain_db": -28,
+            "fade_in_ms": 800,
+            "fade_out_ms": 1200,
+            "duck_under_voiceover": true,
+            "duck_gain_db": -30,
+            "duck_attack_ms": 120,
+            "duck_release_ms": 500
+          }
+        ]
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "disabled",
+          "image_generation": "disabled",
+          "artlist": "disabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 16,
+          "max_images_per_scene": 0
+        },
+        "include_trace": true,
+        "intro": {
+          "mode": "manual",
+          "target_duration_ms": 45000,
+          "clips": [
+            {
+              "asset_id": "yt_vcFKZVzgXv4_273_285_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 0
+            },
+            {
+              "asset_id": "yt_vcFKZVzgXv4_686_698_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 1
+            },
+            {
+              "asset_id": "yt_vcFKZVzgXv4_778_792_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 2
+            },
+            {
+              "asset_id": "yt_vcFKZVzgXv4_362_373_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 3
+            },
+            {
+              "asset_id": "yt_vcFKZVzgXv4_725_737_v1",
+              "start_ms": 1000,
+              "duration_ms": 9000,
+              "locked": true,
+              "position": 4
+            }
+          ]
+        },
+        "post_segments": [
+          {
+            "segment_id": "cap-01",
+            "mode": "manual",
+            "target_duration_ms": 49000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_273_285_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_686_698_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_778_792_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_362_373_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-02",
+            "mode": "manual",
+            "target_duration_ms": 47000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_646_656_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_686_698_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_725_737_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_233_246_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-03",
+            "mode": "manual",
+            "target_duration_ms": 37000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_778_792_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_646_656_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_249_262_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-04",
+            "mode": "manual",
+            "target_duration_ms": 40000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_646_656_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_362_373_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_740_749_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_202_212_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-05",
+            "mode": "manual",
+            "target_duration_ms": 42000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_362_373_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_711_720_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_753_764_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_306_317_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-06",
+            "mode": "manual",
+            "target_duration_ms": 38000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_233_246_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_249_262_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_159_171_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-07",
+            "mode": "manual",
+            "target_duration_ms": 34000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_740_749_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_753_764_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_206_220_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-08",
+            "mode": "manual",
+            "target_duration_ms": 41000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_711_720_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_202_212_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_354_366_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_66_76_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-09",
+            "mode": "manual",
+            "target_duration_ms": 35000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_306_317_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_206_220_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_83_93_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-10",
+            "mode": "manual",
+            "target_duration_ms": 31000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_753_764_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_740_749_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_495_506_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-11",
+            "mode": "manual",
+            "target_duration_ms": 39000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_778_792_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_686_698_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_95_108_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-12",
+            "mode": "manual",
+            "target_duration_ms": 33000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_646_656_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_495_506_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_202_214_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-13",
+            "mode": "manual",
+            "target_duration_ms": 34000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_778_792_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_202_212_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_168_178_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-14",
+            "mode": "manual",
+            "target_duration_ms": 34000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_725_737_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_249_262_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_9_18_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-15",
+            "mode": "manual",
+            "target_duration_ms": 44000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_362_373_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_711_720_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_476_487_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_guH_BTLInOc_2681_2694_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-16",
+            "mode": "manual",
+            "target_duration_ms": 31000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_306_317_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_159_171_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_YoWqNUYbD7k_108_116_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-17",
+            "mode": "manual",
+            "target_duration_ms": 33000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_686_698_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_740_749_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_3bQXH0byGdE_93_105_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-18",
+            "mode": "manual",
+            "target_duration_ms": 36000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_202_212_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_778_792_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_209_221_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-19",
+            "mode": "manual",
+            "target_duration_ms": 31000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_646_656_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_362_373_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_YoWqNUYbD7k_204_214_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-20",
+            "mode": "manual",
+            "target_duration_ms": 33000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_686_698_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_273_285_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_231_240_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-21",
+            "mode": "manual",
+            "target_duration_ms": 40000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_362_373_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_711_720_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_YoWqNUYbD7k_240_249_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_153_164_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 3
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-22",
+            "mode": "manual",
+            "target_duration_ms": 33000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_740_749_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_vcFKZVzgXv4_753_764_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_279_292_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "cap-23",
+            "mode": "manual",
+            "target_duration_ms": 36000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_778_792_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_454_465_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_298_309_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              }
+            ]
+          },
+          {
+            "segment_id": "epilogo-finale",
+            "mode": "manual",
+            "target_duration_ms": 391000,
+            "clips": [
+              {
+                "asset_id": "yt_vcFKZVzgXv4_273_285_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 0
+              },
+              {
+                "asset_id": "yt_7xBSO5OpXXQ_205_217_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 1
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_110_121_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 2
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_158_166_v1",
+                "start_ms": 0,
+                "duration_ms": 8000,
+                "locked": true,
+                "position": 3
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_454_465_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 4
+              },
+              {
+                "asset_id": "yt_B0Y2v2zL8Xk_123_136_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 5
+              },
+              {
+                "asset_id": "yt_YoWqNUYbD7k_78_91_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 6
+              },
+              {
+                "asset_id": "yt_3bQXH0byGdE_242_253_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 7
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_239_252_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 8
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_4_10_v1",
+                "start_ms": 0,
+                "duration_ms": 6000,
+                "locked": true,
+                "position": 9
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_182_195_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 10
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_262_271_v1",
+                "start_ms": 0,
+                "duration_ms": 9000,
+                "locked": true,
+                "position": 11
+              },
+              {
+                "asset_id": "yt_3bQXH0byGdE_189_201_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 12
+              },
+              {
+                "asset_id": "yt_KywZ2LH_j90_244_258_v1",
+                "start_ms": 0,
+                "duration_ms": 14000,
+                "locked": true,
+                "position": 13
+              },
+              {
+                "asset_id": "yt_KywZ2LH_j90_143_154_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 14
+              },
+              {
+                "asset_id": "yt_KywZ2LH_j90_222_235_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 15
+              },
+              {
+                "asset_id": "yt_3bQXH0byGdE_298_309_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 16
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_198_208_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 17
+              },
+              {
+                "asset_id": "yt_3bQXH0byGdE_219_232_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 18
+              },
+              {
+                "asset_id": "yt_3bQXH0byGdE_6_18_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 19
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_78_89_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 20
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_93_106_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 21
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_35_42_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 22
+              },
+              {
+                "asset_id": "yt_7xBSO5OpXXQ_3_14_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 23
+              },
+              {
+                "asset_id": "yt_7xBSO5OpXXQ_74_87_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 24
+              },
+              {
+                "asset_id": "yt_7xBSO5OpXXQ_391_402_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 25
+              },
+              {
+                "asset_id": "yt_7xBSO5OpXXQ_341_351_v1",
+                "start_ms": 0,
+                "duration_ms": 10000,
+                "locked": true,
+                "position": 26
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_44_57_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 27
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_263_274_v1",
+                "start_ms": 0,
+                "duration_ms": 11000,
+                "locked": true,
+                "position": 28
+              },
+              {
+                "asset_id": "yt_d9MhuLPoXh0_60_67_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 29
+              },
+              {
+                "asset_id": "yt_7xBSO5OpXXQ_180_192_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 30
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_294_301_v1",
+                "start_ms": 0,
+                "duration_ms": 7000,
+                "locked": true,
+                "position": 31
+              },
+              {
+                "asset_id": "yt_-XlJY3L6Gsc_123_136_v1",
+                "start_ms": 0,
+                "duration_ms": 13000,
+                "locked": true,
+                "position": 32
+              },
+              {
+                "asset_id": "yt_7xBSO5OpXXQ_165_177_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 33
+              },
+              {
+                "asset_id": "yt_3bQXH0byGdE_475_487_v1",
+                "start_ms": 0,
+                "duration_ms": 12000,
+                "locked": true,
+                "position": 34
+              }
+            ]
+          }
+        ]
+      },
+      "overlay_categories": {
+        "phrases": "disabled",
+        "images": "disabled",
+        "numbers": "disabled",
+        "quotes": "disabled",
+        "brand_text": "disabled",
+        "maps": "disabled",
+        "charts": "disabled",
+        "recaps": "disabled",
+        "titles": "disabled",
+        "bullets": "disabled",
+        "entities": "disabled"
+      },
+      "media_mode": "clip_only",
+      "phrase_motion_family": "documentary_highlighting_v1"
+    }
+  ],
+  "allow_script_overlap": true,
+  "script_overlap_authorization": {
+    "operator": "antigravity-ops",
+    "reference": "user-request-2026-12-22-boosie_fredo_02_verbatim_bgm2_v4_20261222",
+    "reason": "Verbatim sharp English longform (clip_only, burned subs, unique intro, unique BGM, 1.1x) bypassing Master 51 stock_only asset_not_registered (SG-07)"
+  }
+}

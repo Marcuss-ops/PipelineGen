@@ -1,0 +1,17 @@
+description_min_30_words: 2337
+embedding_model_stamped: 2349
+has_channel: 2361
+has_description: 2337
+has_in_clip_quote: 2337
+has_source_attribution: 2337
+has_tags: 2361
+has_topics: 2361
+index_fresh: 2349
+index_stale: 12
+index_state:DELETED: 24
+index_state:INDEXED: 2337
+total: 2361
+description_words min=80 max=159 avg=119.1
+search_text_words min=53 avg=232.3
+channels=58 embedding_models=map[intfloat/multilingual-e5-base:2349]
+report: ops/jobs/garlasco_vector_enrich_20261222/verify-final.json

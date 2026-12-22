@@ -1,6 +1,7 @@
 package digest
 
 import (
+	"encoding/json"
 	"errors"
 	"strings"
 	"testing"
@@ -132,5 +133,27 @@ func TestValidateSHA256(t *testing.T) {
 	}
 	if err := ValidateSHA256("not-a-digest"); !errors.Is(err, ErrInvalidSHA256) {
 		t.Fatalf("ValidateSHA256(garbage) = %v, want ErrInvalidSHA256", err)
+	}
+}
+
+func TestCanonicalJSONSHA256MatchesMarshalThenHash(t *testing.T) {
+	v := struct {
+		A string `json:"a"`
+		B int    `json:"b"`
+	}{A: "clip", B: 42}
+	raw, err := json.Marshal(v)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := SHA256Bytes(raw)
+	got, err := CanonicalJSONSHA256(v)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got != want {
+		t.Fatalf("CanonicalJSONSHA256 = %q, want %q", got, want)
+	}
+	if _, err := CanonicalJSONSHA256(make(chan int)); err == nil {
+		t.Fatal("an unserializable identity must not produce a cache key")
 	}
 }
