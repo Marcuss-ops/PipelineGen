@@ -2,6 +2,13 @@
 
 **Aggiornato:** 2026-12-22
 
+**Riepilogo aggiornato 22/12:** CP-13 è chiuso; JF-01/02/04 hanno fix
+implementati e restano in attesa della prova live prevista dalla wave, JF-03 è
+parziale. Nella wave VS, VS-13 ora include il probe Argos nei percorsi API e
+runner (`ac52a8923`); VS-08 legge i valori GPU dai servizi effettivi e rileva
+la divergenza 6/1 (`4349fbc32`). Questi due ticket restano aperti per canary o
+allineamento live.
+
 ## Velocità di generazione — 2026-12-22 (wave VS)
 
 [Wave perf-generation-speed](perf-generation-speed-20261222/00-INDEX.md) — **26 ticket: 21 PRONTI (codice+test eseguiti), 1 PARZIALE, 4 BLOCCATI live** (15 P0, 9 P1, 2 P2) dall'audit dei sette longform consegnati e di Sauce Walka 02 in esecuzione: 491/840 render (58,5%, 120m 07s GPU) avevano già prodotto byte osservati, una sola lane GPU effettiva su sei daemon, quattro fallimenti evitabili di Fredo 01 e una finalizzazione affidata a uno script watcher fuori repo. Le prime cinque azioni sono [VS-01](perf-generation-speed-20261222/VS-01-fingerprint-framegate-identita-artefatto.md) (fingerprint FrameGate: mitigazione già in `3ff228b71`, resta attribuzione), [VS-02](perf-generation-speed-20261222/VS-02-deduplicazione-preventiva-piano.md), [VS-13](perf-generation-speed-20261222/VS-13-preflight-transcript-subtitle-translator.md), [VS-17](perf-generation-speed-20261222/VS-17-finalizzatore-locale-ufficiale.md) e [VS-07](perf-generation-speed-20261222/VS-07-benchmark-lane-gpu.md). La wave non tocca servizi/config in corso; [VS-25](perf-generation-speed-20261222/VS-25-verifica-deploy-progresso-varianti.md) verifica solo il deploy di SG-41 (`3dc96533b`) senza duplicare il refactoring. Ordine operativo, prove e criteri di chiusura nel 00-INDEX della wave. Nessun ticket è stato chiuso con un test verde: i 21 ticket PRONTI attendono deploy ≥ `3dc96533b`/`3ff228b71`, job ID e metriche reali; VS-07/09/11/25 restano bloccati da benchmark GPU, binary strumentato, whitelist avcC e deploy.
