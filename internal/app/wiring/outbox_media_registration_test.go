@@ -36,6 +36,10 @@ func TestMediaDeliveryEventsRegisteredOnlyOnPostgresOutbox(t *testing.T) {
 	mediaDeliveryEvents := map[string]string{
 		"cliprender.EventClipRenderDriveDeliveryRequested": "registerPostgresMediaOutboxHandlers",
 		"imagesapp.EventTypeImageDriveDeliveryRequested":   "registerPostgresMediaOutboxHandlers",
+		// TP-04 (2026-12-23): the certification audit event is emitted by
+		// the PG media committer. Without an ack handler the outbox retried
+		// it 15.290 times/day on the unhandled-event loop.
+		"pgmedia.EventAssetCertificationDecision": "registerPostgresMediaOutboxHandlers",
 	}
 
 	found := map[string][]string{}

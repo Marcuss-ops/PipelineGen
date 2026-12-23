@@ -329,6 +329,51 @@ func (c *Client) CheckCapabilities(ctx context.Context, required ...string) erro
 	return nil
 }
 
+// CheckFinalJobRoutes proves that the Master process actually serves the
+// PREPARE/FINALIZE routes. A capability inventory alone is not enough: the
+// 2026-12-23 incident had overlay_projection_finalize advertised by one
+// process while a different binary (without /api/v1/jobs/pre) answered the
+// requests, so three jobs reached PUBLISHING_DOCUMENTS before the 404.
+//
+// OPTIONS is side-effect free and is answered by the router for a mounted
+// route on both Gin and chi. A 405 means the route exists with a different
+// method set; only 404 is a missing route. A transport failure is retryable
+// and must not be reported as a capability verdict.
+func (c *Client) CheckFinalJobRoutes(ctx context.Context) error {
+	if err := c.ready(); err != nil {
+		return err
+	}
+	paths := []string{"/api/v1/jobs/pre", "/api/v1/jobs/route-probe/finalize", "/api/v1/assets/prewarm"}
+	for _, path := range paths {
+		probeCtx, cancel := context.WithTimeout(ctx, capabilityProbeTimeout)
+		req, err := http.NewRequestWithContext(probeCtx, http.MethodOptions, c.BaseURL+path, nil)
+		if err != nil {
+			cancel()
+			return &CapabilityProbeUnavailableError{Cause: err}
+		}
+		req.Header.Set("Authorization", "Bearer "+c.Token)
+		resp, err := c.HTTP.Do(req)
+		if err != nil {
+			cancel()
+			if ctx.Err() != nil {
+				return &CapabilityProbeUnavailableError{Cause: ctx.Err()}
+			}
+			return &CapabilityProbeUnavailableError{Cause: fmt.Errorf("probe final-job route %s: %w", path, err)}
+		}
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 8<<10))
+		_ = resp.Body.Close()
+		cancel()
+		if resp.StatusCode == http.StatusNotFound {
+			return &CapabilityUnavailableError{
+				StatusCode: resp.StatusCode,
+				Code:       "final_job_route_missing",
+				Message:    path,
+			}
+		}
+	}
+	return nil
+}
+
 // readCapabilityInventory returns a fresh cached capability inventory or
 // refreshes it through singleflight. An expired inventory is never used to
 // pass or fail the capability gate: probe failures remain retryable errors.

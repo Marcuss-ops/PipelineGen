@@ -28,15 +28,12 @@ type ClipPlaybackWindow struct {
 	FullClip bool
 }
 
-// ResolveClipPlaybackWindow is the single rule:
-//
-//   - start_ms > 0 + duration_ms > 0  → explicit trim; it must fit the catalog;
-//   - start_ms == 0 + duration_ms > 0 → whole clip; |duration-catalog| <= tol;
-//   - duration_ms == 0                → whole clip; duration = catalog-start.
-//
-// The "a shorter full clip needs start_ms > 0" rule is what makes the check
-// useful: without it, a wrong whole-clip window and an intentional trim cannot
-// be told apart.
+// ResolveClipPlaybackWindow is the single rule that turns the declared
+// window into the bytes the renderer will copy. It CLAMPS to the certified
+// catalog duration instead of refusing the payload: a microclip used as an
+// intro is still a valid editorial choice, and the job must not be rejected
+// because a declared 10 s window met a 3 s clip. Negative values remain a
+// structural error; every length mismatch is normalized and reportable.
 func ResolveClipPlaybackWindow(startMS, durationMS, catalogMS int64) (ClipPlaybackWindow, error) {
 	if startMS < 0 || durationMS < 0 {
 		return ClipPlaybackWindow{}, fmt.Errorf("start_ms/duration_ms non possono essere negativi")
@@ -44,25 +41,18 @@ func ResolveClipPlaybackWindow(startMS, durationMS, catalogMS int64) (ClipPlayba
 	if catalogMS <= 0 {
 		return ClipPlaybackWindow{StartMS: startMS, DurationMS: durationMS}, nil
 	}
+	if startMS >= catalogMS {
+		// The declared start cannot be honored; the only safe normalization
+		// is the whole certified source, not a zero-length render.
+		return ClipPlaybackWindow{StartMS: 0, DurationMS: catalogMS, FullClip: true}, nil
+	}
 	if durationMS == 0 {
-		if startMS >= catalogMS {
-			return ClipPlaybackWindow{}, fmt.Errorf("start_ms=%d oltre la durata catalogo=%d", startMS, catalogMS)
-		}
 		return ClipPlaybackWindow{StartMS: startMS, DurationMS: catalogMS - startMS, FullClip: startMS == 0}, nil
 	}
 	end := startMS + durationMS
-	if end > catalogMS+ClipDurationToleranceMS {
-		return ClipPlaybackWindow{}, fmt.Errorf(
-			"finestra [%d,%d]ms supera la durata catalogo=%dms", startMS, end, catalogMS)
+	if end > catalogMS {
+		durationMS = catalogMS - startMS
 	}
-	if startMS == 0 {
-		delta := durationMS - catalogMS
-		if delta < -ClipDurationToleranceMS || delta > ClipDurationToleranceMS {
-			return ClipPlaybackWindow{}, fmt.Errorf(
-				"clip intera dichiarata %dms ma catalogo %dms (delta %+dms, tolleranza ±%dms): per un trim esplicito serve start_ms > 0",
-				durationMS, catalogMS, delta, ClipDurationToleranceMS)
-		}
-		return ClipPlaybackWindow{StartMS: 0, DurationMS: durationMS, FullClip: true}, nil
-	}
-	return ClipPlaybackWindow{StartMS: startMS, DurationMS: durationMS}, nil
+	fullClip := startMS == 0 && durationMS >= catalogMS-ClipDurationToleranceMS
+	return ClipPlaybackWindow{StartMS: startMS, DurationMS: durationMS, FullClip: fullClip}, nil
 }

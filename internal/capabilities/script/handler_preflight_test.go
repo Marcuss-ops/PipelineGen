@@ -185,37 +185,37 @@ func TestScriptPreflightRejectsTightSmallModelBudget(t *testing.T) {
 	}
 }
 
-// TestScriptPreflightClipWindowIsBidirectional pins the P0-2 rule: a whole-clip
-// window must match the catalog in BOTH directions, while an explicit trim
-// (start_ms > 0) is free to be shorter. The old check only refused overflow,
-// which let a 14s declaration ride on a 17s clip until the final job refused it.
-func TestScriptPreflightClipWindowIsBidirectional(t *testing.T) {
+// TestScriptPreflightClipWindowNormalizesLengths pins the 2026-12-23 rule:
+// declared windows are clamped to the certified catalog duration and reported
+// as warnings. Clip length never blocks a submit; only structurally invalid
+// windows remain errors.
+func TestScriptPreflightClipWindowNormalizesLengths(t *testing.T) {
 	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
 		"clip": {ClipID: "clip", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 52_010, TextTracks: 1,
 			LocalPath: "clip.mp4", HasLocalFile: true},
 	}}
 	for _, tc := range []struct {
-		name      string
-		start     int64
-		requested int64
-		wantError string
+		name        string
+		start       int64
+		requested   int64
+		wantWarning string
 	}{
 		{name: "full clip within tolerance", requested: 52_100},
 		{name: "explicit trim", start: 10_000, requested: 5_000},
 		{name: "zero duration is the whole clip", requested: 0},
-		{name: "shorter full clip", requested: 17_000, wantError: "per un trim esplicito serve start_ms > 0"},
-		{name: "overflow", requested: 53_010, wantError: "supera la durata catalogo"},
+		{name: "shorter full clip is an explicit trim", requested: 17_000},
+		{name: "overflow is clamped", requested: 53_010, wantWarning: "CLIP_WINDOW_CLAMPED"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			check := preflightAssetCheck(context.Background(), reader, scriptpkg.ClipRequirement{
 				ClipID: "clip", StartMS: tc.start, DurationMS: tc.requested,
 			})
-			joined := strings.Join(check.Problems, " ")
-			if tc.wantError == "" && len(check.Problems) != 0 {
-				t.Errorf("start=%d requested=%d problems=%v, want green", tc.start, tc.requested, check.Problems)
+			joinedWarnings := strings.Join(check.Warnings, " ")
+			if len(check.Problems) != 0 {
+				t.Errorf("start=%d requested=%d problems=%v, want no blocking problem", tc.start, tc.requested, check.Problems)
 			}
-			if tc.wantError != "" && !strings.Contains(joined, tc.wantError) {
-				t.Errorf("start=%d requested=%d problems=%v, want %q", tc.start, tc.requested, check.Problems, tc.wantError)
+			if tc.wantWarning != "" && !strings.Contains(joinedWarnings, tc.wantWarning) {
+				t.Errorf("start=%d requested=%d warnings=%v, want %q", tc.start, tc.requested, check.Warnings, tc.wantWarning)
 			}
 		})
 	}
@@ -290,11 +290,11 @@ func TestScriptPreflightUnwiredCatalogIsNotGreen(t *testing.T) {
 	}
 }
 
-// TestScriptPreflightRejectsIntroWindowLongerThanTheShortestClip pins the
-// 2026-12-06 Albano/Romina failure: the preflight published every clip duration
-// and still accepted a 9 s intro window over a 6.486 s hook, so the run died in
-// COMPILING_AUDIO after the voiceover had already been synthesized.
-func TestScriptPreflightRejectsIntroWindowLongerThanTheShortestClip(t *testing.T) {
+// TestScriptPreflightWarnsOnIntroWindowLongerThanTheShortestClip pins the
+// 2026-12-23 correction: a 9 s window over a 6.486 s hook is normalized to the
+// certified source. The preflight reports the delta but must not reject a job
+// whose only issue is an editorial length choice (microclip intros are valid).
+func TestScriptPreflightWarnsOnIntroWindowLongerThanTheShortestClip(t *testing.T) {
 	reader := fakeAssetReader{facts: map[string]AssetPreflightFact{
 		"clip-ok": {ClipID: "clip-ok", LifecycleState: "ACTIVE", AssetState: "READY", DurationMS: 13930, TextTracks: 1,
 			LocalPath: "data/media/clips/general/clip-ok.mp4", HasLocalFile: true},
@@ -315,8 +315,8 @@ func TestScriptPreflightRejectsIntroWindowLongerThanTheShortestClip(t *testing.T
   }]
 }`
 	rec := postPreflight(t, reader, payload)
-	if rec.Code != http.StatusUnprocessableEntity {
-		t.Fatalf("status=%d body=%s, want 422 for an impossible intro window", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status=%d body=%s, want 200 for a clamped intro window", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
 	for _, want := range []string{"intro-window: intro clip clip-short", "[0,9000]ms", "6485ms"} {

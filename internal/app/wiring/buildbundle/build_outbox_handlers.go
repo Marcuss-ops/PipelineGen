@@ -293,6 +293,13 @@ func registerPostgresMediaOutboxHandlers(
 	if worker == nil {
 		return nil
 	}
+	// Certification decisions are audit records committed atomically with the
+	// asset row. Without an ack consumer the outbox worker retried the same
+	// event tens of thousands of times a day. Registering the ack handler is
+	// fail-closed here: a duplicate registration is a composition bug.
+	if err := worker.RegisterHandler(pgmedia.EventAssetCertificationDecision, &pgmedia.AckOnlyOutboxHandler{EventType: pgmedia.EventAssetCertificationDecision}); err != nil {
+		return fmt.Errorf("register asset certification decision ack handler: %w", err)
+	}
 	clipHandler, clipErr := clipswiring.NewClipRenderDriveDeliveryHandler(clipswiring.ClipRenderDeliveryDeps{
 		Publisher: drivePublisher,
 		Mutator:   mutator,
@@ -323,6 +330,7 @@ func registerPostgresMediaOutboxHandlers(
 		outboxMetrics,
 		cliprender.EventClipRenderDriveDeliveryRequested,
 		pgmedia.EventClipDriveDeliveryRequested,
+		pgmedia.EventAssetCertificationDecision,
 	)
 	worker.WithRetentionMetrics(outboxMetrics)
 	imageHandler, imageErr := assetswiring.NewImageDriveDeliveryPGHandler(mutator, drivePublisher, log)

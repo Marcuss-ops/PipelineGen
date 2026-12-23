@@ -398,7 +398,7 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 		"requested_at":   requestedAt.UTC().Format(time.RFC3339Nano),
 	})
 	auditKey := "asset-certification:" + digest.SHA256String(req.AssetID + "|" + prevCertification.SHA + "|" + strings.ToLower(strings.TrimSpace(req.ContentHash)) + "|" + certificationMerge.Decision)[:16]
-	if _, err := c.box.Enqueue(ctx, sqlTx, "asset.certification.decision", req.AssetID, "asset", string(auditPayload), auditKey); err != nil {
+	if _, err := c.box.Enqueue(ctx, sqlTx, EventAssetCertificationDecision, req.AssetID, "asset", string(auditPayload), auditKey); err != nil {
 		return persistence.CommitResult{}, fmt.Errorf("asset committer: enqueue certification decision: %w", err)
 	}
 

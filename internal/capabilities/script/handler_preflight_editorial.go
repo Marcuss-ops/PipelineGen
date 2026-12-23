@@ -112,12 +112,11 @@ func sameClipSequence(a, b []string) bool {
 	return true
 }
 
-// collectFixedSectionWindows compares every protected intro/outro window with
-// the clip durations the asset gate just measured. The section applies one
-// window to all of its clips, so a window longer than the shortest clip makes
-// the run fail in COMPILING_AUDIO after script, enrichment and TTS were already
-// paid (ticket 16, 2026-12-06). Durations come from the same verdict the report
-// publishes, so the gate never guesses.
+// collectFixedSectionWindows reports every protected intro/outro window that
+// exceeds a bound clip as a WARNING. The runtime clamps the window to the
+// certified source, so a microclip can be used as an intro without blocking
+// the submit for a length mismatch (2026-12-23 correction). Durations come
+// from the same verdict the report publishes, so the note never guesses.
 func collectFixedSectionWindows(env *scriptpkg.GenerationEnvelopeV2, report *preflightReport) {
 	if env == nil || report == nil || len(report.Assets) == 0 {
 		return
@@ -141,49 +140,46 @@ func collectFixedSectionWindows(env *scriptpkg.GenerationEnvelopeV2, report *pre
 			name    string
 			section *scriptpkg.FixedSection
 		}{{name: "intro", section: item.Intro}, {name: "outro", section: item.Outro}} {
-			problems := scriptpkg.FixedSectionWindowErrors(pair.section, durations)
-			if len(problems) == 0 {
+			notes := scriptpkg.FixedSectionWindowWarnings(pair.section, durations)
+			if len(notes) == 0 {
 				continue
 			}
-			report.Errors = append(report.Errors, label+": "+pair.name+" "+strings.Join(problems, "; "))
+			report.Warnings = append(report.Warnings, label+": "+pair.name+" "+strings.Join(notes, "; "))
 		}
 		// media_plan.intro and post_segments are materialized by the final-job
 		// builder, so their windows must obey the SAME rule (ticket 16, P0-2).
 		if intro := item.MediaPlan.Intro; intro != nil {
-			report.Errors = append(report.Errors, editorialWindowErrors(label, "media_plan.intro", intro.Clips, durations)...)
+			report.Warnings = append(report.Warnings, editorialWindowNotes(label, "media_plan.intro", intro.Clips, durations)...)
 		}
 		for _, post := range item.MediaPlan.PostSegments {
 			section := "media_plan.post_segments[" + strings.TrimSpace(post.SegmentID) + "]"
-			// A post-segment becomes its own audio scene before any asset is
-			// resolved, so duration_ms: 0 has no catalog duration to borrow:
-			// demand the window instead of silently dropping the coda.
-			for i, clip := range post.Clips {
-				if clip.DurationMs == 0 {
-					report.Errors = append(report.Errors, fmt.Sprintf(
-						"%s: %s[%d] %s: CLIP_DURATION_REQUIRED: duration_ms: 0 non è risolvibile per un post_segment; dichiara la finestra",
-						label, section, i, clip.AssetID))
-				}
-			}
-			report.Errors = append(report.Errors, editorialWindowErrors(label, section, post.Clips, durations)...)
+			// duration_ms: 0 now resolves to the certified catalog duration for
+			// post-segments too; the builder clamps oversized windows, so no
+			// length mismatch blocks the submit.
+			report.Warnings = append(report.Warnings, editorialWindowNotes(label, section, post.Clips, durations)...)
 		}
 	}
 }
 
-// editorialWindowErrors applies ResolveClipPlaybackWindow to every visual clip
-// the final-job builder will materialize. duration_ms == 0 resolves to the
-// catalog duration, so no agent has to copy milliseconds by hand; an explicit
-// short window without start_ms is refused with the exact delta.
-func editorialWindowErrors(label, section string, clips []mediadomain.VisualClip, durations map[string]int64) []string {
+// editorialWindowNotes normalizes every visual clip window the final-job
+// builder will materialize. duration_ms == 0 resolves to the catalog duration;
+// an oversized window is clamped and reported, never used to reject a job.
+func editorialWindowNotes(label, section string, clips []mediadomain.VisualClip, durations map[string]int64) []string {
 	var out []string
 	for i, clip := range clips {
 		catalogMS, known := durations[strings.TrimSpace(clip.AssetID)]
 		if !known {
-			// The asset section already reports an unknown/missing clip; do not
-			// invent a second verdict from a duration this route does not have.
 			continue
 		}
-		if _, err := scriptpkg.ResolveClipPlaybackWindow(clip.StartMs, clip.DurationMs, catalogMS); err != nil {
-			out = append(out, fmt.Sprintf("%s: %s[%d] %s: CLIP_DURATION_MISMATCH: %s", label, section, i, clip.AssetID, err.Error()))
+		resolved, err := scriptpkg.ResolveClipPlaybackWindow(clip.StartMs, clip.DurationMs, catalogMS)
+		if err != nil {
+			out = append(out, fmt.Sprintf("%s: %s[%d] %s: CLIP_WINDOW_INVALID: %s", label, section, i, clip.AssetID, err.Error()))
+			continue
+		}
+		if resolved.DurationMS != clip.DurationMs && clip.DurationMs > 0 {
+			out = append(out, fmt.Sprintf(
+				"%s: %s[%d] %s: CLIP_WINDOW_CLAMPED: dichiarati %dms, certificati %dms; userò %dms",
+				label, section, i, clip.AssetID, clip.DurationMs, catalogMS, resolved.DurationMS))
 		}
 	}
 	return out

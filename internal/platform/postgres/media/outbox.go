@@ -62,6 +62,10 @@ const (
 	// sidecar). Emitted by the clip commit in the SAME transaction; the
 	// media outbox worker performs the upload and reconciles the row.
 	EventClipDriveDeliveryRequested = event.ClipDriveDeliveryRequested
+	// EventAssetCertificationDecision is the audit event emitted with a clip
+	// certification re-commit. The decision is already durable in the asset
+	// row, so the consumer only needs to acknowledge the outbox row.
+	EventAssetCertificationDecision = event.AssetCertificationDecision
 	// ReindexEnvelopeV1Schema is the schema_version stamped in the payload.
 	ReindexEnvelopeV1Schema = event.AssetIndexRequestedV1Schema
 	// SupersedeStatus is the terminal "skipped" status. Re-export of the

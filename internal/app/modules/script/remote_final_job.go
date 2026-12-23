@@ -117,7 +117,11 @@ func (a *RemoteFinalJobAdapter) CheckFinalJobCapabilities(ctx context.Context, r
 	// immediate, readable rejection instead of a run that waits in the queue.
 	requiresGPULane := req.Render.RequiresGPU()
 	needsLiveInventory := len(effectCapabilities) > 0 || requiresGPULane
-	if !needsLiveInventory && (!req.FinalJob || !needsStock) {
+	// TT-01: a FinalJob request always probes the mounted routes, even when it
+	// needs no stock capability. The old early return skipped the route probe
+	// for clip-only final jobs, which is exactly how the 2026-12-23 incident
+	// reached PUBLISHING_DOCUMENTS before the 404.
+	if !needsLiveInventory && !req.FinalJob {
 		return nil
 	}
 	if a == nil || a.client == nil {
@@ -180,8 +184,15 @@ func (a *RemoteFinalJobAdapter) CheckFinalJobCapabilities(ctx context.Context, r
 			return fmt.Errorf("%s", missingEffect)
 		}
 	}
-	if req.FinalJob && needsStock {
-		return a.client.CheckCapabilities(ctx, scriptgen.FinalJobStockSourceCertificationCapability)
+	if req.FinalJob {
+		// The route probe is independent of the capability inventory: a healthy
+		// inventory from the wrong process still fails PREPARE with HTTP 404.
+		if err := a.client.CheckFinalJobRoutes(ctx); err != nil {
+			return fmt.Errorf("FINAL_JOB_ROUTE_UNAVAILABLE: %w", err)
+		}
+		if needsStock {
+			return a.client.CheckCapabilities(ctx, scriptgen.FinalJobStockSourceCertificationCapability)
+		}
 	}
 	return nil
 }
@@ -544,6 +555,36 @@ func (a *RemoteFinalJobAdapter) AttachFinalJob(ctx context.Context, jobID string
 	// No request means the historical contract (`required`): the wait covers
 	// the Master's upload and the composite is materialized locally.
 	return a.AttachFinalJobForDelivery(ctx, jobID, waitToCompletion, scriptgen.GenerateRequest{})
+}
+
+// RestartDeliveryBySHA re-attaches an EXISTING terminal final job to finish a
+// blocked delivery. It deliberately never calls StartFinalJob/PREPARE/FINALIZE:
+// the artifact identity is the authorization to resume, and a BLOCKED_AUTH
+// must not pay for a second render. The SHA guard stops an operator from
+// attaching a fresh render to the wrong delivery receipt.
+func (a *RemoteFinalJobAdapter) RestartDeliveryBySHA(ctx context.Context, jobID, expectedSHA string, req scriptgen.GenerateRequest) (scriptgen.RemoteFinalJobResult, error) {
+	if a == nil || a.client == nil {
+		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("remote final-job adapter is not configured")
+	}
+	id := strings.TrimSpace(jobID)
+	want := strings.ToLower(strings.TrimSpace(expectedSHA))
+	if id == "" || want == "" {
+		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("delivery restart requires a job id and an expected SHA-256")
+	}
+	current, pollErr := a.client.Poll(ctx, id)
+	if strings.EqualFold(strings.TrimSpace(current.SHA256), want) {
+		// A terminal remote failure still returns a useful receipt. Only a
+		// transport-level miss with no artifact identity blocks the restart.
+		pollErr = nil
+	}
+	if pollErr != nil {
+		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("verify final-job artifact before delivery restart: %w", pollErr)
+	}
+	if !strings.EqualFold(strings.TrimSpace(current.SHA256), want) {
+		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf(
+			"delivery restart refused: job %s artifact SHA %q does not match expected %q", id, current.SHA256, want)
+	}
+	return a.AttachFinalJobForDelivery(ctx, id, true, req)
 }
 
 // AttachFinalJobForDelivery is the resuming half of the delivery contract: a

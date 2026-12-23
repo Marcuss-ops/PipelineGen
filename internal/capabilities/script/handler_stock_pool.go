@@ -78,6 +78,12 @@ func (h *HandlerGenerate) checkStockPool(ctx context.Context, ref scriptpkg.Stoc
 	}
 	check.PoolDriveFiles = fact.DriveFiles
 	check.PoolCertified = fact.Certified
+	// The shuffle may select the shortest certified asset in the folder. A
+	// declared window that outlasts it would compile into a plan the Master
+	// refuses at PUBLISHING_DOCUMENTS, after voice, render and handoff.
+	if problem := stockWindowProblem("pool "+ref.ID, ref.StartMs, ref.EndMs, fact.MinDurationUS); problem != "" {
+		check.Problems = append(check.Problems, problem)
+	}
 	if fact.DriveFiles == 0 {
 		check.Problems = append(check.Problems, "la cartella stock "+ref.ID+" non contiene file video: il pool non può fornire alcuna scena")
 		return

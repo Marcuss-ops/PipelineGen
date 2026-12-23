@@ -250,6 +250,11 @@ func (g scriptStockFoldersGate) PreflightStockPool(ctx context.Context, folderID
 		reason := stockPoolAssetVerdict(resolution.Asset)
 		if reason == "" {
 			fact.Certified++
+			// The Master shuffles over every certified candidate, so the
+			// shortest one decides the maximum safe source window.
+			if duration := resolution.Asset.Duration.Microseconds(); duration > 0 && (fact.MinDurationUS <= 0 || duration < fact.MinDurationUS) {
+				fact.MinDurationUS = duration
+			}
 			continue
 		}
 		fact.NotAssemblyReady = append(fact.NotAssemblyReady, name+": "+reason)

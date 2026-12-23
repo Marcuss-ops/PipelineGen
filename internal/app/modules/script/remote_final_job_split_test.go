@@ -40,6 +40,11 @@ func (splitTestSegments) PrepareFinalJobVideoSegment(context.Context, scriptfina
 func splitTestAdapter(t *testing.T, capabilities []string) *RemoteFinalJobAdapter {
 	t.Helper()
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodOptions &&
+			(r.URL.Path == "/api/v1/jobs/pre" || r.URL.Path == "/api/v1/assets/prewarm" || strings.HasSuffix(r.URL.Path, "/finalize")) {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
 		if r.Method != http.MethodGet || r.URL.Path != "/api/v1/jobs/capabilities" {
 			t.Errorf("unexpected request %s %s", r.Method, r.URL.Path)
 			http.NotFound(w, r)
@@ -293,5 +298,35 @@ func TestSplitPrepareNotSentTagsThePreSendFailure(t *testing.T) {
 	}
 	if !errors.Is(err, cause) {
 		t.Fatalf("tagged error = %v, want the cause preserved", err)
+	}
+}
+
+// TestFinalJobCapabilitiesRefuseAMasterWithoutPREPARERoute pins TP-01: the
+// capability inventory can come from a healthy process while the route that
+// actually creates the final job is not mounted (the 2026-12-23 wrong-binary
+// incident). The route probe must win before PREPARE is attempted.
+func TestFinalJobCapabilitiesRefuseAMasterWithoutPREPARERoute(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.Method == http.MethodOptions && r.URL.Path == "/api/v1/jobs/pre":
+			http.NotFound(w, r)
+		case r.Method == http.MethodOptions:
+			w.WriteHeader(http.StatusNoContent)
+		case r.Method == http.MethodGet && r.URL.Path == "/api/v1/jobs/capabilities":
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"capabilities":["` + scriptgen.FinalJobOverlayProjectionCapability + `"]}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	adapter := &RemoteFinalJobAdapter{
+		client:   remotejob.New(server.URL, "test-token"),
+		segments: splitTestSegments{},
+	}
+	err := adapter.CheckFinalJobCapabilities(context.Background(), scriptgen.GenerateRequest{FinalJob: true})
+	if err == nil || !strings.Contains(err.Error(), "FINAL_JOB_ROUTE_UNAVAILABLE") {
+		t.Fatalf("error = %v, want FINAL_JOB_ROUTE_UNAVAILABLE before submit", err)
 	}
 }

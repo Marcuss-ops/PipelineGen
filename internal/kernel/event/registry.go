@@ -41,6 +41,7 @@ func Canonical() []Identity {
 		{"MetadataEnrichRequested", MetadataEnrichRequested},
 		{"ImageDriveDeliveryRequested", ImageDriveDeliveryRequested},
 		{"ClipDriveDeliveryRequested", ClipDriveDeliveryRequested},
+		{"AssetCertificationDecision", AssetCertificationDecision},
 		{"ArtifactStagedV1", ArtifactStagedV1},
 
 		// Envelope schema versions.

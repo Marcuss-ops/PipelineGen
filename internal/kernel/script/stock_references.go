@@ -51,6 +51,11 @@ type StockReference struct {
 	Index     int
 	SceneID   string
 	SegmentID string
+	// StartMs/EndMs are the declared source window. They are carried on the
+	// normalized reference so both the preflight and the submit path can
+	// refuse a window longer than the certified source before any render.
+	StartMs int64
+	EndMs   int64
 	// Kind is StockReferenceKindAsset, ...DriveFile, ...Folder, ...Ambiguous or
 	// ...Invalid. Empty means the binding named no source at all.
 	Kind string
@@ -114,6 +119,8 @@ func stockReferenceFromBinding(itemID, project string, index int, binding StockB
 		Index:     index,
 		SceneID:   strings.TrimSpace(binding.SceneID),
 		SegmentID: strings.TrimSpace(binding.SegmentID),
+		StartMs:   binding.StartMs,
+		EndMs:     binding.EndMs,
 		PoolSlot:  binding.IsPool(),
 	}
 	if id := strings.TrimSpace(binding.AssetID); id != "" {

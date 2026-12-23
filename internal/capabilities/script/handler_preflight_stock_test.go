@@ -327,20 +327,21 @@ func TestScriptPreflightRejectsStockExtradataWithoutAssemblyFacts(t *testing.T) 
 	}
 }
 
-func TestScriptPreflightWarnsWhenStockFolderBelongsToAnotherProject(t *testing.T) {
+func TestScriptPreflightRejectsStockFolderFromAnotherProject(t *testing.T) {
 	// r12: the request pointed at the Augias folder while the project was
-	// DeGennaro. The pool is Master-expanded, so the file identity is unknown:
-	// the verdict is a warning, never a refusal.
+	// DeGennaro. TP-13 (2026-12-23): a foreign pool is a wrong payload and
+	// blocks the submit with STOCK_FOLDER_FOREIGN instead of a green warning.
 	folders := fakeFolderReader{names: map[string]string{"1augiasOnlyFolderId001": "AUGIAS RAW 2026"}}
 	stock := fakeStockReader{}
 	rec := postPreflightTo(t, newPreflightRouterWithStock(t, nil, stock, folders), preflightR12Payload)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("status=%d body=%s, want 422", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
 	for _, want := range []string{
-		`"ok":true`,
+		`"ok":false`,
 		`"kind":"pool"`,
+		"STOCK_FOLDER_FOREIGN",
 		"non appartiene al progetto dichiarato",
 		"AUGIAS RAW 2026",
 	} {
@@ -362,7 +363,7 @@ func TestScriptPreflightAcceptsMatchingStockFolder(t *testing.T) {
 	}
 }
 
-func TestScriptPreflightFailsWhenClipDurationDiffersFromCatalog(t *testing.T) {
+func TestScriptPreflightWarnsWhenClipDurationDiffersFromCatalog(t *testing.T) {
 	assets := fakeAssetReader{facts: map[string]AssetPreflightFact{
 		"clip-53": {
 			ClipID: "clip-53", LifecycleState: "ACTIVE", AssetState: "READY",
@@ -375,7 +376,10 @@ func TestScriptPreflightFailsWhenClipDurationDiffersFromCatalog(t *testing.T) {
 		t.Fatalf("status=%d body=%s", rec.Code, rec.Body.String())
 	}
 	body := rec.Body.String()
-	for _, want := range []string{"CLIP_DURATION_MISMATCH", "[0,53010]ms", "catalogo=52010ms"} {
+	if strings.Contains(body, "CLIP_DURATION_MISMATCH") {
+		t.Fatalf("a length mismatch must no longer block the job: %s", body)
+	}
+	for _, want := range []string{"CLIP_WINDOW_CLAMPED", "richiesti 53010ms", "certificati 52010ms"} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("body missing %q: %s", want, body)
 		}

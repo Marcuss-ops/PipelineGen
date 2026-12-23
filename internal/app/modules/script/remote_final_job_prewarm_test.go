@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
@@ -104,5 +105,44 @@ func TestPrewarmOverlayArtifactRequiresWorkerPin(t *testing.T) {
 	})
 	if adapter.prewarmRuns != nil {
 		t.Fatal("prewarm batcher was created without a client")
+	}
+}
+
+// TestCollectMediaPlanClipIDsDedupesAndPreservesOrder pins TP-13: explicit
+// media-plan clips are offered to the prewarm by identity, while a plan with
+// no explicit clips yields none (the stock-pool path stays bounded).
+func TestCollectMediaPlanClipIDsDedupesAndPreservesOrder(t *testing.T) {
+	req := scriptgen.GenerateRequest{
+		FinalJob: true,
+	}
+	req.MediaPlan.Intro = &mediadomain.VisualSlotPlan{
+		Clips: []mediadomain.VisualClip{
+			{AssetID: "clip-b"}, {AssetID: "clip-a"}, {AssetID: "clip-b"},
+		},
+		CandidateAssetIDs: []string{"clip-a", "clip-c"},
+	}
+	req.MediaPlan.PostSegments = []mediadomain.PostSegmentVisualPlan{{
+		SegmentID: "epilogue",
+		VisualSlotPlan: mediadomain.VisualSlotPlan{
+			Clips: []mediadomain.VisualClip{{AssetID: "clip-d"}},
+		},
+	}}
+	req.MediaPlan.Assignments = []mediadomain.SegmentMediaAssignment{{
+		Asset: mediadomain.MediaRef{ClipID: "clip-e", AssetID: "clip-c"},
+	}}
+	req.MediaPlan.Sources = []mediadomain.SegmentMediaSource{{AssetID: "clip-f"}}
+
+	got := collectMediaPlanClipIDs(req)
+	want := []string{"clip-b", "clip-a", "clip-c", "clip-d", "clip-e", "clip-f"}
+	if len(got) != len(want) {
+		t.Fatalf("ids = %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("ids[%d] = %q, want %q (all=%v)", i, got[i], want[i], got)
+		}
+	}
+	if empty := collectMediaPlanClipIDs(scriptgen.GenerateRequest{FinalJob: true}); len(empty) != 0 {
+		t.Fatalf("empty media plan yielded %v", empty)
 	}
 }

@@ -174,7 +174,11 @@ type StockFolderPreflightReader interface {
 type StockPoolPreflightFact struct {
 	DriveFiles int
 	Certified  int
-	Unindexed  []string
+	// MinDurationUS is the shortest certified source in the pool. A pool
+	// window longer than this can be assigned to that source by the Master's
+	// shuffle and fail in PUBLISHING_DOCUMENTS; zero means "not measured".
+	MinDurationUS int64
+	Unindexed     []string
 	// NotAssemblyReady names the indexed files whose measured bitstream is not
 	// VELOX_ASSEMBLY_READY_V1, with the deficiencies that refused them.
 	NotAssemblyReady []string
@@ -249,6 +253,9 @@ type ScriptPreflightPorts struct {
 	// RecentScripts reads the delivered narratives the duplicate gate compares
 	// against. nil leaves the check explicitly unverified.
 	RecentScripts scriptports.RecentNarrativeReader
+	// RecentFailures reads terminal failed/cancelled submit attempts so a
+	// third run of the same payload can be refused before it queues.
+	RecentFailures RecentFailedSubmitReader
 	// VoiceForLanguage resolves the configured Edge voice for a language.
 	// nil leaves the voice/language check unverified (it is then enforced by
 	// the TTS runner gate, but the preflight cannot name the pair early).
@@ -297,6 +304,7 @@ type assetWindowPreflightCheck struct {
 	FPSDen                   int64    `json:"fps_den,omitempty"`
 	CertificateStatus        string   `json:"certificate_status"`
 	Problem                  string   `json:"problem,omitempty"`
+	Warning                  string   `json:"warning,omitempty"`
 }
 
 // stockPreflightCheck is the per-source JSON verdict. Resolved mirrors the
@@ -378,6 +386,10 @@ type preflightReport struct {
 	StockRefs int                   `json:"stock_refs"`
 	Stock     []stockPreflightCheck `json:"stock,omitempty"`
 	Errors    []string              `json:"errors,omitempty"`
+	// DuplicateRetry is "verified" when the retry-budget ledger answered and
+	// "unverified" when no reader is wired. It is audit metadata, not a
+	// warning: an unwired guard is not a payload defect.
+	DuplicateRetry string `json:"duplicate_retry,omitempty"`
 	// Warnings are contract mismatches the submit can still admit, kept
 	// distinct from Errors so a warning never reads as a pass and never blocks.
 	Warnings []string `json:"warnings,omitempty"`
@@ -509,6 +521,16 @@ func (h *HandlerGenerate) SetRecentScriptsPreflight(reader scriptports.RecentNar
 	h.preflightRecentScripts = reader
 }
 
+// SetRecentFailedSubmitPreflight wires the retry-budget ledger. A nil reader
+// leaves the guard explicitly unverified in preflight and disables it at
+// submit, never reporting an unproven green as a verified pass.
+func (h *HandlerGenerate) SetRecentFailedSubmitPreflight(reader RecentFailedSubmitReader) {
+	if h == nil {
+		return
+	}
+	h.preflightRecentFailures = reader
+}
+
 // SetVoiceLanguagePreflight wires the configured voice lookup used by POST
 // /preflight to refuse a certified voice/language impossibility (Remy + it-IT
 // on Edge) before TTS spends attempts or produces French audio.
@@ -581,6 +603,7 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	collectStockSubtitleWarnings(env, &report)
 	collectStockSummary(env, &report)
 	h.collectScriptOverlap(ctx, env, &report)
+	h.collectDuplicateRetryGuard(ctx, env, &report)
 	// The submit path is the boundary where a statistically impossible
 	// small-model budget stops being advisory: refuse it with 422 before the
 	// run spends LLM/TTS/render time. payloadlint keeps the advisory band.

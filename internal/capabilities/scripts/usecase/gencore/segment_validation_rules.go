@@ -343,7 +343,7 @@ func segmentTotalBounds(plan *scriptpkg.ResolvedGenerationPlan, settings segment
 // Clip introductions are narration too: an explicit min_words and max_words are
 // hard bounds. The old 2x-target ceiling inflated max_words 24 to 36 (the
 // context-14 regression) and the branch never enforced a declared minimum.
-func validateClipOnlySegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string, settings segmentValidationSettings, report *segmentValidationReport) {
+func validateClipOnlySegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts []string, settings segmentValidationSettings, tolerated map[int]struct{}, report *segmentValidationReport) {
 	for i, text := range texts {
 		budget := segmentBudgetFor(plan, i, settings.segmentTolerancePercent)
 		actual := textutil.CountWords(text)
@@ -360,7 +360,14 @@ func validateClipOnlySegmentTexts(plan *scriptpkg.ResolvedGenerationPlan, texts 
 				fmt.Sprintf("segment[%d] clip introduction is missing required facts %q", i, missingFacts))
 			continue
 		}
-		if actual < budget.Min || (budget.Max > 0 && actual > budget.Max) {
+		belowMin := actual < budget.Min
+		if _, toleratedDeficit := tolerated[i]; toleratedDeficit {
+			// The run-level soft-floor ledger already accepted this bounded
+			// deficit. A second clip-only revalidation must not relitigate the
+			// same word-count gate; facts, maximum and totals still apply.
+			belowMin = false
+		}
+		if belowMin || (budget.Max > 0 && actual > budget.Max) {
 			report.Valid = false
 			report.InvalidIndexes = append(report.InvalidIndexes, i)
 			reason := fmt.Sprintf("segment[%d] clip introduction words=%d below effective minimum=%d requested_minimum=%d target=%d",
@@ -419,7 +426,7 @@ func validateSegmentTextsWithSoftFloor(plan *scriptpkg.ResolvedGenerationPlan, t
 		}
 	}
 	if clipOnlySegments {
-		validateClipOnlySegmentTexts(plan, texts, settings, &report)
+		validateClipOnlySegmentTexts(plan, texts, settings, tolerated, &report)
 		return report
 	}
 

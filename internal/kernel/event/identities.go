@@ -114,6 +114,13 @@ const (
 	// semantic index and the Drive archive are different readers with
 	// different failure semantics.
 	ClipDriveDeliveryRequested = "youtube.clip.drive_delivery.requested.v1"
+
+	// AssetCertificationDecision is the transactional audit event emitted when
+	// a clip's certification receipt is re-committed. It is deliberately
+	// consumed by an ack-only outbox handler: the decision is already persisted
+	// in media_assets, and re-emitting it without a consumer made the media
+	// outbox worker retry the same row thousands of times per day.
+	AssetCertificationDecision = "asset.certification.decision"
 )
 
 // Canonical envelope schema_version values.

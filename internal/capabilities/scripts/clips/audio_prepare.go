@@ -376,8 +376,16 @@ func ApplyFixedPlaybackWindow(scene *contract.Scene, clip *contract.ClipReferenc
 	if endUS == 0 {
 		endUS = sourceDurationUS
 	}
-	if startUS < 0 || endUS <= startUS || endUS > sourceDurationUS {
-		return fmt.Errorf("source window [%d,%d]ms exceeds original audio duration %dms", playback.SourceInMS, playback.SourceOutMS, sourceDurationUS/1000)
+	// A declared window longer than the certified source is normalized to the
+	// whole source. This is what makes microclip intros viable: the editor may
+	// write 10 s, the renderer honestly uses the 2.8 s that exist, and the job
+	// is not refused for an editorial length choice (2026-12-23).
+	if startUS >= sourceDurationUS || endUS > sourceDurationUS {
+		startUS = 0
+		endUS = sourceDurationUS
+	}
+	if startUS < 0 || endUS <= startUS {
+		return fmt.Errorf("source window [%d,%d]ms is structurally invalid", playback.SourceInMS, playback.SourceOutMS)
 	}
 	playbackEndUS := endUS
 	if playback.UseFullClip {

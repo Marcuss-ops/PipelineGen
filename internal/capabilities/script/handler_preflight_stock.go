@@ -316,11 +316,19 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 	}
 	fact, found, err := reader.PreflightAssetFacts(ctx, req.ClipID)
 	if err != nil {
-		check.Problems = []string{"catalogo non consultabile: " + err.Error()}
+		// TP-02: a probe timeout is a named operational verdict; the old
+		// generic message made the operator re-run instead of checking the
+		// catalog transport.
+		detail := strings.ToLower(err.Error())
+		code := "ASSET_PROBE_FAILED"
+		if strings.Contains(detail, "timeout") || strings.Contains(detail, "deadline") || strings.Contains(detail, "timed out") {
+			code = "ASSET_PROBE_TIMEOUT"
+		}
+		check.Problems = []string{"catalogo non consultabile: " + err.Error() + " [" + code + "]"}
 		return check
 	}
 	if !found {
-		check.Problems = []string{"asset non trovato nel catalogo: nessuna riga in media_assets per l'id (atteso local_path o drive_link)"}
+		check.Problems = []string{"asset non trovato nel catalogo: nessuna riga in media_assets per l'id (atteso local_path o drive_link) [ASSET_NOT_REGISTERED]"}
 		return check
 	}
 	check.DurationMS = fact.DurationMS
@@ -350,7 +358,7 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 		check.Problems = append(check.Problems, "asset_state="+fallbackValue(fact.AssetState, "sconosciuto")+" (serve READY)")
 	}
 	if fact.DurationMS <= 0 {
-		check.Problems = append(check.Problems, "durata sconosciuta (duration_ms<=0: il renderer non ha una finestra valida)")
+		check.Problems = append(check.Problems, "durata sconosciuta (duration_ms<=0: il renderer non ha una finestra valida) [ASSET_DURATION_UNVERIFIED]")
 	} else if alignedMS := kernelmedia.FrameAlignedDurationMSFloor(fact.DurationMS, kernelmedia.CanonicalFPSNum, kernelmedia.CanonicalFPSDen); alignedMS > 0 && alignedMS != fact.DurationMS {
 		// Ticket 12: a container duration such as 75,010ms at 24 fps describes
 		// 1,800 frames (75,000ms), not 1,800.24. The old preflight was green and
@@ -398,17 +406,23 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 		if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") && fact.StreamDurationMS > 0 {
 			windowBoundMS = fact.StreamDurationMS
 		}
-		if _, err := scriptpkg.ResolveClipPlaybackWindow(window.StartMS, window.DurationMS, windowBoundMS); err != nil {
-			windowCheck.Problem = fmt.Sprintf("CLIP_DURATION_MISMATCH [%d,%d): %s", window.StartMS, window.StartMS+window.DurationMS, err.Error())
+		resolved, windowErr := scriptpkg.ResolveClipPlaybackWindow(window.StartMS, window.DurationMS, windowBoundMS)
+		if windowErr != nil {
+			windowCheck.Problem = fmt.Sprintf("CLIP_WINDOW_INVALID [%d,%d): %s", window.StartMS, window.StartMS+window.DurationMS, windowErr.Error())
 			check.Problems = append(check.Problems, windowCheck.Problem)
+		} else if resolved.DurationMS != window.DurationMS && window.DurationMS > 0 {
+			windowCheck.Warning = fmt.Sprintf(
+				"CLIP_WINDOW_CLAMPED [%d,%d): richiesti %dms, certificati %dms; userò %dms",
+				window.StartMS, window.StartMS+window.DurationMS, window.DurationMS, windowBoundMS, resolved.DurationMS)
+			check.Warnings = append(check.Warnings, windowCheck.Warning)
 		}
 		if strings.EqualFold(strings.TrimSpace(fact.MediaType), "video") {
 			physicalMS := fact.StreamDurationMS
 			if physicalMS <= 0 {
 				physicalMS = fact.DurationMS
 			}
-			if physicalMS > 0 {
-				if err := validateRequestedFramesAgainstCatalog(window.StartMS, window.DurationMS, physicalMS); err != nil {
+			if physicalMS > 0 && windowErr == nil {
+				if err := validateRequestedFramesAgainstCatalog(resolved.StartMS, resolved.DurationMS, physicalMS); err != nil {
 					windowCheck.Problem = err.Error()
 					check.Problems = append(check.Problems, fmt.Sprintf("scene %s: %s", window.SceneID, err.Error()))
 				}
@@ -547,6 +561,30 @@ func stockBindingKey(kind string) string {
 	}
 }
 
+// stockWindowProblem refuses a declared source window that cannot fit the
+// certified duration. A 1 ms tolerance absorbs container clock rounding; the
+// Master itself rejects the compiled plan with source_range_out_of_bounds
+// when source_in + source_duration exceeds the asset duration.
+func stockWindowProblem(label string, startMS, endMS, durationUS int64) string {
+	if endMS <= 0 || durationUS <= 0 {
+		// No window or no measured duration: the pool gate reports this as
+		// unverified elsewhere; it must not become a false refusal here.
+		return ""
+	}
+	startUS := startMS * 1000
+	endUS := endMS * 1000
+	if startUS < 0 || endUS <= startUS {
+		return label + ": finestra sorgente non valida (start_ms=" + fmt.Sprint(startMS) + ", end_ms=" + fmt.Sprint(endMS) + ")"
+	}
+	windowUS := endUS - startUS
+	if windowUS <= durationUS+1000 {
+		return ""
+	}
+	return fmt.Sprintf(
+		"%s: STOCK_SOURCE_RANGE_OUT_OF_BOUNDS: finestra %d ms supera la durata certificata %d ms (source_in_us=%d source_duration_us=%d asset_duration_us=%d); riduci end_ms o usa un asset piu' lungo",
+		label, endMS-startMS, durationUS/1000, startUS, windowUS, durationUS)
+}
+
 // preflightStockCheck is the pure verdict for one stock source, split from the
 // HTTP handler so the rules can be unit-tested without a router or a database.
 func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg.StockReference, folders map[string]string) stockPreflightCheck {
@@ -574,7 +612,7 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 		// resolvable by the registry the handoff reads. A shuffle over a folder
 		// with one unindexed file is a pool that can fail at 85% (tickets
 		// 50/54), so that is a problem, not a warning.
-		check.Warnings = append(check.Warnings, h.stockFolderWarnings(ctx, ref, folders)...)
+		check.Problems = append(check.Problems, h.stockFolderProblems(ctx, ref, folders)...)
 		h.checkStockPool(ctx, ref, &check)
 		return check
 	}
@@ -596,6 +634,8 @@ func (h *HandlerGenerate) preflightStockCheck(ctx context.Context, ref scriptpkg
 	}
 	if fact.DurationUS <= 0 {
 		check.Problems = append(check.Problems, "durata sconosciuta nel registro (duration_us<=0: il Master non ha una finestra valida)")
+	} else if problem := stockWindowProblem("binding "+stockCheckLabel(check), ref.StartMs, ref.EndMs, fact.DurationUS); problem != "" {
+		check.Problems = append(check.Problems, problem)
 	}
 	if !check.Certified {
 		check.Problems = append(check.Problems, "SHA-256 assente nel registro: il riferimento non è certificabile dal Master")
@@ -663,12 +703,12 @@ func stockCheckLabel(check stockPreflightCheck) string {
 	return strings.Join(parts, "/")
 }
 
-// stockFolderWarnings names a folder that cannot belong to the declared project
-// (r12: the payload pointed at the Augias folder while the project was
-// DeGennaro). It is a warning, never a verdict: Drive folder naming is
-// editorial, so a mismatch asks the operator to check rather than refusing a
-// payload that may be perfectly deliberate.
-func (h *HandlerGenerate) stockFolderWarnings(ctx context.Context, ref scriptpkg.StockReference, folders map[string]string) []string {
+// stockFolderProblems names a pool folder that cannot belong to the declared
+// project (r12: the payload pointed at the Augias folder while the project was
+// DeGennaro; 2026-12-23: Whack payload pointed at the Corrado Malanga pool).
+// The folder is the pool the Master expands, so a foreign folder is a wrong
+// payload, not an editorial nuance: it blocks the submit with a typed code.
+func (h *HandlerGenerate) stockFolderProblems(ctx context.Context, ref scriptpkg.StockReference, folders map[string]string) []string {
 	name, cached := folders[ref.ID]
 	if !cached && h.preflightFolders != nil {
 		resolved, found, err := h.preflightFolders.PreflightStockFolderName(ctx, ref.ID)
@@ -689,7 +729,7 @@ func (h *HandlerGenerate) stockFolderWarnings(ctx context.Context, ref scriptpkg
 		return nil
 	}
 	return []string{fmt.Sprintf(
-		"la cartella Drive %q (%s) non appartiene al progetto dichiarato %q: verifica la folder_id",
+		"STOCK_FOLDER_FOREIGN: la cartella Drive %q (%s) non appartiene al progetto dichiarato %q: verifica la folder_id",
 		name, ref.ID, project)}
 }
 

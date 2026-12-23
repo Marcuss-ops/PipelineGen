@@ -202,6 +202,28 @@ func (a *RemoteFinalJobAdapter) buildFinalJobPrewarmItems(ctx context.Context, r
 		}
 	}
 
+	// 1b. TP-13: explicit media-plan clips are the exact sources the final
+	// timeline will copy (intro, post-segments, locked assignments and
+	// required sources). They used to be missed by the prewarm, which warmed a
+	// speculative pool instead; every plan clip is offered here by identity.
+	if a.media != nil {
+		for _, clipID := range collectMediaPlanClipIDs(req) {
+			asset, err := a.ResolveFinalJobAsset(ctx, clipID)
+			if err != nil {
+				log.Printf("asset prewarm media-plan clip=%s skipped: %v", clipID, err)
+				continue
+			}
+			source := firstPrewarmValue(asset.SourceURI, asset.URL)
+			if !strings.HasPrefix(strings.ToLower(source), "https://") {
+				continue
+			}
+			add(remotejob.AssetPrewarmItem{
+				SHA256: asset.SHA256, SourceURI: source, SizeBytes: asset.SizeBytes,
+				Kind: "video", MIMEType: "video/mp4", CertifyVideo: true,
+			})
+		}
+	}
+
 	// 2. Explicit stock bindings are metadata-only in the final handoff. The
 	// canonical builder treats AssetID as the Drive identity when no link is
 	// present; mirror that rule instead of inventing a second mapping.
