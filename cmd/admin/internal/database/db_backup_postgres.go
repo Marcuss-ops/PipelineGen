@@ -109,12 +109,12 @@ func RunDBBackupPostgres(ctx context.Context, args []string) error {
 		return fmt.Errorf("stat final dump: %w", err)
 	}
 	return json.NewEncoder(os.Stdout).Encode(map[string]any{
-		"path":          finalPath,
-		"container":     c,
-		"size_bytes":    info.Size(),
-		"verified":      true,
-		"pruned_old":    pruned,
-		"completed_at":  time.Now().UTC().Format(time.RFC3339),
+		"path":         finalPath,
+		"container":    c,
+		"size_bytes":   info.Size(),
+		"verified":     true,
+		"pruned_old":   pruned,
+		"completed_at": time.Now().UTC().Format(time.RFC3339),
 	})
 }
 

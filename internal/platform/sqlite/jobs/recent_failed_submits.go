@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // FailedSubmitAttempt is one terminal failed/cancelled script.generate row as
