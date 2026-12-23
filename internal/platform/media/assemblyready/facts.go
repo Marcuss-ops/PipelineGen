@@ -73,6 +73,10 @@ const (
 	// measured the facts. A row without it was indexed before the bitstream
 	// audit existed, so its facts are UNKNOWN — not canonical.
 	MetaVideoProbe = "video_probe"
+	// MetaVideoStreamDurationMS is the measured duration of the video stream
+	// (v:0), bounded by its frame count. It is part of the certificate cache
+	// round-trip: losing it would widen source windows back to the container.
+	MetaVideoStreamDurationMS = "video_stream_duration_ms"
 )
 
 // ProbeToolFFprobe is the MetaVideoProbe value written by this package.
@@ -296,7 +300,7 @@ func (f VideoFacts) Metadata() map[string]string {
 		metadata[MetaVideoFirstPacketPTS] = strconv.FormatFloat(f.FirstPacketPTSTime, 'f', 6, 64)
 	}
 	if f.StreamDuration > 0 {
-		metadata["video_stream_duration_ms"] = strconv.FormatInt(f.StreamDuration.Milliseconds(), 10)
+		metadata[MetaVideoStreamDurationMS] = strconv.FormatInt(f.StreamDuration.Milliseconds(), 10)
 	}
 	return metadata
 }
@@ -338,6 +342,9 @@ func FromMetadata(get func(string) string) (VideoFacts, bool) {
 		GOPAligned:         parseBool(get(MetaVideoGOPAligned)),
 		FirstFrameKeyframe: parseBool(get(MetaVideoFirstFrameKeyframe)),
 		ClosedGOP:          parseBool(get(MetaVideoClosedGOP)),
+	}
+	if durationMS := int64OrZero(get(MetaVideoStreamDurationMS)); durationMS > 0 {
+		facts.StreamDuration = time.Duration(durationMS) * time.Millisecond
 	}
 	// A zero B-frame count is a valid certification, so a missing or malformed
 	// field cannot silently become zero. -1 is the in-memory "not measured"

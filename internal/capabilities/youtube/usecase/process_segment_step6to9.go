@@ -30,6 +30,7 @@ import (
 
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 // step6to9_SubtitlesDriveWriter is the canonical owner of Steps 6-9.
@@ -64,6 +65,24 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 	localPath string,
 	fileHash string,
 	policyVer string,
+) (*detail.ResolvedTextBundle, error) {
+	return u.step6to9_SubtitlesDriveWriterWithFacts(ctx, cmd, out, clipID, startSec, endSec, localPath, fileHash, policyVer, assemblyready.VideoFacts{})
+}
+
+// step6to9_SubtitlesDriveWriterWithFacts is the TP-15 path: the certification
+// facts measured by certifyCanonicalPublish are handed to Step 9 so the clip is
+// never decoded a second time. A zero facts value falls back to measuring.
+func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriterWithFacts(
+	ctx context.Context,
+	cmd youtubetypes.ProcessSegmentCommand,
+	out *youtubetypes.ProcessSegmentResult,
+	clipID string,
+	startSec int,
+	endSec int,
+	localPath string,
+	fileHash string,
+	policyVer string,
+	certifyFacts assemblyready.VideoFacts,
 ) (*detail.ResolvedTextBundle, error) {
 	// txtPath is the canonical transcript file path referenced by a
 	// CROSS-PACKAGE consumer — clipindexer.lookupTranscriptPath reads
@@ -134,7 +153,7 @@ func (u *ProcessYouTubeSegmentUseCase) step6to9_SubtitlesDriveWriter(
 	// in metadata_json in the SAME commit. A consumer then reads them instead
 	// of re-probing the file (or discovering the defect after a production
 	// spent voice, overlays and a render on it).
-	clipAsset.VideoFacts = u.measureAssemblyFacts(ctx, clipID, localPath)
+	clipAsset.VideoFacts = u.measureAssemblyFactsWithFacts(ctx, clipID, localPath, certifyFacts)
 	clipAsset, metadataEnrichmentJSON, prepErr := u.prepareCommitMetadata(ctx, clipAsset, cmd, clipID, startSec, endSec, bundle)
 	if prepErr != nil {
 		return nil, u.fail(out, prepErr)

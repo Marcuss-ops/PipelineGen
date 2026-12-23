@@ -3,9 +3,11 @@ package buildbundle
 import (
 	"context"
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 	storage "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite"
 	"go.uber.org/zap"
 )
@@ -20,6 +22,10 @@ type Databases struct {
 	// Jobs is the execution-plane handle when the canonical split is enabled;
 	// it remains nil only for explicit rollback/staged deployments.
 	Jobs *storage.SQLiteDB
+
+	// Certificates is the persistent L2 cache for assemblyready.ProbeVideo
+	// (TP-15). Best effort: nil means in-process L1 only.
+	Certificates *storage.VideoCertificateStore
 
 	// doctorCancel/doctorDone own the asynchronous DB-08 boot check started by
 	// runBootDoctor. Close cancels and joins it BEFORE closing any handle so the
@@ -39,6 +45,11 @@ func (d *Databases) Close() {
 	}
 	// Close the compatibility adapter before DatabaseSet. Attached adapters do
 	// not own the primary handle; DatabaseSet remains the sole owner.
+	if d.Certificates != nil {
+		assemblyready.ClearCertificateStore(d.Certificates)
+		_ = d.Certificates.Close()
+		d.Certificates = nil
+	}
 	if d.DualPool != nil {
 		_ = d.DualPool.Close()
 	}
@@ -101,6 +112,23 @@ func InitDatabases(ctx context.Context, cfg *config.Config, log *zap.Logger) (*D
 		return nil, fmt.Errorf("init databases: open media dual pool: %w", err)
 	}
 	dbs.DualPool = dualPool
+
+	// TP-15: global ffprobe concurrency cap + persistent certificate cache.
+	// The cache is derived state: an unavailable file degrades to L1 misses
+	// instead of blocking startup.
+	assemblyready.SetFFprobeMaxConcurrent(cfg.Concurrency.FFprobeMaxConcurrent)
+	certPath := filepath.Join(cfg.Storage.CacheFullPath(), "media_certificates.db.sqlite")
+	if certStore, certErr := storage.OpenVideoCertificateStore(certPath, log); certErr != nil {
+		log.Warn("video certificate cache unavailable; continuing with in-memory cache only",
+			zap.String("path", certPath), zap.Error(certErr))
+		assemblyready.ConfigureCertificateStore(nil)
+	} else {
+		dbs.Certificates = certStore
+		assemblyready.ConfigureCertificateStore(certStore)
+		log.Info("video certificate cache wired",
+			zap.String("path", certPath),
+			zap.Int("ffprobe_max_concurrent", assemblyready.FFprobeMaxConcurrent()))
+	}
 
 	// DB-08: read-only health gate in warning mode. Asynchronous by design so
 	// a large primary DB cannot delay startup; findings go to the log and to

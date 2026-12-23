@@ -33,19 +33,31 @@ func (u *ProcessYouTubeSegmentUseCase) certifyCanonicalPublish(
 	out *youtubetypes.ProcessSegmentResult,
 	clipID, localPath, fileHash string,
 ) (string, string, error) {
+	path, hash, _, err := u.certifyCanonicalPublishWithFacts(ctx, out, clipID, localPath, fileHash)
+	return path, hash, err
+}
+
+// certifyCanonicalPublishWithFacts is the TP-15 variant that also returns the
+// measured VideoFacts of the certified bytes. Callers thread them into Step 9
+// so the clip is not decoded a second time by measureAssemblyFacts.
+func (u *ProcessYouTubeSegmentUseCase) certifyCanonicalPublishWithFacts(
+	ctx context.Context,
+	out *youtubetypes.ProcessSegmentResult,
+	clipID, localPath, fileHash string,
+) (string, string, assemblyready.VideoFacts, error) {
 	if u == nil || strings.TrimSpace(u.media.FFmpegPath) == "" {
-		return localPath, fileHash, nil
+		return localPath, fileHash, assemblyready.VideoFacts{}, nil
 	}
 
 	ffprobePath := assemblyready.FFprobePath(u.media.FFmpegPath)
-	_, repaired, err := assemblyready.CertifyClip(ctx, u.media.FFmpegPath, ffprobePath, localPath)
+	facts, repaired, err := assemblyready.CertifyClip(ctx, u.media.FFmpegPath, ffprobePath, localPath)
 	if err != nil {
 		typed := NewExtractionError(FailureCodeInvalidLocalArtifact, false,
 			fmt.Sprintf("canonical publish gate for %s: %v", clipID, err), err)
-		return "", "", u.fail(out, typed)
+		return "", "", assemblyready.VideoFacts{}, u.fail(out, typed)
 	}
 	if !repaired {
-		return localPath, fileHash, nil
+		return localPath, fileHash, facts, nil
 	}
 
 	info, statErr := os.Stat(localPath)
@@ -53,14 +65,14 @@ func (u *ProcessYouTubeSegmentUseCase) certifyCanonicalPublish(
 		typed := NewExtractionError(FailureCodeInvalidLocalArtifact, false,
 			fmt.Sprintf("canonical publish gate: certified clip %q missing or zero-size (stat_err=%v)", localPath, statErr),
 			statErr)
-		return "", "", u.fail(out, typed)
+		return "", "", assemblyready.VideoFacts{}, u.fail(out, typed)
 	}
 	hash, hashErr := u.core.Hash.SHA256File(localPath)
 	if hashErr != nil || hash == "" {
 		typed := NewExtractionError(FailureCodeHashFailed, false,
 			fmt.Sprintf("canonical publish gate: hash.SHA256File failed for %q (err=%v)", localPath, hashErr),
 			hashErr)
-		return "", "", u.fail(out, typed)
+		return "", "", assemblyready.VideoFacts{}, u.fail(out, typed)
 	}
 
 	out.Item.LocalPath = localPath
@@ -72,5 +84,5 @@ func (u *ProcessYouTubeSegmentUseCase) certifyCanonicalPublish(
 		zap.String("clip_id", clipID),
 		zap.String("local_path", localPath),
 		zap.Int64("size_bytes", info.Size()))
-	return localPath, hash, nil
+	return localPath, hash, facts, nil
 }

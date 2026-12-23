@@ -158,6 +158,21 @@ func buildClipAsset(
 // on disk and on Drive, and a row with no video_probe is UNKNOWN to the
 // consumer — a different, honest answer from "verified canonical".
 func (u *ProcessYouTubeSegmentUseCase) measureAssemblyFacts(ctx context.Context, clipID, localPath string) map[string]string {
+	return u.measureAssemblyFactsWithFacts(ctx, clipID, localPath, assemblyready.VideoFacts{})
+}
+
+// measureAssemblyFactsWithFacts carries the TP-15 handoff: facts already
+// measured by certifyCanonicalPublish are serialized as-is (no second
+// -count_frames decode of the same bytes). Only a zero facts value (probe mode
+// without toolchain, direct callers) falls back to measuring.
+func (u *ProcessYouTubeSegmentUseCase) measureAssemblyFactsWithFacts(ctx context.Context, clipID, localPath string, measured assemblyready.VideoFacts) map[string]string {
+	if measured.FrameCount > 0 {
+		if problems := measured.Deficiencies(); len(problems) > 0 {
+			u.core.Log.Warn("youtube clip is not assembly-ready",
+				zap.String("clip_id", clipID), zap.Strings("deficiencies", problems))
+		}
+		return measured.Metadata()
+	}
 	facts, err := assemblyready.ProbeVideo(ctx, assemblyready.FFprobePath(u.media.FFmpegPath), localPath)
 	if err != nil {
 		u.core.Log.Warn("youtube clip: assembly-ready probe failed; the row declares no video facts",

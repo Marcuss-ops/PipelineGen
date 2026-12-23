@@ -59,6 +59,12 @@ type ConcurrencyConfig struct {
 	// claimed media outbox batch. Default 4 matches the worker default; 1
 	// restores the historical serial drain.
 	MediaOutboxConcurrency int `yaml:"media_outbox_concurrency" env:"VELOX_MEDIA_OUTBOX_CONCURRENCY" default:"4"`
+
+	// FFprobeMaxConcurrent bounds concurrent real `ffprobe -count_frames`
+	// certificate probes across the whole process (assemblyready semaphore,
+	// TP-15). Zero restores the host-derived default max(2, NumCPU/4). Cache
+	// hits and coalesced singleflight waiters never consume a slot.
+	FFprobeMaxConcurrent int `yaml:"ffprobe_max_concurrent" env:"VELOX_FFPROBE_MAX_CONCURRENT" default:"0"`
 }
 
 // TranslationConfig holds translation-service policy (FASE 9 VO-OPERATIONAL-READINESS, July 2026).

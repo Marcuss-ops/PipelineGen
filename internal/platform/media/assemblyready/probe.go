@@ -72,6 +72,11 @@ func FFprobePath(ffmpegPath string) string {
 // unreadable file, a missing stream or a malformed response is an error, never
 // a zero-value VideoFacts that would read as "everything is wrong" or, worse,
 // be skipped.
+//
+// Since TP-15 the measurement is served through the SHA-256 certificate cache
+// (in-process L1 + optional persistent L2) and every real execution runs under
+// the global ffprobe semaphore. Same bytes + same toolchain + same policy yield
+// the same VideoFacts, so retries, waves and sibling callers reuse one decode.
 func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, error) {
 	path = strings.TrimSpace(path)
 	if path == "" {
@@ -80,9 +85,12 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	if strings.TrimSpace(ffprobePath) == "" {
 		ffprobePath = FFprobePath("")
 	}
-	ctx, cancel := context.WithTimeout(ctx, probeTimeout)
-	defer cancel()
+	return probeVideoCached(ctx, ffprobePath, path)
+}
 
+// runFFprobe is the raw uncached ffprobe invocation. Callers own the timeout
+// and the concurrency slot.
+func runFFprobe(ctx context.Context, ffprobePath, path string) (VideoFacts, error) {
 	args := []string{
 		"-v", "error",
 		"-select_streams", "v:0",

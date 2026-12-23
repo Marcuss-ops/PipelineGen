@@ -50,6 +50,7 @@ import (
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
 // ProcessYouTubeSegmentUseCase is the canonical per-segment pipeline.
@@ -182,6 +183,7 @@ func (u *ProcessYouTubeSegmentUseCase) Execute(ctx context.Context, cmd youtubet
 	// binary coordinates (LocalPath + ContentSHA256) are surfaced on `out`
 	// by step2_CacheLookup on the hit path.
 	var fileHash, localPath string
+	var certifyFacts assemblyready.VideoFacts
 	if cacheHit {
 		fileHash = out.Item.ContentSHA256
 		localPath = out.Item.LocalPath
@@ -225,7 +227,7 @@ func (u *ProcessYouTubeSegmentUseCase) Execute(ctx context.Context, cmd youtubet
 	// non-canonical in its GOP/timing; anything not assembly-ready is
 	// normalized in place here, and the hash/size that Step 8 uploads and
 	// Step 9 commits are re-measured on the repaired bytes.
-	localPath, fileHash, err = u.certifyCanonicalPublish(ctx, &out, clipID, localPath, fileHash)
+	localPath, fileHash, certifyFacts, err = u.certifyCanonicalPublishWithFacts(ctx, &out, clipID, localPath, fileHash)
 	if err != nil {
 		return out, err
 	}
@@ -241,7 +243,7 @@ func (u *ProcessYouTubeSegmentUseCase) Execute(ctx context.Context, cmd youtubet
 	// bundle can be nil when TextTrackResolver is nil OR all 5
 	// priorities failed; Step 10's contract is fail-closed on
 	// nil bundle (empty transcript, empty cues, no error).
-	_, err = u.step6to9_SubtitlesDriveWriter(ctx, cmd, &out, clipID, startSec, endSec, localPath, fileHash, policyVer)
+	_, err = u.step6to9_SubtitlesDriveWriterWithFacts(ctx, cmd, &out, clipID, startSec, endSec, localPath, fileHash, policyVer, certifyFacts)
 	if err != nil {
 		return out, err
 	}

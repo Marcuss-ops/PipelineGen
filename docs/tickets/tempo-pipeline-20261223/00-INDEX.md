@@ -42,7 +42,7 @@ Regola di chiusura: ogni ticket richiede (1) commit che contiene la modifica, (2
 | [TP-11](TP-11-profilo-editoriale-payload.md) | Profilo editoriale unico e generatore payload corretto | P0 | PRONTO codice — payload rigenerati, lint verde; live dopo deploy |
 | [TP-09](TP-09-allineamento-binario-route-capability.md) | Allineamento binario/route/capability all'avvio | P0 | PARZIALE — probe lati Producer; self-check Master fuori repo |
 | [TP-14](TP-14-chiusura-commit-e-verifica.md) | Chiusura: commit dei fix, test interrotti, verifica deploy | P0 | PRONTO codice — commit e suite verde; deploy/live rimandati |
-| [TP-15](TP-15-certifica-una-volta-sola.md) | Certifica una volta sola: cache probe ffprobe e semaforo globale | P0 | APERTO — 23/12: 18 ffprobe su 24 core, GPU 0%, 2 decodifiche per clip |
+| [TP-15](TP-15-certifica-una-volta-sola.md) | Certifica una volta sola: cache probe ffprobe e semaforo globale | P0 | PRONTO codice+test — misura live wave dopo deploy |
 
 ### P1 — attesa, osservabilità, consegna
 
