@@ -192,6 +192,15 @@ func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnv
 		return nil, job.DeferredAfter(longformRetryDelay(h.longformRetryAfter),
 			"script longform lane busy: retry when the running longform finishes")
 	}
+	if lane != nil && h.log != nil {
+		laneName := "longform"
+		if IsVerbatimEnvelope(env) {
+			laneName = "verbatim"
+		}
+		h.log.Info("script_longform_lane_acquired",
+			zap.String("lane", laneName),
+			zap.Int("lane_capacity", lane.Capacity()))
+	}
 	var diskLease DiskReservation
 	if h.diskGate != nil && h.diskEstimateBytes > 0 {
 		owner := fmt.Sprintf("script.generate:%s:%d", "longform", time.Now().UnixNano())
