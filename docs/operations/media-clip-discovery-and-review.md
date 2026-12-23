@@ -207,6 +207,19 @@ Two traps this exists for (both seen in production on 2026-12-23):
 
 Do not use `--skip-index` when you are about to quote a number to the user.
 
+For the whole `Clips` tree (every subject at once) use the fleet pass instead of one call
+per subject; it walks Drive once and prints a table with the verdict per subject:
+
+```bash
+./scripts/with-velox-auth python3 ops/tools/clips_fleet_count.py \
+  --json-out /var/tmp/clipsfleet/fleet.json \
+  --markdown-out ops/reports/clips-fleet-count-20261223.md
+```
+
+Note: `bin/admin drive-ls -recursive` has a hard 5-minute timeout and silently skips
+the folders it did not reach (exit code non-zero). Walk the tree one top-level category
+at a time in parallel and pass the merged listing with `--drive-ls-file`.
+
 ## Upload a large artifact (>512 MB) to Drive
 
 Long-form masters are 785–1065 MB and the MCP Drive connector refuses files above ~512 MB. Do not write a `/tmp` script or download the file locally to re-upload it by hand: use the canonical admin command, which streams the file through the same chunked/resumable uploader as the renderer.
