@@ -756,7 +756,7 @@ def main(argv=None) -> int:
                         help="full_folder flags unexpected assets; batch_subset separates surrounding assets")
     parser.add_argument("--inventory-state", default="",
                         help="state.json path used to authorise full_folder unexpected-asset issues")
-    parser.add_argument("--api-base", default=os.environ.get("VELOX_BASE_URL", "http://127.0.0.1:8000"))
+    parser.add_argument("--api-base", default=(os.environ.get("VELOX_BASE_URL") or "http://127.0.0.1:8000"))
     parser.add_argument("--token", default=os.environ.get("VELOX_ADMIN_TOKEN", ""))
     args = parser.parse_args(argv)
 

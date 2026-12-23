@@ -188,7 +188,7 @@ def main() -> int:
     if not token:
         print("VELOX_ADMIN_TOKEN mancante: usa ./scripts/with-velox-auth", file=sys.stderr)
         return 2
-    client = Client(os.environ.get("VELOX_BASE_URL", "http://127.0.0.1:8000"), token)
+    client = Client((os.environ.get("VELOX_BASE_URL") or "http://127.0.0.1:8000").rstrip("/"), token)
 
     try:
         all_items = client.search_folder(args.folder_id)
