@@ -303,7 +303,11 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 		// long runtime are judged here, so short canaries and tests keep their
 		// existing acceptance surface.
 		if canonicalTimeline.DurationUS >= EditorialMinDurationUS {
-			if err := ValidateEditorialBudget(compiledAudioPlan); err != nil {
+			// Measure the epilogue as the payload's DECLARED epilogue scene and
+			// judge it against the declared duration contract, not against the
+			// measured runtime and "everything after the last clip"
+			// (ticket JOBWASTE-08).
+			if err := scriptaudio.ValidateEditorialBudgetFor(compiledAudioPlan, epilogueSceneIDs(req), req.ScriptParams.MinDurationMS, req.ScriptParams.MaxDurationMS); err != nil {
 				if scriptaudio.EditorialBudgetGateIsStrict(req.EditorialGatePolicy) {
 					cause := fmt.Errorf("editorial budget certification failed: %w", err)
 					r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
@@ -755,6 +759,16 @@ func wordBudgetShortfall(req contract.GenerateRequest) error {
 	}
 	estimate := duration.EstimateRequestDurationForLanguage(
 		spec, req.Intro, req.Outro, req.TTSRate, string(req.SourceLanguage))
+	// In a final job the post-segment codas are materialized as fixed-media
+	// audio scenes and extend the certified master (v21: 2 571 s). Counting
+	// them here only when they will exist keeps the gate aligned with the
+	// preflight (ST-03): without this a valid 30-45 min final job is refused
+	// before TTS (v22, 2026-12-23) even though its codas fill the runtime.
+	if req.FinalJob {
+		for _, post := range req.MediaPlan.PostSegments {
+			estimate.EstimatedMS += post.TargetDurationMs
+		}
+	}
 	if estimate.UnknownSegments > 0 {
 		// Not provable here: payloadcheck/preflight own the UNPROVEN verdict.
 		return nil
