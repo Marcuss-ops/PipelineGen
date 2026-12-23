@@ -335,9 +335,23 @@ func validateFFProbeReport(
 	if diff < 0 {
 		diff = -diff
 	}
+	// Frame-derived tolerance: the container duration after a stream-copy cut
+	// can differ from the requested window by at most a couple of frames. The
+	// old flat 1.0s slack accepted a visibly short clip; the frame bound still
+	// absorbs boundary rounding (12s vs 11.7s is fine) while refusing the 2.4s
+	// EOF shortfall of ticket JOBWASTE-11.
 	tolerance := expected * 0.05
-	if tolerance < 1.0 {
-		tolerance = 1.0
+	if report.FPS > 0 {
+		frameTolerance := 3 / report.FPS
+		if frameTolerance < 0.35 {
+			frameTolerance = 0.35
+		}
+		if frameTolerance < tolerance {
+			tolerance = frameTolerance
+		}
+	}
+	if tolerance < 0.25 {
+		tolerance = 0.25
 	}
 	if diff > tolerance {
 		return NewExtractionError(FailureCodeFFProbeValidationFailed, false,

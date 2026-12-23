@@ -471,6 +471,26 @@ func (s *ExtractionService) stageSectionBlocksStreaming(
 			// bytes are the whole source (mirror hit). Without it the file starts at
 			// the block, and consumers must seek block-relative instead.
 			streamCopied := prepareCtx.SourceWindow == nil && !source.ForceKeyframes
+			// A block file that came back shorter than its window means the source
+			// ended before the window did (EOF truncation). Refuse the block here
+			// instead of cutting a short clip that only fails later in ffprobe.
+			if facts != nil {
+				if shortfall, truncated := stagedBlockTruncated(block, facts.DurationSeconds, block.EndSec-block.StartSec, prepareCtx.SourceWindow != nil); truncated {
+					truncErr := NewExtractionError(
+						FailureCodeSectionStagingTruncated, false,
+						fmt.Sprintf("staged section %s truncated by the source EOF: requested %.1fs, got %.1fs (shortfall %.1fs)",
+							section, block.EndSec-block.StartSec, facts.DurationSeconds, shortfall), nil)
+					if s.log != nil {
+						s.log.Warn("youtube staged section truncated; refusing to cut a short clip",
+							zap.String("video_id", videoID),
+							zap.String("section", section),
+							zap.Float64("requested_seconds", block.EndSec-block.StartSec),
+							zap.Float64("staged_seconds", facts.DurationSeconds))
+					}
+					notify(block, stagedBlockOutcome{Err: truncErr, Attempted: true})
+					return
+				}
+			}
 			ready := &stagedSection{
 				Block:        block,
 				Path:         prepareCtx.LocalPath,

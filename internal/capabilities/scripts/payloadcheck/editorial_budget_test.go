@@ -62,3 +62,16 @@ func TestEditorialBudgetFindingsAreWarningsUnlessStrictIsRequested(t *testing.T)
 		t.Fatal("strict editorial budget findings must reject the payload")
 	}
 }
+
+func TestEditorialBudgetRejectsTrailingNarrationAfterLastClip(t *testing.T) {
+	item := canaryEditorialItem(32, 48_000, 1100)
+	// A narrated coda after the last clip (not the declared epilogue) longer
+	// than the epilogue ceiling: accepted here it would fail the runtime
+	// measured budget after TTS.
+	item.ScriptParams.Segments = append(item.ScriptParams.Segments,
+		scriptpkg.ScriptSegment{ID: "coda-narrata", Kind: "narration", SourceText: strings.Repeat("coda ", 1500), TargetWords: 1500})
+	got := strings.Join(editorialBudgetErrors(item, "canary"), "\n")
+	if !strings.Contains(got, "EPILOGUE_WORD_BUDGET_EXCEEDED trailing narration after the last clip") {
+		t.Fatalf("errors = %q, want EPILOGUE_WORD_BUDGET_EXCEEDED on the trailing coda", got)
+	}
+}

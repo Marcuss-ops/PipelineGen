@@ -59,6 +59,12 @@ func (s *ExtractionService) extractFanOut(
 	// staging the source sections would download a file the fan-out is about
 	// to skip. Check the same authoritative cache the per-segment pipeline
 	// uses before paying the network cost.
+	// Refuse a window that asks for seconds past the real end of the source
+	// BEFORE any download: a section truncated at EOF used to burn a download
+	// plus a local cut and then fail in step5a with ffprobe_validation_failed
+	// (2026-12-23, 18 jobs). Unknown source duration disables the check.
+	sourceDuration := s.sourceDurationForWindowCheck(ctx, req, videoID)
+	beyondSource := segmentWindowsBeyondSource(segments, sourceDuration)
 	missingIndexes := make([]int, 0, len(segments))
 	cachedSegments := make([]bool, len(segments))
 	cacheHits := 0
@@ -70,7 +76,16 @@ func (s *ExtractionService) extractFanOut(
 			cacheHits++
 			continue
 		}
+		if _, refused := beyondSource[i]; refused {
+			continue
+		}
 		missingIndexes = append(missingIndexes, i)
+	}
+	if len(beyondSource) > 0 && s.log != nil {
+		s.log.Warn("youtube segment windows refused past the source EOF before any download",
+			zap.String("video_id", videoID),
+			zap.Int("refused_segments", len(beyondSource)),
+			zap.Float64("source_duration_seconds", sourceDuration))
 	}
 	blocks := sectionBlocksForSegmentIndexes(segments, missingIndexes)
 	if s.log != nil {
@@ -174,8 +189,20 @@ func (s *ExtractionService) extractFanOut(
 							zap.Any("recover", r))
 					}
 				}()
+				if refused, ok := beyondSource[i]; ok {
+					results[i] = failedFanOutResult(youtubetypes.ProcessSegmentResult{}, seg, i, driveFolderID, driveFolderPath, refused)
+					return
+				}
 				outcome := <-segmentReady[i]
 				if outcome.Err != nil && (outcome.Attempted || errors.Is(outcome.Err, context.Canceled) || errors.Is(outcome.Err, context.DeadlineExceeded)) {
+					// A typed staging verdict (e.g. the block was truncated by the
+					// source EOF) keeps its own code so the operator sees the real
+					// cause instead of a generic shared-stage failure.
+					var typed *ExtractionError
+					if errors.As(outcome.Err, &typed) {
+						results[i] = failedFanOutResult(youtubetypes.ProcessSegmentResult{}, seg, i, driveFolderID, driveFolderPath, typed)
+						return
+					}
 					err := NewExtractionError(
 						FailureCodeSectionStagingFailed,
 						sectionStagingRetryable(outcome.Err),

@@ -24,6 +24,11 @@ import (
 // media file that cut-eligibility decisions need. It is produced ONCE per
 // extraction (probe of the staged full source) and never mutated afterwards.
 type MediaFacts struct {
+	// DurationSeconds is the probed container duration. Zero means the probe
+	// did not report one (unknown). The extraction fanout uses it to refuse a
+	// staged section truncated by the source EOF before any clip is cut
+	// (2026-12-23, 18 jobs wasted on 306-318s windows of a 315.6s source).
+	DurationSeconds      float64
 	VideoCodec           string
 	PixelFormat          string
 	Width                int

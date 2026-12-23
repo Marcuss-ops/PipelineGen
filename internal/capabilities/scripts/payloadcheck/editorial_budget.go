@@ -80,6 +80,27 @@ func editorialBudgetErrors(item *scriptpkg.GenerationItemV2, ref string) []strin
 			ref, strings.Join(epilogueIDs, ","), epilogueWords, bounds.MaxEpilogueWords))
 	}
 
+	// Trailing narration after the last original clip placement is the
+	// runtime's fallback epilogue measurement ("everything after the last
+	// clip"). It must respect the same ceiling as the declared epilogue, or a
+	// payload that passes here fails the measured editorial budget after TTS
+	// (2026-12-23, 10 jobs with an 11min narrated coda).
+	if lastClip := lastClipPlacementIndex(segments); lastClip >= 0 {
+		trailingWords := 0
+		trailingIDs := make([]string, 0, 2)
+		for _, seg := range segments[lastClip+1:] {
+			if !isNarratedSegment(seg) || isEpilogueSegment(seg) {
+				continue
+			}
+			trailingWords += declaredSegmentWords(seg)
+			trailingIDs = append(trailingIDs, editorialBudgetSegmentLabel(seg))
+		}
+		if trailingWords > bounds.MaxEpilogueWords {
+			out = append(out, fmt.Sprintf("%s: EPILOGUE_WORD_BUDGET_EXCEEDED trailing narration after the last clip %s declares %d words, max %d",
+				ref, strings.Join(trailingIDs, ","), trailingWords, bounds.MaxEpilogueWords))
+		}
+	}
+
 	// Narrated bridges (raccordi) must stay short when the body alternates
 	// with original clip cutaways.
 	if hasNoVoiceoverClips {
@@ -195,4 +216,16 @@ func editorialBudgetSegmentLabel(seg scriptpkg.ScriptSegment) string {
 		return strings.TrimSpace(seg.Kind)
 	}
 	return "<unnamed>"
+}
+
+// lastClipPlacementIndex returns the index of the last original clip placement
+// in the payload, or -1 when the payload declares none.
+func lastClipPlacementIndex(segments []scriptpkg.ScriptSegment) int {
+	last := -1
+	for i, seg := range segments {
+		if isClipPlacement(seg) {
+			last = i
+		}
+	}
+	return last
 }

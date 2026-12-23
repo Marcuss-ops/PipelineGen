@@ -51,6 +51,7 @@ func factsFromInfo(info *mediaexec.MediaInfo) *mediaexec.MediaFacts {
 		return nil
 	}
 	return &mediaexec.MediaFacts{
+		DurationSeconds:      info.Duration.Seconds(),
 		VideoCodec:           info.VideoCodec,
 		PixelFormat:          info.PixelFormat,
 		VideoExtradataSHA256: info.VideoExtradataSHA256,

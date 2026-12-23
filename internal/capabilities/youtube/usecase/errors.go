@@ -123,6 +123,12 @@ const (
 	// causes are retryable at the job boundary; unknown downloader failures are
 	// terminal until the downloader can classify them without parsing text.
 	FailureCodeSectionStagingFailed FailureCode = "section_staging_failed"
+
+	// FailureCodeSectionStagingTruncated marks a staged section whose probed
+	// duration is shorter than the requested window: the source ended before
+	// the window did. Terminal — re-downloading the same seconds cannot extend
+	// the source; the payload window itself must be fixed.
+	FailureCodeSectionStagingTruncated FailureCode = "section_staging_truncated"
 )
 
 // ExtractionError is the typed error the canonical use case returns
