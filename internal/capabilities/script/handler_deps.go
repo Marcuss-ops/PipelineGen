@@ -101,6 +101,7 @@ func NewScriptFlowHandler(deps ScriptFlowDeps) *ScriptFlowHandler {
 	gen.SetBackgroundPreflight(deps.Preflight.Background)
 	gen.SetSemanticProbe(deps.Preflight.Script.Semantic)
 	gen.SetRecentScriptsPreflight(deps.Preflight.Script.RecentScripts)
+	gen.SetRecentFailedSubmitPreflight(deps.Preflight.Script.RecentFailures)
 	gen.SetVoiceLanguagePreflight(deps.Preflight.Script.VoiceForLanguage)
 	gen.SetClipSemanticPreflight(deps.Preflight.Script.ClipSemantic)
 

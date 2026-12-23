@@ -127,6 +127,9 @@ type HandlerGenerate struct {
 	// preflightRecentScripts reads delivered narratives for the duplicate-text
 	// gate. Optional: nil reports the gate as unverified.
 	preflightRecentScripts scriptports.RecentNarrativeReader
+	// preflightRecentFailures reads terminal failed submit attempts for the
+	// duplicate-retry budget. Optional: nil leaves the gate unverified.
+	preflightRecentFailures RecentFailedSubmitReader
 	// preflightClipSemantic compares an intro/coda clip with the episode
 	// theme. Optional: nil reports each bound clip as CLIP_SEMANTIC_UNMEASURED
 	// instead of a silent pass.
@@ -229,6 +232,14 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 	// 50/54). Apply the same gate the preflight reports, at the submit boundary.
 	if problems := h.stockSubmissionErrors(c.Request.Context(), cmd.Envelope); len(problems) > 0 {
 		writeStockSubmissionError(c, problems)
+		return
+	}
+
+	// The retry-budget gate is submit-side as well: a preflight-only guard is
+	// bypassable by calling /generate directly. Two terminal failures with the
+	// same canonical bytes are enough to stop the third longform queue entry.
+	if problems := h.duplicateRetryProblems(c.Request.Context(), cmd.Envelope); len(problems) > 0 {
+		writeDuplicateRetrySubmissionError(c, problems)
 		return
 	}
 

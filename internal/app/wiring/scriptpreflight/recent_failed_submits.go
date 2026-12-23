@@ -1,0 +1,39 @@
+package scriptpreflight
+
+import (
+	"context"
+	"time"
+
+	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
+	sqlitejobs "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/jobs"
+)
+
+// recentFailedSubmitsAdapter maps the job store's terminal attempt rows onto
+// the narrow retry-budget port the script capability consumes.
+type recentFailedSubmitsAdapter struct {
+	store *sqlitejobs.SQLiteStore
+}
+
+func NewRecentFailedSubmitsAdapter(store *sqlitejobs.SQLiteStore) scriptapi.RecentFailedSubmitReader {
+	if store == nil {
+		return nil
+	}
+	return &recentFailedSubmitsAdapter{store: store}
+}
+
+func (a *recentFailedSubmitsAdapter) RecentFailedSubmits(ctx context.Context, project string, since time.Time, limit int) ([]scriptapi.RecentFailedSubmit, error) {
+	rows, err := a.store.RecentFailedSubmits(ctx, project, since, limit)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]scriptapi.RecentFailedSubmit, 0, len(rows))
+	for _, row := range rows {
+		out = append(out, scriptapi.RecentFailedSubmit{
+			JobID:         row.JobID,
+			CorrelationID: row.CorrelationID,
+			PayloadSHA256: row.PayloadSHA256,
+			CreatedAt:     row.CreatedAt,
+		})
+	}
+	return out, nil
+}
