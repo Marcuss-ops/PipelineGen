@@ -1,10 +1,9 @@
 //go:build ignore
 
 // One-off operational helper: tombstone superseded v1 assets in the PG media
-// SSOT after their Drive files were trashed. Run with the service env loaded:
-//
-//	set -a; . /etc/pipelinegen/pipelinegen.env; set +a
-//	go run ./ops/jobs/rai_garlasco_20261221/tombstone_old_assets.go <asset-id>...
+// SSOT after their Drive files were trashed. Load the service environment
+// through scripts/with-velox-auth (never read a credential file directly),
+// then: go run ./ops/jobs/rai_garlasco_20261221/tombstone_old_assets.go <asset-id>...
 package main
 
 import (
