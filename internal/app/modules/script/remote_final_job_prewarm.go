@@ -53,6 +53,14 @@ func finalJobAssetPrewarmEnabled() bool {
 	}
 }
 
+// finalJobPrewarmPoolNeeded reports whether speculative stock-pool expansion
+// can ever be consumed by the final builder. clip_only requests place explicit
+// clips only (appendExpandedStockPoolScene is unreachable), so warming the
+// pool there is 100% waste.
+func finalJobPrewarmPoolNeeded(req scriptgen.GenerateRequest) bool {
+	return req.MediaMode != scriptpkg.MediaModeClipOnly
+}
+
 func finalJobPrewarmMaxBytes() int64 {
 	raw := strings.TrimSpace(knobs.String("VELOX_ASSET_PREWARM_MAX_BYTES"))
 	if raw == "" {
@@ -214,13 +222,24 @@ func (a *RemoteFinalJobAdapter) buildFinalJobPrewarmItems(ctx context.Context, r
 				continue
 			}
 			source := firstPrewarmValue(asset.SourceURI, asset.URL)
-			if !strings.HasPrefix(strings.ToLower(source), "https://") {
+			driveID := strings.TrimSpace(asset.DriveFileID)
+			if !strings.HasPrefix(strings.ToLower(source), "https://") && driveID == "" {
+				// No locator the Master can fetch: a Drive-only catalog asset used
+				// to be skipped here, so clip-only plans offered NOTHING useful and
+				// the worker downloaded the same bytes again in PREPARE (v21: 21/21
+				// speculative pool assets wasted = 262 MB, 46 real clips warm = 0).
 				continue
 			}
-			add(remotejob.AssetPrewarmItem{
-				SHA256: asset.SHA256, SourceURI: source, SizeBytes: asset.SizeBytes,
+			item := remotejob.AssetPrewarmItem{
+				SHA256: asset.SHA256, SizeBytes: asset.SizeBytes,
 				Kind: "video", MIMEType: "video/mp4", CertifyVideo: true,
-			})
+			}
+			if strings.HasPrefix(strings.ToLower(source), "https://") {
+				item.SourceURI = source
+			} else {
+				item.DriveFileID = driveID
+			}
+			add(item)
 		}
 	}
 
@@ -261,6 +280,13 @@ func (a *RemoteFinalJobAdapter) buildFinalJobPrewarmItems(ctx context.Context, r
 	// one query per file. Pool items are cache-only: certifying hundreds of
 	// speculative candidates would spend more worker time than it saves; the
 	// final job certifies the clips it actually places.
+	if !finalJobPrewarmPoolNeeded(req) {
+		// A clip_only plan binds every visual to an explicit clip; the final
+		// builder never expands the stock pool there. Offering speculative pool
+		// clips was pure transfer waste (v21: prewarm_offered 21 = wasted 21,
+		// 262 MB). Explicit plan clips were already offered in step 1b.
+		return items
+	}
 	folderID, err := scriptgen.FinalJobStockPoolFolder(req)
 	if err != nil || strings.TrimSpace(folderID) == "" || a.stock == nil || a.media == nil {
 		return items

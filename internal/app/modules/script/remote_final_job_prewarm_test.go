@@ -146,3 +146,18 @@ func TestCollectMediaPlanClipIDsDedupesAndPreservesOrder(t *testing.T) {
 		t.Fatalf("empty media plan yielded %v", empty)
 	}
 }
+
+// TestFinalJobPrewarmPoolNeededSkipsClipOnly pins the v21 waste: a clip_only
+// plan binds explicit clips and never expands the stock pool, yet the prewarm
+// offered 21 speculative pool assets (all wasted, 262 MB). The pool expansion
+// must be skipped for clip_only and kept for stock_only/mixed.
+func TestFinalJobPrewarmPoolNeededSkipsClipOnly(t *testing.T) {
+	if finalJobPrewarmPoolNeeded(scriptgen.GenerateRequest{MediaMode: scriptpkg.MediaModeClipOnly}) {
+		t.Fatal("clip_only must not expand the speculative stock pool")
+	}
+	for _, mode := range []scriptpkg.MediaMode{scriptpkg.MediaModeStockOnly, scriptpkg.MediaModeMixed, ""} {
+		if !finalJobPrewarmPoolNeeded(scriptgen.GenerateRequest{MediaMode: mode}) {
+			t.Fatalf("mode %q must keep the stock-pool prewarm", mode)
+		}
+	}
+}

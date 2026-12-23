@@ -1,6 +1,6 @@
 # Wave ST — Indice · 2026-12-23
 
-**Stato:** 4/4 PRONTI (codice + test offline) · chiusura live da certificare
+**Stato:** 5/5 PRONTI (codice + test offline) · chiusura live da certificare
 **Obiettivo:** [GOAL.md](GOAL.md)
 
 | ID | Ticket | Priorità | Stato | File principali |
@@ -9,6 +9,7 @@
 | [ST-02](ST-02-finalizzatore-locale-clip-only.md) | Finalizzatore locale ufficiale clip-only (`finalization.mode`) | P0 | PRONTO (codice+test) | `internal/capabilities/scripts/finaljob/local_clip_submitter.go`, `internal/app/modules/script/finalization_mode_submitter.go`, `internal/platform/config/types.go`, `internal/app/wiring/wire_script.go` |
 | [ST-03](ST-03-preflight-runtime-allineati.md) | Preflight allineato al runtime (clip primaria + durata code) | P0 | PRONTO (codice+test) | `internal/capabilities/script/handler_preflight_visual_coverage.go`, `handler_preflight_editorial.go` |
 | [ST-04](ST-04-coalescing-fixed-media.md) | Coalescing render fixed-media burn-in identici | P1 | PRONTO (codice+test) | `internal/capabilities/scripts/runner_localized_render_coalesce.go` |
+| [ST-05](ST-05-prewarm-clip-only-inutile.md) | prewarm asset: pool speculativo inutile in clip_only (262 MB sprecati in v21) | P1 | PRONTO (test offline) |
 
 ## Evidenze che hanno originato la wave
 
