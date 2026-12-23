@@ -1,0 +1,62 @@
+# TP-14 · Chiusura: commit dei fix, test interrotti, verifica deploy
+
+**Stato:** IN CORSO — commit e test completo in esecuzione
+**Priorità:** P0
+**Area:** working tree `refactored/`, `go build ./... && go test ./...`, deploy Producer/Master
+**Evidenza:** alla fine dell'export della sessione del 23/12 (10:05Z) il working tree di `refactored/` ha **40 file modificati/nuovi non committati** (28 modificati + 12 nuovi, inclusi tutti i fix TP-01…TP-07) e l'ultima modifica (`prepare_whack_fx_payloads.py`) è seguita da `go build ./... && go test ./...` **senza risultato registrato**. Inoltre `ops/reports/pipeline-api-time-audit-20261223.md` e `ops/jobs/.../prepare_whack_fx_payloads.py` non sono committati.
+
+[Indice della wave](00-INDEX.md) · Correlati: [TP-01](TP-01-preflight-probe-rotta-capability-remota.md), [TP-06](TP-06-guardia-retry-duplicati.md), [TP-07](TP-07-finestre-clip-microclip.md), [TP-11](TP-11-profilo-editoriale-payload.md)
+
+## Problema
+
+Il lavoro della sessione (i gate P0 che chiudono i buchi del 23/12) esiste solo nel filesystem locale. Un `git checkout`, un riavvio, un'altra sessione o un deploy da HEAD perderebbero tutto. La verifica completa non è stata registrata: l'ultimo `go test ./...` delle 09:52Z passava con un solo FAIL preesistente (`TestCredentialFileStaysBehindTheAuthWrapper`, corretto alle 09:56Z), ma dopo le modifiche di TP-07 e TP-11 non c'è un esito.
+
+Inoltre la sessione ha consumato tempo in igiene improvvisata: 167 grep, 81 script Python usa-e-getta, file temporanei in `/tmp`, poll manuali. Serve una procedura di chiusura riutilizzabile.
+
+## Dove intervenire
+
+- `refactored/` (commit, test)
+- (`ops/reports/`, `ops/jobs/longform_batch_20261223/` — sono dentro il repo principale? verificare il repo radice)
+- deploy Producer/Master/Worker
+
+## Soluzione passo per passo
+
+1. **Revisione del diff.** Rivedere per area: preflight/stock (`handler_preflight*.go`, `clip_window.go`, `fixed_window_validation.go`), retry (`preflight_duplicate_retry.go`, `recent_failed_submits.go`, `payload_identity.go`), outbox (`outbox_ack_handler.go`, `identities.go`, `registry.go`, `build_outbox_handlers.go`), delivery (`remote_final_job.go`), script operativi (`prepare_whack_fx_payloads.py`, `tombstone_old_assets.go`, `clips_submit.py`), report. Verificare che ogni modifica risponda a un ticket di questa wave o delle wave precedenti.
+2. **Separare in commit logici.** Almeno: (a) preflight fail-fast TP-01/02/03, (b) guardia retry TP-06, (c) outbox ack TP-04, (d) delivery restart TP-05, (e) clamp finestre TP-07, (f) payload Whack TP-11, (g) report audit. Ogni commit con messaggio che cita l'ID ticket.
+3. **Chiudere la verifica interrotta.** Eseguire `go build ./... && go test ./...` per intero e salvare l'esito nel ticket; se qualcosa fallisce, correggere prima del commit. Verificare in particolare i test toccati da TP-07 (`clip_window`, `fixed_window_validation`, `handler_preflight_fixed_windows`, `handler_preflight_stock`, `handler_preflight_test`).
+4. **Check-ticket e registro.** `bash scripts/ci/check-tickets.sh docs/tickets/00-INDEX.md docs/tickets/tempo-pipeline-20261223` deve passare; aggiornare lo stato di ogni ticket con commit hash ed esito dei test.
+5. **Deploy coordinato.** Producer con il nuovo commit, Master 51 e Worker 57 allineati (TP-09). Dopo il deploy: `/health` con commit atteso, eventuali migrazioni DB, e un preflight negativo/positivo di prova.
+6. **Verifica live minima.** Un preflight negativo (rotta rotta simulata o payload con finestra clampata) e un payload Whack che supera preflight + lint. Solo dopo i tre submit (uno per variante).
+7. **Igiene operativa.** Spostare gli script di ispezione riutilizzabili in `ops/tools/` (TP-08) e rimuovere i file temporanei da `/tmp`; non lasciare lavori non committati a fine sessione.
+8. **Chiusura amministrativa.** Aggiornare `docs/tickets/00-INDEX.md` con la voce della wave TP e lo stato reale (committato, distribuito, verificato live).
+
+## Test da aggiungere
+
+- Nessun test nuovo: la verifica è suites esistenti + check-tickets + prova live documentata.
+
+```bash
+cd refactored
+go build ./...
+go test ./... -count=1
+bash scripts/ci/check-tickets.sh docs/tickets/00-INDEX.md docs/tickets/tempo-pipeline-20261223
+git status --short   # deve essere vuoto dopo i commit
+```
+
+## Criteri di chiusura
+
+- [ ] `git status` pulito sul repository attivo: tutti i fix della wave committati con riferimento al ticket.
+- [ ] `go build ./... && go test ./...` verde con esito allegato.
+- [ ] Producer, Master 51 e Worker 57 sulla versione attesa dopo il deploy (`/health`).
+- [ ] `check-tickets.sh` passa sui file della wave.
+- [ ] Un job Whack completo consegnato con i nuovi gate attivi.
+
+## Non fare
+
+- Non committare tutto in un unico commit opaco: serve tracciabilità ticket→commit.
+- Non dichiarare chiusi i ticket TP-01…TP-07 solo per il test locale: manca deploy e prova live.
+
+## Stato operativo — 2026-12-23
+
+- Revisione del diff completata; il working tree contiene i fix TP-01…TP-07 + TP-11/13 + TP-08 e i ticket della wave.
+- `go build ./...` e `go test ./<pacchetti toccati>` verdi; suite completa `go test ./...` in esecuzione.
+- Resta: commit logici, aggiornamento esiti, deploy Producer/Master/Worker e prova live.
