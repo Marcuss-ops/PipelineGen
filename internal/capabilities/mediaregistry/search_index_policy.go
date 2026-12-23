@@ -15,5 +15,5 @@ const SearchIndexTaxonomySQL = `
 // SearchIndexEligibilitySQL is the complete predicate for assets that can be
 // reconstructed into pgvector points.
 const SearchIndexEligibilitySQL = SearchIndexTaxonomySQL + `
-    AND COALESCE(embedding_json, '') NOT IN ('', '[]', '{}')
+    AND EXISTS (SELECT 1 FROM media_embeddings e WHERE e.asset_id = media_assets.id AND e.embedding_type = 'text')
 `

@@ -171,7 +171,7 @@ func TestClipIdentity_ConcurrentCommitsConvergeOnOneAsset(t *testing.T) {
 	var currentTracks int
 	require.NoError(t, db.QueryRowContext(ctx, `
 		SELECT COUNT(*) FROM asset_text_tracks
-		WHERE asset_id = $1 AND text_kind = 'transcript' AND is_current = 1
+		WHERE asset_id = $1 AND text_kind = 'transcript' AND is_current
 	`, identityAssetID).Scan(&currentTracks))
 	require.Equal(t, 1, currentTracks, "10 parallel commits must leave exactly 1 CURRENT transcript")
 

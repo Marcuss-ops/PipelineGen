@@ -467,7 +467,7 @@ func (c *PostgresAssetCommitter) upsertLocations(ctx context.Context, tx *sql.Tx
 				updated_at = excluded.updated_at,
 				updated_at_ts = excluded.updated_at_ts
 		`, assetID, loc.Kind, loc.URI, loc.ExternalID, loc.WebViewLink, loc.DownloadURL,
-			loc.MimeType, loc.FileSizeBytes, loc.ContentSHA256, pgBoolInt(loc.IsPrimary), nowStr, nowStr); err != nil {
+			loc.MimeType, loc.FileSizeBytes, loc.ContentSHA256, loc.IsPrimary, nowStr, nowStr); err != nil {
 			return fmt.Errorf("asset committer: upsert location %s: %w", loc.Kind, err)
 		}
 	}
@@ -532,14 +532,6 @@ func primaryDownloadURL(locations []persistence.LocationCommit) string {
 		}
 	}
 	return ""
-}
-
-// pgBoolInt maps a boolean onto the canonical 0/1 SMALLINT projection.
-func pgBoolInt(b bool) int {
-	if b {
-		return 1
-	}
-	return 0
 }
 
 // ── Field normalization (SQLite mirror: asset_commit_fields.go) ─────────

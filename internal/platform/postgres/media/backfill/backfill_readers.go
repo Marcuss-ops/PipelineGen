@@ -483,7 +483,7 @@ func (r *SearchTextBackfillReader) ListSearchTextBackfillCandidates(ctx context.
 		       COALESCE(m.metadata_json::jsonb->>'summary', ''),
 		       COALESCE(m.metadata_json::jsonb->>'title', ''),
 		       COALESCE((SELECT t.text_content FROM asset_text_tracks t
-		                 WHERE t.asset_id = m.id AND t.text_kind = 'transcript' AND t.is_current = 1
+		                 WHERE t.asset_id = m.id AND t.text_kind = 'transcript' AND t.is_current
 		                 ORDER BY t.id LIMIT 1), '')
 		FROM media_assets m
 		WHERE (m.search_text IS NULL OR TRIM(m.search_text) = '')

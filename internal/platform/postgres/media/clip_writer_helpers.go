@@ -396,7 +396,7 @@ INSERT INTO asset_text_tracks (
     confidence, status,
     created_at, updated_at
 ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $15)
-ON CONFLICT (asset_id, language_code, text_kind) WHERE is_current = 1 DO UPDATE SET
+ON CONFLICT (asset_id, language_code, text_kind) WHERE is_current DO UPDATE SET
     text_content         = excluded.text_content,
     source_type          = excluded.source_type,
     source_language_code = excluded.source_language_code,
@@ -427,10 +427,6 @@ RETURNING id`
 			confidence = *t.Confidence
 		}
 
-		isOriginal := 0
-		if t.IsOriginal {
-			isOriginal = 1
-		}
 		status := string(t.Status)
 		if status == "" {
 			status = string(detail.TextTrackReady)
@@ -444,7 +440,7 @@ RETURNING id`
 			t.TextContent,
 			string(t.SourceType),
 			t.SourceLanguageCode,
-			isOriginal,
+			t.IsOriginal,
 			t.Provider,
 			t.ModelName,
 			t.ModelVersion,

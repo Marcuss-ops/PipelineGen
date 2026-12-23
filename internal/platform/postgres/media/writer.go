@@ -142,9 +142,6 @@ func (c *PostgresMediaCommitter) PatchAssetTx(ctx context.Context, tx persistenc
 	addString("lifecycle_state", patch.LifecycleState)
 	addString("enrich_state", patch.EnrichState)
 	addString("metadata_json", patch.MetadataJSON)
-	addString("embedding_json", patch.EmbeddingJSON)
-	addString("visual_embedding", patch.VisualEmbedding)
-	addString("transcript_embedding", patch.TranscriptEmbedding)
 	addString("collection_version", patch.Collection)
 	addString("scene_type", patch.SceneType)
 	addString("phash", patch.PHash)
@@ -426,7 +423,7 @@ func (c *PostgresMediaCommitter) reconcileOneDriveLocation(ctx context.Context, 
 			content_sha256=excluded.content_sha256,
 			updated_at=excluded.updated_at, updated_at_ts=excluded.updated_at_ts`,
 		change.AssetID, uri, change.DriveFileID, change.DriveLink, change.DownloadURL,
-		change.MimeType, change.FileSizeBytes, change.ContentSHA256, pgBoolInt(primary), now, now); err != nil {
+		change.MimeType, change.FileSizeBytes, change.ContentSHA256, primary, now, now); err != nil {
 		return fmt.Errorf("asset mutator: upsert drive location %q: %w", change.AssetID, err)
 	}
 
@@ -491,16 +488,16 @@ func hasVerifiedAlternateLocation(ctx context.Context, tx *sql.Tx, assetID strin
 }
 
 func canonicalDrivePrimary(ctx context.Context, tx *sql.Tx, assetID string) (bool, error) {
-	var existing int
+	var existing bool
 	err := tx.QueryRowContext(ctx, `SELECT is_primary FROM asset_locations WHERE asset_id=$1 AND location_kind='drive'`, assetID).Scan(&existing)
 	if err == nil {
-		return existing != 0, nil
+		return existing, nil
 	}
 	if err != sql.ErrNoRows {
 		return false, err
 	}
 	var count int
-	if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM asset_locations WHERE asset_id=$1 AND is_primary=1`, assetID).Scan(&count); err != nil {
+	if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM asset_locations WHERE asset_id=$1 AND is_primary`, assetID).Scan(&count); err != nil {
 		return false, err
 	}
 	return count == 0, nil

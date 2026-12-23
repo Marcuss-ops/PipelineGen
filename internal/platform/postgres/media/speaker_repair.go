@@ -213,7 +213,7 @@ func loadReadyTranscriptsTx(ctx context.Context, tx persistenceTxQueryer, assetI
 	rows, err := tx.QueryContext(ctx, `
 		SELECT language_code, text_content, is_original
 		FROM asset_text_tracks
-		WHERE asset_id = $1 AND text_kind = 'transcript' AND status = 'READY' AND is_current = 1
+		WHERE asset_id = $1 AND text_kind = 'transcript' AND status = 'READY' AND is_current
 		ORDER BY is_original DESC, language_code
 	`, assetID)
 	if err != nil {

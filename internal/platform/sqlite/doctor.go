@@ -16,7 +16,10 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"io/fs"
 	"os"
+	"path/filepath"
+	"sort"
 	"strings"
 )
 
@@ -256,4 +259,60 @@ func OpenWritable(path string) (*sql.DB, error) {
 		return nil, fmt.Errorf("enable WAL on %s: %w", path, err)
 	}
 	return db, nil
+}
+
+// WALAutoCheckpoint returns `PRAGMA wal_autocheckpoint` pages. Expected 4000.
+func WALAutoCheckpoint(ctx context.Context, db *sql.DB) (int, error) {
+	var pages int
+	if err := db.QueryRowContext(ctx, "PRAGMA wal_autocheckpoint").Scan(&pages); err != nil {
+		return 0, fmt.Errorf("wal_autocheckpoint: %w", err)
+	}
+	return pages, nil
+}
+
+// JournalSizeLimit returns `PRAGMA journal_size_limit` bytes. Expected 64 MiB.
+func JournalSizeLimit(ctx context.Context, db *sql.DB) (int64, error) {
+	var limit int64
+	if err := db.QueryRowContext(ctx, "PRAGMA journal_size_limit").Scan(&limit); err != nil {
+		return 0, fmt.Errorf("journal_size_limit: %w", err)
+	}
+	return limit, nil
+}
+
+// FindDeadDBFiles scans root (up to depth 2) for zero-byte SQLite/DB files
+// and literal glob leftovers such as "data/*.sqlite" (audit 2026-12-23,
+// ticket 13). The repair is to archive and delete them; they are never live.
+func FindDeadDBFiles(root string) []string {
+	var out []string
+	_ = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		rel, rerr := filepath.Rel(root, path)
+		if rerr != nil {
+			return nil
+		}
+		depth := strings.Count(rel, string(filepath.Separator))
+		if d.IsDir() {
+			if depth >= 2 {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		name := d.Name()
+		isDB := strings.HasSuffix(name, ".db") || strings.HasSuffix(name, ".sqlite") || strings.HasSuffix(name, ".sqlite3")
+		if !isDB {
+			return nil
+		}
+		if strings.Contains(name, "*") {
+			out = append(out, path)
+			return nil
+		}
+		if info, ierr := d.Info(); ierr == nil && info.Size() == 0 {
+			out = append(out, path)
+		}
+		return nil
+	})
+	sort.Strings(out)
+	return out
 }

@@ -45,6 +45,14 @@ func TestMediaSelfBootstrapDDLOrderContract(t *testing.T) {
 		MediaAutovacuumHotTablesDDL,                 // 019_media_autovacuum_hot_tables.sql — storage tuning, order-independent
 		MediaLocalizedRenderReuseCopyCertificateDDL, // 020_localized_render_reuse_copy_certificate.sql — after the table it alters
 		MediaFolderEdgesDDL,                         // 022_media_folder_edges.sql — folder hierarchy
+		MediaRegistryEventsRetentionDDL,             // 023_media_registry_events_retention.sql
+		MediaMissingFKsDDL,                          // 024_media_missing_fks.sql
+		MediaTimestampsConvergeDDL,                  // 025_media_timestamps_converge.sql
+		MediaDropLegacyEmbeddingColumnsDDL,          // 027_media_drop_legacy_embedding_columns.sql
+		MediaChecksAndJSONDDL,                       // 028_media_checks_and_json.sql
+		MediaIndexHygieneDDL,                        // 029_media_index_hygiene.sql
+		MediaBooleanColumnsDDL,                      // 030_media_boolean_columns.sql
+		MediaOutboxStatusSupersededDDL,              // 031_outbox_status_superseded.sql
 	}
 	if len(MediaSelfBootstrapDDL) != len(want) {
 		t.Fatalf("MediaSelfBootstrapDDL has %d entries, want %d — new PG media migrations must be embedded AND appended here (010/011-style deployment-managed one-shots excepted, see the var's doc comment)",
@@ -55,39 +63,41 @@ func TestMediaSelfBootstrapDDLOrderContract(t *testing.T) {
 			t.Fatalf("MediaSelfBootstrapDDL[%d] diverged from the canonical order — see embed_ddl.go's order contract", i)
 		}
 	}
-	last := len(MediaSelfBootstrapDDL) - 1
-	if MediaSelfBootstrapDDL[last] != MediaFolderEdgesDDL {
-		t.Fatalf("MediaFolderEdgesDDL must be the LAST self-bootstrap entry")
-	}
-	if MediaSelfBootstrapDDL[last-1] != MediaLocalizedRenderReuseCopyCertificateDDL {
-		t.Fatalf("MediaLocalizedRenderReuseCopyCertificateDDL must precede the folder edges migration")
-	}
-	if MediaSelfBootstrapDDL[last-2] != MediaAutovacuumHotTablesDDL {
-		t.Fatalf("MediaAutovacuumHotTablesDDL must run after every schema-creating migration and after the duplicate-index cleanup")
-	}
-	if MediaSelfBootstrapDDL[last-3] != MediaDuplicateIndexCleanupDDL {
-		t.Fatalf("MediaDuplicateIndexCleanupDDL must run after every index-creating migration and directly before the storage tuning")
-	}
-	if MediaSelfBootstrapDDL[last-4] != MediaAutovacuumDDL {
-		t.Fatalf("MediaAutovacuumDDL must run directly before the duplicate-index cleanup")
-	}
-	if MediaSelfBootstrapDDL[last-5] != MediaLocalizedRenderReuseDDL {
-		t.Fatalf("MediaLocalizedRenderReuseDDL must run directly before the autovacuum tuning")
-	}
-	if MediaSelfBootstrapDDL[last-6] != MediaClipRenderCacheDDL {
-		t.Fatalf("MediaClipRenderCacheDDL must run directly before the localized reuse cache")
-	}
-	thumb := -1
-	converge := -1
-	for i, ddl := range MediaSelfBootstrapDDL {
-		switch ddl {
-		case MediaThumbURLContractDDL:
-			thumb = i
-		case MediaLegacyFileMd5ConvergeDDL:
-			converge = i
+	indexOf := func(ddl string) int {
+		for i, entry := range MediaSelfBootstrapDDL {
+			if entry == ddl {
+				return i
+			}
 		}
+		return -1
 	}
-	if thumb != converge+1 {
-		t.Fatalf("MediaLegacyFileMd5ConvergeDDL must run directly before the thumb contract (got %d and %d)", converge, thumb)
+	// The original structural order (012 -> 013, and 017 -> 018 -> 019 ->
+	// 020 -> 022) must be preserved in the prefix; the 023+ hardening
+	// migrations (audit 2026-12-23) are appended in ascending version order.
+	if indexOf(MediaLegacyFileMd5ConvergeDDL)+1 != indexOf(MediaThumbURLContractDDL) {
+		t.Fatal("MediaLegacyFileMd5ConvergeDDL must run directly before the thumb contract")
+	}
+	ordered := []string{
+		MediaTimestampsTimestamptzDDL,
+		MediaDuplicateIndexCleanupDDL,
+		MediaAutovacuumHotTablesDDL,
+		MediaLocalizedRenderReuseCopyCertificateDDL,
+		MediaFolderEdgesDDL,
+		MediaRegistryEventsRetentionDDL,
+		MediaMissingFKsDDL,
+		MediaTimestampsConvergeDDL,
+		MediaDropLegacyEmbeddingColumnsDDL,
+		MediaChecksAndJSONDDL,
+		MediaIndexHygieneDDL,
+		MediaBooleanColumnsDDL,
+		MediaOutboxStatusSupersededDDL,
+	}
+	prev := -1
+	for _, ddl := range ordered {
+		idx := indexOf(ddl)
+		if idx <= prev {
+			t.Fatalf("embedded media migration order broke at index %d (previous %d)", idx, prev)
+		}
+		prev = idx
 	}
 }

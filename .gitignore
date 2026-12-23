@@ -516,3 +516,6 @@ ops/jobs/*/tmp/
 ops/jobs/*/scratch/
 ops/jobs/*/local-runs/
 ops/jobs/*/run_local*.sh
+
+# Audit fixtures written with a relative --data-dir (audit 2026-12-23, ticket 13)
+cmd/admin/internal/audit/data/

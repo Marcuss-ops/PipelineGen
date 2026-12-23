@@ -76,8 +76,8 @@ func TestMultilingualIndexE2E_TranslationsReachTheEmbedding(t *testing.T) {
 	_, err = db.ExecContext(ctx, `
 		INSERT INTO asset_text_tracks (asset_id, language_code, text_kind, text_content, is_original, status, is_current)
 		VALUES
-			($1, 'en', 'transcript', $2, 1, 'READY', 1),
-			($1, 'it', 'transcript', $3, 0, 'READY', 1)
+			($1, 'en', 'transcript', $2, true, 'READY', true),
+			($1, 'it', 'transcript', $3, false, 'READY', true)
 	`, e2eAssetID, e2eOriginal, e2eItalian)
 	require.NoError(t, err)
 

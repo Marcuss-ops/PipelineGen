@@ -39,7 +39,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/persistence"
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	pgmediaops "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/mediaops"
-	pgmigration "github.com/Marcuss-ops/PipelineGen/migrations/postgres"
 )
 
 // DSNEnv is the environment variable that gates every live-database fixture.
@@ -185,16 +184,9 @@ func OpenBespokeDB(t *testing.T, dsn string) (*sql.DB, error) {
 	if err != nil {
 		return nil, err
 	}
-	for _, ddl := range []string{
-		pgmigration.MediaSchemaDDL,
-		pgmigration.MediaVectorSurfacesDDL,
-		pgmigration.MediaHNSWIndexesDDL,
-		pgmigration.MediaDropAssetFacesDDL,
-	} {
-		if _, err := db.Exec(ddl); err != nil {
-			_ = db.Close()
-			return nil, err
-		}
+	if err := ApplyMigrations(db); err != nil {
+		_ = db.Close()
+		return nil, err
 	}
 	return db, nil
 }

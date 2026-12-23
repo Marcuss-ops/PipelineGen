@@ -1,46 +1,36 @@
-# docker-compose.test-postgres.yml — standalone PostgreSQL 18 + pgvector
-# for the local PipelineGen media domain and parity/integration tests.
+# docker-compose.test-postgres.yml — PostgreSQL 18 + pgvector SOLO PER I TEST.
 #
-# Usage:
+# NON è il database di produzione. La produzione è docker-compose.postgres.yml
+# (container pipelinegen-postgres, porta 127.0.0.1:16432, volume
+# pipelinegen-postgres-data, DB pipelinegen_media).
+#
+# Uso:
 #   docker compose -f docker-compose.test-postgres.yml up -d --wait
-#   TEST_POSTGRES_DSN=postgres://pipelinegen:pipelinegen@localhost:16432/pipelinegen_media_test?sslmode=disable \
+#   TEST_POSTGRES_DSN=postgres://pipelinegen:${PIPELINEGEN_POSTGRES_PASSWORD}@localhost:16433/pipelinegen_media_test?sslmode=disable \
 #     go test ./internal/platform/postgres/media/...
 #   docker compose -f docker-compose.test-postgres.yml down --volumes
 #
-# Port 16432 avoids colliding with the PostgreSQL service on 5432. The named
-# volume and unless-stopped policy make this the durable local media database
-# used by the native PipelineGen service. `down --volumes` remains an explicit
-# destructive reset for tests/maintenance.
-#
-# Image: pgvector/pgvector:pg18 — PostgreSQL 18 + pgvector 0.8.x in one
-# image (the current stable major per the PostgreSQL versioning policy;
-# PostgreSQL 19 remains beta).
-#
-# Make target: make test-postgres
-
+# `down --volumes` distrugge SOLO il volume di test
+# (pipelinegen-postgres-test-data). Non tocca il volume di produzione.
 services:
   postgres-test:
-    image: pgvector/pgvector:pg18
+    image: pgvector/pgvector:pg18@sha256:2ba9ca5f2e7daa0f0e7723cba1ee9167bab54efd3640516a44ac1a928dd67e7a
     container_name: pipelinegen-postgres-test
     restart: unless-stopped
     environment:
       POSTGRES_USER: pipelinegen
-      POSTGRES_PASSWORD: pipelinegen
-      POSTGRES_DB: pipelinegen_media
+      POSTGRES_PASSWORD: "${PIPELINEGEN_TEST_POSTGRES_PASSWORD:-testonly_local}"
+      POSTGRES_DB: pipelinegen_media_test
     ports:
-      - "16432:5432"
+      - "127.0.0.1:16433:5432"
     volumes:
-      # PostgreSQL 18+ image convention: mount /var/lib/postgresql (not
-      # .../data) so pg_upgrade --link works across major upgrades.
       - postgres-test-data:/var/lib/postgresql
-      - ./docker/postgres/init-media.sql:/docker-entrypoint-initdb.d/20-init-media.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pipelinegen -d pipelinegen_media"]
+      test: ["CMD-SHELL", "pg_isready -U pipelinegen -d pipelinegen_media_test"]
       interval: 2s
       timeout: 3s
       retries: 30
 
 volumes:
   postgres-test-data:
-    # Fresh name per test-infra generation; `make test-postgres-down`
-    # clears it with --volumes.
+    name: pipelinegen-postgres-test-data

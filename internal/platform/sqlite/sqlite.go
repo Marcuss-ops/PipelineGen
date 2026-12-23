@@ -9,6 +9,7 @@
 package sqlite
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"os"
@@ -59,6 +60,10 @@ func OpenSQLiteDB(path string, log *zap.Logger) (*SQLiteDB, error) {
 	// under concurrent workloads (WAL mode allows concurrent readers).
 	db.SetMaxOpenConns(1)
 	db.SetMaxIdleConns(1)
+	if err := applyCanonicalPragmas(context.Background(), db); err != nil {
+		_ = db.Close()
+		return nil, fmt.Errorf("storage: apply canonical pragmas on %s: %w", path, err)
+	}
 
 	return &SQLiteDB{DB: db, path: path, log: log}, nil
 }
@@ -119,6 +124,10 @@ func NewSQLiteDB(dataDir, dbName string, log *zap.Logger) (*SQLiteDB, error) {
 	// under concurrent workloads (WAL mode allows concurrent readers).
 	db.SetMaxOpenConns(1)
 	db.SetMaxIdleConns(1)
+	if err := applyCanonicalPragmas(context.Background(), db); err != nil {
+		_ = db.Close()
+		return nil, fmt.Errorf("storage: apply canonical pragmas on %s: %w", dbName, err)
+	}
 
 	log.Info("SQLite database opened",
 		zap.String("path", fullPath),

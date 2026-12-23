@@ -112,8 +112,11 @@ func WireServices(cfg *config.Config, log *zap.Logger, mode string) (*AppDeps, e
 	// RequestLogSink port to middleware.SetLogSink. The adapter lives
 	// under internal/platform/sqlite/logsink so the
 	// API layer never carries raw database/sql imports.
-	if root.DB != nil && root.DB.DB != nil {
-		logSink := logsink.NewSQLiteRequestLogSink(root.DB.DB, log)
+	if root.ObservabilityDB != nil && root.ObservabilityDB.DB != nil {
+		// Request logs (client IP, user-agent, user id) belong to the
+		// observability plane, never the primary/media DB (audit 2026-12-23,
+		// ticket 03).
+		logSink := logsink.NewSQLiteRequestLogSink(root.ObservabilityDB.DB, log)
 		middleware.SetLogSink(logSink)
 	} else {
 		middleware.SetLogSink(nil)

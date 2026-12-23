@@ -579,7 +579,7 @@ func (c *PostgresAssetCommitter) CommitRenditionTx(
 			(asset_id, location_kind, uri, external_id, web_view_link, download_url,
 			 mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at,
 			 created_at_ts, updated_at_ts)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 0, $10, $11,
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, false, $10, $11,
 		        NULLIF($10, '')::timestamptz, NULLIF($11, '')::timestamptz)
 		ON CONFLICT (asset_id, location_kind) DO UPDATE SET
 			uri = excluded.uri,

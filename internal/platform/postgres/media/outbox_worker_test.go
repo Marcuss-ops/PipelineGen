@@ -96,6 +96,12 @@ func seedIndexableAsset(t *testing.T, db *sql.DB, assetID string) {
 	if _, err := c.CommitMediaAsset(context.Background(), req); err != nil {
 		t.Fatalf("CommitMediaAsset: %v", err)
 	}
+	// The committer also records an asset.certification.decision audit event.
+	// Worker tests exercise the asset.index.requested consumption path, so
+	// drop the audit row to keep ClaimNext deterministic.
+	if _, err := db.Exec(`DELETE FROM outbox_events WHERE aggregate_id = $1 AND event_type = 'asset.certification.decision'`, assetID); err != nil {
+		t.Fatalf("delete certification audit event: %v", err)
+	}
 }
 
 func claimPendingEvent(t *testing.T, db *sql.DB) *pgmedia.OutboxClaim {

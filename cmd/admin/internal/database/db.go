@@ -7,9 +7,11 @@
 //   - cmd/admin/db_migrations.go → db migrations (read-only status)
 //   - cmd/admin/db_migrate.go    → db migrate (apply the ledger)
 //   - cmd/admin/db_backup.go     → db backup
+//   - cmd/admin/db_backup_postgres.go → db backup-postgres
 //   - cmd/admin/db_restore.go    → db restore --verify
 //   - cmd/admin/db_rotate.go     → db rotate (observability retention, branch 2)
 //   - cmd/admin/db_retention.go  → db retention (jobs/observability/media telemetry + history)
+//   - cmd/admin/db_move_telemetry.go → db move-telemetry
 //
 // All subcommands route through `internal/platform/sqlite.OpenSet`
 // and call helpers in `internal/platform/sqlite/doctor.go` and
@@ -29,7 +31,7 @@ import (
 
 func RunDB(args []string) error {
 	if len(args) < 1 {
-		return fmt.Errorf("usage: admin db <subcmd> [args]\n  subcommands: status, check, doctor, migrations, migrate, backup, restore, rotate, retention")
+		return fmt.Errorf("usage: admin db <subcmd> [args]\n  subcommands: status, check, doctor, migrations, migrate, backup, backup-postgres, restore, rotate, retention, move-telemetry, verify-clip-folders, quality")
 	}
 
 	// AGENTS.md §7 post-write save ctx — admin `db` composition root;
@@ -58,13 +60,21 @@ func RunDB(args []string) error {
 		return RunDBMigrate(ctx, rest)
 	case "backup":
 		return RunDBBackup(ctx, rest)
+	case "backup-postgres":
+		return RunDBBackupPostgres(ctx, rest)
 	case "restore":
 		return RunDBRestore(ctx, rest)
 	case "rotate":
 		return RunDBRotate(ctx, rest)
 	case "retention":
 		return RunDBRetention(ctx, rest)
+	case "move-telemetry":
+		return RunDBMoveTelemetry(ctx, rest)
+	case "verify-clip-folders":
+		return RunDBVerifyClipFolders(ctx, rest)
+	case "quality":
+		return RunDBQuality(ctx, rest)
 	default:
-		return fmt.Errorf("unknown db subcommand: %s (expected: status, check, doctor, migrations, migrate, backup, restore, rotate, retention)", sub)
+		return fmt.Errorf("unknown db subcommand: %s (expected: status, check, doctor, migrations, migrate, backup, backup-postgres, restore, rotate, retention, move-telemetry, verify-clip-folders, quality)", sub)
 	}
 }

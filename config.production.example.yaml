@@ -45,9 +45,10 @@ storage:
 media_postgresql:
   enabled: true
   dsn: ""
-  max_open_connections: 10
-  max_idle_connections: 5
+  max_open_connections: 20
+  max_idle_connections: 10
   conn_max_lifetime_seconds: 300
+  conn_max_idle_seconds: 120
   # embedding_model is derived from the canonical model registry
   # (internal/kernel/models.CanonicalTextModelID); set it only to assert
   # the same value explicitly.

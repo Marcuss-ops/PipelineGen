@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily PipelineGen database backup
+
+[Timer]
+OnCalendar=*-*-* 02:15:00 UTC
+Persistent=true
+RandomizedDelaySec=5m
+Unit=pipelinegen-db-backup.service
+
+[Install]
+WantedBy=timers.target

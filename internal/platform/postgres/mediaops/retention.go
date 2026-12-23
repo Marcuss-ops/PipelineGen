@@ -17,6 +17,9 @@ const (
 	// heartbeat per worker is operationally useful; older rows are append-only
 	// noise.
 	HeartbeatRetentionWindow = 7 * 24 * time.Hour
+	// RegistryEventsRetentionWindow bounds the append-only registry_events
+	// history (audit 2026-12-23, ticket 05). Rows are history, not state.
+	RegistryEventsRetentionWindow = 30 * 24 * time.Hour
 	// RetentionBatch bounds one DELETE so a sweep never holds a long
 	// transaction on the live media database.
 	RetentionBatch = 2000
@@ -47,7 +50,9 @@ type Ports struct {
 type SweepResult struct {
 	OutboxDeleted, OutboxBacklog         int64
 	HeartbeatsDeleted, HeartbeatsBacklog int64
+	RegistryEventsDeleted                int64
 	OutboxDuration, HeartbeatDuration    time.Duration
+	RegistryEventsDuration               time.Duration
 }
 
 // PruneCompletedOutboxBefore deletes terminal-success outbox events created
@@ -123,6 +128,40 @@ func PruneWorkerHeartbeatsBefore(ctx context.Context, db *sql.DB, cutoff time.Ti
 		}
 		total += deleted
 		if deleted < int64(batch) {
+			return total, nil
+		}
+	}
+}
+
+// PruneRegistryEventsBefore deletes registry_events rows created before cutoff
+// in bounded batches. created_at is TEXT RFC3339 on this table, so the cutoff
+// is compared as a canonical UTC RFC3339 string.
+func PruneRegistryEventsBefore(ctx context.Context, db *sql.DB, cutoff time.Time, batch int) (int64, error) {
+	if batch <= 0 {
+		batch = RetentionBatch
+	}
+	var total int64
+	for {
+		if err := ctx.Err(); err != nil {
+			return total, err
+		}
+		res, err := db.ExecContext(ctx, `
+			DELETE FROM registry_events
+			WHERE seq IN (
+				SELECT seq FROM registry_events
+				WHERE created_at < $1
+				ORDER BY created_at
+				LIMIT $2
+			)`, cutoff.UTC().Format(time.RFC3339), batch)
+		if err != nil {
+			return total, fmt.Errorf("media retention: prune registry_events: %w", err)
+		}
+		n, err := res.RowsAffected()
+		if err != nil {
+			return total, fmt.Errorf("media retention: registry_events rows affected: %w", err)
+		}
+		total += n
+		if n < int64(batch) {
 			return total, nil
 		}
 	}
@@ -207,6 +246,19 @@ func Sweep(ctx context.Context, db *sql.DB, ports Ports) SweepResult {
 	}
 	if heartbeats > 0 || backlog > 0 {
 		infof(ports, fmt.Sprintf("media retention: heartbeat sweep deleted=%d backlog=%d duration_ms=%d", heartbeats, backlog, out.HeartbeatDuration.Milliseconds()), int(heartbeats))
+	}
+
+	registryCutoff := now.Add(-RegistryEventsRetentionWindow)
+	start = time.Now()
+	registryDeleted, err := PruneRegistryEventsBefore(ctx, db, registryCutoff, RetentionBatch)
+	out.RegistryEventsDuration = time.Since(start)
+	if err != nil {
+		logf(ports, "media retention: prune registry_events failed", err)
+	} else {
+		out.RegistryEventsDeleted = registryDeleted
+		if registryDeleted > 0 {
+			infof(ports, fmt.Sprintf("media retention: registry_events sweep deleted=%d duration_ms=%d", registryDeleted, out.RegistryEventsDuration.Milliseconds()), int(registryDeleted))
+		}
 	}
 	return out
 }

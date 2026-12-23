@@ -217,7 +217,7 @@ speech_flags AS (
     -- incremental sync could not ask "which assets still need a transcript".
     SELECT asset_id, MAX(CASE WHEN status = 'READY' THEN 1 ELSE 0 END) AS has_speech
     FROM asset_text_tracks
-    WHERE text_kind = 'transcript' AND is_current = 1
+    WHERE text_kind = 'transcript' AND is_current
     GROUP BY asset_id
 )
 `
@@ -541,7 +541,7 @@ func (r *OperatorInventoryReader) listTextTracks(ctx context.Context, assetID st
 	const q = `SELECT id, language_code, text_kind, text_content, source_type,
 	       source_language_code, is_original, provider, status, confidence, updated_at
 	FROM asset_text_tracks
-	WHERE asset_id = $1 AND is_current = 1
+	WHERE asset_id = $1 AND is_current
 	ORDER BY language_code, text_kind`
 
 	rows, err := r.db.QueryContext(ctx, q, assetID)
@@ -553,7 +553,7 @@ func (r *OperatorInventoryReader) listTextTracks(ctx context.Context, assetID st
 	out := make([]operator.TextTrackProjection, 0)
 	for rows.Next() {
 		var track operator.TextTrackProjection
-		var original int
+		var original bool
 		var confidence sql.NullFloat64
 		var updatedAt string
 		if err := rows.Scan(
@@ -563,7 +563,7 @@ func (r *OperatorInventoryReader) listTextTracks(ctx context.Context, assetID st
 		); err != nil {
 			return nil, err
 		}
-		track.IsOriginal = original != 0
+		track.IsOriginal = original
 		if confidence.Valid {
 			v := confidence.Float64
 			track.Confidence = &v
@@ -590,7 +590,7 @@ func (r *OperatorInventoryReader) attachTextCues(ctx context.Context, assetID st
 	const q = `SELECT s.track_id, s.sequence_no, s.start_ms, s.end_ms, s.text
 	FROM asset_text_track_segments s
 	JOIN asset_text_tracks t ON t.id = s.track_id
-	WHERE t.asset_id = $1 AND t.is_current = 1
+	WHERE t.asset_id = $1 AND t.is_current
 	ORDER BY s.track_id, s.sequence_no`
 
 	rows, err := r.db.QueryContext(ctx, q, assetID)
@@ -679,9 +679,8 @@ WHERE m.id = $1 AND m.lifecycle_state <> 'DELETED'`
 }
 
 // listLocations reads the canonical location owner (asset_locations) directly —
-// the retired reader's contract. is_primary is scanned as an integer because
-// the column is SMALLINT on PostgreSQL (the SQLite sibling stored the same 0/1
-// shape), and the ordering keeps the primary location first for the Inspector.
+// the retired reader's contract. is_primary is a native BOOLEAN on PostgreSQL
+// (migration 030), and the ordering keeps the primary location first.
 func (r *OperatorInventoryReader) listLocations(ctx context.Context, assetID string) ([]*asset.Location, error) {
 	const q = `SELECT id, asset_id, location_kind, uri, external_id, web_view_link, download_url,
 	       mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at
@@ -698,7 +697,7 @@ func (r *OperatorInventoryReader) listLocations(ctx context.Context, assetID str
 	var out []*asset.Location
 	for rows.Next() {
 		var loc asset.Location
-		var isPrimary int
+		var isPrimary bool
 		var createdAt, updatedAt string
 		if err := rows.Scan(
 			&loc.ID, &loc.AssetID, &loc.LocationKind, &loc.URI, &loc.ExternalID,
@@ -707,7 +706,7 @@ func (r *OperatorInventoryReader) listLocations(ctx context.Context, assetID str
 		); err != nil {
 			return nil, err
 		}
-		loc.IsPrimary = isPrimary == 1
+		loc.IsPrimary = isPrimary
 		loc.CreatedAt = parseOperatorTime(createdAt)
 		loc.UpdatedAt = parseOperatorTime(updatedAt)
 		out = append(out, &loc)

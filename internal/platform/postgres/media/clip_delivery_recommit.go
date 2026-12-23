@@ -221,12 +221,12 @@ func loadClipDeliveryStateTx(ctx context.Context, tx *sql.Tx, assetID string) (*
 
 	var locationFileID, locationLink, locationDownload, locationMime, locationSHA string
 	var locationSize int64
-	var locationPrimary int
+	var locationPrimary bool
 	err = tx.QueryRowContext(ctx, `
 		SELECT COALESCE(external_id, ''), COALESCE(web_view_link, ''),
 		       COALESCE(download_url, ''), COALESCE(mime_type, ''),
 		       COALESCE(file_size_bytes, 0), COALESCE(content_sha256, ''),
-		       COALESCE(is_primary, 0)
+		       COALESCE(is_primary, false)
 		FROM asset_locations
 		WHERE asset_id = $1 AND location_kind = 'drive'
 	`, assetID).Scan(
@@ -254,7 +254,7 @@ func loadClipDeliveryStateTx(ctx context.Context, tx *sql.Tx, assetID string) (*
 		state.driveMime = locationMime
 		state.driveSize = locationSize
 		state.driveSHA = locationSHA
-		state.drivePrimary = locationPrimary != 0
+		state.drivePrimary = locationPrimary
 	}
 	return state, nil
 }

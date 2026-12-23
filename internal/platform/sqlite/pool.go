@@ -139,7 +139,7 @@ func NewDualPool(ctx context.Context, fileUri string, numReaders int) (*DualPool
 	// WAL-mode concurrent reader + single writer model.
 	writer.SetMaxOpenConns(1)
 	writer.SetMaxIdleConns(1)
-	writer.SetConnMaxLifetime(0) // SQLite connections do not expire.
+	writer.SetConnMaxLifetime(0) // the single writer serialises writes; keep it.
 
 	reader, err := sql.Open("sqlite3", walUri)
 	if err != nil {
@@ -148,7 +148,10 @@ func NewDualPool(ctx context.Context, fileUri string, numReaders int) (*DualPool
 	}
 	reader.SetMaxOpenConns(numReaders)
 	reader.SetMaxIdleConns(numReaders)
-	reader.SetConnMaxLifetime(0)
+	// A long-lived reader can pin a WAL snapshot and block checkpointing.
+	// Recycle idle reader connections so the snapshot is released.
+	reader.SetConnMaxIdleTime(15 * time.Minute)
+	reader.SetConnMaxLifetime(30 * time.Minute)
 
 	// Ping context bounds the pragma application and connection
 	// verification work.

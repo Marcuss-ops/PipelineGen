@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
@@ -48,6 +49,8 @@ func RunDBDoctor(ctx context.Context, args []string) error {
 	dbhealth.DBDeadTuples.Reset()
 
 	var findings []dbhealth.Finding
+	var sqlitePrimaryDB *sql.DB
+	var mediaPGDB *sql.DB
 
 	if !*skipSQLite {
 		fullCfg, err := config.Get()
@@ -71,6 +74,14 @@ func RunDBDoctor(ctx context.Context, args []string) error {
 			return fmt.Errorf("open set: %w", err)
 		}
 		defer func() { _ = ds.Close() }()
+		sqlitePrimaryDB = ds.Primary.DB
+		if dead := storage.FindDeadDBFiles(resolved.DataDir()); len(dead) > 0 {
+			findings = append(findings, dbhealth.Finding{
+				Plane: "sqlite", Check: "dead_db_files", Severity: dbhealth.SeverityWarning,
+				Detail:      fmt.Sprintf("%d dead/zero-byte DB file(s): %s", len(dead), strings.Join(dead, ", ")),
+				Remediation: "audit 2026-12-23 ticket 13: archive and delete zero-byte/glob DB leftovers",
+			})
+		}
 
 		// A gate run right after a retention sweep must not report the rows that
 		// crossed the moving cutoff in between: subtract a small grace period,
@@ -140,12 +151,28 @@ func RunDBDoctor(ctx context.Context, args []string) error {
 			findings = append(findings, dbhealth.Finding{Plane: "postgres/media", Check: "connection", Severity: dbhealth.SeverityError, Detail: err.Error(), Remediation: "DB-08"})
 		} else {
 			defer func() { _ = pg.Close() }()
+			mediaPGDB = pg
 			pgFindings, err := pgmediaops.DoctorFindings(ctx, pg)
 			if err != nil {
 				findings = append(findings, dbhealth.Finding{Plane: "postgres/media", Check: "doctor", Severity: dbhealth.SeverityError, Detail: err.Error(), Remediation: "DB-08"})
 			} else {
 				findings = append(findings, pgFindings...)
 			}
+		}
+	}
+
+	if sqlitePrimaryDB != nil && mediaPGDB != nil {
+		if drift, err := diffClipFolders(ctx, sqlitePrimaryDB, mediaPGDB); err != nil {
+			findings = append(findings, dbhealth.Finding{
+				Plane: "cross-plane", Check: "clip_folders_drift", Severity: dbhealth.SeverityWarning,
+				Detail: err.Error(), Remediation: "audit 2026-12-23 ticket 12: run `admin db verify-clip-folders`",
+			})
+		} else if n := len(drift.SQLiteOnly) + len(drift.PostgresOnly) + len(drift.Mismatch); n > 0 {
+			findings = append(findings, dbhealth.Finding{
+				Plane: "cross-plane", Check: "clip_folders_drift", Severity: dbhealth.SeverityWarning,
+				Detail:      fmt.Sprintf("sqlite_only=%d postgres_only=%d mismatch=%d", len(drift.SQLiteOnly), len(drift.PostgresOnly), len(drift.Mismatch)),
+				Remediation: "audit 2026-12-23 ticket 12: run `admin db verify-clip-folders --apply --prune-pg`",
+			})
 		}
 	}
 

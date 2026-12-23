@@ -56,10 +56,6 @@ func (r *Tx) RegisterSourceTx(ctx context.Context, tx *sql.Tx, src capregistry.A
 	if err := validateAssetSource(src); err != nil {
 		return err
 	}
-	primary := 0
-	if src.IsPrimary {
-		primary = 1
-	}
 	if _, err := tx.ExecContext(ctx, `
 		INSERT INTO media_asset_sources
 		(source_id, asset_id, content_sha256, source_type, source_uri,
@@ -71,7 +67,7 @@ func (r *Tx) RegisterSourceTx(ctx context.Context, tx *sql.Tx, src capregistry.A
 			discovered_at  = excluded.discovered_at,
 			is_primary     = excluded.is_primary`,
 		src.SourceID, src.AssetID, src.ContentSHA256, src.SourceType, src.SourceURI,
-		src.SourceVersion, src.DiscoveredAt, primary); err != nil {
+		src.SourceVersion, src.DiscoveredAt, src.IsPrimary); err != nil {
 		return fmt.Errorf("register asset source %q: %w", src.SourceID, err)
 	}
 	return nil

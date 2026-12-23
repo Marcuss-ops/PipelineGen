@@ -136,6 +136,82 @@ func DoctorFindings(ctx context.Context, db *sql.DB) ([]dbhealth.Finding, error)
 		}
 	}
 
+	// Duplicate indexes (same table, key columns and predicate) waste space
+	// and write throughput (audit 2026-12-23, ticket 14).
+	dirows, err := db.QueryContext(ctx, `
+		SELECT indrelid::regclass::text,
+		       array_agg(indexrelid::regclass::text ORDER BY indexrelid::regclass::text)
+		FROM pg_index
+		GROUP BY indrelid, indkey, indpred
+		HAVING count(*) > 1
+		ORDER BY 1`)
+	if err != nil {
+		add("duplicate_indexes", dbhealth.SeverityWarning, err.Error(), "DB-07/DB-08")
+	} else {
+		var dups []string
+		for dirows.Next() {
+			var table string
+			var names []string
+			if err := dirows.Scan(&table, &names); err != nil {
+				break
+			}
+			dups = append(dups, table+": "+strings.Join(names, ", "))
+		}
+		_ = dirows.Close()
+		if len(dups) > 0 {
+			add("duplicate_indexes", dbhealth.SeverityWarning,
+				fmt.Sprintf("%d duplicate index group(s): %s", len(dups), strings.Join(dups, "; ")),
+				"DB-07: drop the redundant index in a new migration (see scripts/db-index-review.sh)")
+		} else {
+			add("duplicate_indexes", dbhealth.SeverityInfo, "no duplicate indexes", "")
+		}
+	}
+
+	// Bloat: tables where dead tuples exceed 20% of live rows and the
+	// relation is larger than 50 MB (ticket 14). Keep this a warning so the
+	// nightly doctor reports it without blocking.
+	brows, err := db.QueryContext(ctx, `
+		SELECT relname, n_dead_tup, n_live_tup, pg_size_pretty(pg_total_relation_size(relid))
+		FROM pg_stat_user_tables
+		WHERE n_live_tup > 0 AND n_dead_tup > 1000
+		  AND n_dead_tup::float / n_live_tup >= 0.2
+		  AND pg_total_relation_size(relid) > 50*1024*1024
+		ORDER BY pg_total_relation_size(relid) DESC`)
+	if err != nil {
+		add("bloat", dbhealth.SeverityWarning, err.Error(), "DB-08")
+	} else {
+		var bloated []string
+		for brows.Next() {
+			var table, size string
+			var dead, live int64
+			if err := brows.Scan(&table, &dead, &live, &size); err != nil {
+				break
+			}
+			bloated = append(bloated, fmt.Sprintf("%s (%d dead / %d live, %s)", table, dead, live, size))
+		}
+		_ = brows.Close()
+		if len(bloated) > 0 {
+			add("bloat", dbhealth.SeverityWarning,
+				"bloated tables: "+strings.Join(bloated, "; "),
+				"DB-08: VACUUM (ANALYZE) or REINDEX in a maintenance window")
+		}
+	}
+
+	// Large unused indexes: informational; review them over a full traffic
+	// cycle before dropping (ticket 14).
+	var unusedCount int64
+	var unusedBytes int64
+	if err := db.QueryRowContext(ctx, `
+		SELECT count(*), COALESCE(sum(pg_relation_size(s.indexrelid)), 0)
+		FROM pg_stat_user_indexes s
+		JOIN pg_index x ON x.indexrelid = s.indexrelid
+		WHERE s.idx_scan = 0 AND NOT x.indisprimary AND NOT x.indisunique
+		  AND pg_relation_size(s.indexrelid) > 8*1024*1024`).Scan(&unusedCount, &unusedBytes); err == nil && unusedCount > 0 {
+		add("unused_indexes", dbhealth.SeverityInfo,
+			fmt.Sprintf("%d large index(es) with idx_scan=0 (%d MiB); review with scripts/db-index-review.sh", unusedCount, unusedBytes/1024/1024),
+			"DB-07: observe 30 days before dropping")
+	}
+
 	return findings, nil
 }
 

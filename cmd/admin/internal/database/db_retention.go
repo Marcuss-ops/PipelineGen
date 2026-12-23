@@ -9,8 +9,7 @@
 //	                 job_payloads and job_results (terminal jobs only)
 //	observability DB run_observability (cascade → run_*_observations),
 //	                 run_report_snapshots, replay_bundles, api_requests
-//	media DB         resource_observations, render_attempt_analytics,
-//	                 api_requests
+//	media DB         (telemetry moved to observability/cache; ticket 03)
 //
 // Two windows are applied:
 //
@@ -156,17 +155,21 @@ func buildRetentionPlans(dataRoot, observabilityPath string, telemetryCutoff, hi
 				{Table: "run_observability", TimeColumn: "created_at", Cutoff: telemetryCutoff},
 				{Table: "run_report_snapshots", TimeColumn: "captured_at", Cutoff: telemetryCutoff},
 				{Table: "replay_bundles", TimeColumn: "created_at", Cutoff: historyCutoff},
+				{Table: "resource_observations", TimeColumn: "observed_at", Cutoff: telemetryCutoff},
 				{Table: "api_requests", TimeColumn: "ts", Cutoff: telemetryCutoff, TimeFormat: storage.SQLiteTimestampFormat},
+			},
+		},
+		{
+			Name: "cache",
+			Path: filepath.Join(dataRoot, "cache", "cache.db.sqlite"),
+			Ops: []storage.RetentionOp{
+				{Table: "render_attempt_analytics", TimeColumn: "recorded_at", Cutoff: telemetryCutoff},
 			},
 		},
 		{
 			Name: "media",
 			Path: filepath.Join(dataRoot, "media", "media.db.sqlite"),
-			Ops: []storage.RetentionOp{
-				{Table: "resource_observations", TimeColumn: "observed_at", Cutoff: telemetryCutoff},
-				{Table: "render_attempt_analytics", TimeColumn: "recorded_at", Cutoff: telemetryCutoff},
-				{Table: "api_requests", TimeColumn: "ts", Cutoff: telemetryCutoff, TimeFormat: storage.SQLiteTimestampFormat},
-			},
+			Ops:  []storage.RetentionOp{},
 		},
 	}
 }

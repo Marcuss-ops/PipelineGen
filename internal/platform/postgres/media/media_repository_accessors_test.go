@@ -12,7 +12,7 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
-	pgmigration "github.com/Marcuss-ops/PipelineGen/migrations/postgres"
+	pgmediaops "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/mediaops"
 )
 
 // TestClipLocationsDropsPhantomDriveRow pins the clip-commit invariant that a
@@ -179,10 +179,8 @@ func TestClipCommitWritesLocalLocationForDeliverylessClip(t *testing.T) {
 	}
 	defer func() { _ = db.Close() }()
 	ctx := context.Background()
-	for _, ddl := range []string{pgmigration.MediaSchemaDDL, pgmigration.MediaVectorSurfacesDDL} {
-		if _, err := db.ExecContext(ctx, ddl); err != nil {
-			t.Fatalf("apply media migrations: %v", err)
-		}
+	if _, err := pgmediaops.RunMediaMigrations(ctx, db); err != nil {
+		t.Fatalf("apply media migrations: %v", err)
 	}
 
 	box := NewOutboxRepository(db)
@@ -241,7 +239,7 @@ func TestClipCommitWritesLocalLocationForDeliverylessClip(t *testing.T) {
 
 	var kind, uri, mime string
 	var size int64
-	var primary int
+	var primary bool
 	if err := tx.QueryRowContext(ctx, `
 		SELECT location_kind, uri, mime_type, file_size_bytes, is_primary
 		FROM asset_locations WHERE asset_id = $1
@@ -254,8 +252,8 @@ func TestClipCommitWritesLocalLocationForDeliverylessClip(t *testing.T) {
 	if mime != clipDriveMimeType || size != artifactSize {
 		t.Errorf("location size/mime = %d/%q, want %d/%q", size, mime, artifactSize, clipDriveMimeType)
 	}
-	if primary != 1 {
-		t.Errorf("is_primary = %d, want 1 (the local copy is the asset's only content)", primary)
+	if !primary {
+		t.Errorf("is_primary = %v, want true (the local copy is the asset's only content)", primary)
 	}
 }
 

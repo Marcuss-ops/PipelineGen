@@ -33,42 +33,41 @@ func seedOperatorFixture(t *testing.T, db *sql.DB) {
 	ctx := context.Background()
 	now := time.Now().UTC().Format(time.RFC3339)
 
-	//             id        name                 filename      source        provider   media_type      lifecycle  index_state        content_hash  metadata_json                                                              embedding_json
 	assets := []struct {
-		id, name, filename, source, provider, mediaType, lifecycle, indexState, contentHash, metadata, embedding string
+		id, name, filename, source, provider, mediaType, lifecycle, indexState, contentHash, metadata string
 	}{
 		{"asset-1", "Beluga underwater", "beluga.mp4", "artlist", "artlist", "clip", "ACTIVE", "INDEXED",
-			"hash-1", `{"indexed_content_hash":"hash-1","embedding_model_version":"siglip-v2"}`, "[0.1]"},
+			"hash-1", `{"indexed_content_hash":"hash-1","embedding_model_version":"siglip-v2"}`},
 		{"asset-2", "Pending asset", "pending.mp4", "stock", "stock", "clip", "ACTIVE", "DISCOVERED",
-			"hash-2", `{}`, ""},
+			"hash-2", `{}`},
 		{"asset-3", "Failed asset", "failed.mp4", "youtube_clip", "youtube", "clip", "ACTIVE", "EMBEDDING_FAILED",
-			"hash-3", `{"last_index_error":"embedding failed"}`, ""},
+			"hash-3", `{"last_index_error":"embedding failed"}`},
 		{"asset-4", "Stale asset", "stale.mp4", "artlist", "artlist", "clip", "ACTIVE", "INDEXED",
-			"hash-4-new", `{"indexed_content_hash":"hash-4-old"}`, ""},
+			"hash-4-new", `{"indexed_content_hash":"hash-4-old"}`},
 		{"asset-5", "Sound effect", "sfx.mp3", "artlist", "artlist", "sound_effect", "ACTIVE", "NOT_INDEXABLE",
-			"hash-5", `{}`, ""},
+			"hash-5", `{}`},
 		{"asset-6", "Deleted asset", "deleted.mp4", "stock", "stock", "clip", "DELETED", "DELETED",
-			"hash-6", `{}`, ""},
+			"hash-6", `{}`},
 	}
 	for _, a := range assets {
 		mustExecOperator(t, db, `
 			INSERT INTO media_assets
 				(id, name, filename, source, provider, media_type, lifecycle_state, index_state,
-				 content_sha256, metadata_json, embedding_json, collection_version, created_at, updated_at)
-			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'media_assets_v3',$12,$12)`,
+				 content_sha256, metadata_json, collection_version, created_at, updated_at)
+			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'media_assets_v3',$11,$11)`,
 			a.id, a.name, a.filename, a.source, a.provider, a.mediaType, a.lifecycle, a.indexState,
-			a.contentHash, a.metadata, a.embedding, now)
+			a.contentHash, a.metadata, now)
 	}
 
 	// Locations: asset-1 has local + drive, asset-2 has drive only. The
 	// unique (asset_id, location_kind) constraint keeps this 1:1 per kind.
 	for _, loc := range []struct {
 		assetID, kind, uri string
-		primary            int
+		primary            bool
 	}{
-		{"asset-1", "local", "/tmp/asset-1.mp4", 1},
-		{"asset-1", "drive", "drive://asset-1", 0},
-		{"asset-2", "drive", "drive://asset-2", 1},
+		{"asset-1", "local", "/tmp/asset-1.mp4", true},
+		{"asset-1", "drive", "drive://asset-1", false},
+		{"asset-2", "drive", "drive://asset-2", true},
 	} {
 		mustExecOperator(t, db, `
 			INSERT INTO asset_locations (asset_id, location_kind, uri, is_primary, created_at, updated_at)
@@ -99,7 +98,7 @@ func seedOperatorFixture(t *testing.T, db *sql.DB) {
 			 source_language_code, is_original, provider, status, is_current,
 			 created_at, updated_at)
 		VALUES ('asset-1','it','transcript','Ciao mondo','translation',
-		        'en',0,'argos','READY',1,$1,$1)`, now)
+		        'en',false,'argos','READY',true,$1,$1)`, now)
 
 	// One registered visual family + a 2-d vector for asset-1. The inspector
 	// must expose the vector identity/dimension, never the raw floats.

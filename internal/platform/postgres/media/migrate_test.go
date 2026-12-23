@@ -66,14 +66,14 @@ func TestRunMediaMigrations_LedgerIsChecksumPinned(t *testing.T) {
 	}
 
 	var rows int
-	if err := db.QueryRowContext(ctx, `SELECT count(*) FROM schema_migrations`).Scan(&rows); err != nil {
+	if err := db.QueryRowContext(ctx, `SELECT count(*) FROM media_schema_migrations`).Scan(&rows); err != nil {
 		t.Fatalf("count ledger rows: %v", err)
 	}
 	if rows != want {
 		t.Fatalf("ledger rows = %d, want %d", rows, want)
 	}
 	var filename, checksum string
-	if err := db.QueryRowContext(ctx, `SELECT filename, checksum_sha256 FROM schema_migrations WHERE version = 1`).Scan(&filename, &checksum); err != nil {
+	if err := db.QueryRowContext(ctx, `SELECT filename, checksum_sha256 FROM media_schema_migrations WHERE version = 1`).Scan(&filename, &checksum); err != nil {
 		t.Fatalf("read version 1 ledger row: %v", err)
 	}
 	if filename != "001_media_schema.sql" || len(checksum) != 64 {
@@ -91,7 +91,7 @@ func TestRunMediaMigrations_LedgerIsChecksumPinned(t *testing.T) {
 		t.Fatalf("second run skipped %d migrations, want %d", len(second.Skipped), want)
 	}
 
-	if _, err := db.ExecContext(ctx, `UPDATE schema_migrations SET checksum_sha256 = 'deadbeef' WHERE version = 1`); err != nil {
+	if _, err := db.ExecContext(ctx, `UPDATE media_schema_migrations SET checksum_sha256 = 'deadbeef' WHERE version = 1`); err != nil {
 		t.Fatalf("tamper ledger checksum: %v", err)
 	}
 	if _, err := pgmediaops.RunMediaMigrations(ctx, db); err == nil {

@@ -190,7 +190,7 @@ func (r *SearchTextRebuilder) loadReadyTranscripts(ctx context.Context, assetID 
 		WHERE asset_id = $1
 		  AND text_kind = 'transcript'
 		  AND status = 'READY'
-		  AND is_current = 1
+		  AND is_current
 		ORDER BY is_original DESC, language_code
 	`, assetID)
 	if err != nil {

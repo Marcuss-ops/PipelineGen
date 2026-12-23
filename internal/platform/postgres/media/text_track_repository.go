@@ -32,7 +32,7 @@ const textTrackColumns = `id, asset_id, language_code, text_kind, text_content,
 func scanPGTextTrack(s interface{ Scan(...any) error }) (*detail.TextTrack, error) {
 	var t detail.TextTrack
 	var kind, source, status string
-	var original, current int
+	var original, current bool
 	var sourceTrack sql.NullInt64
 	var confidence sql.NullFloat64
 	var created, updated string
@@ -45,7 +45,7 @@ func scanPGTextTrack(s interface{ Scan(...any) error }) (*detail.TextTrack, erro
 		return nil, err
 	}
 	t.TextKind, t.SourceType, t.Status = detail.TextTrackKind(kind), detail.TextTrackSource(source), detail.TextTrackStatus(status)
-	t.IsOriginal, t.IsCurrent = original != 0, current != 0
+	t.IsOriginal, t.IsCurrent = original, current
 	if sourceTrack.Valid {
 		v := sourceTrack.Int64
 		t.SourceTrackID = &v
@@ -93,8 +93,8 @@ INSERT INTO asset_text_tracks (asset_id, language_code, text_kind, text_content,
  source_language_code, is_original, provider, model_name, model_version, prompt_version,
  text_hash, source_version, translation_key, is_current, source_track_id, source_text_hash,
  confidence, status, created_at, updated_at)
-VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,1,$15,$16,$17,$18,$19,$19)
-ON CONFLICT (asset_id, language_code, text_kind) WHERE is_current = 1 DO UPDATE SET
+VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,true,$15,$16,$17,$18,$19,$19)
+ON CONFLICT (asset_id, language_code, text_kind) WHERE is_current DO UPDATE SET
  text_content=EXCLUDED.text_content, source_type=EXCLUDED.source_type,
  source_language_code=EXCLUDED.source_language_code, is_original=EXCLUDED.is_original,
  provider=EXCLUDED.provider, model_name=EXCLUDED.model_name, model_version=EXCLUDED.model_version,
@@ -102,7 +102,7 @@ ON CONFLICT (asset_id, language_code, text_kind) WHERE is_current = 1 DO UPDATE 
  source_version=EXCLUDED.source_version, translation_key=EXCLUDED.translation_key,
  source_track_id=EXCLUDED.source_track_id, source_text_hash=EXCLUDED.source_text_hash,
  confidence=EXCLUDED.confidence, status=EXCLUDED.status, updated_at=EXCLUDED.updated_at`,
-			t.AssetID, t.LanguageCode, string(t.TextKind), t.TextContent, string(t.SourceType), t.SourceLanguageCode, boolInt(t.IsOriginal), t.Provider, t.ModelName, t.ModelVersion, t.PromptVersion, t.TextHash, t.SourceVersion, t.TranslationKey, nullInt64(t.SourceTrackID), t.SourceTextHash, nullFloat(t.Confidence), string(status), time.Now().UTC().Format(time.RFC3339Nano))
+			t.AssetID, t.LanguageCode, string(t.TextKind), t.TextContent, string(t.SourceType), t.SourceLanguageCode, t.IsOriginal, t.Provider, t.ModelName, t.ModelVersion, t.PromptVersion, t.TextHash, t.SourceVersion, t.TranslationKey, nullInt64(t.SourceTrackID), t.SourceTextHash, nullFloat(t.Confidence), string(status), time.Now().UTC().Format(time.RFC3339Nano))
 		if err != nil {
 			return fmt.Errorf("postgres text tracks: upsert %s: %w", t.AssetID, err)
 		}
@@ -136,7 +136,7 @@ func (r *TextTrackRepositoryPG) FindByID(ctx context.Context, trackID int64) (*d
 	return t, cues, err
 }
 func (r *TextTrackRepositoryPG) FindReady(ctx context.Context, assetID, language string, kind detail.TextTrackKind) (*detail.TextTrack, []detail.TimedCue, error) {
-	t, err := r.find(ctx, `WHERE asset_id=$1 AND language_code=$2 AND text_kind=$3 AND is_current=1 AND status=$4`, assetID, language, string(kind), string(detail.TextTrackReady))
+	t, err := r.find(ctx, `WHERE asset_id=$1 AND language_code=$2 AND text_kind=$3 AND is_current AND status=$4`, assetID, language, string(kind), string(detail.TextTrackReady))
 	if err != nil || t == nil {
 		return t, nil, err
 	}
@@ -176,7 +176,7 @@ func (r *TextTrackRepositoryPG) ListByAsset(ctx context.Context, assetID string)
 	return out, rows.Err()
 }
 func (r *TextTrackRepositoryPG) ListReadyLanguages(ctx context.Context, assetID string, kind detail.TextTrackKind) ([]string, error) {
-	rows, err := r.db.QueryContext(ctx, `SELECT DISTINCT language_code FROM asset_text_tracks WHERE asset_id=$1 AND text_kind=$2 AND is_current=1 AND status=$3 ORDER BY language_code`, assetID, string(kind), string(detail.TextTrackReady))
+	rows, err := r.db.QueryContext(ctx, `SELECT DISTINCT language_code FROM asset_text_tracks WHERE asset_id=$1 AND text_kind=$2 AND is_current AND status=$3 ORDER BY language_code`, assetID, string(kind), string(detail.TextTrackReady))
 	if err != nil {
 		return nil, err
 	}
@@ -193,7 +193,7 @@ func (r *TextTrackRepositoryPG) ListReadyLanguages(ctx context.Context, assetID 
 }
 func (r *TextTrackRepositoryPG) FindCurrentForTranslation(ctx context.Context, assetID string, kind detail.TextTrackKind, target, sourceHash, model, version, prompt string) (*detail.TextTrack, error) {
 	key := detail.TranslationKey(sourceHash, target, model, version, prompt)
-	return r.find(ctx, `WHERE asset_id=$1 AND language_code=$2 AND text_kind=$3 AND translation_key=$4 AND is_current=1 AND status=$5`, assetID, target, string(kind), key, string(detail.TextTrackReady))
+	return r.find(ctx, `WHERE asset_id=$1 AND language_code=$2 AND text_kind=$3 AND translation_key=$4 AND is_current AND status=$5`, assetID, target, string(kind), key, string(detail.TextTrackReady))
 }
 func (r *TextTrackRepositoryPG) InsertTranslationWithAuditPredecessor(ctx context.Context, t detail.TextTrack) error {
 	if t.AssetID == "" || t.LanguageCode == "" || t.TextKind == "" || t.TranslationKey == "" {
@@ -205,31 +205,25 @@ func (r *TextTrackRepositoryPG) InsertTranslationWithAuditPredecessor(ctx contex
 	}
 	defer func() { _ = tx.Rollback() }()
 	var id int64
-	if err = tx.QueryRowContext(ctx, `SELECT id FROM asset_text_tracks WHERE asset_id=$1 AND language_code=$2 AND text_kind=$3 AND translation_key=$4 AND is_current=1`, t.AssetID, t.LanguageCode, string(t.TextKind), t.TranslationKey).Scan(&id); err == nil {
+	if err = tx.QueryRowContext(ctx, `SELECT id FROM asset_text_tracks WHERE asset_id=$1 AND language_code=$2 AND text_kind=$3 AND translation_key=$4 AND is_current`, t.AssetID, t.LanguageCode, string(t.TextKind), t.TranslationKey).Scan(&id); err == nil {
 		return tx.Commit()
 	}
 	if !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
 	now := time.Now().UTC().Format(time.RFC3339Nano)
-	if _, err = tx.ExecContext(ctx, `UPDATE asset_text_tracks SET is_current=0,updated_at=$1 WHERE asset_id=$2 AND language_code=$3 AND text_kind=$4 AND is_current=1`, now, t.AssetID, t.LanguageCode, string(t.TextKind)); err != nil {
+	if _, err = tx.ExecContext(ctx, `UPDATE asset_text_tracks SET is_current=false,updated_at=$1 WHERE asset_id=$2 AND language_code=$3 AND text_kind=$4 AND is_current=true`, now, t.AssetID, t.LanguageCode, string(t.TextKind)); err != nil {
 		return err
 	}
 	status := t.Status
 	if status == "" {
 		status = detail.TextTrackReady
 	}
-	_, err = tx.ExecContext(ctx, `INSERT INTO asset_text_tracks (asset_id,language_code,text_kind,text_content,source_type,source_language_code,is_original,provider,model_name,model_version,prompt_version,text_hash,source_version,translation_key,is_current,source_track_id,source_text_hash,confidence,status,created_at,updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,1,$15,$16,$17,$18,$19,$19)`, t.AssetID, t.LanguageCode, string(t.TextKind), t.TextContent, string(t.SourceType), t.SourceLanguageCode, boolInt(t.IsOriginal), t.Provider, t.ModelName, t.ModelVersion, t.PromptVersion, t.TextHash, t.SourceVersion, t.TranslationKey, nullInt64(t.SourceTrackID), t.SourceTextHash, nullFloat(t.Confidence), string(status), now)
+	_, err = tx.ExecContext(ctx, `INSERT INTO asset_text_tracks (asset_id,language_code,text_kind,text_content,source_type,source_language_code,is_original,provider,model_name,model_version,prompt_version,text_hash,source_version,translation_key,is_current,source_track_id,source_text_hash,confidence,status,created_at,updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,true,$15,$16,$17,$18,$19,$19)`, t.AssetID, t.LanguageCode, string(t.TextKind), t.TextContent, string(t.SourceType), t.SourceLanguageCode, t.IsOriginal, t.Provider, t.ModelName, t.ModelVersion, t.PromptVersion, t.TextHash, t.SourceVersion, t.TranslationKey, nullInt64(t.SourceTrackID), t.SourceTextHash, nullFloat(t.Confidence), string(status), now)
 	if err != nil {
 		return err
 	}
 	return tx.Commit()
-}
-func boolInt(v bool) int {
-	if v {
-		return 1
-	}
-	return 0
 }
 func nullInt64(v *int64) any {
 	if v == nil {

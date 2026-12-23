@@ -134,6 +134,17 @@ func RunSQLiteDoctor(ctx context.Context, db *sql.DB, opts DoctorOptions) []dbhe
 			shm, _ := ShmSizeBytes(opts.DBPath)
 			add("size", dbhealth.SeverityInfo, fmt.Sprintf("db=%dB wal=%dB shm=%dB", size, wal, shm), "")
 		}
+		var pageCount, freelist int64
+		if err := db.QueryRowContext(ctx, "PRAGMA page_count").Scan(&pageCount); err == nil {
+			if err := db.QueryRowContext(ctx, "PRAGMA freelist_count").Scan(&freelist); err == nil && pageCount > 0 {
+				pct := freelist * 100 / pageCount
+				if pct > 20 {
+					add("freelist", dbhealth.SeverityWarning,
+						fmt.Sprintf("freelist=%d/%d pages (%d%%) — run `admin db retention` or VACUUM in a window", freelist, pageCount, pct),
+						"DB-08: VACUUM offline/retention after backup")
+				}
+			}
+		}
 	}
 
 	return findings

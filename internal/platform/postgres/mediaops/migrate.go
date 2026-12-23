@@ -7,7 +7,7 @@
 //
 //  1. take a transaction-independent advisory lock so two processes cannot
 //     race the ledger;
-//  2. create the schema_migrations table (014);
+//  2. create the media_schema_migrations table (014);
 //  3. for every ordered migration, compare the embedded SHA-256 with the
 //     recorded checksum and fail closed on drift;
 //  4. apply the ones the ledger does not know and record version, filename,
@@ -65,7 +65,7 @@ func RunMediaMigrations(ctx context.Context, db *sql.DB) (*MediaMigrationReport,
 	// The ledger bootstrap is itself a migration: create the table, then
 	// record it so the ledger accounts for its own existence.
 	if _, err := db.ExecContext(ctx, pgmigration.MediaSchemaMigrationsDDL); err != nil {
-		return report, fmt.Errorf("media migrations: create schema_migrations: %w", err)
+		return report, fmt.Errorf("media migrations: create media_schema_migrations: %w", err)
 	}
 	if err := recordMediaMigration(ctx, db, pgmigration.MediaSchemaMigrationsMigration, report); err != nil {
 		return report, err
@@ -88,7 +88,7 @@ func recordMediaMigration(ctx context.Context, db *sql.DB, migration pgmigration
 
 	var recorded string
 	err := db.QueryRowContext(ctx,
-		`SELECT checksum_sha256 FROM schema_migrations WHERE version = $1`,
+		`SELECT checksum_sha256 FROM media_schema_migrations WHERE version = $1`,
 		migration.Version,
 	).Scan(&recorded)
 	switch {
@@ -118,7 +118,7 @@ func recordMediaMigration(ctx context.Context, db *sql.DB, migration pgmigration
 		appGitSHA = identity.GitCommit
 	}
 	if _, err := db.ExecContext(ctx, `
-		INSERT INTO schema_migrations
+		INSERT INTO media_schema_migrations
 			(version, migration_id, filename, checksum_sha256, duration_ms, app_git_sha)
 		VALUES ($1, $2, $3, $4, $5, $6)
 		ON CONFLICT (version) DO NOTHING`,

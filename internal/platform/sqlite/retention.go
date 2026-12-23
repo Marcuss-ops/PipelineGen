@@ -9,7 +9,7 @@
 //     job_payloads (terminal jobs only)
 //   - observability DB:  run_observability (+ cascaded run_*_observations),
 //     run_report_snapshots, replay_bundles, api_requests
-//   - media DB:          resource_observations, api_requests
+//   - media DB:          (telemetry moved to observability/cache; ticket 03)
 //
 // ApplyRetentionPlan generalises the rotation idea: DELETE the rows
 // older than a cutoff, checkpoint the WAL, then VACUUM so the freed
@@ -373,4 +373,17 @@ func fileBytes(path string) int64 {
 		return info.Size()
 	}
 	return 0
+}
+
+// CheckpointWAL runs a PASSIVE (default) or TRUNCATE WAL checkpoint and
+// returns the SQLite busytriple: busy, log frames, checkpointed frames.
+// PASSIVE never blocks writers; TRUNCATE is reserved for the nightly
+// retention window when all readers are expected to be idle.
+func CheckpointWAL(ctx context.Context, db *sql.DB, truncate bool) (busy, logFrames, done int64, err error) {
+	stmt := "PRAGMA wal_checkpoint(PASSIVE)"
+	if truncate {
+		stmt = "PRAGMA wal_checkpoint(TRUNCATE)"
+	}
+	err = db.QueryRowContext(ctx, stmt).Scan(&busy, &logFrames, &done)
+	return busy, logFrames, done, err
 }

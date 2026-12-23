@@ -252,7 +252,7 @@ func (c *PostgresMediaCommitter) ReplaceTranscriptCues(ctx context.Context, asse
 			_ = tx.Rollback()
 		}
 	}()
-	rows, err := tx.QueryContext(ctx, `SELECT id, language_code FROM asset_text_tracks WHERE asset_id=$1 AND text_kind='transcript' AND status='READY' AND is_current=1`, assetID)
+	rows, err := tx.QueryContext(ctx, `SELECT id, language_code FROM asset_text_tracks WHERE asset_id=$1 AND text_kind='transcript' AND status='READY' AND is_current`, assetID)
 	if err != nil {
 		return err
 	}
@@ -271,7 +271,7 @@ func (c *PostgresMediaCommitter) ReplaceTranscriptCues(ctx context.Context, asse
 		return err
 	}
 	_ = rows.Close()
-	if _, err = tx.ExecContext(ctx, `DELETE FROM asset_text_track_segments WHERE track_id IN (SELECT id FROM asset_text_tracks WHERE asset_id=$1 AND text_kind='transcript' AND status='READY' AND is_current=1)`, assetID); err != nil {
+	if _, err = tx.ExecContext(ctx, `DELETE FROM asset_text_track_segments WHERE track_id IN (SELECT id FROM asset_text_tracks WHERE asset_id=$1 AND text_kind='transcript' AND status='READY' AND is_current)`, assetID); err != nil {
 		return err
 	}
 	langs := make([]string, 0, len(byLang))

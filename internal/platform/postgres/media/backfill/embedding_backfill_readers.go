@@ -52,12 +52,11 @@ type EmbeddingCandidateQuery struct {
 	Limit int
 }
 
-// embeddingPresenceExpr renders the "channel already populated" test for one
-// embedding column. A blank, '[]' or '{}' value counts as MISSING, matching the
-// retired SQLite CASE expressions exactly (a legacy row that stored an empty
-// JSON array never had a usable vector).
-func embeddingPresenceExpr(column string) string {
-	return "CASE WHEN " + column + " IS NOT NULL AND " + column + " NOT IN ('', '[]', '{}') THEN 1 ELSE 0 END"
+// liveChannelPresenceExpr renders the "channel already populated" test against
+// the canonical media_embeddings surface. The legacy media_assets JSON columns
+// were dropped in migration 027 (audit 2026-12-23, ticket 07).
+func liveChannelPresenceExpr(assetAlias, embeddingType string) string {
+	return "CASE WHEN EXISTS (SELECT 1 FROM media_embeddings e WHERE e.asset_id = " + assetAlias + ".id AND e.embedding_type = '" + embeddingType + "') THEN 1 ELSE 0 END"
 }
 
 // liveTextPresenceExpr is the LIVE-plan counterpart of embeddingPresenceExpr:
@@ -93,9 +92,9 @@ func (r *BackfillReader) ListEmbeddingBackfillCandidates(ctx context.Context, q 
 		       COALESCE(m.local_path, ''),
 		       ` + mediaContentHashExpr("m") + `,
 		       ` + liveTextPresenceExpr("m") + `,
-		       ` + embeddingPresenceExpr("m.transcript_embedding") + `,
-		       ` + embeddingPresenceExpr("m.visual_embedding") + `,
-		       ` + embeddingPresenceExpr("m.audio_embedding") + `
+		       ` + liveChannelPresenceExpr("m", "text") + `,
+		       ` + liveChannelPresenceExpr("m", "visual") + `,
+		       ` + liveChannelPresenceExpr("m", "audio") + `
 		FROM media_assets m
 		WHERE ` + capregistry.SearchIndexTaxonomySQL
 
@@ -160,9 +159,9 @@ func (r *BackfillReader) ListEmbeddingCandidatesByID(ctx context.Context, ids []
 		       COALESCE(m.local_path, ''),
 		       ` + mediaContentHashExpr("m") + `,
 		       ` + liveTextPresenceExpr("m") + `,
-		       ` + embeddingPresenceExpr("m.transcript_embedding") + `,
-		       ` + embeddingPresenceExpr("m.visual_embedding") + `,
-		       ` + embeddingPresenceExpr("m.audio_embedding") + `
+		       ` + liveChannelPresenceExpr("m", "text") + `,
+		       ` + liveChannelPresenceExpr("m", "visual") + `,
+		       ` + liveChannelPresenceExpr("m", "audio") + `
 		FROM media_assets m
 		WHERE m.id IN (` + strings.Join(marks, ",") + `)
 		  AND ` + capregistry.SearchIndexTaxonomySQL + `

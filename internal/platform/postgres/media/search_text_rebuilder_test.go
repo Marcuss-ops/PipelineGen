@@ -35,10 +35,10 @@ func TestSearchTextRebuilder_ComposesMultilingualTranscripts(t *testing.T) {
 	_, err = db.ExecContext(ctx, `
 		INSERT INTO asset_text_tracks (asset_id, language_code, text_kind, text_content, is_original, status, is_current)
 		VALUES
-			($1, 'en', 'transcript', 'english transcript about boxing', 1, 'READY', 1),
-			($1, 'it', 'transcript', 'frase italiana unica sul pugilato', 0, 'READY', 1),
-			($1, 'fr', 'transcript', 'french pending text', 0, 'PENDING', 1),
-			($1, 'en', 'description', 'a description row', 0, 'READY', 1)
+			($1, 'en', 'transcript', 'english transcript about boxing', true, 'READY', true),
+			($1, 'it', 'transcript', 'frase italiana unica sul pugilato', false, 'READY', true),
+			($1, 'fr', 'transcript', 'french pending text', false, 'PENDING', true),
+			($1, 'en', 'description', 'a description row', false, 'READY', true)
 	`, assetID)
 	require.NoError(t, err)
 
@@ -92,8 +92,8 @@ func TestSearchTextRebuilder_RespectsIndexLanguages(t *testing.T) {
 	_, err = db.ExecContext(ctx, `
 		INSERT INTO asset_text_tracks (asset_id, language_code, text_kind, text_content, is_original, status, is_current)
 		VALUES
-			($1, 'en', 'transcript', 'english only transcript', 1, 'READY', 1),
-			($1, 'ru', 'transcript', 'russian transcript outside the configured set', 0, 'READY', 1)
+			($1, 'en', 'transcript', 'english only transcript', true, 'READY', true),
+			($1, 'ru', 'transcript', 'russian transcript outside the configured set', false, 'READY', true)
 	`, assetID)
 	require.NoError(t, err)
 

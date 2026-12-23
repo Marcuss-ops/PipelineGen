@@ -407,15 +407,15 @@ func (c *PostgresMediaCommitter) upsertTextTracks(ctx context.Context, tx *sql.T
 			sourceType = "provided"
 		}
 		if _, err := tx.ExecContext(ctx, `
-			UPDATE asset_text_tracks SET is_current = 0
-			WHERE asset_id = $1 AND language_code = $2 AND text_kind = $3 AND is_current = 1`,
+			UPDATE asset_text_tracks SET is_current = false
+			WHERE asset_id = $1 AND language_code = $2 AND text_kind = $3 AND is_current = true`,
 			assetID, t.LanguageCode, t.TextKind); err != nil {
 			return fmt.Errorf("media committer: deactivate prior text track: %w", err)
 		}
 		if _, err := tx.ExecContext(ctx, `
 			INSERT INTO asset_text_tracks
 			(asset_id, language_code, text_kind, text_content, source_type, is_current, created_at, updated_at)
-			VALUES ($1, $2, $3, $4, $5, 1, $6, $7)`,
+			VALUES ($1, $2, $3, $4, $5, true, $6, $7)`,
 			assetID, t.LanguageCode, t.TextKind, t.TextContent, sourceType, nowStr, nowStr); err != nil {
 			return fmt.Errorf("media committer: upsert text track: %w", err)
 		}

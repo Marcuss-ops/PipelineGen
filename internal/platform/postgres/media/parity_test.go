@@ -83,6 +83,18 @@ func countWhere(t *testing.T, db *sql.DB, table, col, val string) int {
 	return n
 }
 
+// countOutboxEvent counts outbox rows of one event_type for one aggregate. The
+// committer also records an asset.certification.decision audit event, so the
+// index-event assertions must filter by event type.
+func countOutboxEvent(t *testing.T, db *sql.DB, aggregateID, eventType string) int {
+	t.Helper()
+	var n int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM outbox_events WHERE aggregate_id = $1 AND event_type = $2`, aggregateID, eventType).Scan(&n); err != nil {
+		t.Fatalf("count outbox %s: %v", eventType, err)
+	}
+	return n
+}
+
 // ── 8-step canonical commit ─────────────────────────────────────────────
 
 func TestParity_CommitMediaAsset_HappyPath_AllEightSteps(t *testing.T) {
@@ -131,8 +143,8 @@ func TestParity_CommitMediaAsset_HappyPath_AllEightSteps(t *testing.T) {
 		t.Fatalf("current text tracks = %d, want 1", got)
 	}
 	// Outbox index request.
-	if got := countWhere(t, db, "outbox_events", "aggregate_id", res.AssetID); got != 1 {
-		t.Fatalf("outbox events = %d, want 1", got)
+	if got := countOutboxEvent(t, db, res.AssetID, "asset.index.requested"); got != 1 {
+		t.Fatalf("asset.index.requested events = %d, want 1", got)
 	}
 }
 
@@ -165,8 +177,8 @@ func TestParity_CommitMediaAsset_NotIndexable_SkipsOutbox(t *testing.T) {
 	if _, err := c.CommitMediaAsset(context.Background(), req); err != nil {
 		t.Fatalf("commit: %v", err)
 	}
-	if got := countWhere(t, db, "outbox_events", "aggregate_id", req.Asset.AssetID); got != 0 {
-		t.Fatalf("outbox events = %d, want 0 for non-indexable asset", got)
+	if got := countOutboxEvent(t, db, req.Asset.AssetID, "asset.index.requested"); got != 0 {
+		t.Fatalf("asset.index.requested events = %d, want 0 for non-indexable asset", got)
 	}
 }
 
@@ -231,8 +243,8 @@ func TestParity_CommitLegacy(t *testing.T) {
 	if res.AssetID != "legacy_asset_1" {
 		t.Fatalf("asset id = %q", res.AssetID)
 	}
-	if got := countWhere(t, db, "outbox_events", "aggregate_id", res.AssetID); got != 1 {
-		t.Fatalf("outbox events = %d, want 1", got)
+	if got := countOutboxEvent(t, db, res.AssetID, "asset.index.requested"); got != 1 {
+		t.Fatalf("asset.index.requested events = %d, want 1", got)
 	}
 }
 
@@ -356,7 +368,7 @@ func TestParity_CommitAndIndex_OutboxKeyProviderScopedAndIdempotent(t *testing.T
 		t.Fatalf("first commit: %v", err)
 	}
 	var key1 string
-	if err := db.QueryRow(`SELECT event_key FROM outbox_events WHERE aggregate_id = $1`, req.Asset.AssetID).Scan(&key1); err != nil {
+	if err := db.QueryRow(`SELECT event_key FROM outbox_events WHERE aggregate_id = $1 AND event_type = 'asset.index.requested'`, req.Asset.AssetID).Scan(&key1); err != nil {
 		t.Fatal(err)
 	}
 	// Provider-scoped key: asset id + source version inside the youtube scope.
@@ -367,8 +379,8 @@ func TestParity_CommitAndIndex_OutboxKeyProviderScopedAndIdempotent(t *testing.T
 	if _, err := c.CommitMediaAsset(context.Background(), req); err != nil {
 		t.Fatalf("replay commit: %v", err)
 	}
-	if got := countWhere(t, db, "outbox_events", "aggregate_id", req.Asset.AssetID); got != 1 {
-		t.Fatalf("outbox events after replay = %d, want 1", got)
+	if got := countOutboxEvent(t, db, req.Asset.AssetID, "asset.index.requested"); got != 1 {
+		t.Fatalf("asset.index.requested events after replay = %d, want 1", got)
 	}
 }
 
@@ -530,19 +542,24 @@ func TestParity_MutationSurface_FullRoundTrip(t *testing.T) {
 		t.Fatalf("orphan metadata: %v", err)
 	}
 
-	// PersistEmbeddingJSON typed channels.
-	if err := c.PersistEmbeddingJSON(ctx, id, "visual", []float64{0.1, 0.2}, "embedded"); err != nil {
+	// PersistEmbeddingJSON writes the canonical media_embeddings surface.
+	if err := pgmedia.NewVectorSurfaceWriter(db).RegisterEmbeddingFamily(ctx, "visual", pgmedia.DefaultVisualModelID, pgmedia.DefaultVisualDim); err != nil {
+		t.Fatalf("register visual family: %v", err)
+	}
+	visualVec := make([]float64, pgmedia.DefaultVisualDim)
+	visualVec[0] = 0.1
+	if err := c.PersistEmbeddingJSON(ctx, id, "visual", visualVec, "embedded"); err != nil {
 		t.Fatalf("visual embedding: %v", err)
 	}
 	if err := c.PersistEmbeddingJSON(ctx, id, "bogus", nil, ""); err == nil {
 		t.Fatal("unknown embedding channel must be rejected")
 	}
 	var visual string
-	if err := db.QueryRow(`SELECT visual_embedding FROM media_assets WHERE id = $1`, id).Scan(&visual); err != nil {
+	if err := db.QueryRow(`SELECT embedding::text FROM media_embeddings WHERE asset_id = $1 AND embedding_type = 'visual' AND model_id = $2`, id, pgmedia.DefaultVisualModelID).Scan(&visual); err != nil {
 		t.Fatal(err)
 	}
-	if visual != "[0.1,0.2]" {
-		t.Fatalf("visual embedding = %q, want [0.1,0.2]", visual)
+	if !strings.HasPrefix(visual, "[0.1,0") {
+		t.Fatalf("visual embedding = %q, want a vector starting with [0.1,0", visual)
 	}
 
 	// INDEXED CAS: requires INDEXING + matching source_version (parity with
@@ -715,12 +732,12 @@ func TestParity_CommitRenditionTx_PreservesPrimaryLocationFlag(t *testing.T) {
 		t.Fatalf("CommitAndIndex: %v", err)
 	}
 
-	var primaryBefore int
+	var primaryBefore bool
 	if err := db.QueryRow(`SELECT is_primary FROM asset_locations WHERE asset_id = $1 AND location_kind = 'drive'`, req.AssetID).Scan(&primaryBefore); err != nil {
 		t.Fatalf("primary before: %v", err)
 	}
-	if primaryBefore != 1 {
-		t.Fatalf("primary flag before the rendition write = %d, want 1", primaryBefore)
+	if !primaryBefore {
+		t.Fatalf("primary flag before the rendition write = %v, want true", primaryBefore)
 	}
 
 	tx, err := db.BeginTx(ctx, nil)
@@ -740,12 +757,12 @@ func TestParity_CommitRenditionTx_PreservesPrimaryLocationFlag(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	var primaryAfter int
+	var primaryAfter bool
 	if err := db.QueryRow(`SELECT is_primary FROM asset_locations WHERE asset_id = $1 AND location_kind = 'drive'`, req.AssetID).Scan(&primaryAfter); err != nil {
 		t.Fatalf("primary after: %v", err)
 	}
-	if primaryAfter != 1 {
-		t.Errorf("is_primary after committing a rendition sharing the location kind = %d, want 1 (a rendition must not demote the asset's primary locator)", primaryAfter)
+	if !primaryAfter {
+		t.Errorf("is_primary after committing a rendition sharing the location kind = %v, want true (a rendition must not demote the asset's primary locator)", primaryAfter)
 	}
 
 	// The rendition row itself must exist and point at that location.

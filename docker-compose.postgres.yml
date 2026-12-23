@@ -1,0 +1,70 @@
+# docker-compose.postgres.yml — PostgreSQL 18 + pgvector di PRODUZIONE.
+#
+# Container e volume separati dal compose di test (docker-compose.test-postgres.yml,
+# porta 16433, database pipelinegen_media_test). Non eseguire `down --volumes`
+# su questo file senza un backup verificato: il volume contiene il catalogo media
+# e la coda render.
+services:
+  postgres:
+    image: pgvector/pgvector:pg18@sha256:2ba9ca5f2e7daa0f0e7723cba1ee9167bab54efd3640516a44ac1a928dd67e7a
+    container_name: pipelinegen-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pipelinegen_admin
+      POSTGRES_PASSWORD: "${PIPELINEGEN_POSTGRES_ADMIN_PASSWORD:?set PIPELINEGEN_POSTGRES_ADMIN_PASSWORD in .env}"
+      PIPELINEGEN_APP_PASSWORD: "${PIPELINEGEN_POSTGRES_PASSWORD:?set PIPELINEGEN_POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: pipelinegen_media
+    ports:
+      - "127.0.0.1:16432:5432"
+    volumes:
+      - pipelinegen-postgres-data:/var/lib/postgresql
+      - ./docker/postgres/init-media.sh:/docker-entrypoint-initdb.d/20-init-media.sh:ro
+      - ./docker/postgres/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - /var/backups/pipelinegen/postgres/archive:/var/lib/postgresql/archive
+    command:
+      - postgres
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - pg_stat_statements.max=5000
+      - -c
+      - track_io_timing=on
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=256MB
+      - -c
+      - effective_cache_size=2GB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - max_connections=200
+      - -c
+      - max_wal_size=2GB
+      - -c
+      - archive_mode=on
+      - -c
+      - archive_timeout=1800
+      - -c
+      - archive_command=test ! -f /var/lib/postgresql/archive/%f && cp %p /var/lib/postgresql/archive/%f
+      - -c
+      - log_min_duration_statement=250
+      - -c
+      - statement_timeout=60000
+      - -c
+      - idle_in_transaction_session_timeout=60000
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pipelinegen -d pipelinegen_media"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pipelinegen-postgres-data:
+    name: pipelinegen-postgres-data

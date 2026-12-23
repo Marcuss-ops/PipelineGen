@@ -103,9 +103,9 @@ func lifecycleJobRunnerDeps(deps jobRunnerDeps) lifecyclewiring.JobRunnerDeps {
 	out.Execution.Broker, out.Execution.JobLedger = jobs.Broker, jobs.JobLedger
 	if deps.root.ObservabilityDB != nil {
 		out.Telemetry.ObservabilityDB = deps.root.ObservabilityDB.DB
-	}
-	if deps.root.DB != nil {
-		out.Telemetry.PerformanceDB = deps.root.DB.DB
+		// Resource observations are telemetry and belong to the observability
+		// plane, never the primary/media DB (audit 2026-12-23, ticket 03).
+		out.Telemetry.PerformanceDB = deps.root.ObservabilityDB.DB
 	}
 	if cfg.Features.ClipRenderEnabled {
 		if agg := clipRenderParentAggregator(deps.root, log); agg != nil {

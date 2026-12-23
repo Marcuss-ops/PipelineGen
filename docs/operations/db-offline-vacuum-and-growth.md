@@ -1,3 +1,7 @@
+> **Aggiornamento 2026-12-23:** inventario vivo e policy in
+> [`database-inventory.md`](database-inventory.md); i percorsi/istanze
+> descritti sotto riflettono la baseline 2026-12-07 (pre-audit).
+
 # VACUUM offline e metriche di crescita del DB (ticket 10)
 
 **Stato:** piano pronto il 2026-12-07. Il `VACUUM` **non è stato eseguito**: è

@@ -183,6 +183,59 @@ var MediaLocalizedRenderReuseCopyCertificateDDL string
 //go:embed 022_media_folder_edges.sql
 var MediaFolderEdgesDDL string
 
+// MediaRegistryEventsRetentionDDL is the verbatim DDL of
+// 023_media_registry_events_retention.sql — time index for registry_events
+// retention (audit 2026-12-23, ticket 05).
+//
+//go:embed 023_media_registry_events_retention.sql
+var MediaRegistryEventsRetentionDDL string
+
+// MediaMissingFKsDDL is the verbatim DDL of 024_media_missing_fks.sql —
+// referential constraints on the media tables (audit 2026-12-23, ticket 06).
+//
+//go:embed 024_media_missing_fks.sql
+var MediaMissingFKsDDL string
+
+// MediaTimestampsConvergeDDL is the verbatim DDL of
+// 025_media_timestamps_converge.sql — TIMESTAMPTZ backfill, NOT NULL and sync
+// trigger (audit 2026-12-23, ticket 07).
+//
+//go:embed 025_media_timestamps_converge.sql
+var MediaTimestampsConvergeDDL string
+
+// MediaDropLegacyEmbeddingColumnsDDL is the verbatim DDL of
+// 027_media_drop_legacy_embedding_columns.sql — drops the retired JSON
+// embedding columns in favour of media_embeddings (audit 2026-12-23, ticket 07).
+//
+//go:embed 027_media_drop_legacy_embedding_columns.sql
+var MediaDropLegacyEmbeddingColumnsDDL string
+
+// MediaChecksAndJSONDDL is the verbatim DDL of 028_media_checks_and_json.sql —
+// domain CHECK constraints and JSON validity (audit 2026-12-23, ticket 11).
+//
+//go:embed 028_media_checks_and_json.sql
+var MediaChecksAndJSONDDL string
+
+// MediaIndexHygieneDDL is the verbatim DDL of 029_media_index_hygiene.sql —
+// drops confirmed duplicate/redundant indexes (audit 2026-12-23, ticket 14).
+//
+//go:embed 029_media_index_hygiene.sql
+var MediaIndexHygieneDDL string
+
+// MediaBooleanColumnsDDL is the verbatim DDL of 030_media_boolean_columns.sql —
+// converts the four SMALLINT 0/1 flags to native BOOLEAN (audit 2026-12-23,
+// ticket 11).
+//
+//go:embed 030_media_boolean_columns.sql
+var MediaBooleanColumnsDDL string
+
+// MediaOutboxStatusSupersededDDL is the verbatim DDL of
+// 031_outbox_status_superseded.sql — extends the outbox status CHECK with the
+// canonical 'superseded'/'dead' statuses (audit 2026-12-23, ticket 11).
+//
+//go:embed 031_outbox_status_superseded.sql
+var MediaOutboxStatusSupersededDDL string
+
 // MediaSchemaMigrationsDDL is the verbatim DDL of
 // migrations/postgres/014_media_schema_migrations.sql — the PostgreSQL media
 // migration ledger (PLANE_INVENTORY.md D2). RunMediaMigrations creates this
@@ -243,6 +296,14 @@ var MediaSelfBootstrapMigrations = []MediaMigration{
 	{Version: 19, Filename: "019_media_autovacuum_hot_tables.sql", DDL: MediaAutovacuumHotTablesDDL},
 	{Version: 20, Filename: "020_localized_render_reuse_copy_certificate.sql", DDL: MediaLocalizedRenderReuseCopyCertificateDDL},
 	{Version: 22, Filename: "022_media_folder_edges.sql", DDL: MediaFolderEdgesDDL},
+	{Version: 23, Filename: "023_media_registry_events_retention.sql", DDL: MediaRegistryEventsRetentionDDL},
+	{Version: 24, Filename: "024_media_missing_fks.sql", DDL: MediaMissingFKsDDL},
+	{Version: 25, Filename: "025_media_timestamps_converge.sql", DDL: MediaTimestampsConvergeDDL},
+	{Version: 27, Filename: "027_media_drop_legacy_embedding_columns.sql", DDL: MediaDropLegacyEmbeddingColumnsDDL},
+	{Version: 28, Filename: "028_media_checks_and_json.sql", DDL: MediaChecksAndJSONDDL},
+	{Version: 29, Filename: "029_media_index_hygiene.sql", DDL: MediaIndexHygieneDDL},
+	{Version: 30, Filename: "030_media_boolean_columns.sql", DDL: MediaBooleanColumnsDDL},
+	{Version: 31, Filename: "031_outbox_status_superseded.sql", DDL: MediaOutboxStatusSupersededDDL},
 }
 
 // MediaSelfBootstrapDDL is the canonical ORDERED self-bootstrap sequence for

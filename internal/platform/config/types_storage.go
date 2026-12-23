@@ -18,6 +18,7 @@ type PostgreSQLMediaConfig struct {
 	MaxOpenConnections     int    `yaml:"max_open_connections" env:"PIPELINEGEN_MEDIA_POSTGRES_MAX_OPEN_CONNECTIONS" default:"10"`
 	MaxIdleConnections     int    `yaml:"max_idle_connections" env:"PIPELINEGEN_MEDIA_POSTGRES_MAX_IDLE_CONNECTIONS" default:"5"`
 	ConnMaxLifetimeSeconds int    `yaml:"conn_max_lifetime_seconds" env:"PIPELINEGEN_MEDIA_POSTGRES_CONN_MAX_LIFETIME_SECONDS" default:"300"`
+	ConnMaxIdleSeconds     int    `yaml:"conn_max_idle_seconds" env:"PIPELINEGEN_MEDIA_POSTGRES_CONN_MAX_IDLE_SECONDS" default:"120"`
 	// EmbeddingModel is the canonical pgvector text-channel model id. It
 	// MUST match the model served by the E5 sidecar (cfg.ClipIndexer
 	// .ServerURL) so query and document spaces cannot drift. The literal
@@ -50,6 +51,9 @@ func (c PostgreSQLMediaConfig) Validate() error {
 	}
 	if c.ConnMaxLifetimeSeconds < 0 {
 		return fmt.Errorf("media PostgreSQL conn_max_lifetime_seconds must not be negative")
+	}
+	if c.ConnMaxIdleSeconds < 0 {
+		return fmt.Errorf("media PostgreSQL conn_max_idle_seconds must not be negative")
 	}
 	return nil
 }

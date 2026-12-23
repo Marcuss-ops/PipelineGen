@@ -29,6 +29,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediacommit"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/models"
 )
 
 // compile-time check: the alias preserves the capability draft's underlying
@@ -38,53 +39,32 @@ var _ mediacommit.ImageDraft = mediacommitImageDraft{}
 // ── Embedding JSON channels ─────────────────────────────────────────────
 
 // PersistEmbeddingJSON persists one embedding channel through the canonical
-// asset mutation boundary. Channel names are deliberately typed as a closed
+// derived surface (media_embeddings / pgvector). Channel names are a closed
 // set at this infrastructure boundary; producers never select SQL columns.
+// The legacy media_assets JSON columns were dropped in migration 027
+// (audit 2026-12-23, ticket 07).
 func (c *PostgresAssetCommitter) PersistEmbeddingJSON(ctx context.Context, assetID, channel string, embedding []float64, status string) error {
-	raw, err := json.Marshal(embedding)
-	if err != nil {
-		return fmt.Errorf("asset committer: marshal %s embedding: %w", channel, err)
-	}
-	var update func(context.Context, mediaAssetSQLExecutor, string, string) error
+	var embeddingType, modelID string
 	switch channel {
-	case "semantic":
-		update = UpdateMediaAssetEmbeddingJSON
-	case "transcript":
-		update = UpdateMediaAssetTranscriptEmbedding
+	case "semantic", "transcript":
+		embeddingType, modelID = "text", models.CanonicalTextModelID
 	case "visual":
-		update = UpdateMediaAssetVisualEmbedding
-	case "audio":
-		update = UpdateMediaAssetAudioEmbedding
+		embeddingType, modelID = "visual", DefaultVisualModelID
 	default:
 		return fmt.Errorf("asset committer: unsupported embedding channel %q", channel)
 	}
-	if err := update(ctx, c.db, assetID, string(raw)); err != nil {
-		return err
+	vec := make([]float32, len(embedding))
+	for i, v := range embedding {
+		vec[i] = float32(v)
+	}
+	writer := &VectorSurfaceWriter{db: c.db}
+	if err := writer.UpsertEmbedding(ctx, assetID, embeddingType, modelID, vec); err != nil {
+		return fmt.Errorf("asset committer: persist %s embedding: %w", channel, err)
 	}
 	if status == "" {
 		return nil
 	}
 	return PatchMediaAssetMetadataJSON(ctx, c.db, assetID, mustMarshalJSON(map[string]any{"embedding_status": status}), time.Now().UTC().Format(time.RFC3339))
-}
-
-func UpdateMediaAssetEmbeddingJSON(ctx context.Context, exec mediaAssetSQLExecutor, assetID, value string) error {
-	now := time.Now().UTC().Format(time.RFC3339)
-	return execAssetUpdate(ctx, exec, assetID, "semantic embedding update", `UPDATE media_assets SET embedding_json = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3`, value, now, assetID)
-}
-
-func UpdateMediaAssetTranscriptEmbedding(ctx context.Context, exec mediaAssetSQLExecutor, assetID, value string) error {
-	now := time.Now().UTC().Format(time.RFC3339)
-	return execAssetUpdate(ctx, exec, assetID, "transcript embedding update", `UPDATE media_assets SET transcript_embedding = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3`, value, now, assetID)
-}
-
-func UpdateMediaAssetVisualEmbedding(ctx context.Context, exec mediaAssetSQLExecutor, assetID, value string) error {
-	now := time.Now().UTC().Format(time.RFC3339)
-	return execAssetUpdate(ctx, exec, assetID, "visual embedding update", `UPDATE media_assets SET visual_embedding = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3`, value, now, assetID)
-}
-
-func UpdateMediaAssetAudioEmbedding(ctx context.Context, exec mediaAssetSQLExecutor, assetID, value string) error {
-	now := time.Now().UTC().Format(time.RFC3339)
-	return execAssetUpdate(ctx, exec, assetID, "audio embedding update", `UPDATE media_assets SET audio_embedding = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3`, value, now, assetID)
 }
 
 // ── Index state ─────────────────────────────────────────────────────────
@@ -367,7 +347,7 @@ func (c *PostgresAssetCommitter) UpdateDriveDeliveryByLegacyHash(ctx context.Con
 			return fmt.Errorf("asset committer: resolve Drive delivery asset: %w", err)
 		}
 		now := time.Now().UTC().Format(time.RFC3339)
-		if _, err := tx.ExecContext(ctx, `INSERT INTO asset_locations (asset_id, location_kind, uri, external_id, web_view_link, download_url, mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at, created_at_ts, updated_at_ts) VALUES ($1, 'drive', $2, $3, $4, $5, '', 0, $6, 0, $7, $8, NULLIF($7, '')::timestamptz, NULLIF($8, '')::timestamptz) ON CONFLICT (asset_id, location_kind) DO UPDATE SET uri=excluded.uri, external_id=excluded.external_id, web_view_link=excluded.web_view_link, download_url=excluded.download_url, content_sha256=excluded.content_sha256, updated_at=excluded.updated_at, updated_at_ts=excluded.updated_at_ts`, assetID, "drive://"+mutation.DriveFileID, mutation.DriveFileID, mutation.DriveLink, mutation.DownloadLink, hash, now, now); err != nil {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO asset_locations (asset_id, location_kind, uri, external_id, web_view_link, download_url, mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at, created_at_ts, updated_at_ts) VALUES ($1, 'drive', $2, $3, $4, $5, '', 0, $6, false, $7, $8, NULLIF($7, '')::timestamptz, NULLIF($8, '')::timestamptz) ON CONFLICT (asset_id, location_kind) DO UPDATE SET uri=excluded.uri, external_id=excluded.external_id, web_view_link=excluded.web_view_link, download_url=excluded.download_url, content_sha256=excluded.content_sha256, updated_at=excluded.updated_at, updated_at_ts=excluded.updated_at_ts`, assetID, "drive://"+mutation.DriveFileID, mutation.DriveFileID, mutation.DriveLink, mutation.DownloadLink, hash, now, now); err != nil {
 			return fmt.Errorf("asset committer: upsert Drive location: %w", err)
 		}
 	}
@@ -407,7 +387,7 @@ func (c *PostgresAssetCommitter) UpdateDriveDeliveryByAssetID(ctx context.Contex
 	}
 	if !preserveIdentity && mutation.DriveFileID != "" {
 		now := time.Now().UTC().Format(time.RFC3339)
-		if _, err := tx.ExecContext(ctx, `INSERT INTO asset_locations (asset_id, location_kind, uri, external_id, web_view_link, download_url, mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at, created_at_ts, updated_at_ts) VALUES ($1, 'drive', $2, $3, $4, $5, '', 0, '', 0, $6, $7, NULLIF($6, '')::timestamptz, NULLIF($7, '')::timestamptz) ON CONFLICT (asset_id, location_kind) DO UPDATE SET uri=excluded.uri, external_id=excluded.external_id, web_view_link=excluded.web_view_link, download_url=excluded.download_url, updated_at=excluded.updated_at, updated_at_ts=excluded.updated_at_ts`, assetID, "drive://"+mutation.DriveFileID, mutation.DriveFileID, mutation.DriveLink, mutation.DownloadLink, now, now); err != nil {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO asset_locations (asset_id, location_kind, uri, external_id, web_view_link, download_url, mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at, created_at_ts, updated_at_ts) VALUES ($1, 'drive', $2, $3, $4, $5, '', 0, '', false, $6, $7, NULLIF($6, '')::timestamptz, NULLIF($7, '')::timestamptz) ON CONFLICT (asset_id, location_kind) DO UPDATE SET uri=excluded.uri, external_id=excluded.external_id, web_view_link=excluded.web_view_link, download_url=excluded.download_url, updated_at=excluded.updated_at, updated_at_ts=excluded.updated_at_ts`, assetID, "drive://"+mutation.DriveFileID, mutation.DriveFileID, mutation.DriveLink, mutation.DownloadLink, now, now); err != nil {
 			return fmt.Errorf("asset committer: upsert Drive location: %w", err)
 		}
 	}

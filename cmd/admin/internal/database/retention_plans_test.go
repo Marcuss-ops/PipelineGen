@@ -32,9 +32,15 @@ func TestBuildRetentionPlansCoversUnboundedTables(t *testing.T) {
 		t.Fatalf("job_results retention = (%q, terminalOnly=%v), want (created_at, true)", column, terminalOnly)
 	}
 
-	if column, terminalOnly, ok := find("media", "render_attempt_analytics"); !ok {
-		t.Fatal("render_attempt_analytics is missing from the media retention plan")
+	if column, terminalOnly, ok := find("cache", "render_attempt_analytics"); !ok {
+		t.Fatal("render_attempt_analytics is missing from the cache retention plan")
 	} else if column != "recorded_at" || terminalOnly {
 		t.Fatalf("render_attempt_analytics retention = (%q, terminalOnly=%v), want (recorded_at, false)", column, terminalOnly)
+	}
+	if column, _, ok := find("observability", "resource_observations"); !ok || column != "observed_at" {
+		t.Fatalf("resource_observations retention = (%q, ok=%v), want (observed_at, true)", column, ok)
+	}
+	if _, _, ok := find("media", "resource_observations"); ok {
+		t.Fatal("resource_observations must not be in the media retention plan")
 	}
 }

@@ -1,14 +1,14 @@
--- 014_media_schema_migrations.sql — PostgreSQL media migration ledger.
+-- 014_media_schema_migrations.sql — ledger DEDICATO al piano media.
 --
--- PLANE_INVENTORY.md divergence D2: the PostgreSQL media plane had no ledger;
--- the applied set was the pinned MediaSelfBootstrapDDL order plus the
--- deployment-managed one-shots 010/011. RunMediaMigrations creates this table
--- before applying the ordered DDL and records one row per applied migration
--- (version, filename, SHA-256 of the embedded DDL, duration and build
--- revision). A recorded checksum that no longer matches the embedded DDL
--- fails closed, so "which migration produced this column?" is answered by a
--- tracked artifact instead of git archaeology.
-CREATE TABLE IF NOT EXISTS schema_migrations (
+-- PLANE_INVENTORY.md divergence D2: il piano media PostgreSQL non aveva un
+-- ledger. Il nome `schema_migrations` è posseduto dal runner RenderingGen
+-- (schema `version TEXT, applied_at`); due ledger con lo stesso nome nello
+-- stesso database si annullavano a vicenda (audit 2026-12-23). Questo file
+-- crea quindi il ledger separato `media_schema_migrations`, che
+-- RunMediaMigrations popola con versione, filename, SHA-256 del DDL,
+-- durata e revisione di build. Un checksum registrato che non corrisponde
+-- più al DDL embedded fallisce chiuso.
+CREATE TABLE IF NOT EXISTS media_schema_migrations (
     version BIGINT PRIMARY KEY,
     migration_id TEXT NOT NULL DEFAULT '',
     filename TEXT NOT NULL,
@@ -18,5 +18,5 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
     app_git_sha TEXT NOT NULL DEFAULT ''
 );
 
-CREATE INDEX IF NOT EXISTS idx_schema_migrations_applied_at
-    ON schema_migrations (applied_at);
+CREATE INDEX IF NOT EXISTS idx_media_schema_migrations_applied_at
+    ON media_schema_migrations (applied_at);

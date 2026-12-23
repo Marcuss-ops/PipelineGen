@@ -88,7 +88,7 @@ func (c *PostgresMediaCommitter) UpsertAssetLocation(ctx context.Context, loc *a
 			updated_at = excluded.updated_at,
 			updated_at_ts = excluded.updated_at_ts
 	`, loc.AssetID, string(loc.LocationKind), loc.URI, loc.ExternalID, loc.AccessURL, loc.DownloadURL,
-		loc.MimeType, loc.FileSizeBytes, loc.ContentSHA256, pgBoolInt(loc.IsPrimary), createdStr, updatedStr)
+		loc.MimeType, loc.FileSizeBytes, loc.ContentSHA256, loc.IsPrimary, createdStr, updatedStr)
 	if err != nil {
 		return fmt.Errorf("media committer: upsert asset location %s/%s: %w", loc.AssetID, loc.LocationKind, err)
 	}

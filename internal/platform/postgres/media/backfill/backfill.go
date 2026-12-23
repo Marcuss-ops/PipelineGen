@@ -265,6 +265,23 @@ func intersectColumns(ctx context.Context, sqliteDB, pg *sql.DB, table string, a
 // row and the parity verifier compares like-for-like. Non-NULL values pass
 // through untouched.
 func coerceLegacyZero(v any, pgType string) any {
+	if pgType == "boolean" {
+		switch x := v.(type) {
+		case nil:
+			return false
+		case bool:
+			return x
+		case int64:
+			return x != 0
+		case int:
+			return x != 0
+		case string:
+			return x == "1" || strings.EqualFold(x, "true") || strings.EqualFold(x, "t")
+		case []byte:
+			s := string(x)
+			return s == "1" || strings.EqualFold(s, "true") || strings.EqualFold(s, "t")
+		}
+	}
 	if v != nil {
 		return v
 	}
@@ -425,6 +442,9 @@ func backfillLocations(ctx context.Context, sqliteDB, pg *sql.DB, table string, 
 		}
 		if err := rows.Scan(ptrs...); err != nil {
 			return copied, scanned, skipped, fmt.Errorf("media backfill: scan sqlite %s: %w", table, err)
+		}
+		for i := range vals {
+			vals[i] = sanitizeUTF8Value(coerceLegacyZero(vals[i], types[cols[i]]), types[cols[i]])
 		}
 		scanned++
 		inserted, err := upsertRows(ctx, pg, table, cols, 1, func(_, colIdx int) any {

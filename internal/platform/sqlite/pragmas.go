@@ -15,6 +15,12 @@ const (
 	canonicalSynchronous   = "NORMAL"
 	canonicalBusyTimeoutMS = 5000
 	canonicalForeignKeys   = "ON"
+	// Keep the WAL bounded: auto-checkpoint every ~16 MB (4000 pages) and
+	// truncate the WAL back to this size after a checkpoint. Without these
+	// the media DB WAL grew to 1 GB before the nightly TRUNCATE (audit
+	// 2026-12-23, ticket 08).
+	canonicalWALAutoCheckpoint = 4000
+	canonicalJournalSizeLimit  = 67108864 // 64 MiB
 )
 
 type sqlitePragma struct {
@@ -28,6 +34,8 @@ var canonicalPragmas = []sqlitePragma{
 	{name: "busy_timeout", value: fmt.Sprint(canonicalBusyTimeoutMS), uriValue: "busy_timeout(5000)"},
 	{name: "synchronous", value: canonicalSynchronous, uriValue: "synchronous(NORMAL)"},
 	{name: "foreign_keys", value: canonicalForeignKeys, uriValue: "foreign_keys(1)"},
+	{name: "wal_autocheckpoint", value: fmt.Sprint(canonicalWALAutoCheckpoint), uriValue: "wal_autocheckpoint(4000)"},
+	{name: "journal_size_limit", value: fmt.Sprint(canonicalJournalSizeLimit), uriValue: "journal_size_limit(67108864)"},
 }
 
 // sqliteDSN builds the driver-level DSN for a file path. It is the only place

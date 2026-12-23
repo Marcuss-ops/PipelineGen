@@ -119,6 +119,14 @@ func reportDB(label string, sdb *storage.SQLiteDB) {
 	if ms, err := storage.BusyTimeoutMs(bctx, sdb.DB); err == nil {
 		fmt.Printf("  busy_timeout %dms\n", ms)
 	}
+	wctx, wcancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer wcancel()
+	if pages, err := storage.WALAutoCheckpoint(wctx, sdb.DB); err == nil {
+		fmt.Printf("  wal_autocheckpoint %d\n", pages)
+	}
+	if limit, err := storage.JournalSizeLimit(wctx, sdb.DB); err == nil {
+		fmt.Printf("  journal_size_limit %d\n", limit)
+	}
 }
 
 type backupInfo struct {

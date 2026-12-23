@@ -1,0 +1,11 @@
+[Unit]
+Description=Monthly PipelineGen database restore drill
+
+[Timer]
+OnCalendar=*-*-01 03:00:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+Unit=pipelinegen-db-backup-restore-check.service
+
+[Install]
+WantedBy=timers.target
