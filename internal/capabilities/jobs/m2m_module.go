@@ -1,6 +1,7 @@
 package jobs
 
 import (
+	"github.com/Marcuss-ops/PipelineGen/pkg/apiutil"
 	"github.com/gin-gonic/gin"
 
 	mw "github.com/Marcuss-ops/PipelineGen/internal/capabilities/middleware"
@@ -93,6 +94,15 @@ func (m *M2MJobsModule) RegisterRoutes(rg *gin.RouterGroup) {
 		return
 	}
 	rg.POST("", apimw.RequireScope(ScopeJobsSubmit), m.handler.Enqueue)
+	rg.GET("/capabilities", apimw.RequireScope(ScopeJobsRead), func(c *gin.Context) {
+		// This inventory is deliberately an in-memory constant: the Master
+		// final-job runtime provides source certification and overlay projection,
+		// and probing it must not issue database or renderer work.
+		apiutil.OK(c, gin.H{"capabilities": []string{
+			"video_source_certification.v1",
+			"overlay_projection_finalize",
+		}})
+	})
 	rg.GET("/types", apimw.RequireScope(ScopeJobsRead), m.handler.M2MTypes)
 	rg.GET("/:id/artifact", apimw.RequireScope(ScopeJobsRead), apimw.M2MDownloadConcurrency(2), m.handler.M2MArtifact)
 	rg.GET("/:id", apimw.RequireScope(ScopeJobsRead), m.handler.M2MGet)
