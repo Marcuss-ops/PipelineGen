@@ -642,11 +642,16 @@ func collectDurationBudget(env *scriptpkg.GenerationEnvelopeV2, report *prefligh
 			label = fmt.Sprintf("items[%d]", index)
 		}
 		estimate := scriptgen.EstimateRequestDurationForLanguage(spec, item.Intro, item.Outro, item.Output.TTSRate, item.Language)
-		// Declared post-segment visuals carry fixed media, not narration: the
-		// runtime certifies the spoken master, so a visual slot must never fill
-		// the narrated duration contract. Crediting it here let a 1232s master
-		// pass preflight against min_duration_ms=1500s and fail hours later at
-		// COMPILING_AUDIO (DURATION_SHORTFALL_AT_RUNTIME).
+		// In a final job the post-segment codas ARE materialized as fixed-media
+		// audio scenes (finalJobAudioInput): their original clip audio extends the
+		// certified master (v21: 2.571 s). They must therefore count in the
+		// estimate exactly when they will exist (env.FinalJob), or the preflight
+		// refuses a valid 30–45 min master (ST-03).
+		if env.FinalJob {
+			for _, post := range item.MediaPlan.PostSegments {
+				estimate.EstimatedMS += post.TargetDurationMs
+			}
+		}
 		if estimate.UnknownSegments > 0 {
 			report.Errors = append(report.Errors, fmt.Sprintf(
 				"%s: DURATION_BUDGET_UNPROVEN: %d verbatim segment(s) declare no text or word budget; the runtime estimate cannot be compared with min_duration_ms=%d",
