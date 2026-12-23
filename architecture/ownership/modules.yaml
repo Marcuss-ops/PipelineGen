@@ -43,6 +43,7 @@ module_route_map:
       - POST /preflight
       - GET  /clips/search
       - GET  /jobs/:id
+      - POST /final-jobs/:id/delivery/restart
   - module: Assets
     prefix: /api/media + /api/assets
     owner: internal/app/wiring/build_bundles_domain_assets.go

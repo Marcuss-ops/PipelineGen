@@ -522,6 +522,12 @@ func buildScriptFlowDescriptor(registry *module.Registry, log *zap.Logger, cfg *
 					}
 					return root.Repos.ScriptsRepo
 				}(),
+				RecentFailures: func() scriptapi.RecentFailedSubmitReader {
+					if root.Jobs == nil || root.Jobs.Repo == nil {
+						return nil
+					}
+					return scriptpreflight.NewRecentFailedSubmitsAdapter(root.Jobs.Repo)
+				}(),
 				VoiceForLanguage: func(language string) string {
 					base := voicelanguage.Base(language)
 					for _, spec := range cfg.Media.Multilingual.Languages {
@@ -644,6 +650,18 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 	// the Master created an attempt, paid TTS/overlays, and only then learned
 	// that no lane could run the plan (2026-12-09).
 	scriptapi.SetFinalJobCapabilityProbe(remoteFinalJob.CheckFinalJobCapabilities)
+	// TP-05: a delivery blocked on Drive auth is resumed by artifact SHA; the
+	// adapter never calls PREPARE/FINALIZE again.
+	scriptapi.SetFinalJobDeliveryRestarter(func(ctx context.Context, jobID, expectedSHA string) (scriptapi.FinalJobDeliveryRestartResult, error) {
+		res, err := remoteFinalJob.RestartDeliveryBySHA(ctx, jobID, expectedSHA, scriptgen.GenerateRequest{})
+		if err != nil {
+			return scriptapi.FinalJobDeliveryRestartResult{}, err
+		}
+		return scriptapi.FinalJobDeliveryRestartResult{
+			JobID: res.JobID, Status: res.Status, DeliveryStatus: res.DeliveryStatus,
+			DriveFileID: res.DriveFileID, SHA256: res.SHA256, ArtifactURL: res.ArtifactURL,
+		}, nil
+	})
 	runtimefacts.SetFinalJobHandoffWired(true)
 	log.Info("remote final-job handoff wired", zap.String("master_url", remoteFinalJob.BaseURL()), zap.Int("non_stock_fragment_lanes", fragmentLanes), zap.Bool("fragment_cache", fragmentCacheDir != ""))
 	return nil

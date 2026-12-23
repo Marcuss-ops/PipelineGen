@@ -74,6 +74,9 @@ func (h *ScriptFlowHandler) RegisterRoutes(r *gin.RouterGroup) {
 
 	r.GET("/clips/search", h.SearchClipsByName)
 
+	// TP-05: delivery-only restart of a terminal final job, by artifact SHA.
+	h.FinalJobDeliveryRestartRoute(r)
+
 	h.jobsRegisterRoutes(r)
 }
 

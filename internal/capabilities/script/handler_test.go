@@ -57,6 +57,8 @@ func TestScriptRoutes_Compatibility(t *testing.T) {
 		"POST /api/script/preflight":   true,
 		"GET /api/script/jobs/:id":     true,
 		"GET /api/script/clips/search": true,
+		// TP-05 (2026-12-23): delivery-only restart of a terminal final job.
+		"POST /api/script/final-jobs/:id/delivery/restart": true,
 	}
 	assert.Equal(t, expectedRoutes, routeMap,
 		"ScriptFlow routes must match canonical set EXACTLY (drift = regressions in either direction; update this test AND architecture/ownership SSOT in lockstep)")
