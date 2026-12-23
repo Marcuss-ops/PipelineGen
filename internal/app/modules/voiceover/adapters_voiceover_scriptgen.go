@@ -30,6 +30,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"strings"
 	"time"
 
@@ -42,6 +43,7 @@ import (
 	voiceover "github.com/Marcuss-ops/PipelineGen/internal/capabilities/voiceover/service"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	audioasset "github.com/Marcuss-ops/PipelineGen/internal/platform/audio"
 
 	"go.uber.org/zap"
 )
@@ -53,10 +55,11 @@ import (
 //
 // Panics on nil executor (fail-fast per godlike/07 NO-FAKE-AVAILABILITY).
 type ScriptVoiceoverGenerator struct {
-	Exec   voiceover.VoiceoverItemExecutor
-	OutDir string
-	Log    *zap.Logger
-	voices map[string]string
+	Exec      voiceover.VoiceoverItemExecutor
+	Processor *audioasset.Processor
+	OutDir    string
+	Log       *zap.Logger
+	voices    map[string]string
 	// pitches is the per-language Edge pitch offset paired with voices
 	// (e.g. it → "-12Hz"). Empty means the voice's natural pitch.
 	pitches map[string]string
@@ -73,15 +76,26 @@ type synthesisFingerprintResolver interface {
 // ExpectedSynthesisFingerprint resolves the cache identity using the same
 // per-item pipeline and destination routing as Generate. It does not synthesize.
 func (g *ScriptVoiceoverGenerator) ExpectedSynthesisFingerprint(ctx context.Context, input scriptgen.VoiceoverInput) (string, error) {
-	resolver, ok := g.Exec.(synthesisFingerprintResolver)
-	if !ok {
-		return "", fmt.Errorf("voiceover scriptgen: executor cannot resolve canonical synthesis fingerprint")
-	}
 	cmd, err := g.fingerprintCommand(input)
 	if err != nil {
 		return "", err
 	}
+	resolver, ok := g.Exec.(synthesisFingerprintResolver)
+	if !ok {
+		if g.Processor != nil {
+			return localSynthesisFingerprint(cmd), nil
+		}
+		return "", fmt.Errorf("voiceover scriptgen: executor cannot resolve canonical synthesis fingerprint")
+	}
 	return resolver.ResolveSynthesisFingerprint(ctx, cmd)
+}
+
+func localSynthesisFingerprint(cmd *voiceover.GenerateVoiceoverItemCommand) string {
+	material := strings.Join([]string{
+		"script-voiceover-local.v1",
+		string(cmd.Language), cmd.Text, cmd.Voice, cmd.TTSRate, cmd.TTSPitch,
+	}, "\x00")
+	return digest.SHA256Bytes([]byte(material))
 }
 
 func (g *ScriptVoiceoverGenerator) fingerprintCommand(input scriptgen.VoiceoverInput) (*voiceover.GenerateVoiceoverItemCommand, error) {
@@ -188,6 +202,23 @@ func NewScriptVoiceoverGenerator(exec voiceover.VoiceoverItemExecutor, outDir st
 		OutDir: outDir,
 		Log:    log,
 	}
+}
+
+// NewLocalScriptVoiceoverGenerator constructs a script-only TTS adapter for
+// deployments without the PostgreSQL media plane. The resulting audio stays
+// local as a render intermediate; the completed video uses the normal Drive
+// publication path.
+func NewLocalScriptVoiceoverGenerator(processor *audioasset.Processor, outDir string, log *zap.Logger) *ScriptVoiceoverGenerator {
+	if processor == nil {
+		panic("app: local ScriptVoiceoverGenerator requires a non-nil audio Processor")
+	}
+	if strings.TrimSpace(outDir) == "" {
+		panic("app: local ScriptVoiceoverGenerator requires a non-empty output directory")
+	}
+	if log == nil {
+		log = zap.NewNop()
+	}
+	return &ScriptVoiceoverGenerator{Processor: processor, OutDir: outDir, Log: log}
 }
 
 // ConfigureVoices wires the canonical per-language Edge TTS voice registry.
@@ -317,6 +348,39 @@ func (g *ScriptVoiceoverGenerator) Generate(
 		zap.String("filename", filename),
 		zap.String("text_preview", truncateText(input.Text, 80)),
 	)
+	if g.Exec == nil && g.Processor != nil {
+		local, localErr := g.Processor.Generate(ctx, &audioasset.AudioInput{
+			Text: cmd.Text, Language: string(cmd.Language), Voice: voice,
+			Rate: cmd.TTSRate, Pitch: ttsPitch, Filename: filename,
+			OutputDir: g.OutDir, UseStdin: true,
+		})
+		if localErr != nil {
+			return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: local TTS for scene %s language %s failed: %w", input.SceneID, input.Language, localErr)
+		}
+		if local == nil || strings.TrimSpace(local.LocalPath) == "" {
+			return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: local TTS returned no audio path for scene %s language %s", input.SceneID, input.Language)
+		}
+		if local.MetadataPath != "" {
+			_ = os.Remove(local.MetadataPath)
+		}
+		artifactSHA := strings.TrimSpace(local.ContentSHA256)
+		if artifactSHA == "" {
+			artifactSHA, _, localErr = digest.SHA256File(local.LocalPath)
+			if localErr != nil {
+				return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: hash local TTS artifact for scene %s: %w", input.SceneID, localErr)
+			}
+		}
+		if local.Duration <= 0 {
+			return scriptgen.AudioReference{}, fmt.Errorf("voiceover scriptgen: local TTS returned non-positive duration for scene %s language %s", input.SceneID, input.Language)
+		}
+		fingerprint := localSynthesisFingerprint(cmd)
+		return scriptgen.AudioReference{
+			ID: "script-voiceover-" + fingerprint[:24], FilePath: local.LocalPath,
+			Duration: local.Duration.Seconds(), SynthesisFingerprint: fingerprint,
+			SynthesisRunID: input.RunID, ArtifactSHA256: artifactSHA,
+			Provider: "edge-tts", Voice: voice, Pitch: ttsPitch, Rate: cmd.TTSRate,
+		}, nil
+	}
 
 	result, err := retry.DoWithValue(ctx, func() (*voiceover.VoiceoverItemResult, error) {
 		return g.Exec.Execute(ctx, cmd)

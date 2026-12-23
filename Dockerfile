@@ -107,14 +107,19 @@ RUN apt-get update \
       ffmpeg \
       libicu72 \
       python3 \
+      python3-venv \
  && rm -rf /var/lib/apt/lists/*
 
 ENV VELOX_RUST_VISUALNER_PATH="/app/bin/visualner" \
     VELOX_RUST_MUSCLES_PATH="/app/bin/pipelinegen-muscles" \
     VELOX_RUST_MEDIASAMPLER_PATH="/app/bin/mediasampler" \
-    VELOX_RUST_SEMANTIC_ENGINE_PATH="/app/bin/semantic-engine"
+    VELOX_RUST_SEMANTIC_ENGINE_PATH="/app/bin/semantic-engine" \
+    PATH="/opt/tts-venv/bin:${PATH}"
 
 RUN mkdir -p /app/bin
+COPY scripts/requirements-tts.txt /opt/tts/requirements.txt
+RUN python3 -m venv /opt/tts-venv \
+ && /opt/tts-venv/bin/pip install --no-cache-dir --requirement /opt/tts/requirements.txt
 COPY --from=builder /out/pipelinegen /usr/local/bin/pipelinegen
 COPY --from=rust-artifacts /out/pipelinegen-muscles /app/bin/pipelinegen-muscles
 COPY --from=rust-artifacts /out/visualner /app/bin/visualner

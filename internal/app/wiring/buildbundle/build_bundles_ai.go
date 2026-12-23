@@ -34,6 +34,7 @@ import (
 	"go.uber.org/zap"
 
 	scriptwiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/script"
+	vowiring "github.com/Marcuss-ops/PipelineGen/internal/app/modules/voiceover"
 	scriptadapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase/gencore"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
@@ -479,6 +480,12 @@ func BuildDomainBundle(ctx context.Context, cfg *config.Config, dbs *Databases, 
 		// exists outside PostgreSQL, and a fake writer would not be.
 		log.Warn("POSTGRES-MEDIA-CUTOVER: media PostgreSQL unavailable — media-dependent domain services (youtube clips, voiceover, images, ingest, autotag) NOT registered (graceful degrade, godlike/07)")
 		degraded := &DomainBundle{}
+		// Script generation still needs the canonical TTS/audio processor even
+		// when the PostgreSQL media plane is absent. The broader voiceover and
+		// media services below depend on that plane, but the script flow's audio
+		// processor does not; leaving it nil prevents script.generate from being
+		// wired on otherwise healthy SQLite-backed deployments.
+		degraded.AudioProcessor, _ = vowiring.BuildVoiceoverTTSProvider(cfg, log, mediaConfig)
 		artifactBlobStore, artErr := artifacts.NewLocalBlobStore(cfg.Storage.DataDir)
 		if artErr != nil {
 			return nil, fmt.Errorf("compose domains: artifact blob store: %w", artErr)

@@ -112,11 +112,18 @@ func wireScriptFlow(ctx context.Context, cfg *config.Config, log *zap.Logger, ro
 		return nil
 	}
 
-	// Wire ScriptVoiceoverGenerator when the canonical per-item voiceover
-	// pipeline is available.
+	// Prefer the canonical per-item voiceover pipeline. Deployments without
+	// PostgreSQL media still need scene TTS for script.generate, so they use a
+	// local render-intermediate adapter backed by the same audio Processor.
+	var voiceGenerator *vowiring.ScriptVoiceoverGenerator
+	voPath := cfg.Storage.VoiceoversPath()
 	if root.Domains != nil && root.Domains.VoiceoverProcessItem != nil {
-		voPath := cfg.Storage.VoiceoversPath()
-		voiceGenerator := vowiring.NewScriptVoiceoverGenerator(root.Domains.VoiceoverProcessItem, voPath, log)
+		voiceGenerator = vowiring.NewScriptVoiceoverGenerator(root.Domains.VoiceoverProcessItem, voPath, log)
+	} else if root.Domains != nil && root.Domains.AudioProcessor != nil {
+		voiceGenerator = vowiring.NewLocalScriptVoiceoverGenerator(root.Domains.AudioProcessor, voPath, log)
+		log.Info("wireScriptFlow: local ScriptVoiceoverGenerator wired (PostgreSQL media unavailable)", zap.String("output_dir", voPath))
+	}
+	if voiceGenerator != nil {
 		voiceMap := make(map[string]string)
 		pitchMap := make(map[string]string)
 		rateMap := make(map[string]string)
