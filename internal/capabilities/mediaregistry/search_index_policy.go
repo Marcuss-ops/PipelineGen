@@ -9,7 +9,7 @@ const SearchIndexTaxonomySQL = `
      OR (media_type = 'image' AND asset_kind IN ('stock_image','web_image','ai_image','graphic')))
     AND COALESCE(namespace, '') != ''
     AND COALESCE(source_type, '') != ''
-    AND (deleted_at IS NULL OR deleted_at = '')
+    AND deleted_at IS NULL
 `
 
 // SearchIndexEligibilitySQL is the complete predicate for assets that can be

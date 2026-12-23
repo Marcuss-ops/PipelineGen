@@ -27,8 +27,8 @@ func TestSearchTextRebuilder_ComposesMultilingualTranscripts(t *testing.T) {
 
 	const assetID = "rebuild-asset-1"
 	_, err := db.ExecContext(ctx, `
-		INSERT INTO media_assets (id, source, name, title, media_type, tags, source_url, metadata_json, search_text, created_at, updated_at)
-		VALUES ($1, 'youtube', 'Sfuriata di Broner', 'Sfuriata di Broner', 'video', '["boxing"]', 'https://youtu.be/x', $2, 'step9 envelope', 'now', 'now')
+		INSERT INTO media_assets (id, source, name, title, media_type, tags, source_url, metadata_json, search_text, created_at_ts, updated_at_ts)
+		VALUES ($1, 'youtube', 'Sfuriata di Broner', 'Sfuriata di Broner', 'video', '["boxing"]', 'https://youtu.be/x', $2, 'step9 envelope', now(), now())
 	`, assetID, rebuildMetaJSON)
 	require.NoError(t, err)
 
@@ -85,8 +85,8 @@ func TestSearchTextRebuilder_RespectsIndexLanguages(t *testing.T) {
 
 	const assetID = "rebuild-asset-2"
 	_, err := db.ExecContext(ctx, `
-		INSERT INTO media_assets (id, source, name, media_type, tags, metadata_json, search_text, created_at, updated_at)
-		VALUES ($1, 'youtube', 'Solo Inglese', 'video', '[]', '{}', '', 'now', 'now')
+		INSERT INTO media_assets (id, source, name, media_type, tags, metadata_json, search_text, created_at_ts, updated_at_ts)
+		VALUES ($1, 'youtube', 'Solo Inglese', 'video', '[]', '{}', '', now(), now())
 	`, assetID)
 	require.NoError(t, err)
 	_, err = db.ExecContext(ctx, `
@@ -127,8 +127,8 @@ func TestSearchTextRebuilder_PreservesExistingTextWhenNothingIndexable(t *testin
 
 	const assetID = "rebuild-asset-3"
 	_, err := db.ExecContext(ctx, `
-		INSERT INTO media_assets (id, source, name, media_type, metadata_json, search_text, created_at, updated_at)
-		VALUES ($1, 'youtube', '', 'video', '{}', 'pre-existing envelope', 'now', 'now')
+		INSERT INTO media_assets (id, source, name, media_type, metadata_json, search_text, created_at_ts, updated_at_ts)
+		VALUES ($1, 'youtube', '', 'video', '{}', 'pre-existing envelope', now(), now())
 	`, assetID)
 	require.NoError(t, err)
 

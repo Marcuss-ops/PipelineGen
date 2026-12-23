@@ -395,7 +395,7 @@ INSERT INTO asset_text_tracks (
     text_hash, source_version,
     confidence, status,
     created_at, updated_at
-) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $15)
+) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, NULLIF($15, '')::timestamptz, NULLIF($15, '')::timestamptz)
 ON CONFLICT (asset_id, language_code, text_kind) WHERE is_current DO UPDATE SET
     text_content         = excluded.text_content,
     source_type          = excluded.source_type,

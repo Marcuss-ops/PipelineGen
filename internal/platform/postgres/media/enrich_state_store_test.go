@@ -10,8 +10,7 @@
 //   - a transition lands on the media SSOT (read back on the same handle)
 //   - the CAS form loses when the row is not in the expected from-state, which
 //     is what stops two sweep ticks claiming the same PENDING row
-//   - enrich_state_updated_at and its TIMESTAMPTZ mirror are written together
-//     (the migration-004 pair the gate declared but no writer satisfied)
+//   - enrich_state_updated_at_ts and updated_at_ts are stamped together
 //   - the reader's fence selects an OLD stamp and excludes a FRESH one
 //   - an unstamped row compares as OLDER, preserving the retired SQLite
 //     behaviour where an empty TEXT stamp sorted before every real date
@@ -19,6 +18,7 @@ package media_test
 
 import (
 	"context"
+	"database/sql"
 	"strings"
 	"testing"
 	"time"
@@ -27,7 +27,7 @@ import (
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 )
 
-func TestMediaEnrichStateStoreTransitionAndDualWrite(t *testing.T) {
+func TestMediaEnrichStateStoreTransition(t *testing.T) {
 	db := newMediaTestDB(t)
 	ctx := context.Background()
 
@@ -48,23 +48,18 @@ func TestMediaEnrichStateStoreTransitionAndDualWrite(t *testing.T) {
 		t.Fatalf("state = %q, want %q", got, asset.EnrichStatePending)
 	}
 
-	// The migration-004 dual-write: both the TEXT stamp and its typed mirror must
-	// be populated from the SAME value. Before this pass NOTHING wrote the mirror.
-	var textStamp string
-	var mirrorSet, updatedMirrorSet bool
-	if err := db.QueryRow(`SELECT enrich_state_updated_at,
-		(enrich_state_updated_at_ts IS NOT NULL), (updated_at_ts IS NOT NULL)
-		FROM media_assets WHERE id = $1`, id).Scan(&textStamp, &mirrorSet, &updatedMirrorSet); err != nil {
-		t.Fatalf("read dual-write state: %v", err)
+	// Migration 026 dropped the legacy TEXT stamps: both typed columns must
+	// carry the transition value.
+	var enrichStamp, updatedStamp sql.NullTime
+	if err := db.QueryRow(`SELECT enrich_state_updated_at_ts, updated_at_ts
+		FROM media_assets WHERE id = $1`, id).Scan(&enrichStamp, &updatedStamp); err != nil {
+		t.Fatalf("read enrich state stamps: %v", err)
 	}
-	if !mirrorSet {
-		t.Error("enrich_state_updated_at_ts must be written with its TEXT sibling (migration 004 pair)")
+	if !enrichStamp.Valid {
+		t.Error("enrich_state_updated_at_ts must carry the transition stamp")
 	}
-	if !updatedMirrorSet {
-		t.Error("updated_at_ts must be written with its TEXT sibling (migration 004 pair)")
-	}
-	if textStamp == "" {
-		t.Error("enrich_state_updated_at must carry the transition stamp")
+	if !updatedStamp.Valid {
+		t.Error("updated_at_ts must carry the transition stamp")
 	}
 
 	// 2. CAS success: PENDING -> ENRICHING.
@@ -125,7 +120,6 @@ func TestMediaEnrichmentCandidateReaderFenceSemantics(t *testing.T) {
 		t.Helper()
 		if _, err := db.ExecContext(ctx, `UPDATE media_assets
 			SET enrich_state = $1,
-			    enrich_state_updated_at = $2::text,
 			    enrich_state_updated_at_ts = NULLIF($2, '')::timestamptz,
 			    local_path = '/tmp/' || $3
 			WHERE id = $3`, string(state), ts, id); err != nil {

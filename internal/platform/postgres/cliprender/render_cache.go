@@ -58,7 +58,7 @@ const renderCacheDDL = `
 			fps_num      INTEGER NOT NULL DEFAULT 0,
 			fps_den      INTEGER NOT NULL DEFAULT 1,
 			backend      TEXT NOT NULL DEFAULT '',
-			created_at   TEXT NOT NULL
+			created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
 		);
 		ALTER TABLE clip_render_cache ADD COLUMN IF NOT EXISTS render_fingerprint TEXT NOT NULL DEFAULT '';
 		ALTER TABLE clip_render_cache ADD COLUMN IF NOT EXISTS input_sha256 TEXT NOT NULL DEFAULT '';
@@ -97,7 +97,7 @@ const renderCacheGetQuery = `
 		 AND a.content_sha256 = c.sha256
 		WHERE c.fingerprint = $1
 		  AND a.lifecycle_state = 'ACTIVE'
-		  AND a.deleted_at = ''`
+		  AND a.deleted_at IS NULL`
 
 // Get returns the certified locator for fingerprint, or kernelmedia.ErrCacheMiss.
 func (c *PostgresRenderCache) Get(ctx context.Context, fingerprint string) (*kernelmedia.RenderCacheRecord, error) {
@@ -153,7 +153,7 @@ func (c *PostgresRenderCache) GetByRender(ctx context.Context, renderFingerprint
 		WHERE c.render_fingerprint = $1
 		  AND c.render_fingerprint <> ''
 		  AND a.lifecycle_state = 'ACTIVE'
-		  AND a.deleted_at = ''
+		  AND a.deleted_at IS NULL
 		ORDER BY c.created_at DESC
 		LIMIT 1`
 	row := c.db.QueryRowContext(ctx, q, renderFingerprint)
@@ -218,7 +218,7 @@ func (c *PostgresRenderCache) GetMany(ctx context.Context, fingerprints []string
 		 AND a.content_sha256 = c.sha256
 		WHERE c.fingerprint IN (%s)
 		  AND a.lifecycle_state = 'ACTIVE'
-		  AND a.deleted_at = ''`, strings.Join(placeholders, ","))
+		  AND a.deleted_at IS NULL`, strings.Join(placeholders, ","))
 	rows, err := c.db.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, fmt.Errorf("clip.render cache: get many: %w", err)
@@ -266,7 +266,7 @@ func (c *PostgresRenderCache) Put(ctx context.Context, rec *kernelmedia.RenderCa
 			(fingerprint, render_fingerprint, input_sha256, source_title, language, sidecars_json,
 			 asset_id, storage_key, artifact_url, content_type,
 			 sha256, size_bytes, duration_sec, width, height, fps_num, fps_den, backend, created_at)
-		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18, NOW()::text)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18, NOW())
 		ON CONFLICT (fingerprint) DO UPDATE SET
 			render_fingerprint = EXCLUDED.render_fingerprint,
 			input_sha256 = EXCLUDED.input_sha256,
@@ -285,7 +285,7 @@ func (c *PostgresRenderCache) Put(ctx context.Context, rec *kernelmedia.RenderCa
 			fps_num      = EXCLUDED.fps_num,
 			fps_den      = EXCLUDED.fps_den,
 			backend      = EXCLUDED.backend,
-			created_at   = NOW()::text
+			created_at   = NOW()
 	`
 	_, err = c.db.ExecContext(ctx, q,
 		strings.ToLower(rec.Fingerprint), strings.ToLower(rec.RenderFingerprint), strings.ToLower(rec.InputSHA256),

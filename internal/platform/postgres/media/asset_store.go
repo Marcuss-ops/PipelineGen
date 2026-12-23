@@ -108,9 +108,9 @@ func (s *PostgresAssetStore) List(ctx context.Context, filter asset.Filter) ([]*
 	where, args := assetFilterPredicates(filter)
 	query := "SELECT id, COALESCE(source, ''), COALESCE(name, ''), COALESCE(filename, ''), " +
 		"COALESCE(media_type, ''), COALESCE(category, ''), COALESCE(lifecycle_state, 'ACTIVE'), " +
-		"COALESCE(created_at, ''), COALESCE(updated_at, '') " +
+		"created_at_ts, updated_at_ts " +
 		"FROM media_assets WHERE " + where +
-		" ORDER BY " + TimestampExpr("created_at") + " DESC"
+		" ORDER BY created_at_ts DESC"
 	if filter.Limit > 0 {
 		args = append(args, filter.Limit)
 		query += fmt.Sprintf(" LIMIT $%d", len(args))
@@ -208,7 +208,7 @@ func (r *MediaClipAssetReader) List(ctx context.Context, filter asset.Filter) ([
 	}
 
 	where, args := assetFilterPredicates(filter)
-	query := "SELECT " + mediaAssetReadColumns + " FROM media_assets WHERE " + where + " ORDER BY " + TimestampExpr("created_at") + " DESC"
+	query := "SELECT " + mediaAssetReadColumns + " FROM media_assets WHERE " + where + " ORDER BY created_at_ts DESC"
 	if filter.Limit > 0 {
 		args = append(args, filter.Limit)
 		query += fmt.Sprintf(" LIMIT $%d", len(args))
@@ -491,10 +491,10 @@ func (s *MediaSearcher) ResolveByExternalProviderID(ctx context.Context, provide
 	if provider == "" || externalID == "" {
 		return nil, nil
 	}
-	query := `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE drive_file_id = $1 AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY ` + TimestampExpr("created_at") + ` ASC`
+	query := `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE drive_file_id = $1 AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY created_at_ts ASC`
 	args := []any{externalID}
 	if provider != "google_drive" {
-		query = `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE source = $1 AND (NULLIF(metadata_json, '')::jsonb)->>'external_id' = $2 AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY ` + TimestampExpr("created_at") + ` ASC`
+		query = `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE source = $1 AND (NULLIF(metadata_json, '')::jsonb)->>'external_id' = $2 AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY created_at_ts ASC`
 		args = []any{provider, externalID}
 	}
 	rows, err := s.db.QueryContext(ctx, query, args...)
@@ -528,7 +528,7 @@ func (s *MediaSearcher) ResolveByDriveFileID(ctx context.Context, fileID string)
 		return nil, nil
 	}
 	rows, err := s.db.QueryContext(ctx,
-		`SELECT `+mediaAssetReadColumns+` FROM media_assets WHERE drive_file_id = $1 AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY CASE WHEN id = drive_file_id THEN 0 ELSE 1 END, `+TimestampExpr("updated_at")+` DESC, `+TimestampExpr("created_at")+` DESC`,
+		`SELECT `+mediaAssetReadColumns+` FROM media_assets WHERE drive_file_id = $1 AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY CASE WHEN id = drive_file_id THEN 0 ELSE 1 END, updated_at_ts DESC, created_at_ts DESC`,
 		trimmed)
 	if err != nil {
 		return nil, fmt.Errorf("postgres media: ResolveByDriveFileID(%q): %w", trimmed, err)
@@ -580,7 +580,7 @@ func (s *MediaSearcher) ResolveByDriveFileIDs(ctx context.Context, fileIDs []str
 			placeholders[i] = fmt.Sprintf("$%d", i+1)
 			args[i] = id
 		}
-		query := `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE drive_file_id IN (` + strings.Join(placeholders, ", ") + `) AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY CASE WHEN id = drive_file_id THEN 0 ELSE 1 END, ` + TimestampExpr("updated_at") + ` DESC, ` + TimestampExpr("created_at") + ` DESC`
+		query := `SELECT ` + mediaAssetReadColumns + ` FROM media_assets WHERE drive_file_id IN (` + strings.Join(placeholders, ", ") + `) AND COALESCE(lifecycle_state,'') <> 'DELETED' ORDER BY CASE WHEN id = drive_file_id THEN 0 ELSE 1 END, updated_at_ts DESC, created_at_ts DESC`
 		rows, err := s.db.QueryContext(ctx, query, args...)
 		if err != nil {
 			return nil, fmt.Errorf("postgres media: ResolveByDriveFileIDs: %w", err)

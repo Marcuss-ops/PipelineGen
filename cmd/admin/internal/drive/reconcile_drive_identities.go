@@ -242,12 +242,11 @@ func loadDriveIdentityRows(ctx context.Context, q interface {
 		       COALESCE(content_sha256, ''),
 		       COALESCE(local_path, ''),
 		       COALESCE(metadata_json, ''),
-		       COALESCE(updated_at_ts::text, ''),
-		       COALESCE(updated_at, '')
+		       COALESCE(updated_at_ts::text, '')
 		FROM media_assets
 		WHERE drive_file_id = $1
 		  AND COALESCE(lifecycle_state, '') <> 'DELETED'
-		ORDER BY (id = $1) DESC, updated_at DESC, id`
+		ORDER BY (id = $1) DESC, updated_at_ts DESC, id`
 	if forUpdate {
 		query += ` FOR UPDATE`
 	}
@@ -259,14 +258,11 @@ func loadDriveIdentityRows(ctx context.Context, q interface {
 	var out []driveIdentityRow
 	for rows.Next() {
 		var r driveIdentityRow
-		var ts, updated string
-		if err := rows.Scan(&r.ID, &r.DriveFileID, &r.LifecycleState, &r.BinarySHA256, &r.ContentSHA256, &r.LocalPath, &r.MetadataJSON, &ts, &updated); err != nil {
+		var ts string
+		if err := rows.Scan(&r.ID, &r.DriveFileID, &r.LifecycleState, &r.BinarySHA256, &r.ContentSHA256, &r.LocalPath, &r.MetadataJSON, &ts); err != nil {
 			return nil, err
 		}
 		r.SortTS = ts
-		if strings.TrimSpace(r.SortTS) == "" {
-			r.SortTS = updated
-		}
 		out = append(out, r)
 	}
 	if err := rows.Err(); err != nil {

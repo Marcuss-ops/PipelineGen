@@ -26,16 +26,20 @@ func TestRenderCachePrunerSweepsOneThousandEntries(t *testing.T) {
 	const marker = "cr11-test/"
 	cleanup := func() {
 		_, _ = db.ExecContext(ctx, `DELETE FROM clip_render_cache WHERE storage_key LIKE $1`, marker+"%")
+		_, _ = db.ExecContext(ctx, `DELETE FROM media_assets WHERE id = 'cr11-test-asset'`)
 	}
 	cleanup()
 	t.Cleanup(cleanup)
+	if _, err := db.ExecContext(ctx, `INSERT INTO media_assets (id, content_sha256, lifecycle_state) VALUES ('cr11-test-asset', $1, 'ACTIVE') ON CONFLICT (id) DO NOTHING`, strings.Repeat("a", 64)); err != nil {
+		t.Fatalf("seed media asset: %v", err)
+	}
 
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		t.Fatalf("begin: %v", err)
 	}
-	const oldCreated = "2000-01-01T00:00:00Z"
-	const freshCreated = "2026-11-22T00:00:00Z"
+	oldCreated := time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
+	freshCreated := time.Date(2026, 11, 22, 0, 0, 0, 0, time.UTC)
 	sha := strings.Repeat("a", 64)
 	for i := 0; i < 1000; i++ {
 		fp := fmt.Sprintf("%064x", i)
@@ -43,7 +47,7 @@ func TestRenderCachePrunerSweepsOneThousandEntries(t *testing.T) {
 			INSERT INTO clip_render_cache
 				(fingerprint, asset_id, storage_key, artifact_url, content_type, sha256, size_bytes, created_at)
 			VALUES ($1, $2, $3, $4, 'video/mp4', $5, 1, $6)`,
-			fp, fmt.Sprintf("cr11-test-asset-%d", i), fmt.Sprintf("%s%d", marker, i),
+			fp, "cr11-test-asset", fmt.Sprintf("%s%d", marker, i),
 			"https://example.test/cr11.mp4", sha, oldCreated); err != nil {
 			_ = tx.Rollback()
 			t.Fatalf("insert row %d: %v", i, err)
@@ -53,7 +57,7 @@ func TestRenderCachePrunerSweepsOneThousandEntries(t *testing.T) {
 		INSERT INTO clip_render_cache
 			(fingerprint, asset_id, storage_key, artifact_url, content_type, sha256, size_bytes, created_at)
 		VALUES ($1, $2, $3, $4, 'video/mp4', $5, 1, $6)`,
-		fmt.Sprintf("%064x", 1000), "cr11-test-asset-fresh", marker+"fresh",
+		fmt.Sprintf("%064x", 1000), "cr11-test-asset", marker+"fresh",
 		"https://example.test/cr11-fresh.mp4", sha, freshCreated); err != nil {
 		_ = tx.Rollback()
 		t.Fatalf("insert fresh row: %v", err)

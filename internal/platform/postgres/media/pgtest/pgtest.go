@@ -147,6 +147,7 @@ func NewTruncatedDB(t *testing.T) *sql.DB {
 		`TRUNCATE asset_renditions`,
 		`TRUNCATE media_embedding_families`,
 		`TRUNCATE asset_processing, asset_locations, media_asset_features, media_embeddings, media_assets CASCADE`,
+		`TRUNCATE media_folder_edges`,
 	} {
 		if _, err := db.ExecContext(ctx, stmt); err != nil {
 			t.Fatalf("reset %s: %v", stmt, err)
@@ -155,6 +156,7 @@ func NewTruncatedDB(t *testing.T) *sql.DB {
 
 	t.Cleanup(func() {
 		for _, stmt := range []string{
+			`TRUNCATE media_folder_edges`,
 			`TRUNCATE asset_text_tracks`,
 			`TRUNCATE asset_versions`,
 			`TRUNCATE registry_events`,

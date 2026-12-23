@@ -140,7 +140,7 @@ func (r *SearchTextRebuilder) Rebuild(ctx context.Context, assetID string) (bool
 	now := nowRFC3339()
 	if _, err := r.db.ExecContext(ctx, `
 		UPDATE media_assets
-		SET search_text = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz
+		SET search_text = $1, updated_at_ts = NULLIF($2, '')::timestamptz
 		WHERE id = $3
 	`, text, now, id); err != nil {
 		return false, fmt.Errorf("search text rebuilder: update asset %q: %w", id, err)

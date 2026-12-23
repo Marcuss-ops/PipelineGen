@@ -47,7 +47,7 @@ func (f *vidRushArtifactFinalizer) reusePublishedImageByContent(ctx context.Cont
 		SELECT id, COALESCE(drive_link, ''), COALESCE(drive_file_id, '')
 		FROM media_assets
 		WHERE content_sha256 = $1
-		  AND COALESCE(deleted_at, '') = ''
+		  AND deleted_at IS NULL
 		ORDER BY CASE WHEN id = $2 THEN 0 ELSE 1 END, id
 		LIMIT 1`, contentSHA256, strings.TrimSpace(artifact.Candidate.AssetID)).Scan(&assetID, &driveLink, &driveFileID)
 	if err != nil {

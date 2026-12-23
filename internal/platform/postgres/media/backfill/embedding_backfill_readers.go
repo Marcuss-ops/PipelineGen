@@ -17,7 +17,6 @@ import (
 	"strings"
 
 	capregistry "github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
-	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 )
 
 // EmbeddingCandidate is one media asset the canonical embedding backfill may
@@ -231,7 +230,7 @@ func (r *BackfillReader) ListMissingEmbeddingAssets(ctx context.Context, ids []s
 		args = append(args, source)
 		query += fmt.Sprintf(" AND m.source = $%d", len(args))
 	}
-	query += " ORDER BY " + pgmedia.TimestampExpr("m.created_at") + " DESC"
+	query += " ORDER BY m.created_at_ts DESC"
 	if limit > 0 {
 		args = append(args, limit)
 		query += fmt.Sprintf(" LIMIT $%d", len(args))

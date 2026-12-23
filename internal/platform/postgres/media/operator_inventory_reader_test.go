@@ -53,7 +53,7 @@ func seedOperatorFixture(t *testing.T, db *sql.DB) {
 		mustExecOperator(t, db, `
 			INSERT INTO media_assets
 				(id, name, filename, source, provider, media_type, lifecycle_state, index_state,
-				 content_sha256, metadata_json, collection_version, created_at, updated_at)
+				 content_sha256, metadata_json, collection_version, created_at_ts, updated_at_ts)
 			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'media_assets_v3',$11,$11)`,
 			a.id, a.name, a.filename, a.source, a.provider, a.mediaType, a.lifecycle, a.indexState,
 			a.contentHash, a.metadata, now)
@@ -70,7 +70,7 @@ func seedOperatorFixture(t *testing.T, db *sql.DB) {
 		{"asset-2", "drive", "drive://asset-2", true},
 	} {
 		mustExecOperator(t, db, `
-			INSERT INTO asset_locations (asset_id, location_kind, uri, is_primary, created_at, updated_at)
+			INSERT INTO asset_locations (asset_id, location_kind, uri, is_primary, created_at_ts, updated_at_ts)
 			VALUES ($1,$2,$3,$4,$5,$5)`, loc.assetID, loc.kind, loc.uri, loc.primary, now)
 	}
 
@@ -80,11 +80,11 @@ func seedOperatorFixture(t *testing.T, db *sql.DB) {
 	// pending COUNT, not the key text.
 	for _, key := range []string{"asset.index.requested:1", "asset.index.requested:2"} {
 		mustExecOperator(t, db, `
-			INSERT INTO outbox_events (event_type, aggregate_id, event_key, status, created_at, updated_at)
+			INSERT INTO outbox_events (event_type, aggregate_id, event_key, status, created_at_ts, updated_at_ts)
 			VALUES ('asset.index.requested',$1,$2,'pending',$3,$3)`, "asset-2", key, now)
 	}
 
-	// One failed processing record for asset-3, with a NULL started_at so the
+	// One failed processing record for asset-3, with a NULL started_at_ts so the
 	// nullable-column scan is exercised too.
 	mustExecOperator(t, db, `
 		INSERT INTO asset_processing (asset_id, step, status, error_message, updated_at)
@@ -372,7 +372,7 @@ func TestOperatorInventoryReader_Get_WithProcessingAndOutbox(t *testing.T) {
 	require.Len(t, inspection.Processing, 1)
 	require.Equal(t, "embedding", inspection.Processing[0].Step)
 	require.Equal(t, "failed", string(inspection.Processing[0].Status))
-	// started_at is NULL in the fixture: it must stay nil, not a zero stamp
+	// started_at_ts is NULL in the fixture: it must stay nil, not a zero stamp
 	// masquerading as a real start time.
 	require.Nil(t, inspection.Processing[0].StartedAt)
 

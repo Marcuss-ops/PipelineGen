@@ -93,7 +93,7 @@ INSERT INTO asset_text_tracks (asset_id, language_code, text_kind, text_content,
  source_language_code, is_original, provider, model_name, model_version, prompt_version,
  text_hash, source_version, translation_key, is_current, source_track_id, source_text_hash,
  confidence, status, created_at, updated_at)
-VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,true,$15,$16,$17,$18,$19,$19)
+VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,true,$15,$16,$17,$18,NULLIF($19, '')::timestamptz,NULLIF($19, '')::timestamptz)
 ON CONFLICT (asset_id, language_code, text_kind) WHERE is_current DO UPDATE SET
  text_content=EXCLUDED.text_content, source_type=EXCLUDED.source_type,
  source_language_code=EXCLUDED.source_language_code, is_original=EXCLUDED.is_original,
@@ -212,14 +212,14 @@ func (r *TextTrackRepositoryPG) InsertTranslationWithAuditPredecessor(ctx contex
 		return err
 	}
 	now := time.Now().UTC().Format(time.RFC3339Nano)
-	if _, err = tx.ExecContext(ctx, `UPDATE asset_text_tracks SET is_current=false,updated_at=$1 WHERE asset_id=$2 AND language_code=$3 AND text_kind=$4 AND is_current=true`, now, t.AssetID, t.LanguageCode, string(t.TextKind)); err != nil {
+	if _, err = tx.ExecContext(ctx, `UPDATE asset_text_tracks SET is_current=false,updated_at=$1::timestamptz WHERE asset_id=$2 AND language_code=$3 AND text_kind=$4 AND is_current=true`, now, t.AssetID, t.LanguageCode, string(t.TextKind)); err != nil {
 		return err
 	}
 	status := t.Status
 	if status == "" {
 		status = detail.TextTrackReady
 	}
-	_, err = tx.ExecContext(ctx, `INSERT INTO asset_text_tracks (asset_id,language_code,text_kind,text_content,source_type,source_language_code,is_original,provider,model_name,model_version,prompt_version,text_hash,source_version,translation_key,is_current,source_track_id,source_text_hash,confidence,status,created_at,updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,true,$15,$16,$17,$18,$19,$19)`, t.AssetID, t.LanguageCode, string(t.TextKind), t.TextContent, string(t.SourceType), t.SourceLanguageCode, t.IsOriginal, t.Provider, t.ModelName, t.ModelVersion, t.PromptVersion, t.TextHash, t.SourceVersion, t.TranslationKey, nullInt64(t.SourceTrackID), t.SourceTextHash, nullFloat(t.Confidence), string(status), now)
+	_, err = tx.ExecContext(ctx, `INSERT INTO asset_text_tracks (asset_id,language_code,text_kind,text_content,source_type,source_language_code,is_original,provider,model_name,model_version,prompt_version,text_hash,source_version,translation_key,is_current,source_track_id,source_text_hash,confidence,status,created_at,updated_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,true,$15,$16,$17,$18,NULLIF($19, '')::timestamptz,NULLIF($19, '')::timestamptz)`, t.AssetID, t.LanguageCode, string(t.TextKind), t.TextContent, string(t.SourceType), t.SourceLanguageCode, t.IsOriginal, t.Provider, t.ModelName, t.ModelVersion, t.PromptVersion, t.TextHash, t.SourceVersion, t.TranslationKey, nullInt64(t.SourceTrackID), t.SourceTextHash, nullFloat(t.Confidence), string(status), now)
 	if err != nil {
 		return err
 	}

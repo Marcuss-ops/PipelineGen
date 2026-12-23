@@ -26,7 +26,7 @@ func newContentReuseDB(t *testing.T) *sql.DB {
 		content_sha256 TEXT NOT NULL DEFAULT '',
 		drive_link TEXT NOT NULL DEFAULT '',
 		drive_file_id TEXT NOT NULL DEFAULT '',
-		deleted_at TEXT NOT NULL DEFAULT '',
+		deleted_at TIMESTAMP DEFAULT NULL,
 		index_state TEXT NOT NULL DEFAULT ''
 	)`); err != nil {
 		t.Fatal(err)

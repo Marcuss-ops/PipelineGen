@@ -132,7 +132,7 @@ func RunImportClipManifest(args []string) error {
 			var contentHash string
 			err := root.MediaPostgres.QueryRowContext(ctx, `
 				SELECT COALESCE(NULLIF(binary_sha256,''), NULLIF(content_sha256,''))
-				FROM media_assets WHERE id=$1 AND deleted_at=''
+				FROM media_assets WHERE id=$1 AND deleted_at IS NULL
 			`, candidate.ClipID).Scan(&contentHash)
 			if err != nil {
 				return fmt.Errorf("read existing hash for %s: %w", candidate.ClipID, err)

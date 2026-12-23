@@ -74,8 +74,8 @@ func (c *PostgresMediaCommitter) UpsertAssetLocation(ctx context.Context, loc *a
 	_, err := c.db.ExecContext(ctx, `
 		INSERT INTO asset_locations
 			(asset_id, location_kind, uri, external_id, web_view_link, download_url,
-			 mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at, created_at_ts, updated_at_ts)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, NULLIF($11, '')::timestamptz, NULLIF($12, '')::timestamptz)
+			 mime_type, file_size_bytes, content_sha256, is_primary, created_at_ts, updated_at_ts)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NULLIF($11, '')::timestamptz, NULLIF($12, '')::timestamptz)
 		ON CONFLICT (asset_id, location_kind) DO UPDATE SET
 			uri = excluded.uri,
 			external_id = excluded.external_id,
@@ -85,7 +85,6 @@ func (c *PostgresMediaCommitter) UpsertAssetLocation(ctx context.Context, loc *a
 			file_size_bytes = excluded.file_size_bytes,
 			content_sha256 = excluded.content_sha256,
 			is_primary = excluded.is_primary,
-			updated_at = excluded.updated_at,
 			updated_at_ts = excluded.updated_at_ts
 	`, loc.AssetID, string(loc.LocationKind), loc.URI, loc.ExternalID, loc.AccessURL, loc.DownloadURL,
 		loc.MimeType, loc.FileSizeBytes, loc.ContentSHA256, loc.IsPrimary, createdStr, updatedStr)
@@ -105,14 +104,13 @@ func (c *PostgresMediaCommitter) StartAssetProcessing(ctx context.Context, asset
 	}
 	now := timeutil.FormatRFC3339(time.Now())
 	_, err := c.db.ExecContext(ctx, `
-		INSERT INTO asset_processing (asset_id, step, status, started_at, attempt_count, created_at, updated_at, started_at_ts)
-		VALUES ($1, $2, 'running', $3, 1, $4, $5, NULLIF($3, '')::timestamptz)
+		INSERT INTO asset_processing (asset_id, step, status, started_at_ts, attempt_count, created_at, updated_at)
+		VALUES ($1, $2, 'running', NULLIF($3, '')::timestamptz, 1, NULLIF($4, '')::timestamptz, NULLIF($5, '')::timestamptz)
 		ON CONFLICT (asset_id, step) DO UPDATE SET
 			status = 'running',
-			started_at = COALESCE(asset_processing.started_at, excluded.started_at),
+			started_at_ts = COALESCE(asset_processing.started_at_ts, excluded.started_at_ts),
 			attempt_count = asset_processing.attempt_count + 1,
 			error_message = '',
-			completed_at = NULL,
 			completed_at_ts = NULL,
 			updated_at = excluded.updated_at
 	`, assetID, step, now, now, now)
@@ -132,8 +130,8 @@ func (c *PostgresMediaCommitter) CompleteAssetProcessing(ctx context.Context, as
 	now := timeutil.FormatRFC3339(time.Now())
 	_, err := c.db.ExecContext(ctx, `
 		UPDATE asset_processing
-		SET status = 'completed', completed_at = $1, error_message = '', updated_at = $2,
-		    completed_at_ts = NULLIF($1, '')::timestamptz
+		SET status = 'completed', completed_at_ts = NULLIF($1, '')::timestamptz, error_message = '',
+		    updated_at = NULLIF($2, '')::timestamptz
 		WHERE asset_id = $3 AND step = $4
 	`, now, now, assetID, step)
 	if err != nil {
@@ -152,8 +150,8 @@ func (c *PostgresMediaCommitter) FailAssetProcessing(ctx context.Context, assetI
 	now := timeutil.FormatRFC3339(time.Now())
 	_, err := c.db.ExecContext(ctx, `
 		UPDATE asset_processing
-		SET status = 'failed', completed_at = $1, error_message = $2, updated_at = $3,
-		    completed_at_ts = NULLIF($1, '')::timestamptz
+		SET status = 'failed', completed_at_ts = NULLIF($1, '')::timestamptz, error_message = $2,
+		    updated_at = NULLIF($3, '')::timestamptz
 		WHERE asset_id = $4 AND step = $5
 	`, now, errMsg, now, assetID, step)
 	if err != nil {

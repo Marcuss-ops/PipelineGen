@@ -51,6 +51,25 @@ func ensureMediaClipFoldersSchema(ctx context.Context, db *sql.DB, ddl string) e
 		_, _ = conn.ExecContext(unlockCtx, `SELECT pg_advisory_unlock(hashtext($1))`, mediaBootstrapLockKey)
 	}()
 
+	// Ticket 07 / migration 026 dropped the legacy TEXT timestamps from
+	// clip_folders. The historical 007 DDL still backfills created_at/updated_at
+	// from those columns, so re-running it after the contract migration fails.
+	// When the table already carries the typed schema, the ledgered migrations
+	// are the owner and this bootstrap is a no-op.
+	var tableExists, hasLegacyText bool
+	if err := conn.QueryRowContext(ctx, `
+		SELECT to_regclass('public.clip_folders') IS NOT NULL,
+		       EXISTS (
+		           SELECT 1 FROM information_schema.columns
+		           WHERE table_schema='public' AND table_name='clip_folders'
+		             AND column_name='created_at' AND data_type='text'
+		       )`).Scan(&tableExists, &hasLegacyText); err != nil {
+		return fmt.Errorf("inspect clip_folders schema: %w", err)
+	}
+	if tableExists && !hasLegacyText {
+		return nil
+	}
+
 	return runWithDeadlockRetry(ctx, func() error {
 		_, execErr := conn.ExecContext(ctx, ddl)
 		return execErr

@@ -203,6 +203,14 @@ var MediaMissingFKsDDL string
 //go:embed 025_media_timestamps_converge.sql
 var MediaTimestampsConvergeDDL string
 
+// MediaTimestampsDropTextDDL is the verbatim DDL of
+// 026_media_timestamps_drop_text.sql — contract phase of the media timestamps:
+// drops the legacy TEXT siblings of the *_ts mirrors and converts the remaining
+// TEXT timestamps to TIMESTAMPTZ (audit 2026-12-23, ticket 07).
+//
+//go:embed 026_media_timestamps_drop_text.sql
+var MediaTimestampsDropTextDDL string
+
 // MediaDropLegacyEmbeddingColumnsDDL is the verbatim DDL of
 // 027_media_drop_legacy_embedding_columns.sql — drops the retired JSON
 // embedding columns in favour of media_embeddings (audit 2026-12-23, ticket 07).
@@ -299,6 +307,7 @@ var MediaSelfBootstrapMigrations = []MediaMigration{
 	{Version: 23, Filename: "023_media_registry_events_retention.sql", DDL: MediaRegistryEventsRetentionDDL},
 	{Version: 24, Filename: "024_media_missing_fks.sql", DDL: MediaMissingFKsDDL},
 	{Version: 25, Filename: "025_media_timestamps_converge.sql", DDL: MediaTimestampsConvergeDDL},
+	{Version: 26, Filename: "026_media_timestamps_drop_text.sql", DDL: MediaTimestampsDropTextDDL},
 	{Version: 27, Filename: "027_media_drop_legacy_embedding_columns.sql", DDL: MediaDropLegacyEmbeddingColumnsDDL},
 	{Version: 28, Filename: "028_media_checks_and_json.sql", DDL: MediaChecksAndJSONDDL},
 	{Version: 29, Filename: "029_media_index_hygiene.sql", DDL: MediaIndexHygieneDDL},

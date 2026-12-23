@@ -67,8 +67,8 @@ func (s *AssetTxFinalizer) insertAssetVersion(
 
 	_, err := tx.ExecContext(ctx, `
 		INSERT INTO asset_versions
-			(asset_id, version_number, source_uri, content_sha256, file_size_bytes, mime_type, metadata_json, created_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+			(asset_id, version_number, source_uri, content_sha256, file_size_bytes, mime_type, metadata_json, created_at_ts)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8::timestamptz)
 	`,
 		a.ArtifactID,
 		nextVer,

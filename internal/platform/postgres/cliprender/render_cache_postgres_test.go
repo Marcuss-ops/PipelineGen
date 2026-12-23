@@ -12,7 +12,7 @@ import (
 
 	capcliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	pgcliprender "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/cliprender"
-	pgmigration "github.com/Marcuss-ops/PipelineGen/migrations/postgres"
+	pgmediaops "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/mediaops"
 )
 
 // render_cache_postgres_test.go pins the staleness contract of the
@@ -50,18 +50,8 @@ func requireRenderCachePostgres(t *testing.T) *sql.DB {
 	if err := db.PingContext(ctx); err != nil {
 		t.Fatalf("ping postgres (is the test container up? make test-postgres): %v", err)
 	}
-	for i, ddl := range []string{
-		pgmigration.MediaSchemaDDL,
-		pgmigration.MediaVectorSurfacesDDL,
-		pgmigration.MediaHNSWIndexesDDL,
-		pgmigration.MediaTimestampsTimestamptzDDL,
-		pgmigration.MediaAssetVersionsDDL,
-		pgmigration.MediaAssetProcessingDDL,
-		pgmigration.MediaDropAssetFacesDDL,
-	} {
-		if _, err := db.ExecContext(ctx, ddl); err != nil {
-			t.Fatalf("apply media migration %d: %v", i+1, err)
-		}
+	if _, err := pgmediaops.RunMediaMigrations(ctx, db); err != nil {
+		t.Fatalf("apply media migrations: %v", err)
 	}
 	if err := pgcliprender.EnsureRenderCacheTable(ctx, db); err != nil {
 		t.Fatalf("ensure clip_render_cache: %v", err)
@@ -76,12 +66,12 @@ func requireRenderCachePostgres(t *testing.T) *sql.DB {
 func insertRenderCacheAsset(t *testing.T, ctx context.Context, db *sql.DB, id, sha, lifecycle string) {
 	t.Helper()
 	if _, err := db.ExecContext(ctx, `
-		INSERT INTO media_assets (id, content_sha256, lifecycle_state, deleted_at)
-		VALUES ($1, $2, $3, '')
+		INSERT INTO media_assets (id, content_sha256, lifecycle_state)
+		VALUES ($1, $2, $3)
 		ON CONFLICT (id) DO UPDATE SET
 			content_sha256 = EXCLUDED.content_sha256,
 			lifecycle_state = EXCLUDED.lifecycle_state,
-			deleted_at = ''`, id, sha, lifecycle); err != nil {
+			deleted_at = NULL`, id, sha, lifecycle); err != nil {
 		t.Fatalf("insert media asset %s: %v", id, err)
 	}
 }
@@ -143,14 +133,16 @@ func TestRenderCacheHitRequiresTheReferencedAssetToStillMatch(t *testing.T) {
 		t.Fatalf("a deleted asset must miss, not report a phantom CACHED (got %v)", err)
 	}
 
-	// 5. The cache row survived all of the above: the MISS came from the
-	//    validation, not from the entry having been removed.
+	// 5. Deleting the asset row cascades to the cache entry (migration 024
+	//    FK ON DELETE CASCADE), so no orphan cache row can survive a hard
+	//    delete. Soft-delete and overwrite above already proved the MISS comes
+	//    from validation rather than from the cache being emptied.
 	var entries int
 	if err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM clip_render_cache WHERE fingerprint = $1`, fingerprint).Scan(&entries); err != nil {
 		t.Fatalf("count cache rows: %v", err)
 	}
-	if entries != 1 {
-		t.Fatalf("cache rows = %d, want the stale entry to remain (the JOIN, not a cleanup, must produce the miss)", entries)
+	if entries != 0 {
+		t.Fatalf("cache rows = %d, want 0 after the media_assets FK cascade", entries)
 	}
 }
 
@@ -181,12 +173,12 @@ func TestRenderCacheDestinationRowsAreIndependent(t *testing.T) {
 	} {
 		driveID, status := delivery[0], delivery[1]
 		if _, err := db.ExecContext(ctx, `
-			INSERT INTO media_assets (id, content_sha256, lifecycle_state, deleted_at, drive_file_id, metadata_json)
-			VALUES ($1, $2, 'ACTIVE', '', $3, $4)
+			INSERT INTO media_assets (id, content_sha256, lifecycle_state, drive_file_id, metadata_json)
+			VALUES ($1, $2, 'ACTIVE', $3, $4)
 			ON CONFLICT (id) DO UPDATE SET
 				content_sha256 = EXCLUDED.content_sha256,
 				lifecycle_state = 'ACTIVE',
-				deleted_at = '',
+				deleted_at = NULL,
 				drive_file_id = EXCLUDED.drive_file_id,
 				metadata_json = EXCLUDED.metadata_json`,
 			id, sha, driveID, `{"delivery_status":"`+status+`"}`); err != nil {
@@ -259,7 +251,7 @@ func TestRenderCacheDestinationRowsAreIndependent(t *testing.T) {
 	}
 }
 
-func TestRenderCacheIgnoresEntriesWhoseAssetWasNeverCommitted(t *testing.T) {
+func TestRenderCacheRejectsEntryWhoseAssetWasNeverCommitted(t *testing.T) {
 	db := requireRenderCachePostgres(t)
 	ctx := context.Background()
 	const fingerprint = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
@@ -271,10 +263,14 @@ func TestRenderCacheIgnoresEntriesWhoseAssetWasNeverCommitted(t *testing.T) {
 	if err := cache.Put(ctx, &capcliprender.RenderCacheRecord{
 		Fingerprint: fingerprint, AssetID: "cache-asset-never-committed",
 		SHA256: strings.Repeat("c", 64), SizeBytes: 2048, Backend: capcliprender.BackendChrononVulkan,
-	}); err != nil {
-		t.Fatalf("put cache record: %v", err)
+	}); err == nil {
+		t.Fatal("Put for an uncommitted media asset must fail closed (clip_render_cache_asset_id_fkey)")
 	}
-	if _, err := cache.Get(ctx, fingerprint); !errors.Is(err, capcliprender.ErrCacheMiss) {
-		t.Fatalf("a cache row with no committed asset must miss (got %v)", err)
+	var entries int
+	if err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM clip_render_cache WHERE fingerprint = $1`, fingerprint).Scan(&entries); err != nil {
+		t.Fatalf("count cache rows: %v", err)
+	}
+	if entries != 0 {
+		t.Fatalf("cache rows = %d, want 0 for an uncommitted asset", entries)
 	}
 }

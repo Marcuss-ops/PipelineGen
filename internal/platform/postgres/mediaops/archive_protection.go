@@ -48,7 +48,7 @@ func ProtectedImageContentAddresses(ctx context.Context, db *sql.DB) (map[string
 		FROM media_assets
 		WHERE media_type = 'image'
 		  AND COALESCE(drive_file_id, '') = ''
-		  AND COALESCE(deleted_at, '') = ''
+		  AND deleted_at IS NULL
 		  AND COALESCE(content_sha256, '') <> ''
 		UNION
 		SELECT COALESCE(payload_json::jsonb->>'content_hash', '')

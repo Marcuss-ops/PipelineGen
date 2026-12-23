@@ -37,7 +37,3 @@ func NewStructuredAssetIdentityReader(db *sql.DB) *search.StructuredAssetIdentit
 func NewOperatorInventoryReader(db *sql.DB, log *zap.Logger) *search.OperatorInventoryReader {
 	return search.NewOperatorInventoryReader(db, log)
 }
-
-func TimestampExpr(column string) string { return search.TimestampExpr(column) }
-
-func tsCastExpr(column string) string { return search.TSCastExpr(column) }

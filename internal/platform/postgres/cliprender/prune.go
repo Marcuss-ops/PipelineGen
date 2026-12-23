@@ -21,8 +21,7 @@ func NewRenderCachePruner(db *sql.DB) *RenderCachePruner {
 }
 
 // PruneOlderThan counts (dryRun=true) or deletes cache rows older than cutoff.
-// created_at is written by Put as NOW()::text, so the ::timestamptz cast is
-// explicit and the comparison does not depend on a lexical prefix.
+// created_at is TIMESTAMPTZ after migration 026 (ticket 07).
 func (p *RenderCachePruner) PruneOlderThan(ctx context.Context, cutoff time.Time, dryRun bool) (int64, error) {
 	if p == nil || p.db == nil {
 		return 0, fmt.Errorf("clip.render cache prune: media DB is nil")
@@ -30,14 +29,14 @@ func (p *RenderCachePruner) PruneOlderThan(ctx context.Context, cutoff time.Time
 	if dryRun {
 		var rows int64
 		if err := p.db.QueryRowContext(ctx,
-			`SELECT COUNT(*) FROM clip_render_cache WHERE created_at::timestamptz < $1`,
+			`SELECT COUNT(*) FROM clip_render_cache WHERE created_at < $1`,
 			cutoff.UTC()).Scan(&rows); err != nil {
 			return 0, fmt.Errorf("clip.render cache prune: count: %w", err)
 		}
 		return rows, nil
 	}
 	res, err := p.db.ExecContext(ctx,
-		`DELETE FROM clip_render_cache WHERE created_at::timestamptz < $1`,
+		`DELETE FROM clip_render_cache WHERE created_at < $1`,
 		cutoff.UTC())
 	if err != nil {
 		return 0, fmt.Errorf("clip.render cache prune: delete: %w", err)

@@ -33,4 +33,4 @@ Tutti i ticket sono **APERTI**: descrivono il problema, l'evidenza misurata, la 
 
 ## Esito 2026-12-23
 
-Tutti i ticket 01–15 sono stati implementati e verificati live. Resta un solo follow-up prestabilito: 07/026 (drop fisico delle colonne TEXT dei timestamp, con mirror `_ts` già convergenti e sincronizzati via trigger). Tutti i criteri di accettazione verificabili sono verdi; dettagli in ogni ticket alla sezione "Esito implementazione".
+Tutti i ticket 01–15 sono stati implementati e verificati live, inclusa la fase contract `07/026` (drop delle colonne TEXT dei timestamp e conversione a TIMESTAMPTZ, 2026-12-23). Tutti i criteri di accettazione sono verdi; dettagli in ogni ticket alla sezione "Esito implementazione".

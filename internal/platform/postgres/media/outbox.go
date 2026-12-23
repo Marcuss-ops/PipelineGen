@@ -133,20 +133,19 @@ func (r *Repository) enqueue(ctx context.Context, tx persistence.Transaction, wi
 
 	// RETURNING id distinguishes insert from arbiter suppression directly:
 	// DO NOTHING returns zero rows when the conflict fired.
-	// Dual-write expand (004): legacy TEXT + _ts TIMESTAMPTZ mirrored via NULLIF cast.
 	var insertedID int64
 	var err error
 	if withPriority {
 		err = queryRow(ctx, `
-			INSERT INTO outbox_events (event_type, aggregate_id, aggregate_type, payload_json, event_key, priority, created_at, updated_at, created_at_ts, updated_at_ts)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NULLIF($7, '')::timestamptz, NULLIF($8, '')::timestamptz)
+			INSERT INTO outbox_events (event_type, aggregate_id, aggregate_type, payload_json, event_key, priority, created_at_ts, updated_at_ts)
+			VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, '')::timestamptz, NULLIF($8, '')::timestamptz)
 			ON CONFLICT (event_key) WHERE event_key <> '' DO NOTHING
 			RETURNING id`,
 			eventType, aggregateID, aggregateType, payloadJSON, eventKey, priority, now, now).Scan(&insertedID)
 	} else {
 		err = queryRow(ctx, `
-			INSERT INTO outbox_events (event_type, aggregate_id, aggregate_type, payload_json, event_key, created_at, updated_at, created_at_ts, updated_at_ts)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, NULLIF($6, '')::timestamptz, NULLIF($7, '')::timestamptz)
+			INSERT INTO outbox_events (event_type, aggregate_id, aggregate_type, payload_json, event_key, created_at_ts, updated_at_ts)
+			VALUES ($1, $2, $3, $4, $5, NULLIF($6, '')::timestamptz, NULLIF($7, '')::timestamptz)
 			ON CONFLICT (event_key) WHERE event_key <> '' DO NOTHING
 			RETURNING id`,
 			eventType, aggregateID, aggregateType, payloadJSON, eventKey, now, now).Scan(&insertedID)
@@ -322,18 +321,12 @@ func applyIndexedFenceTx(ctx context.Context, tx *sql.Tx, assetID, updatedAt str
 
 	args := []any{string(asset.StateIndexed), updatedAt, assetID, stamp.ContentHash, stamp.EmbeddingModel, stamp.EmbeddingVersion}
 	predicate := retiredIndexStatePredicate("index_state", &args, len(args)+1)
-	// Dual-write expand (BASELINE_PLAN.md §5.2, parity with the canonical
-	// UpdateMediaAssetIndexState): the same RFC3339 string is written to the
-	// legacy TEXT column AND mirrored into the TIMESTAMPTZ column. Writing
-	// only the TEXT side left the two representations of one fact diverging.
-	//
 	// The metadata stamp is part of the SAME fenced UPDATE: a row can never be
 	// INDEXED without the indexed hash that proves what was embedded. Every
 	// COALESCE keeps an existing value when the caller has no better fact.
 	res, err := tx.ExecContext(ctx, `
 		UPDATE media_assets
 		SET index_state = $1,
-		    index_state_updated_at = $2,
 		    index_state_updated_at_ts = NULLIF($2, '')::timestamptz,
 		    metadata_json = jsonb_set(
 		        jsonb_set(
@@ -446,7 +439,7 @@ func (r *ReindexRequester) RequestIndex(ctx context.Context, assetID string) err
 		SELECT source, media_type, COALESCE(asset_kind, ''), source_version,
 		       content_sha256, binary_sha256, asset_version
 		FROM media_assets
-		WHERE id = $1 AND deleted_at = ''
+		WHERE id = $1 AND deleted_at IS NULL
 		FOR UPDATE
 	`, assetID).Scan(&source, &mediaType, &assetKind, &sourceVersion, &contentSHA, &binarySHA, &assetVersion); err != nil {
 		if err == sql.ErrNoRows {
@@ -641,7 +634,7 @@ func (r *MetadataExportResolver) LoadProvenanceSection(ctx context.Context, asse
 		SELECT COALESCE(source_type, '')
 		FROM media_asset_sources
 		WHERE asset_id = $1
-		ORDER BY is_primary DESC, `+tsCastExpr("discovered_at")+` DESC
+		ORDER BY is_primary DESC, discovered_at DESC
 		LIMIT 1
 	`, assetID).Scan(&source)
 	if err == sql.ErrNoRows {

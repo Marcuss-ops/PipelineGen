@@ -246,7 +246,7 @@ func TestWorker_FailureRetriesThenDeadLetters(t *testing.T) {
 
 	repo := pgmedia.NewOutboxRepository(db)
 	// Exhaust the event's attempts (max_attempts default 10). Between
-	// attempts, rewind next_attempt_at to simulate elapsed backoff —
+	// attempts, rewind next_attempt_at_ts to simulate elapsed backoff —
 	// ClaimNext honors the scheduled retry time.
 	for i := 0; i < 12; i++ {
 		claim, err := repo.ClaimNext(ctx, "worker-test", time.Minute)
@@ -272,10 +272,9 @@ func TestWorker_FailureRetriesThenDeadLetters(t *testing.T) {
 		if err := worker.Handle(ctx, claim); err == nil {
 			t.Fatalf("expected embed failure on attempt %d", i+1)
 		}
-		// Rewind BOTH sides of the migration-004 pair: readers prefer the
-		// typed mirror, so a TEXT-only write would leave the stale backoff
-		// stamp in charge and the event would never become claimable again.
-		if _, err := db.Exec(`UPDATE outbox_events SET next_attempt_at = '1970-01-01T00:00:00Z', next_attempt_at_ts = '1970-01-01T00:00:00Z' WHERE id = $1`, claim.Event.ID); err != nil {
+		// Rewind the typed backoff stamp so the retry becomes immediately
+		// claimable again.
+		if _, err := db.Exec(`UPDATE outbox_events SET next_attempt_at_ts = '1970-01-01T00:00:00Z' WHERE id = $1`, claim.Event.ID); err != nil {
 			t.Fatalf("rewind backoff: %v", err)
 		}
 	}
@@ -510,26 +509,19 @@ func TestWorker_RestoredAssetStillIndexes(t *testing.T) {
 		t.Fatalf("worker.Handle on a restored asset: %v", err)
 	}
 
-	// The terminal transition writes BOTH representations of the same fact
-	// (dual-write expand parity with UpdateMediaAssetIndexState): the legacy
-	// TEXT timestamp and its TIMESTAMPTZ mirror.
+	// The terminal transition stamps the typed index_state_updated_at_ts.
 	var state string
-	var updatedAt string
 	var tsSet bool
 	if err := db.QueryRow(`
-		SELECT index_state, COALESCE(index_state_updated_at, ''),
-		       (index_state_updated_at_ts IS NOT NULL)
-		FROM media_assets WHERE id = 'yt_worker_restored_v1'`).Scan(&state, &updatedAt, &tsSet); err != nil {
+		SELECT index_state, (index_state_updated_at_ts IS NOT NULL)
+		FROM media_assets WHERE id = 'yt_worker_restored_v1'`).Scan(&state, &tsSet); err != nil {
 		t.Fatalf("read index_state: %v", err)
 	}
 	if state != "INDEXED" {
 		t.Fatalf("restored asset index_state = %q, want INDEXED", state)
 	}
-	if updatedAt == "" {
-		t.Error("index_state_updated_at must be stamped by the terminal transition")
-	}
 	if !tsSet {
-		t.Error("index_state_updated_at_ts must mirror index_state_updated_at (dual-write expand)")
+		t.Error("index_state_updated_at_ts must be stamped by the terminal transition")
 	}
 	var status string
 	if err := db.QueryRow(`SELECT status FROM outbox_events WHERE id = $1`, claim.Event.ID).Scan(&status); err != nil {

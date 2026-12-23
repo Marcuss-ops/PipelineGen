@@ -33,7 +33,7 @@ func NewImageReader(db *sql.DB) *ImageReader {
 
 const imageAssetSelect = `
 	SELECT id, name, COALESCE(NULLIF(url, ''), NULLIF(thumbnail_url, '')), tags,
-	       metadata_json, created_at, content_sha256, local_path, relative_path,
+	       metadata_json, created_at_ts, content_sha256, local_path, relative_path,
 	       drive_file_id, drive_link, origin, provider, width, height
 	FROM media_assets`
 
@@ -224,7 +224,7 @@ func (r *ImageReader) ListImagesBySubject(ctx context.Context, subject string, l
 		WHERE media_type = 'image'
 		  AND (COALESCE(drive_link, '') <> '' OR COALESCE(local_path, '') <> '')
 		  AND COALESCE(content_sha256, '') <> ''
-		  AND COALESCE(deleted_at, '') = ''
+		  AND deleted_at IS NULL
 		  AND (
 			COALESCE(NULLIF(metadata_json, ''), '{}')::jsonb->>'subject_id' = $1
 			OR COALESCE(NULLIF(metadata_json, ''), '{}')::jsonb->>'canonical_entity_id' = $1

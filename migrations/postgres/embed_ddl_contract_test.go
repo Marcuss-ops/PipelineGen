@@ -48,6 +48,7 @@ func TestMediaSelfBootstrapDDLOrderContract(t *testing.T) {
 		MediaRegistryEventsRetentionDDL,             // 023_media_registry_events_retention.sql
 		MediaMissingFKsDDL,                          // 024_media_missing_fks.sql
 		MediaTimestampsConvergeDDL,                  // 025_media_timestamps_converge.sql
+		MediaTimestampsDropTextDDL,                  // 026_media_timestamps_drop_text.sql
 		MediaDropLegacyEmbeddingColumnsDDL,          // 027_media_drop_legacy_embedding_columns.sql
 		MediaChecksAndJSONDDL,                       // 028_media_checks_and_json.sql
 		MediaIndexHygieneDDL,                        // 029_media_index_hygiene.sql
@@ -86,6 +87,7 @@ func TestMediaSelfBootstrapDDLOrderContract(t *testing.T) {
 		MediaRegistryEventsRetentionDDL,
 		MediaMissingFKsDDL,
 		MediaTimestampsConvergeDDL,
+		MediaTimestampsDropTextDDL,
 		MediaDropLegacyEmbeddingColumnsDDL,
 		MediaChecksAndJSONDDL,
 		MediaIndexHygieneDDL,

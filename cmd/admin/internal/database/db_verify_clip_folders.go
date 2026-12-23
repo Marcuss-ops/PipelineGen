@@ -105,8 +105,8 @@ func RunDBVerifyClipFolders(ctx context.Context, args []string) error {
 }
 
 func diffClipFolders(ctx context.Context, sqliteDB, pg *sql.DB) (*clipFoldersDrift, error) {
-	load := func(db *sql.DB) (map[string]string, error) {
-		rows, err := db.QueryContext(ctx, `SELECT id, COALESCE(updated_at, '') FROM clip_folders`)
+	load := func(db *sql.DB, query string) (map[string]string, error) {
+		rows, err := db.QueryContext(ctx, query)
 		if err != nil {
 			return nil, err
 		}
@@ -121,11 +121,13 @@ func diffClipFolders(ctx context.Context, sqliteDB, pg *sql.DB) (*clipFoldersDri
 		}
 		return m, rows.Err()
 	}
-	sq, err := load(sqliteDB)
+	sq, err := load(sqliteDB, `SELECT id, COALESCE(updated_at, '') FROM clip_folders`)
 	if err != nil {
 		return nil, fmt.Errorf("load sqlite clip_folders: %w", err)
 	}
-	pgm, err := load(pg)
+	// PostgreSQL stores the timestamp as TIMESTAMPTZ (migration 026); scan it
+	// as the RFC3339 text form SQLite carries so the comparison stays exact.
+	pgm, err := load(pg, `SELECT id, to_char(updated_at_ts AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') FROM clip_folders`)
 	if err != nil {
 		return nil, fmt.Errorf("load postgres clip_folders: %w", err)
 	}
@@ -177,10 +179,9 @@ func upsertFoldersIntoPostgres(ctx context.Context, sqliteDB, pg *sql.DB) error 
 			id, source, source_url, video_id, folder_id, folder_path,
 			local_folder_path, group_name, manifest_txt_path, manifest_json_path,
 			clip_count, processed_count, failed_count, skipped_count,
-			last_error, metadata, created_at, updated_at, search_key,
-			created_at_ts, updated_at_ts
-		) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,
-			NULLIF($17,'')::timestamptz, NULLIF($18,'')::timestamptz)
+			last_error, metadata, created_at_ts, updated_at_ts, search_key
+		) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,
+			NULLIF($17,'')::timestamptz, NULLIF($18,'')::timestamptz, $19)
 		ON CONFLICT (id) DO UPDATE SET
 			source = EXCLUDED.source, source_url = EXCLUDED.source_url,
 			video_id = EXCLUDED.video_id, folder_id = EXCLUDED.folder_id,
@@ -189,8 +190,7 @@ func upsertFoldersIntoPostgres(ctx context.Context, sqliteDB, pg *sql.DB) error 
 			manifest_json_path = EXCLUDED.manifest_json_path, clip_count = EXCLUDED.clip_count,
 			processed_count = EXCLUDED.processed_count, failed_count = EXCLUDED.failed_count,
 			skipped_count = EXCLUDED.skipped_count, last_error = EXCLUDED.last_error,
-			metadata = EXCLUDED.metadata, created_at = EXCLUDED.created_at,
-			updated_at = EXCLUDED.updated_at, search_key = EXCLUDED.search_key,
+			metadata = EXCLUDED.metadata, search_key = EXCLUDED.search_key,
 			created_at_ts = EXCLUDED.created_at_ts, updated_at_ts = EXCLUDED.updated_at_ts`
 	var count int
 	for rows.Next() {

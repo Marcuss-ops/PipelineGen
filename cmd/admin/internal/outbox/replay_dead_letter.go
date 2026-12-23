@@ -268,13 +268,10 @@ func requeueReplayCandidates(ctx context.Context, db *sql.DB, eventType string, 
 		SET status = 'pending',
 		    attempt_count = 0,
 		    last_error = '',
-		    next_attempt_at = $3,
 		    next_attempt_at_ts = NULLIF($3, '')::timestamptz,
 		    worker_id = '',
 		    lease_id = '',
-		    lease_expiry = NULL,
 		    lease_expiry_ts = NULL,
-		    updated_at = $3,
 		    updated_at_ts = NULLIF($3, '')::timestamptz
 		FROM candidates c
 		WHERE o.id = c.id

@@ -117,8 +117,8 @@ func TestHNSW_VectorSearchPlansIndexScan(t *testing.T) {
 			t.Fatalf("vector literal: %v", err)
 		}
 		if _, err := db.ExecContext(ctx, fmt.Sprintf(`
-			INSERT INTO media_assets (id, lifecycle_state, deleted_at)
-			SELECT '%s' || g, 'ACTIVE', '' FROM generate_series(1, %d) g`, fam.prefix, fixtureRows)); err != nil {
+			INSERT INTO media_assets (id, lifecycle_state)
+			SELECT '%s' || g, 'ACTIVE' FROM generate_series(1, %d) g`, fam.prefix, fixtureRows)); err != nil {
 			t.Fatalf("seed %s assets: %v", fam.kind, err)
 		}
 		if _, err := db.ExecContext(ctx, fmt.Sprintf(`
@@ -165,7 +165,7 @@ func TestHNSW_VectorSearchPlansIndexScan(t *testing.T) {
 			JOIN media_assets a ON a.id = e.asset_id
 			WHERE e.embedding_type = '%s'
 			  AND e.model_id = '%s'
-			  AND a.deleted_at = ''
+			  AND a.deleted_at IS NULL
 			  AND a.lifecycle_state IN ('ACTIVE')
 			ORDER BY e.embedding::vector(%d) <=> $1::vector
 			LIMIT 20
@@ -223,7 +223,7 @@ func TestHNSW_VectorSearchPlansIndexScan(t *testing.T) {
 			JOIN media_assets a ON a.id = e.asset_id
 			WHERE e.embedding_type = '%s'
 			  AND e.model_id = '%s'
-			  AND a.deleted_at = ''
+			  AND a.deleted_at IS NULL
 			  AND a.lifecycle_state IN ('ACTIVE')
 			ORDER BY e.embedding::vector(%d) <=> $1::vector
 			LIMIT 8
@@ -346,8 +346,8 @@ func TestHNSW_FilteredANNRecall(t *testing.T) {
 			t.Fatalf("vector literal: %v", err)
 		}
 		if _, err := db.ExecContext(ctx, fmt.Sprintf(`
-			INSERT INTO media_assets (id, source, name, media_type, lifecycle_state, index_state, deleted_at, created_at, updated_at)
-			SELECT '%s' || g, 'internet_images', 'fixture', '%s', 'ACTIVE', 'INDEXED', '', '', ''
+			INSERT INTO media_assets (id, source, name, media_type, lifecycle_state, index_state, created_at_ts, updated_at_ts)
+			SELECT '%s' || g, 'internet_images', 'fixture', '%s', 'ACTIVE', 'INDEXED', now(), now()
 			FROM generate_series(1, %d) g`, seed.prefix, seed.mediaType, seed.count)); err != nil {
 			t.Fatalf("seed %s assets: %v", seed.prefix, err)
 		}
@@ -423,11 +423,11 @@ func TestHNSW_FamilyGateStillFailsClosed(t *testing.T) {
 		t.Fatalf("vector literal: %v", litErr)
 	}
 	err := db.QueryRowContext(ctx, `
-		WITH a AS (INSERT INTO media_assets (id, source, name, lifecycle_state, index_state, created_at, updated_at)
-			VALUES ('yt_hnsw_gate_001', 'youtube', 'gate', 'ACTIVE', 'DISCOVERED', '', '')
+		WITH a AS (INSERT INTO media_assets (id, source, name, lifecycle_state, index_state, created_at_ts, updated_at_ts)
+			VALUES ('yt_hnsw_gate_001', 'youtube', 'gate', 'ACTIVE', 'DISCOVERED', now(), now())
 			RETURNING id)
 		INSERT INTO media_embeddings (asset_id, embedding_type, model_id, embedding, created_at)
-		SELECT id, 'text', 'unregistered/model-x', $1::vector, '' FROM a
+		SELECT id, 'text', 'unregistered/model-x', $1::vector, now() FROM a
 	`, unregistered).Scan(new(string))
 	if err == nil || !strings.Contains(err.Error(), "unregistered embedding family") {
 		t.Fatalf("unregistered family insert: expected fail-closed trigger error, got %v", err)
@@ -443,11 +443,11 @@ func TestHNSW_FamilyGateStillFailsClosed(t *testing.T) {
 		t.Fatalf("vector literal: %v", litErr)
 	}
 	err = db.QueryRowContext(ctx, `
-		WITH a AS (INSERT INTO media_assets (id, source, name, lifecycle_state, index_state, created_at, updated_at)
-			VALUES ('yt_hnsw_gate_002', 'youtube', 'gate', 'ACTIVE', 'DISCOVERED', '', '')
+		WITH a AS (INSERT INTO media_assets (id, source, name, lifecycle_state, index_state, created_at_ts, updated_at_ts)
+			VALUES ('yt_hnsw_gate_002', 'youtube', 'gate', 'ACTIVE', 'DISCOVERED', now(), now())
 			RETURNING id)
 		INSERT INTO media_embeddings (asset_id, embedding_type, model_id, embedding, created_at)
-		SELECT id, 'text', $2, $1::vector, '' FROM a
+		SELECT id, 'text', $2, $1::vector, now() FROM a
 	`, wrongDim, hnswSemanticModel).Scan(new(string))
 	if err == nil || !strings.Contains(err.Error(), "does not match family dim") {
 		t.Fatalf("dimension mismatch insert: expected fail-closed trigger error, got %v", err)

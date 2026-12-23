@@ -415,7 +415,7 @@ func (c *PostgresMediaCommitter) upsertTextTracks(ctx context.Context, tx *sql.T
 		if _, err := tx.ExecContext(ctx, `
 			INSERT INTO asset_text_tracks
 			(asset_id, language_code, text_kind, text_content, source_type, is_current, created_at, updated_at)
-			VALUES ($1, $2, $3, $4, $5, true, $6, $7)`,
+			VALUES ($1, $2, $3, $4, $5, true, NULLIF($6, '')::timestamptz, NULLIF($7, '')::timestamptz)`,
 			assetID, t.LanguageCode, t.TextKind, t.TextContent, sourceType, nowStr, nowStr); err != nil {
 			return fmt.Errorf("media committer: upsert text track: %w", err)
 		}

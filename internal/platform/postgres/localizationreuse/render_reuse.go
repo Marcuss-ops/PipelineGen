@@ -63,7 +63,7 @@ func EnsureLocalizedRenderReuseTable(ctx context.Context, db *sql.DB) error {
 			video_codec  TEXT   NOT NULL DEFAULT '',
 			audio_codec  TEXT   NOT NULL DEFAULT '',
 			backend      TEXT   NOT NULL DEFAULT '',
-			created_at   TEXT   NOT NULL
+			created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
 		);`
 	if _, err := db.ExecContext(ctx, ddl); err != nil {
 		return fmt.Errorf("localization render reuse: ensure table: %w", err)
@@ -149,7 +149,7 @@ func (s *LocalizedRenderReuse) Store(ctx context.Context, artifact localization.
 		INSERT INTO localized_render_reuse
 			(fingerprint, local_path, storage_key, artifact_url, sha256, size_bytes, duration_ms, video_codec, audio_codec, backend, created_at,
 			 frame_count, duration_us, profile_id, copy_eligible, first_frame_keyframe, closed_gop, extradata_sha256)
-		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, NOW()::text, $11,$12,$13,$14,$15,$16,$17)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, NOW(), $11,$12,$13,$14,$15,$16,$17)
 		ON CONFLICT (fingerprint) DO UPDATE SET
 			local_path   = EXCLUDED.local_path,
 			storage_key  = EXCLUDED.storage_key,
@@ -167,7 +167,7 @@ func (s *LocalizedRenderReuse) Store(ctx context.Context, artifact localization.
 			first_frame_keyframe = EXCLUDED.first_frame_keyframe,
 			closed_gop   = EXCLUDED.closed_gop,
 			extradata_sha256 = EXCLUDED.extradata_sha256,
-			created_at   = NOW()::text`
+			created_at   = NOW()`
 	if _, err := s.db.ExecContext(ctx, q,
 		fingerprint, artifact.LocalPath, artifact.StorageKey, artifact.ArtifactURL,
 		strings.ToLower(artifact.SHA256), artifact.SizeBytes,

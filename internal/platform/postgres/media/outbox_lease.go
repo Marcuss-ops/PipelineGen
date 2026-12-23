@@ -86,12 +86,10 @@ type OutboxStatusMetrics interface {
 // atomic under concurrent workers). Ordering: priority DESC,
 // next_attempt_at ASC, id ASC (migration 186 parity).
 //
-// The fence and the ordering compare through the migration-004 typed mirror
-// (TimestampExpr), never the legacy TEXT sibling. Unset (” or NULL) maps to
-// '-infinity' = "due now, oldest first", which is what the empty string meant
-// lexicographically AND what SQLite migration 186 ordered first (NULLs first);
-// the plain TEXT port had NULLs sorting LAST, which starved never-attempted
-// events behind retried ones.
+// The fence and the ordering compare the typed next_attempt_at_ts column.
+// Unset (NULL) sorts first (NULLS FIRST) = "due now, oldest first", matching
+// SQLite migration 186 and preventing never-attempted events from starving
+// behind retried ones.
 func (r *Repository) ClaimNext(ctx context.Context, workerID string, leaseTTL time.Duration) (*OutboxClaim, error) {
 	now := timeutil.FormatRFC3339(time.Now())
 	leaseID := uuid.NewString()
@@ -102,16 +100,16 @@ func (r *Repository) ClaimNext(ctx context.Context, workerID string, leaseTTL ti
 		WITH candidate AS (
 			SELECT id FROM outbox_events
 			WHERE status = 'pending'
-			  AND (`+TimestampExpr("next_attempt_at")+` <= NULLIF($1, '')::timestamptz)
-			ORDER BY priority DESC, `+TimestampExpr("next_attempt_at")+` ASC, id ASC
+			  AND (next_attempt_at_ts IS NULL OR next_attempt_at_ts <= NULLIF($1, '')::timestamptz)
+			ORDER BY priority DESC, next_attempt_at_ts ASC NULLS FIRST, id ASC
 			LIMIT 1
 			FOR UPDATE SKIP LOCKED
 		)
 		UPDATE outbox_events
 		SET status = 'processing',
 		    attempt_count = attempt_count + 1,			worker_id = $2, lease_id = $3,
-			lease_expiry = $4, lease_expiry_ts = NULLIF($4, '')::timestamptz,
-			updated_at = $1, updated_at_ts = NULLIF($1, '')::timestamptz
+			lease_expiry_ts = NULLIF($4, '')::timestamptz,
+			updated_at_ts = NULLIF($1, '')::timestamptz
 		WHERE id = (SELECT id FROM candidate)
 		  AND status = 'pending'
 		RETURNING id
@@ -127,7 +125,7 @@ func (r *Repository) ClaimNext(ctx context.Context, workerID string, leaseTTL ti
 	err = r.db.QueryRowContext(ctx, `
 		SELECT id, event_type, aggregate_id, aggregate_type, payload_json,
 		       status, attempt_count, max_attempts, last_error, event_key,
-		       priority, created_at, updated_at
+		       priority, created_at_ts, updated_at_ts
 		FROM outbox_events WHERE id = $1
 	`, id).Scan(&evt.ID, &evt.EventType, &evt.AggregateID, &evt.AggregateType, &evt.PayloadJSON,
 		&evt.Status, &evt.AttemptCount, &evt.MaxAttempts, &evt.LastError, &evt.EventKey,
@@ -184,8 +182,8 @@ func (r *Repository) ClaimBatch(ctx context.Context, workerID string, leaseTTL t
 		WITH candidate AS (
 			SELECT id FROM outbox_events
 			WHERE status = 'pending'
-			  AND (`+TimestampExpr("next_attempt_at")+` <= NULLIF($1, '')::timestamptz)`+outboxIndexWaitsForEnrichment+`
-			ORDER BY priority DESC, `+TimestampExpr("next_attempt_at")+` ASC, id ASC
+			  AND (next_attempt_at_ts IS NULL OR next_attempt_at_ts <= NULLIF($1, '')::timestamptz)`+outboxIndexWaitsForEnrichment+`
+			ORDER BY priority DESC, next_attempt_at_ts ASC NULLS FIRST, id ASC
 			LIMIT $2
 			FOR UPDATE SKIP LOCKED
 		)
@@ -193,13 +191,13 @@ func (r *Repository) ClaimBatch(ctx context.Context, workerID string, leaseTTL t
 		SET status = 'processing',
 		    attempt_count = attempt_count + 1,
 		    worker_id = $3, lease_id = $4,
-		    lease_expiry = $5, lease_expiry_ts = NULLIF($5, '')::timestamptz,
-		    updated_at = $1, updated_at_ts = NULLIF($1, '')::timestamptz
+		    lease_expiry_ts = NULLIF($5, '')::timestamptz,
+		    updated_at_ts = NULLIF($1, '')::timestamptz
 		WHERE id IN (SELECT id FROM candidate)
 		  AND status = 'pending'
 		RETURNING id, event_type, aggregate_id, aggregate_type, payload_json,
 		          status, attempt_count, max_attempts, last_error, event_key,
-		          priority, created_at, updated_at
+		          priority, created_at_ts, updated_at_ts
 	`, now, limit, workerID, leaseID, leaseExpiry)
 	if err != nil {
 		return nil, fmt.Errorf("media outbox ClaimBatch: %w", err)
@@ -228,8 +226,8 @@ func (r *Repository) MarkCompleted(ctx context.Context, eventID int64, leaseID s
 	result, err := r.db.ExecContext(ctx, `
 		UPDATE outbox_events
 		SET status = 'completed',
-		    completed_at = $1, completed_at_ts = NULLIF($1, '')::timestamptz,
-		    updated_at = $1, updated_at_ts = NULLIF($1, '')::timestamptz
+		    completed_at_ts = NULLIF($1, '')::timestamptz,
+		    updated_at_ts = NULLIF($1, '')::timestamptz
 		WHERE id = $2 AND status = 'processing' AND lease_id = $3
 	`, now, eventID, leaseID)
 	if err != nil {
@@ -260,8 +258,8 @@ func (r *Repository) MarkSuperseded(ctx context.Context, eventID int64, leaseID,
 	result, err := r.db.ExecContext(ctx, `
 		UPDATE outbox_events
 		SET status = $1, last_error = $2,
-		    updated_at = $3, updated_at_ts = NULLIF($3, '')::timestamptz,
-		    worker_id = '', lease_id = '', lease_expiry = NULL, lease_expiry_ts = NULL
+		    updated_at_ts = NULLIF($3, '')::timestamptz,
+		    worker_id = '', lease_id = '', lease_expiry_ts = NULL
 		WHERE id = $4 AND lease_id = $5 AND status = 'processing'
 	`, SupersedeStatus, errMsg, now, eventID, leaseID)
 	if err != nil {
@@ -285,8 +283,8 @@ func (r *Repository) MarkDeadLetter(ctx context.Context, eventID int64, leaseID,
 	result, err := r.db.ExecContext(ctx, `
 		UPDATE outbox_events
 		SET status = 'dead_letter', last_error = $1,
-		    updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz,
-		    worker_id = '', lease_id = '', lease_expiry = NULL, lease_expiry_ts = NULL
+		    updated_at_ts = NULLIF($2, '')::timestamptz,
+		    worker_id = '', lease_id = '', lease_expiry_ts = NULL
 		WHERE id = $3 AND lease_id = $4 AND status = 'processing'
 	`, errMsg, now, eventID, leaseID)
 	if err != nil {
@@ -327,15 +325,15 @@ func (r *Repository) RequeueExpiredLeases(ctx context.Context, limit int) (int, 
 		WITH expired AS (
 			SELECT id FROM outbox_events
 			WHERE status = 'processing'
-		  AND lease_expiry IS NOT NULL
-		  AND `+TimestampExpr("lease_expiry")+` < NULLIF($1, '')::timestamptz
-		ORDER BY `+TimestampExpr("lease_expiry")+` ASC, id ASC
+		  AND lease_expiry_ts IS NOT NULL
+		  AND lease_expiry_ts < NULLIF($1, '')::timestamptz
+		ORDER BY lease_expiry_ts ASC, id ASC
 			LIMIT $2
 		)
 		UPDATE outbox_events
 		SET status = 'pending', worker_id = '', lease_id = '',
-		    lease_expiry = NULL, lease_expiry_ts = NULL,
-		    updated_at = $1, updated_at_ts = NULLIF($1, '')::timestamptz
+		    lease_expiry_ts = NULL,
+		    updated_at_ts = NULLIF($1, '')::timestamptz
 		WHERE id IN (SELECT id FROM expired)
 		  AND status = 'processing'
 	`, now, limit)
@@ -361,8 +359,8 @@ func (r *Repository) MarkFailed(ctx context.Context, eventID int64, leaseID, err
 		result, err := r.db.ExecContext(ctx, `
 			UPDATE outbox_events
 			SET status = 'dead_letter', last_error = $1,
-			    updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz,
-			    worker_id = '', lease_id = '', lease_expiry = NULL, lease_expiry_ts = NULL
+			    updated_at_ts = NULLIF($2, '')::timestamptz,
+			    worker_id = '', lease_id = '', lease_expiry_ts = NULL
 			WHERE id = $3 AND lease_id = $4 AND status = 'processing'
 		`, errMsg, now, eventID, leaseID)
 		if err != nil {
@@ -377,9 +375,9 @@ func (r *Repository) MarkFailed(ctx context.Context, eventID int64, leaseID, err
 	result, err := r.db.ExecContext(ctx, `
 		UPDATE outbox_events
 		SET status = 'pending', last_error = $1,
-		    next_attempt_at = $2, next_attempt_at_ts = NULLIF($2, '')::timestamptz,
-		    updated_at = $3, updated_at_ts = NULLIF($3, '')::timestamptz,
-		    worker_id = '', lease_id = '', lease_expiry = NULL, lease_expiry_ts = NULL
+		    next_attempt_at_ts = NULLIF($2, '')::timestamptz,
+		    updated_at_ts = NULLIF($3, '')::timestamptz,
+		    worker_id = '', lease_id = '', lease_expiry_ts = NULL
 		WHERE id = $4 AND lease_id = $5 AND status = 'processing'
 	`, errMsg, timeutil.FormatRFC3339(nextAttemptAt), now, eventID, leaseID)
 	if err != nil {

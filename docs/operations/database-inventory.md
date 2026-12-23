@@ -90,15 +90,16 @@ Dettagli: `database-backup-restore.md`.
 ## Note sui modelli dati
 
 - Schema media: `migrations/postgres/001`–`031` (ledger `media_schema_migrations`).
-  La 026 (drop colonne TEXT dei timestamp) è l'unico follow-up prestabilito:
-  i lettori usano ancora `TimestampExpr` con fallback TEXT; 025 garantisce che i
-  mirror `_ts` siano completi, allineati e sincronizzati via trigger. La 030 ha
+  La 026 (fase contract timestamp, applicata il 2026-12-23) ha rimosso le colonne
+  TEXT legacy e convertito a TIMESTAMPTZ le altre colonne temporali; restano TEXT
+  solo `media_assets.start_time`/`end_time` (stringhe finestra YouTube). La 030 ha
   convertito i 4 flag `smallint 0/1` in `boolean` nativi.
 - Schema SQLite: baseline 000 + 301–314 (la 314 rimuove la telemetria dal piano
   media).
 - Schema render: `RenderingGen/queue/migrations/001–036`.
 - Nessuna stored procedure oltre ai trigger documentati (`media_embeddings`
-  family validation, `media_assets_sync_ts`).
+  family validation; il trigger temporaneo `media_assets_sync_ts` è stato rimosso
+  dalla migrazione 026).
 
 ## Documenti collegati
 

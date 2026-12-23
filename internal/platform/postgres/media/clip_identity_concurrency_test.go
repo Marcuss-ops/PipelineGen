@@ -198,9 +198,9 @@ func TestClipIdentity_DatabaseRejectsSecondAssetForSameWindow(t *testing.T) {
 	_, err := db.ExecContext(ctx, `
 		INSERT INTO media_assets
 			(id, source, name, media_type, source_provider, source_video_id,
-			 start_ms, end_ms, policy_version, lifecycle_state, index_state, created_at, updated_at)
+			 start_ms, end_ms, policy_version, lifecycle_state, index_state, created_at_ts, updated_at_ts)
 		VALUES ('yt_vLRjqTIiMjc_a1b2c3d4', 'youtube', 'duplicate', 'video', 'youtube', $1,
-				$2, $3, $4, 'ACTIVE', 'DISCOVERED', 'now', 'now')
+				$2, $3, $4, 'ACTIVE', 'DISCOVERED', now(), now())
 	`, identityVideoID, identityStart*1000, identityEnd*1000, detail.DefaultYouTubeClipPolicyVersion)
 	require.Error(t, err, "a second asset id for the SAME source window must be rejected by the database, not just by application dedup")
 	require.Contains(t, err.Error(), "ux_media_assets_youtube_clip_identity",
@@ -212,9 +212,9 @@ func TestClipIdentity_DatabaseRejectsSecondAssetForSameWindow(t *testing.T) {
 	_, err = db.ExecContext(ctx, `
 		INSERT INTO media_assets
 			(id, source, name, media_type, source_provider, source_video_id,
-			 start_ms, end_ms, policy_version, lifecycle_state, index_state, created_at, updated_at)
+			 start_ms, end_ms, policy_version, lifecycle_state, index_state, created_at_ts, updated_at_ts)
 		VALUES ('yt_vLRjqTIiMjc_39_90_v2', 'youtube', 'policy v2 re-cut', 'video', 'youtube', $1,
-				$2, $3, 'v2', 'ACTIVE', 'DISCOVERED', 'now', 'now')
+				$2, $3, 'v2', 'ACTIVE', 'DISCOVERED', now(), now())
 	`, identityVideoID, identityStart*1000, identityEnd*1000)
 	require.NoError(t, err, "a re-cut under a NEW policy keeps the same window but is a distinct asset; the index must not collapse it")
 
@@ -224,8 +224,8 @@ func TestClipIdentity_DatabaseRejectsSecondAssetForSameWindow(t *testing.T) {
 		_, err = db.ExecContext(ctx, `
 			INSERT INTO media_assets
 				(id, source, name, media_type, source_provider, source_video_id,
-				 start_ms, end_ms, policy_version, lifecycle_state, index_state, created_at, updated_at)
-			VALUES ($1, 'planner', 'planner clip', 'video', '', '', 0, 0, 'v1', 'ACTIVE', 'DISCOVERED', 'now', 'now')
+				 start_ms, end_ms, policy_version, lifecycle_state, index_state, created_at_ts, updated_at_ts)
+			VALUES ($1, 'planner', 'planner clip', 'video', '', '', 0, 0, 'v1', 'ACTIVE', 'DISCOVERED', now(), now())
 		`, id)
 		require.NoError(t, err, "row %d (%s): rows without a YouTube window must not be constrained by the partial index", i, id)
 	}

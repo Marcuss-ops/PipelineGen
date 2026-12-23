@@ -61,7 +61,7 @@ func DetachDriveLocators(ctx context.Context, db *sql.DB, locator, winnerID, win
 		}
 	}
 
-	const query = `UPDATE media_assets SET drive_file_id = '', metadata_json = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3 AND drive_file_id = $4`
+	const query = `UPDATE media_assets SET drive_file_id = '', metadata_json = $1, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3 AND drive_file_id = $4`
 	for _, row := range legacy {
 		res, err := tx.ExecContext(ctx, query, row.MetadataJSON, updatedAt, row.AssetID, locator)
 		if err != nil {

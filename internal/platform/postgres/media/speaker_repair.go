@@ -168,7 +168,7 @@ func (c *PostgresMediaCommitter) RepairClipSpeakers(ctx context.Context, req Rep
 	if err := UpdateMediaAssetSearchText(ctx, tx, clipID, newSearchText, nowStr); err != nil {
 		return res, fmt.Errorf("speaker repair: update search_text: %w", err)
 	}
-	if _, err := tx.ExecContext(ctx, `UPDATE media_assets SET index_state = 'PENDING', updated_at = $1, updated_at_ts = NULLIF($1, '')::timestamptz WHERE id = $2`, nowStr, clipID); err != nil {
+	if _, err := tx.ExecContext(ctx, `UPDATE media_assets SET index_state = 'PENDING', updated_at_ts = NULLIF($1, '')::timestamptz WHERE id = $2`, nowStr, clipID); err != nil {
 		return res, fmt.Errorf("speaker repair: set index_state: %w", err)
 	}
 

@@ -242,7 +242,7 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 			local_path, folder_id, folder_path,
 			lifecycle_state, index_state, metadata_json,
 			search_text, source_version,
-			created_at, updated_at, thumbnail_url, url,
+			thumbnail_url, url,
 			asset_version, asset_location, rendition,
 			source_provider, source_video_id, source_url,
 			start_ms, end_ms, title,
@@ -256,7 +256,7 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 			$14, $15, $16,
 			$17, $18, $19,
 			$20, $21,
-			$22, $23, $24, $25,
+			$24, $25,
 			$26, $27, $28,
 			$29, $30, $31,
 			$32, $33, $34,
@@ -285,7 +285,6 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 			metadata_json = excluded.metadata_json,
 			search_text = excluded.search_text,
 			source_version = excluded.source_version,
-			updated_at = excluded.updated_at,
 			updated_at_ts = excluded.updated_at_ts,
 			thumbnail_url = excluded.thumbnail_url,
 			url = excluded.url,
@@ -333,7 +332,7 @@ func (c *PostgresAssetCommitter) CommitTxRaw(ctx context.Context, tx persistence
 	// column's contract (migrations/postgres/013_media_thumb_url_contract.sql,
 	// audit point 8).
 	if req.GroupName != "" {
-		if _, err := sqlTx.ExecContext(ctx, `UPDATE media_assets SET group_name = $1, updated_at_ts = NULLIF(updated_at, '')::timestamptz WHERE id = $2`, req.GroupName, req.AssetID); err != nil {
+		if _, err := sqlTx.ExecContext(ctx, `UPDATE media_assets SET group_name = $1, updated_at_ts = now() WHERE id = $2`, req.GroupName, req.AssetID); err != nil {
 			return persistence.CommitResult{}, fmt.Errorf("asset committer: update group name: %w", err)
 		}
 	}
@@ -453,8 +452,8 @@ func (c *PostgresAssetCommitter) upsertLocations(ctx context.Context, tx *sql.Tx
 		if _, err := tx.ExecContext(ctx, `
 			INSERT INTO asset_locations
 				(asset_id, location_kind, uri, external_id, web_view_link, download_url,
-				 mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at, created_at_ts, updated_at_ts)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, NULLIF($11, '')::timestamptz, NULLIF($12, '')::timestamptz)
+				 mime_type, file_size_bytes, content_sha256, is_primary, created_at_ts, updated_at_ts)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NULLIF($11, '')::timestamptz, NULLIF($12, '')::timestamptz)
 			ON CONFLICT (asset_id, location_kind) DO UPDATE SET
 				uri = excluded.uri,
 				external_id = excluded.external_id,
@@ -464,7 +463,6 @@ func (c *PostgresAssetCommitter) upsertLocations(ctx context.Context, tx *sql.Tx
 				file_size_bytes = excluded.file_size_bytes,
 				content_sha256 = excluded.content_sha256,
 				is_primary = excluded.is_primary,
-				updated_at = excluded.updated_at,
 				updated_at_ts = excluded.updated_at_ts
 		`, assetID, loc.Kind, loc.URI, loc.ExternalID, loc.WebViewLink, loc.DownloadURL,
 			loc.MimeType, loc.FileSizeBytes, loc.ContentSHA256, loc.IsPrimary, nowStr, nowStr); err != nil {

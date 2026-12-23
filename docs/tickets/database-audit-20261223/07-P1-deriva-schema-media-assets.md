@@ -1,6 +1,6 @@
 # 07 · P1 · Deriva schema `media_assets`: timestamp doppi e colonne embedding legacy
 
-**Stato:** CHIUSO (follow-up 026) · 2026-12-23
+**Stato:** CHIUSO · 2026-12-23
 **Area:** `migrations/postgres/`, `internal/platform/postgres/media/{committer,writer,mutations,media_repository,aux_ports}.go`, `cmd/admin/internal/backfill/`
 **Evidenza (query live 2026-12-23):**
 - `media_assets` ha **95 colonne**. Doppia rappresentazione dei timestamp: `created_at TEXT` + `created_at_ts TIMESTAMPTZ` (idem `updated_at`, `index_state_updated_at`, `enrich_state_updated_at`, `discovered_at`).
@@ -217,4 +217,14 @@ Test: `go test ./internal/platform/postgres/media/...` con `TEST_POSTGRES_DSN`, 
 
 ## Esito implementazione (2026-12-23)
 
-025 applicata (backfill _ts, NOT NULL, trigger sync; 0 NULL e 0 mismatch) e 027 applicata (colonne embedding legacy rimosse, PersistEmbeddingJSON ora scrive media_embeddings). La 026 (drop delle colonne TEXT dei timestamp) resta un follow-up prestabilito: tutti i mirror `_ts` sono completi, allineati e mantenuti sincronizzati dal trigger `trg_media_assets_sync_ts`, e i criteri di verifica (0 NULL, 0 mismatch, colonne embedding rimosse) sono tutti soddisfatti; il drop richiede il refactor di tutti i lettori/scrittori da `TimestampExpr`/dual-write ed è rimandato per non rischiare il piano di ingest/render.
+025 applicata (backfill `_ts`, NOT NULL, default, trigger sync → 0 NULL e 0 mismatch) e 027 applicata (colonne embedding legacy rimosse, `PersistEmbeddingJSON` ora scrive `media_embeddings`).
+
+**Follow-up 026 completato — fase CONTRACT (2026-12-23):**
+- Nuova migrazione `migrations/postgres/026_media_timestamps_drop_text.sql`, registrata in `embed_ddl.go` (versione 26) e applicata live: ledger `media_schema_migrations` = 26.
+- Rimosse 17 colonne TEXT con mirror `_ts`: `media_assets` (`created_at`, `updated_at`, `discovered_at`, `index_state_updated_at`, `enrich_state_updated_at`), `asset_locations` (created/updated), `outbox_events` (created/updated/next_attempt/lease_expiry/completed), `asset_processing` (started/completed), `asset_versions.created_at`, `clip_folders` (created/updated).
+- Convertite in place a TIMESTAMPTZ altre 17 colonne: `media_assets.deleted_at/expires_at/last_used_at`, `asset_processing.created_at/updated_at`, `asset_text_tracks.created_at/updated_at`, `asset_renditions.created_at/updated_at`, `registry_events.created_at`, `media_asset_sources.discovered_at`, `clip_render_cache.created_at`, `clip_render_chunk_cache.created_at`, `localized_render_reuse.created_at`, `media_asset_features.analyzed_at`, `media_embedding_families.created_at`, `media_embeddings.created_at`.
+- `media_assets.start_time` / `end_time` restano TEXT: sono stringhe della finestra YouTube, non timestamp.
+- Rimosso il trigger/funzione temporanei `trg_media_assets_sync_ts` / `media_assets_sync_ts`; rimosso il gate archcheck `percheck_pg_dual_write_contract` e gli helper `TimestampExpr`/`TSCastExpr` (sunset previsto da 004).
+- Refactor completo di lettori/scrittori: `internal/platform/postgres/media` (committer, writer, mutations, outbox, lease, repository, searcher, enrich_state_store, registry, text tracks, vector surfaces, image reader, lister, backfill, search/operator inventory), `internal/platform/postgres/{cliprender,localizationreuse,mediaops}`, `internal/capabilities/assets/finalizer`, `cmd/admin` (verify-clip-folders, replay outbox, reconcile drive identities, import manifest) e fixture di test.
+- `admin db verify-clip-folders` confronta il timestamp PG normalizzato con il testo SQLite; il backfill SQLite→PostgreSQL normalizza i TIMESTAMPTZ legacy (`''` → NULL / RFC3339 → UTC) e il bootstrap `clip_folders` è no-op quando la tabella ha già lo schema contratto.
+- Live: restano solo `media_assets.start_time/end_time` come colonne TEXT `*_time`; 0 NULL su `created_at_ts`/`updated_at_ts`; conteggi invariati (`media_assets` 56.571, `media_embeddings` 55.056, `asset_text_tracks` 19.375, `clip_folders` 1.613, `outbox_events` 60.986, `registry_events` 38.461); 39/39 CHECK+FK validate; `admin db quality` exit 0; `verify-clip-folders` 1613=1613 zero drift; `admin db doctor` exit 0; suite `media`, `media/backfill`, `cliprender`, `mediaops`, `migrations/postgres` verdi; 026 riapplicata sul DB di test è idempotente. Backup pre-migrazione: `/var/backups/pipelinegen/postgres/pipelinegen_media-20261223T135313Z.dump`.

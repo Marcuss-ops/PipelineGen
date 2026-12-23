@@ -60,7 +60,7 @@ func (r *Tx) RegisterSourceTx(ctx context.Context, tx *sql.Tx, src capregistry.A
 		INSERT INTO media_asset_sources
 		(source_id, asset_id, content_sha256, source_type, source_uri,
 		 source_version, discovered_at, is_primary)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+		VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, '')::timestamptz, $8)
 		ON CONFLICT (source_id) DO UPDATE SET
 			content_sha256 = excluded.content_sha256,
 			source_version = excluded.source_version,
@@ -84,7 +84,7 @@ func (r *Tx) LinkContentTx(ctx context.Context, tx *sql.Tx, assetID, contentSHA2
 		return fmt.Errorf("%w: asset_id and content_sha256 are required", capregistry.ErrAssetSourceInvalid)
 	}
 	result, err := tx.ExecContext(ctx,
-		`UPDATE media_assets SET content_sha256 = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3`,
+		`UPDATE media_assets SET content_sha256 = $1, updated_at_ts = NULLIF($2, '')::timestamptz WHERE id = $3`,
 		contentSHA256, time.Now().UTC().Format(time.RFC3339), assetID)
 	if err != nil {
 		return fmt.Errorf("asset committer: content link: %w", err)
@@ -110,7 +110,7 @@ func (r *Tx) UpsertTaxonomyTx(ctx context.Context, tx *sql.Tx, t capregistry.Ass
 		return fmt.Errorf("asset committer: taxonomy update: %w", err)
 	}
 	result, err := tx.ExecContext(ctx,
-		`UPDATE media_assets SET namespace = $1, asset_kind = $2, source_type = $3, semantic_role = $4, updated_at = $5, updated_at_ts = NULLIF($5, '')::timestamptz WHERE id = $6`,
+		`UPDATE media_assets SET namespace = $1, asset_kind = $2, source_type = $3, semantic_role = $4, updated_at_ts = NULLIF($5, '')::timestamptz WHERE id = $6`,
 		t.Namespace, t.AssetKind, t.SourceType, t.SemanticRole, time.Now().UTC().Format(time.RFC3339), t.AssetID)
 	if err != nil {
 		return fmt.Errorf("asset committer: taxonomy update: %w", err)
@@ -141,7 +141,7 @@ func (r *Tx) AppendEventTx(ctx context.Context, tx *sql.Tx, event capregistry.Ev
 		INSERT INTO registry_events
 		(event_id, asset_id, event_type, run_id, actor, before_hash, after_hash,
 		 payload_json, git_sha, app_version, created_at)
-		VALUES ($1, NULLIF($2, ''), $3, NULLIF($4, ''), $5, $6, $7, $8, $9, $10, $11)
+		VALUES ($1, NULLIF($2, ''), $3, NULLIF($4, ''), $5, $6, $7, $8, $9, $10, NULLIF($11, '')::timestamptz)
 		ON CONFLICT (event_id) DO NOTHING
 		RETURNING seq`,
 		event.EventID, event.AssetID, event.EventType, event.RunID, event.Actor,

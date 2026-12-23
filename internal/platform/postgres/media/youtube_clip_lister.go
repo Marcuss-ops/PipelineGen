@@ -247,7 +247,7 @@ func (r *MediaDuplicateGroupReader) DuplicateAssetIDsByYouTubeID(ctx context.Con
 		  AND COALESCE(end_ms, 0) = $3
 		  AND lifecycle_state <> 'DELETED'
 		  AND id <> $4
-		ORDER BY `+TimestampExpr("created_at")+` DESC, id DESC
+		ORDER BY created_at_ts DESC, id DESC
 	`, videoID, startMs, endMs, excludeID)
 	if err != nil {
 		return nil, fmt.Errorf("media duplicate group reader: duplicate id query: %w", err)

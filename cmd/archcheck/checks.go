@@ -96,7 +96,6 @@ var defaultRules = []rule{
 	{"percheck_system_http_boundary", simple(boundaries.ScanSystemHTTPBoundary)},
 	{"percheck_wiring_finaljob_process_exec", simple(boundaries.ScanWiringFinalJobProcessExec)},
 	{"percheck_overlay_catalog_parity", simple(boundaries.ScanOverlayCatalogParity)},
-	{"percheck_pg_dual_write_contract", simple(boundaries.ScanPGDualWriteContract)},
 	{"percheck_media_write_bridge_ban", simple(boundaries.ScanMediaWriteBridgeBan)},
 	{"percheck_deprecation_registry", simple(governance.ScanDeprecationRegistry)},
 	{"percheck_queue_single_module", simple(governance.ScanQueueSingleModule)},

@@ -37,7 +37,7 @@ const clipFolderColumns = `
 	id, source, source_url, video_id, folder_id, folder_path,
 	local_folder_path, group_name, manifest_txt_path, manifest_json_path,
 	clip_count, processed_count, failed_count, skipped_count,
-	last_error, metadata, created_at, updated_at`
+	last_error, metadata, created_at_ts, updated_at_ts`
 
 // UpsertFolder implements the read-modify-write shape of the port.
 func (r *FolderRepository) UpsertFolder(ctx context.Context, folder *detail.ClipFolder) error {
@@ -46,9 +46,9 @@ func (r *FolderRepository) UpsertFolder(ctx context.Context, folder *detail.Clip
 			id, source, source_url, video_id, folder_id, folder_path,
 			local_folder_path, group_name, manifest_txt_path, manifest_json_path,
 			clip_count, processed_count, failed_count, skipped_count,
-			last_error, metadata, created_at, updated_at, search_key)
+			last_error, metadata, created_at_ts, updated_at_ts, search_key)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
-			$11, $12, $13, $14, $15, $16, $17, $18, $19)
+			$11, $12, $13, $14, $15, $16, NULLIF($17, '')::timestamptz, NULLIF($18, '')::timestamptz, $19)
 		ON CONFLICT (id) DO UPDATE SET
 			source = EXCLUDED.source,
 			source_url = EXCLUDED.source_url,
@@ -65,8 +65,7 @@ func (r *FolderRepository) UpsertFolder(ctx context.Context, folder *detail.Clip
 			skipped_count = EXCLUDED.skipped_count,
 			last_error = EXCLUDED.last_error,
 			metadata = EXCLUDED.metadata,
-			updated_at = EXCLUDED.updated_at,
-			updated_at_ts = NULLIF(EXCLUDED.updated_at, '')::timestamptz,
+			updated_at_ts = EXCLUDED.updated_at_ts,
 			search_key = EXCLUDED.search_key
 	`, folder.ID, folder.Source, folder.SourceURL, folder.VideoID, folder.FolderID, folder.FolderPath,
 		folder.LocalFolderPath, folder.Group, folder.ManifestTXTPath, folder.ManifestJSONPath,
@@ -89,9 +88,9 @@ func (r *FolderRepository) InsertFolderIfAbsent(ctx context.Context, folder *det
 			id, source, source_url, video_id, folder_id, folder_path,
 			local_folder_path, group_name, manifest_txt_path, manifest_json_path,
 			clip_count, processed_count, failed_count, skipped_count,
-			last_error, metadata, created_at, updated_at, search_key)
+			last_error, metadata, created_at_ts, updated_at_ts, search_key)
 		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
-			$11, $12, $13, $14, $15, $16, $17, $18, $19)
+			$11, $12, $13, $14, $15, $16, NULLIF($17, '')::timestamptz, NULLIF($18, '')::timestamptz, $19)
 		ON CONFLICT (id) DO NOTHING
 	`, folder.ID, folder.Source, folder.SourceURL, folder.VideoID, folder.FolderID, folder.FolderPath,
 		folder.LocalFolderPath, folder.Group, folder.ManifestTXTPath, folder.ManifestJSONPath,
@@ -126,7 +125,7 @@ func (r *FolderRepository) ListFolders(ctx context.Context, source string) ([]*d
 		query += ` WHERE source = $1`
 		args = append(args, source)
 	}
-	query += " ORDER BY " + TimestampExpr("updated_at") + " DESC"
+	query += " ORDER BY updated_at_ts DESC"
 
 	rows, err := r.db.QueryContext(ctx, query, args...)
 	if err != nil {

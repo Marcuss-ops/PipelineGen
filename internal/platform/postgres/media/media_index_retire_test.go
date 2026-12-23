@@ -96,7 +96,8 @@ func TestPostgresMediaCommitter_SoftDeleteAsset(t *testing.T) {
 	if err := committer.SoftDeleteAsset(ctx, "asset-soft-del"); err != nil {
 		t.Fatalf("SoftDeleteAsset: %v", err)
 	}
-	var state, deletedAt string
+	var state string
+	var deletedAt sql.NullTime
 	if err := db.QueryRowContext(ctx,
 		`SELECT lifecycle_state, deleted_at FROM media_assets WHERE id = 'asset-soft-del'`).Scan(&state, &deletedAt); err != nil {
 		t.Fatalf("read retired row: %v", err)
@@ -104,7 +105,7 @@ func TestPostgresMediaCommitter_SoftDeleteAsset(t *testing.T) {
 	if state != "DELETED" {
 		t.Errorf("lifecycle_state: want DELETED, got %q", state)
 	}
-	if deletedAt == "" {
+	if !deletedAt.Valid {
 		t.Error("deleted_at must be stamped on soft delete")
 	}
 

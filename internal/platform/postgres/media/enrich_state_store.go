@@ -17,12 +17,10 @@
 // internal/platform/sqlite/assets/imagesregistry/media_asset_mutations.go
 // statement-for-statement:
 //
-//	enrich_state, enrich_state_updated_at, updated_at
+//	enrich_state, enrich_state_updated_at_ts, updated_at_ts
 //
-// with the added migration-004 dual-write of the two TIMESTAMPTZ mirrors. Both
-// mirrors are bound to the SAME ordinal as their TEXT sibling, which is what
-// percheck_pg_timestamp_dual_write_contract requires and what makes drift
-// impossible rather than merely unlikely.
+// Both TIMESTAMPTZ columns are stamped from the SAME bind ordinal, so the two
+// facts cannot drift. Migration 026 retired the legacy TEXT columns.
 //
 // ERROR-SHAPE PARITY IS LOAD-BEARING. EnrichStateMachine.Transition remaps the
 // primitive's failure into ErrEnrichStateMissing by STRING-MATCHING the phrase
@@ -75,23 +73,14 @@ func (s *MediaEnrichStateStore) DB() *sql.DB {
 	return s.db
 }
 
-// enrichStateUpdateSQL is the shared statement shape. $2 carries BOTH the TEXT
-// timestamp and its TIMESTAMPTZ mirror, so the pair cannot drift; $3/$4 are the
-// optional CAS predicate.
-//
-// The explicit ::text cast on the TEXT columns is REQUIRED, not cosmetic. Without
-// it PostgreSQL cannot deduce a single type for $2 — it is referenced once as a
-// TEXT column and once as a TIMESTAMPTZ expression — and rejects the statement
-// with SQLSTATE 42P08 ("inconsistent types deduced for parameter $2"). Pinning
-// both sides explicitly is what keeps the SAME value bound to the SAME ordinal,
-// which is the property percheck_pg_timestamp_dual_write_contract enforces.
+// enrichStateUpdateSQL is the shared statement shape. $2 carries the typed
+// timestamp bound to both TIMESTAMPTZ columns from the same ordinal; $3/$4 are
+// the optional CAS predicate.
 const enrichStateUpdateSQL = `
 	UPDATE media_assets
 	SET enrich_state = $1,
-	    enrich_state_updated_at = $2::text,
-	    enrich_state_updated_at_ts = $2::timestamptz,
-	    updated_at = $2::text,
-	    updated_at_ts = $2::timestamptz
+	    enrich_state_updated_at_ts = NULLIF($2, '')::timestamptz,
+	    updated_at_ts = NULLIF($2, '')::timestamptz
 	WHERE id = $3`
 
 // SetEnrichState writes the typed enum column plus the atomic

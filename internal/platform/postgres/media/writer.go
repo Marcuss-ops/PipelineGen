@@ -116,6 +116,13 @@ func (c *PostgresMediaCommitter) PatchAssetTx(ctx context.Context, tx persistenc
 		sets = append(sets, fmt.Sprintf("%s = $%d", column, len(args)+1))
 		args = append(args, *value)
 	}
+	addTimestamp := func(column string, value *string) {
+		if value == nil {
+			return
+		}
+		sets = append(sets, fmt.Sprintf("%s = NULLIF($%d, '')::timestamptz", column, len(args)+1))
+		args = append(args, *value)
+	}
 	addFloat := func(column string, value *float64) {
 		if value == nil {
 			return
@@ -135,7 +142,7 @@ func (c *PostgresMediaCommitter) PatchAssetTx(ctx context.Context, tx persistenc
 	addString("group_name", patch.Group)
 	addString("folder_id", patch.FolderID)
 	addString("folder_path", patch.FolderPath)
-	addString("deleted_at", patch.DeletedAt)
+	addTimestamp("deleted_at", patch.DeletedAt)
 	addString("search_text", patch.SearchText)
 	addString("search_terms", patch.SearchTerms)
 	addString("review_status", patch.ReviewStatus)
@@ -145,7 +152,7 @@ func (c *PostgresMediaCommitter) PatchAssetTx(ctx context.Context, tx persistenc
 	addString("collection_version", patch.Collection)
 	addString("scene_type", patch.SceneType)
 	addString("phash", patch.PHash)
-	addString("last_used_at", patch.LastUsedAt)
+	addTimestamp("last_used_at", patch.LastUsedAt)
 	addFloat("quality_score", patch.QualityScore)
 	addInt("reuse_count", patch.ReuseCount)
 	// tags + tags_norm are written together so the derived lexical projection
@@ -166,12 +173,9 @@ func (c *PostgresMediaCommitter) PatchAssetTx(ctx context.Context, tx persistenc
 		if patch.IndexStateUpdatedAt != nil {
 			updatedAt = patch.IndexStateUpdatedAt.UTC()
 		}
-		// Dual-write expand (migration 004): the legacy TEXT sibling and its
-		// typed *_ts mirror are bound to the SAME ordinal, so the mirror cannot
-		// drift from the RFC3339 string it mirrors.
 		sets = append(sets, fmt.Sprintf(
-			"index_state_updated_at = $%d, index_state_updated_at_ts = NULLIF($%d, '')::timestamptz",
-			len(args)+1, len(args)+1))
+			"index_state_updated_at_ts = NULLIF($%d, '')::timestamptz",
+			len(args)+1))
 		args = append(args, updatedAt.Format(time.RFC3339Nano))
 	}
 
@@ -194,8 +198,8 @@ func (c *PostgresMediaCommitter) PatchAssetTx(ctx context.Context, tx persistenc
 			updatedAt = *patch.UpdatedAt
 		}
 		sets = append(sets, fmt.Sprintf(
-			"updated_at = $%d, updated_at_ts = NULLIF($%d, '')::timestamptz",
-			len(args)+1, len(args)+1))
+			"updated_at_ts = NULLIF($%d, '')::timestamptz",
+			len(args)+1))
 		args = append(args, updatedAt)
 		args = append(args, patch.AssetID)
 		res, err := sqlTx.ExecContext(ctx, "UPDATE media_assets SET "+strings.Join(sets, ", ")+" WHERE id = $"+fmt.Sprintf("%d", len(args)), args...)
@@ -412,16 +416,16 @@ func (c *PostgresMediaCommitter) reconcileOneDriveLocation(ctx context.Context, 
 	if _, err := tx.ExecContext(ctx, `
 		INSERT INTO asset_locations
 			(asset_id, location_kind, uri, external_id, web_view_link, download_url,
-			 mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at,
+			 mime_type, file_size_bytes, content_sha256, is_primary,
 			 created_at_ts, updated_at_ts)
-		VALUES ($1, 'drive', $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
+		VALUES ($1, 'drive', $2, $3, $4, $5, $6, $7, $8, $9,
 		        NULLIF($10, '')::timestamptz, NULLIF($11, '')::timestamptz)
 		ON CONFLICT (asset_id, location_kind) DO UPDATE SET
 			uri=excluded.uri, external_id=excluded.external_id,
 			web_view_link=excluded.web_view_link, download_url=excluded.download_url,
 			mime_type=excluded.mime_type, file_size_bytes=excluded.file_size_bytes,
 			content_sha256=excluded.content_sha256,
-			updated_at=excluded.updated_at, updated_at_ts=excluded.updated_at_ts`,
+			updated_at_ts=excluded.updated_at_ts`,
 		change.AssetID, uri, change.DriveFileID, change.DriveLink, change.DownloadURL,
 		change.MimeType, change.FileSizeBytes, change.ContentSHA256, primary, now, now); err != nil {
 		return fmt.Errorf("asset mutator: upsert drive location %q: %w", change.AssetID, err)

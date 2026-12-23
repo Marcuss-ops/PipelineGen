@@ -139,7 +139,7 @@ func (e *EnrichmentEngine) Run(ctx context.Context, resolve ResolveAssetPath, cf
 		}
 		rows, err := e.db.QueryContext(ctx, `
 			SELECT id FROM media_assets
-			WHERE id > $1 AND media_type = 'video' AND deleted_at = ''
+			WHERE id > $1 AND media_type = 'video' AND deleted_at IS NULL
 			  AND lifecycle_state IN ('ACTIVE')
 			ORDER BY id
 			LIMIT $2
@@ -286,7 +286,7 @@ func (e *EnrichmentEngine) measureCoverage(ctx context.Context, report *Enrichme
 		LEFT JOIN media_asset_features f ON f.asset_id = a.id
 		LEFT JOIN media_embeddings se ON se.asset_id = a.id AND se.embedding_type = 'text'
 		LEFT JOIN media_embeddings ve ON ve.asset_id = a.id AND ve.embedding_type = 'visual'
-		WHERE a.media_type = 'video' AND a.deleted_at = '' AND a.lifecycle_state IN ('ACTIVE')
+		WHERE a.media_type = 'video' AND a.deleted_at IS NULL AND a.lifecycle_state IN ('ACTIVE')
 	`).Scan(&report.TotalAssets, &report.FeatureCoverage, &report.SemanticCoverage, &report.VisualCoverage)
 	if err != nil {
 		return fmt.Errorf("enrichment engine: coverage measure: %w", err)

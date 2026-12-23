@@ -258,7 +258,7 @@ func (c *PostgresMediaCommitter) EnrichClipMetadata(ctx context.Context, req Enr
 	if tagsChanged {
 		if err := execAssetUpdate(ctx, tx, clipID, "clip enrichment tags", `
 			UPDATE media_assets
-			SET tags = $1, tags_norm = $2, updated_at = $3, updated_at_ts = NULLIF($3, '')::timestamptz
+			SET tags = $1, tags_norm = $2, updated_at_ts = NULLIF($3, '')::timestamptz
 			WHERE id = $4`, tagsJSON, tagsNorm, nowStr, clipID); err != nil {
 			return res, fmt.Errorf("clip enrichment: update tags: %w", err)
 		}
@@ -266,7 +266,7 @@ func (c *PostgresMediaCommitter) EnrichClipMetadata(ctx context.Context, req Enr
 	if err := UpdateMediaAssetSearchText(ctx, tx, clipID, newSearchText, nowStr); err != nil {
 		return res, fmt.Errorf("clip enrichment: update search_text: %w", err)
 	}
-	if _, err := tx.ExecContext(ctx, `UPDATE media_assets SET index_state = 'PENDING', updated_at = $1, updated_at_ts = NULLIF($1, '')::timestamptz WHERE id = $2`, nowStr, clipID); err != nil {
+	if _, err := tx.ExecContext(ctx, `UPDATE media_assets SET index_state = 'PENDING', updated_at_ts = NULLIF($1, '')::timestamptz WHERE id = $2`, nowStr, clipID); err != nil {
 		return res, fmt.Errorf("clip enrichment: set index_state: %w", err)
 	}
 

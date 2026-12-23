@@ -207,7 +207,7 @@ func (c *PostgresMediaCommitter) SetLifecycleStateIfNotInDeletionChain(ctx conte
 	nowStr := timeutil.FormatRFC3339(time.Now())
 	chainClause, args := deletionChainNotInClausePG(4, string(state), nowStr, assetID)
 	res, err := c.db.ExecContext(ctx, `
-		UPDATE media_assets SET lifecycle_state = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz
+		UPDATE media_assets SET lifecycle_state = $1, updated_at_ts = NULLIF($2, '')::timestamptz
 		WHERE id = $3
 		  AND lifecycle_state NOT IN (`+chainClause+`)`, args...)
 	if err != nil {
@@ -223,7 +223,7 @@ func (c *PostgresMediaCommitter) setLifecycleStateIfNotInDeletionChainTx(ctx con
 	nowStr := timeutil.FormatRFC3339(time.Now())
 	chainClause, args := deletionChainNotInClausePG(4, string(state), nowStr, assetID)
 	res, err := tx.ExecContext(ctx, `
-		UPDATE media_assets SET lifecycle_state = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz
+		UPDATE media_assets SET lifecycle_state = $1, updated_at_ts = NULLIF($2, '')::timestamptz
 		WHERE id = $3
 		  AND lifecycle_state NOT IN (`+chainClause+`)`, args...)
 	if err != nil {
@@ -305,7 +305,7 @@ func (c *PostgresMediaCommitter) EnqueueIndexDelete(ctx context.Context, assetID
 
 	nowStr := timeutil.FormatRFC3339(time.Now())
 	if _, err := tx.ExecContext(ctx,
-		`UPDATE media_assets SET updated_at = $1, updated_at_ts = NULLIF($1, '')::timestamptz WHERE id = $2`,
+		`UPDATE media_assets SET updated_at_ts = NULLIF($1, '')::timestamptz WHERE id = $2`,
 		nowStr, assetID); err != nil {
 		return fmt.Errorf("media delete saga: re-stamp updated_at %s: %w", assetID, err)
 	}
@@ -478,7 +478,7 @@ func (c *PostgresMediaCommitter) AdvanceAndEmit(
 
 	nowStr := timeutil.FormatRFC3339(time.Now())
 	res, err := tx.ExecContext(ctx, `
-		UPDATE media_assets SET lifecycle_state = $1, updated_at = $2, updated_at_ts = NULLIF($2, '')::timestamptz
+		UPDATE media_assets SET lifecycle_state = $1, updated_at_ts = NULLIF($2, '')::timestamptz
 		WHERE id = $3 AND lifecycle_state = $4`,
 		string(newState), nowStr, assetID, string(expectedState))
 	if err != nil {

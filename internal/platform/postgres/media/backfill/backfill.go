@@ -33,6 +33,7 @@ import (
 	"database/sql"
 	"fmt"
 	"strings"
+	"time"
 
 	pgmediaops "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/mediaops"
 	_ "github.com/jackc/pgx/v5/stdlib" // register the "pgx" database/sql driver
@@ -265,6 +266,9 @@ func intersectColumns(ctx context.Context, sqliteDB, pg *sql.DB, table string, a
 // row and the parity verifier compares like-for-like. Non-NULL values pass
 // through untouched.
 func coerceLegacyZero(v any, pgType string) any {
+	if pgType == "timestamp with time zone" {
+		return normalizeLegacyTimestamp(v)
+	}
 	if pgType == "boolean" {
 		switch x := v.(type) {
 		case nil:
@@ -295,6 +299,37 @@ func coerceLegacyZero(v any, pgType string) any {
 	default:
 		// text, character varying, json(b), and any unmapped type.
 		return ""
+	}
+}
+
+// normalizeLegacyTimestamp maps the legacy TEXT timestamp shape (empty string
+// = unset, RFC3339 or naive UTC) onto a typed value the PostgreSQL TIMESTAMPTZ
+// column accepts, and applies the same normalization on the parity-fetch path so
+// both engines compare like-for-like (audit 2026-12-23, ticket 07).
+func normalizeLegacyTimestamp(v any) any {
+	switch x := v.(type) {
+	case nil:
+		return nil
+	case time.Time:
+		if x.IsZero() {
+			return nil
+		}
+		return x.UTC()
+	case []byte:
+		return normalizeLegacyTimestamp(string(x))
+	case string:
+		s := strings.TrimSpace(x)
+		if s == "" {
+			return nil
+		}
+		for _, layout := range []string{time.RFC3339Nano, time.RFC3339, "2006-01-02 15:04:05.999999-07", "2006-01-02 15:04:05.999999-07:00"} {
+			if t, err := time.Parse(layout, s); err == nil {
+				return t.UTC()
+			}
+		}
+		return s
+	default:
+		return v
 	}
 }
 

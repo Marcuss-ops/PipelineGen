@@ -522,7 +522,7 @@ func compileMediaSearchWhere(workspaceID string, isSystem bool, dims mediaSearch
 		}
 	}
 
-	clauses := []string{"a.deleted_at = ''"}
+	clauses := []string{"a.deleted_at IS NULL"}
 	args := make([]any, 0, 8)
 
 	if !isSystem {
@@ -756,7 +756,7 @@ func buildLocalMediaSearchQuery(req LocalMediaSearchRequest) (string, []any) {
 	// LIMIT placeholder is computed after it.
 	query, args = appendMediaFolderScope(query, args, req.FolderID, req.FolderRecursive, "")
 	query += `
-		ORDER BY ` + TimestampExpr("updated_at") + ` DESC, id ASC
+		ORDER BY updated_at_ts DESC, id ASC
 		LIMIT $` + strconv.Itoa(len(args)+1)
 	args = append(args, limit)
 	return query, args
@@ -781,7 +781,7 @@ func (s *MediaSearcher) FindAllByHash(ctx context.Context, hash string, limit in
 		FROM media_assets
 		WHERE binary_sha256 = $1 OR content_sha256 = $1 OR content_sha256 = $1
 		   OR binary_sha256 = $2 OR content_sha256 = $2 OR content_sha256 = $2
-		ORDER BY `+TimestampExpr("updated_at")+` DESC, id ASC
+		ORDER BY updated_at_ts DESC, id ASC
 		LIMIT $3
 	`, candidates[0], candidates[len(candidates)-1], limit)
 	if err != nil {
@@ -849,7 +849,7 @@ func (s *MediaSearcher) DriveLocationSize(ctx context.Context, assetID, fileID, 
 		WHERE l.asset_id = $1
 		  AND l.location_kind = 'drive'
 		  AND (l.external_id = $2 OR l.uri = 'drive://' || $2)
-		ORDER BY l.updated_at DESC, l.is_primary DESC
+		ORDER BY l.updated_at_ts DESC, l.is_primary DESC
 		LIMIT 1`, asset, id).Scan(&size, &binarySHA, &contentSHA)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, nil

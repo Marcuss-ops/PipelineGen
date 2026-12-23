@@ -208,7 +208,7 @@ const mediaAssetReadColumns = `
 	COALESCE(NULLIF(binary_sha256, ''), NULLIF(content_sha256, ''), content_sha256),
 	thumbnail_url,
 	source_url, source_provider, source_video_id, youtube_video_id,
-	start_ms, end_ms, folder_id, parent_folder_id, folder_path, created_at, metadata_json,
+	start_ms, end_ms, folder_id, parent_folder_id, folder_path, created_at_ts, metadata_json,
 	search_terms, review_status,
 	-- Taxonomy dimensions (asset_kind = asset FAMILY, semantic_role = usage
 	-- intent). They are distinct from source (physical provenance): a stock
@@ -577,10 +577,9 @@ func (c *PostgresAssetCommitter) CommitRenditionTx(
 	if _, err := tx.ExecContext(ctx, `
 		INSERT INTO asset_locations
 			(asset_id, location_kind, uri, external_id, web_view_link, download_url,
-			 mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at,
+			 mime_type, file_size_bytes, content_sha256, is_primary,
 			 created_at_ts, updated_at_ts)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, false, $10, $11,
-		        NULLIF($10, '')::timestamptz, NULLIF($11, '')::timestamptz)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, false, $10, $11)
 		ON CONFLICT (asset_id, location_kind) DO UPDATE SET
 			uri = excluded.uri,
 			external_id = excluded.external_id,
@@ -598,7 +597,6 @@ func (c *PostgresAssetCommitter) CommitRenditionTx(
 			-- conflict; the primary locator is decided by the asset commit, not
 			-- by a rendition write.
 			is_primary = asset_locations.is_primary,
-			updated_at = excluded.updated_at,
 			updated_at_ts = excluded.updated_at_ts
 	`, assetID, locationKind, r.URI, r.FileID, r.WebViewLink, r.DownloadURL,
 		r.MimeType, r.SizeBytes, r.SHA256, nowStr, nowStr); err != nil {
@@ -619,7 +617,8 @@ func (c *PostgresAssetCommitter) CommitRenditionTx(
 		INSERT INTO asset_renditions
 			(id, asset_id, location_id, kind, container, codec, width, height,
 			 fps, bitrate, sha256, size_bytes, created_at, updated_at)
-		VALUES (gen_random_uuid()::text, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+		VALUES (gen_random_uuid()::text, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
+		        NULLIF($12, '')::timestamptz, NULLIF($13, '')::timestamptz)
 		ON CONFLICT (asset_id, kind) DO UPDATE SET
 			location_id = excluded.location_id,
 			container = excluded.container,
@@ -666,7 +665,7 @@ func (s *MediaSearcher) FindClipIDByName(ctx context.Context, name string) (stri
 	return s.queryClipID(ctx, `
 		SELECT id FROM media_assets
 		WHERE name = $1 AND lifecycle_state <> 'DELETED'
-		ORDER BY `+TimestampExpr("created_at")+` DESC LIMIT 1
+		ORDER BY created_at_ts DESC LIMIT 1
 	`, needle)
 }
 
@@ -686,14 +685,14 @@ func (s *MediaSearcher) FindClipIDByYouTubeVideoID(ctx context.Context, videoID 
 			WHERE (youtube_video_id = $1 OR source_video_id = $1)
 			  AND lifecycle_state <> 'DELETED'
 			  AND start_ms = $2 AND end_ms = $3
-			ORDER BY `+TimestampExpr("created_at")+` DESC LIMIT 1
+			ORDER BY created_at_ts DESC LIMIT 1
 		`, vid, int64(startSec*1000), int64(endSec*1000))
 	}
 	return s.queryClipID(ctx, `
 		SELECT id FROM media_assets
 		WHERE (youtube_video_id = $1 OR source_video_id = $1)
 		  AND lifecycle_state <> 'DELETED'
-		ORDER BY `+TimestampExpr("created_at")+` DESC LIMIT 1
+		ORDER BY created_at_ts DESC LIMIT 1
 	`, vid)
 }
 
@@ -708,7 +707,7 @@ func (s *MediaSearcher) FindClipIDBySourceURL(ctx context.Context, url string) (
 		SELECT id FROM media_assets
 		WHERE (source_url = $1 OR youtube_url = $1)
 		  AND lifecycle_state <> 'DELETED'
-		ORDER BY `+TimestampExpr("created_at")+` DESC LIMIT 1
+		ORDER BY created_at_ts DESC LIMIT 1
 	`, needle)
 }
 

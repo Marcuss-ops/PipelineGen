@@ -5,6 +5,7 @@ package media_test
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"testing"
 	"time"
@@ -101,10 +102,9 @@ func TestWorker_RefreshesObservedOutboxStatuses(t *testing.T) {
 	if _, err := db.Exec(`
 		INSERT INTO outbox_events
 		(event_type, aggregate_id, aggregate_type, payload_json, event_key,
-		 status, attempt_count, max_attempts, created_at, updated_at,
-		 created_at_ts, updated_at_ts)
+		 status, attempt_count, max_attempts, created_at_ts, updated_at_ts)
 		VALUES ($1, 'clip-metrics-v1', 'asset', '{}', 'clip-metrics-v1',
-		 'pending', 0, 3, now(), now(), now(), now())
+		 'pending', 0, 3, now(), now())
 	`, eventType); err != nil {
 		t.Fatalf("insert pending clip delivery intent: %v", err)
 	}
@@ -277,10 +277,10 @@ func TestRepository_RequeueExpiredLeases_ReclaimsOnlyOrphans(t *testing.T) {
 		if _, err := db.Exec(`
 			INSERT INTO outbox_events
 			(event_type, aggregate_id, aggregate_type, payload_json, event_key,
-			 status, attempt_count, max_attempts, worker_id, lease_id, lease_expiry,
-			 created_at, updated_at, created_at_ts, updated_at_ts)
-			VALUES ($1, $2, 'asset', '{}', $2, $3, 1, 3, 'dead-worker', 'lease-x', $4,
-			 now(), now(), now(), now())
+			 status, attempt_count, max_attempts, worker_id, lease_id, lease_expiry_ts,
+			 created_at_ts, updated_at_ts)
+			VALUES ($1, $2, 'asset', '{}', $2, $3, 1, 3, 'dead-worker', 'lease-x',
+			 NULLIF($4, '')::timestamptz, now(), now())
 		`, eventType, key, status, leaseExpiry); err != nil {
 			t.Fatalf("insert %s: %v", key, err)
 		}
@@ -293,11 +293,11 @@ func TestRepository_RequeueExpiredLeases_ReclaimsOnlyOrphans(t *testing.T) {
 	// No lease recorded: mirrors the SQLite predicate, which requires a
 	// non-NULL expiry. A NULL lease is NOT assumed expired.
 	insert("orphan-null-lease", "processing", "")
-	if _, err := db.Exec(`UPDATE outbox_events SET lease_expiry=NULL WHERE event_key='orphan-null-lease'`); err != nil {
+	if _, err := db.Exec(`UPDATE outbox_events SET lease_expiry_ts=NULL WHERE event_key='orphan-null-lease'`); err != nil {
 		t.Fatalf("null lease: %v", err)
 	}
 	insert("already-pending", "pending", "")
-	if _, err := db.Exec(`UPDATE outbox_events SET lease_expiry=NULL WHERE event_key='already-pending'`); err != nil {
+	if _, err := db.Exec(`UPDATE outbox_events SET lease_expiry_ts=NULL WHERE event_key='already-pending'`); err != nil {
 		t.Fatalf("null lease pending: %v", err)
 	}
 
@@ -317,9 +317,9 @@ func TestRepository_RequeueExpiredLeases_ReclaimsOnlyOrphans(t *testing.T) {
 	}
 	for key, wantStatus := range want {
 		var status, workerID, leaseID string
-		var leaseExpiry *string
+		var leaseExpiry sql.NullTime
 		if err := db.QueryRow(`
-			SELECT status, worker_id, lease_id, lease_expiry FROM outbox_events WHERE event_key=$1
+			SELECT status, worker_id, lease_id, lease_expiry_ts FROM outbox_events WHERE event_key=$1
 		`, key).Scan(&status, &workerID, &leaseID, &leaseExpiry); err != nil {
 			t.Fatalf("read %s: %v", key, err)
 		}
@@ -327,7 +327,7 @@ func TestRepository_RequeueExpiredLeases_ReclaimsOnlyOrphans(t *testing.T) {
 			t.Fatalf("%s status = %q, want %q", key, status, wantStatus)
 		}
 		if key == "orphan-expired" {
-			if workerID != "" || leaseID != "" || leaseExpiry != nil {
+			if workerID != "" || leaseID != "" || leaseExpiry.Valid {
 				t.Fatalf("reclaimed row kept stale lease identity: worker=%q lease=%q expiry=%v", workerID, leaseID, leaseExpiry)
 			}
 		}

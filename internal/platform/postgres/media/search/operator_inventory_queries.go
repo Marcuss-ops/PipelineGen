@@ -180,8 +180,8 @@ func operatorItemProjection() string {
     COALESCE(sp.has_speech, 0) AS has_speech,
     COALESCE(o.pending_events, 0) AS pending_outbox_events,
     	    ` + operatorJSONText("m.metadata_json", "last_index_error") + ` AS last_error,
-	    m.created_at,
-	    m.updated_at,
+	    m.created_at_ts,
+	    m.updated_at_ts,
 	    COALESCE(m.metadata_json, '') AS metadata_json`
 }
 
@@ -294,7 +294,7 @@ func (r *OperatorInventoryReader) list(ctx context.Context, query operator.Asset
 		conds = append(conds, "m.index_state = "+bind(query.IndexState))
 	}
 	if query.UpdatedAfter != nil {
-		conds = append(conds, TimestampExpr("m.updated_at")+" >= "+bind(*query.UpdatedAfter))
+		conds = append(conds, "m.updated_at_ts >= "+bind(*query.UpdatedAfter))
 	}
 	if query.HasEmbedding != nil {
 		conds = append(conds, embeddingPresenceSQL("emb", *query.HasEmbedding))
@@ -340,7 +340,7 @@ LEFT JOIN outbox_counts o ON o.aggregate_id = m.id
 LEFT JOIN embedding_flags emb ON emb.asset_id = m.id
 LEFT JOIN speech_flags sp ON sp.asset_id = m.id
 WHERE ` + where + `
-ORDER BY ` + TimestampExpr("m.updated_at") + ` DESC, m.id DESC
+ORDER BY m.updated_at_ts DESC, m.id DESC
 LIMIT ` + fmt.Sprintf("$%d OFFSET $%d", len(pageArgs)-1, len(pageArgs))
 
 	rows, err := r.db.QueryContext(ctx, q, pageArgs...)
@@ -683,7 +683,7 @@ WHERE m.id = $1 AND m.lifecycle_state <> 'DELETED'`
 // (migration 030), and the ordering keeps the primary location first.
 func (r *OperatorInventoryReader) listLocations(ctx context.Context, assetID string) ([]*asset.Location, error) {
 	const q = `SELECT id, asset_id, location_kind, uri, external_id, web_view_link, download_url,
-	       mime_type, file_size_bytes, content_sha256, is_primary, created_at, updated_at
+	       mime_type, file_size_bytes, content_sha256, is_primary, created_at_ts, updated_at_ts
 	FROM asset_locations
 	WHERE asset_id = $1
 	ORDER BY is_primary DESC, location_kind`
@@ -718,14 +718,12 @@ func (r *OperatorInventoryReader) listLocations(ctx context.Context, assetID str
 }
 
 func (r *OperatorInventoryReader) listProcessing(ctx context.Context, assetID string) ([]asset.ProcessingRecord, error) {
-	// asset_processing.updated_at never received a migration-004 typed mirror
-	// (008 mirrored only started_at/completed_at), so the ordering goes through
-	// tsCastExpr: typed comparison, no lexicographic TEXT debt, no mirror to
-	// prefer.
-	q := `SELECT asset_id, step, status, started_at, completed_at, error_message, attempt_count, metadata_json
+	// Migration 026 converted asset_processing.created_at/updated_at in place
+	// to TIMESTAMPTZ and dropped the TEXT started_at/completed_at siblings.
+	q := `SELECT asset_id, step, status, started_at_ts, completed_at_ts, error_message, attempt_count, metadata_json
 	FROM asset_processing
 	WHERE asset_id = $1
-	ORDER BY ` + TSCastExpr("updated_at") + ` DESC`
+	ORDER BY updated_at DESC`
 
 	rows, err := r.db.QueryContext(ctx, q, assetID)
 	if err != nil {
@@ -736,10 +734,9 @@ func (r *OperatorInventoryReader) listProcessing(ctx context.Context, assetID st
 	for rows.Next() {
 		var rec asset.ProcessingRecord
 		var status, errMsg, meta string
-		// started_at / completed_at are NULLABLE TEXT on the PostgreSQL
-		// asset_processing table (the SQLite sibling declared them NOT NULL
-		// DEFAULT ''), so a still-running step scans as NULL and must stay
-		// distinguishable from the zero timestamp.
+		// started_at_ts / completed_at_ts are NULLABLE TIMESTAMPTZ on the
+		// PostgreSQL asset_processing table, so a still-running step scans as
+		// NULL and must stay distinguishable from the zero timestamp.
 		var startedAt, completedAt sql.NullString
 		if err := rows.Scan(&rec.AssetID, &rec.Step, &status, &startedAt, &completedAt, &errMsg, &rec.AttemptCount, &meta); err != nil {
 			return nil, err
@@ -767,10 +764,10 @@ func (r *OperatorInventoryReader) listProcessing(ctx context.Context, assetID st
 // and an asset with a pathological retry history must not be able to make the
 // detail page arbitrarily expensive.
 func (r *OperatorInventoryReader) listOutboxEvents(ctx context.Context, assetID string) ([]operator.OutboxEventProjection, error) {
-	q := `SELECT event_type, aggregate_id, event_key, status, attempt_count, last_error, created_at, updated_at
+	q := `SELECT event_type, aggregate_id, event_key, status, attempt_count, last_error, created_at_ts, updated_at_ts
 	FROM outbox_events
 	WHERE aggregate_id = $1
-	ORDER BY ` + TimestampExpr("created_at") + ` DESC
+	ORDER BY created_at_ts DESC
 	LIMIT 50`
 	rows, err := r.db.QueryContext(ctx, q, assetID)
 	if err != nil {

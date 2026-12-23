@@ -134,8 +134,7 @@ func PruneWorkerHeartbeatsBefore(ctx context.Context, db *sql.DB, cutoff time.Ti
 }
 
 // PruneRegistryEventsBefore deletes registry_events rows created before cutoff
-// in bounded batches. created_at is TEXT RFC3339 on this table, so the cutoff
-// is compared as a canonical UTC RFC3339 string.
+// in bounded batches. created_at is TIMESTAMPTZ after migration 026 (ticket 07).
 func PruneRegistryEventsBefore(ctx context.Context, db *sql.DB, cutoff time.Time, batch int) (int64, error) {
 	if batch <= 0 {
 		batch = RetentionBatch
@@ -152,7 +151,7 @@ func PruneRegistryEventsBefore(ctx context.Context, db *sql.DB, cutoff time.Time
 				WHERE created_at < $1
 				ORDER BY created_at
 				LIMIT $2
-			)`, cutoff.UTC().Format(time.RFC3339), batch)
+			)`, cutoff.UTC(), batch)
 		if err != nil {
 			return total, fmt.Errorf("media retention: prune registry_events: %w", err)
 		}

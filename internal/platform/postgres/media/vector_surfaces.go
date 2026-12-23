@@ -71,7 +71,7 @@ func (w *VectorSurfaceWriter) RegisterEmbeddingFamily(ctx context.Context, embed
 	}
 	_, err := w.db.ExecContext(ctx, `
 		INSERT INTO media_embedding_families (embedding_type, model_id, dim, created_at)
-		VALUES ($1, $2, $3, $4)
+		VALUES ($1, $2, $3, NULLIF($4, '')::timestamptz)
 		ON CONFLICT (embedding_type, model_id) DO UPDATE
 		    SET dim = EXCLUDED.dim
 	`, embeddingType, modelID, dim, nowRFC3339())
@@ -194,7 +194,7 @@ func (w *VectorSurfaceWriter) upsertAssetFeaturesTx(ctx context.Context, tx *sql
 	_, err := tx.ExecContext(ctx, `
 		INSERT INTO media_asset_features
 		    (asset_id, dominant_color, motion_score, analyzed_at, analyzer_version)
-		VALUES ($1, $2, $3, $4, $5)
+		VALUES ($1, $2, $3, NULLIF($4, '')::timestamptz, $5)
 		ON CONFLICT (asset_id) DO UPDATE SET
 		    dominant_color   = EXCLUDED.dominant_color,
 		    motion_score     = EXCLUDED.motion_score,
@@ -254,7 +254,7 @@ func (w *VectorSurfaceWriter) upsertEmbeddingTx(ctx context.Context, tx *sql.Tx,
 	}
 	_, err = tx.ExecContext(ctx, `
 		INSERT INTO media_embeddings (asset_id, embedding_type, model_id, embedding, created_at)
-		VALUES ($1, $2, $3, $4::vector, $5)
+		VALUES ($1, $2, $3, $4::vector, NULLIF($5, '')::timestamptz)
 		ON CONFLICT (asset_id, embedding_type, model_id) DO UPDATE SET
 		    embedding  = EXCLUDED.embedding,
 		    created_at = EXCLUDED.created_at

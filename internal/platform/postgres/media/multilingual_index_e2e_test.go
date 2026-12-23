@@ -66,10 +66,10 @@ func TestMultilingualIndexE2E_TranslationsReachTheEmbedding(t *testing.T) {
 	_, err := db.ExecContext(ctx, `
 		INSERT INTO media_assets
 			(id, source, name, title, media_type, tags, source_url, metadata_json,
-			 search_text, source_version, lifecycle_state, index_state, created_at, updated_at)
+			 search_text, source_version, lifecycle_state, index_state, created_at_ts, updated_at_ts)
 		VALUES ($1, 'youtube', 'Clip Multilingua', 'Clip Multilingua', 'video', '["boxing"]',
 			'https://youtu.be/multi', $2, 'step9 envelope without transcript', 'sv-e2e-1',
-			'ACTIVE', 'DISCOVERED', 'now', 'now')
+			'ACTIVE', 'DISCOVERED', now(), now())
 	`, e2eAssetID, rebuildMetaJSON)
 	require.NoError(t, err)
 

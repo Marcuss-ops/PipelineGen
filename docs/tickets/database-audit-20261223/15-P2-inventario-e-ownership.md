@@ -97,7 +97,7 @@ Piano: minor upgrade PostgreSQL trimestrale; `ALTER EXTENSION vector UPDATE` a o
 
 ## Modelli dati e stored procedure
 
-- Schema canonico media: `migrations/postgres/001_media_schema.sql` (+ 002–029) e `migrations/postgres/README` se presente; nessuna stored procedure oltre ai trigger documentati (es. `media_assets_sync_ts`, trigger famiglia embedding da `002`).
+- Schema canonico media: `migrations/postgres/001_media_schema.sql` (+ 002–031); nessuna stored procedure oltre ai trigger documentati (trigger famiglia embedding da `002`; il trigger temporaneo `media_assets_sync_ts` di 025 è rimosso da 026).
 - Schema SQLite: baseline `migrations/sqlite/000_baseline_268*.sql` + migrazioni 301–314; jobs `migrations/sqlite_jobs/001–011`.
 - Schema render: `RenderingGen/queue/migrations/001–036`.
 ```
