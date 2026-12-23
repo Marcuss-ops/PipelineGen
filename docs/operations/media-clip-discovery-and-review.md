@@ -220,6 +220,28 @@ Note: `bin/admin drive-ls -recursive` has a hard 5-minute timeout and silently s
 the folders it did not reach (exit code non-zero). Walk the tree one top-level category
 at a time in parallel and pass the merged listing with `--drive-ls-file`.
 
+What the counter counts: `yt_*` clips (catalog = indexed = `.mp4` on Drive). Manual
+legacy material (`clip_001.mp4` …) and non-clip assets (renders, `clip_drive` ingests,
+`qa-*` stubs) are reported on separate lines and never compared. Files renamed by hand to
+`<video> - <titolo>.mp4` are verified by Drive file id, so a rename never looks like a
+missing clip.
+
+Repair commands (all safe, dry-run first):
+
+```bash
+# clips on Drive with no catalog row -> Drive trash (reversible)
+bin/admin clip-drive-orphan-cleanup --root <Clips root>          # then --apply
+# clip whose published file was trashed while the row stayed ACTIVE
+bin/admin restore-drive-files <drive-file-id>[,<drive-file-id>…]
+# delete one clip row through the canonical outbox chain
+bin/admin delete-clip-by-drive-file --asset-id <yt_…_v1>
+```
+
+Never edit `media_assets.folder_id` / Drive state by hand. Every 2026-12-23 divergence
+was fixed with these commands; `clip-drive-orphan-cleanup` used to visit only a handful
+of folders because `walkDriveTree` reused the BFS slice (`queue[:0]`) — fixed and
+covered by a regression test.
+
 ## Upload a large artifact (>512 MB) to Drive
 
 Long-form masters are 785–1065 MB and the MCP Drive connector refuses files above ~512 MB. Do not write a `/tmp` script or download the file locally to re-upload it by hand: use the canonical admin command, which streams the file through the same chunked/resumable uploader as the renderer.

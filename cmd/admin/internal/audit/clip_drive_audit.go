@@ -473,7 +473,10 @@ func walkDriveTree(ctx context.Context, list driveLister, rootFolderID string) (
 	var failures []string
 
 	for depth := 0; len(queue) > 0 && depth < maxFolderDepth; depth++ {
-		next := queue[:0]
+		// Fresh slice per level: reusing queue's backing array (queue[:0])
+		// overwrites the entries still being ranged over and the walk then
+		// follows the wrong folder IDs, covering only a handful of folders.
+		next := make([]queueItem, 0, len(queue))
 		for _, item := range queue {
 			children, err := list(ctx, item.folderID)
 			if err != nil {

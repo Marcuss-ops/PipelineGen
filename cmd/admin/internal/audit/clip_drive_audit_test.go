@@ -441,3 +441,36 @@ func TestExtractDriveFileID(t *testing.T) {
 		}
 	}
 }
+
+// TestWalkDriveTreeVisitsEveryBranch pins the BFS queue invariant: a level must
+// not recycle the backing array of the level being ranged over (queue[:0]),
+// otherwise the walk follows overwritten folder IDs and silently covers only a
+// handful of folders — the 2026-12-23 orphan-cleanup "0 orphans" regression.
+func TestWalkDriveTreeVisitsEveryBranch(t *testing.T) {
+	root := "root"
+	f := newFakeDriveTree()
+	// Two levels of three folders each, every leaf holding one file.
+	for i := 0; i < 3; i++ {
+		cat := fmt.Sprintf("cat%d", i)
+		f.folder(cat, cat, root)
+		for j := 0; j < 3; j++ {
+			sub := fmt.Sprintf("%s-folder%d", cat, j)
+			f.folder(sub, sub, cat)
+			f.children[sub] = append(f.children[sub], drive.DriveFileInfo{
+				ID: fmt.Sprintf("%s-file", sub), Name: "yt_abcdefghijk_0_10_v1_x.mp4",
+				MimeType: "video/mp4", Parents: []string{sub},
+			})
+		}
+	}
+
+	tree, failures := walkDriveTree(context.Background(), f.list, root)
+	if len(failures) > 0 {
+		t.Fatalf("unexpected walk failures: %v", failures)
+	}
+	if len(tree.folders) != 12 {
+		t.Fatalf("folders walked = %d, want 12 (3 categories + 9 subfolders)", len(tree.folders))
+	}
+	if len(tree.files) != 9 {
+		t.Fatalf("files walked = %d, want 9", len(tree.files))
+	}
+}

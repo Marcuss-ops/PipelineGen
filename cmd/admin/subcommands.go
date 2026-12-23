@@ -133,6 +133,7 @@ var commandRegistry = map[string]commandHandler{
 	"text-tracks-backfill":           backfill.RunTextTracksBackfill,
 	"transcript-cues-backfill":       backfill.RunTranscriptCuesBackfill,
 	"trash-drive-files":              drive.RunTrashDriveFiles,
+	"restore-drive-files":            drive.RunRestoreDriveFiles,
 	"trim-sound-effects":             soundeffects.RunTrimSoundEffects,
 	"unify-catalogs":                 maintenance.RunUnifyCatalogs,
 	"upload-drive-file":              drive.RunUploadDriveFile,

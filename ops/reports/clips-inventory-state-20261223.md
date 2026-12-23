@@ -1,21 +1,30 @@
-# Stato dell'albero Clips — inventario completo (2026-12-23)
+# Stato dell'albero Clips — inventario completo e riconciliazione (2026-12-23)
 
-Domanda: "quante clip abbiamo per soggetto, per tutte le cartelle dentro `Clips`?"
-Risposta completa in `ops/reports/clips-fleet-count-20261223.md` (tabella di 267 soggetti).
-Questo file è la lettura d'insieme e i residui.
+Domanda: "quante clip abbiamo per soggetto in tutte le cartelle dentro `Clips`?"
+Tabella completa: `ops/reports/clips-fleet-count-20261223.md` (265 soggetti).
+Questo file è la lettura d'insieme, cosa è stato riparato e cosa resta fuori perimetro.
 
-## Numeri
+## Stato finale — tutto allineato
 
 | | |
 |---|---:|
 | radice `Clips` | `1t_Szw00QTlWc3Oa69hUQ65VXf_a7qxcD` |
-| soggetti (cartelle `Categoria/Soggetto`) | **267** |
-| clip in catalogo | **13.468** |
-| video sorgente distinti | **1.328** |
-| cartelle foglia | **1.103** |
-| indicizzate (INDEXED) | **13.423** (99,7%) |
-| file `.mp4` su Drive | **15.515** |
-| soggetti allineati (catalogo = indicizzate = Drive) | **218/267** |
+| soggetti (`Categoria/Soggetto`) | **265** |
+| clip in catalogo (`yt_*`) | **13.419** |
+| video sorgente distinti | **1.325** |
+| cartelle foglia | **1.093** |
+| indicizzate (INDEXED) | **13.419** (100%) |
+| clip `.mp4` su Drive | **13.419** |
+| soggetti allineati (catalogo = indice = Drive) | **265/265** (exit 0) |
+
+Fuori perimetro, contati a parte:
+
+- **2.026 `.mp4` manuali/legacy** su Drive (`clip_001.mp4` ecc., 91 cartelle): materiale
+  editoriale messo a mano, mai passato dalla pipeline clip. Non sono clip indicizzate e
+  non entrano nel confronto. Es.: Gigi D'Alessio 447, Briatore 168, Bonolis 168,
+  De Gennaro 161 (vedi `ops/jobs/de_gennaro_contorno_20261130/CLIP-LOCATIONS.md`).
+- **49 asset non-clip** dentro l'albero (render `script.localized_render`, `clip.render`,
+  ingest `clip_drive`, stub QA `qa-20261209`): indicizzati ma non sono clip YouTube.
 
 Comando (una passata, non uno per soggetto):
 
@@ -26,60 +35,45 @@ cd refactored
   --markdown-out ops/reports/clips-fleet-count-20261223.md
 ```
 
-Tempi reali misurati: **~6 min** a freddo (catalogo 30 s, inventario indicizzati 2 min 20 s,
-listing Drive 4 min su 12 categorie in parallelo), **~30 s** con le cache
-(`--indexed-file`, `--drive-ls-file`).
+Tempi reali: **~6 min** a freddo (catalogo 30 s, inventario indicizzati 2 min 20 s,
+listing Drive 4 min su 12 categorie in parallelo), **~30 s** con le cache.
 
-## Cosa è stato corretto in questo giro
+## Cosa è stato riparato (in ordine)
 
-1. **Backfill `folder_id` / `folder_path`** su tutte le clip YouTube:
-   `matched=14129 updated=13147` (radice `Clips`, non la stock di default).
-2. **Edge gerarchia** rinnovati dopo il backfill: `catalog_leaves=2770 edges=2904`.
-3. **282 `folder_path` stantii** (batch `20261220-clips-*` e `20261221-clips-*`: mancava la
-   categoria, es. `20261220-clips-6LvK5TYFc84` invece di
-   `Rap/Lil Baby/20261220-clips-6LvK5TYFc84`): riparati con
-   `bin/admin folder-path-backfill --asset-ids … --folder-path …`, 17 gruppi / 240 asset, 0 errori.
-4. **`drive-ls` tronca a 5 minuti** (timeout fisso nel comando): una scansione unica di
-   `Clips` salta intere categorie (`Rap`). Il conteggio fleet elenca quindi **per categoria**
-   (12 chiamate in parallelo) e unisce i risultati.
+1. **`folder_id`/`folder_path` di tutte le clip YouTube** — `backfill-clip-folder-path`
+   con la radice `Clips` (non la stock di default): `matched=14129 updated=13147`.
+2. **Edge di gerarchia** rinnovati dopo il backfill: `catalog_leaves=2770 edges=2904`.
+3. **282 `folder_path` stantii** dei batch 20-21/12 (mancava la categoria):
+   `folder-path-backfill`, 17 gruppi / 240 asset, 0 errori.
+4. **Bug in `walkDriveTree`** (`cmd/admin/internal/audit/clip_drive_audit.go`): la BFS
+   riusava l'array della coda (`next := queue[:0]`) mentre iterava, quindi seguiva ID
+   sbagliati e visitava 26 cartelle su 1.100 → `clip-drive-orphan-cleanup` dichiarava
+   "0 orfani". Corretto (`next := make(...)`) + test di regressione
+   (`TestWalkDriveTreeVisitsEveryBranch`).
+5. **340 clip `.mp4` orfane su Drive** (non referenziate da nessuna riga) spostate nel
+   trash Drive con `clip-drive-orphan-cleanup --root <Clips> --apply`: `trashed=340
+   failed=0` (reversibile).
+6. **225 clip il cui file Drive era nel trash** (batch `lil_baby_news_20261220`: 221,
+   più 4 di `Saggezza/Andrea Ruscica…`) ripristinate con il nuovo comando canonico
+   `bin/admin restore-drive-files <file-id,…>` (inverso di `trash-drive-files`):
+   `restored=225 failed=0`. Nota: `Files.Update{Trashed:false}` senza
+   `ForceSendFields: ["Trashed"]` è un no-op (omitempty), il comando lo gestisce.
+7. **`clip-drive-orphan-cleanup`/`clip-drive-audit`** ora visitano tutto l'albero.
 
-## Residui noti (non sono conteggi sbagliati: sono dati mancanti o di scarto)
+## Trappole dello strumento (documentate in `docs/operations/media-clip-discovery-and-review.md` §4b)
 
-### 2.314 file `.mp4` su Drive senza riga in catalogo (46 soggetti)
-
-Clip depositate su Drive da pipeline precedenti e mai entrate in catalogo: non sono
-ricercabili né indicizzate. Le più grosse:
-
-| soggetto | in catalogo | su Drive | in più |
-|---|---:|---:|---:|
-| Saggezza/Gigi D'Alessio e Anna Tatangelo | 27 | 474 | +447 |
-| Saggezza/Flavio Briatore e Elisabetta Gregoraci | 89 | 257 | +168 |
-| Saggezza/Paolo Bonolis e Sonia Bruganelli | 100 | 268 | +168 |
-| Saggezza/De Gennaro | 575 | 736 | +161 |
-| Saggezza/Maurizio Costanzo e Maria De Filippi | 101 | 245 | +144 |
-| Saggezza/Fedez e Chiara Ferragni | 182 | 314 | +132 |
-| Saggezza/Vannacci | 0 | 93 | +93 |
-| Saggezza/Silvio Berlusconi | 94 | 238 | +144 |
-
-Verificato su un campione (Vannacci): gli asset ID non esistono né in catalogo né
-nell'inventario indicizzato. Sono file orfani. Da decidere: ingerirli (onboarding) o
-archiviarli.
-
-### 267 clip in catalogo senza `.mp4` nella cartella Drive
-
-- **221 clip `Rap/Lil Baby`** (batch 20261220): il file Drive è **in trash**
-  (`trashed: true`), la riga a catalogo è ACTIVE/INDEXED con copia locale. O si ripristina
-  il file su Drive o si ritira la riga.
-- **42 asset "(senza cartella)"** e **4 "Mike Tyson canonical replacement clips"**:
-  asset con id Drive nudo (non `yt_…`), fuori dall'albero `Clips` (canonical replacement).
-
-### 45 clip in catalogo non indicizzate
-
-Le stesse 42 righe "senza cartella" (id Drive nudi, `cliprender_*`) più 3 in
-`Rap/Sauca Walka` (`qa-20261209`). Non sono clip editoriali YouTube.
+- `bin/admin drive-ls -recursive` ha un **timeout fisso di 5 minuti** e salta in silenzio
+  le cartelle non raggiunte (exit ≠ 0): per l'intero albero si elenca **per categoria**
+  e si unisce.
+- Il conteggio "per video id" va bene per un soggetto singolo; per l'albero si conta
+  per `folder_path` + verifica per **id file Drive** (i file rinominati a mano
+  `<video> - <titolo>.mp4` esistono in 3 soggetti e il nome non basta).
+- Il confronto "indicizzate" va fatto sull'inventario completo: gli asset non-YouTube
+  (`clip.render`, `clip_drive`) non compaiono in `source=youtube` e sembravano non
+  indicizzati.
 
 ## Regola
 
-Per un soggetto singolo: `ops/tools/clips_subject_count.py --folder-id <radice> --name`.
-Per tutto l'albero: `ops/tools/clips_fleet_count.py`. Entrambi escono 0 solo se
-catalogo, indice e Drive concordano.
+- Un soggetto: `ops/tools/clips_subject_count.py --folder-id <radice> --name`.
+- Tutto l'albero: `ops/tools/clips_fleet_count.py`.
+- Entrambi escono **0** solo se catalogo, indice e Drive concordano.

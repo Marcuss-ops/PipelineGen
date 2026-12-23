@@ -82,6 +82,9 @@ class Client:
             seen.add(cursor)
         return items
 
+    def asset(self, asset_id: str) -> dict:
+        return self.req("/api/assets/operator/assets/" + urllib.parse.quote(asset_id))
+
     def indexed(self) -> list[dict]:
         items: list[dict] = []
         cursor = None
@@ -152,6 +155,8 @@ def main() -> int:
     ap.add_argument("--json-out", type=pathlib.Path, default=None)
     ap.add_argument("--markdown-out", type=pathlib.Path, default=None)
     ap.add_argument("--min-clips", type=int, default=1)
+    ap.add_argument("--skip-index", action="store_true",
+                    help="skip the indexed inventory (fast, catalog vs Drive only)")
     args = ap.parse_args()
 
     base = (os.environ.get("VELOX_BASE_URL") or "http://127.0.0.1:8000").rstrip("/")
@@ -164,7 +169,9 @@ def main() -> int:
     client = Client(base, token)
     try:
         catalog = client.catalog(args.clips_root)
-        if args.indexed_file and args.indexed_file.exists():
+        if args.skip_index:
+            indexed = []
+        elif args.indexed_file and args.indexed_file.exists():
             indexed = json.loads(args.indexed_file.read_text())
         else:
             indexed = client.indexed()
@@ -182,15 +189,41 @@ def main() -> int:
         return 2
 
     indexed_ids = {it.get("id") for it in indexed if it.get("id")}
-    by_video = collections.Counter(vid_of(aid) for aid in indexed_ids)
+    # The Clips tree also holds renders and Drive ingests (clip.render,
+    # clip_drive, script.localized_render). The paged inventory above is
+    # source=youtube only, so check the leftovers one by one: they are indexed
+    # assets, just not YouTube ones.
+    catalog_ids = {it.get("asset_id") or it.get("id") for it in catalog}
+    leftovers = sorted(a for a in catalog_ids - indexed_ids if a)
+    if leftovers and not args.skip_index:
+        if len(leftovers) > 2000:
+            print(f"nota: {len(leftovers)} asset fuori dall'inventario youtube, salto il controllo", file=sys.stderr)
+        else:
+            for aid in leftovers:
+                try:
+                    detail = client.asset(aid)
+                except APIError:
+                    continue
+                if detail.get("index_state") == "INDEXED":
+                    indexed_ids.add(aid)
+    for it in indexed:
+        if it.get("id") and it.get("index_state") == "INDEXED":
+            indexed_ids.add(it["id"])
+    by_video = collections.Counter(vid_of(aid) for aid in indexed_ids if vid_of(aid) != "?")
 
     subjects: dict[str, dict] = collections.defaultdict(
         lambda: {"clips_catalog": 0, "clips_indexed": 0, "ready": 0, "folders": set(),
-                 "videos": set(), "drive_files": 0, "unindexed": []})
+                 "videos": set(), "drive_files": 0, "drive_manual": 0, "other_assets": 0,
+                 "assets": [], "unindexed": []})
     for it in catalog:
         aid = it.get("asset_id") or it.get("id") or ""
         s = subjects[subject_of(it.get("folder_path") or "")]
+        if not aid.startswith("yt_"):
+            # renders, Drive ingests and QA stubs that live in the tree: not clips
+            s["other_assets"] += 1
+            continue
         s["clips_catalog"] += 1
+        s["assets"].append(aid)
         s["clips_indexed"] += 1 if aid in indexed_ids else 0
         if aid not in indexed_ids:
             s["unindexed"].append(aid)
@@ -203,7 +236,15 @@ def main() -> int:
         path = e.get("path") or ""
         if not path.lower().endswith(".mp4"):
             continue
-        subjects[subject_of(path)]["drive_files"] += 1
+        base = path.rsplit("/", 1)[-1]
+        if base.startswith("yt_"):
+            subjects[subject_of(path)]["drive_files"] += 1
+        else:
+            # legacy/manual material (clip_001.mp4 …): editorial, never part
+            # of the clip pipeline, so it is counted but not compared.
+            subjects[subject_of(path)]["drive_manual"] += 1
+
+    drive_ids = {e.get("id") for e in entries if e.get("id")}
 
     rows = []
     issues = []
@@ -219,11 +260,37 @@ def main() -> int:
             "clips_indexed": s["clips_indexed"],
             "clips_ready": s["ready"],
             "clips_drive": s["drive_files"],
+            "drive_manual": s["drive_manual"],
+            "other_assets": s["other_assets"],
             "drive_extra": s["drive_files"] - s["clips_catalog"],
+            "renamed_on_drive": 0,
             "byvid_delta": total - s["clips_catalog"],
             "unindexed": sorted(s["unindexed"]),
         }
         rows.append(row)
+    # Negative deltas: some subjects keep the same clips under a human name
+    # (`<video> - <titolo>.mp4`) instead of the canonical yt_*.mp4 filename.
+    # Verify those by Drive file id (rename-proof) before calling them missing.
+    for row in rows:
+        if row["drive_extra"] >= 0 or args.skip_index:
+            continue
+        s = subjects[row["subject"]]
+        by_id = 0
+        for aid in s["assets"]:
+            try:
+                detail = client.asset(aid)
+            except APIError:
+                continue
+            for loc in detail.get("locations") or []:
+                if loc.get("location_kind") == "drive" and loc.get("external_id") in drive_ids:
+                    by_id += 1
+                    break
+        # by_id is authoritative (rename-proof); the by-name count may include
+        # the renamed siblings, so replace instead of adding.
+        row["renamed_on_drive"] = by_id
+        row["clips_drive"] = by_id
+        row["drive_extra"] = by_id - row["clips_catalog"]
+    for row in rows:
         # The verdict is about the two things that mean a clip is missing from a
         # surface an agent looks at: not on Drive, or not indexed. `clips_total`
         # is per video id and can legitimately exceed the subject (a source video
@@ -233,7 +300,8 @@ def main() -> int:
     rows.sort(key=lambda r: (-r["clips_catalog"], r["subject"]))
 
     totals = {k: sum(r[k] for r in rows) for k in
-              ("folders", "videos", "clips_total", "clips_catalog", "clips_indexed", "clips_ready", "clips_drive")}
+              ("folders", "videos", "clips_total", "clips_catalog", "clips_indexed", "clips_ready",
+               "clips_drive", "drive_manual", "other_assets")}
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "clips_root": args.clips_root,
@@ -253,7 +321,10 @@ def main() -> int:
     lines.append(f"- soggetti: **{len(rows)}**")
     lines.append(f"- CLIP in catalogo: **{totals['clips_catalog']}** in {totals['videos']} video sorgente, "
                  f"{totals['folders']} cartelle foglia")
-    lines.append(f"- indicizzate: **{totals['clips_indexed']}**  ·  file .mp4 su Drive: **{totals['clips_drive']}**")
+    lines.append(f"- indicizzate: **{totals['clips_indexed']}**  ·  clip `.mp4` su Drive: **{totals['clips_drive']}**")
+    lines.append(f"- materiale manuale/legacy su Drive (fuori pipeline, non conteggiato): "
+                 f"**{totals['drive_manual']}** file  ·  altri asset nel catalogo (render, ingest, QA): "
+                 f"**{totals['other_assets']}**")
     lines.append(f"- soggetti allineati (catalogo = indicizzate = Drive): "
                  f"**{len(rows) - len(issues)}/{len(rows)}**")
     lines.append("")
@@ -269,7 +340,7 @@ def main() -> int:
     extra = sorted([r for r in rows if r["drive_extra"] > 0], key=lambda r: -r["drive_extra"])
     if extra:
         lines.append("")
-        lines.append(f"## File su Drive non in catalogo ({sum(r['drive_extra'] for r in extra)} file, "
+        lines.append(f"## Clip `.mp4` su Drive non in catalogo ({sum(r['drive_extra'] for r in extra)} file, "
                      f"{len(extra)} soggetti)")
         lines.append("")
         lines.append("Clip depositate su Drive da pipeline precedenti e mai entrate in catalogo: "
