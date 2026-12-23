@@ -74,6 +74,7 @@ const clipAuditSelectColumns = `
 	FROM media_assets
 	WHERE source = 'youtube'
 	  AND id LIKE 'yt_%'
+	  AND COALESCE(lifecycle_state, '') <> 'DELETED'
 	ORDER BY id
 `
 
