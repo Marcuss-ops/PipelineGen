@@ -61,4 +61,14 @@ git status --short   # deve essere vuoto dopo i commit
 - `go build ./...` e `go test ./<pacchetti toccati>` verdi; suite completa `go test ./...` in esecuzione.
 - Resta: commit logici, aggiornamento esiti, deploy Producer/Master/Worker e prova live.
 
+## Blocco deploy — 2026-12-23 11:39Z
+
+- Nessun job `RUNNING`/`QUEUED` sul DB delle 11:39Z (l'ultimo `youtube_clip.extract` è terminato alle 11:36Z).
+- Il deploy resta comunque impossibile in sicurezza adesso:
+  1. `HEAD` locale (`b19bf3d22`) è **avanti di 14 commit** rispetto a `origin/main` (`633dd05e8`): `scripts/build-release.sh` rifiuta HEAD ≠ `origin/main` e non esiste ancora la release `/opt/pipelinegen/releases/<sha>`;
+  2. il working tree ha **71 file modificati/non tracciati** di un'altra sessione (`cmd/admin`, `internal/platform/sqlite`, `internal/platform/postgres/media`, `migrations/postgres`, `docker-compose*.yml`, ecc.): `build-release.sh` rifiuta un worktree sporco;
+  3. il servizio attivo gira su build dirty `a2b64265e` (health: `git_dirty=true`, build_time 11:10:43Z), che include il primo commit TP-15 ma non `1d7d3812e`/`ab35e32c1`/`b19bf3d22`.
+- Passi corretti per sbloccare: pushare i commit su `origin/main` (o allineare il ramo concordato), attendere che l'altra sessione committi/chiuda i propri file, poi `scripts/build-release.sh` e `scripts/deploy/deploy-release.sh <sha> --drain`.
+- Lato Master/Worker (`../.external/VeloxEditiingg`, clone locale dietro `origin/main`): `origin/main` ha già `version`/`commit`/`build_time` in `/health` ma non `service`/`routes_hash`, non deriva `/api/v1/jobs/capabilities` dal router e non ha la scadenza automatica delle issue prefetch: TP-09/10/12 restano PARZIALI.
+
 **Commit:** `eb13b53e9`, `76d0d6ae3`, `ab35e32c1`, `84c1516ea`, `6e7115900`, `006e00008`, `758c3bbbb`, `7dc4dde78`, `a2b64265e`, `907a68445`, `1d7d3812e` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

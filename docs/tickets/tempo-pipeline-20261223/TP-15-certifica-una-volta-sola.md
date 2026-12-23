@@ -125,4 +125,6 @@ Nota ambiente: `go test ./...` completo è verde a `aab78a866` (prima di TP-15, 
 
 Dopo il deploy: rilanciare la wave clip (14 job / 276 segmenti), verificare `ffprobe_probe_total{miss}=276` (non 552), hit sui retry, `ffprobe_inflight <= FFprobeMaxConcurrent`, `load average 1m < 8`, nessun `PROVIDER_TIMEOUT` su un `script.generate` in parallelo, `ffprobe_probe_seconds` per wave almeno -45% e `job_inspect.py --probe-metrics` leggibile. Il ticket non è chiuso finché non c'è questa evidenza con job ID reale.
 
+Evidenza live parziale (23/12 11:39Z): il servizio attivo (build dirty `a2b64265e`, che contiene il primo commit TP-15 `907a68445` ma non le rifiniture `1d7d3812e`) espone già `/metrics` con `ffprobe_probe_total{cache="hit"} 2`, `ffprobe_probe_total{cache="miss"} 1`, `ffprobe_probe_seconds_sum 2.07`, `ffprobe_probe_seconds_count 1`: cache e metriche sono attive in produzione. La misura sulla wave completa resta bloccata dal deploy (vedi TP-14).
+
 **Commit:** `907a68445` + `1d7d3812e` · **Verifica:** test elencati sopra e `-race` verdi; `check-tickets.sh` ok; suite completa verde a `aab78a866`, dettaglio post-TP-15 in [00-INDEX](00-INDEX.md).
