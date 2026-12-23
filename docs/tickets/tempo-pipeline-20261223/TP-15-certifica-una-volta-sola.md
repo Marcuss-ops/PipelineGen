@@ -115,3 +115,5 @@ Nota: `go test ./internal/platform/sqlite` completo fallisce su `TestStateMatrix
 ### Resta (criterio di chiusura live)
 
 Dopo il deploy: rilanciare la wave clip (14 job / 276 segmenti), verificare `ffprobe_probe_total{miss}=276` (non 552), hit sui retry, `ffprobe_inflight <= FFprobeMaxConcurrent`, load < 8 e nessun `PROVIDER_TIMEOUT` su un `script.generate` in parallelo.
+
+**Commit:** `907a68445`
