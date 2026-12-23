@@ -226,6 +226,12 @@ var mediaIdentityNoLocationExemptStructs = map[string]map[string]bool{
 	"internal/kernel/fontface/fontface.go": {
 		"Resolved": true,
 	},
+	// Operator-facing projection of a delivery-only restart (TP-05): the
+	// endpoint returns the artifact digest together with the Drive locator it
+	// is delivered to, mirroring AssetPreflightFact.
+	"internal/capabilities/script/final_job_delivery_restart.go": {
+		"FinalJobDeliveryRestartResult": true,
+	},
 }
 
 // mediaIdentityNoLocationStructRe matches a struct type declaration opener.
