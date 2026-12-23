@@ -1,6 +1,6 @@
 # Wave TP — Tempo perso e bonifiche strutturali · 2026-12-23
 
-**Stato:** 14 ticket (8 P0, 5 P1, 2 P2): 10 PRONTI codice+test (chiusura live dopo deploy), 3 PARZIALI (parte Master/Worker fuori `refactored/`), 1 in chiusura (TP-14 commit+suite completa)
+**Stato:** 15 ticket (9 P0, 5 P1, 2 P2): 10 PRONTI codice+test (chiusura live dopo deploy), 3 PARZIALI (parte Master/Worker fuori `refactored/`), 1 in chiusura (TP-14 commit+suite completa)
 **Scopo:** eliminare il lavoro sprecato nella pipeline `script.generate` e nella sessione operativa del 23/12, spostando i controlli prima del fan-out e rendendo impossibili i retry identici.
 **Fonti:** sessione `freepi-session-2026-12-23T07-55-27-253Z` (07:55–10:05Z, 1.120 entry, 68 min di tool, 32 min di polling), [audit API del 23/12](../../../ops/reports/pipeline-api-time-audit-20261223.md) (55 job `script.generate`, 3.737 minuti di job-tempo) e stato del working tree di `refactored/`.
 
@@ -41,7 +41,8 @@ Regola di chiusura: ogni ticket richiede (1) commit che contiene la modifica, (2
 | [TP-07](TP-07-finestre-clip-microclip.md) | Finestre clip, microclip e gate d'intro: clamp, non rifiuto | P0 | PRONTO — codice+test, payload rigenerati |
 | [TP-11](TP-11-profilo-editoriale-payload.md) | Profilo editoriale unico e generatore payload corretto | P0 | PRONTO codice — payload rigenerati, lint verde; live dopo deploy |
 | [TP-09](TP-09-allineamento-binario-route-capability.md) | Allineamento binario/route/capability all'avvio | P0 | PARZIALE — probe lati Producer; self-check Master fuori repo |
-| [TP-14](TP-14-chiusura-commit-e-verifica.md) | Chiusura: commit dei fix, test interrotti, verifica deploy | P0 | IN CORSO — commit + suite completa |
+| [TP-14](TP-14-chiusura-commit-e-verifica.md) | Chiusura: commit dei fix, test interrotti, verifica deploy | P0 | PRONTO codice — commit e suite verde; deploy/live rimandati |
+| [TP-15](TP-15-certifica-una-volta-sola.md) | Certifica una volta sola: cache probe ffprobe e semaforo globale | P0 | APERTO — 23/12: 18 ffprobe su 24 core, GPU 0%, 2 decodifiche per clip |
 
 ### P1 — attesa, osservabilità, consegna
 
@@ -60,7 +61,8 @@ Regola di chiusura: ogni ticket richiede (1) commit che contiene la modifica, (2
 
 ## Ordine operativo consigliato
 
-1. **TP-14** — committare subito lo stato attuale (40 file non tracciati = rischio di perdita) e chiudere il test rimasto in sospeso.
+1. **TP-15** — unica azione ad alto impatto sulla velocità macchina: eliminare il doppio probe per clip, cache content-addressed condivisa, semaforo globale ffprobe (evidenza 23/12 10:54Z: 18 ffprobe, load 22–31, GPU 0%).
+2. **TP-14** — committare subito lo stato attuale (40 file non tracciati = rischio di perdita) e chiudere il test rimasto in sospeso.
 2. **TP-01, TP-02, TP-03, TP-04, TP-06** — sono già scritti e testati: servono commit, deploy e replay dei job reali falliti per chiuderli.
 3. **TP-07, TP-11** — rigenerare i tre payload Whack100 (Timeline/Clips/Bond) con clip pertinenti, sottotitoli inglesi con stroke, SFX/BGM e clamp delle finestre; validare con `payloadlint` + `VELOX_PREFLIGHT_ONLY=1` prima di qualsiasi submit.
 4. **TP-05, TP-08, TP-10, TP-12, TP-13** — tagliare attesa residua, polling e rumore.
