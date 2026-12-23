@@ -50,6 +50,8 @@ Colonne rimosse (non riaggiungere):
 
 ## Drift noti (da non replicare)
 
+- `run_observability.status` — la tabella vive nel piano SQLite observability (non più nel primario/media dalla migrazione `314`, audit 2026-12-23 ticket 03); il piano observability è fuori dallo scope di questa matrice.
+
 - `artifacts.status` — **RISOLTO (28/10/2026)**: la «seconda storia» non esiste
   più. La migrazione `131` è un **no-op** dalla sua chiusura v3.2 (il rebuild fu
   rimosso: non installa alcun vincolo, registra solo la riga di ledger), quindi
@@ -125,7 +127,6 @@ Colonne rimosse (non riaggiungere):
 | publication_intents | state | sqlite | PREPARED | PREPARED,UPLOADING,PUBLISHED,COMMITTED,ORPHANED,CLEANUP_PENDING,CLEANED,FAILED | UPPER | COMMITTED,ORPHANED,CLEANED,FAILED |
 | registry_runs | status | sqlite | - | - | - | - |
 | run_child_observations | status | sqlite | - | - | - | - |
-| run_observability | status | sqlite | - | RUNNING,SUCCEEDED,FAILED,CANCELLED,ABANDONED | UPPER | SUCCEEDED,FAILED,CANCELLED,ABANDONED |
 | run_operation_observations | status | sqlite | - | - | - | - |
 | run_operation_observations | cache_status | sqlite | - | - | - | - |
 | run_stage_observations | status | sqlite | - | - | - | - |

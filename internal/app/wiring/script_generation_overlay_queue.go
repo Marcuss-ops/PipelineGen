@@ -101,8 +101,10 @@ func wireScriptGenerationOverlayQueue(runner *scriptgen.Runner, cfg *config.Conf
 				zap.Int("publication_workers", cfg.Scripts.OverlayPublicationWorkers))
 		}
 		var analyticsDB *sql.DB
-		if root.DB != nil {
-			analyticsDB = root.DB.DB
+		// render_attempt_analytics lives in the cache plane (audit 2026-12-23,
+		// ticket 03): the media primary DB no longer carries the table.
+		if root.CacheDB != nil && root.CacheDB.DB != nil {
+			analyticsDB = root.CacheDB.DB
 		}
 		renderEnqueuer.SetRecorder(wireRenderAttemptRecorder(analyticsDB, log))
 		runner.SetOverlayRenderEnqueuer(renderEnqueuer)
