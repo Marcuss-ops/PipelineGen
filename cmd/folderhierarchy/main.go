@@ -121,11 +121,36 @@ func loadJobExpectations(ctx context.Context, jobsDir, base, token string, clien
 		if err != nil {
 			continue
 		}
-		var jobs map[string]string
-		if json.Unmarshal(jobsRaw, &jobs) != nil {
+		// jobs.json exists in two shapes: legacy {name: "job_id"} and the
+		// current {name: {job_id, idempotency_key, payload_sha256}}. Accept
+		// both, otherwise the newest job dirs silently lose expectations.
+		var rawJobs map[string]json.RawMessage
+		if json.Unmarshal(jobsRaw, &rawJobs) != nil {
 			continue
 		}
+		jobs := map[string]string{}
+		for name, raw := range rawJobs {
+			var id string
+			if json.Unmarshal(raw, &id) == nil {
+				jobs[name] = strings.TrimSpace(id)
+				continue
+			}
+			var entry struct {
+				JobID string `json:"job_id"`
+				ID    string `json:"id"`
+			}
+			if json.Unmarshal(raw, &entry) == nil {
+				id = entry.JobID
+				if id == "" {
+					id = entry.ID
+				}
+				jobs[name] = strings.TrimSpace(id)
+			}
+		}
 		for name, jobID := range jobs {
+			if jobID == "" {
+				continue
+			}
 			payloadRaw, err := os.ReadFile(filepath.Join(dir, "payloads", name+".json"))
 			if err != nil {
 				continue

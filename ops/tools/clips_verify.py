@@ -337,7 +337,16 @@ def verify_batch(job_dir: pathlib.Path, client, *, sources: dict | None = None,
     if inventory_scope not in ("full_folder", "batch_subset"):
         raise ValueError(f"inventory_scope non valido: {inventory_scope}")
 
-    for name, job_id in jobs.items():
+    for name, job_entry in jobs.items():
+        # clips_submit.py >= r2 scrive entry dict (idempotency_key/job_id/name/
+        # payload_sha256); le versioni precedenti scrivevano il job_id stringa.
+        if isinstance(job_entry, dict):
+            job_id = job_entry.get("job_id")
+            if not job_id:
+                issues.append(f"{name}: entry jobs.json senza job_id")
+                continue
+        else:
+            job_id = job_entry
         payload_path = payload_dir / f"{name}.json"
         if not payload_path.exists():
             issues.append(f"{name}: payload mancante ({payload_path})")

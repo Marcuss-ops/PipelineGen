@@ -165,6 +165,48 @@ Use the transcript and cue times to seek to a passage, for example `ffplay -ss 0
 
 When reporting clip totals, define the scope (source videos, asset IDs, B-roll, derived renders) and deduplicate by full asset ID. A search result count is not necessarily a complete inventory. For a full inventory, page through the operator list with explicit filters and record the query and time of the snapshot.
 
+### 4b. "How many clips do we have for subject X?" — one command
+
+Never answer this by eyeballing Drive or by an ANN query (both undercount). Use the
+canonical counter, which reconciles every source and returns ONE number:
+
+```bash
+cd refactored
+./scripts/with-velox-auth python3 ops/tools/clips_subject_count.py \
+  --folder-id <DRIVE_ROOT_OF_SUBJECT> --name "Whack 100"
+```
+
+It prints, and cross-checks:
+
+| source | what it is |
+|---|---|
+| **CLIP TOTALI** | indexed assets per source video id (the authoritative number) |
+| CLIP in catalogo | rows reachable through `folder_id` (what a folder-scoped search returns) |
+| CLIP su Drive | mp4 files under the subject root (recursive `drive-ls`) |
+| CLIP indicizzate | operator inventory `index_state=INDEXED` |
+
+Exit code 0 only when all four agree; otherwise it lists the per-video and per-folder
+mismatch and the repair command.
+
+Two traps this exists for (both seen in production on 2026-12-23):
+
+1. **Stale folder hierarchy.** `POST /api/media/search` with `filters.folder_id` +
+   `recursive` walks `media_folder_edges`. A subfolder created by a clip job without
+   its parent edge is invisible to that search even though the rows exist. Fix:
+
+   ```bash
+   go run ./cmd/folderhierarchy --jobs-dir ops/jobs --root <ROOT> --apply
+   ```
+
+   (preview without `--apply`; it needs `PIPELINEGEN_MEDIA_POSTGRES_DSN`, present in
+   `refactored/.env`).
+2. **`folder_id` NULL on older batches.** Clips committed before the folder fields were
+   threaded are indexed and on Drive but linked to no folder, so every folder-scoped
+   count hides them. The counter reports them as "video fuori dalle cartelle". Repair is
+   `bin/admin backfill-clip-folder-path --root <Clips root> --apply` (dry-run first).
+
+Do not use `--skip-index` when you are about to quote a number to the user.
+
 ## Upload a large artifact (>512 MB) to Drive
 
 Long-form masters are 785–1065 MB and the MCP Drive connector refuses files above ~512 MB. Do not write a `/tmp` script or download the file locally to re-upload it by hand: use the canonical admin command, which streams the file through the same chunked/resumable uploader as the renderer.
