@@ -63,4 +63,4 @@ VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh ops/jobs/longform_batch_202612
 - Wiring e preflight già presenti nel working tree; `go test ./internal/platform/remotejob ./internal/capabilities/script ./internal/app/modules/script` verde.
 - Resta: deploy del Producer e un preflight negativo reale contro il Master 51.
 
-**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

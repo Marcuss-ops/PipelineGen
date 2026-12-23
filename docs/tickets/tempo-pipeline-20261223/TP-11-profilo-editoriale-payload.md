@@ -1,6 +1,6 @@
 # TP-11 · Profilo editoriale unico e generatore payload corretto
 
-**Stato:** PRONTO codice — payload rigenerati e lint verde; preflight/submit live bloccati dal deploy (repo dirty)
+**Stato:** PRONTO codice — payload rigenerati, lint verde; preflight/submit live bloccati dal deploy
 **Priorità:** P0
 **Area:** `ops/jobs/longform_batch_20261223/prepare_whack_fx_payloads.py`, payload Whack100, `docs/operations/script-generate-payload-schema.md`, `docs/operations/editorial-assets.md`
 **Evidenza:** 23/12 i payload Whack100 sono stati rigenerati con errori editoriali e di contratto: stock della cartella **“Corrado Malanga”** invece del pool Whack, **clip non pertinenti** (Boosie/Sauce Walka) insieme alle clip Whack, **sottotitoli non in inglese**, **SFX e BGM assenti**, sottotitoli senza **stroke**, campo `media_mode` non riconosciuto da `payloadlint` (scoperto solo alle 10:04, dopo il lavoro). Richiesta esplicita: tre varianti con effetti diversi (chromatic aberration, bloom, glitch) ma leggeri, verbatim carico, testo in inglese con sottotitoli inglesi e stroke, SFX e BGM nel payload.
@@ -64,7 +64,7 @@ done
 
 - `prepare_whack_fx_payloads.py` rigenerato i tre payload `-cliponly` (35 clip Whack curate, niente Malanga/Boosie, sottotitoli inglesi burn con stroke width 4, SFX, BGM `bgm5`, effetti leggeri chromatic/bloom/glitch).
 - `payloadlint` verde sui tre envelope (solo warning `BEATS_PLANNED` attesi). `media_mode` rimosso/fuso in `media_plan.mode=clip_only`.
-- `VELOX_PREFLIGHT_ONLY=1` si ferma prima del preflight API perché il servizio gira con `git_dirty=true` (richiede deploy, vedi TP-14).
+- `VELOX_PREFLIGHT_ONLY=1` si ferma prima del preflight API finché il servizio in esecuzione non è deployato dal nuovo commit (vedi TP-14); nessun submit lanciato.
 - Resta: commit + deploy, poi preflight reale positivo e tre submit (uno per variante).
 
-**Commit:** `(payload rigenerati in ops/jobs, escluso localmente da .git/info/exclude)` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `(payload rigenerati in ops/jobs, escluso localmente da .git/info/exclude)` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

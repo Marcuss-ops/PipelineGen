@@ -58,4 +58,4 @@ go test ./internal/app/modules/script -run 'DeliveryRestart|RestartDelivery|Atta
 - Esposto l'endpoint `POST /api/script/final-jobs/:id/delivery/restart` (`final_job_delivery_restart.go`), cablato in `wire_script.go` e registrato in `handler_flow.go`; test handler (`final_job_delivery_restart_test.go`) e SSOT aggiornata (`architecture/ownership/modules.yaml` + `.generated.yaml`, `handler_test.go`).
 - Resta: deploy e prova live di restart di un job BLOCKED_AUTH con lo stesso SHA su Drive.
 
-**Commit:** `84c1516ea + 6e7115900` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `84c1516ea` + `6e7115900` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

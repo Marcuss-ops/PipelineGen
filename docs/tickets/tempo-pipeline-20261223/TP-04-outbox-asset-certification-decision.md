@@ -62,4 +62,4 @@ go test ./internal/platform/postgres/media ./internal/kernel/event ./internal/ap
 - Test di composizione esteso in `outbox_media_registration_test.go` per `pgmedia.EventAssetCertificationDecision`; test unitario in `outbox_ack_handler_test.go`.
 - Resta: deploy e 24h di log outbox senza `no handler registered for event type`.
 
-**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

@@ -1,6 +1,6 @@
 # TP-10 · Stato prefetch/journal affidabile e diagnosi non fuorviante
 
-**Stato:** PARZIALE — diagnosi esposta da `job_inspect.py`; la vista derivata e la scadenza delle issue stanno sul Master/Worker
+**Stato:** PARZIALE — diagnosi esposta da `job_inspect.py` (`006e00008`, `1d7d3812e`); la vista derivata e la scadenza delle issue stanno sul Master/Worker
 **Priorità:** P1
 **Area:** Master/Worker final job (`VeloxEditiingg/RemoteCodex`, DataServer), journal del Producer, report di stato
 **Evidenza:** 23/12 il journal riportava `blocking_reason = worker_prefetch_in_progress`, `prepared_assets = 407 / 422`, `prefetch_issue = prefetch.prefetch_preparation_waiting`, mentre 422/422 asset risultavano verificati e il vero blocco era il **finalizer v1.4.94** (hash del piano cambiato dopo certificazione, commit rifiutato come riuso della chiave idempotente). L'operatore ha passato tempo a cercare l'asset `885b4695…` mancante che non era il problema.
@@ -55,6 +55,8 @@ go test ./internal/app/modules/script ./internal/platform/... -run 'Journal|Bloc
 ## Stato operativo — 2026-12-23
 
 - Lato Producer: `ops/tools/job_inspect.py` mostra blocking reason, prefetch issue, prepared/required e final job in un'unica risposta, riducendo le diagnosi fuorvianti.
+- `job_inspect.py --probe-metrics` aggiunge i contatori probe/cache da `/metrics` (commit `1d7d3812e`).
+- Ultimo controllo 23/12: nessuna modifica lato Master/Worker (fuori `refactored/`).
 - Resta (repo `VeloxEditiingg`): `blocking_reason` derivato dall'ultimo evento valido, scadenza automatica delle issue stale, regressione sul caso 407/422 vs finalizer.
 
-**Commit:** `-` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `-` (lato Producer in `006e00008` + `1d7d3812e`) · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

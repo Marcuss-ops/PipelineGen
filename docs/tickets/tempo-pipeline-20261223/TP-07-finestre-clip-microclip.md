@@ -70,4 +70,4 @@ go test ./internal/kernel/script ./internal/capabilities/script ./internal/capab
 - Payload Whack rigenerati con questo generatore e `payloadlint` verde.
 - Resta: un job live con intro microclip reso e consegnato.
 
-**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

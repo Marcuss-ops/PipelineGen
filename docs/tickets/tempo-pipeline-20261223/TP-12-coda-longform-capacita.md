@@ -1,6 +1,6 @@
 # TP-12 · Coda longform: capacità misurata e admission control
 
-**Stato:** PARZIALE — metriche già presenti; manca la lettura per lane e la decisione documentata sulla capacità
+**Stato:** PARZIALE — metriche già presenti; mancano lettura per lane, budget d'attesa visibile e decisione documentata sulla capacità
 **Priorità:** P1
 **Area:** configurazione lane `jobs.script_longform_max_concurrent`, schedulazione Producer, metriche di coda
 **Evidenza:** 23/12: **3.130 minuti (84%)** del job-tempo in attesa in coda longform. I 12 job riusciti hanno atteso in media **96,3 min** (max **222,4 min**); i falliti **45,9 min** (max 149 min) per poi fallire in pochi secondi. Configurazione attuale `script_longform_max_concurrent: 2`.
@@ -58,5 +58,6 @@ go test ./internal/capabilities/script ./internal/app/modules/script -run 'Queue
 - Metriche esistenti verificate nel codice: `jobs_queue_depth`, `jobs_oldest_pending_seconds`, `job_run_queue_wait_seconds{job_type}`, `job_run_duration_seconds`.
 - I gate di ammissione (TP-01/02/03/06) impediscono ai payload invalidi di consumare slot di coda.
 - Resta: esporre/aggregare l'attesa per lane (longform vs altre), decidere 2 vs 3 corsie su misure reali, budget di attesa visibile nel wrapper, benchmark di chiusura.
+- Ultimo controllo 23/12: nessun commit nuovo per questo ticket; i gate di ammissione TP-01/02/03/06 sono ora tutti committati.
 
-**Commit:** `-` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `-` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

@@ -58,4 +58,4 @@ go test ./internal/capabilities/scripts/usecase/gencore -run 'ClipOnly|SoftFloor
 - Test `segment_validation_cliponly_softfloor_test.go` verde (`go test ./internal/capabilities/scripts/usecase/gencore -run 'ClipOnly|SoftFloor'`).
 - Resta: rigenerare i payload Whack con `min_words` coerente (vedi TP-11) e un job clip-only live con soft-floor accettato.
 
-**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

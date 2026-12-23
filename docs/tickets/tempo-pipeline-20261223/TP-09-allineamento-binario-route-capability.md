@@ -1,6 +1,6 @@
 # TP-09 · Allineamento binario / route / capability all'avvio
 
-**Stato:** PARZIALE — lato Producer fatto (probe rotte); self-check/deploy check sul Master 51 restano fuori `refactored/`
+**Stato:** PARZIALE — lato Producer committato (`eb13b53e9`, probe rotte); self-check/deploy check sul Master 51 restano fuori `refactored/`
 **Priorità:** P0
 **Area:** Master 51 (`DataServer`, repo `VeloxEditiingg`), Producer (`refactored`), endpoint `/health`, `/ready`, `/api/v1/jobs/capabilities`
 **Evidenza:** 23/12 il Master 51 era partito con il binario **PipelineGen** invece di **DataServer**: l'endpoint `/api/v1/jobs/pre` esisteva nel codice ma quel processo non lo serviva, mentre `/api/v1/jobs/capabilities` dichiarava `overlay_projection_finalize`. Tre job sono arrivati a `PUBLISHING_DOCUMENTS` prima del 404. Lo stesso giorno il Master è passato da v1.4.94 a v1.4.95 per un cambio di hash del piano dopo certificazione, e il Worker 57 era su v1.4.98.
@@ -56,7 +56,8 @@ curl -fsS -X OPTIONS -o /dev/null -w '%{http_code}\n' https://<master>/api/v1/as
 
 ## Stato operativo — 2026-12-23
 
-- Lato Producer: il probe di rotta copre ora `/api/v1/jobs/pre`, `/finalize` e `/api/v1/assets/prewarm` (TP-01).
+- Lato Producer: il probe di rotta copre ora `/api/v1/jobs/pre`, `/finalize` e `/api/v1/assets/prewarm` (TP-01, commit `eb13b53e9`).
+- Ultimo controllo 23/12: nessuna modifica ulteriore in `refactored/`; il working tree principale contiene modifiche non committate di un'altra sessione (non di questa wave) e non è usato come evidenza.
 - Resta (repo `VeloxEditiingg` / Master 51): `/health` con servizio+versione+commit+rotte, capability derivate dal router, self-check all'avvio, deploy check automatico, test di compatibilità versione.
 
-**Commit:** `-` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `-` (lato Producer in `eb13b53e9`) · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

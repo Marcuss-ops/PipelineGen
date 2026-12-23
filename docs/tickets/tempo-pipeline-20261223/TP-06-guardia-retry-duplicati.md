@@ -63,6 +63,7 @@ go test ./internal/capabilities/script ./internal/kernel/script ./internal/app/w
 
 - Guardia attiva sia in preflight sia in `/generate` (`DUPLICATE_RETRY_LIMIT`, 422, `retryable:false`), budget 2 tentativi/24h per `project + canonical payload SHA`.
 - Aggiunto test dello store SQLite `RecentFailedSubmits` (finestra, progetto, payload canonico, fail-closed) in `internal/platform/sqlite/jobs/recent_failed_submits_test.go`.
-- Resta: deploy e un terzo submit reale rifiutato con 422; metrica `script_submit_blocked_duplicate_total` da verificare/aggiungere se assente.
+- Aggiunta la metrica `script_submit_blocked_duplicate_total` (`internal/platform/observability/metrics_scripts.go`), incrementata sia dal preflight sia da `/generate` (`preflight_duplicate_retry.go`), con test `TestDuplicateRetryGuardCountsBlockedSubmissions` (commit `ab35e32c1`).
+- Resta: deploy e un terzo submit reale rifiutato con 422 con la metrica osservata dal vivo.
 
-**Commit:** `76d0d6ae3` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+**Commit:** `76d0d6ae3` + `ab35e32c1` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok. Test `TestDuplicateRetryGuardCountsBlockedSubmissions` verde.

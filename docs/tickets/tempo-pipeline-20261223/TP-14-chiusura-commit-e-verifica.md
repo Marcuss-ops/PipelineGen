@@ -61,6 +61,4 @@ git status --short   # deve essere vuoto dopo i commit
 - `go build ./...` e `go test ./<pacchetti toccati>` verdi; suite completa `go test ./...` in esecuzione.
 - Resta: commit logici, aggiornamento esiti, deploy Producer/Master/Worker e prova live.
 
-**Commit:** `eb13b53e9, 76d0d6ae3, 84c1516ea, 006e00008, 758c3bbbb, 6e7115900` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
-
-**Deploy/live rimandati:** al momento della chiusura risulta un job `script.generate` RUNNING (`job_1798022675572325353_8a7199f0`); `deploy-release.sh --drain` richiederebbe di attendere/drenare quel job e il Master 51/Worker 57 sono fuori dal repository `refactored/`. Passi eseguiti: commit logici, gate pre-commit, suite completa, verifiche live in sola lettura (`job_inspect.py`). Passi residui: build+deploy release, preflight reale positivo dei 3 payload Whack, submit di una variante, 24h di log outbox.
+**Commit:** `eb13b53e9`, `76d0d6ae3`, `ab35e32c1`, `84c1516ea`, `6e7115900`, `006e00008`, `758c3bbbb`, `7dc4dde78`, `a2b64265e`, `907a68445`, `1d7d3812e` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
