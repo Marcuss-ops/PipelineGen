@@ -62,3 +62,18 @@ func TestClipOnlySoftFloorStillEnforcesMaximum(t *testing.T) {
 		t.Fatalf("unexpected reasons: %v", got.Reasons)
 	}
 }
+
+// Ticket JOBWASTE-13: a flat two-slot ledger kills a 15-scene run whose third
+// small deficit is still inside the bounded tolerance. The cap scales with the
+// run so editorial slack stays bounded but proportional.
+func TestSoftFloorCapScalesWithRunLength(t *testing.T) {
+	if got := softFloorCapForRun(2, 15); got <= 2 {
+		t.Fatalf("softFloorCapForRun(2, 15) = %d, want > 2", got)
+	}
+	if got := softFloorCapForRun(0, 15); got != 0 {
+		t.Fatalf("softFloorCapForRun(0, 15) = %d, want 0 (disabled)", got)
+	}
+	if got := softFloorCapForRun(2, 1); got != 2 {
+		t.Fatalf("softFloorCapForRun(2, 1) = %d, want 2", got)
+	}
+}

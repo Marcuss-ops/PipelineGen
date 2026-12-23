@@ -259,6 +259,12 @@ type JobsConfig struct {
 	// deferral storm measured on 2026-12-16 (17.496 deferrals/day).
 	ScriptLongformRetrySeconds int `yaml:"script_longform_retry_seconds" env:"VELOX_SCRIPT_LONGFORM_RETRY_SECONDS" default:"60"`
 
+	// ScriptVerbatimMaxConcurrent bounds concurrent heavy VERBATIM jobs
+	// (source_text_verbatim=true: no text model, no Ollama/GPU-text call).
+	// They run in their own lane so they never queue behind a generative
+	// longform job while still bounding TTS + render fan-out. 0 disables it.
+	ScriptVerbatimMaxConcurrent int `yaml:"script_verbatim_max_concurrent" env:"VELOX_SCRIPT_VERBATIM_MAX_CONCURRENT" default:"4"`
+
 	// EnableBackgroundJobs controls whether background workers/schedulers run.
 	// Default true; set to false via env VELOX_ENABLE_BACKGROUND_JOBS=false for dev mode.
 	EnableBackgroundJobs bool `yaml:"enable_background_jobs" env:"VELOX_ENABLE_BACKGROUND_JOBS" default:"true"`

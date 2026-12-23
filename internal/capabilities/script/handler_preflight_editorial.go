@@ -67,6 +67,18 @@ func (h *HandlerGenerate) collectPreflightEditorialSlots(env *scriptpkg.Generati
 			if err := validateEditorialClips(label, "post_segments["+segmentID+"]", post.Clips); err != nil {
 				report.Errors = append(report.Errors, err.Error())
 			}
+			// The final-job post-segment builder (finalJobPostSegmentAudioScene)
+			// skips any clip with duration_ms <= 0, which silently dropped the
+			// coda from the certified audio while preflight still counted its
+			// target_duration_ms. Require the explicit window here so the
+			// mismatch cannot pass preflight and die at COMPILING_AUDIO.
+			for i, clip := range post.Clips {
+				if clip.DurationMs <= 0 {
+					report.Errors = append(report.Errors, fmt.Sprintf(
+						"%s: post_segments[%s][%d] %s: POST_SEGMENT_DURATION_REQUIRED: duration_ms must be positive (the final-job builder drops zero windows)",
+						label, segmentID, i, strings.TrimSpace(clip.AssetID)))
+				}
+			}
 			postClips += len(post.Clips)
 		}
 	}

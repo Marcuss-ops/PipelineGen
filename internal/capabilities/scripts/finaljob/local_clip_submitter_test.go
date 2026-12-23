@@ -1,0 +1,133 @@
+package finaljob
+
+import (
+	"context"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+)
+
+func clipResult(t *testing.T, tmp string) *contract.GenerateResult {
+	t.Helper()
+	audioPath := filepath.Join(tmp, "final_audio.m4a")
+	if err := os.WriteFile(audioPath, []byte("audio"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	renderA := filepath.Join(tmp, "renderA.mp4")
+	renderB := filepath.Join(tmp, "renderB.mp4")
+	for _, p := range []string{renderA, renderB} {
+		if err := os.WriteFile(p, []byte("video-"+filepath.Base(p)), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	timeline := &capabilityaudio.CanonicalTimeline{
+		Version:    "v1",
+		DurationUS: 10_000_000,
+		Segments: []capabilityaudio.TimelineSegment{
+			{ID: "chapter-01", Index: 0, TimelineStartUS: 0, DurationUS: 5_000_000,
+				AudioIntents: []capabilityaudio.AudioIntent{{
+					Mode: capabilityaudio.AudioClip, ClipAssetID: "clip-a", SourceInUS: 0,
+					TimelineOffsetUS: 0, TimelineDurationUS: 5_000_000,
+				}}},
+			{ID: "chapter-02", Index: 1, TimelineStartUS: 5_000_000, DurationUS: 5_000_000,
+				AudioIntents: []capabilityaudio.AudioIntent{{
+					Mode: capabilityaudio.AudioClip, ClipAssetID: "clip-b", SourceInUS: 1000,
+					TimelineOffsetUS: 5_000_000, TimelineDurationUS: 5_000_000,
+				}}},
+		},
+	}
+	return &contract.GenerateResult{
+		AudioOutput: contract.AudioOutput{
+			CanonicalTimeline: timeline,
+			FinalAudio:        &contract.FinalAudioReference{Path: audioPath, DurationUS: 10_000_000},
+		},
+		LocalizedRenders: []contract.LocalizedRenderResult{
+			{SceneID: "chapter-02", ClipID: "clip-b", SourceInUS: 1000, Status: "RENDERED", LocalPath: renderB, DurationUS: 5_000_000},
+			{SceneID: "chapter-01", ClipID: "clip-a", SourceInUS: 0, Status: "RENDERED", LocalPath: renderA, DurationUS: 5_000_000},
+		},
+	}
+}
+
+// TestAssembleClipPlanOrdersByTimeline pins ST-02: the join follows the
+// canonical timeline, never the arrival order of the certified renders.
+func TestAssembleClipPlanOrdersByTimeline(t *testing.T) {
+	tmp := t.TempDir()
+	result := clipResult(t, tmp)
+	placements, err := AssembleClipPlan(result)
+	if err != nil {
+		t.Fatalf("AssembleClipPlan() error = %v", err)
+	}
+	if len(placements) != 2 {
+		t.Fatalf("placements = %d, want 2", len(placements))
+	}
+	if placements[0].ClipID != "clip-a" || placements[1].ClipID != "clip-b" {
+		t.Fatalf("order = [%s, %s], want [clip-a, clip-b]", placements[0].ClipID, placements[1].ClipID)
+	}
+	if placements[0].SceneID != "chapter-01" || placements[1].SceneID != "chapter-02" {
+		t.Fatalf("scene order = [%s, %s]", placements[0].SceneID, placements[1].SceneID)
+	}
+}
+
+// TestAssembleClipPlanFailsClosedOnMissingRender: a placement without a
+// certified render is a hard error, never a silently shorter video.
+func TestAssembleClipPlanFailsClosedOnMissingRender(t *testing.T) {
+	tmp := t.TempDir()
+	result := clipResult(t, tmp)
+	result.LocalizedRenders = result.LocalizedRenders[:1]
+	if _, err := AssembleClipPlan(result); err == nil {
+		t.Fatal("AssembleClipPlan() accepted a timeline placement without a certified render")
+	}
+}
+
+// TestCanAssembleRefusesOverlays: the local clip assembler never joins a plan
+// that still needs overlay composition.
+func TestCanAssembleRefusesOverlays(t *testing.T) {
+	tmp := t.TempDir()
+	result := clipResult(t, tmp)
+	submitter := NewLocalClipSubmitter(LocalClipFinalizerConfig{FFmpegPath: "ffmpeg", TempRoot: tmp})
+	if !submitter.CanAssemble(result) {
+		t.Fatal("clip-only result must be assemblable")
+	}
+	result.OverlayPlan = &capmodel.OverlayPlan{Items: make([]capmodel.OverlayItem, 1)}
+	if submitter.CanAssemble(result) {
+		t.Fatal("result with overlay items must not be locally assembled")
+	}
+}
+
+// TestLocalSubmitFinalJobReturnsCertifiedReceipt pins the receipt contract:
+// the assembled file is hashed and measured, and the status is SUCCEEDED.
+func TestLocalSubmitFinalJobReturnsCertifiedReceipt(t *testing.T) {
+	tmp := t.TempDir()
+	result := clipResult(t, tmp)
+	var capturedArgs []string
+	submitter := NewLocalClipSubmitter(LocalClipFinalizerConfig{
+		FFmpegPath: "ffmpeg", TempRoot: tmp,
+		Runner: func(_ context.Context, name string, args ...string) error {
+			capturedArgs = append([]string{name}, args...)
+			out := args[len(args)-1]
+			return os.WriteFile(out, []byte("assembled-mp4"), 0o644)
+		},
+	})
+	receipt, err := submitter.SubmitFinalJob(context.Background(), "run-xyz", contract.GenerateRequest{FinalJob: true}, result)
+	if err != nil {
+		t.Fatalf("SubmitFinalJob() error = %v", err)
+	}
+	if receipt.Status != "SUCCEEDED" || receipt.JobID != "local-run-xyz" {
+		t.Fatalf("receipt = %+v", receipt)
+	}
+	if receipt.SHA256 == "" || receipt.ArtifactSizeBytes != int64(len("assembled-mp4")) {
+		t.Fatalf("receipt identity missing: %+v", receipt)
+	}
+	joined := strings.Join(capturedArgs, " ")
+	if !strings.Contains(joined, "-c:v copy") || !strings.Contains(joined, "-c:a copy") {
+		t.Fatalf("assembler must stream-copy both streams: %s", joined)
+	}
+	if _, err := os.Stat(receipt.ArtifactPath); err != nil {
+		t.Fatalf("assembled artifact missing: %v", err)
+	}
+}

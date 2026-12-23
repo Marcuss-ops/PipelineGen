@@ -10,8 +10,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
+	"sort"
+	"strings"
 	"time"
+
+	asset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
@@ -344,7 +347,37 @@ func (h *MaterializeJobHandler) handleBatch(
 		"failed_items": failed,
 	}
 	if len(failed) > 0 {
-		return out, fmt.Errorf("texttracks.materialize: batch %q failed for %d/%d item(s)", cmd.SourceID, len(failed), total)
+		// A batch failure without a cause is undiagnosable: 10/10 means a
+		// systemic precondition (shared kinds/languages/translator), and the
+		// per-item errors already hold the answer. Surface up to three causes
+		// and preserve the terminal classification of the first item so the
+		// broker stops retrying a deterministic batch.
+		ids := make([]string, 0, len(failed))
+		for id := range failed {
+			ids = append(ids, id)
+		}
+		sort.Strings(ids)
+		if len(ids) > 3 {
+			ids = ids[:3]
+		}
+		causes := make([]string, 0, len(ids))
+		for _, id := range ids {
+			causes = append(causes, id+": "+failed[id])
+		}
+		err := fmt.Errorf("texttracks.materialize: batch %q failed for %d/%d item(s): %s",
+			cmd.SourceID, len(failed), total, strings.Join(causes, "; "))
+		var first error
+		for _, outcome := range outcomes {
+			if outcome.err != nil {
+				first = outcome.err
+				break
+			}
+		}
+		if first != nil {
+			err = fmt.Errorf("%w (first cause: %v)", err, first)
+		}
+		out["failed_item_count"] = len(failed)
+		return out, h.classifyError(err)
 	}
 	return out, nil
 }

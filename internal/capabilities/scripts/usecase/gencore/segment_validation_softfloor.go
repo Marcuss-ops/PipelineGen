@@ -20,6 +20,22 @@ type softFloorLedger struct {
 	accepted map[int]struct{}
 }
 
+// softFloorCapForRun scales the configured soft-floor budget with the number of
+// scenes in the run. A flat cap of 2 is meaningless for a 15-scene job: two
+// earlier scenes short by a couple of words consume the ledger and the third
+// small deficit kills a whole run (2026-12-23, words=134 vs minimum=141).
+// The configured value stays the floor; zero keeps the soft floor disabled.
+func softFloorCapForRun(configured, scenes int) int {
+	if configured <= 0 {
+		return 0
+	}
+	scaled := configured + scenes/4
+	if scaled < configured {
+		return configured
+	}
+	return scaled
+}
+
 func newSoftFloorLedger(max int) *softFloorLedger {
 	if max < 0 {
 		max = 0

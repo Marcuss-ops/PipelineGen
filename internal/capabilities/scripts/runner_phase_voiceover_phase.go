@@ -94,6 +94,15 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 	// The old guard only ran after synthesis, so six Villa Milano jobs on
 	// 2026-12-21 paid for voiceover and failed on an uncertified clip.
 	if needsVoiceover {
+		// Deterministic duration contract: a payload whose declared narration
+		// cannot fill min_duration_ms must fail before any TTS call instead of
+		// after the whole master is rendered (DURATION_SHORTFALL_AT_RUNTIME).
+		if err := wordBudgetShortfall(req); err != nil {
+			cause := fmt.Errorf("voiceover phase: word budget: %w", err)
+			r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, cause)
+			r.failRunWithRetry(ctx, runID, StageGeneratingVoiceovers, cause)
+			return false
+		}
 		if err := r.certifyVisualSourceDurationsBeforeTTS(ctx, result); err != nil {
 			cause := fmt.Errorf("voiceover phase: visual source certification: %w", err)
 			r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, cause)

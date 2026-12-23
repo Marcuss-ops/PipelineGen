@@ -53,9 +53,13 @@ type GenerateJobHandler struct {
 	runRepo       scriptgen.RunRepository
 	durableRunner *scriptgen.Runner
 	tempRoot      string
-	// longformLane bounds concurrent heavy script.generate jobs. nil means
-	// the bound is disabled (the pre-ticket behaviour).
-	longformLane       *LongformLane
+	// longformLane bounds concurrent heavy script.generate jobs that still
+	// call the text model (Ollama). nil means the bound is disabled.
+	longformLane *LongformLane
+	// verbatimLane bounds concurrent heavy verbatim jobs (source_text_verbatim:
+	// no text model). They never touch Ollama, so they must not queue behind a
+	// generative longform run; TTS/render fan-out is still bounded here.
+	verbatimLane       *LongformLane
 	longformMinScenes  int
 	longformRetryAfter int
 	// diskGate is the optional shared mount-capacity admission gate (#136).
@@ -103,13 +107,44 @@ func (h *GenerateJobHandler) SetLongformLane(maxConcurrent, minScenes, retrySeco
 	h.longformRetryAfter = retrySeconds
 }
 
-// SetLongformLaneOnRelease registers a callback fired when the longform lane
-// releases a slot, used to wake jobs parked on the lane-busy deferral.
-func (h *GenerateJobHandler) SetLongformLaneOnRelease(fn func()) {
-	if h == nil || h.longformLane == nil {
+// SetVerbatimLane wires the separate semaphore for heavy VERBATIM jobs
+// (source_text_verbatim=true). They never call the text model, so they must
+// not consume a longform LLM slot. maxConcurrent <= 0 disables it.
+func (h *GenerateJobHandler) SetVerbatimLane(maxConcurrent, minScenes, retrySeconds int) {
+	if h == nil {
 		return
 	}
-	h.longformLane.SetOnRelease(fn)
+	h.verbatimLane = NewLongformLane(maxConcurrent)
+	if minScenes <= 0 {
+		minScenes = 20
+	}
+	h.longformMinScenes = minScenes
+	if retrySeconds > 0 {
+		h.longformRetryAfter = retrySeconds
+	}
+}
+
+// SetLongformLaneOnRelease registers a callback fired when either heavy lane
+// releases a slot, used to wake jobs parked on the lane-busy deferral.
+func (h *GenerateJobHandler) SetLongformLaneOnRelease(fn func()) {
+	if h == nil {
+		return
+	}
+	if h.longformLane != nil {
+		h.longformLane.SetOnRelease(fn)
+	}
+	if h.verbatimLane != nil {
+		h.verbatimLane.SetOnRelease(fn)
+	}
+}
+
+// heavyLaneFor picks the lane that owns this envelope. Verbatim jobs never
+// call the text model; everything else keeps the historical longform lane.
+func (h *GenerateJobHandler) heavyLaneFor(env *domainScript.GenerationEnvelopeV2) *LongformLane {
+	if IsVerbatimEnvelope(env) {
+		return h.verbatimLane
+	}
+	return h.longformLane
 }
 
 // NewGenerateJobHandler wires the handler to the unified use cases.
@@ -144,13 +179,14 @@ func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnv
 	if h == nil || !IsLongformEnvelope(env, h.longformMinScenes) {
 		return nil, nil
 	}
-	if h.longformLane == nil && (h.diskGate == nil || h.diskEstimateBytes <= 0) {
+	lane := h.heavyLaneFor(env)
+	if lane == nil && (h.diskGate == nil || h.diskEstimateBytes <= 0) {
 		return nil, nil
 	}
-	if h.longformLane != nil && !h.longformLane.TryAcquire() {
+	if lane != nil && !lane.TryAcquire() {
 		if h.log != nil {
 			h.log.Debug("script_longform_deferred",
-				zap.Int("lane_capacity", h.longformLane.Capacity()),
+				zap.Int("lane_capacity", lane.Capacity()),
 				zap.String("reason", "longform lane busy"))
 		}
 		return nil, job.DeferredAfter(longformRetryDelay(h.longformRetryAfter),
@@ -161,8 +197,8 @@ func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnv
 		owner := fmt.Sprintf("script.generate:%s:%d", "longform", time.Now().UnixNano())
 		lease, err := h.diskGate.Acquire(owner, h.diskEstimateBytes)
 		if err != nil {
-			if h.longformLane != nil {
-				h.longformLane.Release()
+			if lane != nil {
+				lane.Release()
 			}
 			reason := err.Error()
 			retryAfter := longformRetryDelay(h.longformRetryAfter)
@@ -183,8 +219,8 @@ func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnv
 		if diskLease != nil {
 			diskLease.Release()
 		}
-		if h.longformLane != nil {
-			h.longformLane.Release()
+		if lane != nil {
+			lane.Release()
 		}
 	}
 	return release, nil

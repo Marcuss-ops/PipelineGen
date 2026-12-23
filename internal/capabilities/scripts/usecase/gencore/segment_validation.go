@@ -110,7 +110,7 @@ func (e *Engine) generateSegments(
 	var first *ports.GenerationResult
 	// One ledger per run: the soft floor is a run-level budget, not a
 	// per-segment property (ticket 16, P0-1).
-	softFloor := newSoftFloorLedger(settings.softFloorMax)
+	softFloor := newSoftFloorLedger(softFloorCapForRun(settings.softFloorMax, len(plan.Segments)))
 	results := e.runSegmentFanout(ctx, plan, req, settings, stopWords, softFloor, generate)
 	for output := range results {
 		if output.err != nil {

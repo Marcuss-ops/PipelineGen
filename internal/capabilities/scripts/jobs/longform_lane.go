@@ -112,3 +112,21 @@ func longformRetryDelay(seconds int) time.Duration {
 	}
 	return time.Duration(seconds) * time.Second
 }
+
+// IsVerbatimEnvelope reports whether EVERY item in the envelope narrates for
+// its own authored source_text: the text model is never called, so the job
+// does not consume Ollama/GPU text capacity and must not queue behind a
+// generative longform run. Verbatim longform jobs still need a bounded lane of
+// their own (TTS + render fan-out), so they get the separate verbatimLane.
+func IsVerbatimEnvelope(env *scriptpkg.GenerationEnvelopeV2) bool {
+	if env == nil || len(env.Items) == 0 {
+		return false
+	}
+	for i := range env.Items {
+		item := &env.Items[i]
+		if !item.ScriptParams.SourceTextVerbatim {
+			return false
+		}
+	}
+	return true
+}

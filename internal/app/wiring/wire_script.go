@@ -22,6 +22,7 @@ import (
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	adapters "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters"
 	processor "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters/processor"
+	finaljob "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
 	scriptjobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/jobs"
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/submission"
@@ -642,6 +643,25 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 	}, fragmentCacheDir, fragmentLanes, mediafinaljob.PublishFunc(scriptgen.PublishFinalJobLocalObjectVerified)))
 	remoteFinalJob.SetMediaPreflighter(rustexec.NewClient(cfg.External.RustMusclesPath, cfg.External.FfmpegPath, log))
 	runner.SetFinalJobSubmitter(remoteFinalJob)
+	// ST-02/VS-17: finalization.mode selects the final-render owner. Default
+	// "remote" keeps the Producer/Master boundary; "local"/"auto" enable the
+	// official clip-only assembler.
+	finalizationMode, modeErr := cfg.Finalization.Normalize()
+	if modeErr != nil {
+		return modeErr
+	}
+	if finalizationMode != "remote" {
+		localSubmitter := finaljob.NewLocalClipSubmitter(finaljob.LocalClipFinalizerConfig{
+			FFmpegPath: cfg.External.FfmpegPath,
+			TempRoot:   cfg.Storage.TempPath(),
+		})
+		switcher, switchErr := scriptwiring.NewFinalizationModeSubmitter(finalizationMode, remoteFinalJob, localSubmitter, log)
+		if switchErr != nil {
+			return switchErr
+		}
+		runner.SetFinalJobSubmitter(switcher)
+		log.Info("final job owner configured", zap.String("finalization_mode", finalizationMode))
+	}
 	runner.SetFinalJobCapabilityPreflight(remoteFinalJob.CheckFinalJobCapabilities)
 	// t=0 prewarm: publish fixed media and declare stock sources immediately
 	// after MEDIA_PREFLIGHT, while the LLM/TTS/overlay work is still ahead.

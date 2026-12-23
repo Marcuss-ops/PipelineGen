@@ -1,6 +1,11 @@
 // Package config provides configuration management for the PipelineGen system.
 package config
 
+import (
+	"fmt"
+	"strings"
+)
+
 // ConcurrencyConfig holds system-wide concurrency limits for resource-bound
 // operations. Every limit was previously hardcoded as a package-level channel
 // capacity or a const (values 1–3). For a 100-worker deployment these defaults
@@ -242,6 +247,31 @@ type Config struct {
 	Media   MediaConfig   `yaml:"media"`
 	Scripts ScriptsConfig `yaml:"scripts"`
 	Outbox  OutboxConfig  `yaml:"outbox"`
+	// Finalization selects the owner of the final MP4: "remote" (default,
+	// Producer/Master boundary), "local" (official clip-only assembler,
+	// ST-02/VS-17) or "auto" (local for clip-only plans without overlays,
+	// remote otherwise).
+	Finalization FinalizationConfig `yaml:"finalization"`
+}
+
+// FinalizationConfig selects the final-render owner.
+type FinalizationConfig struct {
+	Mode string `yaml:"mode" env:"VELOX_FINALIZATION_MODE" default:"remote"`
+}
+
+// Normalize folds the configured value and fails closed on an unknown mode
+// instead of silently treating it as remote.
+func (c FinalizationConfig) Normalize() (string, error) {
+	switch strings.ToLower(strings.TrimSpace(c.Mode)) {
+	case "", "remote":
+		return "remote", nil
+	case "local":
+		return "local", nil
+	case "auto":
+		return "auto", nil
+	default:
+		return "", fmt.Errorf("finalization.mode=%q: want remote|local|auto", c.Mode)
+	}
 }
 
 // AuthSecurityPort compatibility helpers. These keep the application-layer

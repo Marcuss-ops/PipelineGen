@@ -66,7 +66,7 @@ func TestScriptPreflightAcceptsDurationBudgetThatFits(t *testing.T) {
 	}
 }
 
-func TestCollectDurationBudgetIncludesDeclaredPostSegmentRuntime(t *testing.T) {
+func TestCollectDurationBudgetDoesNotCreditPostVisualRuntime(t *testing.T) {
 	env := &scriptpkg.GenerationEnvelopeV2{Items: []scriptpkg.GenerationItemV2{{
 		ID: "item-1", Language: "it",
 		ScriptParams: scriptpkg.ScriptSpec{
@@ -80,7 +80,26 @@ func TestCollectDurationBudgetIncludesDeclaredPostSegmentRuntime(t *testing.T) {
 	}}}
 	var report preflightReport
 	collectDurationBudget(env, &report)
-	if len(report.Errors) != 0 {
-		t.Fatalf("errors = %v, want narration + declared post visuals to satisfy the 30-minute contract", report.Errors)
+	if len(report.Errors) == 0 {
+		t.Fatalf("a 2400-word narration cannot fill a 30-minute contract; post visuals are fixed media, not narration")
+	}
+	if !strings.Contains(strings.Join(report.Errors, " "), "DURATION_BUDGET_SHORTFALL") {
+		t.Fatalf("errors = %v, want DURATION_BUDGET_SHORTFALL", report.Errors)
+	}
+}
+
+func TestCollectDurationBudgetRejectsUnknownSegments(t *testing.T) {
+	env := &scriptpkg.GenerationEnvelopeV2{Items: []scriptpkg.GenerationItemV2{{
+		ID: "item-1", Language: "it",
+		ScriptParams: scriptpkg.ScriptSpec{
+			MinDurationMS: 10 * 60_000,
+			SourceTextVerbatim: true,
+			Segments:      []scriptpkg.ScriptSegment{{ID: "body", Kind: "verbatim", SourceText: ""}},
+		},
+	}}}
+	var report preflightReport
+	collectDurationBudget(env, &report)
+	if len(report.Errors) == 0 || !strings.Contains(strings.Join(report.Errors, " "), "DURATION_BUDGET_UNPROVEN") {
+		t.Fatalf("errors = %v, want DURATION_BUDGET_UNPROVEN as a hard error", report.Errors)
 	}
 }

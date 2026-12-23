@@ -416,3 +416,70 @@ func TestRunnerLocalizedRenderCoalescesNarratedSameClip(t *testing.T) {
 	require.Equal(t, int64(10000), enqueuer.snapshot()[0].MaxDurationMS)
 	require.ElementsMatch(t, []string{"scene-01", "scene-02"}, collector.renderedScenes)
 }
+
+// TestLocalizedRenderCoalescerSharesExactFixedMediaBurnIn pins ST-04: two
+// identical fixed-media coda renders (same clip, window and transcript
+// caption) burn the same pixels and share ONE GPU render, while a different
+// caption or window keeps its own.
+func TestLocalizedRenderCoalescerSharesExactFixedMediaBurnIn(t *testing.T) {
+	fixed := func(sceneID, text string, window int64) LocalizedRenderInput {
+		in := coalesceInput(sceneID, "yt_coda_clip_1", contract.Language("en"), window)
+		in.FixedMedia = true
+		in.Text = text
+		in.SourceInMS = 0
+		in.SourceOutMS = window
+		in.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true}
+		return in
+	}
+	exec := &coalesceExec{}
+	c := newLocalizedRenderCoalescer(time.Hour, exec.exec)
+	collector := &coalesceCollector{}
+
+	a := collector.attach(fixed("coda-a", "same transcript", 10_000))
+	b := collector.attach(fixed("coda-b", "same transcript", 10_000))
+	diffText := collector.attach(fixed("coda-c", "different transcript", 10_000))
+	diffWindow := collector.attach(fixed("coda-d", "same transcript", 12_000))
+
+	keyA, okA := localizedRenderCoalesceKey(a)
+	keyB, okB := localizedRenderCoalesceKey(b)
+	if !okA || !okB || keyA != keyB {
+		t.Fatalf("identical fixed-media burn-in renders must share a key: okA=%v okB=%v", okA, okB)
+	}
+	keyText, okText := localizedRenderCoalesceKey(diffText)
+	keyWindow, okWindow := localizedRenderCoalesceKey(diffWindow)
+	if !okText || keyText == keyA {
+		t.Fatalf("different caption text must keep its own key")
+	}
+	if !okWindow || keyWindow == keyA {
+		t.Fatalf("different window must keep its own key")
+	}
+
+	var wg sync.WaitGroup
+	errs := make([]error, 4)
+	for i, in := range []LocalizedRenderInput{a, b, diffText, diffWindow} {
+		wg.Add(1)
+		go func(i int, in LocalizedRenderInput) {
+			defer wg.Done()
+			errs[i] = c.enqueue(context.Background(), in)
+		}(i, in)
+	}
+	waitForCoalesceMembers(t, c, keyA, 2)
+	waitForCoalesceMembers(t, c, keyText, 1)
+	waitForCoalesceMembers(t, c, keyWindow, 1)
+	c.flushNow(keyA)
+	c.flushNow(keyText)
+	c.flushNow(keyWindow)
+	wg.Wait()
+
+	for i, err := range errs {
+		if err != nil {
+			t.Fatalf("enqueue %d error = %v", i, err)
+		}
+	}
+	if got := len(exec.inputs()); got != 3 {
+		t.Fatalf("executed renders = %d, want 3 (one shared + two distinct)", got)
+	}
+	if len(collector.renderedScenes) != 4 {
+		t.Fatalf("rendered callbacks = %d, want 4", len(collector.renderedScenes))
+	}
+}

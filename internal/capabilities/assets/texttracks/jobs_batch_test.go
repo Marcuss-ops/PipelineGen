@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -156,6 +157,12 @@ func TestMaterializeJobHandler_BatchContinuesAfterItemFailureAndFailsTheJob(t *t
 	}, nil)
 	if err == nil {
 		t.Fatal("a batch with a failed item must fail the job so the broker retries it")
+	}
+	if !strings.Contains(err.Error(), "clip-b:") {
+		t.Fatalf("batch error must name the failing item and its cause: %v", err)
+	}
+	if got, _ := result["failed_item_count"].(int); got != 1 {
+		t.Fatalf("failed_item_count = %v, want 1", result["failed_item_count"])
 	}
 	failed, ok := result["failed_items"].(map[string]string)
 	if !ok || len(failed) != 1 {

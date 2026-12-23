@@ -192,6 +192,11 @@ func buildScriptUseCases(
 		cfg.Jobs.ScriptLongformMinScenes,
 		cfg.Jobs.ScriptLongformRetrySeconds,
 	)
+	genJobHandler.SetVerbatimLane(
+		cfg.Jobs.ScriptVerbatimMaxConcurrent,
+		cfg.Jobs.ScriptLongformMinScenes,
+		cfg.Jobs.ScriptLongformRetrySeconds,
+	)
 	// Shared mount admission gate (#136): heavy longform jobs reserve bytes on
 	// the data mount before starting so a near-full disk defers new work
 	// instead of hitting ENOSPC mid-render. Disable only in an authorized
