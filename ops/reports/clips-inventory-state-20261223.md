@@ -72,6 +72,28 @@ listing Drive 4 min su 12 categorie in parallelo), **~30 s** con le cache.
   (`clip.render`, `clip_drive`) non compaiono in `source=youtube` e sembravano non
   indicizzati.
 
+## Secondo giro (verifica col binario nuovo)
+
+- `clip-drive-audit` con il walk corretto: **1.627 cartelle, 15.617 file**, `orphan_clip_files=0`,
+  `untracked_uploads=0`, `folder_id_mismatch=0`, `folder_path_mismatch=0`, `link_file_id_mismatch=0`.
+- **41 clip fantasma** (nessun file Drive, nessun file locale, solo una cartella e un `.txt` su
+  Drive) eliminate con `bin/admin delete-clip-by-drive-file --asset-id` (41/41, 0 errori).
+- L'audit contava anche le righe `lifecycle_state='DELETED'`: filtro aggiunto
+  (`audit_readers.go`), ora `no_drive_file_id=0`.
+- Contatore per soggetto: `VELOX_BASE_URL` vuoto in `.env` faceva fallire i tool
+  (`unknown url type`); ora fallback a `http://127.0.0.1:8000` in
+  `clips_subject_count.py` e `clips_verify.py`.
+- Verifica puntuale sui casi che erano rotti: Whack 100 243, Scarpinato 261, Lil Baby 224,
+  Ruscica 300, Galimbe 118 — tutti `exit 0` (catalogo = indice = Drive).
+
+### Cosa resta fuori dall'albero Clips
+
+L'audit su `Clips` riporta `clips_total=14.073` contro `aligned=13.419`: le **654** clip in più
+stanno in altre radici Drive (`Stock/Crime/Brazil/...`, `Interviste_20261124`, `vannacci`,
+`michelle obama`, cartelle non più esistenti) — sono un'altra libreria, non un
+disallineamento di `Clips`. Per contarle va lanciato lo stesso audit sulla radice Stock
+(`1HiznfBK9OZr_CcvcJRzkBw12_3rL3x7_`).
+
 ## Regola
 
 - Un soggetto: `ops/tools/clips_subject_count.py --folder-id <radice> --name`.
