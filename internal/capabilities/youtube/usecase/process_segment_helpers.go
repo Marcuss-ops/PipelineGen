@@ -166,7 +166,7 @@ func (u *ProcessYouTubeSegmentUseCase) measureAssemblyFacts(ctx context.Context,
 // -count_frames decode of the same bytes). Only a zero facts value (probe mode
 // without toolchain, direct callers) falls back to measuring.
 func (u *ProcessYouTubeSegmentUseCase) measureAssemblyFactsWithFacts(ctx context.Context, clipID, localPath string, measured assemblyready.VideoFacts) map[string]string {
-	if measured.FrameCount > 0 {
+	if measured.Codec != "" || measured.FrameCount > 0 {
 		if problems := measured.Deficiencies(); len(problems) > 0 {
 			u.core.Log.Warn("youtube clip is not assembly-ready",
 				zap.String("clip_id", clipID), zap.Strings("deficiencies", problems))

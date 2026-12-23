@@ -31,4 +31,11 @@ var (
 		Name: "ffprobe_inflight",
 		Help: "Number of ffprobe certificate probes currently executing",
 	})
+
+	// VideoCertificateCacheEntries is the number of certificates currently held
+	// in the in-process L1 cache of assemblyready.ProbeVideo.
+	VideoCertificateCacheEntries = promauto.NewGauge(prometheus.GaugeOpts{
+		Name: "video_certificate_cache_entries",
+		Help: "Number of video certificates held in the in-process L1 cache",
+	})
 )

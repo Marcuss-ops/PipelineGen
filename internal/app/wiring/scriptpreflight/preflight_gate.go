@@ -16,7 +16,6 @@ import (
 	"os"
 	"strconv"
 	"strings"
-	"sync"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
@@ -31,14 +30,6 @@ import (
 // preflight needs.
 type scriptAssetPreflightGate struct {
 	reader operator.AssetInventoryReader
-	mu     sync.Mutex
-	local  map[localProbeIdentity]localProbeResult
-}
-
-type localProbeIdentity struct {
-	path    string
-	size    int64
-	mtimeNS int64
 }
 
 type localProbeResult struct {
@@ -53,7 +44,7 @@ func NewScriptAssetPreflightGate(reader operator.AssetInventoryReader) scriptapi
 	if reader == nil {
 		return nil
 	}
-	return &scriptAssetPreflightGate{reader: reader, local: make(map[localProbeIdentity]localProbeResult)}
+	return &scriptAssetPreflightGate{reader: reader}
 }
 
 func (g *scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipID string) (scriptapi.AssetPreflightFact, bool, error) {
@@ -154,22 +145,18 @@ func (g *scriptAssetPreflightGate) probeLocalVideo(ctx context.Context, path str
 	if !info.Mode().IsRegular() || info.Size() <= 0 {
 		return localProbeResult{}, fmt.Errorf("not a non-empty regular file")
 	}
-	identity := localProbeIdentity{path: path, size: info.Size(), mtimeNS: info.ModTime().UnixNano()}
-	g.mu.Lock()
-	if cached, ok := g.local[identity]; ok {
-		g.mu.Unlock()
-		return cached, nil
-	}
-	g.mu.Unlock()
-
 	sha, size, err := digest.SHA256File(path)
 	if err != nil {
 		return localProbeResult{}, err
 	}
-	if size != identity.size {
-		return localProbeResult{}, fmt.Errorf("file changed while hashing: stat=%d bytes hash=%d bytes", identity.size, size)
+	if size != info.Size() {
+		return localProbeResult{}, fmt.Errorf("file changed while hashing: stat=%d bytes hash=%d bytes", info.Size(), size)
 	}
-	facts, err := assemblyready.ProbeVideo(ctx, assemblyready.FFprobePath(""), path)
+	// TP-15: the shared assemblyready certificate cache (L1 in-process + L2
+	// SQLite) is the only local-probe cache. The preflight no longer keeps a
+	// second map keyed by path/size/mtime, and it hands over the SHA it already
+	// computed so the probe does not hash the file again.
+	facts, err := assemblyready.ProbeVideoWithSHA(ctx, assemblyready.FFprobePath(""), path, sha)
 	if err != nil {
 		return localProbeResult{}, err
 	}
@@ -177,17 +164,10 @@ func (g *scriptAssetPreflightGate) probeLocalVideo(ctx context.Context, path str
 	if err != nil {
 		return localProbeResult{}, err
 	}
-	if current.Size() != identity.size || current.ModTime().UnixNano() != identity.mtimeNS {
+	if current.Size() != info.Size() || current.ModTime().UnixNano() != info.ModTime().UnixNano() {
 		return localProbeResult{}, fmt.Errorf("file changed while probing; certificate discarded")
 	}
-	result := localProbeResult{sha256: strings.ToLower(strings.TrimSpace(sha)), facts: facts}
-	g.mu.Lock()
-	if len(g.local) >= 4096 {
-		g.local = make(map[localProbeIdentity]localProbeResult)
-	}
-	g.local[identity] = result
-	g.mu.Unlock()
-	return result, nil
+	return localProbeResult{sha256: strings.ToLower(strings.TrimSpace(sha)), facts: facts}, nil
 }
 
 // FrameCertificate rereads the current catalog row for Gate2. No cached Gate1

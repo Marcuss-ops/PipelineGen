@@ -85,7 +85,7 @@ func ProbeVideo(ctx context.Context, ffprobePath, path string) (VideoFacts, erro
 	if strings.TrimSpace(ffprobePath) == "" {
 		ffprobePath = FFprobePath("")
 	}
-	return probeVideoCached(ctx, ffprobePath, path)
+	return probeVideoCached(ctx, ffprobePath, path, "")
 }
 
 // runFFprobe is the raw uncached ffprobe invocation. Callers own the timeout

@@ -56,3 +56,39 @@ def test_render_text_names_blocking_reason_and_prefetch():
     assert "prepared=407 required=422" in text
     assert "BLOCKED_AUTH" in text
     assert "finalize commit rejected" in text
+
+
+def test_parse_probe_metrics_reads_tp15_counters():
+    from job_inspect import parse_probe_metrics
+
+    text = """
+# HELP ffprobe_probe_total Total video certificate probes resolved
+ffprobe_probe_total{cache="hit"} 12
+ffprobe_probe_total{cache="miss"} 3
+ffprobe_probe_seconds_sum 41.5
+ffprobe_probe_seconds_count 3
+ffprobe_inflight 2
+video_certificate_cache_entries 9
+"""
+    metrics = parse_probe_metrics(text)
+    assert metrics["hit"] == 12.0
+    assert metrics["miss"] == 3.0
+    assert metrics["probe_seconds_total"] == 41.5
+    assert metrics["probe_count"] == 3.0
+    assert metrics["inflight"] == 2.0
+    assert metrics["cache_entries"] == 9.0
+
+
+def test_render_text_shows_probe_counters_when_attached():
+    info = inspect_document(sample_doc())
+    info["probes"] = {
+        "hit": 12.0,
+        "miss": 3.0,
+        "probe_seconds_total": 41.5,
+        "probe_count": 3.0,
+        "inflight": 0.0,
+        "cache_entries": 9.0,
+    }
+    text = _render_text(info)
+    assert "probes: hit=12.0 miss=3.0" in text
+    assert "ffprobe_seconds=41.5" in text

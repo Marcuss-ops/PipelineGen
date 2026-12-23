@@ -2,6 +2,7 @@ package assemblyready
 
 import (
 	"context"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"os/exec"
@@ -10,6 +11,7 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"golang.org/x/sync/singleflight"
@@ -100,6 +102,7 @@ func (c *probeCache) remember(key string, facts VideoFacts) {
 		c.entries = make(map[string]VideoFacts)
 	}
 	c.entries[key] = facts
+	observability.VideoCertificateCacheEntries.Set(float64(len(c.entries)))
 	c.mu.Unlock()
 }
 
@@ -256,12 +259,52 @@ func certificateKeyForPath(_ context.Context, ffprobePath, path string) (key str
 	return certificateCacheKey(ffprobePath, sha), hashedSize, info.ModTime().UnixNano(), true
 }
 
-// probeVideoCached is the cache-aware entry point used by ProbeVideo.
-func probeVideoCached(ctx context.Context, ffprobePath, path string) (VideoFacts, error) {
+// ProbeVideoWithSHA is ProbeVideo for callers that already hashed the file
+// (for example the stock preflight, which must report LocalFileSHA256). It
+// skips the duplicate full-file SHA-256 pass but still stats the path and
+// verifies the file did not change during the probe. A malformed digest falls
+// back to the regular content-addressed path.
+func ProbeVideoWithSHA(ctx context.Context, ffprobePath, path, contentSHA256 string) (VideoFacts, error) {
+	path = strings.TrimSpace(path)
+	if path == "" {
+		return VideoFacts{}, fmt.Errorf("probe video: empty path")
+	}
+	if strings.TrimSpace(ffprobePath) == "" {
+		ffprobePath = FFprobePath("")
+	}
+	sha := strings.ToLower(strings.TrimSpace(contentSHA256))
+	if decoded, err := hex.DecodeString(sha); err != nil || len(decoded) != 32 {
+		sha = ""
+	}
+	return probeVideoCached(ctx, ffprobePath, path, sha)
+}
+
+type cachedProbeResult struct {
+	facts VideoFacts
+}
+
+// probeVideoCached is the cache-aware entry point used by ProbeVideo. knownSHA
+// is empty when the caller did not precompute the content digest.
+func probeVideoCached(ctx context.Context, ffprobePath, path, knownSHA string) (VideoFacts, error) {
 	if err := ctx.Err(); err != nil {
 		return VideoFacts{}, err
 	}
-	key, size, mtimeNS, ok := certificateKeyForPath(ctx, ffprobePath, path)
+	var (
+		key     string
+		size    int64
+		mtimeNS int64
+		ok      bool
+	)
+	if knownSHA != "" {
+		if info, statErr := os.Stat(path); statErr == nil && info.Mode().IsRegular() && info.Size() > 0 {
+			key = certificateCacheKey(ffprobePath, knownSHA)
+			size = info.Size()
+			mtimeNS = info.ModTime().UnixNano()
+			ok = true
+		}
+	} else {
+		key, size, mtimeNS, ok = certificateKeyForPath(ctx, ffprobePath, path)
+	}
 	if !ok {
 		return probeVideoRaw(ctx, ffprobePath, path)
 	}
@@ -275,26 +318,30 @@ func probeVideoCached(ctx context.Context, ffprobePath, path string) (VideoFacts
 	// loser becomes a cache hit instead of a second ffprobe decode. The leader
 	// runs detached from the first caller's cancellation (bounded by its own
 	// probeTimeout) so a cancelled waiter cannot poison the others.
+	var leader atomic.Bool
 	ch := certificateCache.group.DoChan(key, func() (any, error) {
+		leader.Store(true)
 		if facts, found := certificateCache.lookupAll(context.Background(), key); found {
-			return facts, nil
+			observability.FFprobeProbeTotal.WithLabelValues("hit").Inc()
+			return cachedProbeResult{facts: facts}, nil
 		}
 		probeCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), probeTimeout)
 		defer cancel()
 		facts, err := probeVideoCertified(probeCtx, ffprobePath, path)
+		observability.FFprobeProbeTotal.WithLabelValues("miss").Inc()
 		if err != nil {
-			return VideoFacts{}, err
+			return nil, err
 		}
 		// A file rewritten while probing must not be cached under the old SHA.
 		if after, statErr := os.Stat(path); statErr != nil ||
 			after.Size() != size || after.ModTime().UnixNano() != mtimeNS {
-			return VideoFacts{}, fmt.Errorf("probe video %s: file changed while probing; certificate discarded", filepath.Base(path))
+			return nil, fmt.Errorf("probe video %s: file changed while probing; certificate discarded", filepath.Base(path))
 		}
 		certificateCache.remember(key, facts)
 		if store := certificateCache.currentStore(); store != nil {
 			_ = store.Save(context.Background(), key, facts)
 		}
-		return facts, nil
+		return cachedProbeResult{facts: facts}, nil
 	})
 
 	select {
@@ -302,8 +349,12 @@ func probeVideoCached(ctx context.Context, ffprobePath, path string) (VideoFacts
 		if result.Err != nil {
 			return VideoFacts{}, result.Err
 		}
-		observability.FFprobeProbeTotal.WithLabelValues("miss").Inc()
-		return result.Val.(VideoFacts), nil
+		// Every caller after the first one is served by the coalesced probe:
+		// count it as a cache hit, never as a second miss.
+		if !leader.Load() {
+			observability.FFprobeProbeTotal.WithLabelValues("hit").Inc()
+		}
+		return result.Val.(cachedProbeResult).facts, nil
 	case <-ctx.Done():
 		return VideoFacts{}, ctx.Err()
 	}

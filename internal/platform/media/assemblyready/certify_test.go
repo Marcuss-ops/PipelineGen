@@ -122,3 +122,72 @@ func TestCertifyClipLeavesCanonicalFileUntouched(t *testing.T) {
 		t.Fatalf("facts have deficiencies: %v", problems)
 	}
 }
+
+// TestCertificateCacheInvalidatesAfterRepair pins the TP-15 repair rule: the
+// certificate is bound to the bytes, so CertifyClip produces a new entry for
+// the repaired SHA while the old entry stays bound to the old bytes and is
+// never returned for the repaired file.
+func TestCertificateCacheInvalidatesAfterRepair(t *testing.T) {
+	ffmpeg, ffprobe := requireFFmpeg(t)
+	dir := t.TempDir()
+	clip := filepath.Join(dir, "repair-me.mp4")
+	args := []string{
+		"-nostdin", "-y", "-v", "error",
+		"-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30",
+		"-f", "lavfi", "-i", "sine=frequency=523:sample_rate=44100",
+		"-t", "1.7",
+		"-c:v", "libx264", "-preset", "veryfast", "-profile:v", "high", "-bf", "2", "-g", "60",
+		"-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", clip,
+	}
+	if output, err := exec.Command(ffmpeg, args...).CombinedOutput(); err != nil {
+		t.Fatalf("generate non-canonical fixture: %v\n%s", err, output)
+	}
+	originalBytes, err := os.ReadFile(clip)
+	if err != nil {
+		t.Fatalf("read original clip: %v", err)
+	}
+	before, err := assemblyready.ProbeVideo(context.Background(), ffprobe, clip)
+	if err != nil {
+		t.Fatalf("probe original: %v", err)
+	}
+	if before.AssemblyReady() {
+		t.Fatalf("fixture unexpectedly canonical: %+v", before)
+	}
+
+	repairedFacts, repaired, err := assemblyready.CertifyClip(context.Background(), ffmpeg, ffprobe, clip)
+	if err != nil {
+		t.Fatalf("CertifyClip: %v", err)
+	}
+	if !repaired {
+		t.Fatal("CertifyClip repaired=false, want true")
+	}
+	if problems := repairedFacts.Deficiencies(); len(problems) != 0 {
+		t.Fatalf("repaired facts still deficient: %v", problems)
+	}
+	after, err := assemblyready.ProbeVideo(context.Background(), ffprobe, clip)
+	if err != nil {
+		t.Fatalf("probe repaired: %v", err)
+	}
+	if !after.AssemblyReady() {
+		t.Fatalf("probe on repaired file returned the old non-canonical certificate: %v", after.Deficiencies())
+	}
+	if after.Width != kernelmedia.CanonicalWidth || after.Height != kernelmedia.CanonicalHeight {
+		t.Fatalf("repaired geometry = %dx%d, want %dx%d", after.Width, after.Height, kernelmedia.CanonicalWidth, kernelmedia.CanonicalHeight)
+	}
+
+	// Put the original bytes back: the old SHA entry must still describe the
+	// old bytes (cache is content-addressed, not path-addressed).
+	if err := os.WriteFile(clip, originalBytes, 0o644); err != nil {
+		t.Fatalf("restore original bytes: %v", err)
+	}
+	restored, err := assemblyready.ProbeVideo(context.Background(), ffprobe, clip)
+	if err != nil {
+		t.Fatalf("probe restored original: %v", err)
+	}
+	if restored.AssemblyReady() {
+		t.Fatal("restored original bytes were served the repaired certificate; key is not content-bound")
+	}
+	if restored.Width != before.Width || restored.Height != before.Height || restored.FPSNum != before.FPSNum {
+		t.Fatalf("restored original facts = %+v, want the pre-repair certificate %+v", restored, before)
+	}
+}

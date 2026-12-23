@@ -134,6 +134,56 @@ def inspect_document(doc: dict, events: int = 10) -> dict:
     }
 
 
+def parse_probe_metrics(text: str) -> dict:
+    """Extract the TP-15 video-certification probe metrics from /metrics text."""
+    metrics = {
+        "hit": None,
+        "miss": None,
+        "probe_seconds_total": None,
+        "probe_count": None,
+        "inflight": None,
+        "cache_entries": None,
+    }
+    for raw_line in (text or "").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        try:
+            sample, raw_value = line.rsplit(" ", 1)
+            value = float(raw_value)
+        except ValueError:
+            continue
+        if sample.startswith("ffprobe_probe_total{") and 'cache="hit"' in sample:
+            metrics["hit"] = value
+        elif sample.startswith("ffprobe_probe_total{") and 'cache="miss"' in sample:
+            metrics["miss"] = value
+        elif sample == "ffprobe_probe_seconds_sum":
+            metrics["probe_seconds_total"] = value
+        elif sample == "ffprobe_probe_seconds_count":
+            metrics["probe_count"] = value
+        elif sample == "ffprobe_inflight":
+            metrics["inflight"] = value
+        elif sample == "video_certificate_cache_entries":
+            metrics["cache_entries"] = value
+    return metrics
+
+
+def fetch_probe_metrics(base_url: str, token: str = "", metrics_token: str = "", timeout: int = 10):
+    """Best-effort read of /metrics; returns None when the endpoint is unavailable."""
+    headers = {"Accept": "text/plain"}
+    if token:
+        headers["X-Velox-Admin-Token"] = token
+    bearer = metrics_token or token
+    if bearer:
+        headers["Authorization"] = "Bearer " + bearer
+    req = urllib.request.Request(base_url.rstrip("/") + "/metrics", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return parse_probe_metrics(resp.read().decode("utf-8", errors="replace"))
+    except (urllib.error.HTTPError, urllib.error.URLError, OSError):
+        return None
+
+
 def _http_get(base_url: str, token: str, path: str, timeout: int = 30):
     req = urllib.request.Request(
         base_url.rstrip("/") + path,
@@ -170,6 +220,13 @@ def _render_text(info: dict) -> str:
             f"  delivery: published={dl.get('drive_publication') or '-'} "
             f"drive={dl.get('drive_file_id') or '-'} delivered={dl.get('final_video_delivered')}"
         )
+    probes = info.get("probes") or {}
+    if probes:
+        lines.append(
+            f"  probes: hit={probes.get('hit')} miss={probes.get('miss')} "
+            f"ffprobe_seconds={probes.get('probe_seconds_total')} "
+            f"inflight={probes.get('inflight')} cache_entries={probes.get('cache_entries')}"
+        )
     for ev in info.get("events") or []:
         lines.append(f"  - {ev.get('timestamp') or ''} {ev.get('stage') or ''}: {ev.get('detail') or ''}")
     return "\n".join(lines)
@@ -183,8 +240,10 @@ def main(argv=None) -> int:
     parser.add_argument("--limit", type=int, default=20, help="max jobs for --project")
     parser.add_argument("--events", type=int, default=10, help="event tail size")
     parser.add_argument("--json", action="store_true", help="emit JSON")
+    parser.add_argument("--probe-metrics", action="store_true", help="also read ffprobe probe counters from /metrics")
     parser.add_argument("--base-url", default=os.environ.get("VELOX_BASE_URL", "http://127.0.0.1:8000"))
     parser.add_argument("--token", default=os.environ.get("VELOX_ADMIN_TOKEN", ""))
+    parser.add_argument("--metrics-token", default=os.environ.get("METRICS_AUTH_TOKEN", ""))
     args = parser.parse_args(argv)
     if not args.job and not args.project:
         parser.error("one of --job or --project is required")
@@ -193,9 +252,16 @@ def main(argv=None) -> int:
         return 2
 
     try:
+        probe_metrics = None
+        if args.probe_metrics:
+            probe_metrics = fetch_probe_metrics(args.base_url, args.token, args.metrics_token)
+            if probe_metrics is None:
+                print("job_inspect: /metrics unavailable; probe counters omitted", file=sys.stderr)
         if args.job:
             doc = _http_get(args.base_url, args.token, f"/api/jobs/{urllib.parse.quote(args.job)}/full")
             info = inspect_document(doc, events=args.events)
+            if probe_metrics is not None:
+                info["probes"] = probe_metrics
             if args.json:
                 print(json.dumps(info, indent=2, ensure_ascii=False))
             else:
@@ -216,6 +282,8 @@ def main(argv=None) -> int:
             info = inspect_document(full, events=0)
             if args.project and info.get("project") != args.project:
                 continue
+            if probe_metrics is not None:
+                info["probes"] = probe_metrics
             rows.append(info)
         if args.json:
             print(json.dumps(rows, indent=2, ensure_ascii=False))

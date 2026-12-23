@@ -10,6 +10,10 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/prometheus/client_golang/prometheus/testutil"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
 func resetProbeCacheForTests() {
@@ -21,6 +25,15 @@ func resetProbeCacheForTests() {
 	ffprobeLimiter.configured = 0
 	ffprobeLimiter.sem = make(chan struct{}, resolveProbeLimit(0))
 	ffprobeLimiter.mu.Unlock()
+	observability.VideoCertificateCacheEntries.Set(0)
+}
+
+func probeHits() float64 {
+	return testutil.ToFloat64(observability.FFprobeProbeTotal.WithLabelValues("hit"))
+}
+
+func probeMisses() float64 {
+	return testutil.ToFloat64(observability.FFprobeProbeTotal.WithLabelValues("miss"))
 }
 
 // countingFFprobe writes a fake ffprobe that appends one line to countFile per
@@ -72,6 +85,7 @@ func TestProbeVideoCachesByContentSHA(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	hitsBefore, missesBefore := probeHits(), probeMisses()
 	first, err := ProbeVideo(context.Background(), ffprobe, clip)
 	if err != nil {
 		t.Fatalf("first probe: %v", err)
@@ -79,12 +93,21 @@ func TestProbeVideoCachesByContentSHA(t *testing.T) {
 	if got := countLines(t, count); got != 1 {
 		t.Fatalf("ffprobe invocations = %d, want 1", got)
 	}
+	if missesBefore+1 != probeMisses() || hitsBefore != probeHits() {
+		t.Fatalf("metrics after miss: hit %.0f->%.0f miss %.0f->%.0f", hitsBefore, probeHits(), missesBefore, probeMisses())
+	}
 	second, err := ProbeVideo(context.Background(), ffprobe, clip)
 	if err != nil {
 		t.Fatalf("second probe: %v", err)
 	}
 	if got := countLines(t, count); got != 1 {
 		t.Fatalf("ffprobe invocations after cached probe = %d, want 1", got)
+	}
+	if hitsBefore+1 != probeHits() || missesBefore+1 != probeMisses() {
+		t.Fatalf("metrics after hit: hit %.0f->%.0f miss %.0f->%.0f", hitsBefore, probeHits(), missesBefore, probeMisses())
+	}
+	if got := testutil.ToFloat64(observability.VideoCertificateCacheEntries); got < 1 {
+		t.Fatalf("video_certificate_cache_entries = %.0f, want >= 1", got)
 	}
 	if first != second {
 		t.Fatalf("cached facts drifted: %+v vs %+v", first, second)
@@ -130,6 +153,7 @@ func TestProbeVideoSingleflightCoalescesConcurrentProbes(t *testing.T) {
 	}
 
 	const callers = 8
+	hitsBefore, missesBefore := probeHits(), probeMisses()
 	var wg sync.WaitGroup
 	errs := make([]error, callers)
 	facts := make([]VideoFacts, callers)
@@ -151,6 +175,45 @@ func TestProbeVideoSingleflightCoalescesConcurrentProbes(t *testing.T) {
 	}
 	if got := countLines(t, count); got != 1 {
 		t.Fatalf("ffprobe invocations = %d, want 1 (singleflight must coalesce identical probes)", got)
+	}
+	if missesBefore+1 != probeMisses() {
+		t.Fatalf("singleflight misses = %.0f -> %.0f, want exactly 1", missesBefore, probeMisses())
+	}
+	if hitsBefore+float64(callers-1) != probeHits() {
+		t.Fatalf("singleflight hits = %.0f -> %.0f, want %d coalesced hits", hitsBefore, probeHits(), callers-1)
+	}
+}
+
+// TestCertificateCacheReusesAcrossSegments models two extraction segments (or
+// two jobs) carrying the same bytes under different paths: one ffprobe run and
+// one miss, the second resolved as a hit.
+func TestCertificateCacheReusesAcrossSegments(t *testing.T) {
+	resetProbeCacheForTests()
+	t.Cleanup(resetProbeCacheForTests)
+	dir := t.TempDir()
+	count := filepath.Join(dir, "calls")
+	ffprobe := countingFFprobe(t, dir, count, "")
+	segmentA := filepath.Join(dir, "segment-a.mp4")
+	segmentB := filepath.Join(dir, "segment-b.mp4")
+	payload := []byte("same-segment-bytes")
+	if err := os.WriteFile(segmentA, payload, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(segmentB, payload, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	hitsBefore, missesBefore := probeHits(), probeMisses()
+	if _, err := ProbeVideo(context.Background(), ffprobe, segmentA); err != nil {
+		t.Fatalf("segment A probe: %v", err)
+	}
+	if _, err := ProbeVideo(context.Background(), ffprobe, segmentB); err != nil {
+		t.Fatalf("segment B probe: %v", err)
+	}
+	if got := countLines(t, count); got != 1 {
+		t.Fatalf("ffprobe invocations = %d, want 1 across two segments with the same SHA", got)
+	}
+	if missesBefore+1 != probeMisses() || hitsBefore+1 != probeHits() {
+		t.Fatalf("segment cache metrics: hit %.0f->%.0f miss %.0f->%.0f", hitsBefore, probeHits(), missesBefore, probeMisses())
 	}
 }
 
