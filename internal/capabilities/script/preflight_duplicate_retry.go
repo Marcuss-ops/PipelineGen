@@ -11,6 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
 // DuplicateRetryWindow bounds how far back the submit guard looks. A day is
@@ -98,13 +99,26 @@ func (h *HandlerGenerate) collectDuplicateRetryGuard(ctx context.Context, env *s
 		return
 	}
 	report.DuplicateRetry = "verified"
-	report.Errors = append(report.Errors, h.duplicateRetryProblems(ctx, env)...)
+	problems := h.duplicateRetryProblems(ctx, env)
+	for _, problem := range problems {
+		if strings.HasPrefix(problem, "DUPLICATE_RETRY_LIMIT:") {
+			observability.ScriptSubmitBlockedDuplicateTotal.Inc()
+		}
+	}
+	report.Errors = append(report.Errors, problems...)
 }
 
 // writeDuplicateRetrySubmissionError is the canonical 422 for a third submit
 // of unchanged bytes. It is deliberately a distinct code from the stock gate
 // so an operator can tell "fix the payload" from "fix the source registry".
 func writeDuplicateRetrySubmissionError(c *gin.Context, problems []string) {
+	if c != nil {
+		for _, problem := range problems {
+			if strings.HasPrefix(problem, "DUPLICATE_RETRY_LIMIT:") {
+				observability.ScriptSubmitBlockedDuplicateTotal.Inc()
+			}
+		}
+	}
 	c.JSON(http.StatusUnprocessableEntity, gin.H{
 		"ok": false,
 		"error": gin.H{

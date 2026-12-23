@@ -11,6 +11,14 @@ var (
 		Help: "Total number of script generation attempts",
 	}, []string{"model", "language", "outcome"})
 
+	// ScriptSubmitBlockedDuplicateTotal counts preflight/generate submissions
+	// refused by the duplicate-retry budget (TP-06). A non-zero rate means an
+	// operator is retrying unchanged payload bytes instead of fixing them.
+	ScriptSubmitBlockedDuplicateTotal = promauto.NewCounter(prometheus.CounterOpts{
+		Name: "script_submit_blocked_duplicate_total",
+		Help: "Submissions refused because the canonical payload already spent its failed-retry budget",
+	})
+
 	ScriptCacheHits = promauto.NewCounterVec(prometheus.CounterOpts{
 		Name: "script_cache_hits_total",
 		Help: "Memory gate cache hits, partitioned by level.",

@@ -6,7 +6,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/prometheus/client_golang/prometheus/testutil"
+
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
 type fakeRecentFailedSubmits struct {
@@ -56,5 +59,23 @@ func TestDuplicateRetryGuardFailsClosedOnReaderError(t *testing.T) {
 	problems := h.duplicateRetryProblems(context.Background(), duplicateRetryTestEnvelope())
 	if len(problems) != 1 || !strings.Contains(problems[0], "DUPLICATE_RETRY_UNVERIFIED") {
 		t.Fatalf("an unverifiable budget must not silently pass: %v", problems)
+	}
+}
+
+func TestDuplicateRetryGuardCountsBlockedSubmissions(t *testing.T) {
+	env := duplicateRetryTestEnvelope()
+	sha := scriptpkg.CanonicalPayloadSHA256(env)
+	h := &HandlerGenerate{preflightRecentFailures: fakeRecentFailedSubmits{rows: []RecentFailedSubmit{
+		{JobID: "job-1", PayloadSHA256: sha},
+		{JobID: "job-2", PayloadSHA256: sha},
+	}}}
+	before := testutil.ToFloat64(observability.ScriptSubmitBlockedDuplicateTotal)
+	report := &preflightReport{}
+	h.collectDuplicateRetryGuard(context.Background(), env, report)
+	if len(report.Errors) != 1 {
+		t.Fatalf("preflight errors = %v, want one DUPLICATE_RETRY_LIMIT", report.Errors)
+	}
+	if got := testutil.ToFloat64(observability.ScriptSubmitBlockedDuplicateTotal); got != before+1 {
+		t.Fatalf("script_submit_blocked_duplicate_total = %.0f, want %.0f", got, before+1)
 	}
 }
