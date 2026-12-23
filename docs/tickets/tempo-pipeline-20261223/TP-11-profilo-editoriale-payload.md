@@ -1,6 +1,6 @@
 # TP-11 · Profilo editoriale unico e generatore payload corretto
 
-**Stato:** PRONTO codice — payload rigenerati, lint verde; preflight/submit live bloccati dal deploy
+**Stato:** PRONTO codice — payload rigenerati in verbatim con modello selezionabile, lint e preflight API verdi; submit live dopo deploy
 **Priorità:** P0
 **Area:** `ops/jobs/longform_batch_20261223/prepare_whack_fx_payloads.py`, payload Whack100, `docs/operations/script-generate-payload-schema.md`, `docs/operations/editorial-assets.md`
 **Evidenza:** 23/12 i payload Whack100 sono stati rigenerati con errori editoriali e di contratto: stock della cartella **“Corrado Malanga”** invece del pool Whack, **clip non pertinenti** (Boosie/Sauce Walka) insieme alle clip Whack, **sottotitoli non in inglese**, **SFX e BGM assenti**, sottotitoli senza **stroke**, campo `media_mode` non riconosciuto da `payloadlint` (scoperto solo alle 10:04, dopo il lavoro). Richiesta esplicita: tre varianti con effetti diversi (chromatic aberration, bloom, glitch) ma leggeri, verbatim carico, testo in inglese con sottotitoli inglesi e stroke, SFX e BGM nel payload.
@@ -62,9 +62,11 @@ done
 
 ## Stato operativo — 2026-12-23
 
-- `prepare_whack_fx_payloads.py` rigenerato i tre payload `-cliponly` (35 clip Whack curate, niente Malanga/Boosie, sottotitoli inglesi burn con stroke width 4, SFX, BGM `bgm5`, effetti leggeri chromatic/bloom/glitch).
+- `prepare_whack_fx_payloads.py` rigenerato i tre payload `-cliponly` (35 clip Whack curate, niente Malanga/Boosie, sottotitoli inglesi burn con stroke width 4, SFX, BGM `bgm5`, effetti leggeri chromatic/bloom/glitch); default verbatim e modello selezionabile (vedi sotto).
 - `payloadlint` verde sui tre envelope (solo warning `BEATS_PLANNED` attesi). `media_mode` rimosso/fuso in `media_plan.mode=clip_only`.
-- `VELOX_PREFLIGHT_ONLY=1` si ferma prima del preflight API finché il servizio in esecuzione non è deployato dal nuovo commit (vedi TP-14); nessun submit lanciato.
-- Resta: commit + deploy, poi preflight reale positivo e tre submit (uno per variante).
+- 2026-12-23 (post-verifica verbatim/modello): `prepare_whack_fx_payloads.py` ora accetta `--model` (default `gemma4:e2b`) e `--mode verbatim|generated` (default `verbatim`). I tre payload `-cliponly` hanno `source_text_verbatim: true`, `model: gemma4:e2b`, niente `auto_beats`/pin di concorrenza, budget parola e durate derivati dal testo autoriale (2.707–2.757 parole, stima 39,6–39,8 min, contratto 30–45 min): il testo non passa più da Gemma e va diretto a voiceover/render.
+- `payloadlint` sui tre payload: `ok — 3 envelope(s) checked`, zero warning.
+- `VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh <payload> whack100` (con `VELOX_SKIP_LOCAL_PREFLIGHT=1` perché il servizio gira ancora con build dirty `a2b64265e`): `{"ok":true,"items":1,"clips":35,"final_job":true,"warnings":null,"errors":null}` per tutte e tre le varianti. Nessun job inviato.
+- Resta: deploy del Producer (TP-14) e, al segnale esplicito dell'operatore, un solo submit per variante (mai i tre in parallelo).
 
 **Commit:** `(payload rigenerati in ops/jobs, escluso localmente da .git/info/exclude)` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

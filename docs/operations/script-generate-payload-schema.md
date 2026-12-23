@@ -241,6 +241,42 @@ same fact (a cadence and a ceiling); `payloadlint` still reports them when they
 disagree. `map_animation` remains accepted as a separate, restricted
 composition vocabulary in V3; envelope version 2 itself is retired.
 
+## Model selection and verbatim narration
+
+`items[].model` pins the local text model for that item. The value is preserved
+by the normalizer and forwarded to the generation request, so an explicit
+`"model": "gemma4:e2b"` or `"gemma4:e4b"` always wins (both are installed on
+this host; e2b uses less memory, e4b is the quality choice). When the field is
+omitted, the normalizer fills the configured `external.ollama_model` and marks
+the item as auto: the canonical plan builder picks `gemma4:e2b` for targets up
+to 300 words and `gemma4:e4b` above, while the durable runner uses the
+configured `external.ollama_model` (`config.yaml` currently sets
+`gemma4:e4b`). Set `model` explicitly when the choice must be deterministic.
+Do not mix e2b and e4b across concurrent jobs on a host with
+`OLLAMA_MAX_LOADED_MODELS=1`: the model swap pays a cold residency reload.
+
+`script_params.source_text_verbatim: true` makes the authored segment text the
+final narration and **skips the text model entirely**: the runner materializes
+`script_params.segments[].source_text` directly (no Ollama call, no memory
+gate, no auto_beats) and the pipeline continues with translation, voiceover
+TTS, audio and render. Requirements and consequences:
+
+- every segment needs a non-empty `id`, `topic` and `source_text`; `source.type`
+  must be `text` or `clips`;
+- `ValidateAuthoredNarration` enforces each segment's narration floor
+  (`segments[].min_words` when present, otherwise the structural 12-word
+  minimum) at ingress, so authored copy below an explicit floor is refused;
+- budgets and the duration contract must describe the authored words:
+  `target_words`/`min_total_words`/`max_total_words` should match the sum of the
+  authored text, `segments[].target_words` should match each segment, and
+  `min_duration_ms`/`max_duration_ms` must contain the speech-plus-media-plan
+  estimate (`payloadlint` and `/api/script/preflight` refuse a shortfall or
+  overflow);
+- remove `script_params.auto_beats` and any LLM concurrency pin: they do not
+  apply to authored prose and only add misleading lint warnings;
+- the optional semantic/editorial overlay batch (Rust, not the text model) and
+  translations still run when requested.
+
 ## Nesting
 
 The body is an **envelope** with an `items` array. Every generation option

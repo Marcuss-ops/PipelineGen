@@ -41,7 +41,7 @@ Restano solo i passi live che richiedono deploy/repo Master: vedi TP-14.
 | [TP-04](TP-04-outbox-asset-certification-decision.md) | Outbox: handler/ack per `asset.certification.decision` | P0 | PRONTO — codice+test, 24h log dopo deploy |
 | [TP-06](TP-06-guardia-retry-duplicati.md) | Guardia ai retry duplicati per `payload_sha256` | P0 | PRONTO — codice+test+metrica `script_submit_blocked_duplicate_total`, live dopo deploy |
 | [TP-07](TP-07-finestre-clip-microclip.md) | Finestre clip, microclip e gate d'intro: clamp, non rifiuto | P0 | PRONTO — codice+test, payload rigenerati |
-| [TP-11](TP-11-profilo-editoriale-payload.md) | Profilo editoriale unico e generatore payload corretto | P0 | PRONTO codice — payload rigenerati, lint verde; preflight/submit live dopo deploy |
+| [TP-11](TP-11-profilo-editoriale-payload.md) | Profilo editoriale unico e generatore payload corretto | P0 | PRONTO codice — payload verbatim con `--model` selezionabile, lint+preflight API verdi; submit live dopo deploy |
 | [TP-09](TP-09-allineamento-binario-route-capability.md) | Allineamento binario/route/capability all'avvio | P0 | PARZIALE — lato Producer committato (`eb13b53e9`); self-check/deploy check Master fuori repo |
 | [TP-14](TP-14-chiusura-commit-e-verifica.md) | Chiusura: commit dei fix, test interrotti, verifica deploy | P0 | PRONTO codice — commit e suite verde; deploy/live rimandati (working tree condiviso con altra sessione) |
 | [TP-15](TP-15-certifica-una-volta-sola.md) | Certifica una volta sola: cache probe ffprobe e semaforo globale | P0 | PRONTO codice+test (`907a68445`+`1d7d3812e`) — misura live wave dopo deploy |
