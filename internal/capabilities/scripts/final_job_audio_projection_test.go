@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"context"
 	"os"
+	"sync"
 	"testing"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
@@ -41,6 +42,17 @@ func TestAppendFinalJobPostSegmentScenesMakesCodaVisibleToRenderPhase(t *testing
 	if !result.Scenes[1].ExecutionMode.IsFixedMedia() || result.Scenes[1].FixedPlayback == nil || !result.Scenes[1].FixedPlayback.Valid() {
 		t.Fatalf("render-phase scenes = %+v, want the fixed post-segment coda appended", result.Scenes)
 	}
+	req.Render.Enabled = true
+	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true}
+	req.Source.Type = SourceClips
+	req.Languages = []contract.Language{"it"}
+	result.RenderMetrics = &contract.RenderMetrics{}
+	result.ExpectedRenderCount = expectedRenderUnits(req, result.Scenes)
+	result.RenderMetrics.Expected = result.ExpectedRenderCount
+	expected := expectedRenderUnits(req, result.Scenes)
+	if result.ExpectedRenderCount != expected || result.RenderMetrics.Expected != expected || expected == 0 {
+		t.Fatalf("post-segment render expectation = result:%d metrics:%d want full matrix %d", result.ExpectedRenderCount, result.RenderMetrics.Expected, expected)
+	}
 	if _, err := ArtifactCheckpointKey(result.Scenes[1].ID, "clip-a", "it"); err != nil {
 		t.Fatalf("post-segment scene ID %q is not valid in durable render checkpoints: %v", result.Scenes[1].ID, err)
 	}
@@ -48,6 +60,40 @@ func TestAppendFinalJobPostSegmentScenesMakesCodaVisibleToRenderPhase(t *testing
 	if len(result.Scenes) != 3 || result.Scenes[1].ID != "finaljob-post-segment-narration-01" ||
 		result.Scenes[2].ID != "epilogo-finale" {
 		t.Fatalf("second projection changed coda order or duplicated a scene: %+v", result.Scenes)
+	}
+}
+
+func TestFinalJobPostSegmentRenderExpectationsIncludeMaterializedCoda(t *testing.T) {
+	runner, _, _, _, _, _ := newTestRunner()
+	enqueuer := &recordingLocalizedRenderEnqueuer{}
+	runner.SetLocalizedRenderEnqueuer(enqueuer)
+	runner.SetAudioRenderOverlap(false)
+	req := defaultTestRequest()
+	req.FinalJob = true
+	req.Source.Type = SourceClips
+	req.SourceLanguage = "it"
+	req.Languages = []contract.Language{"it"}
+	req.Render.Enabled = true
+	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true}
+	req.MediaPlan.PostSegments = []mediadomain.PostSegmentVisualPlan{{
+		SegmentID:      "narration-01",
+		VisualSlotPlan: mediadomain.VisualSlotPlan{Clips: []mediadomain.VisualClip{{AssetID: "clip-a", StartMs: 1_000, DurationMs: 8_000}}},
+	}}
+	result := &contract.GenerateResult{
+		Scenes:        []contract.Scene{{ID: "narration-01", Text: map[contract.Language]string{"it": "raccordo"}}, {ID: "epilogo-finale", Text: map[contract.Language]string{"it": "epilogo"}}},
+		AudioOutput:   contract.AudioOutput{AudioMetrics: &contract.AudioPipelineMetrics{}},
+		RenderMetrics: &contract.RenderMetrics{},
+	}
+	var renderWg sync.WaitGroup
+	continued := runner.projectVoiceoverMetrics(context.Background(), context.Background(), func() {}, "run-finaljob-post-render-count", req, scriptpkg.ArtifactRoutingContext{},
+		NewExecutionContext("job-finaljob-post-render-count", "corr-finaljob-post-render-count"), capabilityaudio.AudioModeChunkedVoiceover,
+		result, nil, 0, &renderWg, make(chan error, 1), ExecutionStep{}, &localizedRenderClock{}, new(bool))
+	if !continued {
+		t.Fatal("post-segment render phase failed")
+	}
+	expected := expectedRenderUnits(req, result.Scenes)
+	if expected == 0 || result.ExpectedRenderCount != expected || result.RenderMetrics.Expected != expected || len(enqueuer.snapshot()) != expected {
+		t.Fatalf("post-segment render matrix expected=%d result=%d metrics=%d enqueued=%d", expected, result.ExpectedRenderCount, result.RenderMetrics.Expected, len(enqueuer.snapshot()))
 	}
 }
 

@@ -39,11 +39,15 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 			Operation: kernobs.OperationName("tts_publish_drain"), Items: int64(result.AudioMetrics.VoiceoverGenerated),
 		}, 0)
 	}
-	// Final-job post-segment scenes are part of the visual contract as well as
-	// the audio timeline. Materialize them before the fixed-media render pass
-	// below; adding them later in audioCompileInput made the final-job builder
-	// require certified clip renders that this run had never dispatched.
+	// Materialize final-job post-segment scenes before localized rendering and
+	// refresh the render expectation after adding them.
 	appendFinalJobPostSegmentScenes(result, req)
+	if req.FinalJob && len(req.MediaPlan.PostSegments) > 0 {
+		result.ExpectedRenderCount = renderunits.ExpectedRenderUnits(req, result.Scenes)
+		if result.RenderMetrics != nil {
+			result.RenderMetrics.Expected = result.ExpectedRenderCount
+		}
+	}
 	// A reused voiceover is already complete TTS work, but its visual still
 	// needs a localized render for this job. The normal render handoff happens
 	// immediately after fresh TTS; without this branch, cache hits (or a
@@ -184,11 +188,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 	return r.finishLocalizedRenderJoin(ctx, join, false)
 }
 
-// appendFinalJobPostSegmentScenes adds the explicit clip-only coda scenes to
-// the live result before localized rendering starts. FinalJobAudioInput also
-// projects these scenes for audio compilation, but that happens after this
-// render phase and used to leave the handoff without the certified visuals it
-// requires.
+// appendFinalJobPostSegmentScenes mirrors the final-job audio projection for rendering.
 func appendFinalJobPostSegmentScenes(result *contract.GenerateResult, req contract.GenerateRequest) {
 	if result == nil || !req.FinalJob || len(req.MediaPlan.PostSegments) == 0 {
 		return
