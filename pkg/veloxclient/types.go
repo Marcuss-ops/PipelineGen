@@ -108,6 +108,8 @@ type JobStatusResponse struct {
 	Progress int            `json:"progress"`
 	Error    string         `json:"error,omitempty"`
 	Result   map[string]any `json:"result,omitempty"`
+	// Revision is the monotonic row revision returned by /status long-poll.
+	Revision int `json:"revision,omitempty"`
 }
 
 const (

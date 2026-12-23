@@ -94,6 +94,12 @@ func RouteJobsFull(jobID string) string {
 	return "/api/jobs/" + jobID + "/full"
 }
 
+// RouteJobStatus is GET /api/jobs/{id}/status — the lightweight projection
+// that supports long-poll (?wait=25s&since_revision=N).
+func RouteJobStatus(jobID string) string {
+	return "/api/jobs/" + url.PathEscape(jobID) + "/status"
+}
+
 // RouteM2MMediaSearch is POST /api/v1/media/search, the scoped hybrid/ANN
 // search surface (same Aggregator as the admin /api/media/search).
 const RouteM2MMediaSearch = "/api/v1/media/search"

@@ -222,10 +222,18 @@ func cmdPoll(args []string) int {
 	client := newClient(cfg)
 	prev := ""
 	restarts := 0
+	sinceRevision := 0
 	for {
+		// TP-08: long-poll the lightweight status projection instead of
+		// re-reading /full every interval. The server returns as soon as the
+		// revision advances or the job is terminal; a 25s wait stays under
+		// the 30s request timeout and the proxy idle limits.
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-		status, gerr := client.GetJobStatus(ctx, jobID)
+		status, gerr := client.GetJobStatusLongPoll(ctx, jobID, 25*time.Second, sinceRevision)
 		cancel()
+		if gerr == nil && status != nil && status.Revision > sinceRevision {
+			sinceRevision = status.Revision
+		}
 		if gerr != nil {
 			if errors.Is(gerr, veloxclient.ErrNotFound) {
 				fmt.Fprintf(os.Stderr, "velox poll: job %s not found\n", jobID)
@@ -279,7 +287,11 @@ func cmdPoll(args []string) int {
 			fmt.Fprintf(os.Stderr, "velox poll: timed out after %s (last status=%s)\n", timeout, status.Status)
 			return exitFailure
 		}
-		time.Sleep(interval)
+		// The long-poll already waited; only a short pause is needed when the
+		// server answered immediately (e.g. unsupported wait on an old build).
+		if cfg.m2m {
+			time.Sleep(interval)
+		}
 	}
 }
 

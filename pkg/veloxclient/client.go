@@ -14,7 +14,9 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -190,6 +192,51 @@ func (c *Client) GetJobStatus(ctx context.Context, jobID string) (*JobStatusResp
 	var out JobStatusResponse
 	if err := json.Unmarshal(resp.body, &out); err != nil {
 		return nil, fmt.Errorf("veloxclient: decode job status: %w", err)
+	}
+	return &out, nil
+}
+
+// GetJobStatusLongPoll waits on the lightweight /api/jobs/{id}/status endpoint
+// with ?wait=25s&since_revision=N. The server holds the request until the job
+// revision advances or the wait expires, so one call per transition replaces
+// the historical poll loop (TP-08: 385 GET / 32 per job). The M2M surface has
+// no status projection; it keeps the canonical full read.
+func (c *Client) GetJobStatusLongPoll(ctx context.Context, jobID string, wait time.Duration, sinceRevision int) (*JobStatusResponse, error) {
+	jobID = strings.TrimSpace(jobID)
+	if jobID == "" {
+		return nil, fmt.Errorf("veloxclient: empty jobID")
+	}
+	if c.m2m || wait <= 0 {
+		return c.GetJobStatus(ctx, jobID)
+	}
+	path := RouteJobStatus(jobID)
+	sep := "?"
+	if wait > 0 {
+		path += sep + "wait=" + url.QueryEscape(wait.Round(time.Second).String())
+		sep = "&"
+	}
+	if sinceRevision > 0 {
+		path += sep + "since_revision=" + strconv.Itoa(sinceRevision)
+	}
+	resp, retryable, err := c.doRequest(ctx, http.MethodGet, c.baseURL+path, nil, "")
+	if err != nil {
+		if errors.Is(err, ErrNotFound) {
+			// A server that does not mount the lightweight /status projection
+			// (older build or minimal fake) falls back to the canonical full
+			// read, which still returns ErrNotFound for a really missing job.
+			return c.GetJobStatus(ctx, jobID)
+		}
+		return nil, err
+	}
+	if retryable {
+		return nil, ErrServer
+	}
+	var out JobStatusResponse
+	if err := json.Unmarshal(resp.body, &out); err != nil {
+		return nil, fmt.Errorf("veloxclient: decode job status: %w", err)
+	}
+	if out.ID == "" {
+		out.ID = jobID
 	}
 	return &out, nil
 }
