@@ -64,3 +64,5 @@ go test ./internal/capabilities/script ./internal/kernel/script ./internal/app/w
 - Guardia attiva sia in preflight sia in `/generate` (`DUPLICATE_RETRY_LIMIT`, 422, `retryable:false`), budget 2 tentativi/24h per `project + canonical payload SHA`.
 - Aggiunto test dello store SQLite `RecentFailedSubmits` (finestra, progetto, payload canonico, fail-closed) in `internal/platform/sqlite/jobs/recent_failed_submits_test.go`.
 - Resta: deploy e un terzo submit reale rifiutato con 422; metrica `script_submit_blocked_duplicate_total` da verificare/aggiungere se assente.
+
+**Commit:** `76d0d6ae3` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

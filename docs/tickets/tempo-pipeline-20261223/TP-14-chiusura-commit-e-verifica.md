@@ -1,6 +1,6 @@
 # TP-14 · Chiusura: commit dei fix, test interrotti, verifica deploy
 
-**Stato:** IN CORSO — commit e test completo in esecuzione
+**Stato:** PRONTO codice — commit e suite completa verdi; deploy/live rinviati (job RUNNING attivo sulla piattaforma)
 **Priorità:** P0
 **Area:** working tree `refactored/`, `go build ./... && go test ./...`, deploy Producer/Master
 **Evidenza:** alla fine dell'export della sessione del 23/12 (10:05Z) il working tree di `refactored/` ha **40 file modificati/nuovi non committati** (28 modificati + 12 nuovi, inclusi tutti i fix TP-01…TP-07) e l'ultima modifica (`prepare_whack_fx_payloads.py`) è seguita da `go build ./... && go test ./...` **senza risultato registrato**. Inoltre `ops/reports/pipeline-api-time-audit-20261223.md` e `ops/jobs/.../prepare_whack_fx_payloads.py` non sono committati.
@@ -60,3 +60,7 @@ git status --short   # deve essere vuoto dopo i commit
 - Revisione del diff completata; il working tree contiene i fix TP-01…TP-07 + TP-11/13 + TP-08 e i ticket della wave.
 - `go build ./...` e `go test ./<pacchetti toccati>` verdi; suite completa `go test ./...` in esecuzione.
 - Resta: commit logici, aggiornamento esiti, deploy Producer/Master/Worker e prova live.
+
+**Commit:** `eb13b53e9, 76d0d6ae3, 84c1516ea, 006e00008, 758c3bbbb, 6e7115900` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
+
+**Deploy/live rimandati:** al momento della chiusura risulta un job `script.generate` RUNNING (`job_1798022675572325353_8a7199f0`); `deploy-release.sh --drain` richiederebbe di attendere/drenare quel job e il Master 51/Worker 57 sono fuori dal repository `refactored/`. Passi eseguiti: commit logici, gate pre-commit, suite completa, verifiche live in sola lettura (`job_inspect.py`). Passi residui: build+deploy release, preflight reale positivo dei 3 payload Whack, submit di una variante, 24h di log outbox.

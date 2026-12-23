@@ -56,3 +56,5 @@ go test ./internal/app/modules/script ./internal/platform/... -run 'Journal|Bloc
 
 - Lato Producer: `ops/tools/job_inspect.py` mostra blocking reason, prefetch issue, prepared/required e final job in un'unica risposta, riducendo le diagnosi fuorvianti.
 - Resta (repo `VeloxEditiingg`): `blocking_reason` derivato dall'ultimo evento valido, scadenza automatica delle issue stale, regressione sul caso 407/422 vs finalizer.
+
+**Commit:** `-` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

@@ -58,3 +58,5 @@ go test ./internal/capabilities/script ./internal/app/modules/script -run 'Queue
 - Metriche esistenti verificate nel codice: `jobs_queue_depth`, `jobs_oldest_pending_seconds`, `job_run_queue_wait_seconds{job_type}`, `job_run_duration_seconds`.
 - I gate di ammissione (TP-01/02/03/06) impediscono ai payload invalidi di consumare slot di coda.
 - Resta: esporre/aggregare l'attesa per lane (longform vs altre), decidere 2 vs 3 corsie su misure reali, budget di attesa visibile nel wrapper, benchmark di chiusura.
+
+**Commit:** `-` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

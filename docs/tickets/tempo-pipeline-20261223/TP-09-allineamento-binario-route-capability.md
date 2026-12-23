@@ -58,3 +58,5 @@ curl -fsS -X OPTIONS -o /dev/null -w '%{http_code}\n' https://<master>/api/v1/as
 
 - Lato Producer: il probe di rotta copre ora `/api/v1/jobs/pre`, `/finalize` e `/api/v1/assets/prewarm` (TP-01).
 - Resta (repo `VeloxEditiingg` / Master 51): `/health` con servizio+versione+commit+rotte, capability derivate dal router, self-check all'avvio, deploy check automatico, test di compatibilità versione.
+
+**Commit:** `-` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

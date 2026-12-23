@@ -69,3 +69,5 @@ go test ./internal/kernel/script ./internal/capabilities/script ./internal/capab
 - Test verdi in `internal/kernel/script` e `internal/capabilities/script` (`ClipWindow`, `FixedWindow`, `handler_preflight_fixed_windows`).
 - Payload Whack rigenerati con questo generatore e `payloadlint` verde.
 - Resta: un job live con intro microclip reso e consegnato.
+
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

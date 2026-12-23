@@ -62,3 +62,5 @@ VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh ops/jobs/longform_batch_202612
 - Corretto l'early return di `CheckFinalJobCapabilities`: un `FinalJob` clip-only ora esegue sempre il probe di rotta (prima lo saltava se `needsStock=false`), con test `TestFinalJobCapabilitiesRefuseAMasterWithoutPREPARERoute`.
 - Wiring e preflight già presenti nel working tree; `go test ./internal/platform/remotejob ./internal/capabilities/script ./internal/app/modules/script` verde.
 - Resta: deploy del Producer e un preflight negativo reale contro il Master 51.
+
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

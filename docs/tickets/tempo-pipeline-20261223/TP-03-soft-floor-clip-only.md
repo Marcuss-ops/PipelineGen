@@ -57,3 +57,5 @@ go test ./internal/capabilities/scripts/usecase/gencore -run 'ClipOnly|SoftFloor
 - `validateClipOnlySegmentTexts` riceve `tolerated` e non rivalida `belowMin` per i segmenti già accettati dal soft-floor; fatti, massimo e totale restano attivi.
 - Test `segment_validation_cliponly_softfloor_test.go` verde (`go test ./internal/capabilities/scripts/usecase/gencore -run 'ClipOnly|SoftFloor'`).
 - Resta: rigenerare i payload Whack con `min_words` coerente (vedi TP-11) e un job clip-only live con soft-floor accettato.
+
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

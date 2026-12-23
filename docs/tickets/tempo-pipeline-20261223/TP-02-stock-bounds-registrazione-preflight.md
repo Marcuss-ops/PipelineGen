@@ -62,3 +62,5 @@ go test ./internal/capabilities/script ./internal/kernel/script ./internal/app/w
 - `CLIP_WINDOW_CLAMPED` e clamp alla durata certificata in `handler_preflight_stock.go`; `STOCK_SOURCE_RANGE_OUT_OF_BOUNDS` per stock binding e pool (asset più corto).
 - Codici typed aggiunti: `ASSET_NOT_REGISTERED`, `ASSET_DURATION_UNVERIFIED`, `ASSET_PROBE_TIMEOUT`/`ASSET_PROBE_FAILED` con test dedicati (`stock_source_window_test.go`).
 - Resta: stream audio separato non modellato in `AssetPreflightFact` (nessun campo `audio_stream_duration_ms` nel catalogo) e replay live dei 27 fallimenti dopo il deploy.
+
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

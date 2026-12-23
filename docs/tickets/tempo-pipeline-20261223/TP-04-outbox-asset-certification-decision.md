@@ -61,3 +61,5 @@ go test ./internal/platform/postgres/media ./internal/kernel/event ./internal/ap
 - `AckOnlyOutboxHandler` + costante `event.AssetCertificationDecision` + registrazione fail-closed in `build_outbox_handlers.go`.
 - Test di composizione esteso in `outbox_media_registration_test.go` per `pgmedia.EventAssetCertificationDecision`; test unitario in `outbox_ack_handler_test.go`.
 - Resta: deploy e 24h di log outbox senza `no handler registered for event type`.
+
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

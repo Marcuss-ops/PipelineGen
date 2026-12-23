@@ -62,3 +62,5 @@ python3 ops/tools/job_inspect.py --help
 - Aggiunto lo strumento unico `ops/tools/job_inspect.py` (job/progetto, stato, coda, blocco, prefetch, final job, delivery, eventi) con test `ops/tools/tests/test_job_inspect.py` e verifica live su job reale.
 - `submit-and-poll.sh` già usa `/status?wait=25s`.
 - Resta: misurare `GET`/job dopo il deploy (atteso ≤3).
+
+**Commit:** `006e00008` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

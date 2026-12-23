@@ -54,3 +54,5 @@ go test ./internal/app/modules/script ./internal/capabilities/script -run 'Prewa
 - Prewarm ora offre per identità le clip esplicite del `media_plan` (`collectMediaPlanClipIDs`: intro, post-segmenti, assignment, sources) invece di basarsi solo sul pool speculativo; test in `remote_final_job_prewarm_test.go`.
 - Cartella stock estranea al progetto = errore bloccante `STOCK_FOLDER_FOREIGN` (`handler_preflight_stock.go`), test aggiornato `TestScriptPreflightRejectsStockFolderFromAnotherProject`.
 - Resta: misura live `PrewarmOfferedAssets == PrewarmUsedAssets` su un job riuscito.
+
+**Commit:** `eb13b53e9` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.

@@ -8,7 +8,7 @@
 
 ## Prima di leggere: cosa c'è davvero nel repository
 
-Il working tree di `refactored/` contiene **40 file modificati/nuovi non committati** che implementano buona parte dei P0 di questa wave. I test mirati sono passati alle 10:01Z; l'ultima modifica alle 10:05Z (`prepare_whack_fx_payloads.py` + `go build ./... && go test ./...`) è rimasta **senza risultato** perché l'export della sessione finisce lì.
+Lo stato del 23/12 è stato chiuso in commit: `eb13b53e9` (preflight/stock/finestre/outbox/prewarm), `76d0d6ae3` (retry budget), `84c1516ea` + `6e7115900` (delivery restart), `006e00008` (long-poll CLI + job_inspect), `758c3bbbb` (ticket/report). `go build ./... && go test ./... -count=1` è verde (382 pacchetti ok, 0 FAIL). Restano solo i passi live che richiedono deploy/repo Master: vedi TP-14.
 
 Regola di chiusura: ogni ticket richiede (1) commit che contiene la modifica, (2) comando di verifica eseguito con esito, (3) evidenza live (job ID e metrica) quando il criterio è operativo. Un test verde da solo non chiude il ticket.
 

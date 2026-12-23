@@ -66,3 +66,5 @@ done
 - `payloadlint` verde sui tre envelope (solo warning `BEATS_PLANNED` attesi). `media_mode` rimosso/fuso in `media_plan.mode=clip_only`.
 - `VELOX_PREFLIGHT_ONLY=1` si ferma prima del preflight API perché il servizio gira con `git_dirty=true` (richiede deploy, vedi TP-14).
 - Resta: commit + deploy, poi preflight reale positivo e tre submit (uno per variante).
+
+**Commit:** `(payload rigenerati in ops/jobs, escluso localmente da .git/info/exclude)` · **Verifica:** `go build ./... && go test ./... -count=1` verde (382 pacchetti ok, 0 FAIL), `check-tickets.sh` ok.
