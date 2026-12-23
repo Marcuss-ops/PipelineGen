@@ -46,7 +46,9 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 	// The 2026-12-08 v6 render was a valid 31-minute MP4 whose final probe was
 	// SIGKILLed after the artifact had already been uploaded; classifying it as
 	// a contract failure spent the retry budget on a render that had succeeded.
-	if has("ffprobe exec: signal: killed", "signal: killed", "probe_timeout", "probe canceled", "probe cancelled") {
+	if code == "OUTPUT_VALIDATION_UNAVAILABLE" || code == "OUTPUT_PROBE_TIMEOUT" ||
+		has("ffprobe exec: signal: killed", "signal: killed", "probe_timeout", "probe canceled", "probe cancelled",
+			"independent output ffprobe failed") {
 		return job.FailureInfrastructure
 	}
 
@@ -104,6 +106,10 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		return job.FailureRemoteCancelled
 	}
 
+	if code == "ASSET_NOT_REGISTERED" || has("is not admitted", "asset_not_registered") {
+		return job.FailureDeterministic
+	}
+
 	// VS-13/14/15 stable codes are owned by mediapreflight.StableCodes, the
 	// same list deriveErrorCode uses. One list, one verdict.
 	if mediapreflight.StableCodeIn(code+" "+message) != "" {
@@ -152,6 +158,9 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 			return job.FailureInfrastructure
 		}
 	case "ENQUEUE_FAILED":
+		if has("context canceled", "context cancelled") {
+			return job.FailureDeadline
+		}
 		if has("plan compilation failed", "invalid plan", "unknown, retired", "compile v2", "seal:") {
 			return job.FailureDeterministic
 		}
@@ -194,6 +203,11 @@ func classifyRunFailure(stage, code, message string) job.FailureClass {
 		return job.FailureConfiguration
 	case "PROVIDER_UNAVAILABLE", "PROVIDER_TIMEOUT":
 		return job.FailureProvider
+	case "OUTPUT_PROBE_TIMEOUT":
+		// Probe-host verdict, never a provider or artifact verdict.
+		return job.FailureInfrastructure
+	case "AUDIO_COMPILE_CANCELLED", "COMPILING_AUDIO_CANCELLED":
+		return job.FailureDeadline
 	case "VOICEOVER_FAILED", "PACKET_COPY_FAILED":
 		// TTS circuit breaker / assembly transport: worth another attempt.
 		return job.FailureProvider

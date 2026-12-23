@@ -88,3 +88,14 @@ go test ./internal/capabilities/script -run 'Preflight|SceneVisualCoverage' -cou
   payload validi ma intercetta i casi che il runtime rifiuterebbe.
 - Il gate non modifica i payload validi: i job final con clip primaria sufficiente e code con
   durata esplicita passano come prima.
+
+## Evidenza live — 2026-12-23 17:55 UTC
+
+Binario `st-wave-99bdeee73` attivo (`/ready` = ready, nessun check rosso), deploy su
+`pipelinegen.service`:
+- payload v18 → **422** con `PRIMARY_CLIP_TTS_EXCEEDS_SOURCE` (prima passava e falliva in voiceover);
+- payload v21 → **ok:true** (invariato);
+- job v21 completato nel frattempo: `SUCCEEDED`, durata 2.571,2 s (42,85 min), Drive pubblicato.
+- Nota: il conteggio delle code post-segmento nella stima di durata vale solo con
+  `final_job=true` (sono scene audio reali nel master, misurate 2.571 s su v21); per i
+  non-final restano fuori.

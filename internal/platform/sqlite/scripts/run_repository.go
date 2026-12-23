@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	runport "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports/run"
@@ -159,6 +160,12 @@ func (r *SQLiteRunRepository) GetByIdempotencyKey(ctx context.Context, key strin
 }
 
 func (r *SQLiteRunRepository) UpdateStage(ctx context.Context, runID string, status runport.RunStatus, stage runport.Stage) error {
+	if status == runport.RunStatusFailed {
+		// FailRun owns the failure facts (error code/message/stage). A bare
+		// UpdateStage to FAILED produces the undiagnosable
+		// NO_ERROR_CODE/UNKNOWN_STAGE row (2026-12-23, 19 jobs).
+		return fmt.Errorf("scriptgeneration: UpdateStage cannot mark a run FAILED without failure facts; use FailRun (run=%s)", runID)
+	}
 	run, err := r.Get(ctx, runID)
 	if err != nil || run == nil {
 		return err
@@ -208,7 +215,12 @@ func (r *SQLiteRunRepository) FailRun(ctx context.Context, input runport.FailRun
 		return err
 	}
 	defer tx.Rollback()
-	updated, err := tx.ExecContext(ctx, `UPDATE run_observability SET status='FAILED',error_code=?,error=?,workflow_payload_json=?,updated_at=?,finished_at=COALESCE(finished_at,?) WHERE run_id=? AND status=? AND updated_at=?`, input.ErrorCode, input.ErrorMessage, string(body), formatTime(run.UpdatedAt), finishedAt, input.RunID, previousStatus, previousUpdatedAt)
+	// Idempotent terminal transition: the old guard on status+updated_at lost
+	// the verdict whenever a concurrent heartbeat/stage update moved
+	// updated_at, leaving the run FAILED with no error (NO_ERROR_CODE).
+	// A succeeded run is never flipped; an already-failed run keeps its
+	// verdict (a second identical failure is a no-op, not a lost transition).
+	updated, err := tx.ExecContext(ctx, `UPDATE run_observability SET status='FAILED',error_code=?,error=?,workflow_payload_json=?,updated_at=?,finished_at=COALESCE(finished_at,?) WHERE run_id=? AND status <> 'SUCCEEDED' AND status <> 'FAILED'`, input.ErrorCode, input.ErrorMessage, string(body), formatTime(run.UpdatedAt), finishedAt, input.RunID)
 	if err != nil {
 		return err
 	}
@@ -217,8 +229,18 @@ func (r *SQLiteRunRepository) FailRun(ctx context.Context, input runport.FailRun
 		return err
 	}
 	if rows != 1 {
-		return fmt.Errorf("scriptgeneration: run failure transition lost for %s (stale or inactive execution)", input.RunID)
+		var currentStatus string
+		if scanErr := tx.QueryRowContext(ctx, `SELECT status FROM run_observability WHERE run_id=?`, input.RunID).Scan(&currentStatus); scanErr != nil {
+			return fmt.Errorf("scriptgeneration: run failure transition lost for %s: %w", input.RunID, scanErr)
+		}
+		if currentStatus == "FAILED" {
+			// The verdict is already recorded; keep the first one.
+			return tx.Commit()
+		}
+		return fmt.Errorf("scriptgeneration: run failure transition refused for %s (status=%s)", input.RunID, currentStatus)
 	}
+	_ = previousStatus
+	_ = previousUpdatedAt
 	// A terminal failure closes the durable submission attempt too. A retry
 	// keeps the attempt RUNNING because the same run will be resumed.
 	if input.NextRetryAt == nil {
@@ -251,7 +273,8 @@ func (r *SQLiteRunRepository) SavePartialResult(ctx context.Context, runID strin
 func (r *SQLiteRunRepository) scan(ctx context.Context, suffix, arg string) (*runport.GenerationRun, error) {
 	var id, jobID, status, created, updated, payload string
 	var started, finished sql.NullString
-	err := r.db.QueryRowContext(ctx, `SELECT run_id,job_id,status,created_at,updated_at,started_at,finished_at,workflow_payload_json FROM run_observability `+suffix, arg).Scan(&id, &jobID, &status, &created, &updated, &started, &finished, &payload)
+	var colErrorCode, colError sql.NullString
+	err := r.db.QueryRowContext(ctx, `SELECT run_id,job_id,status,created_at,updated_at,started_at,finished_at,workflow_payload_json,error_code,error FROM run_observability `+suffix, arg).Scan(&id, &jobID, &status, &created, &updated, &started, &finished, &payload, &colErrorCode, &colError)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
@@ -271,6 +294,15 @@ func (r *SQLiteRunRepository) scan(ctx context.Context, suffix, arg string) (*ru
 		return nil, err
 	}
 	run := &runport.GenerationRun{ID: id, JobID: jobID, Request: cp.Request, Status: cp.Status, CurrentStage: cp.CurrentStage, Result: cp.Result, ErrorCode: cp.ErrorCode, ErrorMessage: cp.ErrorMessage, FailedStage: cp.FailedStage, AttemptCount: cp.AttemptCount, NextRetryAt: cp.NextRetryAt, EpisodeID: cp.EpisodeID, EpisodeRevision: cp.EpisodeRevision, AttemptKind: cp.AttemptKind, AttemptNumber: cp.AttemptNumber, IdempotencyKeySource: cp.IdempotencyKeySource, CreatedAt: createdAt, UpdatedAt: updatedAt}
+	// The error columns are authoritative when the JSON checkpoint lags (or
+	// when only the columns were written): a column-only failure must be
+	// visible to the reader, never look like NO_ERROR_CODE.
+	if strings.TrimSpace(colErrorCode.String) != "" {
+		run.ErrorCode = colErrorCode.String
+	}
+	if strings.TrimSpace(colError.String) != "" {
+		run.ErrorMessage = colError.String
+	}
 	if run.Status == "" {
 		run.Status = scriptStatus(status)
 	}

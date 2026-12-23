@@ -212,6 +212,23 @@ func TestClassifyRunFailure_MeasuredMessages(t *testing.T) {
 			want:    job.FailureInfrastructure,
 		},
 		{
+			// 2026-12-23 (JOBWASTE-04): the independent output ffprobe of
+			// video.assemble.copy.v1 was killed by timeout; the render was
+			// valid, so the verdict is infrastructure, never provider.
+			name:    "remote executor output probe timeout is infrastructure",
+			stage:   "PUBLISHING_DOCUMENTS",
+			code:    "PUBLISHING_DOCUMENTS_FAILED",
+			message: `remote final job: remote job job_x ended FAILED: executor video.assemble.copy.v1@1 failed: code="OUTPUT_VALIDATION_FAILED" detail="executor returned non-success status \"failed\" (code=\"OUTPUT_VALIDATION_FAILED\" detail=\"independent output ffprobe failed: ffprobe timeout: signal: killed\")"`,
+			want:    job.FailureInfrastructure,
+		},
+		{
+			name:    "sibling cancel is a deadline",
+			stage:   "COMPILING_AUDIO",
+			code:    "ENQUEUE_FAILED",
+			message: `combined audio render failed: rust media executor: context canceled`,
+			want:    job.FailureDeadline,
+		},
+		{
 			name:    "timed-out final probe is infrastructure",
 			stage:   "PUBLISHING_DOCUMENTS",
 			code:    "PUBLISHING_DOCUMENTS_FAILED",

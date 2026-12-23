@@ -21,6 +21,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
 	runport "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports/run"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runstate"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
@@ -685,6 +686,16 @@ func (e *Execution) complete() {
 	// after this run is COMPLETED. A pending or failing Drive copy therefore
 	// cannot delay or fail a rendered run; /full distinguishes the two states
 	// through render_status and drive_publication.
+	// Re-project the render expectation from the FINAL scene set. The value
+	// set mid-run can predate the materialization of post-segment/fixed
+	// scenes, so a complete render set (122 receipts) was discarded against a
+	// stale denominator of 5 (INCOMPLETE_RENDER_SET, 2026-12-23).
+	if e.result != nil && e.result.ExpectedRenderCount > 0 && e.result.RenderMetrics != nil {
+		if reprojected := renderunits.ExpectedRenderUnits(e.req, e.result.Scenes); reprojected > 0 {
+			e.result.ExpectedRenderCount = reprojected
+			e.result.RenderMetrics.Expected = reprojected
+		}
+	}
 	if err := e.host.CompleteRun(e.ctx, e.runID, e.result); err != nil {
 		// Completion persistence is part of the run's contract: without the
 		// checkpoint and the COMPLETED transition the run is not done. Mark it

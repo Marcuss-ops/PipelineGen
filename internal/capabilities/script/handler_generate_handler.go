@@ -235,6 +235,21 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 		return
 	}
 
+	// Deterministic contract gates are submit-side, not preflight-only: calling
+	// /generate directly must not start a run that is guaranteed to fail after
+	// TTS/render (stock pool with two folders, narration shorter than the
+	// declared minimum).
+	{
+		var report preflightReport
+		collectFinalJobStockPoolIdentity(cmd.Envelope, &report)
+		collectDurationBudget(cmd.Envelope, &report)
+		collectFinalJobCapabilities(c.Request.Context(), cmd.Envelope, &report)
+		if len(report.Errors) > 0 {
+			writeStockSubmissionError(c, report.Errors)
+			return
+		}
+	}
+
 	// The retry-budget gate is submit-side as well: a preflight-only guard is
 	// bypassable by calling /generate directly. Two terminal failures with the
 	// same canonical bytes are enough to stop the third longform queue entry.

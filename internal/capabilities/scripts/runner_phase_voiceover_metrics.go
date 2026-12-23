@@ -42,7 +42,10 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 	// Materialize final-job post-segment scenes before localized rendering and
 	// refresh the render expectation after adding them.
 	appendFinalJobPostSegmentScenes(result, req)
-	if req.FinalJob && len(req.MediaPlan.PostSegments) > 0 {
+	// Reproject after the post-segment scenes exist, and only when a render
+	// expectation is already live: an unconditional overwrite would invent a
+	// promise for runs whose render dispatch was intentionally closed.
+	if (req.FinalJob && len(req.MediaPlan.PostSegments) > 0) || result.ExpectedRenderCount > 0 {
 		result.ExpectedRenderCount = renderunits.ExpectedRenderUnits(req, result.Scenes)
 		if result.RenderMetrics != nil {
 			result.RenderMetrics.Expected = result.ExpectedRenderCount

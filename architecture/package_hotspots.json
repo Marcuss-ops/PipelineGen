@@ -23,7 +23,7 @@
     },
     {
       "path": "internal/app/wiring",
-      "owner": "composition root (wiring) split — assets/audio/clips/drive/lifecycle/media/process/registry/rendering/script/search/stock/vidrush/voiceover/youtube",
+      "owner": "composition root (wiring) split \u2014 assets/audio/clips/drive/lifecycle/media/process/registry/rendering/script/search/stock/vidrush/voiceover/youtube",
       "deadline": "2027-03-31",
       "baseline_files": 43,
       "baseline": {
@@ -64,10 +64,10 @@
     },
     {
       "path": "internal/capabilities/scripts",
-      "max_loc": 20022,
+      "max_loc": 20144,
       "owner": "scripts capability (root facade)",
       "deadline": "2027-03-31",
-      "note": "2026-12-12 re-ratchet to the measured 19,487 production LOC after the semantic preflight probe, the memoized background availability gate wiring and the shared editing-assets availability predicate landed. Owner and deadline unchanged; further root growth still hard-fails. 2026-12-20 re-ratchet to the measured 19,536 production LOC after the finaljob post-segment ordering editorial-budget lane (runner_editorial_budget.go and the payloadcheck/kernel policy support). 2026-12-20 (second ratchet): the epilogue preflight coverage report (handler_preflight_epilogue.go) and the shared epilogue identity export moved the measured root to 19,569 production LOC at the same 68-file baseline. 2026-12-21: duration-scaled 15-minute to 3-hour editorial validation added four production lines to runner_editorial_budget.go; the ratchet follows the measured 19,573 LOC at the same 68-file baseline. 2026-12-21 (second ratchet): the certified-source-clip fallback field in builder.go added one production line, so the measured root is 19,574 LOC at the same 68-file baseline. Owner and deadline unchanged; further root growth still hard-fails. 2026-12-22: the job-failure wave (JF-01..JF-04 plus SG-11 fail-fast and SG-41 fail-safe) added typed stable failures, pre-TTS source certification, scene-ready fatal propagation, render progress clamping and DAG fingerprint lifecycle inside existing owner files (runner_retry.go, visual_coverage.go, scene_ready_coordinator.go, runner_localized_render.go, runner_dag_join_binding.go, runner_lifecycle.go); the measured root is 19,897 production LOC at the unchanged 68-file baseline, so the line budget follows by explicit ratchet. 2026-12-22 (final local verification): the SG-41 structured render counters and the ORCH-07 result-lock race fix added 125 production LOC; the measured root is 20,022 LOC at the unchanged file baseline, so the budget follows by explicit ratchet."
+      "note": "2026-12-12 re-ratchet to the measured 19,487 production LOC after the semantic preflight probe, the memoized background availability gate wiring and the shared editing-assets availability predicate landed. Owner and deadline unchanged; further root growth still hard-fails. 2026-12-20 re-ratchet to the measured 19,536 production LOC after the finaljob post-segment ordering editorial-budget lane (runner_editorial_budget.go and the payloadcheck/kernel policy support). 2026-12-20 (second ratchet): the epilogue preflight coverage report (handler_preflight_epilogue.go) and the shared epilogue identity export moved the measured root to 19,569 production LOC at the same 68-file baseline. 2026-12-21: duration-scaled 15-minute to 3-hour editorial validation added four production lines to runner_editorial_budget.go; the ratchet follows the measured 19,573 LOC at the same 68-file baseline. 2026-12-21 (second ratchet): the certified-source-clip fallback field in builder.go added one production line, so the measured root is 19,574 LOC at the same 68-file baseline. Owner and deadline unchanged; further root growth still hard-fails. 2026-12-22: the job-failure wave (JF-01..JF-04 plus SG-11 fail-fast and SG-41 fail-safe) added typed stable failures, pre-TTS source certification, scene-ready fatal propagation, render progress clamping and DAG fingerprint lifecycle inside existing owner files (runner_retry.go, visual_coverage.go, scene_ready_coordinator.go, runner_localized_render.go, runner_dag_join_binding.go, runner_lifecycle.go); the measured root is 19,897 production LOC at the unchanged 68-file baseline, so the line budget follows by explicit ratchet. 2026-12-22 (final local verification): the SG-41 structured render counters and the ORCH-07 result-lock race fix added 125 production LOC; the measured root is 20,022 LOC at the unchanged file baseline, so the budget follows by explicit ratchet. 2026-12-23: the job-waste fixes (pre-TTS word-budget gate in runner_phase_audio.go, render expectation re-projection in runner/execution.go and post-segment reprojection in runner_phase_voiceover_metrics.go) plus the ST wave landed; the measured root is 20,144 production LOC at the unchanged file baseline, so the budget follows by explicit ratchet."
     },
     {
       "path": "internal/platform/postgres/media",
@@ -151,7 +151,7 @@
       "owner": "delivery canonical platform owner",
       "completed_at": "2026-08-24",
       "status": "COMPLETED",
-      "resolution": "Phase 1: infrastructure/delivery deleted, 3 files migrated. Phase 2: application/assets/delivery dissolved, 7 files merged (mapper, admin_upload, configured_aliases, contracts_aliases, soundeffect_sidecar_test). ~106 consumers retargeted. Duplicate contracts_aliases merged. 19 files total under single canonical owner. \n\nPHASE 2 — CHIUSURA HOTSPOT (2026-11-23): 12 file alla registrazione, 11 oggi. Chiusa anche la doppia registrazione: questa path compariva sia tra gli hotspot attivi sia tra le migrazioni completate della fase internal/infrastructure/delivery.",
+      "resolution": "Phase 1: infrastructure/delivery deleted, 3 files migrated. Phase 2: application/assets/delivery dissolved, 7 files merged (mapper, admin_upload, configured_aliases, contracts_aliases, soundeffect_sidecar_test). ~106 consumers retargeted. Duplicate contracts_aliases merged. 19 files total under single canonical owner. \n\nPHASE 2 \u2014 CHIUSURA HOTSPOT (2026-11-23): 12 file alla registrazione, 11 oggi. Chiusa anche la doppia registrazione: questa path compariva sia tra gli hotspot attivi sia tra le migrazioni completate della fase internal/infrastructure/delivery.",
       "targets": [
         "internal/platform/delivery"
       ],
@@ -182,7 +182,7 @@
       "owner": "jobs migration owner",
       "completed_at": "2026-08-24",
       "status": "COMPLETED",
-      "resolution": "Fully migrated to internal/capabilities/jobs/{queue,worker,policy,outbox} (44 production files ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ 0); policy/orchestration in capabilities, persistence mechanics in platform/sqlite. Zero production imports remain.",
+      "resolution": "Fully migrated to internal/capabilities/jobs/{queue,worker,policy,outbox} (44 production files \u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2 0); policy/orchestration in capabilities, persistence mechanics in platform/sqlite. Zero production imports remain.",
       "targets": [
         "internal/capabilities/jobs/queue",
         "internal/capabilities/jobs/worker",
@@ -195,7 +195,7 @@
       "owner": "images migration owner",
       "completed_at": "2026-08-24",
       "status": "COMPLETED",
-      "resolution": "Fully migrated to internal/capabilities/images/{workflow,generation,delivery,persistence} (54 production files ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ 0). Zero production imports remain.",
+      "resolution": "Fully migrated to internal/capabilities/images/{workflow,generation,delivery,persistence} (54 production files \u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2 0). Zero production imports remain.",
       "targets": [
         "internal/capabilities/images/workflow",
         "internal/capabilities/images/generation",
@@ -250,7 +250,7 @@
       "owner": "application use-case migration owner",
       "completed_at": "2026-08-25",
       "status": "COMPLETED",
-      "resolution": "Root deleted from filesystem (2026-08-25). All use-case orchestration migrated to internal/capabilities (jobsÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢capabilities/jobs, imagesÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢capabilities/images, mediamemoryÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢capabilities/mediamemory, searchÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢capabilities/assets/search, pgvectorÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢capabilities/reconciliation+platform/pgvector, scriptsÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢capabilities/scripts). Zero production Go files remain; legacy import path banned via percheck_legacy_root_ban. Last deadline was 2026-12-31.",
+      "resolution": "Root deleted from filesystem (2026-08-25). All use-case orchestration migrated to internal/capabilities (jobs\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2capabilities/jobs, images\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2capabilities/images, mediamemory\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2capabilities/mediamemory, search\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2capabilities/assets/search, pgvector\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2capabilities/reconciliation+platform/pgvector, scripts\u00c3\u0192\u00c2\u00a2\u00c3\u00a2\u00e2\u201a\u00ac\u00c2\u00a0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u201e\u00a2capabilities/scripts). Zero production Go files remain; legacy import path banned via percheck_legacy_root_ban. Last deadline was 2026-12-31.",
       "targets": [
         "internal/capabilities"
       ]

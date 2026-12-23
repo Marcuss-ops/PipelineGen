@@ -115,6 +115,8 @@ func deriveErrorCode(err error, stage Stage) string {
 	switch {
 	case containsAny(errStr, "INCOMPLETE_RENDER_SET"):
 		return "INCOMPLETE_RENDER_SET"
+	case containsAny(errStr, "is not admitted"):
+		return "ASSET_NOT_REGISTERED"
 	// The semantic certification verdict (CERTIFIED=false) is the most actionable
 	// terminal class in the failure log — IMAGE FANOUT / CROSS-SCENE REUSE name
 	// the exact fix — but the generic heuristics below could never see it: the
@@ -124,6 +126,18 @@ func deriveErrorCode(err error, stage Stage) string {
 	// above are.
 	case containsAny(errStr, "CERTIFIED=false"):
 		return "SEMANTIC_CERTIFICATION_FAILED"
+	case containsAny(errStr, "context canceled", "context cancelled"):
+		// A sibling cancellation is not a provider timeout; name it so the
+		// class (FailureDeadline) and the code agree.
+		if stage == StageCompilingAudio {
+			return "COMPILING_AUDIO_CANCELLED"
+		}
+		return "AUDIO_COMPILE_CANCELLED"
+	case containsAny(errStr, "independent output ffprobe failed", "probe_timeout", "ffprobe exec: signal: killed"):
+		// A killed output probe measured nothing about the artifact; it must
+		// not be reported as a provider timeout (and must not trigger a
+		// re-render).
+		return "OUTPUT_PROBE_TIMEOUT"
 	case containsAny(errStr, "timeout", "deadline exceeded", "context deadline"):
 		return "PROVIDER_TIMEOUT"
 	// "not found" is deliberately ABSENT here. It is the one phrase that

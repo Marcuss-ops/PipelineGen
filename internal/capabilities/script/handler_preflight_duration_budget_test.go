@@ -92,9 +92,9 @@ func TestCollectDurationBudgetRejectsUnknownSegments(t *testing.T) {
 	env := &scriptpkg.GenerationEnvelopeV2{Items: []scriptpkg.GenerationItemV2{{
 		ID: "item-1", Language: "it",
 		ScriptParams: scriptpkg.ScriptSpec{
-			MinDurationMS: 10 * 60_000,
+			MinDurationMS:      10 * 60_000,
 			SourceTextVerbatim: true,
-			Segments:      []scriptpkg.ScriptSegment{{ID: "body", Kind: "verbatim", SourceText: ""}},
+			Segments:           []scriptpkg.ScriptSegment{{ID: "body", Kind: "verbatim", SourceText: ""}},
 		},
 	}}}
 	var report preflightReport

@@ -2,6 +2,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -10,6 +11,7 @@ import (
 	capcheckpoint "github.com/Marcuss-ops/PipelineGen/internal/capabilities/checkpoint"
 	scriptaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/duration"
 	media "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	"go.uber.org/zap"
@@ -407,6 +409,16 @@ func (r *Runner) renderAndCertifyFinalAudio(ctx context.Context, runID string, r
 				return renderErr
 			}); opErr != nil {
 				cause := fmt.Errorf("combined audio render failed: %w", opErr)
+				// A sibling overlay failure cancels this render. The audio
+				// branch sees a bare context.Canceled, but the real cause is
+				// already recorded in the deferred failure: report that one so
+				// the run is not diagnosed as "context canceled"
+				// (ENQUEUE_FAILED, 13 runs on 2026-12-23).
+				if errors.Is(opErr, context.Canceled) {
+					if pending, ok := ctx.Value(deferredAudioFailureKey{}).(*deferredAudioFailure); ok && pending != nil && pending.cause != nil {
+						cause = pending.cause
+					}
+				}
 				r.failExecutionStepBestEffort(ctx, exec, audioStep, cause)
 				r.failRunWithRetry(ctx, runID, StageCompilingAudio, cause)
 				return false
@@ -728,4 +740,37 @@ func durationShortfallAtRuntime(minDurationMS, measuredAudioMS int64) error {
 			"or correct min_duration_ms; do NOT deliver a shorter video",
 		DurationShortfallAtRuntimeCode,
 		float64(measuredAudioMS)/1000, float64(minDurationMS)/1000, float64(shortfall)/1000)
+}
+
+// wordBudgetShortfall refuses a run whose declared narration cannot reach the
+// payload's min_duration_ms BEFORE the first TTS call. The runtime certification
+// (durationShortfallAtRuntime) stays as the final defense, but on a long job it
+// fires only after every scene has been synthesized and compiled; a payload
+// whose word budget is already short is a deterministic contract failure that
+// must cost seconds, not tens of minutes.
+func wordBudgetShortfall(req contract.GenerateRequest) error {
+	spec := req.ScriptParams
+	if spec.MinDurationMS <= 0 {
+		return nil
+	}
+	estimate := duration.EstimateRequestDurationForLanguage(
+		spec, req.Intro, req.Outro, req.TTSRate, string(req.SourceLanguage))
+	if estimate.UnknownSegments > 0 {
+		// Not provable here: payloadcheck/preflight own the UNPROVEN verdict.
+		return nil
+	}
+	// A verbatim request's text is the narration; a generated run's budget is
+	// TargetWords. EstimateRequestDurationForLanguage already applies that
+	// contract, so a short estimate is a real shortfall.
+	if estimate.EstimatedMS >= spec.MinDurationMS {
+		return nil
+	}
+	deficitMS := spec.MinDurationMS - estimate.EstimatedMS
+	return fmt.Errorf(
+		"%s: declared narration is about %.1fs but min_duration_ms=%.1fs (%.1fs short); "+
+			"refusing to start TTS. Add narration text or raise target_words; "+
+			"do NOT reduce the requested runtime",
+		DurationShortfallAtRuntimeCode,
+		float64(estimate.EstimatedMS)/1000, float64(spec.MinDurationMS)/1000,
+		float64(deficitMS)/1000)
 }

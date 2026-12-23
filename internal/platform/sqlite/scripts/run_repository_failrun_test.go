@@ -65,3 +65,49 @@ func TestFailRunLeavesRetryOpen(t *testing.T) {
 	require.NoError(t, db.QueryRow(`SELECT finished_at FROM run_observability WHERE run_id=?`, runID).Scan(&finished))
 	require.False(t, finished.Valid, "a run with a scheduled retry must stay open")
 }
+
+// TestFailRunIsIdempotentAcrossStageUpdates pins JOBWASTE-05: a stage update
+// that moved updated_at used to make the terminal FailRun a lost transition,
+// leaving the run FAILED with no error (NO_ERROR_CODE). The failure verdict
+// must land even after a concurrent UpdateStage, and a second FailRun must be
+// an accepted no-op instead of an error.
+func TestFailRunIsIdempotentAcrossStageUpdates(t *testing.T) {
+	ctx := context.Background()
+	repo, db := newRunRepositoryTestRepo(t)
+	runID := "run-failrun-idempotent"
+	require.NoError(t, repo.Create(ctx, &scriptgen.GenerationRun{
+		ID: runID, Status: scriptgen.RunStatusRunning, CurrentStage: scriptgen.StageGeneratingVoiceovers,
+	}))
+	// A concurrent heartbeat/stage update changes updated_at.
+	require.NoError(t, repo.UpdateStage(ctx, runID, scriptgen.RunStatusRunning, scriptgen.StageCompilingAudio))
+
+	require.NoError(t, repo.FailRun(ctx, scriptgen.FailRunInput{
+		RunID: runID, FailedStage: scriptgen.StageCompilingAudio,
+		ErrorCode: "DURATION_SHORTFALL_AT_RUNTIME", ErrorMessage: "too short", AttemptCount: 1,
+	}))
+	var code, msg string
+	require.NoError(t, db.QueryRow(`SELECT error_code, error FROM run_observability WHERE run_id=?`, runID).Scan(&code, &msg))
+	require.Equal(t, "DURATION_SHORTFALL_AT_RUNTIME", code)
+	require.Equal(t, "too short", msg)
+
+	// A second terminal failure with the same verdict must be a no-op.
+	require.NoError(t, repo.FailRun(ctx, scriptgen.FailRunInput{
+		RunID: runID, FailedStage: scriptgen.StageCompilingAudio,
+		ErrorCode: "DURATION_SHORTFALL_AT_RUNTIME", ErrorMessage: "too short", AttemptCount: 1,
+	}))
+	require.NoError(t, db.QueryRow(`SELECT error_code FROM run_observability WHERE run_id=?`, runID).Scan(&code))
+	require.Equal(t, "DURATION_SHORTFALL_AT_RUNTIME", code)
+}
+
+// TestUpdateStageRefusesFailedWithoutFacts pins the silent-FAILED path: the
+// stage-only writer has no error facts, so it must refuse RunStatusFailed.
+func TestUpdateStageRefusesFailedWithoutFacts(t *testing.T) {
+	ctx := context.Background()
+	repo, _ := newRunRepositoryTestRepo(t)
+	runID := "run-updatestage-failed"
+	require.NoError(t, repo.Create(ctx, &scriptgen.GenerationRun{
+		ID: runID, Status: scriptgen.RunStatusRunning, CurrentStage: scriptgen.StageGeneratingVoiceovers,
+	}))
+	err := repo.UpdateStage(ctx, runID, scriptgen.RunStatusFailed, scriptgen.StageFailed)
+	require.Error(t, err, "UpdateStage must refuse a FAILED transition without failure facts")
+}

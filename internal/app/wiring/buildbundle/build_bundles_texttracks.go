@@ -13,6 +13,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -207,11 +208,17 @@ func BuildTextTrackBundle(
 	// application features; failed/missing Argos models fail the backfill and
 	// can be retried after installing the local language pair.
 	ollamaModel := resolveTranslationModel(mlCfg.TranslationPolicy)
+	// The service can start from any working directory: a relative
+	// python_scripts_dir / argos_package_dir silently loses the bridge script
+	// or the models and disables translation after the GPU renders. Resolve
+	// both at composition time.
+	scriptsDir := absolutePath(cfg.Paths.PythonScriptsDir)
+	packageDir := absolutePath(cfg.Paths.ArgosPackageDir)
 	server, argosErr := translation.NewArgosServerTranslator(
 		translation.ArgosServerConfig{
-			ScriptsDir: cfg.Paths.PythonScriptsDir,
+			ScriptsDir: scriptsDir,
 			PythonBin:  cfg.Paths.ArgosPythonBin,
-			PackageDir: cfg.Paths.ArgosPackageDir,
+			PackageDir: packageDir,
 			// Pivot pairs (it->en->pt/id/tr) run two CPU NMT passes on a long
 			// scene; the 60s adapter default timed out and failed whole
 			// languages. Keep the request bounded, but above the pivot cost.
@@ -231,7 +238,7 @@ func BuildTextTrackBundle(
 	}
 	materializerTranslator := clipTranslator
 	if materializerTranslator == nil {
-		materializerTranslator = unavailableTranslationPort{err: fmt.Errorf("local Argos translator unavailable; clip subtitle translation is disabled")}
+		materializerTranslator = unavailableTranslationPort{err: fmt.Errorf("local Argos translator unavailable; clip subtitle translation is disabled: %w", argosErr)}
 	}
 	translationModel := translation.ArgosTranslationModel
 	modelVersion := translation.ArgosTranslationModelVersion
@@ -524,6 +531,19 @@ func BuildMultilingualLanguageCSV(ml config.MultilingualConfig, filter func(asse
 // ActiveMultilingualConfig picks the nested media.multilingual config
 // when present and falls back to the legacy top-level Multilingual
 // block for back-compat tests and old YAMLs.
+// absolutePath resolves a configured path against the process working
+// directory, leaving empty values untouched.
+func absolutePath(path string) string {
+	path = strings.TrimSpace(path)
+	if path == "" || filepath.IsAbs(path) {
+		return path
+	}
+	if abs, err := filepath.Abs(path); err == nil {
+		return abs
+	}
+	return path
+}
+
 func ActiveMultilingualConfig(cfg *config.Config) config.MultilingualConfig {
 	if cfg == nil {
 		return config.MultilingualConfig{}

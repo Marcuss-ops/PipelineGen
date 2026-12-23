@@ -36,3 +36,11 @@ go test ./internal/capabilities/scripts -run 'LocalizedRenderCoalescerSharesExac
 ```
 
 Risultato 2026-12-23: tutti verdi (`ok`), `go build ./...` OK.
+
+## Deploy verificato — 2026-12-23 17:55 UTC
+
+- Binario: `st-wave-99bdeee73` (commit `99bdeee73` + wave ST), servizio `pipelinegen.service` attivo.
+- `/ready`: **ready**, `ready_blocked_by` assente, tutti i check verdi.
+- Preflight live: v18 → 422 (`PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`), v21 → `ok:true`.
+- Job v21 (`job_1798046380330001976_80c4cd52`): **SUCCEEDED**, 42,85 min, Drive
+  `1_ge4qJ17XCtnujMYOZLSMV5T2wSnO8Wx`, filmato pubblicato.
