@@ -233,3 +233,5 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   Tutti i 10 payload: `payloadlint` ok, preflight `ok=true`, 45 code da 1 clip, 48–49 min
   stimati. Tutto il resto (coda, watchdog, postille) fermato e riavviato: nuova coda
   `/tmp/geo_queue2.sh` ep01→ep10 (`job` ep01 inviato 19:25:22Z, Drive `- v2 clip originali`).
+- **2026-12-24 19:30** — - geo_ep01_ucraina_tregua_20261224 RUNNING 73% (render 12/49 (cache 0, fail 0))
+  - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
