@@ -237,6 +237,14 @@ func cmdGC(args []string) int {
 		if err := sweepErr; err != nil {
 			report.TotalErrors = append(report.TotalErrors, target.name+": "+err.Error())
 		}
+		// sweepGCFiles prunes the empty root itself; a finalize that opens
+		// <data>/finalize-staging/.staging/.partial afterwards fails with ENOENT
+		// ("no such file or directory", ep01 geopolitica 2026-12-24 19:37).
+		if apply && sweepErr == nil {
+			if _, statErr := os.Stat(target.path); os.IsNotExist(statErr) {
+				_ = os.MkdirAll(target.path, 0o755)
+			}
+		}
 		report.TotalBytes += entry.ReclaimBytes
 		report.Targets = append(report.Targets, entry)
 	}
@@ -301,7 +309,7 @@ func plural(n int, one, many string) string {
 // They are content-addressed and shared between runs, so an entry older than the
 // cutoff is not necessarily unreferenced.
 func sharedRunScratchTarget(name string) bool {
-	return name == "temp-materialized" || name == "temp-audioassets" || name == "final-job-fragments"
+	return name == "temp-materialized" || name == "temp-audioassets" || name == "final-job-fragments" || name == "finalize-staging"
 }
 
 // activeJobWorkspace returns the name of a job workspace whose newest write is
