@@ -207,3 +207,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 18:46** — - geo_ep06_guerra_ibrida_bigtech_20261224 RUNNING 74% (render 25/81 (cache 0, fail 0))
   - wack100_arresto_20261224 RUNNING 70% (render running)
   - coda: "idempotency_key": "geo_ep06_guerra_ibrida_bigtech_20261224.generate-20261224T184251Z" | }
+- **2026-12-24 18:51** — - geo_ep06_guerra_ibrida_bigtech_20261224 RUNNING 80% (render 58/81 (cache 0, fail 0))
+  - wack100_arresto_20261224 RUNNING 70% (render running)
+  - coda: "idempotency_key": "geo_ep06_guerra_ibrida_bigtech_20261224.generate-20261224T184251Z" | }
