@@ -484,6 +484,9 @@ run_submit_or_preflight() {
   waiting_for_children_reported=0
   waiting_for_drive_reported=0
   waiting_for_delivery_reported=0
+  queue_wait_started=$(date +%s)
+  queue_warn_seconds="${VELOX_QUEUE_WAIT_WARN_SECONDS:-2700}"
+  queue_wait_warned=0
   # ticket 05 (2026-12-16): wait on the lightweight /status long-poll while the
   # job is non-terminal, then fetch /full ONCE when it reaches a terminal state
   # (and keep /full for the post-terminal children/delivery tail).
@@ -510,6 +513,13 @@ run_submit_or_preflight() {
       new_revision=$(printf "%s" "$status_body" | jq -r ".revision // empty" 2>/dev/null || true)
       if [[ "$new_revision" =~ ^[0-9]+$ ]]; then status_revision=$new_revision; fi
       fast_status=$(printf "%s" "$status_body" | jq -r ".status // \"UNKNOWN\"" 2>/dev/null || echo UNKNOWN)
+      if [[ "$fast_status" == "QUEUED" || "$fast_status" == "PENDING" ]]; then
+        queue_wait_secs=$(( $(date +%s) - queue_wait_started ))
+        if (( queue_wait_secs >= queue_warn_seconds && queue_wait_warned == 0 )); then
+          echo "QUEUE_WAIT_BUDGET_EXCEEDED job_id=$job_id waited=${queue_wait_secs}s threshold=${queue_warn_seconds}s (TP-12: waiting in queue; no job was cancelled)" >&2
+          queue_wait_warned=1
+        fi
+      fi
       case "$fast_status" in
         SUCCEEDED|COMPLETED|SUCCESS|DONE|FAILED|ERROR|CANCELLED|REJECTED|DEAD_LETTER)
           full_polling=1

@@ -69,3 +69,14 @@ curl -fsS -X OPTIONS -o /dev/null -w '%{http_code}\n' https://<master>/api/v1/as
 
 - Master 51 `https://veloxmanager.duckdns.org/health` → HTTP 200, `version=1.4.100`, `commit=6cd028f68ec4`, `build_time=2026-12-23T15:43:47Z`.
 - `/health` **non** espone `service` né `routes_hash`; `/api/v1/jobs/capabilities` risponde 401 senza M2M token. Restano aperti i criteri lato Master/Worker.
+
+
+## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `066e7241`)
+
+- `/health` e `/ready` espongono ora `service` (`dataserver`), `version`, `commit`/`git_commit`, `build_time`, `routes_hash`, `route_count`, `contract_version` e `capabilities` derivate dal router.
+- `/api/v1/jobs/capabilities` include `routes`, `routes_hash`, `route_count`, `contract_capabilities` calcolati dal router montato (non più lista manoscritta).
+- Self-check all'avvio: `/ready` fallisce con `required-routes` se mancano `POST /api/v1/jobs/pre`, `POST /api/v1/jobs/:id/finalize`, `POST /api/v1/jobs/route-probe/finalize`, `POST /api/v1/assets/prewarm`, `GET /api/v1/jobs/capabilities`.
+- Deploy check fail-closed: `deploy/scripts/check-master-deploy.sh <base-url> [expected-commit]`.
+- Compatibilità contratto: header `X-Velox-Contract-Version` non supportato → 422 `CONTRACT_VERSION_UNSUPPORTED`.
+- Stabilità hash piano: test golden in `shared/contract/compiled_render_plan_v2_test.go` (hash canonico invariato al riordino asset).
+- Resta la prova live sul Master 51 (deploy + `/health` atteso + 0 `source_uri_rejected`).

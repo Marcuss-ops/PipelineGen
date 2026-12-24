@@ -164,3 +164,9 @@ questa sessione perché richiede il deploy Master 51.
 **Manca per la chiusura:** Prova live sul Master 51: `REMOTE_JOB_CANCELLED` con motivo remoto visibile e nessun risubmit automatico di `PREPARE`; job ID e trace. Deploy ≥ `3dc96533b` non presente (`/health` a `77ee35eeb`).
 
 **Evidenza disponibile:** test mirati verdi e codice nel commit `3dc96533b`; i job storici conservano ancora i vecchi codici. Riepilogo in `00-INDEX.md`.
+
+## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `066e7241`)
+
+- Il polling M2M espone ora anche `cancelled_by` (da `cancel_source`) e `cancelled_at` (colonna `jobs.cancelled_at` aggiunta alla proiezione `jobColumns`).
+- Test aggiornato in `enqueue_persistence_failure_test.go` sul job annullato.
+- Resta la prova live sul Master 51.

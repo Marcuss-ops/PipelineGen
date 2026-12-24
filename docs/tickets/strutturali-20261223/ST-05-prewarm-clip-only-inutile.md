@@ -78,3 +78,10 @@ go test ./internal/app/modules/script -run 'Prewarm|CollectMediaPlan' -count=1 -
 
 - Deploy del fix `a70b20d04` eseguito (server `6ad4d0278`, `/health` pulito) e canary `job_1798099075371201718_66d6ac98` `SUCCEEDED`.
 - Il prewarm però fallisce ancora: `HTTP 400 {"error":"source_uri_rejected","index":0}`. Il fix preferisce ora `drive_file_id` quando presente, ma per i frammenti/asset objectstore il catalogo non espone un drive id e la `source_uri` firmata dell'objectstore viene rifiutata dal Master (allowlist `ValidateExternalURL` lato Master 51). Serve una correzione lato Master (repo VeloxEditiingg) o la pubblicazione su un dominio ammesso: ticket ancora aperto.
+
+
+## Lato Master — diagnosi `source_uri_rejected` — 2026-12-24 (`VeloxEditiingg` commit `cbd5cf04`)
+
+- Il rifiuto nasce dall'allowlist SSRF del Master: l'objectstore pubblico di PipelineGen è un IP letterale (`77.93.152.122`) e con `VELOX_ALLOWED_EXTERNAL_DOMAINS` impostata un IP literal non matcha l'allowlist (`allowlist_miss`).
+- La risposta `400 source_uri_rejected` ora include `reason`, `host` e `message` (senza echiare la URL firmata), così il deploy check/diagnosi dice esattamente cosa aggiungere in allowlist.
+- Azione operativa sul Master 51: aggiungere l'host objectstore alla allowlist `VELOX_ALLOWED_EXTERNAL_DOMAINS` (oppure pubblicare l'objectstore su un dominio ammesso) e ridistribuire la release.

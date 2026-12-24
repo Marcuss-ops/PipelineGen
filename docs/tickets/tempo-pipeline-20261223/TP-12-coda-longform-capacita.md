@@ -61,3 +61,11 @@ go test ./internal/capabilities/script ./internal/app/modules/script -run 'Queue
 - Ultimo controllo 23/12: nessun commit nuovo per questo ticket; i gate di ammissione TP-01/02/03/06 sono ora tutti committati.
 
 **Commit:** `-` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
+
+
+## Decisione capacità e budget — 2026-12-24
+
+- **Decisione:** mantenere `jobs.script_longform_max_concurrent: 2` finché non esiste una misura di saturazione a valle (CPU/GPU/VRAM/Ollama/TTS/handoff) che mostri margine; non alzare a 3 "a sentimento".
+- Metriche già disponibili per il report per lane: `jobs_queue_depth{type,status}`, `jobs_oldest_pending_seconds{type}`, `job_run_queue_wait_seconds{job_type}`, `job_run_duration_seconds{job_type,status}`, `velox_queue_wait_ms`.
+- `scripts/submit-and-poll.sh` ora emette `QUEUE_WAIT_BUDGET_EXCEEDED` una volta quando l'attesa in coda supera `VELOX_QUEUE_WAIT_WARN_SECONDS` (default 2700s = 45 min), senza annullare il job.
+- Resta esterno: benchmark live di 3 video in sequenza con attesa media misurata.

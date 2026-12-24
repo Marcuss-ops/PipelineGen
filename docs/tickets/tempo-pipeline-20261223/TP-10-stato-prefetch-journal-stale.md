@@ -60,3 +60,11 @@ go test ./internal/app/modules/script ./internal/platform/... -run 'Journal|Bloc
 - Resta (repo `VeloxEditiingg`): `blocking_reason` derivato dall'ultimo evento valido, scadenza automatica delle issue stale, regressione sul caso 407/422 vs finalizer.
 
 **Commit:** `-` (lato Producer in `006e00008` + `1d7d3812e`) · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
+
+
+## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `066e7241`)
+
+- `blocking_reason` usa stati finalize precisi (`finalization_queued|running|retry_wait|failed`) e `finalize_commit_rejected` quando il payload riporta `idempotency_key_reused`/`finalize_idempotency_conflict`.
+- `prefetch_issue` porta `observed_at` e viene scaduta su evidenza successiva (`prefetch.asset_ready`, `prefetch.prefetch_prepared`, eventi `finalize.*`/`assembly.*`).
+- Aggiunta vista derivata `state_snapshot` nella risposta di polling (status, blocking_reason, dispatch_status, future_asset_plan, prefetch_issue, source_event/at).
+- Test di regressione aggiunti in `enqueue_persistence_prefetch_test.go` (issue stantia 407/422, stati finalize, snapshot).
