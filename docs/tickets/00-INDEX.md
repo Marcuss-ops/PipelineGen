@@ -2,6 +2,10 @@
 
 **Aggiornato:** 2026-12-24
 
+## Tempo di render dei longform — 2026-12-24 (wave RP)
+
+[Wave perf-render-20261224](perf-render-20261224/00-INDEX.md) — 1 ticket P0: un longform di 24 minuti costa 45 minuti di wall, 97,9% in `localized_render` (49 clip, `libx264` software, `render_concurrency=2`). Benchmark su clip reale: `h264_nvenc` 3,50 s vs `libx264` 9,23 s (2,6×). Passo 1 applicato: `render_concurrency` 2→6 nei builder geopolitica e wack100; passo 2 NVENC da provare. Postille e misure in [RP-01](perf-render-20261224/RP-01-render-localizzato-cpu-nvenc-concurrency.md).
+
 ## Qualità dei testi `script.generate` — 2026-12-24 (wave QT)
 
 [Wave qualita-testi-20261224](qualita-testi-20261224/00-INDEX.md) — 5/5 RISOLTI il 2026-12-24 (3 P0, 2 P1) con evidenza riproducibile e soluzione codice file-per-file: 33 payload longform con lo stesso boilerplate metodologico in 18/19 segmenti (29 SRT lo rileggono nel voiceover), 24 payload whack100 con istruzioni redazionali dentro `source_text`, filtri anti-meta IT/EN insufficienti (`segment_meta_commentary.go`), nessuna struttura narrativa nei payload, clip assegnate a rotazione, budget parole gonfiato col padding ed epilogo ripetuto. Riferimento di qualità: canale *Rap Savage* (Keefe D, 5.501 parole, 13 domande, 67 citazioni). Ordine: QT-01 → QT-02 → QT-03 → QT-05 → QT-04.

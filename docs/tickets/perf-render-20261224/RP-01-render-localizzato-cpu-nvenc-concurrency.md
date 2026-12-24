@@ -1,0 +1,137 @@
+# RP-01 — Il render locale costa 45 minuti per un longform: libx264 software e 2 lane
+
+**Stato:** APERTO (passo 1 applicato, misura da fare; passo 2 NVENC da provare)
+**Priorità:** P0
+**Area:** `ops/jobs/*/build_payloads.py` → `output.render.render_concurrency`;
+`config.yaml` → `video.codec`; `localized_render` (ffmpeg)
+
+## Sintomo
+
+Ogni longform da ~24 minuti di narrazione occupa ~45 minuti di wall. Il tempo non
+dipende dal modello, dal TTS o dall'assemblaggio: **quasi tutto è il render delle clip**.
+
+## Evidenza misurata (job `job_1798128186628371962_bacfaaf4`, 2026-12-24)
+
+`GET /api/jobs/job_1798128186628371962_bacfaaf4/full` → `timing`:
+
+```
+wall_ms                 2,706,606  (45,1 min)
+bottleneck_stage        localized_render   97,9 %
+critical_path:
+  localized_render      2,649,400 ms
+  voiceover                31,500 ms
+  post_writer_finalize     10,900 ms
+  remote_final_job          9,300 ms
+  persistence                  200 ms
+```
+
+49 render unit (4 intro + 45 post): `2649,4 s / 49 = 54,1 s` di wall per clip.
+Con `render_concurrency=2` ogni clip occupa **~108 s di lane**.
+
+### Perché è lento: chi encode e con cosa
+
+Al boot del server (`/tmp/pipelinegen_server.log`, 17:02:54):
+```
+registerClipRender: … "encoder":"libx264","preset":"veryfast","crf":23,
+"profile_width":1920,"profile_height":1080,"profile_fps_num":24,"profile_fps_den":1
+```
+`config.yaml` (video):
+```yaml
+codec: "libx264"
+preset: "veryfast"
+crf: 23
+encoder_threads: 4
+```
+Il commento in `config.yaml`:
+> GPU-required clip encoding: an NVENC runtime failure is terminal.
+> Use libx264 explicitly when CPU encoding is desired.
+
+Quindi si è scelto **esplicitamente** l'encoding CPU. La macchina ha una RTX A4000
+(16 GB) e `bin/ffmpeg-nvenc/ffmpeg` espone `h264_nvenc`; durante il render la GPU
+sta al 40% (memoria 10,9/16,3 GB).
+
+### Benchmark encoder (clip reale 1920×1080@24, 35 s, solo encoding)
+
+Comando:
+```bash
+f=scratch/assets/0211c3d281f0c87c471e8b9f16217f2e49a750518d61d565b5a26a97b12f58ab/source.mp4
+ffmpeg -i "$f" -c:v libx264 -preset veryfast -crf 23 -threads 4 -an out_x264.mp4
+./bin/ffmpeg-nvenc/ffmpeg -i "$f" -c:v h264_nvenc -preset p4 -rc vbr -cq 23 -b:v 0 -an out_nvenc.mp4
+```
+| Encoder | Tempo | Bitrate file (35 s) |
+|---|---:|---:|
+| libx264 veryfast crf23 threads4 | **9,23 s** | 4,3 MB |
+| h264_nvenc p4 cq23 | **3,50 s** | 8,6 MB |
+
+`h264_nvenc` è **2,6× più veloce** ma produce un file più grande a parità di CQ; da
+ricalibrare (cq più alto / vbr) se si adotta.
+
+### Perché il guadagno NVENC sul totale sarà minore
+
+`localized_render` per ogni clip esegue: decodifica del sorgente, resize al
+`foreground_scale_percent` (92), sfondo sfocato (`blur_source`, 16 px su 1080p),
+burn dei sottotitoli (libass), quindi encode. L'encode è solo una parte del costo: la
+forecast realistica del solo NVENC è **~30-40% in meno sul render**, non 2,6×.
+
+## Causa radice
+
+1. **Payload** — `render_concurrency=2` era il valore in tutti i builder dei longform
+   (`ops/jobs/geopolitica_10ep_20261224/build_payloads.py`,
+   `ops/jobs/wack100_5ep_20261224/build_payloads.py`), mentre `config.yaml` dichiara
+   `overlay_render_concurrency: 6` e un budget di "6 lanes × 4 thread = 24" core.
+2. **Config** — `video.codec: "libx264"` (CPU) su una macchina con GPU NVENC sprecata.
+3. `encoder_threads: 4` × 2 lane = 8 thread su 24 → CPU sotto-utilizzata durante il
+   render (verificare con `top`/load durante un job).
+
+## Soluzione
+
+### Passo 1 — concorrenza (APPLICATO 2026-12-24, misura in corso)
+
+Nei due builder:
+```python
+'render_concurrency': 6,   # era 2
+```
+Payload rigenerati (`geopolitica_10ep_20261224`, `wack100_5ep_20261224`).
+`payloadlint` ok. Effetto: le 49 clip sono smistate su 6 lane → atteso ~3× sul render
+(45 → ~15 min). **Da misurare sul primo episodio che parte dopo la modifica**
+(ep02 geopolitica, in coda).
+
+Rischio da verificare: 6 × (decode + blur + libass + x264) su 24 thread; se il blur
+o libass saturano la CPU si vedrà sul job e si ripiegherà su 4.
+
+### Passo 2 — NVENC (da provare, non applicato)
+
+```yaml
+# config.yaml (video)
+codec: "h264_nvenc"
+preset: "p4"
+```
+Poi restart e render di una clip di misura; controllare:
+- qualità percepita vs libx264 crf23;
+- dimensione file (col cq alto) e smalto del delivered;
+- eventuali differenze di certificazione (avcC / cache cold);
+- che `bin/ffmpeg-nvenc/ffmpeg` sia effettivamente usato dal renderer (log
+  `registerClipRender`).
+Revert immediato a `libx264` se qualcosa non torna.
+
+### Passo 3 (opzionale) — il blur come sospetto
+
+Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
+- `blur_source` a 16 px su 1080p è un filtro pesante; provarlo a 8 px o `none`;
+- confrontare il tempo di render con/senza `burn` dei sottotitoli.
+
+## Criteri di chiusura
+
+- Un longform completo arriva a **≤ 20 min** di wall.
+- Il timing del job mostra `localized_render` sceso di almeno 2×.
+- Nessuna regressione di qualità del video consegnato.
+
+## Postille
+
+- **2026-12-24 17:14** — coda geopolitica avviata (`/tmp/geo_queue.log`): ep01 v2 in
+  corso (`job_1798132014420606699_7c8ae957`, render 34/49, concurrency 2 in volo),
+  poi ep02…ep10 uno alla volta con `render_concurrency=6`. Wack100 ep01
+  (`job_1798132348579899756_b34b9514`) in render con concurrency 2 (submit
+  precedente alla modifica).
+- **2026-12-24 17:21** — benchmark libx264 vs NVENC eseguito (9,23 s vs 3,50 s su 35 s
+  1080p24). Da decidere il passo 2 dopo la misura del passo 1.
