@@ -79,3 +79,7 @@ go test ./internal/capabilities/scripts -run 'TestLocalizedRenderCoalescerShares
 
 - Nessuna misura live specifica ancora disponibile: i canary del 24/12 sono piccoli e i log `localized render staged` non isolano il numero di render coalesced.
 - Criterio live «meno render su code fixed-media ripetute» ancora da certificare con un job dedicato.
+
+## Aggiornamento verifica — 2026-12-24 08:57 UTC
+
+Canary `job_1798102611562933506_efcec988` (server `4a8555f99`): `job_inspect` mostra `render 9/9 (cache 0, fail 0)` su 9 placement, quindi nessun risparmio da coalescing in questo piano (placement non duplicate). La misura dedicata con code fixed-media identiche resta da eseguire; test offline verde.

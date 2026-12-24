@@ -85,3 +85,7 @@ go test ./internal/app/modules/script -run 'Prewarm|CollectMediaPlan' -count=1 -
 - Il rifiuto nasce dall'allowlist SSRF del Master: l'objectstore pubblico di PipelineGen è un IP letterale (`77.93.152.122`) e con `VELOX_ALLOWED_EXTERNAL_DOMAINS` impostata un IP literal non matcha l'allowlist (`allowlist_miss`).
 - La risposta `400 source_uri_rejected` ora include `reason`, `host` e `message` (senza echiare la URL firmata), così il deploy check/diagnosi dice esattamente cosa aggiungere in allowlist.
 - Azione operativa sul Master 51: aggiungere l'host objectstore alla allowlist `VELOX_ALLOWED_EXTERNAL_DOMAINS` (oppure pubblicare l'objectstore su un dominio ammesso) e ridistribuire la release.
+
+## Verifica post-deploy 2026-12-24 08:56 UTC (server `4a8555f99`)
+
+Canary `job_1798102611562933506_efcec988` ancora `HTTP 400 source_uri_rejected` (`assets=2`, `refreshed=0`) nel log prewarm: il fix Producer è attivo ma la misura `prewarm_assets_used == prewarm_assets_requested` resta bloccata dall'allowlist del Master. Criterio live non ancora soddisfatto.

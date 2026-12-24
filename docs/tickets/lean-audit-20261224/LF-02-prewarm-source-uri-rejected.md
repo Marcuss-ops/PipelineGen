@@ -117,3 +117,5 @@ contatore per l'allarme.
 ## Implementazione
 
 Implementazione 2026-12-24: il prewarm manifest invia un solo locator (Drive id vince e azzera `source_uri`) in `remote_final_job.go`; Master accetta `velox-asset://` canonico in `validateAssetPrewarmSourceURI`; test prewarm verdi. Manca canary live.
+
+**Verifica post-deploy 2026-12-24 08:56 UTC (server `4a8555f99`):** canary `job_1798102611562933506_efcec988` → log `asset prewarm starting ... assets=2` e `asset prewarm request failed (best effort) ... refreshed=0 err=HTTP 400: {"error":"source_uri_rejected","index":0}`. Il fix Producer è attivo ma il rifiuto persiste: il blocco residuo è l'allowlist Master (`VeloxEditiingg`, host objectstore `77.93.152.122` non in `VELOX_ALLOWED_EXTERNAL_DOMAINS`, commit Master `2c1f9aec` in attesa di push/release). Ticket resta IN CORSO/BLOCCATO lato Master.
