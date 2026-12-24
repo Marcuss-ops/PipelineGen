@@ -1329,6 +1329,41 @@ silently ignored field:
   config-aware `PayloadValidator` runs second (structural → semantic →
   config-aware order is intentional).
 
+## Longform story payload (QT-03)
+
+A longform generation payload must tell **one story**, not a list of themes. Build it with
+`ops/scripts/build_longform_story_payload.py` (tickets QT-03/04/05) from an `episode.json` that
+declares the arc; never hand-assemble `source_text` from templates.
+
+```bash
+refactored/scripts/with-velox-auth python3 ops/scripts/build_longform_story_payload.py \
+    episode.json -o payload.json
+```
+
+The builder fails closed on the story contract:
+
+- the first beat is `kind=cold_open` (human scene + thesis, ≤ 200 words);
+- the last beat is `kind=closing` with one direct question to the viewer;
+- the arc also carries at least one `context`, `escalation` and `turn` beat;
+- `hook`, `thesis`, `stakes`, `closing_question` are required fields of `episode.json`;
+- the text needs at least 3 concrete numbers/dates and at least one direct quote;
+- no `source_text` may contain editorial/method language (QT-01/QT-02 patterns);
+- each beat's `target_words` stays in 180–260 and the total budget is derived from the beats
+  (`target_words = Σ beats`, `min_total_words = 0.9×`, `min_words = 0.85×`, `max_total_words = 1.15×`);
+- clips are chosen per beat: curated `clips` win, otherwise `--auto-clips` queries
+  `POST /api/media/search` in `mode=ann` and keeps 1–2 clips that share a significant token with
+  the beat text; clips are never reused across beats and never repeated in consecutive beats.
+
+At preflight, `validateScriptSegmentShape` rejects:
+
+- a `source_text` that repeats its own sentence verbatim (QT-05);
+- the same sentence (>50 chars) shared by 3+ segment `source_text`s (QT-01 boilerplate guard);
+- a segment repeating the previous segment's `clip_id` (QT-04).
+
+The generated narration is then gated at runtime: a draft whose policy/meta ratio exceeds 0.20
+(QT-02) or whose verbatim-sentence repetition ratio exceeds 0.10 (QT-05) is discarded and the
+segment is re-generated instead of published.
+
 ## Checking a job file before submitting it
 
 `cmd/payloadlint` decodes and validates job files with the same gates as the

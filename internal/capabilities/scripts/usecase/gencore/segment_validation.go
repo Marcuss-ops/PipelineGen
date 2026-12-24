@@ -436,6 +436,9 @@ func (e *Engine) generateSegment(
 		candidate := segmentCandidateDraft(result)
 		actualWords := 0
 		draft := ""
+		if len(candidate) == 0 {
+			lastReasons = []string{"draft is empty or is editorial meta-commentary/repetition: write story facts, not reporting policy"}
+		}
 		if len(candidate) == 1 {
 			draft = candidate[0]
 			actualWords = textutil.CountWords(draft)

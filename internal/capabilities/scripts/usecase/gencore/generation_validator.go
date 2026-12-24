@@ -238,6 +238,28 @@ func validateScriptSegmentShape(sp scriptpkg.ScriptSpec, ref string) []string {
 		if s.TargetWords > 0 && s.MaxWords > 0 && s.MaxWords < s.TargetWords {
 			d = append(d, fmt.Sprintf("%s: script_params.segments[%d].max_words cannot be below target_words", ref, i))
 		}
+		// QT-05: un epitaffio/boilerplate ripetuto dentro lo stesso source_text
+		// triplica il testo senza aggiungere informazione.
+		if dup := repeatedSentenceInSegment(s.SourceText); dup != "" {
+			d = append(d, fmt.Sprintf("%s: script_params.segments[%d].source_text repeats its own sentence %q", ref, i, dup))
+		}
+	}
+	// QT-01: un source_text condiviso da molti segmenti è quasi sempre un
+	// boilerplate di padding, non contenuto. Lo rifiutiamo al preflight con il
+	// nome della frase, così il payload si corregge prima di bruciare un job.
+	if dup := duplicatedSourceSentence(sp.Segments, 3); dup != "" {
+		d = append(d, fmt.Sprintf("%s: script_params.segments share the same source_text sentence %q in 3+ segments (likely boilerplate): replace each segment's brief with its own story beat", ref, dup))
+	}
+	// QT-04: una clip ripetuta in segmenti consecutivi è quasi sempre tappabuchi.
+	// Il builder deve scegliere la clip che appartiene alla battuta.
+	last := ""
+	for i, s := range sp.Segments {
+		for _, cid := range s.ClipIDs {
+			if cid != "" && cid == last {
+				d = append(d, fmt.Sprintf("%s: script_params.segments[%d] repeats the previous segment's clip %q", ref, i, cid))
+			}
+			last = cid
+		}
 	}
 	return d
 }

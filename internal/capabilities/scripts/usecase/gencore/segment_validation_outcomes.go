@@ -34,6 +34,11 @@ func segmentCandidateDraft(result *ports.GenerationResult) []string {
 		if strings.TrimSpace(candidate[0]) == "" {
 			return nil
 		}
+		// QT-02 / QT-05: se il draft resta pieno di policy o si ripete, non è
+		// pubblicabile: il chiamante lo tratta come bozza non valida e riprova.
+		if tooMuchMeta(candidate[0]) || tooMuchRepetition(candidate[0]) {
+			return nil
+		}
 	}
 	return candidate
 }

@@ -2,6 +2,10 @@
 
 **Aggiornato:** 2026-12-24
 
+## Qualità dei testi `script.generate` — 2026-12-24 (wave QT)
+
+[Wave qualita-testi-20261224](qualita-testi-20261224/00-INDEX.md) — 5/5 RISOLTI il 2026-12-24 (3 P0, 2 P1) con evidenza riproducibile e soluzione codice file-per-file: 33 payload longform con lo stesso boilerplate metodologico in 18/19 segmenti (29 SRT lo rileggono nel voiceover), 24 payload whack100 con istruzioni redazionali dentro `source_text`, filtri anti-meta IT/EN insufficienti (`segment_meta_commentary.go`), nessuna struttura narrativa nei payload, clip assegnate a rotazione, budget parole gonfiato col padding ed epilogo ripetuto. Riferimento di qualità: canale *Rap Savage* (Keefe D, 5.501 parole, 13 domande, 67 citazioni). Ordine: QT-01 → QT-02 → QT-03 → QT-05 → QT-04.
+
 ## Audit architetturale — 2026-12-24 (wave ARCH)
 
 [Wave arch-audit-20261224](arch-audit-20261224/00-INDEX.md) — 12 ticket (4 P0, 6 P1, 2 P2) con evidenza riproducibile e soluzione file-per-file: 115 edge `platform → capabilities`, 157 import `capabilities → platform`, cyclo budget rosso (32 regressioni, hotspot cc 104), 4 semafori globali di package, 1.379 `map[string]any`, 93 `context.Background/TODO` di codice, 81 goroutine non strutturate, 211 funzioni dead-code, SSOT duplicata (`channels.Channel` vs `asset.CategoryChannel`, doppio `CommitIndexRequestTx`), 257 package con ≤2 file, 7 GB di artefatti untracked nel worktree.

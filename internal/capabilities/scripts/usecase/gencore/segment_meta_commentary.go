@@ -40,6 +40,23 @@ var sourceInstructionSentencePatterns = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)^\s*(do not|don't|never)\b`),
 	regexp.MustCompile(`(?i)\bclip description\b`),
 	regexp.MustCompile(`(?i)\bwrite\s+(?:a|an|about)\b`),
+	// QT-01: il boilerplate "metodo" che i builder longform del 22/12 hanno
+	// appeso a ogni source_text. È dichiarativo, non imperativo, quindi i
+	// pattern del ticket 53 non lo vedevano. Rimuoverlo prima del prompt evita
+	// che un modello piccolo lo espanda in narrazione.
+	regexp.MustCompile(`(?i)^\s*in questa parte è utile fermarsi\b`),
+	regexp.MustCompile(`(?i)\buna dichiarazione va mantenuta nel suo contesto\b`),
+	regexp.MustCompile(`(?i)\bun['’]interpretazione va attribuita a chi la propone\b`),
+	regexp.MustCompile(`(?i)\bse due ricostruzioni divergono\b`),
+	regexp.MustCompile(`(?i)\bcerchiamo invece quali elementi le distinguono\b`),
+	regexp.MustCompile(`(?i)(?:^|\s)è\s+così\s+che\s+il\s+racconto\s+resta\s+comprensibile(?:\s|$)`),
+	regexp.MustCompile(`(?i)\bogni conclusione deve quindi restare proporzionata\b`),
+	regexp.MustCompile(`(?i)\ble clip aiutano a seguire le parole e le domande\b`),
+	// I source_text whack100 (24 payload) portano istruzioni redazionali vere.
+	regexp.MustCompile(`(?i)^\s*treat the clip as a limited source\b`),
+	regexp.MustCompile(`(?i)^\s*compare this material with\b`),
+	regexp.MustCompile(`(?i)^\s*develop the chapter topic using\b`),
+	regexp.MustCompile(`(?i)\bfocus for this passage:\s*`),
 }
 
 // generatedMetaCommentaryPatterns match prose that talks about the script
@@ -60,6 +77,25 @@ var generatedMetaCommentaryPatterns = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)\bthe\s+narration\s+(?:must|should)\b`),
 	regexp.MustCompile(`(?i)\bthis\s+(?:segment|narration)\s+(?:must|should)\b`),
 	regexp.MustCompile(`(?i)\bdo\s+not\s+mention\s+(?:the\s+)?(?:instructions|prompt)\b`),
+	// QT-02: disclaimer normativi generati dal modello quando il brief o la
+	// guideline chiedono "attribuzione"/"incertezza". Sono policy, non storia.
+	regexp.MustCompile(`(?i)\bthe job is simple\b`),
+	regexp.MustCompile(`(?i)\bstart with the sequence not the thumbnail\b`),
+	regexp.MustCompile(`(?i)\bkeep the (?:names|timeline) straight\b`),
+	regexp.MustCompile(`(?i)\bthis breakdown treats\b`),
+	regexp.MustCompile(`(?i)\bwe will keep the question mark visible\b`),
+	regexp.MustCompile(`(?i)\bthat makes the story slower to tell\b`),
+	regexp.MustCompile(`(?i)\bkeep the claims attributed to the people making them\b`),
+	regexp.MustCompile(`(?i)\bseparate what the clips actually show from what commentators infer\b`),
+	regexp.MustCompile(`(?i)\ba (?:booking|charge|arrest) is not a verdict\b`),
+	regexp.MustCompile(`(?i)\bthis distinction matters to everyone\b`),
+	regexp.MustCompile(`(?i)\bthat distinction is everything\s*[.!]`),
+	regexp.MustCompile(`(?i)\bun['’]interpretazione deve essere chiaramente attribuita\b`),
+	regexp.MustCompile(`(?i)\buna dichiarazione deve rimanere saldamente ancorata\b`),
+	regexp.MustCompile(`(?i)\bqualsiasi interpretazione deve essere attribuita\b`),
+	regexp.MustCompile(`(?i)(?:^|\s)è\s+necessario\s+analizzare\s+attentamente\s+i\s+termini(?:\s|$)`),
+	regexp.MustCompile(`(?i)\bogni affermazione deve essere mantenuta nel suo contesto\b`),
+	regexp.MustCompile(`(?i)\bse un passaggio emerge solo in forma indiretta\b`),
 }
 
 // stripSourceInstructionSentences removes directive sentences from a model
