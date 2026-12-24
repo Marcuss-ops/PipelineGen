@@ -1,6 +1,6 @@
 # AC-08 · Audit `context.Background()` e goroutine senza `recover`
 
-**Stato:** APERTO
+**Stato:** PARZIALE (3 hot-spot corretti; check archcheck e sweep goroutine da completare)
 **Priorità:** P2
 **Area:** 121 occorrenze di `context.Background()` in codice non-test; 81 `go func(...)` senza recover
 **Evidenza:** grep su `internal/` e `cmd/` (esclusi i test). Concentrazione:
@@ -157,3 +157,19 @@ go build ./... && go vet ./...
   devono stare in allowlist, non essere "sistemati".
 - Non aggiungere `recover` muti: ogni recover deve loggare (panic + nome della goroutine).
 - Non usare `context.TODO()` come scorciatoia: fallisce lo stesso check.
+
+
+## Esito parziale — 2026-12-24
+
+Corretti i casi di richiesta individuati nel ticket:
+- `internal/capabilities/script/handler_preflight_split.go`: `backgroundAvailableFunc(ctx)` deriva il
+  contesto della richiesta con timeout 5s (non più `context.Background()`).
+- `internal/capabilities/images/search/provider_drive.go`: `Search(ctx, ...)` propaga il ctx.
+- `internal/capabilities/images/storage_download.go`: cleanup con `context.WithoutCancel(ctx)` +
+  timeout 30s.
+
+Nota: l'helper sicuro per goroutine esiste già (`pkg/concurrent.SafeGo` / `SafeGoFunc`, con
+recovery e metrica `panicsRecovered`) — i 81 `go func` vanno migrati a quello, non a un nuovo helper.
+
+Restano: sweep dei restanti `context.Background()` nei package di richiesta e la regola
+`no_context_background_in_request_paths` in `cmd/archcheck` (con allowlist).

@@ -50,7 +50,9 @@ func (s *ImageStorageService) downloadAndIngest(ctx context.Context, slug, imgUR
 		// second call (e.g. on retry) is a no-op. We log on
 		// failure rather than swallowing the error silently so
 		// staging-dir pressure is observable in production.
-		if releaseErr := s.sourceStager.Release(context.Background(), prepared.CleanupToken); releaseErr != nil && s.log != nil {
+		releaseCtx, releaseCancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
+		defer releaseCancel()
+		if releaseErr := s.sourceStager.Release(releaseCtx, prepared.CleanupToken); releaseErr != nil && s.log != nil {
 			s.log.Warn("downloadAndIngest: staged source release failed (best-effort)",
 				zap.String("local_path", prepared.LocalPath),
 				zap.String("source_url", imgURL),

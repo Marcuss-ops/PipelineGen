@@ -34,12 +34,12 @@ func (p *DriveImageProvider) Name() detail.ImageProvider { return detail.Provide
 
 func (p *DriveImageProvider) Healthy(_ context.Context) error { return nil }
 
-func (p *DriveImageProvider) Search(_ context.Context, query string, _ RetrievalSearchOptions) ([]RetrievalSearchResult, error) {
+func (p *DriveImageProvider) Search(ctx context.Context, query string, _ RetrievalSearchOptions) ([]RetrievalSearchResult, error) {
 	slug := strings.TrimSpace(query)
 	if slug == "" {
 		return nil, nil
 	}
-	hits := p.bridge.SearchBySlug(context.Background(), slug, 1)
+	hits := p.bridge.SearchBySlug(ctx, slug, 1)
 	out := make([]RetrievalSearchResult, 0, len(hits))
 	for _, url := range hits {
 		out = append(out, RetrievalSearchResult{

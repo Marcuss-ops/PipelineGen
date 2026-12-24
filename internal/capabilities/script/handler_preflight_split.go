@@ -2,6 +2,7 @@ package script
 
 import (
 	"context"
+	"time"
 	"fmt"
 	"strings"
 
@@ -46,7 +47,7 @@ func (h *HandlerGenerate) collectPreflightBackground(ctx context.Context, env *s
 				report.recordBackgroundResolved(plate.ID)
 				continue
 			}
-			plate, skipped, err := policy.SelectAvailableBackground(item.MotionSeed, item.ChannelID, h.backgroundAvailableFunc())
+			plate, skipped, err := policy.SelectAvailableBackground(item.MotionSeed, item.ChannelID, h.backgroundAvailableFunc(ctx))
 			if err != nil {
 				report.Warnings = append(report.Warnings, fmt.Sprintf(
 					"%s: BACKGROUND_PLATE_NONE_AVAILABLE: nessun plate del pool è disponibile; il job usa lo sfondo neutro (%v)", label, err))
@@ -85,7 +86,7 @@ func (h *HandlerGenerate) collectPreflightBackground(ctx context.Context, env *s
 // backgroundAvailableFunc adapts the wired reader to the policy predicate.
 // The interface intentionally stays one method: a reader that cannot memoize
 // still works, it just asks once per candidate.
-func (h *HandlerGenerate) backgroundAvailableFunc() func(string) bool {
+func (h *HandlerGenerate) backgroundAvailableFunc(ctx context.Context) func(string) bool {
 	if h == nil || h.preflightBackground == nil {
 		return nil
 	}
@@ -93,7 +94,9 @@ func (h *HandlerGenerate) backgroundAvailableFunc() func(string) bool {
 		return fn.AvailableFunc()
 	}
 	return func(assetID string) bool {
-		ok, _, _ := h.preflightBackground.BackgroundAvailable(context.Background(), assetID)
+		queryCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+		defer cancel()
+		ok, _, _ := h.preflightBackground.BackgroundAvailable(queryCtx, assetID)
 		return ok
 	}
 }
