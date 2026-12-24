@@ -64,3 +64,9 @@ go test ./internal/app/modules/script ./internal/capabilities/script -run 'Prewa
 
 - Log 23/12 notturno: prewarm verso il Master fallito con `HTTP 400 {"error":"source_uri_rejected"}` su tutti i job; `buildFinalJobPrewarmItems` preferiva `source_uri` anche quando il catalogo aveva `drive_file_id`.
 - Fix applicato in `internal/app/modules/script/remote_final_job_prewarm.go` (preferenza `drive_file_id` in step 1 e 1b) + test `TestBuildFinalJobPrewarmItemsPrefersDriveIDOverSourceURI`; in attesa di deploy e nuovo job con `prewarm_assets_used == prewarm_assets_requested`.
+
+
+## Verifica post-deploy — 2026-12-24 08:05 UTC
+
+- Fix `a70b20d04` deployato su `6ad4d0278`, canary `job_1798099075371201718_66d6ac98` riuscito.
+- Prewarm ancora rifiutato dal Master: `HTTP 400 source_uri_rejected`, perché per gli asset objectstore/senza drive id invia la signed `source_uri` (host non in allowlist del Master 51). Criterio live `used == requested` non ancora soddisfatto; serve intervento lato Master.

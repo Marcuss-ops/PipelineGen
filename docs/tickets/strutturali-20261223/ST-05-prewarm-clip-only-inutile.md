@@ -72,3 +72,9 @@ go test ./internal/app/modules/script -run 'Prewarm|CollectMediaPlan' -count=1 -
 
 - Canary clip-only del 23/12: prewarm richiesto ma rifiutato dal Master (`HTTP 400 source_uri_rejected`) per il bug del locator (vedi TP-13) — fix in attesa di deploy.
 - La misura `prewarm_assets_used == prewarm_assets_requested` si potrà fare solo dopo il deploy del fix del locator.
+
+
+## Verifica post-deploy — 2026-12-24 08:05 UTC
+
+- Deploy del fix `a70b20d04` eseguito (server `6ad4d0278`, `/health` pulito) e canary `job_1798099075371201718_66d6ac98` `SUCCEEDED`.
+- Il prewarm però fallisce ancora: `HTTP 400 {"error":"source_uri_rejected","index":0}`. Il fix preferisce ora `drive_file_id` quando presente, ma per i frammenti/asset objectstore il catalogo non espone un drive id e la `source_uri` firmata dell'objectstore viene rifiutata dal Master (allowlist `ValidateExternalURL` lato Master 51). Serve una correzione lato Master (repo VeloxEditiingg) o la pubblicazione su un dominio ammesso: ticket ancora aperto.
