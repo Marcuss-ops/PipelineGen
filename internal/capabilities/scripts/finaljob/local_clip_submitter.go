@@ -2,19 +2,18 @@ package finaljob
 
 // LocalClipSubmitter is the official local final assembler for clip-only runs
 // (ST-02 / VS-17). It builds the final MP4 from the certified localized renders
-// in canonical timeline order and muxes the certified final audio with a
-// stream copy, then returns the same durable receipt shape as the remote Master.
-// It never reads logs, never scans temporary directories and never re-encodes:
-// the plan comes from result.CanonicalTimeline and the bytes from
-// result.LocalizedRenders.
+// in canonical timeline order using EffectiveVideoSegments() and muxes the
+// certified final audio, then returns the same durable receipt shape as the
+// remote Master.
 //
-// It is selected by finalization.mode=local|auto (default remote). A run with
-// overlays or no certified renders is refused (auto falls back to the Master).
+// It is selected by finalization.mode=local|auto (default remote). Plans that
+// require stock window preparation (mixed/stock_only/stock_bindings), overlays,
+// or segments lacking a rendered visual are refused (auto falls back to the
+// Master).
 
 import (
 	"context"
 	"fmt"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	"io"
 	"os"
 	"os/exec"
@@ -24,6 +23,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // LocalClipFinalizerConfig wires the local assembler.
@@ -61,9 +61,42 @@ func NewLocalClipSubmitter(cfg LocalClipFinalizerConfig) *LocalClipSubmitter {
 	return &LocalClipSubmitter{ffmpeg: ffmpeg, tempRoot: strings.TrimSpace(cfg.TempRoot), run: run}
 }
 
+func buildRenderIndex(renders []contract.LocalizedRenderResult) (byExact map[string]contract.LocalizedRenderResult, byClip map[string]contract.LocalizedRenderResult) {
+	byExact = make(map[string]contract.LocalizedRenderResult, len(renders))
+	byClip = make(map[string]contract.LocalizedRenderResult, len(renders))
+	for _, r := range renders {
+		if !strings.EqualFold(strings.TrimSpace(r.Status), "RENDERED") || strings.TrimSpace(r.LocalPath) == "" {
+			continue
+		}
+		clip := strings.TrimSpace(r.ClipID)
+		if clip == "" {
+			continue
+		}
+		key := fmt.Sprintf("%s|%d", clip, r.SourceInUS)
+		if _, ok := byExact[key]; !ok {
+			byExact[key] = r
+		}
+		if prev, ok := byClip[clip]; !ok || r.DurationUS > prev.DurationUS {
+			byClip[clip] = r
+		}
+	}
+	return byExact, byClip
+}
+
+func lookupRender(byExact, byClip map[string]contract.LocalizedRenderResult, clipID string, sourceInUS int64) (contract.LocalizedRenderResult, bool) {
+	if r, ok := byExact[fmt.Sprintf("%s|%d", clipID, sourceInUS)]; ok {
+		return r, true
+	}
+	if r, ok := byClip[clipID]; ok && sourceInUS >= 0 && (r.DurationUS == 0 || sourceInUS <= r.DurationUS) {
+		return r, true
+	}
+	return contract.LocalizedRenderResult{}, false
+}
+
 // CanAssemble reports whether this result is a pure clip-only plan the local
-// assembler can join without losing overlays: certified renders exist, the
-// canonical timeline exists and no overlay composition is pending.
+// assembler can join without losing overlays or skipping narration visuals:
+// certified renders exist for EVERY video segment on the canonical timeline,
+// and no overlay composition is pending.
 func (s *LocalClipSubmitter) CanAssemble(result *contract.GenerateResult) bool {
 	if s == nil || result == nil {
 		return false
@@ -77,30 +110,34 @@ func (s *LocalClipSubmitter) CanAssemble(result *contract.GenerateResult) bool {
 	if result.OverlayPlan != nil && len(result.OverlayPlan.Items) > 0 {
 		return false
 	}
-	// Every timeline segment must carry a clip visual; a pure narration/stock
-	// segment (no ClipAssetID) would be skipped by AssembleClipPlan and then
-	// truncated/desynced by ffmpeg -shortest.
 	if len(result.CanonicalTimeline.Segments) == 0 {
 		return false
 	}
+	byExact, byClip := buildRenderIndex(result.LocalizedRenders)
+	if len(byClip) == 0 {
+		return false
+	}
 	for _, segment := range result.CanonicalTimeline.Segments {
-		hasClip := false
-		for _, intent := range segment.EffectiveAudioIntents() {
-			if strings.TrimSpace(intent.ClipAssetID) != "" {
-				hasClip = true
-				break
-			}
-		}
-		if !hasClip {
+		videos := segment.EffectiveVideoSegments()
+		if len(videos) == 0 {
 			return false
 		}
-	}
-	for _, r := range result.LocalizedRenders {
-		if strings.EqualFold(strings.TrimSpace(r.Status), "RENDERED") && strings.TrimSpace(r.LocalPath) != "" {
-			return true
+		for _, v := range videos {
+			clipID := strings.TrimSpace(v.AssetID)
+			if clipID == "" {
+				return false
+			}
+			inUS := v.SourceInUS
+			if v.Freeze {
+				inUS = 0
+			}
+			r, ok := lookupRender(byExact, byClip, clipID, inUS)
+			if !ok || strings.TrimSpace(r.LocalPath) == "" {
+				return false
+			}
 		}
 	}
-	return false
+	return true
 }
 
 // LocalClipPlacement is one certified localized render on the final timeline.
@@ -110,68 +147,63 @@ type LocalClipPlacement struct {
 	SourceIn int64
 	OffsetUS int64
 	Duration int64
+	Freeze   bool
 	Render   contract.LocalizedRenderResult
 }
 
-// AssembleClipPlan maps the canonical timeline's clip intents onto the
-// certified localized renders in timeline order. Any placement without a
-// matching rendered artifact is a hard error: shipping a shorter video while
-// reporting success is the silent gap this assembler must not create.
+// AssembleClipPlan maps the canonical timeline's EffectiveVideoSegments onto
+// the certified localized renders in exact timeline order. Any segment without
+// a visual or any placement without a rendered artifact is a hard error:
+// shipping a shorter video while reporting success is forbidden.
 func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, error) {
 	if result == nil || result.CanonicalTimeline == nil {
 		return nil, fmt.Errorf("local clip finalizer: canonical timeline is missing")
 	}
-	type renderKey struct {
-		clip string
-		in   int64
-	}
-	renders := make(map[renderKey]contract.LocalizedRenderResult, len(result.LocalizedRenders))
-	for _, r := range result.LocalizedRenders {
-		if !strings.EqualFold(strings.TrimSpace(r.Status), "RENDERED") {
-			continue
-		}
-		key := renderKey{clip: strings.TrimSpace(r.ClipID), in: r.SourceInUS}
-		if _, exists := renders[key]; !exists {
-			renders[key] = r
-		}
-	}
+	byExact, byClip := buildRenderIndex(result.LocalizedRenders)
 	var placements []LocalClipPlacement
-	// Every timeline intent becomes a placement, even when two segments reuse
-	// the same clip and source_in: dropping the repeat shortened the joined
-	// video, and ffmpeg's -shortest then cut the narration at that point
-	// (ep01: 38 of 49 placements -> 17:31 instead of 24:29).
+	var totalUS int64
 	for _, segment := range result.CanonicalTimeline.Segments {
-		for _, intent := range segment.EffectiveAudioIntents() {
-			clipID := strings.TrimSpace(intent.ClipAssetID)
+		videos := segment.EffectiveVideoSegments()
+		if len(videos) == 0 {
+			return nil, fmt.Errorf("local clip finalizer: segment %q has no visual video segments", segment.ID)
+		}
+		for _, v := range videos {
+			clipID := strings.TrimSpace(v.AssetID)
 			if clipID == "" {
-				continue
+				return nil, fmt.Errorf("local clip finalizer: segment %q has a video segment with empty asset_id", segment.ID)
 			}
-			key := renderKey{clip: clipID, in: intent.SourceInUS}
-			render, ok := renders[key]
+			lookupIn := v.SourceInUS
+			if v.Freeze {
+				lookupIn = 0
+			}
+			render, ok := lookupRender(byExact, byClip, clipID, lookupIn)
 			if !ok {
-				return nil, fmt.Errorf("local clip finalizer: no certified render for clip %q source_in=%d (scene %s)", clipID, intent.SourceInUS, segment.ID)
+				return nil, fmt.Errorf("local clip finalizer: no certified render for clip %q source_in=%d (scene %s)", clipID, v.SourceInUS, segment.ID)
 			}
 			if _, err := os.Stat(render.LocalPath); err != nil {
 				return nil, fmt.Errorf("local clip finalizer: certified render %q missing on disk at %s: %w", clipID, render.LocalPath, err)
 			}
-			duration := intent.TimelineDurationUS
+			duration := v.TimelineDurationUS
+			if duration <= 0 {
+				duration = v.SourceDurationUS
+			}
 			if duration <= 0 {
 				duration = render.DurationUS
 			}
 			if duration <= 0 {
-				duration = intent.SourceDurationUS
-			}
-			if duration <= 0 {
 				return nil, fmt.Errorf("local clip finalizer: clip %q has no duration on the timeline", clipID)
 			}
+			offset := segment.TimelineStartUS + v.TimelineOffsetUS
 			placements = append(placements, LocalClipPlacement{
 				SceneID:  segment.ID,
 				ClipID:   clipID,
-				SourceIn: intent.SourceInUS,
-				OffsetUS: intent.TimelineOffsetUS,
+				SourceIn: v.SourceInUS,
+				OffsetUS: offset,
 				Duration: duration,
+				Freeze:   v.Freeze,
 				Render:   render,
 			})
+			totalUS += duration
 		}
 	}
 	if len(placements) == 0 {
@@ -180,6 +212,9 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 	sort.SliceStable(placements, func(i, j int) bool {
 		return placements[i].OffsetUS < placements[j].OffsetUS
 	})
+	if result.FinalAudio != nil && result.FinalAudio.DurationUS > 0 && totalUS < result.FinalAudio.DurationUS-5_000_000 {
+		return nil, fmt.Errorf("local clip finalizer: video coverage %d us is shorter than final audio %d us", totalUS, result.FinalAudio.DurationUS)
+	}
 	return placements, nil
 }
 
@@ -205,23 +240,71 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 	if err := os.MkdirAll(joinDir, 0o755); err != nil {
 		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: mkdir %s: %w", joinDir, err)
 	}
-	concatPath := filepath.Join(joinDir, "concat.txt")
+	needsReencode := false
 	var concat strings.Builder
-	for _, p := range placements {
-		fmt.Fprintf(&concat, "file '%s'\nduration %.6f\n", strings.ReplaceAll(p.Render.LocalPath, "'", "'\\''"), float64(p.Duration)/1_000_000)
+	for i, p := range placements {
+		segPath := p.Render.LocalPath
+		srcIn := p.SourceIn - p.Render.SourceInUS
+		if srcIn < 0 {
+			srcIn = 0
+		}
+		durDelta := p.Render.DurationUS - p.Duration
+		if p.Freeze || srcIn > 250_000 || durDelta > 250_000 || (p.Render.DurationUS > 0 && p.Duration > p.Render.DurationUS+250_000) {
+			needsReencode = true
+			trimmed := filepath.Join(joinDir, fmt.Sprintf("seg_%04d.mp4", i))
+			var args []string
+			if p.Freeze {
+				args = []string{
+					"-hide_banner", "-loglevel", "error", "-y",
+					"-sseof", "-0.1", "-i", p.Render.LocalPath,
+					"-frames:v", "1", "-vf", "tpad=stop_mode=clone:stop_duration=" + fmt.Sprintf("%.6f", float64(p.Duration)/1_000_000),
+					"-an", "-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "21", "-b:v", "0",
+					"-pix_fmt", "yuv420p", "-r", "24", "-video_track_timescale", "90000", trimmed,
+				}
+			} else {
+				args = []string{
+					"-hide_banner", "-loglevel", "error", "-y",
+					"-ss", fmt.Sprintf("%.6f", float64(srcIn)/1_000_000),
+					"-i", p.Render.LocalPath,
+					"-t", fmt.Sprintf("%.6f", float64(p.Duration)/1_000_000),
+					"-an", "-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "21", "-b:v", "0",
+					"-pix_fmt", "yuv420p", "-r", "24", "-video_track_timescale", "90000", trimmed,
+				}
+			}
+			if err := s.run(ctx, s.ffmpeg, args...); err != nil {
+				return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: trim segment %d (%s): %w", i, p.ClipID, err)
+			}
+			segPath = trimmed
+		}
+		fmt.Fprintf(&concat, "file '%s'\n", strings.ReplaceAll(segPath, "'", "'\\''"))
 	}
+	concatPath := filepath.Join(joinDir, "concat.txt")
 	if err := os.WriteFile(concatPath, []byte(concat.String()), 0o644); err != nil {
 		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: write concat list: %w", err)
 	}
 	outputPath := filepath.Join(joinDir, "final_video.mp4")
-	args := []string{
-		"-hide_banner", "-loglevel", "error", "-y",
-		"-f", "concat", "-safe", "0", "-i", concatPath,
-		"-i", result.FinalAudio.Path,
-		"-map", "0:v:0", "-map", "1:a:0",
-		"-c:v", "copy", "-c:a", "copy",
-		"-movflags", "+faststart",
-		"-shortest", outputPath,
+	var args []string
+	if needsReencode {
+		args = []string{
+			"-hide_banner", "-loglevel", "error", "-y",
+			"-f", "concat", "-safe", "0", "-i", concatPath,
+			"-i", result.FinalAudio.Path,
+			"-map", "0:v:0", "-map", "1:a:0",
+			"-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "21", "-b:v", "0",
+			"-pix_fmt", "yuv420p", "-r", "24", "-c:a", "copy",
+			"-movflags", "+faststart",
+			"-shortest", outputPath,
+		}
+	} else {
+		args = []string{
+			"-hide_banner", "-loglevel", "error", "-y",
+			"-f", "concat", "-safe", "0", "-i", concatPath,
+			"-i", result.FinalAudio.Path,
+			"-map", "0:v:0", "-map", "1:a:0",
+			"-c:v", "copy", "-c:a", "copy",
+			"-movflags", "+faststart",
+			"-shortest", outputPath,
+		}
 	}
 	if err := s.run(ctx, s.ffmpeg, args...); err != nil {
 		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: ffmpeg concat/mux: %w", err)

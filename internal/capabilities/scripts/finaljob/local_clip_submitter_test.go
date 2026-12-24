@@ -30,11 +30,19 @@ func clipResult(t *testing.T, tmp string) *contract.GenerateResult {
 		DurationUS: 10_000_000,
 		Segments: []capabilityaudio.TimelineSegment{
 			{ID: "chapter-01", Index: 0, TimelineStartUS: 0, DurationUS: 5_000_000,
+				VideoSegments: []capabilityaudio.VideoSegment{{
+					AssetID: "clip-a", SourceInUS: 0, SourceDurationUS: 5_000_000,
+					TimelineOffsetUS: 0, TimelineDurationUS: 5_000_000,
+				}},
 				AudioIntents: []capabilityaudio.AudioIntent{{
 					Mode: capabilityaudio.AudioClip, ClipAssetID: "clip-a", SourceInUS: 0,
 					TimelineOffsetUS: 0, TimelineDurationUS: 5_000_000,
 				}}},
 			{ID: "chapter-02", Index: 1, TimelineStartUS: 5_000_000, DurationUS: 5_000_000,
+				VideoSegments: []capabilityaudio.VideoSegment{{
+					AssetID: "clip-b", SourceInUS: 1000, SourceDurationUS: 5_000_000,
+					TimelineOffsetUS: 0, TimelineDurationUS: 5_000_000,
+				}},
 				AudioIntents: []capabilityaudio.AudioIntent{{
 					Mode: capabilityaudio.AudioClip, ClipAssetID: "clip-b", SourceInUS: 1000,
 					TimelineOffsetUS: 5_000_000, TimelineDurationUS: 5_000_000,
@@ -80,7 +88,9 @@ func TestAssembleClipPlanKeepsRepeatedClipPlacements(t *testing.T) {
 	tmp := t.TempDir()
 	result := clipResult(t, tmp)
 	// Make chapter-02 reuse the clip of chapter-01.
-	seg := result.CanonicalTimeline.Segments[1]
+	seg := &result.CanonicalTimeline.Segments[1]
+	seg.VideoSegments[0].AssetID = "clip-a"
+	seg.VideoSegments[0].SourceInUS = 0
 	seg.AudioIntents[0].ClipAssetID = "clip-a"
 	seg.AudioIntents[0].SourceInUS = 0
 	placements, err := AssembleClipPlan(result)
