@@ -183,3 +183,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 18:05** — - geo_ep04_riarmo_europa_si_vis_pacem_20261224 RUNNING 77% (render 41/80 (cache 0, fail 0))
   - wack100_arresto_20261224 RUNNING 70% (render running)
   - coda: "idempotency_key": "geo_ep04_riarmo_europa_si_vis_pacem_20261224.generate-20261224T175042Z" | }
+- **2026-12-24 18:11** — - geo_ep04_riarmo_europa_si_vis_pacem_20261224 RUNNING 82% (render 64/80 (cache 0, fail 0))
+  - wack100_arresto_20261224 RUNNING 70% (render running)
+  - coda: "idempotency_key": "geo_ep04_riarmo_europa_si_vis_pacem_20261224.generate-20261224T175042Z" | }
