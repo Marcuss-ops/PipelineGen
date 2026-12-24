@@ -1,6 +1,6 @@
 # AC-10 · `cmd/folderhierarchy` viola `thin_command`
 
-**Stato:** APERTO
+**Stato:** CHIUSO (codice+test)
 **Priorità:** P2
 **Area:** `cmd/folderhierarchy/main.go`
 **Evidenza:** unica violazione `thin_command` in `archcheck` (tutte le altre sono di dimensione):
@@ -154,3 +154,11 @@ violazioni. Se la soglia è a righe, verificare il numero massimo accettato in
 - Non spostare il resolver HTTP in capabilities: è un adapter, va in `platform/` o resta accanto al
   comando se non riusabile.
 - Non lasciare `os.Exit` dentro il package di business.
+
+
+## Esito — 2026-12-24
+
+- Nuovo package `internal/capabilities/adminmedia/folderhierarchy`: `types.go`, `resolve.go`,
+  `run.go`, `pgstore.go`, test `run_test.go` (5 test: closure, 403→missing, dry-run, apply, loader).
+- `cmd/folderhierarchy/main.go` 435 → 114 LOC: solo flag, compose, stampa.
+- `Run(ctx, Options, Deps)` non fa os.Exit né stampa: output identico (testo/JSON).
