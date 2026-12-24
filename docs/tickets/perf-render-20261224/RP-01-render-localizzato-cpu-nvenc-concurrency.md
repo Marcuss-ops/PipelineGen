@@ -219,3 +219,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 19:06** — - geo_ep07_russia_impero_geografia_20261224 RUNNING 77% (render 34/72 (cache 0, fail 0))
   - wack100_arresto_20261224 RUNNING 70% (render running)
   - coda: "idempotency_key": "geo_ep07_russia_impero_geografia_20261224.generate-20261224T185949Z" | }
+- **2026-12-24 19:11** — - geo_ep07_russia_impero_geografia_20261224 RUNNING 82% (render 62/72 (cache 0, fail 0))
+  - wack100_arresto_20261224 RUNNING 70% (render running)
+  - coda: "idempotency_key": "geo_ep07_russia_impero_geografia_20261224.generate-20261224T185949Z" | }
