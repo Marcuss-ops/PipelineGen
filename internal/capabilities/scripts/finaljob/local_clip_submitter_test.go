@@ -121,6 +121,24 @@ func TestCanAssembleRefusesOverlays(t *testing.T) {
 	}
 }
 
+// TestCanAssembleRefusesNonClipVoiceoverSegment: mixed plans with narration
+// scenes that carry no ClipAssetID must fall back to the remote Master instead
+// of being skipped by AssembleClipPlan and truncated by ffmpeg -shortest.
+func TestCanAssembleRefusesNonClipVoiceoverSegment(t *testing.T) {
+	tmp := t.TempDir()
+	result := clipResult(t, tmp)
+	result.CanonicalTimeline.Segments = append(result.CanonicalTimeline.Segments, capabilityaudio.TimelineSegment{
+		ID: "nar-01", Index: 2, TimelineStartUS: 10_000_000, DurationUS: 5_000_000,
+		AudioIntents: []capabilityaudio.AudioIntent{{
+			Mode: capabilityaudio.AudioVoiceover, TimelineOffsetUS: 10_000_000, TimelineDurationUS: 5_000_000,
+		}},
+	})
+	submitter := NewLocalClipSubmitter(LocalClipFinalizerConfig{FFmpegPath: "ffmpeg", TempRoot: tmp})
+	if submitter.CanAssemble(result) {
+		t.Fatal("result with non-clip voiceover segment must not be locally assembled")
+	}
+}
+
 // TestLocalSubmitFinalJobReturnsCertifiedReceipt pins the receipt contract:
 // the assembled file is hashed and measured, and the status is SUCCEEDED.
 func TestLocalSubmitFinalJobReturnsCertifiedReceipt(t *testing.T) {

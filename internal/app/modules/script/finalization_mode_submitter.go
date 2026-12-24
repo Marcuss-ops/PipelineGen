@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"go.uber.org/zap"
 )
@@ -55,12 +56,28 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 	}
 	switch s.mode {
 	case "local":
+		if finaljob.NeedsStockWindowPreparation(req) {
+			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=local: mixed/stock plans (%q, %d stock bindings) must be rendered by the remote Master; use mode=auto or mode=remote", req.MediaMode, len(req.StockBindings))
+		}
 		if !s.localCanAssemble(result) {
-			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=local: result is not an assemblable clip-only plan (overlays or missing renders); use mode=auto to fall back to the Master")
+			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=local: result is not an assemblable clip-only plan (overlays, non-clip voiceover segments, or missing renders); use mode=auto to fall back to the Master")
 		}
 		observability.FinalJobOwnerDecisionsTotal.WithLabelValues("local", "configured_local").Inc()
 		return s.local.SubmitFinalJob(ctx, runID, req, result)
 	case "auto":
+		if finaljob.NeedsStockWindowPreparation(req) {
+			if s.remote == nil {
+				return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=auto: mixed/stock plan requires the remote Master and none is wired")
+			}
+			if s.log != nil {
+				s.log.Info("finalization.mode=auto: mixed/stock plan routed to the remote Master",
+					zap.String("run_id", runID),
+					zap.String("media_mode", string(req.MediaMode)),
+					zap.Int("stock_bindings", len(req.StockBindings)))
+			}
+			observability.FinalJobOwnerDecisionsTotal.WithLabelValues("remote", "needs_stock").Inc()
+			return s.remote.SubmitFinalJob(ctx, runID, req, result)
+		}
 		if s.localCanAssemble(result) {
 			if s.log != nil {
 				s.log.Info("finalization.mode=auto: clip-only plan assembled locally",

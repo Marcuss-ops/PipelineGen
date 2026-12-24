@@ -77,6 +77,24 @@ func (s *LocalClipSubmitter) CanAssemble(result *contract.GenerateResult) bool {
 	if result.OverlayPlan != nil && len(result.OverlayPlan.Items) > 0 {
 		return false
 	}
+	// Every timeline segment must carry a clip visual; a pure narration/stock
+	// segment (no ClipAssetID) would be skipped by AssembleClipPlan and then
+	// truncated/desynced by ffmpeg -shortest.
+	if len(result.CanonicalTimeline.Segments) == 0 {
+		return false
+	}
+	for _, segment := range result.CanonicalTimeline.Segments {
+		hasClip := false
+		for _, intent := range segment.EffectiveAudioIntents() {
+			if strings.TrimSpace(intent.ClipAssetID) != "" {
+				hasClip = true
+				break
+			}
+		}
+		if !hasClip {
+			return false
+		}
+	}
 	for _, r := range result.LocalizedRenders {
 		if strings.EqualFold(strings.TrimSpace(r.Status), "RENDERED") && strings.TrimSpace(r.LocalPath) != "" {
 			return true
