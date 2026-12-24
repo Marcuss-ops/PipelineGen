@@ -28,9 +28,14 @@ def _parse_ts(value):
     if not value:
         return None
     try:
-        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
     except ValueError:
         return None
+    # --since arrives without a timezone while row timestamps carry one; a naive
+    # timestamp would raise TypeError on comparison and abort the whole listing.
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
 
 
 def _minutes(a, b):
