@@ -275,3 +275,5 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   - coda: "idempotency_key": "geo_ep02_usa_cina_terre_rare_20261224.generate-20261224T203246Z" | }
 - **2026-12-24 20:42** — - geo_ep03_taiwan_pacifico_chip_20261224 RUNNING 75% (render 27/71 (cache 0, fail 0))
   - coda: "idempotency_key": "geo_ep03_taiwan_pacifico_chip_20261224.generate-20261224T203938Z" | }
+- **2026-12-24 20:47** — - geo_ep03_taiwan_pacifico_chip_20261224 RUNNING 83% (render 62/71 (cache 0, fail 0))
+  - coda: "idempotency_key": "geo_ep03_taiwan_pacifico_chip_20261224.generate-20261224T203938Z" | }
