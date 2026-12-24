@@ -66,3 +66,9 @@ go test ./internal/app/modules/script -run 'Prewarm|CollectMediaPlan' -count=1 -
 - [ ] Evidenza live: un nuovo job clip-only final mostra
       `prewarm_offered_assets ≈ clip del piano` e `prewarm_wasted_bytes` vicino a 0, con
       `prewarm_used_assets > 0`.
+
+
+## Aggiornamento verifica — 2026-12-24 08:00 UTC
+
+- Canary clip-only del 23/12: prewarm richiesto ma rifiutato dal Master (`HTTP 400 source_uri_rejected`) per il bug del locator (vedi TP-13) — fix in attesa di deploy.
+- La misura `prewarm_assets_used == prewarm_assets_requested` si potrà fare solo dopo il deploy del fix del locator.

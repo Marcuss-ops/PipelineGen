@@ -128,3 +128,9 @@ Dopo il deploy: rilanciare la wave clip (14 job / 276 segmenti), verificare `ffp
 Evidenza live parziale (23/12 11:39Z): il servizio attivo (build dirty `a2b64265e`, che contiene il primo commit TP-15 `907a68445` ma non le rifiniture `1d7d3812e`) espone già `/metrics` con `ffprobe_probe_total{cache="hit"} 2`, `ffprobe_probe_total{cache="miss"} 1`, `ffprobe_probe_seconds_sum 2.07`, `ffprobe_probe_seconds_count 1`: cache e metriche sono attive in produzione. La misura sulla wave completa resta bloccata dal deploy (vedi TP-14).
 
 **Commit:** `907a68445` + `1d7d3812e` · **Verifica:** test elencati sopra e `-race` verdi; `check-tickets.sh` ok; suite completa verde a `aab78a866`, dettaglio post-TP-15 in [00-INDEX](00-INDEX.md).
+
+
+## Aggiornamento verifica — 2026-12-24 08:00 UTC
+
+- `/metrics` (Bearer `METRICS_AUTH_TOKEN`) esposto dal processo `d4daf1113`; dopo il riavvio del 24/12 07:35Z i contatori `ffprobe_probe_total` non hanno ancora serie (nessun probe miss/hit registrato). I canary del 24/12 usano asset materializzati in cache e non generano probe ffprobe.
+- `video_certificate_cache_entries 0`, `ffprobe_inflight 0`. La misura sulla wave (276 segmenti) resta da fare dopo job reali con clip nuove.

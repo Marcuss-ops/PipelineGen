@@ -62,4 +62,13 @@ go test ./internal/platform/postgres/media ./internal/kernel/event ./internal/ap
 - Test di composizione esteso in `outbox_media_registration_test.go` per `pgmedia.EventAssetCertificationDecision`; test unitario in `outbox_ack_handler_test.go`.
 - Resta: deploy e 24h di log outbox senza `no handler registered for event type`.
 
+**Evidenza live 2026-12-24:** server `d4daf1113` attivo dalle 07:35 UTC; `journalctl -u pipelinegen --since "2026-12-24 00:00" | grep -c asset.certification.decision` → **0** (nessun errore `no handler registered`). La finestra di 24 h si completa domani mattina; fino ad allora il ticket resta PRONTO.
+
 **Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
+
+
+## Aggiornamento verifica — 2026-12-24 08:00 UTC
+
+- Deploy attivo `d4daf1113` (23/12 20:06Z, riavvio 24/12 07:35Z).
+- `journalctl -u pipelinegen.service` dal 23/12 20:06Z al 24/12 08:00Z: **0** occorrenze di `no handler registered for event type`.
+- Finestra 24h completa alle 20:06Z del 24/12; il criterio si spunta a fine finestra se resta 0.

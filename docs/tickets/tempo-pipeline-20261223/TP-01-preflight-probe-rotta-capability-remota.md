@@ -63,4 +63,6 @@ VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh ops/jobs/longform_batch_202612
 - Wiring e preflight già presenti nel working tree; `go test ./internal/platform/remotejob ./internal/capabilities/script ./internal/app/modules/script` verde.
 - Resta: deploy del Producer e un preflight negativo reale contro il Master 51.
 
+**Evidenza live 2026-12-24 (server `d4daf1113`):** `/health` del Producer riporta `release_sha=d4daf1113`, `git_dirty=false`; `/ready` 200. Preflight negativo registrato: `VELOX_PREFLIGHT_ONLY=1 …finaljob-v18` → `ok:false` con `PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`; preflight positivo `…finaljob-v21` e `whack100_arrested_v23` → `ok:true`. Resta da esercitare live il caso «Master senza rotta» (serve un Master di prova o un payload contro un master manomesso).
+
 **Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

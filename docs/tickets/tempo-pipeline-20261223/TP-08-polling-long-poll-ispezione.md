@@ -65,3 +65,10 @@ python3 ops/tools/job_inspect.py --help
 - Resta: misurare `GET`/job dopo il deploy (atteso ≤3).
 
 **Commit:** `006e00008` + `1d7d3812e` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok. Test Python `ops/tools/tests/test_job_inspect.py` 4 passed.
+
+
+## Aggiornamento verifica — 2026-12-24 08:00 UTC
+
+- Long-poll osservato in produzione nei log (`GET /api/jobs/:id/status?wait=25s&since_revision=N`).
+- Sui canary del 24/12 il wrapper ha emesso 4–6 richieste di stato per job (job<60s), non ancora ≤3 su un job che attraversa il final job remoto.
+- `job_inspect.py` disponibile e testato; `--probe-metrics` operativo. Criterio ≤3 richieste ancora da misurare su un job finale lungo.

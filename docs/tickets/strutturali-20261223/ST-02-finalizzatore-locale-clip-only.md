@@ -96,3 +96,9 @@ go test ./internal/app/modules/script -run 'FinalizationMode' -count=1
 - `finalization.mode=auto` è il rollout consigliato per un canary clip-only.
 - Se in futuro un piano clip-only contiene overlay, `auto` continua a usare il Master: il
   rollout non rompe nulla.
+
+
+## Evidenza live — 2026-12-23 19:06 UTC
+
+- Job `job_1798052783051134933_6d5b72ca` (canary clip-only, `finalization.mode=auto`) registra `finalization.mode=auto: clip-only plan assembled locally` e consegna `final_video` su Drive (`file_id=1UrQ9N2iBa_pVym3OzXvX7NC5K6bbYbSe`, `size_bytes=3683846`, `duration_video_s=32.568`, `final_mp4_sha256=46d25c72b6ec43435da0bcb2b652ef5189c47aa0ba69da198c57504b08e1dc63`) senza passare dal Master.
+- Confronto con lo stesso payload in modalità remota: in corso con il canary del 24/12.

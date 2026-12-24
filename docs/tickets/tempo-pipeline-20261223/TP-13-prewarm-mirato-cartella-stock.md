@@ -56,3 +56,9 @@ go test ./internal/app/modules/script ./internal/capabilities/script -run 'Prewa
 - Resta: misura live `PrewarmOfferedAssets == PrewarmUsedAssets` su un job riuscito.
 
 **Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
+
+
+## Aggiornamento verifica — 2026-12-24 08:00 UTC
+
+- Log 23/12 notturno: prewarm verso il Master fallito con `HTTP 400 {"error":"source_uri_rejected"}` su tutti i job; `buildFinalJobPrewarmItems` preferiva `source_uri` anche quando il catalogo aveva `drive_file_id`.
+- Fix applicato in `internal/app/modules/script/remote_final_job_prewarm.go` (preferenza `drive_file_id` in step 1 e 1b) + test `TestBuildFinalJobPrewarmItemsPrefersDriveIDOverSourceURI`; in attesa di deploy e nuovo job con `prewarm_assets_used == prewarm_assets_requested`.

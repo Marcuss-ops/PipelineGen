@@ -44,11 +44,11 @@ git status --short   # deve essere vuoto dopo i commit
 
 ## Criteri di chiusura
 
-- [ ] `git status` pulito sul repository attivo: tutti i fix della wave committati con riferimento al ticket.
-- [ ] `go build ./... && go test ./...` verde con esito allegato.
-- [ ] Producer, Master 51 e Worker 57 sulla versione attesa dopo il deploy (`/health`).
-- [ ] `check-tickets.sh` passa sui file della wave.
-- [ ] Un job Whack completo consegnato con i nuovi gate attivi.
+- [x] `git status` pulito sul repository attivo: tutti i fix della wave committati con riferimento al ticket. (2026-12-24: `git status --short` vuoto in `refactored/`)
+- [x] `go build ./... && go test ./...` verde con esito allegato. (2026-12-24: build OK; `go test ./... -count=1` → 382 pacchetti ok, 0 FAIL, `TEST_EXIT=0`)
+- [ ] Producer, Master 51 e Worker 57 sulla versione attesa dopo il deploy (`/health`). Producer sì: `release_sha=d4daf1113`, `git_dirty=false`; Master 51 su `v1.4.100` (`6cd028f6` = `origin/main` del repo Master); Worker 57 non raggiungibile in SSH da questo host.
+- [x] `check-tickets.sh` passa sui file della wave. (2026-12-24: `✅ check-tickets: 17 file(s) OK`)
+- [ ] Un job Whack completo consegnato con i nuovi gate attivi. (serve il via dell'operatore: i 3 submit Whack partono al segnale)
 
 ## Non fare
 
@@ -71,4 +71,21 @@ git status --short   # deve essere vuoto dopo i commit
 - Passi corretti per sbloccare: pushare i commit su `origin/main` (o allineare il ramo concordato), attendere che l'altra sessione committi/chiuda i propri file, poi `scripts/build-release.sh` e `scripts/deploy/deploy-release.sh <sha> --drain`.
 - Lato Master/Worker (`../.external/VeloxEditiingg`, clone locale dietro `origin/main`): `origin/main` ha già `version`/`commit`/`build_time` in `/health` ma non `service`/`routes_hash`, non deriva `/api/v1/jobs/capabilities` dal router e non ha la scadenza automatica delle issue prefetch: TP-09/10/12 restano PARZIALI.
 
+## Stato operativo — 2026-12-24
+
+- **Producer allineato:** il servizio locale gira `release_sha=d4daf1113`, `git_dirty=false`, `build_time=2026-12-23T20:05:53Z` (`/health`), `/ready` HTTP 200. Il lavoro della wave è quindi distribuito sul Producer.
+- **Verifica riprodotta il 24/12 su `d4daf1113`:** `VELOX_PREFLIGHT_ONLY=1` con `whack100_...-finaljob-v18` → `ok:false` (`PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`, chapter-01 ~56s vs clip 38s); `...-finaljob-v21` → `ok:true`; `whack100_arrested_v23` → `ok:true`.
+- **Suite completa:** `go build ./...` OK; `go test ./... -count=1` → 382 pacchetti ok, 0 FAIL, `TEST_EXIT=0` (07:47–07:56 UTC).
+- **Master 51:** `https://veloxmanager.duckdns.org/health` → `version=1.4.100`, `commit=6cd028f6…`, `status=healthy`. `6cd028f6` è esattamente `origin/main` del repo Master (`VeloxEditiingg`), che contiene `GET /api/v1/jobs/capabilities` e le rotte di probe.
+- **Worker 57 (`57.129.132.133`):** SSH rifiutato (`Permission denied (publickey)`), quindi deploy/verifica del Worker non sono eseguibili da questo host.
+- **Non ancora eseguibile:** job Whack completo con i nuovi gate (serve il via dell'operatore).
+
 **Commit:** `eb13b53e9`, `76d0d6ae3`, `ab35e32c1`, `84c1516ea`, `6e7115900`, `006e00008`, `758c3bbbb`, `7dc4dde78`, `a2b64265e`, `907a68445`, `1d7d3812e` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
+
+
+## Aggiornamento verifica — 2026-12-24 08:00 UTC
+
+- Producer: `/health` = `git_commit=d4daf1113`, `git_dirty=false`, `release_sha=d4daf1113`, `started_at=2026-12-24T07:35:47Z`; worktree pulito.
+- Master 51: versione 1.4.100 (`6cd028f68ec4`) via `/health`; nessun `routes_hash`/`service` (vedi TP-09).
+- Worker 57: non verificabile da questa workstation.
+- `check-tickets.sh` sui quattro alberi del 23/12: 41 file OK.

@@ -60,4 +60,12 @@ curl -fsS -X OPTIONS -o /dev/null -w '%{http_code}\n' https://<master>/api/v1/as
 - Ultimo controllo 23/12: nessuna modifica ulteriore in `refactored/`; il working tree principale contiene modifiche non committate di un'altra sessione (non di questa wave) e non è usato come evidenza.
 - Resta (repo `VeloxEditiingg` / Master 51): `/health` con servizio+versione+commit+rotte, capability derivate dal router, self-check all'avvio, deploy check automatico, test di compatibilità versione.
 
+**Evidenza live 2026-12-24:** `https://veloxmanager.duckdns.org/health` → `{"build_time":"1.4.100-2026-12-23T15:43:47Z","commit":"6cd028f68ec4cac81959b8ad2ae0be4094458dea","grpc":{…},"status":"healthy","version":"1.4.100"}`. Il commit `6cd028f6` è la testa di `origin/main` del repo Master (`VeloxEditiingg`), che monta `GET /api/v1/jobs/capabilities`, `POST/OPTIONS /api/v1/jobs/pre`, `POST/OPTIONS /api/v1/jobs/route-probe/finalize`, `POST/OPTIONS /api/v1/assets/prewarm` (`DataServer/internal/handlers/server/pipeline/routes.go`). Residuo reale: `/health` del Master espone solo `version/build_time/commit/grpc/status` — mancano `service`, `routes_hash` e `capabilities`; restano anche self-check all'avvio, deploy check automatico e test di compatibilità versione, nel repo `VeloxEditiingg`. Le rotte non sono probe-abili senza credenziali M2M (401 con token admin: `m2m_token_rejected`).
+
 **Commit:** `-` (lato Producer in `eb13b53e9`) · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
+
+
+## Aggiornamento verifica — 2026-12-24 08:00 UTC
+
+- Master 51 `https://veloxmanager.duckdns.org/health` → HTTP 200, `version=1.4.100`, `commit=6cd028f68ec4`, `build_time=2026-12-23T15:43:47Z`.
+- `/health` **non** espone `service` né `routes_hash`; `/api/v1/jobs/capabilities` risponde 401 senza M2M token. Restano aperti i criteri lato Master/Worker.

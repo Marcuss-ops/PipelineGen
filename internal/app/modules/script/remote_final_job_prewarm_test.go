@@ -9,6 +9,7 @@ import (
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/finaljob"
+	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/remotejob"
 )
 
@@ -159,5 +160,35 @@ func TestFinalJobPrewarmPoolNeededSkipsClipOnly(t *testing.T) {
 		if !finalJobPrewarmPoolNeeded(scriptgen.GenerateRequest{MediaMode: mode}) {
 			t.Fatalf("mode %q must keep the stock-pool prewarm", mode)
 		}
+	}
+}
+
+func TestBuildFinalJobPrewarmItemsPrefersDriveIDOverSourceURI(t *testing.T) {
+	const clip = "clip-drive-id"
+	sha := fmt.Sprintf("%064d", 7)
+	adapter := &RemoteFinalJobAdapter{
+		media: &pgmedia.MediaSearcher{},
+		resolved: map[string]map[string]any{
+			"objectstore:" + clip: {
+				"asset_id":      clip,
+				"sha256":        sha,
+				"size_bytes":    int64(4096),
+				"role":          "primary",
+				"kind":          "video",
+				"source_uri":    "https://media.example/clip.mp4",
+				"drive_file_id": "drive-clip-1",
+			},
+		},
+	}
+	req := scriptgen.GenerateRequest{FinalJob: true}
+	req.MediaPlan.Assignments = []mediadomain.SegmentMediaAssignment{{
+		Asset: mediadomain.MediaRef{ClipID: clip, AssetID: clip},
+	}}
+	items := adapter.buildFinalJobPrewarmItems(context.Background(), req)
+	if len(items) != 1 {
+		t.Fatalf("items = %+v, want 1", items)
+	}
+	if items[0].DriveFileID != "drive-clip-1" || items[0].SourceURI != "" {
+		t.Fatalf("locator = drive:%q source:%q, want drive-clip-1 and empty source_uri", items[0].DriveFileID, items[0].SourceURI)
 	}
 }

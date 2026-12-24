@@ -1,6 +1,6 @@
 # ST-03 · Preflight allineato al runtime: copertura clip primaria e durata code
 
-**Stato:** PRONTO (codice + test offline) · chiusura live da certificare
+**Stato:** CHIUSO · 2026-12-23 (codice+test+evidenza live)
 **Priorità:** P0
 **Area:** preflight `/api/script/preflight`, validazione payload
 
@@ -79,8 +79,8 @@ go test ./internal/capabilities/script -run 'Preflight|SceneVisualCoverage' -cou
 
 - [x] Codice + test offline verdi.
 - [x] Codici errore stabili e messaggi azionabili.
-- [ ] Evidenza live: ri-submit dei payload v18/v20 originali → 422 in preflight con i nuovi
-      codici (con il binario deployato).
+- [x] Evidenza live: ri-submit dei payload v18/v20 originali → 422 in preflight con i nuovi
+      codici (con il binario deployato). Evidenza: v18 → 422 `PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`; v21 → `ok:true` e job `job_1798046380330001976_80c4cd52` `SUCCEEDED` (23/12 17:55 UTC).
 
 ## Note
 

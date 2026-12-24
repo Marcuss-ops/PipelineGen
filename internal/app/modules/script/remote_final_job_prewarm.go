@@ -200,13 +200,20 @@ func (a *RemoteFinalJobAdapter) buildFinalJobPrewarmItems(ctx context.Context, r
 				continue
 			}
 			source := firstPrewarmValue(asset.SourceURI, asset.URL)
-			if !strings.HasPrefix(strings.ToLower(source), "https://") {
+			driveID := strings.TrimSpace(asset.DriveFileID)
+			if driveID == "" && !strings.HasPrefix(strings.ToLower(source), "https://") {
 				continue
 			}
-			add(remotejob.AssetPrewarmItem{
-				SHA256: asset.SHA256, SourceURI: source, SizeBytes: asset.SizeBytes,
+			item := remotejob.AssetPrewarmItem{
+				SHA256: asset.SHA256, SizeBytes: asset.SizeBytes,
 				Kind: "video", MIMEType: "video/mp4", CertifyVideo: true,
-			})
+			}
+			if driveID != "" {
+				item.DriveFileID = driveID
+			} else {
+				item.SourceURI = source
+			}
+			add(item)
 		}
 	}
 
@@ -234,10 +241,13 @@ func (a *RemoteFinalJobAdapter) buildFinalJobPrewarmItems(ctx context.Context, r
 				SHA256: asset.SHA256, SizeBytes: asset.SizeBytes,
 				Kind: "video", MIMEType: "video/mp4", CertifyVideo: true,
 			}
-			if strings.HasPrefix(strings.ToLower(source), "https://") {
-				item.SourceURI = source
-			} else {
+			// The Drive id is the stronger locator: when the catalog carries one,
+			// send it instead of the redundant public source_uri (the Master
+			// rejects some source_uri values with HTTP 400 source_uri_rejected).
+			if driveID != "" {
 				item.DriveFileID = driveID
+			} else {
+				item.SourceURI = source
 			}
 			add(item)
 		}

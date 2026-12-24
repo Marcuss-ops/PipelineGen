@@ -73,3 +73,9 @@ go test ./internal/capabilities/scripts -run 'TestLocalizedRenderCoalescerShares
 - L’effetto dipende dalla varietà del piano: guadagna molto quando più code ripetono lo stesso
   clip con la stessa finestra (es. montaggi di repertorio), zero quando ogni placement è unica.
 - La cache cross-run (VS-04) e il frammento remoto (segment_prep) restano invariati.
+
+
+## Aggiornamento verifica — 2026-12-24 08:00 UTC
+
+- Nessuna misura live specifica ancora disponibile: i canary del 24/12 sono piccoli e i log `localized render staged` non isolano il numero di render coalesced.
+- Criterio live «meno render su code fixed-media ripetute» ancora da certificare con un job dedicato.

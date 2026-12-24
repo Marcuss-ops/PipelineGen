@@ -5,7 +5,7 @@
 **Modalità:** ispezione live (read-only) di PostgreSQL e SQLite, systemd/cron, codice sorgente. Nessuna modifica applicata.
 **Report completo:** [00-DATABASE-AUDIT-REPORT.md](00-DATABASE-AUDIT-REPORT.md)
 
-Tutti i ticket sono **APERTI**: descrivono il problema, l'evidenza misurata, la causa radice nel codice e la correzione completa file-per-file con verifiche e rollback.
+Tutti i ticket 01–15 sono **CHIUSI** dal 2026-12-23: ogni file conserva problema, evidenza misurata, causa radice, correzione file-per-file, verifiche e rollback.
 
 ## P0 — bloccanti / rischio dati o sicurezza
 
