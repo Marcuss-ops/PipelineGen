@@ -169,3 +169,8 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   render 2/80 alle 17:53, concurrency 6). Coda di rilancio pronta (`/tmp/geo_redo_queue.sh`):
   a fine coda ep04→ep10 rilancia ep02 (ack), poi ep01 e ep03 con suffisso Drive "v3 30min".
   Wack100 ep01 (`…b34b9514`) ancora in render con il payload vecchio (43 min): da rifare.
+- **2026-12-24 18:05** — rete di sicurezza attivata prima di lasciare la macchina:
+  `/tmp/watchdog.py` ritenta ogni 5 min i job `geo_ep*`/`wack100*` FAILED (max 2 tentativi,
+  con `--ack-previous-failure`), `/tmp/after_all.sh` rilancia Wack100 ep01 col payload nuovo
+  (pool esteso a 140 clip / 2.630 s con 7 query ANN → 1.801 s di clip = 30,0 min, preflight ok),
+  postilla automatica attiva. Stato: ep04 in render con payload nuovo (80 placement, 6 lane).
