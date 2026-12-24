@@ -39,8 +39,17 @@ type LocalClipFinalizerConfig struct {
 // LocalClipSubmitter implements FinalJobSubmitter for clip-only runs.
 type LocalClipSubmitter struct {
 	ffmpeg   string
+	useNVENC bool
 	tempRoot string
 	run      func(ctx context.Context, name string, args ...string) error
+}
+
+func ffmpegSupportsNVENC(path string) bool {
+	out, err := exec.Command(path, "-hide_banner", "-encoders").Output()
+	if err != nil {
+		return false
+	}
+	return strings.Contains(string(out), "h264_nvenc")
 }
 
 func NewLocalClipSubmitter(cfg LocalClipFinalizerConfig) *LocalClipSubmitter {
@@ -48,8 +57,17 @@ func NewLocalClipSubmitter(cfg LocalClipFinalizerConfig) *LocalClipSubmitter {
 	if ffmpeg == "" {
 		ffmpeg = "ffmpeg"
 	}
+	useNVENC := true
 	run := cfg.Runner
 	if run == nil {
+		if !ffmpegSupportsNVENC(ffmpeg) {
+			if _, err := os.Stat("/usr/bin/ffmpeg"); err == nil && ffmpegSupportsNVENC("/usr/bin/ffmpeg") {
+				ffmpeg = "/usr/bin/ffmpeg"
+				useNVENC = true
+			} else {
+				useNVENC = false
+			}
+		}
 		run = func(ctx context.Context, name string, args ...string) error {
 			cmd := exec.CommandContext(ctx, name, args...)
 			cmd.Stdout = io.Discard
@@ -68,7 +86,22 @@ func NewLocalClipSubmitter(cfg LocalClipFinalizerConfig) *LocalClipSubmitter {
 			return nil
 		}
 	}
-	return &LocalClipSubmitter{ffmpeg: ffmpeg, tempRoot: strings.TrimSpace(cfg.TempRoot), run: run}
+	return &LocalClipSubmitter{ffmpeg: ffmpeg, useNVENC: useNVENC, tempRoot: strings.TrimSpace(cfg.TempRoot), run: run}
+}
+
+func (s *LocalClipSubmitter) videoEncodeArgs(cq string, maxRate string) []string {
+	if s.useNVENC {
+		args := []string{"-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", cq, "-b:v", "0", "-profile:v", "high"}
+		if maxRate != "" {
+			args = append(args, "-maxrate", maxRate, "-bufsize", "8M")
+		}
+		return args
+	}
+	args := []string{"-c:v", "libx264", "-preset", "veryfast", "-crf", cq, "-profile:v", "high"}
+	if maxRate != "" {
+		args = append(args, "-maxrate", maxRate, "-bufsize", "8M")
+	}
+	return args
 }
 
 type renderIndex struct {
@@ -461,18 +494,20 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 					"-hide_banner", "-loglevel", "error", "-y",
 					"-sseof", "-0.1", "-i", p.Render.LocalPath,
 					"-frames:v", "1", "-vf", "tpad=stop_mode=clone:stop_duration=" + fmt.Sprintf("%.6f", float64(p.Duration)/1_000_000),
-					"-an", "-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "22", "-b:v", "0",
-					"-pix_fmt", "yuv420p", "-r", "24", "-video_track_timescale", "90000", trimmed,
+					"-an",
 				}
+				args = append(args, s.videoEncodeArgs("20", "")...)
+				args = append(args, "-pix_fmt", "yuv420p", "-r", "24", "-video_track_timescale", "90000", trimmed)
 			} else {
 				args = []string{
 					"-hide_banner", "-loglevel", "error", "-y",
 					"-ss", fmt.Sprintf("%.6f", float64(srcIn)/1_000_000),
 					"-i", p.Render.LocalPath,
 					"-t", fmt.Sprintf("%.6f", float64(p.Duration)/1_000_000),
-					"-an", "-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "22", "-b:v", "0",
-					"-pix_fmt", "yuv420p", "-r", "24", "-video_track_timescale", "90000", trimmed,
+					"-an",
 				}
+				args = append(args, s.videoEncodeArgs("20", "")...)
+				args = append(args, "-pix_fmt", "yuv420p", "-r", "24", "-video_track_timescale", "90000", trimmed)
 			}
 			if err := s.run(ctx, s.ffmpeg, args...); err != nil {
 				return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: trim segment %d (%s): %w", i, p.ClipID, err)
@@ -494,11 +529,9 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 			"-f", "concat", "-safe", "0", "-i", concatPath,
 			"-i", result.FinalAudio.Path,
 			"-map", "0:v:0", "-map", "1:a:0",
-			"-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "22", "-b:v", "0",
-			"-pix_fmt", "yuv420p", "-r", "24", "-c:a", "copy",
-			"-movflags", "+faststart",
-			"-shortest", outputPath,
 		}
+		args = append(args, s.videoEncodeArgs("26", "4M")...)
+		args = append(args, "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "copy", "-movflags", "+faststart", "-shortest", outputPath)
 	} else {
 		args = []string{
 			"-hide_banner", "-loglevel", "error", "-y",
