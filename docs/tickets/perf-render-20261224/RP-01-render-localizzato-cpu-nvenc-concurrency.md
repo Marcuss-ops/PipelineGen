@@ -149,3 +149,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
     `--ack-previous-failure` a fine coda.
   - ep03 (`job_1798133473394795026_eb21ddeb`, concurrency 6) è in render: prima misura
     reale della concorrenza.
+- **2026-12-24 17:40** — - geo_ep03_taiwan_pacifico_chip_20261224 RUNNING 77% (render 26/49 (cache 0, fail 0))
+  - wack100_arresto_20261224 RUNNING 70% (render running)
+  - coda: "idempotency_key": "geo_ep03_taiwan_pacifico_chip_20261224.generate-20261224T173108Z" | }
