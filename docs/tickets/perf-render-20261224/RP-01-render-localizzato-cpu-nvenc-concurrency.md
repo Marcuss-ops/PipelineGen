@@ -138,3 +138,14 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 17:30** — stato coda: geo ep01 v2 a render 36/49 (concurrency 2, partito
   prima del cambio), wack100 ep01 in render. Nessun episodio con `render_concurrency=6`
   è ancora partito: la prima misura sarà geo ep02, dopo la fine di ep01 v2.
+- **2026-12-24 17:36** — **ep01 v2 SUCCEEDED** (`job_1798132014420606699_7c8ae957`, 17:06:54→17:30:54):
+  **wall 24,0 min** con `localized_render` **1.386 s** (96,2%) contro i 2.649 s di v1 →
+  **~2× più veloce anche con concurrency 2**. Causa: la rimozione degli effetti pesanti
+  (bloom/glitch/chromatic aberration/scanlines) e il foreground 92 invece di 75 riducono
+  il costo per clip da 54 s a ~28 s. Quindi il guadagno visto finora è del *payload*, non
+  della concorrenza.
+  - ep02 è stato rifiutato dal circuit breaker (job precedente `16:53` `FROZEN_PLAN_CHANGED`
+    durante `COMPILING_AUDIO`): payload cambiato, risottometterò con
+    `--ack-previous-failure` a fine coda.
+  - ep03 (`job_1798133473394795026_eb21ddeb`, concurrency 6) è in render: prima misura
+    reale della concorrenza.
