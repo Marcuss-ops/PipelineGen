@@ -80,6 +80,12 @@ go test ./internal/capabilities/scripts -run 'TestLocalizedRenderCoalescerShares
 - Nessuna misura live specifica ancora disponibile: i canary del 24/12 sono piccoli e i log `localized render staged` non isolano il numero di render coalesced.
 - Criterio live «meno render su code fixed-media ripetute» ancora da certificare con un job dedicato.
 
+## Estensione 2026-12-24 — burn-in narrato + finestra di coalescing 250 ms
+
+- `runner_localized_render_coalesce.go`: il coalescing burn-in è ora ammesso per **qualsiasi** render con sottotitoli attivi e testo non vuoto, non solo `FixedMedia`. La chiave include sempre `CaptionText`, `SourceInMS`, `SourceOutMS`, `MaxDurationMS` quando i sottotitoli sono attivi, quindi due placement condividono i byte solo se caption, finestra e spec di render coincidono esattamente.
+- La finestra di attesa del primo membro scende da 1 s a **250 ms**, riducendo il wall time dei gruppi senza fratelli.
+- Nuovo test `TestLocalizedRenderCoalescerSharesExactNarratedBurnIn` (stesso clip/caption/finestra → 1 render; caption o finestra diversa → chiave separata).
+
 ## Aggiornamento verifica — 2026-12-24 08:57 UTC
 
 Canary `job_1798102611562933506_efcec988` (server `4a8555f99`): `job_inspect` mostra `render 9/9 (cache 0, fail 0)` su 9 placement, quindi nessun risparmio da coalescing in questo piano (placement non duplicate). La misura dedicata con code fixed-media identiche resta da eseguire; test offline verde.
