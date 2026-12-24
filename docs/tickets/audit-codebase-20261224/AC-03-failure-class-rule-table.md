@@ -1,6 +1,6 @@
 # AC-03 · `classifyRunFailure` (CC 56): da catena `if` a tabella di regole
 
-**Stato:** APERTO
+**Stato:** CHIUSO (codice+test)
 **Priorità:** P1
 **Area:** `internal/capabilities/scripts/jobs/failure_class.go`
 **Evidenza:** CC misurata 56 su 200 righe; è il classificatore che decide se un job può essere
@@ -163,3 +163,13 @@ go run ./cmd/archcheck --root . | jq '.violations[] | select(.file|test("failure
 - Non cambiare l'ordine o il significato di alcuna regola durante lo spostamento.
 - Non introdurre un DSL/parser YAML: la tabella è Go, leggibile e testabile.
 - Non rendere `FailureUnknown` non-retryable: la default resta retryable per contratto.
+
+
+## Esito — 2026-12-24
+
+- `failure_class.go` è ora documentazione di package; la decisione vive in
+  `failure_class_rules.go` (`failureRules`, `ruleMatches`) con `Or: true` per le regole che
+  storicamente usavano `||` tra codice e ancore testuali.
+- `classifyRunFailure` è un ciclo di ~10 righe.
+- Test: `TestFailureRulesTable` (27 casi con nome della regola attesa), `TestFailureRuleNamesUnique`,
+  più la suite storica `TestClassifyRunFailure_MeasuredMessages` invariata e verde.
