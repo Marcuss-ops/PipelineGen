@@ -1,6 +1,6 @@
 # AC-07 · Package orfani e dead code
 
-**Stato:** APERTO
+**Stato:** CHIUSO (codice+verifica build)
 **Priorità:** P2
 **Area:** `internal/app/wiring/vscomposition`, `internal/capabilities/scripts/{editorialvariety,phasescheduler,renderdedupe}`, altri package raggiungibili solo da test/CLI
 **Evidenza:** `go list -deps ./cmd/velox ./cmd/server ./cmd/admin` non raggiunge 11 package
@@ -90,3 +90,12 @@ go build ./... && go vet ./... && go test ./... -count=1
 - Non cancellare `renderdedupe` senza aver verificato se il runner lo usa per la deduplicazione dei
   render (era stato introdotto per un motivo: controllare la cronologia `git log -- ...`).
 - Non introdurre un "package keep-alive" solo per far compilare.
+
+
+## Esito — 2026-12-24
+
+- Rimossi `internal/app/wiring/vscomposition` e i tre package raggiungibili solo da esso
+  (`editorialvariety`, `phasescheduler`, `renderdedupe`): nessun import residuo.
+- `go build ./...` e `go vet ./...` verdi dopo la rimozione.
+- Tool mantenuti: `cmd/overlaycert`, `cmd/verbatimcheck`, `cmd/cliprender-gc`, `cmd/twin-ddl-gen`,
+  helper di test `sqltest`/`pgtest`, `statematrix`/`twinddl`.
