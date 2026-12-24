@@ -10,21 +10,16 @@
 package media
 
 import (
-	"bytes"
 	"context"
 	"database/sql"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
 	"time"
 
 	capregistry "github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
-	coreembedding "github.com/Marcuss-ops/PipelineGen/internal/kernel/embedding"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/event"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/idempotency"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/indexevent"
 	"github.com/Marcuss-ops/PipelineGen/pkg/sqlport"
-	"github.com/google/uuid"
 )
 
 // Tx is the transaction-scoped registry write surface over PostgreSQL
@@ -213,37 +208,20 @@ type IndexRequestCommitResult struct {
 	ExistingStatus string
 }
 
-// assetIndexRequestedPayload is the canonical payload map for the
-// asset.index.requested envelope on the PostgreSQL media plane.
-//
-// Extracted from CommitIndexRequestTx so the payload CONTRACT — most notably
-// `requested_vectors` — is pinned by a test that needs no database: a fact that
-// is only reachable through a transaction is a fact no gate protects.
-//
-// `requested_vectors` comes from the single canonical source
-// (event.AssetIndexRequestedVectorChannels) rather than a literal list, so the
-// envelope can never declare a channel the plane does not write. The retired
-// "transcript" channel was exactly that kind of phantom declaration: the
-// envelope asked for two vectors while postgres/media wrote only embedding_type
-// 'text', and a consumer honouring the declaration would wait forever for work
-// that no producer performed.
+// assetIndexRequestedPayload is a thin compatibility wrapper over the single
+// canonical envelope owner (internal/kernel/indexevent). The payload map —
+// including requested_vectors, embedding_model and embedding_version — lives
+// there so the PostgreSQL and SQLite emitters cannot drift apart.
 func assetIndexRequestedPayload(req IndexRequest, eventID, eventKey string) map[string]any {
-	return map[string]any{
-		"schema_version":       ReindexEnvelopeV1Schema,
-		"event_id":             eventID,
-		"asset_id":             req.AssetID,
-		"operation":            indexRequestOperationUpsert,
-		"source_version":       req.SourceVersion,
-		"index_revision":       req.SourceVersion,
-		"target_index_version": collectionVersion,
-		"requested_vectors":    event.AssetIndexRequestedVectorChannels(),
-		"requested_at":         req.RequestedAt.UTC().Format(time.RFC3339Nano),
-		"idempotency_key":      eventKey,
-		"source":               req.Source,
-		"media_type":           req.MediaType,
-		"embedding_model":      coreembedding.ModelIDMultilingualE5,
-		"embedding_version":    coreembedding.ModelRevisionMultilingualE5,
-	}
+	return indexevent.PayloadMap(indexevent.Request{
+		AssetID:        req.AssetID,
+		Source:         req.Source,
+		MediaType:      req.MediaType,
+		SourceVersion:  req.SourceVersion,
+		RequestedAt:    req.RequestedAt,
+		EventKeySuffix: req.EventKeySuffix,
+		Priority:       req.Priority,
+	}, eventID, eventKey)
 }
 
 // CommitIndexRequestTx is the sole production emitter for the canonical
@@ -272,43 +250,19 @@ func CommitIndexRequestTx(
 		req.RequestedAt = time.Now()
 	}
 
-	var (
-		eventID  string
-		eventKey string
-		payload  []byte
-		err      error
-	)
-
-	eventID = uuid.NewString()
-	eventKey, err = idempotency.OutboxKey(
-		EventAssetIndexRequested,
-		req.Source,
-		req.AssetID,
-		req.SourceVersion,
-	)
+	built, err := indexevent.Build(indexevent.Request{
+		AssetID:        req.AssetID,
+		Source:         req.Source,
+		MediaType:      req.MediaType,
+		SourceVersion:  req.SourceVersion,
+		RequestedAt:    req.RequestedAt,
+		EventKeySuffix: req.EventKeySuffix,
+		Priority:       req.Priority,
+	})
 	if err != nil {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: build outbox event_key: %w", err)
+		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: %w", err)
 	}
-	payloadMap := assetIndexRequestedPayload(req, eventID, eventKey)
-	payload, err = json.Marshal(payloadMap)
-	if err != nil {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: build outbox payload: %w", err)
-	}
-
-	if suffix := strings.TrimSpace(req.EventKeySuffix); suffix != "" {
-		eventKey += suffix
-		var payloadMap map[string]any
-		decoder := json.NewDecoder(bytes.NewReader(payload))
-		decoder.UseNumber()
-		if err := decoder.Decode(&payloadMap); err != nil {
-			return IndexRequestCommitResult{}, fmt.Errorf("asset committer: decode outbox payload for suffix: %w", err)
-		}
-		payloadMap["idempotency_key"] = eventKey
-		payload, err = json.Marshal(payloadMap)
-		if err != nil {
-			return IndexRequestCommitResult{}, fmt.Errorf("asset committer: encode outbox payload for suffix: %w", err)
-		}
-	}
+	eventID, eventKey, payload := built.EventID, built.EventKey, built.Payload
 
 	// Prefer the priority-aware enqueue when the producer requested a
 	// non-default priority; fallback to plain Enqueue keeps structural

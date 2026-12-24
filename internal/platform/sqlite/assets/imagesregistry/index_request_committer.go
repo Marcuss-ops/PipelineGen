@@ -1,18 +1,11 @@
 package imagesregistry
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
-	"strings"
 	"time"
 
-	"github.com/google/uuid"
-
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/embedding"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/event"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/idempotency"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/indexevent"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
 	"github.com/Marcuss-ops/PipelineGen/pkg/sqlport"
 )
@@ -74,52 +67,24 @@ type IndexRequestCommitResult struct {
 
 // BuildIndexRequestEvent derives the canonical index-request event identity:
 // a fresh event_id (UUID), the provider-scoped idempotency event_key, and the
-// pgvector-envelope payload. It is the SINGLE source of truth for the event
-// shape: both the transactional emitter (CommitIndexRequestTx) and the
-// canonical-UoW command builder (asset_committer.go::buildAssetMutationCommand)
-// derive their outbox rows from it, so the two engines cannot drift.
+// pgvector-envelope payload. It delegates to internal/kernel/indexevent, the
+// ONE owner of the envelope shape: this file used to carry its own payload
+// map, which had drifted (embedding_version carried the model id instead of
+// the revision, target_index_version was a local literal).
 func BuildIndexRequestEvent(req IndexRequest) (eventID, eventKey string, payload []byte, err error) {
-	if req.AssetID == "" {
-		return "", "", nil, fmt.Errorf("asset committer: index request asset_id is required")
-	}
-	if req.SourceVersion == "" {
-		return "", "", nil, fmt.Errorf("asset committer: index request source_version is required")
-	}
-	if req.RequestedAt.IsZero() {
-		req.RequestedAt = time.Now()
-	}
-
-	eventID = uuid.NewString()
-	eventKey, err = idempotency.OutboxKey(
-		outboxevents.EventAssetIndexRequested,
-		req.Source,
-		req.AssetID,
-		req.SourceVersion,
-	)
+	built, err := indexevent.Build(indexevent.Request{
+		AssetID:        req.AssetID,
+		Source:         req.Source,
+		MediaType:      req.MediaType,
+		SourceVersion:  req.SourceVersion,
+		RequestedAt:    req.RequestedAt,
+		EventKeySuffix: req.EventKeySuffix,
+		Priority:       req.Priority,
+	})
 	if err != nil {
-		return "", "", nil, fmt.Errorf("asset committer: build outbox event_key: %w", err)
+		return "", "", nil, fmt.Errorf("asset committer: %w", err)
 	}
-	payloadMap := map[string]any{
-		"schema_version":       outboxevents.ReindexEnvelopeV1Schema,
-		"event_id":             eventID,
-		"asset_id":             req.AssetID,
-		"operation":            indexRequestOperationUpsert,
-		"source_version":       req.SourceVersion,
-		"index_revision":       req.SourceVersion,
-		"target_index_version": pgmediaTargetIndexVersion,
-		"requested_vectors":    event.AssetIndexRequestedVectorChannels(),
-		"requested_at":         req.RequestedAt.UTC().Format(time.RFC3339Nano),
-		"idempotency_key":      eventKey,
-		"source":               req.Source,
-		"media_type":           req.MediaType,
-		"embedding_model":      pgmediaEmbeddingModel,
-		"embedding_version":    pgmediaEmbeddingModelVersion,
-	}
-	payload, err = json.Marshal(payloadMap)
-	if err != nil {
-		return "", "", nil, fmt.Errorf("asset committer: build outbox payload: %w", err)
-	}
-	return eventID, eventKey, payload, nil
+	return built.EventID, built.EventKey, built.Payload, nil
 }
 
 // CommitIndexRequestTx is the sole production emitter for the canonical
@@ -152,21 +117,6 @@ func CommitIndexRequestTx(
 	if err != nil {
 		return IndexRequestCommitResult{}, err
 	}
-	if suffix := strings.TrimSpace(req.EventKeySuffix); suffix != "" {
-		eventKey += suffix
-		var payloadMap map[string]any
-		decoder := json.NewDecoder(bytes.NewReader(payload))
-		decoder.UseNumber()
-		if err := decoder.Decode(&payloadMap); err != nil {
-			return IndexRequestCommitResult{}, fmt.Errorf("asset committer: decode outbox payload for suffix: %w", err)
-		}
-		payloadMap["idempotency_key"] = eventKey
-		payload, err = json.Marshal(payloadMap)
-		if err != nil {
-			return IndexRequestCommitResult{}, fmt.Errorf("asset committer: encode outbox payload for suffix: %w", err)
-		}
-	}
-
 	// Prefer the priority-aware enqueue when the producer requested a
 	// non-default priority AND the backing repository supports it.
 	// Fallback to plain Enqueue keeps structural fakes (and repositories
@@ -213,15 +163,3 @@ func CommitIndexRequestTx(
 		ExistingStatus: enqueueResult.ExistingStatus,
 	}, nil
 }
-
-// ── pgvector event-plane identity (media demolition, September 2026) ────
-// The SQLite outbox still enqueues asset.index.requested events for the
-// clip-domain committers, but their consumer is the PostgreSQL
-// PostgresIndexWorker (the legacy media projection was demolished). The
-// envelope identity therefore mirrors the pgvector media SSOT contract
-// instead of the retired vector engine clipindexer constants.
-const (
-	pgmediaTargetIndexVersion    = "pgvector-media-v1"
-	pgmediaEmbeddingModel        = embedding.ModelIDMultilingualE5
-	pgmediaEmbeddingModelVersion = embedding.ModelIDMultilingualE5
-)
