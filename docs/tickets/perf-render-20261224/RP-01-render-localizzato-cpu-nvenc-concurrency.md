@@ -244,3 +244,5 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   «v3 clip varie»). ep02→ep10 usano già il pool distribuito.
 - **2026-12-24 19:35** — - geo_ep01_ucraina_tregua_20261224 RUNNING 82% (render 41/49 (cache 0, fail 0))
   - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
+- **2026-12-24 19:40** — - geo_ep02_usa_cina_terre_rare_20261224 RUNNING 73% (render 11/49 (cache 0, fail 0))
+  - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
