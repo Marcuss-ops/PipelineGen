@@ -1,6 +1,14 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-23
+**Aggiornato:** 2026-12-24
+
+## Stato wave 2026-12-23 al 2026-12-24 (deploy `6ad4d0278`)
+
+- **Database audit 2026-12-23**: 15/15 CHIUSI (`docs/tickets/database-audit-20261223/00-INDEX.md`).
+- **JOBWASTE 2026-12-23**: 16/16 CHIUSI in `ops/tickets/TICKET-JOBWASTE-20261223-INDEX.md` (il deploy del daemon Chronon3d resta da fare).
+- **Wave ST (strutturali-20261223)**: 3/5 CHIUSI con evidenza live — ST-01 (batch 3 job verbatim heavy `SUCCEEDED`, lane verbatim capacity 4), ST-02 (job `job_1798052783051134933_6d5b72ca` assemblato localmente e consegnato su Drive), ST-03 (preflight v18 → 422 `PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`). Aperti: ST-04 (coalescing da misurare), ST-05 (prewarm live: `source_uri_rejected` lato Master).
+- **Wave TP (tempo-pipeline-20261223)**: codice deployato su Producer `6ad4d0278` (`git_dirty=false`, `/ready` OK). TP-04: 0 errori outbox fino al 24/12 08:00Z (finestra 24h completa alle 20:06Z). TP-08: long-poll attivo ma 11–15 richieste/job (soglia ≤3 non raggiunta). TP-09/10/12 restano parziali (Master/Worker fuori repo). TP-13: fix `drive_file_id` committato ma prewarm ancora 400 `source_uri_rejected` per asset objectstore senza drive id. TP-15: contatori ffprobe a 0 dopo il riavvio, misura wave da fare.
+- Canary post-deploy: `job_1798099075371201718_66d6ac98` `SUCCEEDED`, final video Drive `1d8DXRPQ3GkzIpKabHkDmdRm7aTKvQsR7`.
 
 ## Tempo perso e bonifiche strutturali — 2026-12-23 (wave TP)
 
