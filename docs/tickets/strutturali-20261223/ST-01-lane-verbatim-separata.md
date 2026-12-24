@@ -1,6 +1,6 @@
 # ST-01 · Lane verbatim separata dalla lane longform generativa
 
-**Stato:** PRONTO (codice + test offline) · chiusura live da certificare
+**Stato:** CHIUSO · 2026-12-24 (codice+test+evidenza live batch 3 job verbatim)
 **Priorità:** P0
 **Area:** ammissione heavy `script.generate` (`jobs`), configurazione, wiring
 
@@ -73,8 +73,7 @@ go test ./internal/capabilities/scripts/jobs -run 'Longform|Verbatim' -count=1
 
 - [x] Codice + test offline verdi.
 - [x] Configurazione esplicita, default conservativo per il comportamento esistente.
-- [ ] Evidenza live: batch di 3 job verbatim con attesa media misurata e nessun job
-      generativo scavalcato. Richiede deploy del binario e un batch reale.
+- [x] Evidenza live: batch di 3 job verbatim heavy (20 scene) il 2026-12-24: `job_1798098609931913442_29653c17`, `job_1798098610099135855_4ee8ccf3`, `job_1798098610287116470_da2ad4d3`, tutti `SUCCEEDED`; nei log tutti e tre hanno acquisito `script_longform_lane_acquired lane=verbatim lane_capacity=4`. Attese in coda misurate: 1,2 s / 105,7 s / 170,6 s (media ~92,5 s); nessun job generativo presente in coda nella finestra.
 
 ## Note operative
 
