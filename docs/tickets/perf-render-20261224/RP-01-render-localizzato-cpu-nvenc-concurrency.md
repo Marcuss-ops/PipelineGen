@@ -152,3 +152,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 17:40** — - geo_ep03_taiwan_pacifico_chip_20261224 RUNNING 77% (render 26/49 (cache 0, fail 0))
   - wack100_arresto_20261224 RUNNING 70% (render running)
   - coda: "idempotency_key": "geo_ep03_taiwan_pacifico_chip_20261224.generate-20261224T173108Z" | }
+- **2026-12-24 17:45** — - geo_ep03_taiwan_pacifico_chip_20261224 RUNNING 81% (render 38/49 (cache 0, fail 0))
+  - wack100_arresto_20261224 RUNNING 70% (render running)
+  - coda: "idempotency_key": "geo_ep03_taiwan_pacifico_chip_20261224.generate-20261224T173108Z" | }
