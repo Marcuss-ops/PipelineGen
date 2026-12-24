@@ -1,6 +1,6 @@
 # LF-02 · Prewarm asset rifiutato dal Master: `HTTP 400 source_uri_rejected`
 
-**Stato:** APERTO
+**Stato:** IN CORSO (fix + test verdi, manca evidenza live)
 **Priorità:** P0
 **Area:** prewarm asset, oggetti objectstore, validazione Master
 **Impatto:** ogni job fa 1 roundtrip inutile; il prefetch non porta a termine il download,
@@ -113,3 +113,7 @@ contatore per l'allarme.
 - [ ] Nessun `source_uri_rejected` nei log per un job completo (canary).
 - [ ] `prewarm_batcher` registra `asset prewarm accepted ... assets=N`.
 - [ ] `prewarm_offered/used` coerente (>=1 asset usato, 0 mismatch SHA).
+
+## Implementazione
+
+Implementazione 2026-12-24: il prewarm manifest invia un solo locator (Drive id vince e azzera `source_uri`) in `remote_final_job.go`; Master accetta `velox-asset://` canonico in `validateAssetPrewarmSourceURI`; test prewarm verdi. Manca canary live.

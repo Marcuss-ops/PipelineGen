@@ -1,6 +1,6 @@
 # LF-04 · `LOCALIZED_RENDER_ENQUEUE_FAILED` per finestra scena più lunga della clip
 
-**Stato:** APERTO
+**Stato:** IN CORSO (fix + test verdi, manca evidenza live)
 **Priorità:** P0
 **Area:** validazione finestre localized render, preflight, clamp runtime
 **Impatto:** 11 job falliti dal 23/12 (categoria più frequente dopo publishing/capability).
@@ -93,3 +93,7 @@ a 59_000 ms; il preflight non fallisce e il job arriva a `SUCCEEDED` con durata 
 - [ ] 0 `LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP` su job nuovi per 7 giorni.
 - [ ] `CLIP_WINDOW_CLAMPED` visibile nel report preflight e nel job event.
 - [ ] Canary che riproduce il caso capitolo-08 completa con `SUCCEEDED`.
+
+## Implementazione
+
+Implementazione 2026-12-24: `normalizeLocalizedRenderSourceWindow` clampa `MaxDurationMS` a `ClipDurationMS` prima della validazione; test finestra/clamp verdi.

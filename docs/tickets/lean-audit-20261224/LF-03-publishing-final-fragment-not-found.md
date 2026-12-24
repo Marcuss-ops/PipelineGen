@@ -1,6 +1,6 @@
 # LF-03 · `PUBLISHING_DOCUMENTS_FAILED`: `final-fragment` non trovato dal Master e spool CAS
 
-**Stato:** APERTO
+**Stato:** IN CORSO (fix + test verdi, manca evidenza live)
 **Priorità:** P0
 **Area:** pubblicazione artefatti, handoff Producer→Master, upload worker
 **Impatto:** 15 job falliti dal 23/12 (più 3 `ENQUEUE_FAILED` con spool CAS).
@@ -110,3 +110,7 @@ Nel worker/RenderingGen (dove nasce `spool: lifecycle CAS conflict`):
 - [ ] 0 occorrenze di `final-fragment ... asset not found` nei log per 7 giorni.
 - [ ] 0 `lifecycle CAS conflict` su `mark spool ready`.
 - [ ] Canary `job_id` `SUCCEEDED` con `PUBLISHING_DOCUMENTS` < 10 s.
+
+## Implementazione
+
+Implementazione 2026-12-24: `remoteAdmissionNotVisible` ora riconosce anche `asset not found ... master_asset_bridge`; retry a backoff esponenziale fino a `VELOX_REMOTE_ADMISSION_WAIT` (default 60s) con errore tipizzato `ASSET_ADMISSION_TIMEOUT`; test ammissione verdi. Spool CAS resta lato worker esterno.

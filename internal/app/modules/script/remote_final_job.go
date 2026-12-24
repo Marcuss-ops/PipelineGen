@@ -367,13 +367,24 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		for bi, batch := range batches {
 			items := make([]remotejob.AssetPrewarmItem, 0, len(batch))
 			for _, m := range batch {
+				driveID := strings.TrimSpace(m.DriveFileID)
+				sourceURI := strings.TrimSpace(m.SourceURI)
+				// One locator only: the Drive id is the stronger one, and the
+				// Master rejects some signed objectstore source_uri values with
+				// HTTP 400 source_uri_rejected (LF-02).
+				if driveID != "" {
+					sourceURI = ""
+				}
+				if driveID == "" && sourceURI == "" {
+					continue
+				}
 				items = append(items, remotejob.AssetPrewarmItem{
 					SHA256:       m.SHA256,
 					SizeBytes:    m.SizeBytes,
 					Kind:         m.Kind,
 					MIMEType:     m.MIMEType,
-					DriveFileID:  m.DriveFileID,
-					SourceURI:    m.SourceURI,
+					DriveFileID:  driveID,
+					SourceURI:    sourceURI,
 					CertifyVideo: m.CertifyVideo,
 				})
 			}

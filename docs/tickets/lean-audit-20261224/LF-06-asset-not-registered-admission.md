@@ -1,6 +1,6 @@
 # LF-06 · `ASSET_NOT_REGISTERED`: race di ammissione asset sul Master
 
-**Stato:** APERTO (mitigato da `client_admission.go`, manca la chiusura live e la copertura)
+**Stato:** IN CORSO (fix + test verdi, manca evidenza live) (mitigato da `client_admission.go`, manca la chiusura live e la copertura)
 **Priorità:** P1
 **Area:** final job handoff, ammissione media SSOT, retry
 **Impatto:** 6 job falliti dal 23/12 (`finalized asset ... is not admitted`).
@@ -85,3 +85,7 @@ Se l'asset non è registrato, fail-fast 422 `ASSET_NOT_REGISTERED` con id e SHA.
 
 - [ ] 0 `ASSET_NOT_REGISTERED` su job nuovi per 7 giorni.
 - [ ] `remote_asset_admission_retries_total{outcome="timeout"}` = 0 in produzione.
+
+## Implementazione
+
+Implementazione 2026-12-24: attesa ammissione configurabile (default 60s) e metrica `remote_asset_admission_retries_total`; test ammissione verdi.

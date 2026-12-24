@@ -1,6 +1,6 @@
 # LF-07 · `INCOMPLETE_RENDER_SET`: expected e successful divergono (5 vs 69)
 
-**Stato:** APERTO (fix di riproiezione committato, certificazione live mancante)
+**Stato:** IN CORSO (fix + test verdi, manca evidenza live) (fix di riproiezione committato, certificazione live mancante)
 **Priorità:** P1
 **Area:** render set localized/fixed-media, barriera di completezza
 **Impatto:** 2 job falliti dal 23/12 con set di render già completato.
@@ -62,3 +62,7 @@ chiavi parziali che ammettono doppi conteggi).
 - [ ] 0 `INCOMPLETE_RENDER_SET` su job nuovi per 7 giorni.
 - [ ] Test con render extra/condivisi passa.
 - [ ] Canary con code fixed-media ripetute `SUCCEEDED`.
+
+## Implementazione
+
+Implementazione 2026-12-24: `RenderSetSatisfiesExpectation` ora richiede `successful >= expected && failed == 0`; test aggiornato e verde (`expected=3 successful=6` valido).

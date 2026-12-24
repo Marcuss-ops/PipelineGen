@@ -35,6 +35,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase/gencore"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	domainScript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 
 	"go.uber.org/zap"
 )
@@ -183,23 +184,28 @@ func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnv
 	if lane == nil && (h.diskGate == nil || h.diskEstimateBytes <= 0) {
 		return nil, nil
 	}
+	laneName := "longform"
+	if IsVerbatimEnvelope(env) {
+		laneName = "verbatim"
+	}
 	if lane != nil && !lane.TryAcquire() {
+		observability.ScriptLaneDeferredTotal.WithLabelValues(laneName, "lane_busy").Inc()
 		if h.log != nil {
-			h.log.Debug("script_longform_deferred",
+			h.log.Info("script_longform_deferred",
+				zap.String("lane", laneName),
 				zap.Int("lane_capacity", lane.Capacity()),
 				zap.String("reason", "longform lane busy"))
 		}
 		return nil, job.DeferredAfter(longformRetryDelay(h.longformRetryAfter),
 			"script longform lane busy: retry when the running longform finishes")
 	}
-	if lane != nil && h.log != nil {
-		laneName := "longform"
-		if IsVerbatimEnvelope(env) {
-			laneName = "verbatim"
+	if lane != nil {
+		observability.ScriptLaneAcquiredTotal.WithLabelValues(laneName).Inc()
+		if h.log != nil {
+			h.log.Info("script_longform_lane_acquired",
+				zap.String("lane", laneName),
+				zap.Int("lane_capacity", lane.Capacity()))
 		}
-		h.log.Info("script_longform_lane_acquired",
-			zap.String("lane", laneName),
-			zap.Int("lane_capacity", lane.Capacity()))
 	}
 	var diskLease DiskReservation
 	if h.diskGate != nil && h.diskEstimateBytes > 0 {
@@ -215,8 +221,10 @@ func (h *GenerateJobHandler) acquireLongformLane(env *domainScript.GenerationEnv
 			if retry, ok := err.(interface{ RetryDelay() time.Duration }); ok && retry.RetryDelay() > 0 {
 				retryAfter = retry.RetryDelay()
 			}
+			observability.ScriptLaneDeferredTotal.WithLabelValues(laneName, "disk_admission").Inc()
 			if h.log != nil {
 				h.log.Warn("script_longform_deferred",
+					zap.String("lane", laneName),
 					zap.String("reason", "disk admission denied"),
 					zap.String("detail", reason))
 			}

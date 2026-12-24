@@ -130,11 +130,11 @@ const (
 	defaultSceneGenerationTimeout = 3 * time.Minute
 	// defaultSmallModelGenerationTimeout bounds one small-local-model scene.
 	// payloadcheck caps a gemma e2b/e4b scene at 220 words, which is ~300
-	// tokens: 90s is generous for a healthy GPU run and short enough that a
-	// wedged model fails while the operator is still watching. The 2026-12-09
-	// job sat 10m37s on script 1/6 because nothing bounded the small model
-	// tighter than the generic 3 minute wait (and retries multiplied it).
-	defaultSmallModelGenerationTimeout = 90 * time.Second
+	// tokens: 60s is generous for a healthy GPU run and short enough that a
+	// wedged model fails while the operator is still watching (LF-05). The
+	// 2026-12-09 job sat 10m37s on script 1/6 because nothing bounded the small
+	// model tighter than the generic 3 minute wait (and retries multiplied it).
+	defaultSmallModelGenerationTimeout = 60 * time.Second
 )
 
 // sceneGenerationDeadline resolves the per-call budget: explicit operator

@@ -253,7 +253,9 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 	// The retry-budget gate is submit-side as well: a preflight-only guard is
 	// bypassable by calling /generate directly. Two terminal failures with the
 	// same canonical bytes are enough to stop the third longform queue entry.
-	if problems := h.duplicateRetryProblems(c.Request.Context(), cmd.Envelope); len(problems) > 0 {
+	problems := h.duplicateRetryProblems(c.Request.Context(), cmd.Envelope)
+	problems = append(problems, h.activeDuplicatePayloadProblems(c.Request.Context(), cmd.Envelope)...)
+	if len(problems) > 0 {
 		writeDuplicateRetrySubmissionError(c, problems)
 		return
 	}

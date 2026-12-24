@@ -153,3 +153,23 @@ var StockArtifactPublishBusyRetriesTotal = promauto.NewCounter(prometheus.Counte
 	Name: "stock_artifact_publish_busy_retries_total",
 	Help: "Total MarkArtifactPublished retries caused by SQLITE_BUSY.",
 })
+
+// RemoteAssetAdmissionRetriesTotal counts retries while waiting for the
+// asynchronous finalized-asset admission on the Master.
+// outcome: "attempt" | "visible" | "timeout".
+var RemoteAssetAdmissionRetriesTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+	Name: "remote_asset_admission_retries_total",
+	Help: "Retries waiting for asynchronous finalized-asset admission on the Master.",
+}, []string{"outcome"})
+
+// ScriptLaneAcquiredTotal counts heavy-lane acquisitions by lane.
+var ScriptLaneAcquiredTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+	Name: "script_lane_acquired_total",
+	Help: "Heavy script lane acquisitions by lane.",
+}, []string{"lane"})
+
+// ScriptLaneDeferredTotal counts deferrals of heavy script jobs by lane and reason.
+var ScriptLaneDeferredTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+	Name: "script_lane_deferred_total",
+	Help: "Heavy script lane deferrals by lane and reason.",
+}, []string{"lane", "reason"})

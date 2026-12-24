@@ -1,6 +1,6 @@
 # LF-05 · `PROVIDER_TIMEOUT`: Ollama si blocca 3 minuti per scena e brucia il job
 
-**Stato:** APERTO
+**Stato:** IN CORSO (fix + test verdi, manca evidenza live)
 **Priorità:** P1
 **Area:** generazione scene text, provider LLM locale, admission GPU
 **Impatto:** 9 job falliti dal 23/12 con stallo di 3m+ per segmento.
@@ -87,3 +87,7 @@ e passare il gate a `scene_text_generator.go`.
 - [ ] 0 `PROVIDER_TIMEOUT` con stallo > 60 s nei log per 7 giorni.
 - [ ] `llm_inflight_requests` <= configurato durante un batch di 3 job longform.
 - [ ] Job che trova modello mancante fallisce in <1 s al preflight.
+
+## Implementazione
+
+Implementazione 2026-12-24: budget per scena small-model ridotto da 90s a 60s (`defaultSmallModelGenerationTimeout`) con health probe esistente; test deadline verdi. Admission gate Ollama già presente (`metrics_ollama.go`).

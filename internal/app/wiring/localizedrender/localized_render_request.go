@@ -46,8 +46,10 @@ type localizedRenderRequest struct {
 
 func (a *localizedRenderEnqueuerAdapter) buildLocalizedRenderRequest(ctx context.Context, in scriptgeneration.LocalizedRenderInput) (localizedRenderRequest, error) {
 	// A fixed source clip can never supply more frames than its physical
-	// duration. Reject an overlong source window or render bound before any
-	// subtitle, watermark, background or render work (postmortem ticket 04).
+	// duration. Clamp the render window to the certified clip duration and
+	// reject an overlong source window before any subtitle, watermark,
+	// background or render work (LF-04; postmortem ticket 04).
+	normalizeLocalizedRenderSourceWindow(&in)
 	if err := validateLocalizedRenderSourceWindow(in); err != nil {
 		return localizedRenderRequest{}, err
 	}
@@ -409,6 +411,19 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 // downstream localization service resolves the physical duration and enforces
 // the source window there. A future loop_source policy would be its own
 // explicit contract, never an implicit allowance.
+// normalizeLocalizedRenderSourceWindow clamps the requested render window to
+// the certified physical clip duration. Asking for more frames than the source
+// actually has is a planning error, never a reason to fail after TTS: the
+// render simply stops at the end of the clip.
+func normalizeLocalizedRenderSourceWindow(in *scriptgeneration.LocalizedRenderInput) {
+	if in == nil || in.ClipDurationMS <= 0 {
+		return
+	}
+	if in.MaxDurationMS > in.ClipDurationMS {
+		in.MaxDurationMS = in.ClipDurationMS
+	}
+}
+
 func validateLocalizedRenderSourceWindow(in scriptgeneration.LocalizedRenderInput) error {
 	if in.ClipDurationMS <= 0 {
 		return nil

@@ -1,45 +1,43 @@
 package localizedrender
 
 import (
-	"context"
 	"strings"
 	"testing"
 
 	scriptgeneration "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 )
 
-func TestLocalizedRenderRejectsWindowLongerThanClip(t *testing.T) {
-	a := &localizedRenderEnqueuerAdapter{}
+func TestLocalizedRenderRejectsSourceOutPastClip(t *testing.T) {
+	in := scriptgeneration.LocalizedRenderInput{SceneID: "epilogo", ClipDurationMS: 62_000, SourceOutMS: 724_000}
+	if err := validateLocalizedRenderSourceWindow(in); err == nil || !strings.Contains(err.Error(), "source_out_ms=724000") {
+		t.Fatalf("expected source_out rejection, got %v", err)
+	}
+}
+
+func TestLocalizedRenderClampsMaxDurationToClip(t *testing.T) {
 	for _, tc := range []struct {
 		name string
 		in   scriptgeneration.LocalizedRenderInput
-		want string
+		want int64
 	}{
 		{
 			name: "max duration past clip",
-			in:   scriptgeneration.LocalizedRenderInput{SceneID: "epilogo", ClipDurationMS: 62_000, MaxDurationMS: 724_000},
-			want: "max_duration_ms=724000",
-		},
-		{
-			name: "source out past clip",
-			in:   scriptgeneration.LocalizedRenderInput{SceneID: "epilogo", ClipDurationMS: 62_000, SourceOutMS: 724_000},
-			want: "source_out_ms=724000",
+			in:   scriptgeneration.LocalizedRenderInput{SceneID: "capitolo-08", ClipDurationMS: 59_000, MaxDurationMS: 60_000},
+			want: 59_000,
 		},
 		{
 			name: "max past clip with source in",
 			in:   scriptgeneration.LocalizedRenderInput{SceneID: "epilogo", ClipDurationMS: 62_000, SourceInMS: 10_000, MaxDurationMS: 70_000},
-			want: "LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP",
+			want: 62_000,
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			_, err := a.buildLocalizedRenderRequest(context.Background(), tc.in)
-			if err == nil {
-				t.Fatal("expected rejection")
+			normalizeLocalizedRenderSourceWindow(&tc.in)
+			if tc.in.MaxDurationMS != tc.want {
+				t.Fatalf("max_duration_ms = %d, want %d", tc.in.MaxDurationMS, tc.want)
 			}
-			for _, want := range []string{"LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP", tc.want} {
-				if !strings.Contains(err.Error(), want) {
-					t.Fatalf("error missing %q: %v", want, err)
-				}
+			if err := validateLocalizedRenderSourceWindow(tc.in); err != nil {
+				t.Fatalf("clamped window rejected: %v", err)
 			}
 		})
 	}

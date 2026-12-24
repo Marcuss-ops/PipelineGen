@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"go.uber.org/zap"
 )
 
@@ -57,6 +58,7 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 		if !s.localCanAssemble(result) {
 			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=local: result is not an assemblable clip-only plan (overlays or missing renders); use mode=auto to fall back to the Master")
 		}
+		observability.FinalJobOwnerDecisionsTotal.WithLabelValues("local", "configured_local").Inc()
 		return s.local.SubmitFinalJob(ctx, runID, req, result)
 	case "auto":
 		if s.localCanAssemble(result) {
@@ -64,6 +66,7 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 				s.log.Info("finalization.mode=auto: clip-only plan assembled locally",
 					zap.String("run_id", runID))
 			}
+			observability.FinalJobOwnerDecisionsTotal.WithLabelValues("local", "clip_only").Inc()
 			return s.local.SubmitFinalJob(ctx, runID, req, result)
 		}
 		if s.remote == nil {
@@ -73,11 +76,13 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 			s.log.Info("finalization.mode=auto: plan needs the remote Master",
 				zap.String("run_id", runID))
 		}
+		observability.FinalJobOwnerDecisionsTotal.WithLabelValues("remote", "not_assemblable").Inc()
 		return s.remote.SubmitFinalJob(ctx, runID, req, result)
 	default:
 		if s.remote == nil {
 			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=%s: no remote Master wired", s.mode)
 		}
+		observability.FinalJobOwnerDecisionsTotal.WithLabelValues("remote", "configured_remote").Inc()
 		return s.remote.SubmitFinalJob(ctx, runID, req, result)
 	}
 }

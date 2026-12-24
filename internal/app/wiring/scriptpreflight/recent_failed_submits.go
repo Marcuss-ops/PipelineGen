@@ -21,6 +21,21 @@ func NewRecentFailedSubmitsAdapter(store *sqlitejobs.SQLiteStore) scriptapi.Rece
 	return &recentFailedSubmitsAdapter{store: store}
 }
 
+func (a *recentFailedSubmitsAdapter) RecentPayloadSubmits(ctx context.Context, project string, since time.Time, limit int) ([]scriptapi.DuplicatePayloadHit, error) {
+	rows, err := a.store.RecentPayloadSubmits(ctx, project, since, limit)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]scriptapi.DuplicatePayloadHit, 0, len(rows))
+	for _, row := range rows {
+		out = append(out, scriptapi.DuplicatePayloadHit{
+			JobID: row.JobID, Status: row.Status,
+			PayloadSHA256: row.PayloadSHA256, CreatedAt: row.CreatedAt,
+		})
+	}
+	return out, nil
+}
+
 func (a *recentFailedSubmitsAdapter) RecentFailedSubmits(ctx context.Context, project string, since time.Time, limit int) ([]scriptapi.RecentFailedSubmit, error) {
 	rows, err := a.store.RecentFailedSubmits(ctx, project, since, limit)
 	if err != nil {

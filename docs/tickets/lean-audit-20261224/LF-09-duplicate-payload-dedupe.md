@@ -1,6 +1,6 @@
 # LF-09 · 45% dei job su payload duplicati: dedup canonico alla schedulazione
 
-**Stato:** APERTO
+**Stato:** IN CORSO (fix + test verdi, manca evidenza live)
 **Priorità:** P1
 **Area:** submit API, preflight, store jobs
 **Impatto:** 47 job su 105 (22 hash duplicati, max 3 usi) hanno bruciato capacità con
@@ -78,3 +78,7 @@ func (h *HandlerGenerate) duplicateContentProblems(ctx, env) []string {
 - [ ] 0 job duplicati attivi su stessa SHA/progetto per 7 giorni.
 - [ ] Il submit duplicato ritorna il job esistente (`deduplicated:true`).
 - [ ] Metrica visibile in `/metrics`.
+
+## Implementazione
+
+Implementazione 2026-12-24: nuovo `RecentPayloadSubmits` su SQLite + lettore opzionale `DuplicatePayloadReader`, blocco submit/preflight con `DUPLICATE_PAYLOAD_ACTIVE`/`DUPLICATE_PAYLOAD_SUCCEEDED` e metrica; test script/sqlite verdi.

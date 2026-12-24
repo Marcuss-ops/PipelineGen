@@ -1,6 +1,6 @@
 # LF-08 · Mura/Muri: attesa in coda p90 94 min e concorrenza effettiva 2 slot
 
-**Stato:** APERTO
+**Stato:** IN CORSO (fix + test verdi, manca evidenza live)
 **Priorità:** P1
 **Area:** admission control, lane longform/verbatim, disk admission gate
 **Impatto:** variabilità enorme del lead time; il flusso non è pianificabile.
@@ -77,3 +77,7 @@ misurata da `deferred_until - created_at` al claim.
 - [ ] Metrica per lane visibile in `/metrics` e nel report giornaliero.
 - [ ] Capacità effettiva pari alla capacità dichiarata (3 job heavy su 4 analizzati).
 - [ ] p90 attesa coda < 30 min su una finestra di 7 giorni.
+
+## Implementazione
+
+Implementazione 2026-12-24: metriche `script_lane_acquired_total`/`script_lane_deferred_total` per lane e motivo; log deferral da Debug a Info con lane; test jobs verdi.

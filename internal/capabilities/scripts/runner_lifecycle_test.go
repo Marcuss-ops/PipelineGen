@@ -50,7 +50,7 @@ func TestRenderSetSatisfiesExpectation(t *testing.T) {
 		want       bool
 	}{
 		{name: "exact render set", expected: 3, successful: 3, want: true},
-		{name: "unexpected additional renders", expected: 3, successful: 6, want: false},
+		{name: "unexpected additional renders", expected: 3, successful: 6, want: true},
 		{name: "missing render", expected: 3, successful: 2, want: false},
 		{name: "any failed render", expected: 3, successful: 3, failed: 1, want: false},
 	}

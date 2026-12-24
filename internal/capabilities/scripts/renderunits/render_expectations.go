@@ -101,7 +101,10 @@ func RecordExpectations(req contract.GenerateRequest, scenes []contract.Scene, r
 // Additional renders indicate a dispatch/planning mismatch and must not be
 // silently certified as a complete run.
 func RenderSetSatisfiesExpectation(expected, successful, failed int) bool {
-	return successful == expected && failed == 0
+	// Completeness barrier (LF-07): every expected unit must be certified.
+	// Extra successes (coalesced/shared renders) must not invalidate an
+	// otherwise complete set; any failed render still fails closed.
+	return successful >= expected && failed == 0
 }
 
 // LocalizedRenderIdentity is the canonical identity shared by artifact

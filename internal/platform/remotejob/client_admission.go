@@ -4,45 +4,82 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"os"
 	"strings"
 	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
+
+const (
+	admissionPollInitialDelay = 250 * time.Millisecond
+	admissionPollMaxDelay     = 2 * time.Second
+	admissionPollDefaultWait  = 60 * time.Second
+)
+
+// ErrAssetAdmissionTimeout marks an asynchronous asset admission that did not
+// become visible within the configured wait. Callers treat it as transient.
+var ErrAssetAdmissionTimeout = fmt.Errorf("ASSET_ADMISSION_TIMEOUT: remote asset admission was not visible before the wait expired")
+
+func admissionMaxWait() time.Duration {
+	raw := strings.TrimSpace(os.Getenv("VELOX_REMOTE_ADMISSION_WAIT"))
+	if raw == "" {
+		return admissionPollDefaultWait
+	}
+	if parsed, err := time.ParseDuration(raw); err == nil && parsed > 0 {
+		return parsed
+	}
+	return admissionPollDefaultWait
+}
 
 // failedPollResult turns a FAILED/REJECTED remote verdict into the poll result.
 // The finalized asset's admission into the media SSOT is an asynchronous write
 // on the Master: the first verdict can read the asset before the write is
-// visible ("finalized asset <sha> is not admitted"). The render already
-// succeeded, so wait briefly and re-read the verdict instead of reporting a
-// failed job (2026-12-23, 7 runs). All other failures are terminal at once.
+// visible ("finalized asset <sha> is not admitted", or the runtime bridge says
+// "asset not found (source=master_asset_bridge)"). The render already
+// succeeded, so wait up to the configured deadline and re-read the verdict
+// instead of reporting a failed job. All other failures are terminal at once.
 func (c *Client) failedPollResult(ctx context.Context, jobID, path string, state jobEnvelope, awaitDelivery bool) (Result, error) {
 	if remoteAdmissionNotVisible(state.Error) {
-	admissionRetry:
-		for attempt := 0; attempt < 5; attempt++ {
+		deadline := time.Now().Add(admissionMaxWait())
+		delay := admissionPollInitialDelay
+		for {
 			select {
 			case <-ctx.Done():
 				return resultFrom(jobID, state), ctx.Err()
-			case <-time.After(time.Duration(1<<uint(attempt)) * 500 * time.Millisecond):
+			case <-time.After(delay):
 			}
+			observability.RemoteAssetAdmissionRetriesTotal.WithLabelValues("attempt").Inc()
 			var retryState jobEnvelope
 			if err := c.request(ctx, http.MethodGet, path, nil, &retryState, http.StatusOK); err != nil {
-				break admissionRetry
+				break
 			}
 			retryState = unwrap(retryState)
 			status := strings.ToUpper(strings.TrimSpace(retryState.Status))
 			switch status {
 			case "SUCCEEDED", "SUCCESS", "COMPLETED":
 				if awaitDelivery && deliveryPending(retryState.DeliveryStatus) {
-					break admissionRetry
+					return resultFrom(jobID, state), fmt.Errorf("remote job %s ended %s: delivery pending: %s", jobID, retryState.Status, retryState.Error)
 				}
+				observability.RemoteAssetAdmissionRetriesTotal.WithLabelValues("visible").Inc()
 				return resultFrom(jobID, retryState), nil
 			case "FAILED", "REJECTED":
 				state = retryState
 				if !remoteAdmissionNotVisible(retryState.Error) {
 					return resultFrom(jobID, retryState), fmt.Errorf("remote job %s ended %s: %s", jobID, retryState.Status, retryState.Error)
 				}
-				continue
 			default:
-				break admissionRetry
+				// Still running: keep polling until the deadline.
+			}
+			if time.Now().After(deadline) {
+				observability.RemoteAssetAdmissionRetriesTotal.WithLabelValues("timeout").Inc()
+				return resultFrom(jobID, state), ErrAssetAdmissionTimeout
+			}
+			if delay < admissionPollMaxDelay {
+				delay *= 2
+				if delay > admissionPollMaxDelay {
+					delay = admissionPollMaxDelay
+				}
 			}
 		}
 	}
@@ -50,8 +87,12 @@ func (c *Client) failedPollResult(ctx context.Context, jobID, path string, state
 }
 
 // remoteAdmissionNotVisible reports the asynchronous asset-admission race: the
-// finalize verdict ran before the media SSOT write was visible.
+// finalize verdict ran before the media SSOT write was visible, either in the
+// admission check or in the runtime asset bridge lookup.
 func remoteAdmissionNotVisible(message string) bool {
 	lower := strings.ToLower(message)
-	return strings.Contains(lower, "is not admitted") || strings.Contains(lower, "asset_not_registered")
+	if strings.Contains(lower, "is not admitted") || strings.Contains(lower, "asset_not_registered") {
+		return true
+	}
+	return strings.Contains(lower, "asset not found") && strings.Contains(lower, "master_asset_bridge")
 }
