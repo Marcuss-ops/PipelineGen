@@ -2,6 +2,10 @@
 
 **Aggiornato:** 2026-12-24
 
+## Lean time audit — 2026-12-24 (wave LF)
+
+[Wave lean-audit-20261224](lean-audit-20261224/00-INDEX.md) — 9 ticket (4 P0, 5 P1) con soluzione codice file-per-file sui problemi misurati il 24/12: `remote_final_job` all'88–94% del wall, prewarm `source_uri_rejected`, `final-fragment` non trovato dal Master, finestra localized render oltre clip, timeout Ollama, ammissione asset, render set, coda p90 94 min, payload duplicati.
+
 ## Stato wave 2026-12-23 al 2026-12-24 (deploy `6ad4d0278`)
 
 - **Database audit 2026-12-23**: 15/15 CHIUSI (`docs/tickets/database-audit-20261223/00-INDEX.md`).
