@@ -266,3 +266,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
 - **2026-12-24 20:10** — - nessun job attivo
   - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
+- **2026-12-24 20:18** — - None QUEUED 0% 
+  - geo_ep03_taiwan_pacifico_chip_20261224 RUNNING 77% (render 25/49 (cache 0, fail 0))
+  - coda: "idempotency_key": "geo_ep03_taiwan_pacifico_chip_20261224.generate-20261224T201215Z" | }
