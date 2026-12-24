@@ -11,7 +11,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-
 )
 
 func (c *Client) doJSON(ctx context.Context, method, path string, input, output any, idempotencyKey string) error {

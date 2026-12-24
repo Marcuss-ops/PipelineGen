@@ -1,7 +1,6 @@
 package scriptgeneration
 
 import (
-
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runstate"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/vidrush"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/workunits"

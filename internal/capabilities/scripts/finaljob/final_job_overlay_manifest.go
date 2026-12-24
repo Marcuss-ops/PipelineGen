@@ -756,4 +756,3 @@ func finalJobOverlayRowsToLegacy(rows []kerneljob.OverlayRowV1) ([]any, error) {
 	}
 	return legacy, nil
 }
-

@@ -629,4 +629,3 @@ func (c *sceneReadyCoordinator) launchFixedMediaRenderNow(scene contract.Scene) 
 		},
 	})
 }
-

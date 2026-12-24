@@ -9,9 +9,9 @@ import (
 )
 
 type fakeResolver struct {
-	nodes map[string]ResolvedNode
+	nodes   map[string]ResolvedNode
 	batches int
-	err error
+	err     error
 }
 
 func (f *fakeResolver) Resolve(ctx context.Context, ids []string) (ResolveResponse, error) {
@@ -30,7 +30,7 @@ func (f *fakeResolver) Resolve(ctx context.Context, ids []string) (ResolveRespon
 }
 
 type fakeCatalog struct {
-	leaves []CatalogLeaf
+	leaves   []CatalogLeaf
 	subtrees map[string][]string
 }
 
@@ -93,7 +93,7 @@ func TestResolveClosurePermissionErrorMarksMissing(t *testing.T) {
 
 func TestRunDryRunDoesNotWrite(t *testing.T) {
 	cat := fakeCatalog{
-		leaves: []CatalogLeaf{{FolderID: "leaf", FolderPath: "/Root/Leaf"}},
+		leaves:   []CatalogLeaf{{FolderID: "leaf", FolderPath: "/Root/Leaf"}},
 		subtrees: map[string][]string{"root": {"root", "leaf"}},
 	}
 	res := &fakeResolver{nodes: map[string]ResolvedNode{

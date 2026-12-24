@@ -13,7 +13,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-
 )
 
 func (c *Client) requestWithHeaders(ctx context.Context, method, path string, body any, out any, wantStatus int, headers map[string]string) error {

@@ -2,10 +2,9 @@ package script
 
 import (
 	"context"
-	"time"
 	"fmt"
 	"strings"
-
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"

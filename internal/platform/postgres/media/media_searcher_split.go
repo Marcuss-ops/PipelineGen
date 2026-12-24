@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
-
 )
 
 func buildLocalMediaSearchQuery(req LocalMediaSearchRequest) (string, []any) {

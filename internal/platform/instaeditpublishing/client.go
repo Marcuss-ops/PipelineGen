@@ -733,4 +733,3 @@ func (c *Client) absoluteURL(raw string) (string, error) {
 	}
 	return base.ResolveReference(parsed).String(), nil
 }
-

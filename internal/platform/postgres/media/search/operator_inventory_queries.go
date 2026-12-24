@@ -716,4 +716,3 @@ func (r *OperatorInventoryReader) listLocations(ctx context.Context, assetID str
 	}
 	return out, nil
 }
-

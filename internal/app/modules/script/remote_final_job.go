@@ -754,4 +754,3 @@ func optionalInt64(value int64, reported bool) *int64 {
 	}
 	return &value
 }
-
