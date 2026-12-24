@@ -246,3 +246,11 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
 - **2026-12-24 19:40** — - geo_ep02_usa_cina_terre_rare_20261224 RUNNING 73% (render 11/49 (cache 0, fail 0))
   - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
+- **2026-12-24 19:42** — **ep01 (19:25) FAILED al finalize**: `open .../data/finalize-staging/
+  .staging/.partial/art_cas_...tmp: no such file or directory`. Causa: il timer
+  `pipelinegen-scratch-gc.timer` (19:37, ogni 6 h) spazza `finalize-staging` con
+  `sweepGCFiles`, che **rimuove anche la directory radice** quando si svuota; il finalize
+  successivo non la ricrea. Fix in `cmd/velox/gc.go`: (1) `finalize-staging` entra in
+  `sharedRunScratchTarget` (saltata con un run attivo), (2) dopo lo sweep la radice viene
+  ricreata se manca. Binario ricompilato (19:41), dir ricreata a mano. ep02 ripartito
+  19:38 (15/49 alle 19:42); ep01 verrà rifatto da `/tmp/geo_ep01_redo.sh` a fine coda.
