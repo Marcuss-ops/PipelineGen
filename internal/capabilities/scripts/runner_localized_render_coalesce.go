@@ -20,10 +20,12 @@
 //     language, render spec, final-job/video-only, object-store publication,
 //     overlay lineage). Editorial input (scene text, voiceover) never splits a
 //     group because it cannot change the composite of a no-subtitle clip.
-//   - Only narrated bounded renders (MaxDurationMS > 0) whose subtitles are
-//     explicitly DISABLED are coalesced. A burn-in render is per-language text
-//     and must keep its own job; an unbounded/fixed-media render needs the
-//     whole clip and has nothing to merge.
+//   - Only narrated bounded renders (MaxDurationMS > 0) are coalesced. Burn-in
+//     renders are admitted only when the caption text is non-empty and the
+//     exact caption, source window and max duration join the key, so two
+//     placements share bytes only when every rendered pixel is identical.
+//     An unbounded/fixed-media render needs the whole clip and has nothing to
+//     merge.
 //   - A resumed unit (ResumeFrom != nil) never joins a group: it may only
 //     upload the artifact it already produced.
 //   - A member needing a LONGER window than the in-flight render cannot reuse
@@ -48,7 +50,7 @@ import (
 // waits for same-key siblings before the merged render starts. It bounds the
 // added latency of a coalescable render: without it the first scene would start
 // rendering before the sibling's narration duration was even sealed.
-const defaultLocalizedRenderCoalesceWindow = time.Second
+const defaultLocalizedRenderCoalesceWindow = 250 * time.Millisecond
 
 // localizedRenderCoalescer merges localized render requests per key.
 type localizedRenderCoalescer struct {
@@ -411,15 +413,13 @@ func localizedRenderCoalescable(in LocalizedRenderInput) bool {
 	}
 	// A burn-in render composites THIS language's text and style; a subtitle-free
 	// render composites the source clip alone and is shareable between scenes.
-	// A fixed-media coda render is the exception: its caption comes from the
-	// clip transcript, so two placements of the same clip/window/text are
-	// byte-identical and can share ONE GPU render (the exact-duplicate window
-	// and caption are part of the key below).
+	// Burn-in can still be shared when the exact caption, window and max
+	// duration are part of the key below: two placements with identical render
+	// inputs produce byte-identical pixels, regardless of whether the caption
+	// came from fixed-media display text or scene narration.
 	subtitlesBurned := in.Render.Subtitles != nil && in.Render.Subtitles.Enabled
-	if subtitlesBurned {
-		if !in.FixedMedia || strings.TrimSpace(in.Text) == "" {
-			return false
-		}
+	if subtitlesBurned && strings.TrimSpace(in.Text) == "" {
+		return false
 	}
 	if strings.TrimSpace(in.ClipAssetID) == "" && strings.TrimSpace(in.ClipID) == "" {
 		return false
@@ -454,9 +454,9 @@ func localizedRenderCoalesceKey(in LocalizedRenderInput) (string, bool) {
 		SkipDrivePublication    bool   `json:"skip_drive_publication"`
 		Render                  string `json:"render"`
 		Overlays                string `json:"overlays"`
-		// Exact-duplicate guard for burn-in fixed-media renders: the caption
-		// text and the exact source window must match so the shared artifact
-		// carries the same pixels and the same subtitle timing.
+		// Exact-duplicate guard for burn-in renders: the caption text and the
+		// exact source window must match so the shared artifact carries the
+		// same pixels and the same subtitle timing.
 		CaptionText   string `json:"caption_text,omitempty"`
 		SourceInMS    int64  `json:"source_in_ms,omitempty"`
 		SourceOutMS   int64  `json:"source_out_ms,omitempty"`
@@ -474,7 +474,7 @@ func localizedRenderCoalesceKey(in LocalizedRenderInput) (string, bool) {
 		Render:                  string(render),
 		Overlays:                string(overlays),
 	}
-	if in.FixedMedia && in.Render.Subtitles != nil && in.Render.Subtitles.Enabled {
+	if in.Render.Subtitles != nil && in.Render.Subtitles.Enabled {
 		doc.CaptionText = in.Text
 		doc.SourceInMS = in.SourceInMS
 		doc.SourceOutMS = in.SourceOutMS

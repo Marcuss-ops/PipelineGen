@@ -270,6 +270,46 @@ func TestLocalizedRenderCoalescerKeepsBurnInSeparate(t *testing.T) {
 	require.Len(t, exec.inputs(), 2, "burn-in subtitles must keep separate renders")
 }
 
+// TestLocalizedRenderCoalescerSharesExactNarratedBurnIn pins the broader
+// burn-in admission: two narration placements with the same clip, language,
+// caption and exact source window share ONE GPU render; different caption or
+// window stay separate.
+func TestLocalizedRenderCoalescerSharesExactNarratedBurnIn(t *testing.T) {
+	narrated := func(sceneID, text string, window int64) LocalizedRenderInput {
+		in := coalesceInput(sceneID, "yt_narrated_clip_1", contract.Language("en"), window)
+		in.Text = text
+		in.SourceInMS = 1_000
+		in.SourceOutMS = 1_000 + window
+		in.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true, Mode: "burn"}
+		return in
+	}
+	exec := &coalesceExec{}
+	c := newLocalizedRenderCoalescer(20*time.Millisecond, exec.exec)
+	collector := &coalesceCollector{}
+
+	a := collector.attach(narrated("scene-a", "same caption", 6_000))
+	b := collector.attach(narrated("scene-b", "same caption", 6_000))
+	diffText := collector.attach(narrated("scene-c", "other caption", 6_000))
+	diffWindow := collector.attach(narrated("scene-d", "same caption", 8_000))
+
+	keyA, okA := localizedRenderCoalesceKey(a)
+	keyB, okB := localizedRenderCoalesceKey(b)
+	require.True(t, okA && okB)
+	require.Equal(t, keyA, keyB, "identical narrated burn-in renders must share a key")
+
+	keyText, okText := localizedRenderCoalesceKey(diffText)
+	keyWindow, okWindow := localizedRenderCoalesceKey(diffWindow)
+	require.True(t, okText && okWindow)
+	require.NotEqual(t, keyA, keyText, "different caption text must keep its own key")
+	require.NotEqual(t, keyA, keyWindow, "different source window must keep its own key")
+
+	errs := runCoalescedEnqueues(c, a, b)
+	require.NoError(t, errs[0])
+	require.NoError(t, errs[1])
+	require.Len(t, exec.inputs(), 1, "identical narrated burn-in placements share one render")
+	require.ElementsMatch(t, []string{"scene-a", "scene-b"}, collector.renderedScenes)
+}
+
 // TestLocalizedRenderCoalescerFansOutFailure pins fail-closed fan-out: one
 // render serves several scenes, so every scene must observe the failure with
 // its own failure identity.
