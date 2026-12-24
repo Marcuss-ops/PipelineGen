@@ -174,3 +174,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   con `--ack-previous-failure`), `/tmp/after_all.sh` rilancia Wack100 ep01 col payload nuovo
   (pool esteso a 140 clip / 2.630 s con 7 query ANN → 1.801 s di clip = 30,0 min, preflight ok),
   postilla automatica attiva. Stato: ep04 in render con payload nuovo (80 placement, 6 lane).
+- **2026-12-24 17:55** — - geo_ep04_riarmo_europa_si_vis_pacem_20261224 RUNNING 71% (render 8/80 (cache 0, fail 0))
+  - wack100_arresto_20261224 RUNNING 70% (render running)
+  - coda: "idempotency_key": "geo_ep04_riarmo_europa_si_vis_pacem_20261224.generate-20261224T175042Z" | }
