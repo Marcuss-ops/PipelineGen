@@ -292,3 +292,5 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   - coda: 21:08:27 QUEUED 0% job queued | 21:13:28 RUNNING 72% render 5/34 (cache 0, fail 0)
 - **2026-12-24 21:23** — - geo_ep01_ucraina_tregua_20261224 RUNNING 79% (render 23/34 (cache 0, fail 0))
   - coda: 21:13:28 RUNNING 72% render 5/34 (cache 0, fail 0) | 21:18:28 RUNNING 76% render 14/34 (cache 0, fail 0)
+- **2026-12-24 21:28** — - geo_ep01_ucraina_tregua_20261224 RUNNING 83% (render 31/34 (cache 0, fail 0))
+  - coda: 21:18:28 RUNNING 76% render 14/34 (cache 0, fail 0) | 21:23:29 RUNNING 80% render 23/34 (cache 0, fail 0)
