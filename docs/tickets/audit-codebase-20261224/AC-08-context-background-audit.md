@@ -1,6 +1,6 @@
 # AC-08 · Audit `context.Background()` e goroutine senza `recover`
 
-**Stato:** PARZIALE (3 hot-spot corretti; check archcheck e sweep goroutine da completare)
+**Stato:** CHIUSO (2026-12-24)
 **Priorità:** P2
 **Area:** 121 occorrenze di `context.Background()` in codice non-test; 81 `go func(...)` senza recover
 **Evidenza:** grep su `internal/` e `cmd/` (esclusi i test). Concentrazione:
@@ -173,3 +173,20 @@ recovery e metrica `panicsRecovered`) — i 81 `go func` vanno migrati a quello,
 
 Restano: sweep dei restanti `context.Background()` nei package di richiesta e la regola
 `no_context_background_in_request_paths` in `cmd/archcheck` (con allowlist).
+
+
+## Esito finale — 2026-12-24
+
+- Nuovo gate `no_context_background_in_request_paths` + `context_background_allowlist_stale`
+  in `cmd/archcheck/scan/governance/percheck_context_background.go` (AST-based su
+  `internal/capabilities/**` e `internal/app/modules/**`), registrato in `checks.go` e
+  `architecture/policy.yaml`. Allowlist esplicita `architecture/context-background-allowlist.txt`
+  con motivo per ogni sito legittimo (worker, probe, fallback nil-ctx, wrapper storici).
+- Sweep: `internal/capabilities/images/search_engine_wikidata.go` ora riceve il `ctx` del
+  chiamante (`searchWikidata(ctx, ...)`); gli altri siti di richiesta sono stati classificati
+  e documentati.
+- Tutte le `go func` senza recover nei package citati (`capabilities/scripts`,
+  `scripts/vidrush`, `scripts/renderqueue`, `app/modules/script`, `platform/sqlite/outboxevents`)
+  sono state sostituite con `pkg/concurrent.SafeGo`, che recupera la panic e la reporta con
+  nome goroutine + stack.
+- Test: 3 casi per il gate context.Background + test esistenti di `pkg/concurrent`.

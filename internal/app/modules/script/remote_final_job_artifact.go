@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"io"
 	"net"
 	"net/http"
@@ -520,7 +521,8 @@ func downloadArtifactParallel(ctx context.Context, client *http.Client, rawURL, 
 			continue
 		}
 		wg.Add(1)
-		go func(start, end int64) {
+		concurrent.SafeGo("internal/app/modules/script/remote_final_job_artifact.go:523", func() {
+			start, end := start, end
 			defer wg.Done()
 			req, reqErr := newArtifactGET(chunkCtx, rawURL, token, start, end)
 			if reqErr != nil {
@@ -552,7 +554,7 @@ func downloadArtifactParallel(ctx context.Context, client *http.Client, rawURL, 
 				cancel()
 				return
 			}
-		}(start, end)
+		})
 	}
 	wg.Wait()
 	close(errCh)

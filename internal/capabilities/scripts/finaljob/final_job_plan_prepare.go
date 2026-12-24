@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"sync"
 
@@ -687,7 +688,8 @@ func finalJobPrepareSegments(ctx context.Context, preparer FinalJobVideoSegmentP
 	var wg sync.WaitGroup
 	for _, item := range work {
 		wg.Add(1)
-		go func(item finalJobSegmentWork) {
+		concurrent.SafeGo("internal/capabilities/scripts/finaljob/final_job_plan_prepare.go:690", func() {
+			item := item
 			defer wg.Done()
 			select {
 			case gates <- struct{}{}:
@@ -705,7 +707,7 @@ func finalJobPrepareSegments(ctx context.Context, preparer FinalJobVideoSegmentP
 				return
 			}
 			prepared[item.index] = result
-		}(item)
+		})
 	}
 	wg.Wait()
 	var cancelled error

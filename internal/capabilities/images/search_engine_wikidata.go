@@ -15,7 +15,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/pkg/httpjson"
 )
 
-func (s *ImageStorageService) searchWikidata(query, lang string) (string, string, string) {
+func (s *ImageStorageService) searchWikidata(ctx context.Context, query, lang string) (string, string, string) {
 	apiURL := fmt.Sprintf("https://www.wikidata.org/w/api.php?action=wbsearchentities&search=%s&language=%s&format=json&limit=10", url.QueryEscape(query), lang)
 	payload, err := httpjson.GetJSON[struct {
 		Search []struct {
@@ -23,7 +23,7 @@ func (s *ImageStorageService) searchWikidata(query, lang string) (string, string
 			Label       string `json:"label"`
 			Description string `json:"description"`
 		} `json:"search"`
-	}](context.Background(), s.client, apiURL, &httpjson.Options{UserAgent: userAgent})
+	}](ctx, s.client, apiURL, &httpjson.Options{UserAgent: userAgent})
 	if err != nil {
 		return "", "", ""
 	}

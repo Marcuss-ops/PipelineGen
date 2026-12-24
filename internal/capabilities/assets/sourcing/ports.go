@@ -256,38 +256,9 @@ type Logger interface {
 // callers MUST probe via errors.Is(err, ErrLocationResolverEmpty) etc.
 // — never via raw string matches.
 var (
-	// ErrLocationResolverEmpty surfaces when the resolver is asked to
-	// resolve a zero-value AssetLocationInput. Empty inputs cannot be
-	// resolved to a Drive folder because the resolver has zero
-	// discriminators (category / subject / project etc.). The caller
-	// MUST pre-check via AssetLocationInput.IsEmpty() before invoking
-	// Resolve — this sentinel surfaces late as a sanity guard against
-	// gates that were bypassed.
-	ErrLocationResolverEmpty = errors.New(
-		"sourcing: LocationResolver.Resolve called with empty AssetLocationInput",
-	)
-
-	// ErrLocationResolverDestinationUnsupported surfaces when the
-	// resolver is asked to resolve a (Location, DestinationKey) pair
-	// for which the canonical per-destination mapping table does not
-	// define a segment shape. Future destination registrations MUST
-	// extend the table here AND extend BuildPublishRequest's switch
-	// statement in lockstep (godlike/06 2-surface lockstep).
-	ErrLocationResolverDestinationUnsupported = errors.New(
-		"sourcing: LocationResolver.Resolve: destination does not support semantic-location mapping",
-	)
-
-	// ErrLocationResolverIncompatibleFields surfaces when the
-	// input carries a field that is mutually-exclusive with the
-	// destination (e.g. Style on DestinationYouTubeClip which
-	// does not consume it under BuildPublishRequest's mapping).
-	// The caller MUST drop the non-applicable fields rather than
-	// hoping the resolver silently ignores them (godlike/07
-	// typed-error contract: no silent fallback to a half-formed
-	// PublishRequest).
-	ErrLocationResolverIncompatibleFields = errors.New(
-		"sourcing: LocationResolver.Resolve: location carries fields incompatible with destination",
-	)
+	ErrLocationResolverEmpty                  = domaindelivery.ErrLocationResolverEmpty
+	ErrLocationResolverDestinationUnsupported = domaindelivery.ErrLocationResolverDestinationUnsupported
+	ErrLocationResolverIncompatibleFields     = domaindelivery.ErrLocationResolverIncompatibleFields
 )
 
 // ── Sourcing atomic port (PR-SOURCING-ADAPTER-FAIL-CLOSED, July 2026) ──
@@ -389,6 +360,4 @@ var (
 // ONLY in internal/capabilities/assets/sourcing/ports.go. Concrete
 // adapters live in internal/platform/drive/resolver/ (C3
 // hybrid — interface in app, adapter in infra).
-type LocationResolverPort interface {
-	Resolve(ctx context.Context, loc domaindelivery.AssetLocationInput, dest delivery.DestinationKey) (folderID string, err error)
-}
+type LocationResolverPort = domaindelivery.LocationResolverPort

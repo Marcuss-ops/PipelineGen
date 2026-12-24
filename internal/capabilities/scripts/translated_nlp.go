@@ -126,7 +126,7 @@ func (c *sceneReadyCoordinator) launchLocalizedNLP(scene contract.Scene, lang co
 		return
 	}
 	c.nlpWg.Add(1)
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/translated_nlp.go:129", func() {
 		defer c.nlpWg.Done()
 		annotation, err := c.localizedNLPForScene(scene, lang, text)
 		c.mu.Lock()
@@ -141,7 +141,7 @@ func (c *sceneReadyCoordinator) launchLocalizedNLP(scene contract.Scene, lang co
 			}
 			c.localized[scene.Index][lang] = annotation
 		}
-	}()
+	})
 }
 
 // runTranslatedNLP extracts translated names/entities with VisualNER and

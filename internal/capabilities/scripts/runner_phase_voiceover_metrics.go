@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"sort"
 	"strings"
 	"sync"
@@ -113,7 +114,8 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 				renderSpec := sceneRenderSpec(req, *scene)
 				renderClock.start(time.Now())
 				renderWg.Add(1)
-				go func(sceneID string, lang contract.Language, text, sourceText string, audioRef contract.AudioReference, sceneIndex int, clipID, clipAssetID, clipSHA256 string, clipDurationMS, sourceInMS, sourceOutMS, maxDurationMS int64, placementIndex int, renderSpec kernelscript.VideoRenderSpec) {
+				concurrent.SafeGo("internal/capabilities/scripts/runner_phase_voiceover_metrics.go:116", func() {
+					sceneID, lang, text, sourceText, audioRef, sceneIndex, clipID, clipAssetID, clipSHA256, clipDurationMS, sourceInMS, sourceOutMS, maxDurationMS, placementIndex, renderSpec := scene.ID, lang, text, sourceText, audioRef, sceneIndex, clipID, clipAssetID, clipSHA256, clipDurationMS, sourceInMS, sourceOutMS, maxDurationMS, unit.ClipIndex, renderSpec
 					defer renderWg.Done()
 					if err := r.enqueueLocalizedRender(renderCtx, LocalizedRenderInput{
 						RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, JobID: exec.JobID, FinalJob: req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
@@ -140,7 +142,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 					}); err != nil {
 						renderErrors <- fmt.Errorf("localized render reused voiceover scene %s language %s failed: %w", sceneID, lang, err)
 					}
-				}(scene.ID, lang, text, sourceText, audioRef, sceneIndex, clipID, clipAssetID, clipSHA256, clipDurationMS, sourceInMS, sourceOutMS, maxDurationMS, unit.ClipIndex, renderSpec)
+				})
 			}
 		}
 	}
@@ -170,7 +172,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 	// the audio compiler receives an isolated result snapshot while render
 	// callbacks own the live render projection, so there is no shared-result race.
 	renderDone := make(chan struct{})
-	go func() { renderWg.Wait(); close(renderErrors); close(renderDone) }()
+	concurrent.SafeGo("internal/capabilities/scripts/runner_phase_voiceover_metrics.go:173", func() { renderWg.Wait(); close(renderErrors); close(renderDone) })
 	// Freeze the plan identity BEFORE the audio branch starts on its isolated
 	// snapshot. Render callbacks may still be appending receipts, so read the
 	// live projection under the same mutex they write with (ticket #146).

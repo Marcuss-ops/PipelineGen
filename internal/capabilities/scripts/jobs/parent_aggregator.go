@@ -6,6 +6,7 @@ package jobs
 
 import (
 	"context"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"sync/atomic"
 	"time"
 
@@ -166,7 +167,7 @@ func (a *ScriptParentAggregator) Start(ctx context.Context) {
 		a.deps.Logger.Info("script parent aggregator Start called twice; ignoring (idempotency guard)")
 		return
 	}
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/jobs/parent_aggregator.go:169", func() {
 		ticker := time.NewTicker(a.deps.PollInterval)
 		defer ticker.Stop()
 		a.deps.Logger.Info("script parent aggregator started",
@@ -181,7 +182,7 @@ func (a *ScriptParentAggregator) Start(ctx context.Context) {
 				a.Tick(ctx)
 			}
 		}
-	}()
+	})
 }
 
 // Tick performs one aggregation sweep. Errors on individual parents are

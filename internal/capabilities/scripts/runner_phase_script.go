@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"sync"
 	"time"
@@ -420,7 +421,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 						clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderUnitClipFields(unit)
 						sourceInMS, sourceOutMS, _ := localizedRenderUnitWindow(unit)
 						renders.Add(1)
-						go func() {
+						concurrent.SafeGo("internal/capabilities/scripts/runner_phase_script.go:423", func() {
 							defer renders.Done()
 							sem <- struct{}{}
 							defer func() { <-sem }()
@@ -469,7 +470,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 								}
 								renderErrMu.Unlock()
 							}
-						}()
+						})
 					}
 				}
 				continue
@@ -495,7 +496,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 					clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderUnitClipFields(unit)
 					sourceInMS, sourceOutMS, _ := localizedRenderUnitWindow(unit)
 					renders.Add(1)
-					go func() {
+					concurrent.SafeGo("internal/capabilities/scripts/runner_phase_script.go:498", func() {
 						defer renders.Done()
 						sem <- struct{}{}
 						defer func() { <-sem }()
@@ -548,7 +549,7 @@ func (r *Runner) renderNoAudioLocalizedBatch(ctx context.Context, runID string, 
 							}
 							renderErrMu.Unlock()
 						}
-					}()
+					})
 				}
 			}
 		}

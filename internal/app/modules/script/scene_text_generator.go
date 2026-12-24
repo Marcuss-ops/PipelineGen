@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"math"
 	"os"
 	"strings"
@@ -729,14 +730,14 @@ func (g *SceneTextGenerator) runSceneSegmentWorkers(ctx context.Context, segment
 	var wg sync.WaitGroup
 	for worker := 0; worker < workers; worker++ {
 		wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/app/modules/script/scene_text_generator.go:732", func() {
 			defer wg.Done()
 			for index := range jobs {
 				results <- generate(index, segments[index])
 			}
-		}()
+		})
 	}
-	go func() {
+	concurrent.SafeGo("internal/app/modules/script/scene_text_generator.go:739", func() {
 		for index := range segments {
 			select {
 			case jobs <- index:
@@ -750,7 +751,7 @@ func (g *SceneTextGenerator) runSceneSegmentWorkers(ctx context.Context, segment
 		close(jobs)
 		wg.Wait()
 		close(results)
-	}()
+	})
 	return results
 }
 

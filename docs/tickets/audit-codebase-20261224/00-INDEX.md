@@ -1,6 +1,6 @@
 # Wave AC — Indice · 2026-12-24
 
-**Stato:** 8/10 CHIUSI · 2/10 PARZIALI (AC-05, AC-08)
+**Stato:** 10/10 CHIUSI
 **Obiettivo:** [GOAL.md](GOAL.md)
 
 | ID | Ticket | Priorità | Stato | Evidenza principale |
@@ -9,10 +9,10 @@
 | [AC-02](AC-02-builder-hub-split.md) | `builder.go` hotspot n.1: 920 LOC, 144 CC, 69 commit/90gg | P0 | CHIUSO | viola `max_lines_per_file_strict`, 5 file toccati per ogni regola payload |
 | [AC-03](AC-03-failure-class-rule-table.md) | `classifyRunFailure`: CC 56, catena `if has(...)` | P1 | CHIUSO | fonte storica dei falsi `terminal failure` |
 | [AC-04](AC-04-index-request-envelope-ssot.md) | Doppio envelope `asset.index.requested` (postgres vs sqlite) | P1 | CHIUSO | **drift reale**: `embedding_version` e `target_index_version` diversi tra i due emettitori |
-| [AC-05](AC-05-layering-platform-capabilities.md) | 115 inversioni `platform → capabilities` | P1 | PARZIALE | `platform/drive`, `rustexec`, `postgres/media`, `sqlite/*` importano il layer business |
+| [AC-05](AC-05-layering-platform-capabilities.md) | 115 inversioni `platform → capabilities` | P1 | CHIUSO | `platform/drive`, `rustexec`, `postgres/media`, `sqlite/*` importano il layer business |
 | [AC-06](AC-06-file-size-gate.md) | 15 file oltre il gate di 800 LOC | P2 | CHIUSO | `archcheck` violato: 15× `max_lines_per_file_strict` |
 | [AC-07](AC-07-pacchetti-orfani.md) | Package orfani e dead code | P2 | CHIUSO | 12 package raggiungibili solo da test o da nessuno |
-| [AC-08](AC-08-context-background-audit.md) | 121 `context.Background()` e 81 `go func` senza recover | P2 | PARZIALE | percorsi con timeout/cancellazione assenti |
+| [AC-08](AC-08-context-background-audit.md) | 121 `context.Background()` e 81 `go func` senza recover | P2 | CHIUSO | percorsi con timeout/cancellazione assenti |
 | [AC-09](AC-09-script-ops-duplicati.md) | Script ops duplicati (clone 156 blocchi) | P3 | CHIUSO | `verify_enrichment.go` copiato in due job |
 | [AC-10](AC-10-folderhierarchy-thin-command.md) | `cmd/folderhierarchy` viola `thin_command` | P2 | CHIUSO | 435 LOC di logica nel `main` |
 

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"time"
 
@@ -37,7 +38,7 @@ func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scen
 	c.observeWait("scene_ready_wait_tts", 0, len(scenes))
 	// Wait for all scene processors (translation + TTS) to finish.
 	done := make(chan struct{})
-	go func() { c.wg.Wait(); close(done) }()
+	concurrent.SafeGo("internal/capabilities/scripts/scene_ready_coordinator_split.go:40", func() { c.wg.Wait(); close(done) })
 	select {
 	case <-done:
 	case <-ctx.Done():
@@ -45,7 +46,7 @@ func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scen
 	}
 	c.observeWait("scene_ready_wait_nlp", 0, len(scenes))
 	nlpDone := make(chan struct{})
-	go func() { c.nlpWg.Wait(); close(nlpDone) }()
+	concurrent.SafeGo("internal/capabilities/scripts/scene_ready_coordinator_split.go:48", func() { c.nlpWg.Wait(); close(nlpDone) })
 	select {
 	case <-nlpDone:
 	case <-ctx.Done():
@@ -82,7 +83,7 @@ func (c *sceneReadyCoordinator) wait(ctx context.Context, scenes []contract.Scen
 	}
 	reportRenders()
 	renderDone := make(chan struct{})
-	go func() { c.renderWg.Wait(); close(renderDone) }()
+	concurrent.SafeGo("internal/capabilities/scripts/scene_ready_coordinator_split.go:85", func() { c.renderWg.Wait(); close(renderDone) })
 	ticker := time.NewTicker(sceneReadyRenderWaitReportInterval)
 	defer ticker.Stop()
 renderWait:

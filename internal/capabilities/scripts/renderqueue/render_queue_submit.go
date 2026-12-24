@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -235,7 +236,7 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 		// whatever context happens to still be alive when it finishes.
 		batch := e.publicationBatchFor(ctx)
 		batch.wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/renderqueue/render_queue_submit.go:238", func() {
 			defer batch.wg.Done()
 			e.publicationSem <- struct{}{}
 			defer func() { <-e.publicationSem }()
@@ -248,7 +249,7 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 			if err := postRender(publicationCtx); err != nil {
 				batch.record(err)
 			}
-		}()
+		})
 	} else if err := postRender(ctx); err != nil {
 		return contract.RenderReference{}, err
 	}

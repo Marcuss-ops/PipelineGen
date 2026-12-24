@@ -3,6 +3,7 @@ package vidrush
 
 import (
 	"context"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"sync"
 	"time"
@@ -326,7 +327,7 @@ func (f *VidRushProviderFanout) resolveInternetImageQueryBatch(ctx context.Conte
 	for i, query := range fanoutPlan.imageQueries {
 		i, query := i, query
 		wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/vidrush/vidrush_internet_image_candidates.go:329", func() {
 			defer wg.Done()
 			select {
 			case vidRushImageQuerySlots <- struct{}{}:
@@ -341,7 +342,7 @@ func (f *VidRushProviderFanout) resolveInternetImageQueryBatch(ctx context.Conte
 			childOutcomes := make(chan vidRushProviderOutcome, 1)
 			f.resolveInternetImageCandidates(ctx, plan, childPlan, workerInput, childOutcomes)
 			results[i].outcome = <-childOutcomes
-		}()
+		})
 	}
 	wg.Wait()
 

@@ -220,7 +220,7 @@ func (s *ImageStorageService) searchAndDownloadDetailed(ctx context.Context, sub
 
 func (s *ImageStorageService) searchAndDownloadInnerDetailed(ctx context.Context, slug, displayName, query, lang string, tags []string, subject *asset.Subject, provider detail.ImageProvider) (*SearchResult, error) {
 	s.log.Info("Disambiguating with Wikidata", zap.String("query", query), zap.String("lang", lang))
-	wikiTitle, qid, _ := s.searchWikidata(query, lang)
+	wikiTitle, qid, _ := s.searchWikidata(ctx, query, lang)
 	finalQuery := query
 	if wikiTitle != "" {
 		finalQuery = wikiTitle

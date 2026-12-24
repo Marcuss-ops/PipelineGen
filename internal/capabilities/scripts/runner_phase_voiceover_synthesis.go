@@ -336,12 +336,12 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, renderCtx context.
 		})
 		renderClock.start(time.Now())
 		renderWg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/runner_phase_voiceover_synthesis.go:339", func() {
 			defer renderWg.Done()
 			if err := r.enqueueLocalizedRender(renderCtx, input); err != nil {
 				renderErrors <- fmt.Errorf("localized render scene %s language %s failed: %w", input.SceneID, input.Language, err)
 			}
-		}()
+		})
 	}
 	return results, nil
 }

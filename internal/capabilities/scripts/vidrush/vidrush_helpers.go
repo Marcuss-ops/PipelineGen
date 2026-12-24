@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/concurrency"
 	"sync/atomic"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/images/entitycatalog"
@@ -185,6 +186,7 @@ type VidRushProviderFanout struct {
 	catalog        entitycatalog.Repository
 	metrics        VidRushMetrics
 	log            zap.Logger
+	querySlots     *concurrency.Limiter
 	// manifestPins is the opt-in pinned-manifest fast path (see
 	// media_manifest_shim.go). Nil keeps every provider call unchanged.
 	manifestPins *MediaManifestPins

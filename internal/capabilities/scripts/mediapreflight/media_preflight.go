@@ -21,6 +21,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"os"
 	"strings"
 	"sync"
@@ -407,10 +408,10 @@ func (c *preflightCollector) fail(failure PreflightFailure) {
 
 func (c *preflightCollector) goRun(probe func()) {
 	c.wg.Add(1)
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/mediapreflight/media_preflight.go:410", func() {
 		defer c.wg.Done()
 		probe()
-	}()
+	})
 }
 
 func (c *preflightCollector) wait() []PreflightFailure {

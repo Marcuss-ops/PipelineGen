@@ -10,6 +10,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"log"
 	"net/http"
 	"strings"
@@ -193,7 +194,7 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 	b.lastUsed = time.Now()
 	b.mu.Unlock()
 
-	go func() {
+	concurrent.SafeGo("internal/app/modules/script/prewarm_batcher.go:196", func() {
 		if parent == nil {
 			parent = context.Background()
 		}
@@ -247,7 +248,7 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 		b.mu.Lock()
 		b.failures = 0
 		b.mu.Unlock()
-	}()
+	})
 }
 
 // prewarmWithRetry sends one batch inside the shared in-flight ceiling. A 429

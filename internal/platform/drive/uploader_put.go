@@ -66,7 +66,7 @@ import (
 	"go.uber.org/zap"
 	driveapi "google.golang.org/api/drive/v3"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
+	delivery "github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
 	retry "github.com/Marcuss-ops/PipelineGen/pkg/retry"
 )
 

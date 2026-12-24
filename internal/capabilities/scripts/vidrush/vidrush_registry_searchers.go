@@ -2,6 +2,8 @@ package vidrush
 
 import (
 	"context"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/concurrency"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"sync"
 
@@ -19,10 +21,9 @@ import (
 // adapter. It implements both discovery ports consumed by the fan-out; it
 // never acquires, scores, ranks or selects a winner.
 type VidRushRegistryMediaResolver struct {
-	Registry *VidRushAssetProviderRegistry
+	Registry    *VidRushAssetProviderRegistry
+	searchSlots *concurrency.Limiter
 }
-
-const vidRushMaxParallelImageSearches = 15
 
 // One process-wide limiter bounds requests across all concurrently enriched
 // scenes and all portrait-query variants; per-scene limits cannot multiply
@@ -47,7 +48,7 @@ func (s *VidRushRegistryMediaResolver) SearchImages(ctx context.Context, req Int
 	for i, query := range queries {
 		i, query := i, query
 		wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/vidrush/vidrush_registry_searchers.go:50", func() {
 			defer wg.Done()
 			select {
 			case vidRushImageSearchSlots <- struct{}{}:
@@ -62,7 +63,7 @@ func (s *VidRushRegistryMediaResolver) SearchImages(ctx context.Context, req Int
 				ForceRefresh: req.ForceRefresh, Limit: req.Limit,
 			})
 			resultSets[i], queryErrors[i] = found, err
-		}()
+		})
 	}
 	wg.Wait()
 	var lastErr error
@@ -201,21 +202,21 @@ func (f *VidRushProviderFanout) ResolveProviders(ctx context.Context, plan *scri
 
 	if youtubeEnabled && len(youtubeSources) > 0 {
 		wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/vidrush/vidrush_registry_searchers.go:204", func() {
 			defer wg.Done()
 			f.resolveYouTubeCandidates(ctx, plan, fanoutPlan, workerInput, outcomes)
-		}()
+		})
 	}
 
 	if imagesEnabled {
 		wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/vidrush/vidrush_registry_searchers.go:212", func() {
 			defer wg.Done()
 			f.resolveInternetImageCandidates(ctx, plan, fanoutPlan, workerInput, outcomes)
-		}()
+		})
 	}
 
-	go func() { wg.Wait(); close(outcomes) }()
+	concurrent.SafeGo("internal/capabilities/scripts/vidrush/vidrush_registry_searchers.go:218", func() { wg.Wait(); close(outcomes) })
 
 	for outcome := range outcomes {
 		if err := mergeVidRushProviderOutcome(&updated, outcome, plan, profile, segmentID); err != nil {

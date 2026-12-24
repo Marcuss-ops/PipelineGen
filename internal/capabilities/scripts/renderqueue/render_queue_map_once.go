@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"log"
 	"os"
 	"os/exec"
@@ -249,7 +250,8 @@ func executeMapRenderer(ctx context.Context, renderer string, workspace mapRende
 	pid := cmd.Process.Pid
 	reportMapRenderProgress(ctx, MapRenderProgress{Phase: "start", PID: pid, ExitCode: -1})
 	finished := make(chan struct{})
-	go func(pid int) {
+	concurrent.SafeGo("internal/capabilities/scripts/renderqueue/render_queue_map_once.go:252", func() {
+		pid := pid
 		ticker := time.NewTicker(15 * time.Second)
 		defer ticker.Stop()
 		for {
@@ -263,7 +265,7 @@ func executeMapRenderer(ctx context.Context, renderer string, workspace mapRende
 				reportMapRenderProgress(ctx, MapRenderProgress{Phase: "heartbeat", PID: pid, Elapsed: elapsed, ExitCode: -1})
 			}
 		}
-	}(pid)
+	})
 	runErr := cmd.Wait()
 	close(finished)
 	elapsed := time.Since(started)

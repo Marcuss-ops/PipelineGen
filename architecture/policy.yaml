@@ -107,7 +107,7 @@ forbidden_top_level_dirs: service, repository, models, utils, helpers
 # kernel zone, not a capability: both request contracts must reject unknown
 # keys with identical taxonomy, and encoding/json hands a custom
 # UnmarshalJSON its whole subtree, so each custom decoder needs the same gate.
-kernel_subzones: asset, job, script, event, observability, embedding, entitytype, digest, color, media, assembly, delivery, primitives, transcript, idempotency, models, audio, sceneir, geodesy, overlayplan, jsonwire, outbox, driveurl, renderinfo, fontface, indexevent, concurrency
+kernel_subzones: asset, job, script, event, observability, embedding, entitytype, digest, color, media, assembly, delivery, primitives, transcript, idempotency, models, audio, sceneir, geodesy, overlayplan, jsonwire, outbox, driveurl, renderinfo, fontface, indexevent, concurrency, finalization
 
 # Canonical data/config ownership doc (path relative to project root) — the
 # single source of truth for the data+config ownership axis (DB rules,
@@ -465,6 +465,15 @@ hard_gates:
   # the stale half fails the build when a migrated file keeps its entry.
   - percheck_platform_port_boundary
   - percheck_platform_port_inventory_stale
+  # AC-05 (2026-12-24): platform adapters must not import capabilities. The
+  # existing pairs are recorded in architecture/platform-capabilities-allowlist.txt
+  # as exact (file -> import) entries that ratchet down only.
+  - platform_must_not_import_capabilities
+  - platform_capabilities_inventory_stale
+  # AC-08 (2026-12-24): no context.Background() in request paths; legitimate
+  # background/probe sites live in architecture/context-background-allowlist.txt.
+  - no_context_background_in_request_paths
+  - context_background_allowlist_stale
   # Capability SQL ban (added 2026-11-21 with RA-13). A capability must consume
   # a client-owned port, not own database/sql, schema DDL or a driver. The
   # exact-file inventory records the remaining I/O-binder debt with an owner and

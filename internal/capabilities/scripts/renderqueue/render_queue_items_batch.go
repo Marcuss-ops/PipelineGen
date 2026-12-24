@@ -83,7 +83,7 @@ func (e *QueueRenderEnqueuer) enqueueStandaloneOverlayItems(ctx context.Context,
 	// submits through a thin enqueue. Failures are not fatal here: the item's
 	// own prepare retries and attributes the error to the item.
 	if len(mapCandidates) > 0 {
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/renderqueue/render_queue_items_batch.go:86", func() {
 			_, _ = concurrent.Map(ctx, mapCandidates, overlayMapRenderWidth,
 				func(opCtx context.Context, _ int, candidate overlayItemCandidate) (string, error) {
 					child, _, err := separateOverlayItemPlan(plan, candidate.Source, candidate.Index)
@@ -95,7 +95,7 @@ func (e *QueueRenderEnqueuer) enqueueStandaloneOverlayItems(ctx context.Context,
 					}
 					return "", e.PreMaterializeDynamicMapVideo(opCtx, child)
 				})
-		}()
+		})
 	}
 	var results []overlayItemRenderResult
 	var mu sync.Mutex
@@ -103,7 +103,7 @@ func (e *QueueRenderEnqueuer) enqueueStandaloneOverlayItems(ctx context.Context,
 	errCh := make(chan error, 2)
 	if len(otherCandidates) > 0 {
 		wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/renderqueue/render_queue_items_batch.go:106", func() {
 			defer wg.Done()
 			part, err := concurrent.Map(ctx, otherCandidates, workers,
 				func(opCtx context.Context, _ int, candidate overlayItemCandidate) (overlayItemRenderResult, error) {
@@ -116,11 +116,11 @@ func (e *QueueRenderEnqueuer) enqueueStandaloneOverlayItems(ctx context.Context,
 			mu.Lock()
 			results = append(results, part...)
 			mu.Unlock()
-		}()
+		})
 	}
 	if len(mapCandidates) > 0 {
 		wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/renderqueue/render_queue_items_batch.go:123", func() {
 			defer wg.Done()
 			part, err := concurrent.Map(ctx, mapCandidates, overlayMapRenderWidth,
 				func(opCtx context.Context, _ int, candidate overlayItemCandidate) (overlayItemRenderResult, error) {
@@ -133,7 +133,7 @@ func (e *QueueRenderEnqueuer) enqueueStandaloneOverlayItems(ctx context.Context,
 			mu.Lock()
 			results = append(results, part...)
 			mu.Unlock()
-		}()
+		})
 	}
 	wg.Wait()
 	close(errCh)

@@ -9,6 +9,7 @@ package gencore
 import (
 	"context"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strconv"
 	"strings"
 	"sync"
@@ -597,14 +598,15 @@ func (e *Engine) runSegmentFanout(ctx context.Context, plan *scriptpkg.ResolvedG
 	var wg sync.WaitGroup
 	for worker := 0; worker < workers; worker++ {
 		wg.Add(1)
-		go func(workerID int) {
+		concurrent.SafeGo("internal/capabilities/scripts/usecase/gencore/segment_validation.go:600", func() {
+			workerID := worker
 			defer wg.Done()
 			for job := range jobs {
 				results <- e.generateSegment(ctx, plan, req, job.index, plan.Segments[job.index], fmt.Sprintf("seg-worker-%d", workerID), job.queuedAt, settings, stopWords, softFloor, generate)
 			}
-		}(worker)
+		})
 	}
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/usecase/gencore/segment_validation.go:607", func() {
 		for index := range plan.Segments {
 			job := segmentJob{index: index, queuedAt: time.Now()}
 			select {
@@ -619,7 +621,7 @@ func (e *Engine) runSegmentFanout(ctx context.Context, plan *scriptpkg.ResolvedG
 		close(jobs)
 		wg.Wait()
 		close(results)
-	}()
+	})
 	return results
 }
 

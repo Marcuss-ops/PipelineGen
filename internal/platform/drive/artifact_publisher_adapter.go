@@ -48,8 +48,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/finalization"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	pathutil "github.com/Marcuss-ops/PipelineGen/internal/platform/filesystem"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"

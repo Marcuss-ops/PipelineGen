@@ -3,6 +3,7 @@ package gencore
 import (
 	"context"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strconv"
 	"strings"
 	"sync"
@@ -53,14 +54,14 @@ func (e *Engine) generateSegmentBatches(
 	var wg sync.WaitGroup
 	for worker := 0; worker < workers; worker++ {
 		wg.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/usecase/gencore/segment_batch.go:56", func() {
 			defer wg.Done()
 			for job := range jobs {
 				outputs <- e.generateSegmentBatch(ctx, plan, req, generate, settings, job.start, job.end, segmentCount, batchSize)
 			}
-		}()
+		})
 	}
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/usecase/gencore/segment_batch.go:63", func() {
 		for start := 0; start < segmentCount; start += batchSize {
 			end := start + batchSize
 			if end > segmentCount {
@@ -78,7 +79,7 @@ func (e *Engine) generateSegmentBatches(
 		close(jobs)
 		wg.Wait()
 		close(outputs)
-	}()
+	})
 
 	texts := make([]string, segmentCount)
 	var first *ports.GenerationResult

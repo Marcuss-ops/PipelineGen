@@ -12,6 +12,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"os"
 	"strings"
 	"time"
@@ -431,7 +432,7 @@ func (e *Execution) parallelFanOut() bool {
 		precomputed = &PrepareOutcome{Result: res, LocalizedAnnotations: localized, NLPErr: nlpErr, CompletedAt: time.Now()}
 	}
 	if precomputed == nil {
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/runner/execution.go:434", func() {
 			res, err := e.host.RunVidRushJoinAndPrepare(prepareCtx, e.runID, e.req, e.snapshot)
 			if err != nil {
 				semanticDone <- PrepareOutcome{Err: err, CompletedAt: time.Now()}
@@ -449,13 +450,13 @@ func (e *Execution) parallelFanOut() bool {
 			// concurrent write onto result.Scenes would be a data race.
 			localized, nlpErr := e.host.ComputeLocalizedAnnotations(prepareCtx, e.req, nlpInput, res.Annotations)
 			semanticDone <- PrepareOutcome{Result: res, LocalizedAnnotations: localized, NLPErr: nlpErr, CompletedAt: time.Now()}
-		}()
+		})
 	}
 
 	// Audio prefetch is independent of semantic enrichment; keep it on a
 	// second branch so it also overlaps both NLP and TTS.
 	assetsDone := make(chan PrepareOutcome, 1)
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/runner/execution.go:458", func() {
 		// ── P1.1 Audio prefetch ──────────────────────────────
 		// Resolve BGM/SFX assets and materialize original clip audio in
 		// parallel with TTS. Best-effort: skip when the source is nil.
@@ -555,7 +556,7 @@ func (e *Execution) parallelFanOut() bool {
 			Prefetched:  prefetched,
 			CompletedAt: time.Now(),
 		}
-	}()
+	})
 
 	// TTS runs in the main goroutine, in parallel with the prepare branch.
 	// The voiceover stage is measured by the host around the TTS work ONLY:

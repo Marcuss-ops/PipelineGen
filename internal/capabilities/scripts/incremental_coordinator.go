@@ -10,6 +10,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"sort"
 	"sync"
 	"time"
@@ -287,7 +288,7 @@ func (c *VidRushIncrementalCoordinator) OnSceneCommitted(ctx context.Context, ev
 		}
 		scene.Metadata.SemanticProfile = &profile
 	}
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/incremental_coordinator.go:290", func() {
 		defer c.wg.Done()
 		// Scene generation owns its own ctx and may cancel it when it advances
 		// or returns. Enrichment is run-scoped work that must outlive that
@@ -322,7 +323,7 @@ func (c *VidRushIncrementalCoordinator) OnSceneCommitted(ctx context.Context, ev
 		if c.metrics != nil {
 			c.metrics.EnrichmentCompleted(time.Since(start))
 		}
-	}()
+	})
 	return nil
 }
 
@@ -543,10 +544,10 @@ func (c *VidRushIncrementalCoordinator) waitForVidRush(ctx context.Context) ([]s
 	}
 	barrierStart := time.Now()
 	done := make(chan struct{})
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/incremental_coordinator.go:546", func() {
 		c.wg.Wait()
 		close(done)
-	}()
+	})
 	select {
 	case <-done:
 	case <-c.failCh:

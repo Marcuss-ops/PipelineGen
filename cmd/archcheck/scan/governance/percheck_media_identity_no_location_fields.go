@@ -192,10 +192,8 @@ var mediaIdentityLocationFields = map[string]bool{
 //
 // No decision derives the content address from the locator in any of them.
 var mediaIdentityNoLocationExemptStructs = map[string]map[string]bool{
-	"internal/capabilities/finalization/types_asset_location.go": {
-		"AssetLocation": true,
-	},
-	"internal/capabilities/finalization/types_verified_artifact.go": {
+	"internal/kernel/finalization/types.go": {
+		"AssetLocation":    true,
 		"VerifiedArtifact": true,
 	},
 	"cmd/velox/deliverables.go": {

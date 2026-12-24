@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"sync"
 
@@ -64,7 +65,7 @@ func (r *Runner) launchFixedMediaRenders(
 			clipID, clipAssetID, clipSHA256, clipDurationMS := localizedRenderUnitClipFields(unit)
 			sourceInMS, sourceOutMS, _ := localizedRenderUnitWindow(unit)
 			wg.Add(1)
-			go func() {
+			concurrent.SafeGo("internal/capabilities/scripts/runner_fixed_render.go:67", func() {
 				defer wg.Done()
 				if sink.OnDispatched != nil {
 					sink.OnDispatched()
@@ -107,7 +108,7 @@ func (r *Runner) launchFixedMediaRenders(
 						enqueueErrs <- fmt.Errorf("fixed-media localized render scene %s clip %s language %s failed: %w", scene.ID, clipID, lang, err)
 					}
 				}
-			}()
+			})
 		}
 	}
 }

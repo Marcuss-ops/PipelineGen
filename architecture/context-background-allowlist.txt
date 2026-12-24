@@ -1,0 +1,24 @@
+# AC-08 — siti legittimi di context.Background() nei request path.
+# Formato: <path-relativo>  # motivo
+internal/app/modules/lifecycle/jobrunner.go                    # startup recovery, nessuna richiesta
+internal/app/modules/lifecycle/shutdown.go                     # drain di shutdown
+internal/app/modules/rendering/handlers.go                     # generazione piastra condivisa in singleflight, fuori richiesta
+internal/app/modules/script/prewarm_batcher.go                 # fallback quando il parent ctx e' nil
+internal/capabilities/assets/providers/registry_lookup.go       # fallback quando il chiamante passa ctx nil
+internal/capabilities/cliprender/request_validate.go            # validazione pura in-memory: ContractResolver.Resolve ignora il ctx
+internal/capabilities/jobs/finalize/job_finalizer.go            # post-commit hook fire-and-forget
+internal/capabilities/jobs/policy_service.go                    # release staging best-effort con timeout proprio
+internal/capabilities/jobs/worker.go                            # probe/chiamata bounded con timeout proprio
+internal/capabilities/jobs/worker_execution.go                  # finalizationCtx allowlisted (AGENTS.md context-util-table)
+internal/capabilities/jobs/worker_metrics.go                    # fallback quando ctx nil
+internal/capabilities/scripts/finaljob/final_job_image_preflight.go  # wrapper senza ctx (API storica)
+internal/capabilities/scripts/run_starter.go                    # esecuzione runner in goroutine di background
+internal/capabilities/scripts/runner_stage_heartbeat.go         # heartbeat di stage in goroutine di background
+internal/capabilities/scripts/semanticcache/cache.go            # fallback quando ctx nil
+internal/capabilities/scripts/usecase/clip_sampler_gates.go     # SamplerGate.Evaluate non accetta ctx (documentato)
+internal/capabilities/scripts/usecase/gencore/persistence.go    # wrapper senza ctx (API storica)
+internal/capabilities/scripts/usecase/gencore/progress.go       # fallback quando ctx nil
+internal/capabilities/scripts/vidrush/vidrush_asset_surface.go  # wrapper senza ctx (API storica)
+internal/capabilities/system/health/readyz_checkers_ytdlp.go    # probe di readiness con timeout proprio
+internal/capabilities/translation/argos_server_translator.go    # ciclo di vita del processo sidecar
+internal/capabilities/youtube/usecase/materialize_batch.go      # fallback quando ctx nil

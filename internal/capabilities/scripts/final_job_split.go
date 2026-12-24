@@ -8,6 +8,7 @@ package scriptgeneration
 import (
 	"context"
 	"errors"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"time"
 
@@ -73,10 +74,10 @@ func (r *Runner) startFinalJobSplitPrepare(ctx context.Context, runID string, re
 	}
 	outcome := make(chan finalJobSplitOutcome, 1)
 	started := time.Now()
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/final_job_split.go:76", func() {
 		receipt, err := preparer.PrepareFinalJobSource(ctx, runID, req, snapshot)
 		outcome <- finalJobSplitOutcome{receipt: receipt, err: err, started: started, finished: time.Now()}
-	}()
+	})
 	if r.log != nil {
 		r.log.Info("final_job split PREPARE started alongside the overlay render",
 			zap.String("run_id", runID),

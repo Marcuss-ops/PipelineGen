@@ -34,6 +34,7 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"sync"
 
@@ -397,13 +398,13 @@ func (r *Runner) startOverlayPlanBranch(ctx context.Context, runID string, req c
 	}
 	input := newOverlayPlanningInput(runID, exec.JobID, req.Project, result)
 	branch.input = input.document()
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/runner_overlay_plan_branch.go:400", func() {
 		document, err := r.computeOverlayPlanBranchProjection(ctx, req, mode, input, branch.clipAudio)
 		if document != nil {
 			branch.input = document
 		}
 		branch.done <- overlayPlanBranchOutcome{input: branch.input, err: err}
-	}()
+	})
 	return branch
 }
 

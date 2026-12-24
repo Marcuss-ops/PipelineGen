@@ -3,6 +3,7 @@ package semanticplan
 import (
 	"context"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"sort"
 	"strings"
 	"sync"
@@ -61,7 +62,7 @@ func (p *SemanticSearchBatchPlanner) dispatch(ctx context.Context, plan *contrac
 
 	for i := 0; i < workers; i++ {
 		workerWG.Add(1)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/semanticplan/semantic_search_scheduler.go:64", func() {
 			defer workerWG.Done()
 			for attempt := range jobs {
 				row, next := p.runAttempt(ctx, plan, attempt, language, planFingerprint, forceRefresh)
@@ -71,19 +72,19 @@ func (p *SemanticSearchBatchPlanner) dispatch(ctx context.Context, plan *contrac
 				}
 				pending.Done()
 			}
-		}()
+		})
 	}
 
 	for _, attempt := range initial {
 		enqueue(attempt)
 	}
 
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/semanticplan/semantic_search_scheduler.go:81", func() {
 		pending.Wait()
 		close(jobs)
 		workerWG.Wait()
 		close(results)
-	}()
+	})
 
 	rows := make([]contract.SemanticSearchAttemptResult, 0, len(initial))
 	for row := range results {

@@ -1,6 +1,6 @@
 # AC-05 · 115 inversioni di layering `platform → capabilities`
 
-**Stato:** PARZIALE (pilota vocabolario in kernel; restano Publisher/Registry)
+**Stato:** CHIUSO (2026-12-24)
 **Priorità:** P1
 **Area:** `internal/platform/*` (drive, postgres/media, sqlite/*, rustexec, httpserver, audio, youtube, downloader, …)
 **Evidenza:** 115 archi di import da `internal/platform/*` verso `internal/capabilities/*`
@@ -187,3 +187,24 @@ go run ./cmd/archcheck --root . | jq '.violations[] | select(.rule=="platform_mu
 - Restano da migrare: `delivery.Publisher` (interfaccia) e `DestinationRegistry`/policy —
   richiedono lo spostamento dell'intero contratto nel kernel (prossimo ticket AC-05b).
 - `kernel/delivery` già dichiarato in policy; aggiunti `indexevent` e `concurrency` ai subzones.
+
+
+## Esito finale — 2026-12-24
+
+- `internal/platform/drive` e `internal/platform/drive/resolver` non importano più alcun
+  package `internal/capabilities/*` (verificato con `go list`).
+- Vocabolario puro spostato nel kernel con alias di compatibilità:
+  - `internal/kernel/delivery`: `Publisher`, `LocationResolverPort` + sentinelle
+    `ErrLocationResolver*`, `CanonicalizeDestination`, `ErrDestinationParentMismatch`.
+  - `internal/kernel/finalization`: `ArtifactKind`, `ArtifactRequirement`,
+    `VerifiedArtifact`, `AssetLocation`, `PublishAction`, `OverlayChildFolder`,
+    `PublisherPort`.
+  - `internal/kernel/media`: `DriveAudioFile`, `DriveAudioReader`.
+- I package capability (`delivery`, `finalization`, `assets/sourcing`, `adminmedia`)
+  riesportano i tipi come alias: nessun call-site modificato.
+- Nuovo gate `platform_must_not_import_capabilities` + `platform_capabilities_inventory_stale`
+  in `cmd/archcheck/scan/boundaries/percheck_platform_capabilities_boundary.go`, registrato
+  in `checks.go` e in `architecture/policy.yaml` (hard gates). Allowlist esplicita
+  `architecture/platform-capabilities-allowlist.txt` (coppie file -> import, ratchet verso
+  il basso; famiglia `platform/drive` = 0 righe).
+- Test del gate: 3 casi (nuovo import rifiutato, allowlist+kernel accettati, entry stale).

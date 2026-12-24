@@ -51,6 +51,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"math/rand"
 	"sync"
 	"time"
@@ -162,7 +163,7 @@ func (p *Pool) Start(ctx context.Context, workers int) {
 
 	// Start reclaim loop
 	p.wg.Add(1)
-	go func() {
+	concurrent.SafeGo("internal/platform/sqlite/outboxevents/pool.go:165", func() {
 		defer p.wg.Done()
 		reclaimTicker := time.NewTicker(p.cfg.ReclaimInterval)
 		defer reclaimTicker.Stop()
@@ -176,12 +177,13 @@ func (p *Pool) Start(ctx context.Context, workers int) {
 				return
 			}
 		}
-	}()
+	})
 
 	// Start workers
 	for i := 0; i < workers; i++ {
 		p.wg.Add(1)
-		go func(workerID int) {
+		concurrent.SafeGo("internal/platform/sqlite/outboxevents/pool.go:184", func() {
+			workerID := i
 			defer p.wg.Done()
 			workerName := fmt.Sprintf("%s-worker-%d", p.name, workerID)
 			pollTicker := time.NewTicker(p.cfg.PollInterval)
@@ -196,7 +198,7 @@ func (p *Pool) Start(ctx context.Context, workers int) {
 					return
 				}
 			}
-		}(i)
+		})
 	}
 
 	p.wg.Wait()
@@ -220,10 +222,10 @@ func (p *Pool) Stop(timeout time.Duration) error {
 	})
 
 	c := make(chan struct{})
-	go func() {
+	concurrent.SafeGo("internal/platform/sqlite/outboxevents/pool.go:223", func() {
 		p.wg.Wait()
 		close(c)
-	}()
+	})
 
 	select {
 	case <-c:
@@ -404,7 +406,7 @@ func (p *Pool) handleWithLease(ctx context.Context, claim *Claim, handler Handle
 		})
 	}
 	defer stopRenewal()
-	go func() {
+	concurrent.SafeGo("internal/platform/sqlite/outboxevents/pool.go:407", func() {
 		ticker := time.NewTicker(interval)
 		defer ticker.Stop()
 		for {
@@ -426,7 +428,7 @@ func (p *Pool) handleWithLease(ctx context.Context, claim *Claim, handler Handle
 				}
 			}
 		}
-	}()
+	})
 
 	handlerErr := handler.Handle(procCtx, claim.Event)
 	stopRenewal()

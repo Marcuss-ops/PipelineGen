@@ -34,15 +34,12 @@
 // they are.
 package delivery
 
+import kerneldelivery "github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
+
 // retiredDestinationAliases maps every retired destination key to the
 // canonical destination that now owns its assets. The keys are the
 // literal wire values carried by older rows — never reuse one of them
 // for a new destination, and never let one grow a registry policy again.
-var retiredDestinationAliases = map[DestinationKey]DestinationKey{
-	// Artlist was a stock-footage provider: its curated clips belong to
-	// the stock footage destination now.
-	"artlist": DestinationStock,
-}
 
 // CanonicalizeDestination folds a retired destination key into its
 // canonical successor and returns every other key unchanged.
@@ -52,8 +49,5 @@ var retiredDestinationAliases = map[DestinationKey]DestinationKey{
 // registry already applies the same folding inside Resolve/Has, so a
 // Publish through the registry needs no call-site change.
 func CanonicalizeDestination(key DestinationKey) DestinationKey {
-	if canonical, ok := retiredDestinationAliases[key]; ok {
-		return canonical
-	}
-	return key
+	return kerneldelivery.CanonicalizeDestination(key)
 }

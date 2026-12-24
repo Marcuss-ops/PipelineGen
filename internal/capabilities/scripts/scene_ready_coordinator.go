@@ -212,7 +212,7 @@ func (c *sceneReadyCoordinator) synthesizeLanguage(ctx context.Context, itemIdx 
 
 func (c *sceneReadyCoordinator) submit(scene contract.Scene) {
 	c.wg.Add(1)
-	go func() {
+	concurrent.SafeGo("internal/capabilities/scripts/scene_ready_coordinator.go:215", func() {
 		defer c.wg.Done()
 		defer func() {
 			if r := recover(); r != nil {
@@ -229,7 +229,7 @@ func (c *sceneReadyCoordinator) submit(scene contract.Scene) {
 			return
 		}
 		c.results[scene.Index] = out
-	}()
+	})
 }
 
 // processFixedDisplayText translates a fixed-media scene's display text into

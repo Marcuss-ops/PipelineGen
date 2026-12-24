@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"io"
 	"net/http"
 	"net/url"
@@ -430,7 +431,8 @@ func VerifyFinalJobRuntimeAssetAvailability(ctx context.Context, assets []kernel
 	var wg sync.WaitGroup
 	for index, check := range checks {
 		wg.Add(1)
-		go func(index int, check availabilityCheck) {
+		concurrent.SafeGo("internal/capabilities/scripts/finaljob/final_job_objectstore.go:433", func() {
+			index, check := index, check
 			defer wg.Done()
 			select {
 			case gate <- struct{}{}:
@@ -442,7 +444,7 @@ func VerifyFinalJobRuntimeAssetAvailability(ctx context.Context, assets []kernel
 			if err := ensureFinalJobObjectStored(ctx, check.sha, check.size); err != nil {
 				failures[index] = fmt.Errorf("final_job runtime asset %q is not available for handoff: %w", check.assetID, err)
 			}
-		}(index, check)
+		})
 	}
 	wg.Wait()
 	for _, err := range failures {

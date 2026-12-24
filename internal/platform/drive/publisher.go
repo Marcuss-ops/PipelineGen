@@ -23,7 +23,7 @@ import (
 
 	"go.uber.org/zap"
 
-	delivery "github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
+	delivery "github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
 	platformdelivery "github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 	"github.com/Marcuss-ops/PipelineGen/pkg/textutil"
 )

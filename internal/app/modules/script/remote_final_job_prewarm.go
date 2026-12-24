@@ -9,6 +9,7 @@ package script
 
 import (
 	"context"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"log"
 	"strconv"
 	"strings"
@@ -97,7 +98,7 @@ func (a *RemoteFinalJobAdapter) WarmFinalJobAssets(ctx context.Context, runID st
 		return
 	}
 	batcher := a.prewarmBatcher(runID, workerID)
-	go func() {
+	concurrent.SafeGo("internal/app/modules/script/remote_final_job_prewarm.go:100", func() {
 		buildCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), finalJobPrewarmBuildTimeout)
 		defer cancel()
 		a.beginHandoffCache(runID)
@@ -113,7 +114,7 @@ func (a *RemoteFinalJobAdapter) WarmFinalJobAssets(ctx context.Context, runID st
 		// The initial set must not wait for the 200 ms coalescing window: it is
 		// the work that should overlap the LLM/TTS phases.
 		batcher.flush(buildCtx)
-	}()
+	})
 }
 
 // PrewarmOverlayArtifact streams one certified overlay MP4 into the same run

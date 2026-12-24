@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"time"
 
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
@@ -77,7 +78,7 @@ func (r *Runner) audioCompilePhase(ctx context.Context, runID string, req contra
 		// goroutine starts; otherwise map heartbeats reach the process log but
 		// `/api/jobs/{id}/full` stays at the generic "render running" detail.
 		mapProgressCtx := r.withMapRenderProgress(ctx, runID)
-		go func() {
+		concurrent.SafeGo("internal/capabilities/scripts/runner_phase_overlay_plan.go:80", func() {
 			var outcome audioOverlayOutcome
 			// Explicit sibling ownership survives temporal containment.
 			_, outcome.err = kernobs.MeasureIndependentStageReport(mapProgressCtx, StageOverlayRender, func(c context.Context) error {
@@ -95,7 +96,7 @@ func (r *Runner) audioCompilePhase(ctx context.Context, runID string, req contra
 				cancel()
 			}
 			done <- outcome
-		}()
+		})
 		return true
 	}
 	compiled := r.measurePhase(ctx, kernobs.StageName(audioCompileStage), func(c context.Context) bool {

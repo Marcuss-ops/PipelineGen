@@ -59,6 +59,8 @@ var defaultRules = []rule{
 	{"kernel_subzone_integrity", simple(structure.ScanKernelSubzoneIntegrity)},
 	{"percheck_kernel_boundary", simple(boundaries.ScanKernelBoundary)},
 	{"percheck_platform_port_boundary", simple(boundaries.ScanPlatformPortBoundary)},
+	{"no_context_background_in_request_paths", simple(governance.ScanContextBackgroundInRequestPaths)},
+	{"platform_must_not_import_capabilities", simple(boundaries.ScanPlatformCapabilitiesBoundary)},
 	{"percheck_outbox_envelope_decode_ssot", simple(boundaries.ScanOutboxEnvelopeDecodeSSOT)},
 	{"unknown_internal_roots", simple(structure.ScanUnknownInternalRoots)},
 	{"percheck_legacy_root_new_code", simple(migrations.ScanLegacyRootNewCode)},

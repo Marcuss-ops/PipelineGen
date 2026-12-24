@@ -22,6 +22,7 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"strings"
 	"time"
 
@@ -112,7 +113,8 @@ func (s *GenerationRunStarter) Start(ctx context.Context, req contract.GenerateR
 	// The runner reads the run from repo, sets RUNNING status,
 	// and executes stages with checkpoint persistence after each.
 	if s.runner != nil {
-		go func(runID string, request contract.GenerateRequest) {
+		concurrent.SafeGo("internal/capabilities/scripts/run_starter.go:115", func() {
+			runID, request := run.ID, req
 			defer func() {
 				if rec := recover(); rec != nil {
 					if err := s.failRunOnPanic(runID, rec); err != nil && s.runner.log != nil {
@@ -124,7 +126,7 @@ func (s *GenerationRunStarter) Start(ctx context.Context, req contract.GenerateR
 				}
 			}()
 			s.runner.Execute(context.Background(), runID, request)
-		}(run.ID, req)
+		})
 	}
 
 	return run, nil

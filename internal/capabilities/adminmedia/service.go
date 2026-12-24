@@ -3,6 +3,7 @@
 package adminmedia
 
 import (
+	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -17,17 +18,10 @@ import (
 
 // DriveAudioFile is the infrastructure-neutral file projection needed by
 // the recursive sound-effect normalizer.
-type DriveAudioFile struct {
-	ID       string
-	Name     string
-	MimeType string
-}
+type DriveAudioFile = kernelmedia.DriveAudioFile
 
 // DriveAudioReader is the read-only Drive surface used by normalization.
-type DriveAudioReader interface {
-	ListFiles(ctx context.Context, parentID string) ([]DriveAudioFile, error)
-	DownloadFile(ctx context.Context, fileID string) (io.ReadCloser, error)
-}
+type DriveAudioReader = kernelmedia.DriveAudioReader
 
 // AudioEditor probes and rewrites local media without exposing a subprocess
 // or FFmpeg dependency to the application layer.
