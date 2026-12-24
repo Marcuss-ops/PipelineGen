@@ -133,6 +133,48 @@ func (r *SequenceRequest) ValidateEdgeSubmission() error {
 // Validate fails fast on everything that can be decided without the bytes:
 // clip count, one source per position, the first clip owning no transition, and
 // each transition's preset / leak / duration window.
+
+// validateClipAt holds the per-clip rules of SequenceRequest.Validate.
+func (r *SequenceRequest) validateClipAt(i int, clip SequenceClip) error {
+	sources := 0
+	for _, value := range []string{clip.Path, clip.AssetID, clip.JobID} {
+		if value != "" {
+			sources++
+		}
+	}
+	if clip.BatchPosition != nil {
+		if r.Recovery == nil {
+			return fmt.Errorf("%w: clips[%d].batch_position requires a batch recovery manifest", ErrInvalidRequest, i)
+		}
+		sources++
+	}
+	if sources != 1 {
+		return fmt.Errorf("%w: clips[%d] needs exactly one of path, asset_id, job_id or batch_position (got %d)", ErrInvalidRequest, i, sources)
+	}
+	if clip.DurationMS < 0 {
+		return fmt.Errorf("%w: clips[%d].duration_ms must not be negative", ErrInvalidRequest, i)
+	}
+	if i == 0 && clip.TransitionIn != nil {
+		return fmt.Errorf("%w: clips[0] cannot declare transition_in: there is no previous clip to join", ErrInvalidRequest)
+	}
+	if i == len(r.Clips)-1 && clip.TransitionOut != nil {
+		return fmt.Errorf("%w: clips[%d] cannot declare transition_out: there is no next clip to join", ErrInvalidRequest, i)
+	}
+	if clip.TransitionIn != nil {
+		if err := clipsequence.ValidateTransition(clip.TransitionIn); err != nil {
+			return fmt.Errorf("%w: clips[%d]: %v", ErrInvalidRequest, i, err)
+		}
+	}
+	if clip.TransitionOut != nil {
+		if err := clipsequence.ValidateTransition(clip.TransitionOut); err != nil {
+			return fmt.Errorf("%w: clips[%d]: %v", ErrInvalidRequest, i, err)
+		}
+	}
+	if i < len(r.Clips)-1 && clip.TransitionOut != nil && r.Clips[i+1].TransitionIn != nil {
+		return fmt.Errorf("%w: clips[%d].transition_out and clips[%d].transition_in declare the same join; keep exactly one", ErrInvalidRequest, i, i+1)
+	}
+	return nil
+}
 func (r *SequenceRequest) Validate() error {
 	if r == nil {
 		return fmt.Errorf("%w: sequence request is nil", ErrInvalidRequest)
@@ -147,42 +189,8 @@ func (r *SequenceRequest) Validate() error {
 		return fmt.Errorf("%w: sequence too large: %d clips (max %d)", ErrInvalidRequest, len(r.Clips), MaxSequenceClips)
 	}
 	for i, clip := range r.Clips {
-		sources := 0
-		for _, value := range []string{clip.Path, clip.AssetID, clip.JobID} {
-			if value != "" {
-				sources++
-			}
-		}
-		if clip.BatchPosition != nil {
-			if r.Recovery == nil {
-				return fmt.Errorf("%w: clips[%d].batch_position requires a batch recovery manifest", ErrInvalidRequest, i)
-			}
-			sources++
-		}
-		if sources != 1 {
-			return fmt.Errorf("%w: clips[%d] needs exactly one of path, asset_id, job_id or batch_position (got %d)", ErrInvalidRequest, i, sources)
-		}
-		if clip.DurationMS < 0 {
-			return fmt.Errorf("%w: clips[%d].duration_ms must not be negative", ErrInvalidRequest, i)
-		}
-		if i == 0 && clip.TransitionIn != nil {
-			return fmt.Errorf("%w: clips[0] cannot declare transition_in: there is no previous clip to join", ErrInvalidRequest)
-		}
-		if i == len(r.Clips)-1 && clip.TransitionOut != nil {
-			return fmt.Errorf("%w: clips[%d] cannot declare transition_out: there is no next clip to join", ErrInvalidRequest, i)
-		}
-		if clip.TransitionIn != nil {
-			if err := clipsequence.ValidateTransition(clip.TransitionIn); err != nil {
-				return fmt.Errorf("%w: clips[%d]: %v", ErrInvalidRequest, i, err)
-			}
-		}
-		if clip.TransitionOut != nil {
-			if err := clipsequence.ValidateTransition(clip.TransitionOut); err != nil {
-				return fmt.Errorf("%w: clips[%d]: %v", ErrInvalidRequest, i, err)
-			}
-		}
-		if i < len(r.Clips)-1 && clip.TransitionOut != nil && r.Clips[i+1].TransitionIn != nil {
-			return fmt.Errorf("%w: clips[%d].transition_out and clips[%d].transition_in declare the same join; keep exactly one", ErrInvalidRequest, i, i+1)
+		if err := r.validateClipAt(i, clip); err != nil {
+			return err
 		}
 	}
 	if r.Recovery != nil {

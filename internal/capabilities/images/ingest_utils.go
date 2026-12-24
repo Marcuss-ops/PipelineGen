@@ -36,13 +36,16 @@ func extractFilename(imgURL, fallback string) string {
 	return textutil.SlugifyWithMax(fallback, 100) + ".jpg"
 }
 
+// vqdPatterns are compiled once at package init: extractVQD runs per image
+// ingest and must not recompile RE2 on every call.
+var vqdPatterns = []*regexp.Regexp{
+	regexp.MustCompile(`vqd=['"](\d+(?:-\d+)?)['"]`),
+	regexp.MustCompile(`"vqd":"(\d+(?:-\d+)?)"`),
+}
+
 // extractVQD parses the DuckDuckGo vqd token from the page HTML.
 func extractVQD(html string) string {
-	patterns := []*regexp.Regexp{
-		regexp.MustCompile(`vqd=['"](\d+(?:-\d+)?)['"]`),
-		regexp.MustCompile(`"vqd":"(\d+(?:-\d+)?)"`),
-	}
-	for _, re := range patterns {
+	for _, re := range vqdPatterns {
 		matches := re.FindStringSubmatch(html)
 		if len(matches) >= 2 {
 			return matches[1]

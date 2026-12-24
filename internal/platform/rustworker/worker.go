@@ -13,6 +13,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"syscall"
+	"time"
 )
 
 // Runner executes one request against a Rust worker process.
@@ -81,6 +82,10 @@ type PersistentRunner struct {
 	// the runner has already discarded, and no pump can observe a half-reset
 	// runner. See TestPersistentRunner_ResetAfterEnsureIsRaceFree.
 	stderrPump sync.WaitGroup
+	// procCtx owns the process lifetime so a request ctx never kills a
+	// persistent worker mid-flight; Reset/Close cancel it explicitly.
+	procCtx    context.Context
+	procCancel context.CancelFunc
 }
 
 func NewPersistentRunner() Runner { return &PersistentRunner{} }
@@ -145,7 +150,17 @@ func (r *PersistentRunner) ensure(binary string, outputLimit int64) error {
 	if r.cmd != nil {
 		return nil
 	}
-	cmd := exec.Command(binary)
+	if r.procCtx == nil {
+		r.procCtx, r.procCancel = context.WithCancel(context.Background())
+	}
+	cmd := exec.CommandContext(r.procCtx, binary)
+	cmd.Cancel = func() error {
+		if cmd.Process == nil {
+			return nil
+		}
+		return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
+	}
+	cmd.WaitDelay = 5 * time.Second
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
@@ -197,6 +212,10 @@ func (r *PersistentRunner) reset() {
 	}
 	if r.cmd.Process != nil {
 		_ = syscall.Kill(-r.cmd.Process.Pid, syscall.SIGKILL)
+	}
+	if r.procCancel != nil {
+		r.procCancel()
+		r.procCtx, r.procCancel = nil, nil
 	}
 	_ = r.cmd.Wait()
 	r.cmd, r.stdin, r.stdout, r.stderr = nil, nil, nil, nil

@@ -282,6 +282,57 @@ func devEscapeHmac(c *Config) bool {
 //   - placeholder-pattern rejection for tokens, secrets, HMAC keys;
 //   - mandatory ≥32-byte HMAC secret (256-bit) in production;
 //   - dev escape hatch only with VELOX_ALLOW_INSECURE_DEV=true.
+func (c *Config) validateSecurity() error {
+	// Security: prevent production from starting with auth disabled on a public interface
+	isPublicInterface := c.Server.Host == "0.0.0.0" || c.Server.Host == "" || strings.HasPrefix(c.Server.Host, "::")
+	if !c.Security.EnableAuth && isPublicInterface {
+		return fmt.Errorf("refusing to start: enable_auth is false and server is bound to public interface %s. Set host to 127.0.0.1 or enable auth", c.Server.Host)
+	}
+	if c.Security.EnableAuth && strings.TrimSpace(c.Security.AdminToken) == "" {
+		return fmt.Errorf("admin token is required when auth is enabled")
+	}
+
+	// Placeholder rejection — Operational Readiness PR June 2026.
+	// Hard reject in CI/staging/production. Dev escape EXCLUSIVELY via
+	// VELOX_ALLOW_PLACEHOLDERS=true (governance contract: this flag is
+	// NEVER meant for production deployments).
+	allowPlaceholders := strings.EqualFold(strings.TrimSpace(os.Getenv("VELOX_ALLOW_PLACEHOLDERS")), "true")
+
+	if !allowPlaceholders {
+		if IsPlaceholderValue(c.Security.AdminToken) {
+			return fmt.Errorf("refusing to start: security.admin_token is a placeholder value (YOUR_*_HERE / CHANGE_ME_* / TODO_SECRET / PLACEHOLDER). Set VELOX_ADMIN_TOKEN in the environment or replace the value before booting (escape: VELOX_ALLOW_PLACEHOLDERS=true)")
+		}
+		if IsPlaceholderValue(c.Security.WorkerToken) {
+			return fmt.Errorf("refusing to start: security.worker_token is a placeholder value (YOUR_*_HERE / CHANGE_ME_* / TODO_SECRET / PLACEHOLDER). Set VELOX_WORKER_TOKEN in the environment or replace the value (escape: VELOX_ALLOW_PLACEHOLDERS=true)")
+		}
+		if IsPlaceholderValue(c.Security.DeliveryHMACSecret) {
+			return fmt.Errorf("refusing to start: security.delivery_hmac_secret matches a placeholder pattern (YOUR_*_HERE / CHANGE_ME_* / TODO_SECRET / PLACEHOLDER). Generate ≥32 bytes random from a secret manager; never use a placeholder")
+		}
+		if IsPlaceholderValue(c.Security.DeliveryHMACSecretPrevious) {
+			return fmt.Errorf("refusing to start: security.delivery_hmac_secret_previous is a placeholder. Set or remove it; never use a placeholder for any secret")
+		}
+	}
+
+	// HMAC secret ≥32 bytes mandatory in production. Dev escape hatch via
+	// VELOX_ALLOW_INSECURE_DEV=true is the ONLY override and logs an
+	// unmistakable warning. The escape is NEVER a substitute for a real
+	// secret in CI/staging/production.
+	if !devEscapeHmac(c) {
+		curLen := len(strings.TrimSpace(c.Security.DeliveryHMACSecret))
+		prevLen := len(strings.TrimSpace(c.Security.DeliveryHMACSecretPrevious))
+		switch {
+		case curLen == 0:
+			return fmt.Errorf("refusing to start: security.delivery_hmac_secret is required (≥32 bytes random). Set VELOX_DELIVERY_HMAC_SECRET. Dev escape: VELOX_ALLOW_INSECURE_DEV=true")
+		case curLen < minHMACSecretLen:
+			return fmt.Errorf("refusing to start: security.delivery_hmac_secret is too short (got %d bytes, need ≥%d). Generate ≥32 bytes random from a secret manager", curLen, minHMACSecretLen)
+		case prevLen > 0 && prevLen < minHMACSecretLen:
+			return fmt.Errorf("refusing to start: security.delivery_hmac_secret_previous is too short (got %d bytes, need ≥%d)", prevLen, minHMACSecretLen)
+		}
+	}
+
+	return nil
+}
+
 func (c *Config) Validate() error {
 	if c == nil {
 		return nil
@@ -338,51 +389,8 @@ func (c *Config) Validate() error {
 		}
 	}
 
-	// Security: prevent production from starting with auth disabled on a public interface
-	isPublicInterface := c.Server.Host == "0.0.0.0" || c.Server.Host == "" || strings.HasPrefix(c.Server.Host, "::")
-	if !c.Security.EnableAuth && isPublicInterface {
-		return fmt.Errorf("refusing to start: enable_auth is false and server is bound to public interface %s. Set host to 127.0.0.1 or enable auth", c.Server.Host)
-	}
-	if c.Security.EnableAuth && strings.TrimSpace(c.Security.AdminToken) == "" {
-		return fmt.Errorf("admin token is required when auth is enabled")
-	}
-
-	// Placeholder rejection — Operational Readiness PR June 2026.
-	// Hard reject in CI/staging/production. Dev escape EXCLUSIVELY via
-	// VELOX_ALLOW_PLACEHOLDERS=true (governance contract: this flag is
-	// NEVER meant for production deployments).
-	allowPlaceholders := strings.EqualFold(strings.TrimSpace(os.Getenv("VELOX_ALLOW_PLACEHOLDERS")), "true")
-
-	if !allowPlaceholders {
-		if IsPlaceholderValue(c.Security.AdminToken) {
-			return fmt.Errorf("refusing to start: security.admin_token is a placeholder value (YOUR_*_HERE / CHANGE_ME_* / TODO_SECRET / PLACEHOLDER). Set VELOX_ADMIN_TOKEN in the environment or replace the value before booting (escape: VELOX_ALLOW_PLACEHOLDERS=true)")
-		}
-		if IsPlaceholderValue(c.Security.WorkerToken) {
-			return fmt.Errorf("refusing to start: security.worker_token is a placeholder value (YOUR_*_HERE / CHANGE_ME_* / TODO_SECRET / PLACEHOLDER). Set VELOX_WORKER_TOKEN in the environment or replace the value (escape: VELOX_ALLOW_PLACEHOLDERS=true)")
-		}
-		if IsPlaceholderValue(c.Security.DeliveryHMACSecret) {
-			return fmt.Errorf("refusing to start: security.delivery_hmac_secret matches a placeholder pattern (YOUR_*_HERE / CHANGE_ME_* / TODO_SECRET / PLACEHOLDER). Generate ≥32 bytes random from a secret manager; never use a placeholder")
-		}
-		if IsPlaceholderValue(c.Security.DeliveryHMACSecretPrevious) {
-			return fmt.Errorf("refusing to start: security.delivery_hmac_secret_previous is a placeholder. Set or remove it; never use a placeholder for any secret")
-		}
-	}
-
-	// HMAC secret ≥32 bytes mandatory in production. Dev escape hatch via
-	// VELOX_ALLOW_INSECURE_DEV=true is the ONLY override and logs an
-	// unmistakable warning. The escape is NEVER a substitute for a real
-	// secret in CI/staging/production.
-	if !devEscapeHmac(c) {
-		curLen := len(strings.TrimSpace(c.Security.DeliveryHMACSecret))
-		prevLen := len(strings.TrimSpace(c.Security.DeliveryHMACSecretPrevious))
-		switch {
-		case curLen == 0:
-			return fmt.Errorf("refusing to start: security.delivery_hmac_secret is required (≥32 bytes random). Set VELOX_DELIVERY_HMAC_SECRET. Dev escape: VELOX_ALLOW_INSECURE_DEV=true")
-		case curLen < minHMACSecretLen:
-			return fmt.Errorf("refusing to start: security.delivery_hmac_secret is too short (got %d bytes, need ≥%d). Generate ≥32 bytes random from a secret manager", curLen, minHMACSecretLen)
-		case prevLen > 0 && prevLen < minHMACSecretLen:
-			return fmt.Errorf("refusing to start: security.delivery_hmac_secret_previous is too short (got %d bytes, need ≥%d)", prevLen, minHMACSecretLen)
-		}
+	if err := c.validateSecurity(); err != nil {
+		return err
 	}
 
 	// Validate that there is no port conflict between configured external services

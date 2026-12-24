@@ -82,6 +82,102 @@ func (d *YTDLPDownloader) Download(ctx context.Context, req *DownloadRequest) er
 // calls this with tryMirror=false: a mirror failure must fall through to the
 // per-section network path, not repeat the full-source fetch that just
 // failed.
+func (d *YTDLPDownloader) buildArgs(req *DownloadRequest, playerClient, loadInfoPath string) []string {
+	args := []string{}
+	if req.NoPlaylist || shouldForceNoPlaylist(req.URL) {
+		args = append(args, "--no-playlist")
+	}
+
+	// Resume interrupted downloads from yt-dlp's on-disk .part files
+	// instead of restarting from 0%. The stock pipeline's staging root
+	// is persistent across process restarts (acquisition
+	// FilesystemStager), so a job re-claimed after a graceful server
+	// restart continues the in-flight download rather than re-fetching
+	// the whole source (PR-STOCK-RESUME, August 2026). Explicit flag
+	// (rather than relying on yt-dlp's default) documents the intent
+	// and survives any future config/flag drift.
+	args = append(args, "--continue")
+
+	// Blocco 5 (July 2026): BaseArgs centralizes cookies, JS runtime,
+	// --no-warnings, and extractor-args. Format selection is via
+	// FormatArg so the downloader doesn't inline the -f string.
+	args = append(args, d.cmdBuilder.BaseArgsForClient(req.URL, req.UseCookies, playerClient)...)
+	sectioned := len(req.DownloadSections) > 0
+	if sectioned {
+		args = append(args, d.cmdBuilder.SectionFormatArg(true)...)
+	} else {
+		args = append(args, d.cmdBuilder.FormatArg(true)...)
+	}
+	// Native fragment concurrency: inert when aria2c takes over below,
+	// decisive when the native downloader handles a DASH source.
+	// Sectioned fetches use the wider section budget (8) with no
+	// sleep pacing — a bounded range, not a scrape (Oct 2026 cutover).
+	if sectioned {
+		args = append(args, d.cmdBuilder.SectionConcurrentFragmentsArg()...)
+	} else {
+		args = append(args, d.cmdBuilder.ConcurrentFragmentsArg()...)
+	}
+
+	// aria2c is intentionally limited to full-source downloads. Section
+	// downloads must remain under yt-dlp/ffmpeg control so the time window
+	// is preserved; see DownloadRange and DownloadSections below.
+	if len(req.DownloadSections) == 0 {
+		args = d.addExternalDownloaderArgs(args)
+	}
+
+	if req.Format != "" {
+		args = append(args, "-f", req.Format)
+	}
+	mergeFormat := req.MergeFormat
+	// YouTube's best format is commonly a separate video+audio pair. Always
+	// merge that pair into one deterministic file; otherwise the resolver can
+	// return the video-only .mp4 member before the audio merge completes.
+	if mergeFormat == "" && (strings.Contains(req.URL, "youtube.com") || strings.Contains(req.URL, "youtu.be")) {
+		mergeFormat = "mp4"
+	}
+	if mergeFormat != "" {
+		args = append(args, "--merge-output-format", mergeFormat)
+	}
+
+	outputTemplate := req.OutputPath
+	if !strings.Contains(outputTemplate, "%(ext)s") {
+		outputTemplate = outputTemplate + ".%(ext)s"
+	}
+	args = append(args, "-o", outputTemplate)
+
+	if len(req.DownloadSections) > 0 {
+		for _, section := range req.DownloadSections {
+			args = append(args, "--download-sections", section)
+		}
+		if req.ForceKeyframes {
+			args = append(args, "--force-keyframes-at-cuts")
+		}
+		// GPU input decode + bounded HTTP Range chunking (ffmpeg_i: phase —
+		// inert on the native downloader, valid placement when ffmpeg owns
+		// the fetch).
+		args = append(args, d.cmdBuilder.SectionInputDownloaderArgs()...)
+		if req.StreamCopy && !req.ForceKeyframes {
+			args = append(args, "--downloader-args", "ffmpeg:-c copy")
+		}
+	}
+
+	// August 2026 rate-limit pacing: random sleep before each YouTube
+	// download keeps a hot IP from being hammered back-to-back.
+	// Sectioned fetches skip it (bounded range, not a scrape).
+	if len(req.DownloadSections) > 0 {
+		args = append(args, d.youtubeSectionSleepIntervalArgs()...)
+	} else {
+		args = append(args, d.youtubeSleepIntervalArgs(req.URL)...)
+	}
+
+	if loadInfoPath != "" {
+		args = append(args, "--load-info-json", loadInfoPath)
+	} else {
+		args = append(args, req.URL)
+	}
+	return args
+}
+
 func (d *YTDLPDownloader) download(ctx context.Context, req *DownloadRequest, tryMirror bool) error {
 	if err := security.ValidateDownloadURL(req.URL); err != nil {
 		return fmt.Errorf("invalid URL: %w", err)
@@ -151,102 +247,6 @@ func (d *YTDLPDownloader) download(ctx context.Context, req *DownloadRequest, tr
 	// buildArgs is called once per player-client attempt so the fallback
 	// loop can re-run a bot-checked download with an alternate client
 	// without duplicating the command construction.
-	buildArgs := func(playerClient string) []string {
-		args := []string{}
-		if req.NoPlaylist || shouldForceNoPlaylist(req.URL) {
-			args = append(args, "--no-playlist")
-		}
-
-		// Resume interrupted downloads from yt-dlp's on-disk .part files
-		// instead of restarting from 0%. The stock pipeline's staging root
-		// is persistent across process restarts (acquisition
-		// FilesystemStager), so a job re-claimed after a graceful server
-		// restart continues the in-flight download rather than re-fetching
-		// the whole source (PR-STOCK-RESUME, August 2026). Explicit flag
-		// (rather than relying on yt-dlp's default) documents the intent
-		// and survives any future config/flag drift.
-		args = append(args, "--continue")
-
-		// Blocco 5 (July 2026): BaseArgs centralizes cookies, JS runtime,
-		// --no-warnings, and extractor-args. Format selection is via
-		// FormatArg so the downloader doesn't inline the -f string.
-		args = append(args, d.cmdBuilder.BaseArgsForClient(req.URL, req.UseCookies, playerClient)...)
-		sectioned := len(req.DownloadSections) > 0
-		if sectioned {
-			args = append(args, d.cmdBuilder.SectionFormatArg(true)...)
-		} else {
-			args = append(args, d.cmdBuilder.FormatArg(true)...)
-		}
-		// Native fragment concurrency: inert when aria2c takes over below,
-		// decisive when the native downloader handles a DASH source.
-		// Sectioned fetches use the wider section budget (8) with no
-		// sleep pacing — a bounded range, not a scrape (Oct 2026 cutover).
-		if sectioned {
-			args = append(args, d.cmdBuilder.SectionConcurrentFragmentsArg()...)
-		} else {
-			args = append(args, d.cmdBuilder.ConcurrentFragmentsArg()...)
-		}
-
-		// aria2c is intentionally limited to full-source downloads. Section
-		// downloads must remain under yt-dlp/ffmpeg control so the time window
-		// is preserved; see DownloadRange and DownloadSections below.
-		if len(req.DownloadSections) == 0 {
-			args = d.addExternalDownloaderArgs(args)
-		}
-
-		if req.Format != "" {
-			args = append(args, "-f", req.Format)
-		}
-		mergeFormat := req.MergeFormat
-		// YouTube's best format is commonly a separate video+audio pair. Always
-		// merge that pair into one deterministic file; otherwise the resolver can
-		// return the video-only .mp4 member before the audio merge completes.
-		if mergeFormat == "" && (strings.Contains(req.URL, "youtube.com") || strings.Contains(req.URL, "youtu.be")) {
-			mergeFormat = "mp4"
-		}
-		if mergeFormat != "" {
-			args = append(args, "--merge-output-format", mergeFormat)
-		}
-
-		outputTemplate := req.OutputPath
-		if !strings.Contains(outputTemplate, "%(ext)s") {
-			outputTemplate = outputTemplate + ".%(ext)s"
-		}
-		args = append(args, "-o", outputTemplate)
-
-		if len(req.DownloadSections) > 0 {
-			for _, section := range req.DownloadSections {
-				args = append(args, "--download-sections", section)
-			}
-			if req.ForceKeyframes {
-				args = append(args, "--force-keyframes-at-cuts")
-			}
-			// GPU input decode + bounded HTTP Range chunking (ffmpeg_i: phase —
-			// inert on the native downloader, valid placement when ffmpeg owns
-			// the fetch).
-			args = append(args, d.cmdBuilder.SectionInputDownloaderArgs()...)
-			if req.StreamCopy && !req.ForceKeyframes {
-				args = append(args, "--downloader-args", "ffmpeg:-c copy")
-			}
-		}
-
-		// August 2026 rate-limit pacing: random sleep before each YouTube
-		// download keeps a hot IP from being hammered back-to-back.
-		// Sectioned fetches skip it (bounded range, not a scrape).
-		if len(req.DownloadSections) > 0 {
-			args = append(args, d.youtubeSectionSleepIntervalArgs()...)
-		} else {
-			args = append(args, d.youtubeSleepIntervalArgs(req.URL)...)
-		}
-
-		if loadInfoPath != "" {
-			args = append(args, "--load-info-json", loadInfoPath)
-		} else {
-			args = append(args, req.URL)
-		}
-		return args
-	}
-
 	timeout := d.effectiveDownloadTimeout(req.Timeout)
 	opts := process.Options{
 		Timeout:        timeout,
@@ -254,13 +254,12 @@ func (d *YTDLPDownloader) download(ctx context.Context, req *DownloadRequest, tr
 	}
 	runAttempt := func() (*process.Result, error) {
 		if loadInfoPath != "" {
-			// Cached metadata already names the formats: a player-client fallback
-			// cannot change them (it would just retry the same expired URLs). One
-			// failure invalidates the cache and re-runs the full live ladder below.
 			clients := d.ytdlpClients()
-			return d.runYouTube(ctx, req.URL, buildArgs(clients[0]), opts)
+			return d.runYouTube(ctx, req.URL, d.buildArgs(req, clients[0], loadInfoPath), opts)
 		}
-		return d.runWithClientFallback(ctx, req.URL, opts, buildArgs)
+		return d.runWithClientFallback(ctx, req.URL, opts, func(playerClient string) []string {
+			return d.buildArgs(req, playerClient, loadInfoPath)
+		})
 	}
 
 	_, err := d.runWithTransportRetrySectioned(ctx, req.URL, len(req.DownloadSections) > 0, runAttempt)

@@ -190,10 +190,12 @@ func (r *Runner) Run(ctx context.Context) error {
 			// worker loop into a hot spin that hammers the broker: wait, jittered
 			// and cancellable, before the next claim. Jitter keeps N workers from
 			// retrying in lockstep.
+			backoff := time.NewTimer(claimFailureBackoff())
 			select {
 			case <-ctx.Done():
+				backoff.Stop()
 				return ctx.Err()
-			case <-time.After(claimFailureBackoff()):
+			case <-backoff.C:
 			}
 			continue
 		}

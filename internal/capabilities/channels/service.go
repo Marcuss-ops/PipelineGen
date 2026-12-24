@@ -360,6 +360,8 @@ func fromDomain(ch *asset.CategoryChannel) Channel {
 		Enabled:             ch.Enabled,
 		NextCheckAt:         ch.NextCheckAt,
 		LastCheckedAt:       ch.LastCheckedAt,
+		LastError:           ch.LastError,
+		LastSuccessAt:       ch.LastSuccessAt,
 		ConsecutiveFailures: ch.ConsecutiveFailures,
 		// Commit A: surface monitor-state fields so the monitor's
 		// recordCheckOutcome can read LeaseOwner (the lease token

@@ -302,10 +302,8 @@ func execRetentionWithRetry(ctx context.Context, db *sql.DB, query string, args 
 		if attempt == 2 {
 			break
 		}
-		select {
-		case <-ctx.Done():
+		if !sleepCtx(ctx, time.Duration(attempt+1)*2*time.Second) {
 			return nil, ctx.Err()
-		case <-time.After(time.Duration(attempt+1) * 2 * time.Second):
 		}
 	}
 	return nil, lastErr
@@ -354,10 +352,8 @@ func checkpointWALWithRetry(ctx context.Context, db *sql.DB) (checkpointOutcome,
 		if attempt == maxAttempts-1 {
 			return out, nil
 		}
-		select {
-		case <-ctx.Done():
+		if !sleepCtx(ctx, retentionCheckpointRetryDelay) {
 			return out, ctx.Err()
-		case <-time.After(retentionCheckpointRetryDelay):
 		}
 	}
 	return checkpointOutcome{}, nil
@@ -367,6 +363,20 @@ func checkpointWALWithRetry(ctx context.Context, db *sql.DB) (checkpointOutcome,
 // WAL included. A plain stat on the main file misses rows still sitting
 // in the -wal file (exactly the state right after a large DELETE).
 func walSize(path string) int64 { return fileBytes(path + "-wal") }
+
+// sleepCtx waits for d or ctx cancellation with a stoppable timer: unlike
+// time.After, the timer is released immediately when the wait ends early on
+// ctx cancellation.
+func sleepCtx(ctx context.Context, d time.Duration) bool {
+	timer := time.NewTimer(d)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return false
+	case <-timer.C:
+		return true
+	}
+}
 
 func fileBytes(path string) int64 {
 	if info, err := os.Stat(path); err == nil && info.Mode().IsRegular() {

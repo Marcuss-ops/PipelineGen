@@ -72,6 +72,8 @@ type Processor struct {
 	// 12/stream and roughly half the TTS wall was local queueing.
 	postprocessSlots chan struct{}
 	cmd              *exec.Cmd
+	procCtx          context.Context
+	procCancel       context.CancelFunc
 	baseURL          string
 	httpClient       *http.Client
 	started          bool

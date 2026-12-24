@@ -180,6 +180,14 @@ type RenderRequest struct {
 // Normalize applies the canonical defaults. It is idempotent and
 // mutating; call it before Validate and before persisting the payload.
 func (r *RenderRequest) Normalize() {
+	r.normalizeOverlays()
+	r.normalizeOutput()
+	r.normalizeAudioDestination()
+	r.LightLeak.Normalize()
+	r.normalizeSoundEffects()
+}
+
+func (r *RenderRequest) normalizeOverlays() {
 	if r.Background == nil {
 		r.Background = &BackgroundSpec{}
 	}
@@ -260,6 +268,9 @@ func (r *RenderRequest) Normalize() {
 		// run, so it must not invent a pixel floor here.
 		r.Subtitles.Style.Background.ApplyDefaults()
 	}
+}
+
+func (r *RenderRequest) normalizeOutput() {
 	if r.Output == nil {
 		r.Output = &OutputSpec{}
 	}
@@ -285,6 +296,9 @@ func (r *RenderRequest) Normalize() {
 	if r.Output.ForegroundScalePercent == 0 {
 		r.Output.ForegroundScalePercent = 100
 	}
+}
+
+func (r *RenderRequest) normalizeAudioDestination() {
 	if r.Audio == nil {
 		r.Audio = &AudioSpec{}
 	}
@@ -304,8 +318,6 @@ func (r *RenderRequest) Normalize() {
 	if r.Execution == nil {
 		r.Execution = &ExecutionSpec{}
 	}
-	r.LightLeak.Normalize()
-	r.normalizeSoundEffects()
 }
 
 // Validate performs the fail-fast contract gate. Call Normalize first —

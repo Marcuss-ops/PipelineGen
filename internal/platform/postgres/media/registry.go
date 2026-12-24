@@ -240,17 +240,7 @@ func CommitIndexRequestTx(
 	if box == nil {
 		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: index request outbox is required")
 	}
-	if req.AssetID == "" {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: index request asset_id is required")
-	}
-	if req.SourceVersion == "" {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: index request source_version is required")
-	}
-	if req.RequestedAt.IsZero() {
-		req.RequestedAt = time.Now()
-	}
-
-	built, err := indexevent.Build(indexevent.Request{
+	built, out, err := indexevent.Commit(ctx, indexevent.Request{
 		AssetID:        req.AssetID,
 		Source:         req.Source,
 		MediaType:      req.MediaType,
@@ -258,53 +248,38 @@ func CommitIndexRequestTx(
 		RequestedAt:    req.RequestedAt,
 		EventKeySuffix: req.EventKeySuffix,
 		Priority:       req.Priority,
-	})
-	if err != nil {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: %w", err)
-	}
-	eventID, eventKey, payload := built.EventID, built.EventKey, built.Payload
-
-	// Prefer the priority-aware enqueue when the producer requested a
-	// non-default priority; fallback to plain Enqueue keeps structural
-	// fakes (and repositories without priority support) fully compatible.
-	enqueue := func() (*EnqueueResult, error) {
-		return box.Enqueue(
-			ctx,
-			tx,
-			EventAssetIndexRequested,
-			req.AssetID,
-			"media_asset",
-			string(payload),
-			eventKey,
-		)
-	}
-	if req.Priority > 0 {
-		enqueue = func() (*EnqueueResult, error) {
-			return box.EnqueueWithPriority(
-				ctx,
-				tx,
-				EventAssetIndexRequested,
-				req.AssetID,
-				"media_asset",
-				string(payload),
-				eventKey,
-				req.Priority,
+	}, func(ctx context.Context, built indexevent.Result, priority int) (indexevent.EnqueueOutcome, error) {
+		var enqueueResult *EnqueueResult
+		var enqueueErr error
+		if priority > 0 {
+			enqueueResult, enqueueErr = box.EnqueueWithPriority(
+				ctx, tx, EventAssetIndexRequested, req.AssetID, "media_asset", string(built.Payload), built.EventKey, priority,
+			)
+		} else {
+			enqueueResult, enqueueErr = box.Enqueue(
+				ctx, tx, EventAssetIndexRequested, req.AssetID, "media_asset", string(built.Payload), built.EventKey,
 			)
 		}
-	}
-	enqueueResult, err := enqueue()
+		if enqueueErr != nil {
+			return indexevent.EnqueueOutcome{}, enqueueErr
+		}
+		if enqueueResult == nil {
+			return indexevent.EnqueueOutcome{}, fmt.Errorf("enqueue outbox event returned nil result")
+		}
+		return indexevent.EnqueueOutcome{
+			Inserted:       enqueueResult.Inserted,
+			ExistingStatus: enqueueResult.ExistingStatus,
+		}, nil
+	})
 	if err != nil {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: enqueue outbox event: %w", err)
-	}
-	if enqueueResult == nil {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: enqueue outbox event returned nil result")
+		return IndexRequestCommitResult{}, err
 	}
 
 	return IndexRequestCommitResult{
-		EventID:        eventID,
-		EventKey:       eventKey,
-		Inserted:       enqueueResult.Inserted,
-		ExistingStatus: enqueueResult.ExistingStatus,
+		EventID:        built.EventID,
+		EventKey:       built.EventKey,
+		Inserted:       out.Inserted,
+		ExistingStatus: out.ExistingStatus,
 	}, nil
 }
 

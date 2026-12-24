@@ -229,6 +229,117 @@ func MapClipPlanToOverlayPlanVideoOnly(plan cliprender.ClipRenderPlanV1) ([]byte
 	return mapClipPlanToOverlayPlan(plan, false)
 }
 
+func mapPlanSubtitles(plan cliprender.ClipRenderPlanV1) (*overlaySubtitles, error) {
+	if plan.Subtitles == nil {
+		return nil, nil
+	}
+	subStyle := marshalStyle(plan.Subtitles.Style)
+	if subStyle == nil {
+		subStyle = &styleBlock{}
+	}
+	if subStyle.Color == "" {
+		subStyle.Color = "#FFFFFF"
+	}
+	if subStyle.FontSizePX <= 0 {
+		if subStyle.Size > 0 {
+			subStyle.FontSizePX = subStyle.Size
+		} else {
+			subStyle.FontSizePX = 54
+		}
+	}
+	if subStyle.Position == "" {
+		subStyle.Position = "bottom_center"
+	}
+	if subStyle.HeightPX <= 0 {
+		subStyle.HeightPX = subtitleBoxHeightPX(subStyle.FontSizePX)
+	}
+	subs := &overlaySubtitles{
+		Mode:    plan.Subtitles.Mode,
+		StyleID: plan.Subtitles.StyleID,
+		// The typed style block MUST be carried verbatim: the worker-side
+		// compiler has no other owner for subtitle geometry/color/shadow.
+		Style: subStyle,
+		AssetRefs: []overlayAssetRef{{
+			AssetID:   plan.Subtitles.SHA256, // use hash as stable ID
+			SHA256:    plan.Subtitles.SHA256,
+			URL:       hashAddressedPath(plan.Subtitles.SHA256, "subtitles.ass"),
+			MediaType: "text/x-ass",
+		}},
+	}
+	// Burn mode needs the actual font bytes: the worker lowers ASS cues to
+	// GPU text layers and rasterizes them with THIS font. Emitting only the
+	// family name let the worker pick the first materialized .ttf, so a
+	// requested "Inter"/"Anton"/"Poppins" produced an arbitrary face.
+	if plan.Subtitles.Mode == cliprender.SubtitlesModeBurn {
+		fontID, fontErr := fontAssetID(plan.Subtitles.Style)
+		if fontErr != nil {
+			return nil, fmt.Errorf("clip plan mapper: subtitle font: %w", fontErr)
+		}
+		font, fontErr := ResolveFontAsset(fontID)
+		if fontErr != nil {
+			return nil, fmt.Errorf("clip plan mapper: subtitle font %q: %w", fontID, fontErr)
+		}
+		mediaType := "font/ttf"
+		if strings.HasSuffix(strings.ToLower(font.LogicalPath), ".otf") {
+			mediaType = "font/otf"
+		}
+		subs.FontRef = &overlayAssetRef{AssetID: fontID, SHA256: font.Hash, URL: font.LogicalPath, MediaType: mediaType}
+	}
+	return subs, nil
+}
+
+func mapPlanWatermark(plan cliprender.ClipRenderPlanV1) (*overlayWatermark, error) {
+	if plan.Watermark == nil {
+		return nil, nil
+	}
+	wmStyle := marshalStyle(plan.Watermark.Style)
+	if wmStyle == nil {
+		wmStyle = &styleBlock{}
+	}
+	if wmStyle.Color == "" {
+		wmStyle.Color = "#FFFFFF"
+	}
+	if wmStyle.FontSizePX <= 0 {
+		if wmStyle.Size > 0 {
+			wmStyle.FontSizePX = wmStyle.Size
+		} else {
+			wmStyle.FontSizePX = 42
+		}
+	}
+	wm := &overlayWatermark{
+		Text:     plan.Watermark.Text,
+		Position: plan.Watermark.Position,
+		Style:    wmStyle,
+	}
+	// Single owner: Normalize owns watermark defaults (40/100 margin,
+	// 1.0 opacity). Mapper emits verbatim without re-defaulting so
+	// 0 remains representable and drift is impossible.
+	margin := plan.Watermark.MarginPX
+	wm.MarginPX = &margin
+	opacity := plan.Watermark.Opacity
+	wm.Opacity = &opacity
+	if plan.Watermark.SHA256 != "" {
+		wm.AssetRefs = []overlayAssetRef{{
+			AssetID:   plan.Watermark.AssetID,
+			SHA256:    plan.Watermark.SHA256,
+			URL:       hashAddressedPath(plan.Watermark.SHA256, "watermark.png"),
+			MediaType: "image/png",
+		}}
+	}
+	if wm.Text != "" && len(wm.AssetRefs) == 0 {
+		fontID, fontErr := fontAssetID(plan.Watermark.Style)
+		if fontErr != nil {
+			return nil, fmt.Errorf("clip plan mapper: watermark font: %w", fontErr)
+		}
+		font, err := ResolveFontAsset(fontID)
+		if err != nil {
+			return nil, fmt.Errorf("clip plan mapper: watermark font: %w", err)
+		}
+		wm.FontRef = &overlayAssetRef{AssetID: fontID, SHA256: font.Hash, URL: font.LogicalPath, MediaType: "font/ttf"}
+	}
+	return wm, nil
+}
+
 func mapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1, includeAudio bool) ([]byte, error) {
 	if plan.Version != cliprender.PlanVersion {
 		return nil, fmt.Errorf("clip plan mapper: unsupported plan version %q", plan.Version)
@@ -296,112 +407,17 @@ func mapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1, includeAudio boo
 	}
 	op.Background = background
 
-	// Subtitles
-	if plan.Subtitles != nil {
-		subStyle := marshalStyle(plan.Subtitles.Style)
-		if subStyle == nil {
-			subStyle = &styleBlock{}
-		}
-		if subStyle.Color == "" {
-			subStyle.Color = "#FFFFFF"
-		}
-		if subStyle.FontSizePX <= 0 {
-			if subStyle.Size > 0 {
-				subStyle.FontSizePX = subStyle.Size
-			} else {
-				subStyle.FontSizePX = 54
-			}
-		}
-		if subStyle.Position == "" {
-			subStyle.Position = "bottom_center"
-		}
-		if subStyle.HeightPX <= 0 {
-			subStyle.HeightPX = subtitleBoxHeightPX(subStyle.FontSizePX)
-		}
-		subs := &overlaySubtitles{
-			Mode:    plan.Subtitles.Mode,
-			StyleID: plan.Subtitles.StyleID,
-			// The typed style block MUST be carried verbatim: the worker-side
-			// compiler has no other owner for subtitle geometry/color/shadow.
-			Style: subStyle,
-			AssetRefs: []overlayAssetRef{{
-				AssetID:   plan.Subtitles.SHA256, // use hash as stable ID
-				SHA256:    plan.Subtitles.SHA256,
-				URL:       hashAddressedPath(plan.Subtitles.SHA256, "subtitles.ass"),
-				MediaType: "text/x-ass",
-			}},
-		}
-		// Burn mode needs the actual font bytes: the worker lowers ASS cues to
-		// GPU text layers and rasterizes them with THIS font. Emitting only the
-		// family name let the worker pick the first materialized .ttf, so a
-		// requested "Inter"/"Anton"/"Poppins" produced an arbitrary face.
-		if plan.Subtitles.Mode == cliprender.SubtitlesModeBurn {
-			fontID, fontErr := fontAssetID(plan.Subtitles.Style)
-			if fontErr != nil {
-				return nil, fmt.Errorf("clip plan mapper: subtitle font: %w", fontErr)
-			}
-			font, fontErr := ResolveFontAsset(fontID)
-			if fontErr != nil {
-				return nil, fmt.Errorf("clip plan mapper: subtitle font %q: %w", fontID, fontErr)
-			}
-			mediaType := "font/ttf"
-			if strings.HasSuffix(strings.ToLower(font.LogicalPath), ".otf") {
-				mediaType = "font/otf"
-			}
-			subs.FontRef = &overlayAssetRef{AssetID: fontID, SHA256: font.Hash, URL: font.LogicalPath, MediaType: mediaType}
-		}
-		op.Subtitles = subs
+	subs, err := mapPlanSubtitles(plan)
+	if err != nil {
+		return nil, err
 	}
+	op.Subtitles = subs
 
-	// Watermark
-	if plan.Watermark != nil {
-		wmStyle := marshalStyle(plan.Watermark.Style)
-		if wmStyle == nil {
-			wmStyle = &styleBlock{}
-		}
-		if wmStyle.Color == "" {
-			wmStyle.Color = "#FFFFFF"
-		}
-		if wmStyle.FontSizePX <= 0 {
-			if wmStyle.Size > 0 {
-				wmStyle.FontSizePX = wmStyle.Size
-			} else {
-				wmStyle.FontSizePX = 42
-			}
-		}
-		wm := &overlayWatermark{
-			Text:     plan.Watermark.Text,
-			Position: plan.Watermark.Position,
-			Style:    wmStyle,
-		}
-		// Single owner: Normalize owns watermark defaults (40/100 margin,
-		// 1.0 opacity). Mapper emits verbatim without re-defaulting so
-		// 0 remains representable and drift is impossible.
-		margin := plan.Watermark.MarginPX
-		wm.MarginPX = &margin
-		opacity := plan.Watermark.Opacity
-		wm.Opacity = &opacity
-		if plan.Watermark.SHA256 != "" {
-			wm.AssetRefs = []overlayAssetRef{{
-				AssetID:   plan.Watermark.AssetID,
-				SHA256:    plan.Watermark.SHA256,
-				URL:       hashAddressedPath(plan.Watermark.SHA256, "watermark.png"),
-				MediaType: "image/png",
-			}}
-		}
-		if wm.Text != "" && len(wm.AssetRefs) == 0 {
-			fontID, fontErr := fontAssetID(plan.Watermark.Style)
-			if fontErr != nil {
-				return nil, fmt.Errorf("clip plan mapper: watermark font: %w", fontErr)
-			}
-			font, err := ResolveFontAsset(fontID)
-			if err != nil {
-				return nil, fmt.Errorf("clip plan mapper: watermark font: %w", err)
-			}
-			wm.FontRef = &overlayAssetRef{AssetID: fontID, SHA256: font.Hash, URL: font.LogicalPath, MediaType: "font/ttf"}
-		}
-		op.Watermark = wm
+	wm, err := mapPlanWatermark(plan)
+	if err != nil {
+		return nil, err
 	}
+	op.Watermark = wm
 
 	// Audio — omitted for chunk children (includeAudio=false): the child is a
 	// silent segment and the family anchor muxes the source stream exactly

@@ -80,8 +80,19 @@ func (p *Processor) ensureStarted(ctx context.Context) error {
 	p.log.Info("audio.Processor: launching persistent TTS server",
 		zap.String("script", scriptPath))
 
-	// exec.Command (not CommandContext) because the worker outlives request contexts.
-	p.cmd = exec.Command("python3", scriptPath, "--host", config.LoopbackHost, "--port", "0")
+	// The worker outlives request contexts, so the command is bound to a
+	// Processor-owned lifecycle context cancelled by Stop() (ARCH-06).
+	if p.procCtx == nil {
+		p.procCtx, p.procCancel = context.WithCancel(context.Background())
+	}
+	p.cmd = exec.CommandContext(p.procCtx, "python3", scriptPath, "--host", config.LoopbackHost, "--port", "0")
+	p.cmd.Cancel = func() error {
+		if p.cmd.Process == nil {
+			return nil
+		}
+		return p.cmd.Process.Kill()
+	}
+	p.cmd.WaitDelay = 5 * time.Second
 
 	// BUG-FIX (2026-07-10): PYTHONUNBUFFERED=1 forces unbuffered stdout.
 	// Without this, Python's print(f"PORT={port}") stays in the ~8KB pipe
@@ -295,6 +306,11 @@ func (p *Processor) Stop() error {
 			}
 		}
 		cancel()
+	}
+
+	if p.procCancel != nil {
+		p.procCancel()
+		p.procCtx, p.procCancel = nil, nil
 	}
 
 	if p.cmd != nil && p.cmd.Process != nil {

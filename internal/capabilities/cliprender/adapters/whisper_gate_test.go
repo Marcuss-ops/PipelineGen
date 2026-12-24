@@ -27,12 +27,17 @@ func TestWhisperGPUConcurrencyUsesHostKnob(t *testing.T) {
 func TestTranscribeStreamWaitsForWhisperGPUSlot(t *testing.T) {
 	// Fill every process-wide slot, then prove the streaming path waits for
 	// one instead of starting another ASR process (CR-15).
-	for i := 0; i < cap(whisperGPUSlots); i++ {
-		whisperGPUSlots <- struct{}{}
+	releases := make([]func(), 0, defaultWhisperGPUSlots.Cap())
+	for i := 0; i < defaultWhisperGPUSlots.Cap(); i++ {
+		r, err := defaultWhisperGPUSlots.Acquire(context.Background())
+		if err != nil {
+			t.Fatal(err)
+		}
+		releases = append(releases, r)
 	}
 	defer func() {
-		for i := 0; i < cap(whisperGPUSlots); i++ {
-			<-whisperGPUSlots
+		for _, r := range releases {
+			r()
 		}
 	}()
 

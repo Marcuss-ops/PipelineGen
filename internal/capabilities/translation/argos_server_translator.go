@@ -105,6 +105,8 @@ type ArgosServerTranslator struct {
 	baseURL    string
 	httpClient *http.Client
 	cmd        *exec.Cmd
+	procCtx    context.Context
+	procCancel context.CancelFunc
 }
 
 // NewArgosServerTranslator constructs the adapter. godlike/07 fail-closed:
@@ -188,7 +190,17 @@ func (a *ArgosServerTranslator) ensureStarted(ctx context.Context) error {
 	}
 
 	a.log.Info("argos: launching persistent server", zap.String("script", a.script))
-	cmd := exec.Command(a.pythonBin, a.script, "--host", config.LoopbackHost, "--port", "0")
+	if a.procCtx == nil {
+		a.procCtx, a.procCancel = context.WithCancel(context.Background())
+	}
+	cmd := exec.CommandContext(a.procCtx, a.pythonBin, a.script, "--host", config.LoopbackHost, "--port", "0")
+	cmd.Cancel = func() error {
+		if cmd.Process == nil {
+			return nil
+		}
+		return cmd.Process.Kill()
+	}
+	cmd.WaitDelay = 5 * time.Second
 	cmd.Env = append(os.Environ(), "PYTHONUNBUFFERED=1")
 	if a.packageDir != "" {
 		// ARGOS_PACKAGES_DIR (PLURAL) is the variable argostranslate >= 1.9
@@ -450,6 +462,11 @@ func (a *ArgosServerTranslator) Stop() error {
 			}
 		}
 		cancel()
+	}
+
+	if a.procCancel != nil {
+		a.procCancel()
+		a.procCtx, a.procCancel = nil, nil
 	}
 
 	if a.cmd != nil && a.cmd.Process != nil {

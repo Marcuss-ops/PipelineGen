@@ -11,6 +11,7 @@ import (
 	"os/exec"
 	"sync"
 	"syscall"
+	"time"
 )
 
 // MultiplexedPersistentRunner keeps one ordered NDJSON worker process and
@@ -23,7 +24,8 @@ type MultiplexedPersistentRunner struct {
 	maxInFlight int
 	// env carries explicit KEY=VALUE overrides for the worker process. Nil
 	// keeps the historical inherited environment.
-	env []string
+	env        []string
+	procCancel context.CancelFunc
 }
 
 type multiplexedProcess struct {
@@ -138,9 +140,22 @@ func (r *MultiplexedPersistentRunner) ensure(binary string, outputLimit int64) (
 		if alive {
 			return r.state, nil
 		}
+		if r.procCancel != nil {
+			r.procCancel()
+			r.procCancel = nil
+		}
 		r.state = nil
 	}
-	cmd := exec.Command(binary)
+	procCtx, procCancel := context.WithCancel(context.Background())
+	r.procCancel = procCancel
+	cmd := exec.CommandContext(procCtx, binary)
+	cmd.Cancel = func() error {
+		if cmd.Process == nil {
+			return nil
+		}
+		return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
+	}
+	cmd.WaitDelay = 5 * time.Second
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	if len(r.env) > 0 {
 		cmd.Env = append(os.Environ(), r.env...)

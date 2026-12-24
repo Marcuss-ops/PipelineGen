@@ -18,8 +18,17 @@ while IFS= read -r -d '' file; do
     fail=1
 done < <(find "$root" -maxdepth 1 -type f \( -name '*.db' -o -name '*.db.sqlite' -o -name '*.db.sqlite-wal' -o -name '*.db.sqlite-shm' \) -print0)
 
+# Untracked, non-ignored scratch directories in the repository root (ARCH-12).
+for d in "$root"/tmp_* "$root"/refactored; do
+    [ -e "$d" ] || continue
+    if ! git -C "$root" check-ignore -q "$d" 2>/dev/null; then
+        echo "❌ check-artifacts: untracked non-ignored artifact directory: ${d#"$root"/}" >&2
+        fail=1
+    fi
+done
+
 if [ "$fail" -ne 0 ]; then
     exit 1
 fi
 
-echo "✅ check-artifacts: no oversized test binaries or orphan SQLite databases in repo root"
+echo "✅ check-artifacts: no oversized test binaries, orphan SQLite databases or scratch dirs in repo root"

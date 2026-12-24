@@ -39,7 +39,9 @@ func DetectRendererHardware() (gpu, ffmpeg bool) {
 	_, gpuPathErr := exec.LookPath("nvidia-smi")
 	gpuErr := gpuPathErr
 	if gpuPathErr == nil {
-		gpuErr = exec.Command("nvidia-smi", "-L").Run()
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		gpuErr = exec.CommandContext(ctx, "nvidia-smi", "-L").Run()
 	}
 	_, ffmpegErr := exec.LookPath("ffmpeg")
 	return gpuErr == nil, ffmpegErr == nil

@@ -263,19 +263,8 @@ func (p LocalizedClipPlan) Validate() error {
 	// no transcript to name. References that are present stay legal (they are
 	// provenance and a fingerprint input), which keeps previously sealed plans
 	// readable.
-	if !p.DisableSubtitleBurn {
-		if p.TranscriptTrackID <= 0 {
-			return fmt.Errorf("%w: transcript_track_id must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.TranscriptTrackID)
-		}
-		if strings.TrimSpace(p.TranscriptSHA256) == "" {
-			return fmt.Errorf("%w: transcript_sha256 is required", ErrInvalidLocalizedClipPlan)
-		}
-		if p.SubtitleTrackID <= 0 {
-			return fmt.Errorf("%w: subtitle_track_id must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.SubtitleTrackID)
-		}
-		if strings.TrimSpace(p.SubtitleSHA256) == "" {
-			return fmt.Errorf("%w: subtitle_sha256 is required", ErrInvalidLocalizedClipPlan)
-		}
+	if err := p.validateSubtitleRefs(); err != nil {
+		return err
 	}
 	if p.DurationMS <= 0 {
 		return fmt.Errorf("%w: duration_ms must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.DurationMS)
@@ -291,24 +280,8 @@ func (p LocalizedClipPlan) Validate() error {
 			return fmt.Errorf("%w: source window [%d,%d] does not match duration_ms %d", ErrInvalidLocalizedClipPlan, p.SourceInMS, p.SourceOutMS, p.DurationMS)
 		}
 	}
-	if p.Watermark != nil {
-		if strings.TrimSpace(p.Watermark.AssetID) == "" || strings.TrimSpace(p.Watermark.LocalPath) == "" || !digest.IsCanonicalSHA256(p.Watermark.SHA256) {
-			return fmt.Errorf("%w: watermark materialized asset is incomplete", ErrInvalidLocalizedClipPlan)
-		}
-		if p.WatermarkSpec == nil || strings.TrimSpace(p.WatermarkSpec.AssetID) == "" {
-			return fmt.Errorf("%w: watermark specification is incomplete", ErrInvalidLocalizedClipPlan)
-		}
-	}
-	if p.Background != nil {
-		if p.BackgroundMode != cliprender.BackgroundModeAsset {
-			return fmt.Errorf("%w: background materialized asset requires mode=asset (got %q)", ErrInvalidLocalizedClipPlan, p.BackgroundMode)
-		}
-		if strings.TrimSpace(p.Background.AssetID) == "" || strings.TrimSpace(p.Background.LocalPath) == "" || !digest.IsCanonicalSHA256(p.Background.SHA256) {
-			return fmt.Errorf("%w: background materialized asset is incomplete", ErrInvalidLocalizedClipPlan)
-		}
-	}
-	if p.BackgroundMode == cliprender.BackgroundModeAsset && p.Background == nil {
-		return fmt.Errorf("%w: background mode=asset requires the materialized asset", ErrInvalidLocalizedClipPlan)
+	if err := p.validateWatermarkAndBackground(); err != nil {
+		return err
 	}
 	// Family and mode are one decision: a kind without a plate is a
 	// contradiction, and a plate without its family would be re-derived
@@ -364,6 +337,47 @@ func (p LocalizedClipPlan) Validate() error {
 	}
 	if expected := Fingerprint(p); p.Fingerprint != expected {
 		return fmt.Errorf("%w: got %q want %q", ErrLocalizedClipPlanFingerprintMismatch, p.Fingerprint, expected)
+	}
+	return nil
+}
+
+func (p LocalizedClipPlan) validateSubtitleRefs() error {
+	if !p.DisableSubtitleBurn {
+		if p.TranscriptTrackID <= 0 {
+			return fmt.Errorf("%w: transcript_track_id must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.TranscriptTrackID)
+		}
+		if strings.TrimSpace(p.TranscriptSHA256) == "" {
+			return fmt.Errorf("%w: transcript_sha256 is required", ErrInvalidLocalizedClipPlan)
+		}
+		if p.SubtitleTrackID <= 0 {
+			return fmt.Errorf("%w: subtitle_track_id must be > 0 (got %d)", ErrInvalidLocalizedClipPlan, p.SubtitleTrackID)
+		}
+		if strings.TrimSpace(p.SubtitleSHA256) == "" {
+			return fmt.Errorf("%w: subtitle_sha256 is required", ErrInvalidLocalizedClipPlan)
+		}
+	}
+	return nil
+}
+
+func (p LocalizedClipPlan) validateWatermarkAndBackground() error {
+	if p.Watermark != nil {
+		if strings.TrimSpace(p.Watermark.AssetID) == "" || strings.TrimSpace(p.Watermark.LocalPath) == "" || !digest.IsCanonicalSHA256(p.Watermark.SHA256) {
+			return fmt.Errorf("%w: watermark materialized asset is incomplete", ErrInvalidLocalizedClipPlan)
+		}
+		if p.WatermarkSpec == nil || strings.TrimSpace(p.WatermarkSpec.AssetID) == "" {
+			return fmt.Errorf("%w: watermark specification is incomplete", ErrInvalidLocalizedClipPlan)
+		}
+	}
+	if p.Background != nil {
+		if p.BackgroundMode != cliprender.BackgroundModeAsset {
+			return fmt.Errorf("%w: background materialized asset requires mode=asset (got %q)", ErrInvalidLocalizedClipPlan, p.BackgroundMode)
+		}
+		if strings.TrimSpace(p.Background.AssetID) == "" || strings.TrimSpace(p.Background.LocalPath) == "" || !digest.IsCanonicalSHA256(p.Background.SHA256) {
+			return fmt.Errorf("%w: background materialized asset is incomplete", ErrInvalidLocalizedClipPlan)
+		}
+	}
+	if p.BackgroundMode == cliprender.BackgroundModeAsset && p.Background == nil {
+		return fmt.Errorf("%w: background mode=asset requires the materialized asset", ErrInvalidLocalizedClipPlan)
 	}
 	return nil
 }

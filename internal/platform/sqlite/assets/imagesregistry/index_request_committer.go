@@ -103,63 +103,45 @@ func CommitIndexRequestTx(
 	if box == nil {
 		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: index request outbox is required")
 	}
-	if req.AssetID == "" {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: index request asset_id is required")
-	}
-	if req.SourceVersion == "" {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: index request source_version is required")
-	}
-	if req.RequestedAt.IsZero() {
-		req.RequestedAt = time.Now()
-	}
-
-	eventID, eventKey, payload, err := BuildIndexRequestEvent(req)
+	built, out, err := indexevent.Commit(ctx, indexevent.Request{
+		AssetID:        req.AssetID,
+		Source:         req.Source,
+		MediaType:      req.MediaType,
+		SourceVersion:  req.SourceVersion,
+		RequestedAt:    req.RequestedAt,
+		EventKeySuffix: req.EventKeySuffix,
+		Priority:       req.Priority,
+	}, func(ctx context.Context, built indexevent.Result, priority int) (indexevent.EnqueueOutcome, error) {
+		var enqueueResult *outboxevents.EnqueueResult
+		var enqueueErr error
+		if prioBox, ok := box.(priorityIndexRequestOutbox); ok && priority > 0 {
+			enqueueResult, enqueueErr = prioBox.EnqueueWithPriority(
+				ctx, tx, outboxevents.EventAssetIndexRequested, req.AssetID, "media_asset", string(built.Payload), built.EventKey, priority,
+			)
+		} else {
+			enqueueResult, enqueueErr = box.Enqueue(
+				ctx, tx, outboxevents.EventAssetIndexRequested, req.AssetID, "media_asset", string(built.Payload), built.EventKey,
+			)
+		}
+		if enqueueErr != nil {
+			return indexevent.EnqueueOutcome{}, enqueueErr
+		}
+		if enqueueResult == nil {
+			return indexevent.EnqueueOutcome{}, fmt.Errorf("enqueue outbox event returned nil result")
+		}
+		return indexevent.EnqueueOutcome{
+			Inserted:       enqueueResult.Inserted,
+			ExistingStatus: enqueueResult.ExistingStatus,
+		}, nil
+	})
 	if err != nil {
 		return IndexRequestCommitResult{}, err
 	}
-	// Prefer the priority-aware enqueue when the producer requested a
-	// non-default priority AND the backing repository supports it.
-	// Fallback to plain Enqueue keeps structural fakes (and repositories
-	// without priority support) fully compatible.
-	enqueue := func() (*outboxevents.EnqueueResult, error) {
-		return box.Enqueue(
-			ctx,
-			tx,
-			outboxevents.EventAssetIndexRequested,
-			req.AssetID,
-			"media_asset",
-			string(payload),
-			eventKey,
-		)
-	}
-	if req.Priority > 0 {
-		if prioBox, ok := box.(priorityIndexRequestOutbox); ok {
-			enqueue = func() (*outboxevents.EnqueueResult, error) {
-				return prioBox.EnqueueWithPriority(
-					ctx,
-					tx,
-					outboxevents.EventAssetIndexRequested,
-					req.AssetID,
-					"media_asset",
-					string(payload),
-					eventKey,
-					req.Priority,
-				)
-			}
-		}
-	}
-	enqueueResult, err := enqueue()
-	if err != nil {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: enqueue outbox event: %w", err)
-	}
-	if enqueueResult == nil {
-		return IndexRequestCommitResult{}, fmt.Errorf("asset committer: enqueue outbox event returned nil result")
-	}
 
 	return IndexRequestCommitResult{
-		EventID:        eventID,
-		EventKey:       eventKey,
-		Inserted:       enqueueResult.Inserted,
-		ExistingStatus: enqueueResult.ExistingStatus,
+		EventID:        built.EventID,
+		EventKey:       built.EventKey,
+		Inserted:       out.Inserted,
+		ExistingStatus: out.ExistingStatus,
 	}, nil
 }

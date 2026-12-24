@@ -81,33 +81,7 @@ func NewOllamaPersonImageScorerWithDownloader(client personImageScorerClient, do
 
 var _ kernelsemantic.CandidateScorer = (*OllamaPersonImageScorer)(nil)
 
-func (s *OllamaPersonImageScorer) ScoreImageCandidates(ctx context.Context, query string, candidates []scriptpkg.SegmentAssetCandidate) ([]scriptpkg.SegmentAssetCandidate, error) {
-	out := append([]scriptpkg.SegmentAssetCandidate(nil), candidates...)
-	entityClass := "person"
-	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(query)), "entity image class=") {
-		entityClass = strings.TrimPrefix(strings.ToLower(strings.TrimSpace(query)), "entity image class=")
-	}
-	if s == nil || s.client == nil {
-		return rejectUnverifiedPersonImages(out, "visual verification unavailable"), nil
-	}
-	model := strings.TrimSpace(s.client.Model())
-	if model == "" {
-		return rejectUnverifiedPersonImages(out, "visual verification model is not configured"), nil
-	}
-	// One accepted portrait is enough for this scene's entity binding. Keep a
-	// bounded retry window for bad top-ranked provider results, then let a
-	// later refresh try the remaining URLs. Without this bound a single scene
-	// could spend 45 seconds on each of twenty candidates before selecting one
-	// image. The bound is explicit and configurable; exhausted candidates are
-	// reported as retryable, never silently skipped.
-	maxVisualAttempts := s.MaxAttemptsPerIdentity
-	if maxVisualAttempts <= 0 {
-		maxVisualAttempts = defaultVisualAttemptsPerIdentity
-	}
-	attemptsByIdentity := make(map[string]int)
-	refByIdentity := make(map[string][]byte)
-	acceptedByIdentity := make(map[string]bool)
-
+func prefilterPersonImageCandidates(out []scriptpkg.SegmentAssetCandidate, entityClass string, acceptedByIdentity map[string]bool) {
 	// Pre-filter: apply deterministic rejections (invalid name, noisy sources, source mismatches)
 	for i := range out {
 		candidate := &out[i]
@@ -150,6 +124,9 @@ func (s *OllamaPersonImageScorer) ScoreImageCandidates(ctx context.Context, quer
 		}
 	}
 
+}
+
+func personImageEvalOrder(out []scriptpkg.SegmentAssetCandidate, entityClass string) []int {
 	// Order visual evaluation so encyclopedic sources run first without altering slice order
 	evalIndices := make([]int, 0, len(out))
 	if entityClass == "person" {
@@ -168,6 +145,39 @@ func (s *OllamaPersonImageScorer) ScoreImageCandidates(ctx context.Context, quer
 			evalIndices = append(evalIndices, i)
 		}
 	}
+
+	return evalIndices
+}
+
+func (s *OllamaPersonImageScorer) ScoreImageCandidates(ctx context.Context, query string, candidates []scriptpkg.SegmentAssetCandidate) ([]scriptpkg.SegmentAssetCandidate, error) {
+	out := append([]scriptpkg.SegmentAssetCandidate(nil), candidates...)
+	entityClass := "person"
+	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(query)), "entity image class=") {
+		entityClass = strings.TrimPrefix(strings.ToLower(strings.TrimSpace(query)), "entity image class=")
+	}
+	if s == nil || s.client == nil {
+		return rejectUnverifiedPersonImages(out, "visual verification unavailable"), nil
+	}
+	model := strings.TrimSpace(s.client.Model())
+	if model == "" {
+		return rejectUnverifiedPersonImages(out, "visual verification model is not configured"), nil
+	}
+	// One accepted portrait is enough for this scene's entity binding. Keep a
+	// bounded retry window for bad top-ranked provider results, then let a
+	// later refresh try the remaining URLs. Without this bound a single scene
+	// could spend 45 seconds on each of twenty candidates before selecting one
+	// image. The bound is explicit and configurable; exhausted candidates are
+	// reported as retryable, never silently skipped.
+	maxVisualAttempts := s.MaxAttemptsPerIdentity
+	if maxVisualAttempts <= 0 {
+		maxVisualAttempts = defaultVisualAttemptsPerIdentity
+	}
+	attemptsByIdentity := make(map[string]int)
+	refByIdentity := make(map[string][]byte)
+	acceptedByIdentity := make(map[string]bool)
+
+	prefilterPersonImageCandidates(out, entityClass, acceptedByIdentity)
+	evalIndices := personImageEvalOrder(out, entityClass)
 
 	for _, i := range evalIndices {
 		candidate := &out[i]

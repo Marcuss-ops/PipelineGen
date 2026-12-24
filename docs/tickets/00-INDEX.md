@@ -2,6 +2,10 @@
 
 **Aggiornato:** 2026-12-24
 
+## Audit architetturale — 2026-12-24 (wave ARCH)
+
+[Wave arch-audit-20261224](arch-audit-20261224/00-INDEX.md) — 12 ticket (4 P0, 6 P1, 2 P2) con evidenza riproducibile e soluzione file-per-file: 115 edge `platform → capabilities`, 157 import `capabilities → platform`, cyclo budget rosso (32 regressioni, hotspot cc 104), 4 semafori globali di package, 1.379 `map[string]any`, 93 `context.Background/TODO` di codice, 81 goroutine non strutturate, 211 funzioni dead-code, SSOT duplicata (`channels.Channel` vs `asset.CategoryChannel`, doppio `CommitIndexRequestTx`), 257 package con ≤2 file, 7 GB di artefatti untracked nel worktree.
+
 ## Lean time audit — 2026-12-24 (wave LF)
 
 [Wave lean-audit-20261224](lean-audit-20261224/00-INDEX.md) — 9 ticket (4 P0, 5 P1) con soluzione codice file-per-file sui problemi misurati il 24/12: `remote_final_job` all'88–94% del wall, prewarm `source_uri_rejected`, `final-fragment` non trovato dal Master, finestra localized render oltre clip, timeout Ollama, ammissione asset, render set, coda p90 94 min, payload duplicati.

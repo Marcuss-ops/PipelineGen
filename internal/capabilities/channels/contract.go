@@ -82,6 +82,8 @@ type Channel struct {
 	Enabled             int    `json:"Enabled,omitempty"`
 	NextCheckAt         string `json:"NextCheckAt,omitempty"`
 	LastCheckedAt       string `json:"LastCheckedAt,omitempty"`
+	LastError           string `json:"LastError,omitempty"`
+	LastSuccessAt       string `json:"LastSuccessAt,omitempty"`
 	ConsecutiveFailures int    `json:"ConsecutiveFailures,omitempty"`
 	// LeaseOwner + LeaseUntil + LastCursor are monitor-state fields
 	// (Commit A, June 2026): the monitor's recordCheckOutcome reads

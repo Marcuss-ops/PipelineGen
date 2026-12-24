@@ -5,6 +5,8 @@ import (
 	"os"
 	"strconv"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/concurrency"
 )
 
 // whisperGPUConcurrency bounds concurrent Whisper ASR processes in this
@@ -18,7 +20,10 @@ import (
 // measuring peak VRAM alongside Chronon. That is the SAME knob the Python bridge
 // reads for its host-wide flock slots, so the in-process gate and the host gate
 // cannot declare different widths.
-var whisperGPUSlots = make(chan struct{}, whisperGPUConcurrency())
+// defaultWhisperGPUSlots is the process-wide budget read from
+// VELOX_WHISPER_MAX_CONCURRENCY. It is a Limiter (not a raw channel) so it can
+// be injected and observed; tests use whisperGPUConcurrency() to size their own.
+var defaultWhisperGPUSlots = concurrency.NewLimiter(whisperGPUConcurrency())
 
 func whisperGPUConcurrency() int {
 	raw := strings.TrimSpace(os.Getenv("VELOX_WHISPER_MAX_CONCURRENCY"))
@@ -36,10 +41,9 @@ func whisperGPUConcurrency() int {
 // returned release function is idempotent-safe enough for defer at every call
 // site: each successful acquire releases exactly one token.
 func acquireWhisperGPU(ctx context.Context) (func(), error) {
-	select {
-	case whisperGPUSlots <- struct{}{}:
-		return func() { <-whisperGPUSlots }, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	return acquireWhisperGPUWith(defaultWhisperGPUSlots, ctx)
+}
+
+func acquireWhisperGPUWith(limiter *concurrency.Limiter, ctx context.Context) (func(), error) {
+	return limiter.Acquire(ctx)
 }
