@@ -74,3 +74,9 @@ python3 ops/tools/job_inspect.py --help
 - Long-poll osservato in produzione nei log (`GET /api/jobs/:id/status?wait=25s&since_revision=N`).
 - Sui canary del 24/12 il wrapper ha emesso 4–6 richieste di stato per job (job<60s), non ancora ≤3 su un job che attraversa il final job remoto.
 - `job_inspect.py` disponibile e testato; `--probe-metrics` operativo. Criterio ≤3 richieste ancora da misurare su un job finale lungo.
+
+### Misura 2026-12-24 (job heavy verbatim)
+
+- `job_1798098609931913442_29653c17` (3m25s): 11 richieste `GET /api/jobs/:id/status` (tutte long-poll `wait=25s`).
+- `job_1798098610287116470_da2ad4d3` (2m45s): 15 richieste `GET /api/jobs/:id/status`.
+- Anche con long-poll la soglia ≤3 richieste/job **non è ancora rispettata** su job di pochi minuti che attraversano il final job: resta aperto.
