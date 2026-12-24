@@ -200,10 +200,10 @@ func TestCleanupStaleFinalJoinRunsPreservesRecentAndRemovesOrphans(t *testing.T)
 // configured persistent root. Pinning both path and line makes any new call
 // (including in an allowlisted file) fail.
 var approvedRawTempDirSites = map[string]map[int]string{
-	"internal/capabilities/translation/argos_server_translator.go": {207: "sidecar stderr diagnostic log"},
+	"internal/capabilities/translation/argos_server_translator.go": {219: "sidecar stderr diagnostic log"},
 	"internal/capabilities/scripts/overlaystatus/status.go":        {127: "legacy status location; migration tracked"},
 	"internal/capabilities/scripts/finaljob/overlay_gate_debug.go": {60: "diagnostic JSON dump"},
-	"internal/platform/audio/worker_process.go":                    {102: "sidecar stderr diagnostic log"},
+	"internal/platform/audio/worker_process.go":                    {113: "sidecar stderr diagnostic log"},
 	"internal/platform/overlays/gpu_gate.go":                       {79: "small cross-process GPU lock file"},
 }
 
