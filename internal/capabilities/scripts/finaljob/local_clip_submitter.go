@@ -148,23 +148,34 @@ func buildResolvedSceneIndex(scenes []contract.ResolvedScene) map[string]contrac
 }
 
 // videoSegmentsForTimelineSegment returns the video segments for a canonical
-// timeline segment. At runtime, CanonicalTimeline.Segments does not carry
-// VideoSegments — they live on result.ResolvedScenes (matching segment.ID).
-func videoSegmentsForTimelineSegment(segment capabilityaudio.TimelineSegment, resolvedByID map[string]contract.ResolvedScene) []capabilityaudio.VideoSegment {
+// timeline segment and the scene ID whose certified localized renders own them.
+// At runtime, CanonicalTimeline.Segments does not carry VideoSegments — they
+// live on result.ResolvedScenes (matching segment.ID). For clip-only narration
+// scenes whose clips live in the immediately following post-segment coda
+// (finaljob-post-segment-<id>), we borrow those exact chapter clips so narration
+// displays its own footage without falling back to the remote Master.
+func videoSegmentsForTimelineSegment(segment capabilityaudio.TimelineSegment, resolvedByID map[string]contract.ResolvedScene) ([]capabilityaudio.VideoSegment, string) {
 	if videos := segment.EffectiveVideoSegments(); len(videos) > 0 {
-		return videos
+		return videos, segment.ID
 	}
-	rs, ok := resolvedByID[strings.TrimSpace(segment.ID)]
-	if !ok {
-		return nil
+	if rs, ok := resolvedByID[strings.TrimSpace(segment.ID)]; ok {
+		if len(rs.VideoSegments) > 0 {
+			return rs.VideoSegments, segment.ID
+		}
+		if strings.TrimSpace(rs.Video.AssetID) != "" {
+			return []capabilityaudio.VideoSegment{rs.Video}, segment.ID
+		}
 	}
-	if len(rs.VideoSegments) > 0 {
-		return rs.VideoSegments
+	postID := finalJobPostSegmentScenePrefix + strings.TrimSpace(segment.ID)
+	if postRS, ok := resolvedByID[postID]; ok {
+		if len(postRS.VideoSegments) > 0 {
+			return postRS.VideoSegments, postID
+		}
+		if strings.TrimSpace(postRS.Video.AssetID) != "" {
+			return []capabilityaudio.VideoSegment{postRS.Video}, postID
+		}
 	}
-	if strings.TrimSpace(rs.Video.AssetID) != "" {
-		return []capabilityaudio.VideoSegment{rs.Video}
-	}
-	return nil
+	return nil, segment.ID
 }
 
 // CanAssemble reports whether this result is a pure clip-only plan the local
@@ -201,7 +212,7 @@ func (s *LocalClipSubmitter) CanAssembleReason(result *contract.GenerateResult) 
 	}
 	resolvedByID := buildResolvedSceneIndex(result.ResolvedScenes)
 	for _, segment := range result.CanonicalTimeline.Segments {
-		videos := videoSegmentsForTimelineSegment(segment, resolvedByID)
+		videos, visualSceneID := videoSegmentsForTimelineSegment(segment, resolvedByID)
 		if len(videos) == 0 {
 			return false, fmt.Sprintf("segment %q has no video segments (resolved_scenes=%d)", segment.ID, len(result.ResolvedScenes))
 		}
@@ -214,9 +225,9 @@ func (s *LocalClipSubmitter) CanAssembleReason(result *contract.GenerateResult) 
 			if v.Freeze {
 				inUS = 0
 			}
-			r, ok := idx.lookup(segment.ID, clipID, inUS)
+			r, ok := idx.lookup(visualSceneID, clipID, inUS)
 			if !ok || strings.TrimSpace(r.LocalPath) == "" {
-				return false, fmt.Sprintf("no RENDERED localized render for segment %q clip %q source_in=%d", segment.ID, clipID, inUS)
+				return false, fmt.Sprintf("no RENDERED localized render for segment %q (visual_scene=%q) clip %q source_in=%d", segment.ID, visualSceneID, clipID, inUS)
 			}
 		}
 	}
@@ -249,7 +260,7 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 	var placements []LocalClipPlacement
 	var totalUS int64
 	for _, segment := range result.CanonicalTimeline.Segments {
-		videos := videoSegmentsForTimelineSegment(segment, resolvedByID)
+		videos, visualSceneID := videoSegmentsForTimelineSegment(segment, resolvedByID)
 		if len(videos) == 0 {
 			return nil, fmt.Errorf("local clip finalizer: segment %q has no visual video segments", segment.ID)
 		}
@@ -267,7 +278,7 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 			if v.Freeze {
 				lookupIn = 0
 			}
-			render, ok := idx.lookup(segment.ID, clipID, lookupIn)
+			render, ok := idx.lookup(visualSceneID, clipID, lookupIn)
 			if !ok {
 				return nil, fmt.Errorf("local clip finalizer: no certified render for clip %q source_in=%d (scene %s)", clipID, v.SourceInUS, segment.ID)
 			}
@@ -333,50 +344,68 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 		}
 		segStart := segment.TimelineStartUS
 		var segTotal int64
-		for _, v := range videos {
-			clipID := strings.TrimSpace(v.AssetID)
-			if clipID == "" {
-				return nil, fmt.Errorf("local clip finalizer: segment %q has a video segment with empty asset_id", segment.ID)
-			}
-			lookupIn := v.SourceInUS
-			if v.Freeze {
-				lookupIn = 0
-			}
-			render, ok := idx.lookup(segment.ID, clipID, lookupIn)
-			if !ok {
-				return nil, fmt.Errorf("local clip finalizer: no certified render for clip %q source_in=%d (scene %s)", clipID, v.SourceInUS, segment.ID)
-			}
-			if _, err := os.Stat(render.LocalPath); err != nil {
-				return nil, fmt.Errorf("local clip finalizer: certified render %q missing on disk at %s: %w", clipID, render.LocalPath, err)
-			}
-			duration := v.TimelineDurationUS
-			if duration <= 0 {
-				duration = v.SourceDurationUS
-			}
-			if duration <= 0 {
-				duration = render.DurationUS
-			}
-			if duration <= 0 {
-				return nil, fmt.Errorf("local clip finalizer: clip %q has no duration on the timeline", clipID)
-			}
-			offset := segStart + v.TimelineOffsetUS
-			if segment.DurationUS > 0 && segTotal+duration > segment.DurationUS {
-				duration = segment.DurationUS - segTotal
-				if duration <= 0 {
+		for pass := 0; pass < 16; pass++ {
+			added := false
+			for _, v := range videos {
+				if segment.DurationUS > 0 && segTotal >= segment.DurationUS {
 					break
 				}
+				clipID := strings.TrimSpace(v.AssetID)
+				if clipID == "" {
+					return nil, fmt.Errorf("local clip finalizer: segment %q has a video segment with empty asset_id", segment.ID)
+				}
+				lookupIn := v.SourceInUS
+				if v.Freeze {
+					lookupIn = 0
+				}
+				render, ok := idx.lookup(visualSceneID, clipID, lookupIn)
+				if !ok {
+					return nil, fmt.Errorf("local clip finalizer: no certified render for clip %q source_in=%d (scene %s)", clipID, v.SourceInUS, segment.ID)
+				}
+				if _, err := os.Stat(render.LocalPath); err != nil {
+					return nil, fmt.Errorf("local clip finalizer: certified render %q missing on disk at %s: %w", clipID, render.LocalPath, err)
+				}
+				duration := v.TimelineDurationUS
+				if duration <= 0 {
+					duration = v.SourceDurationUS
+				}
+				if duration <= 0 {
+					duration = render.DurationUS
+				}
+				if render.DurationUS > 0 && duration > render.DurationUS {
+					duration = render.DurationUS
+				}
+				if duration <= 0 {
+					return nil, fmt.Errorf("local clip finalizer: clip %q has no duration on the timeline", clipID)
+				}
+				if segment.DurationUS > 0 && segTotal+duration > segment.DurationUS {
+					duration = segment.DurationUS - segTotal
+					if duration < 250_000 && len(placements) > 0 && placements[len(placements)-1].SceneID == segment.ID {
+						placements[len(placements)-1].Duration += duration
+						segTotal += duration
+						totalUS += duration
+						break
+					}
+					if duration <= 0 {
+						break
+					}
+				}
+				placements = append(placements, LocalClipPlacement{
+					SceneID:  segment.ID,
+					ClipID:   clipID,
+					SourceIn: v.SourceInUS,
+					OffsetUS: segStart + segTotal,
+					Duration: duration,
+					Freeze:   v.Freeze,
+					Render:   render,
+				})
+				segTotal += duration
+				totalUS += duration
+				added = true
 			}
-			placements = append(placements, LocalClipPlacement{
-				SceneID:  segment.ID,
-				ClipID:   clipID,
-				SourceIn: v.SourceInUS,
-				OffsetUS: offset,
-				Duration: duration,
-				Freeze:   v.Freeze,
-				Render:   render,
-			})
-			segTotal += duration
-			totalUS += duration
+			if segment.DurationUS <= 0 || segTotal >= segment.DurationUS-250_000 || !added {
+				break
+			}
 		}
 	}
 	if len(placements) == 0 {

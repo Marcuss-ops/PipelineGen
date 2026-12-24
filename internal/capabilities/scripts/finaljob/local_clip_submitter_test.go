@@ -251,3 +251,71 @@ func TestCanAssembleAndPlanFromResolvedScenes(t *testing.T) {
 		t.Fatalf("tiling = %+v", placements[1:])
 	}
 }
+
+// TestCanAssembleAndPlanBorrowsPostSegmentForNarration mirrors the v7 clip_only
+// documentary shape: narration scene mafia1-c01 has no video_segments of its
+// own, while finaljob-post-segment-mafia1-c01 immediately after carries the
+// chapter's certified clips. Narration borrows those exact clips trimmed/tiled
+// to match its canonical duration, keeping A/V sync exact.
+func TestCanAssembleAndPlanBorrowsPostSegmentForNarration(t *testing.T) {
+	tmp := t.TempDir()
+	audioPath := filepath.Join(tmp, "final_audio.m4a")
+	renderA := filepath.Join(tmp, "renderA.mp4")
+	renderB := filepath.Join(tmp, "renderB.mp4")
+	for _, p := range []string{audioPath, renderA, renderB} {
+		if err := os.WriteFile(p, []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	result := &contract.GenerateResult{
+		AudioOutput: contract.AudioOutput{
+			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{
+				Version:    "v1",
+				DurationUS: 190_000_000,
+				Segments: []capabilityaudio.TimelineSegment{
+					{ID: "mafia1-c01", Index: 0, TimelineStartUS: 0, DurationUS: 70_000_000,
+						AudioIntents: []capabilityaudio.AudioIntent{{Mode: capabilityaudio.AudioVoiceover, TimelineDurationUS: 70_000_000}}},
+					{ID: "finaljob-post-segment-mafia1-c01", Index: 1, TimelineStartUS: 70_000_000, DurationUS: 120_000_000,
+						AudioIntents: []capabilityaudio.AudioIntent{{Mode: capabilityaudio.AudioClip, ClipAssetID: "clip-a", TimelineDurationUS: 60_000_000}}},
+				},
+			},
+			FinalAudio: &contract.FinalAudioReference{Path: audioPath, DurationUS: 190_000_000},
+		},
+		ResolvedScenes: []contract.ResolvedScene{
+			{ID: "mafia1-c01", Index: 0, TimelineStartUS: 0, DurationUS: 70_000_000},
+			{ID: "finaljob-post-segment-mafia1-c01", Index: 1, TimelineStartUS: 70_000_000, DurationUS: 120_000_000,
+				VideoSegments: []capabilityaudio.VideoSegment{
+					{AssetID: "clip-a", SourceDurationUS: 60_000_000, TimelineDurationUS: 60_000_000},
+					{AssetID: "clip-b", SourceDurationUS: 60_000_000, TimelineDurationUS: 60_000_000},
+				}},
+		},
+		LocalizedRenders: []contract.LocalizedRenderResult{
+			{SceneID: "finaljob-post-segment-mafia1-c01", ClipID: "clip-a", SourceInUS: 0, Status: "RENDERED", LocalPath: renderA, DurationUS: 60_000_000},
+			{SceneID: "finaljob-post-segment-mafia1-c01", ClipID: "clip-b", SourceInUS: 0, Status: "RENDERED", LocalPath: renderB, DurationUS: 60_000_000},
+		},
+	}
+	submitter := NewLocalClipSubmitter(LocalClipFinalizerConfig{FFmpegPath: "ffmpeg", TempRoot: tmp})
+	ok, reason := submitter.CanAssembleReason(result)
+	if !ok {
+		t.Fatalf("CanAssembleReason() = false (%s), want true", reason)
+	}
+	placements, err := AssembleClipPlan(result)
+	if err != nil {
+		t.Fatalf("AssembleClipPlan() error = %v", err)
+	}
+	// mafia1-c01: 60s clip-a + 10s clip-b = 70s
+	// post:       60s clip-a + 60s clip-b = 120s
+	if len(placements) != 4 {
+		t.Fatalf("placements = %d (%+v), want 4", len(placements), placements)
+	}
+	var sum int64
+	for _, p := range placements {
+		sum += p.Duration
+	}
+	if sum != 190_000_000 {
+		t.Fatalf("total = %d, want 190000000", sum)
+	}
+	if placements[0].Duration != 60_000_000 || placements[1].Duration != 10_000_000 || placements[2].OffsetUS != 70_000_000 {
+		t.Fatalf("placements = %+v", placements)
+	}
+}
