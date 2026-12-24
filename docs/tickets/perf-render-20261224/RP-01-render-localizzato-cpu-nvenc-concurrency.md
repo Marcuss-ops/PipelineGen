@@ -158,3 +158,14 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 17:50** — - geo_ep04_riarmo_europa_si_vis_pacem_20261224 RUNNING 40% (voiceover 1/45)
   - wack100_arresto_20261224 RUNNING 70% (render running)
   - coda: "idempotency_key": "geo_ep04_riarmo_europa_si_vis_pacem_20261224.generate-20261224T175042Z" | }
+- **2026-12-24 17:55** — giro di modifiche look/durata richiesto dall'utente sui 10 geopolitica:
+  `foreground_scale_percent` 92→**85**, blur sfondo 16→**12**, `tts_rate` **1.1x**, BGM
+  `bgm6` gain −32→**−26** dB (duck −28), durata clip per episodio portata da ~24/26 min a
+  **30,5–32,6 min** con riempimento multi-clip (fino a 3 per segmento, `BUFFER=1.55`),
+  `max_duration_ms` 4000000. Causa della durata "23 min": la timeline ha 91 scene (45
+  VOICEOVER senza video + 45 post-segment clip): il contenuto video reale è la somma
+  delle clip (1.398 s = 23:18). `payloadlint` ok, preflight ok su 9/10 (ep03 occupato).
+  ep04 (`job_1798134648928853202_c0e519a5`) è partito con il payload nuovo (80 placement,
+  render 2/80 alle 17:53, concurrency 6). Coda di rilancio pronta (`/tmp/geo_redo_queue.sh`):
+  a fine coda ep04→ep10 rilancia ep02 (ack), poi ep01 e ep03 con suffisso Drive "v3 30min".
+  Wack100 ep01 (`…b34b9514`) ancora in render con il payload vecchio (43 min): da rifare.
