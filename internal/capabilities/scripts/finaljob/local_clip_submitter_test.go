@@ -73,6 +73,28 @@ func TestAssembleClipPlanOrdersByTimeline(t *testing.T) {
 	}
 }
 
+// TestAssembleClipPlanKeepsRepeatedClipPlacements: a clip reused by two
+// segments must appear twice in the join. Deduping by (clip, source_in) cut
+// the assembled video short and -shortest then truncated the narration.
+func TestAssembleClipPlanKeepsRepeatedClipPlacements(t *testing.T) {
+	tmp := t.TempDir()
+	result := clipResult(t, tmp)
+	// Make chapter-02 reuse the clip of chapter-01.
+	seg := result.CanonicalTimeline.Segments[1]
+	seg.AudioIntents[0].ClipAssetID = "clip-a"
+	seg.AudioIntents[0].SourceInUS = 0
+	placements, err := AssembleClipPlan(result)
+	if err != nil {
+		t.Fatalf("AssembleClipPlan() error = %v", err)
+	}
+	if len(placements) != 2 {
+		t.Fatalf("placements = %d, want 2 (a repeated clip must not be dropped)", len(placements))
+	}
+	if placements[0].ClipID != "clip-a" || placements[1].ClipID != "clip-a" {
+		t.Fatalf("clips = [%s, %s], want [clip-a, clip-a]", placements[0].ClipID, placements[1].ClipID)
+	}
+}
+
 // TestAssembleClipPlanFailsClosedOnMissingRender: a placement without a
 // certified render is a hard error, never a silently shorter video.
 func TestAssembleClipPlanFailsClosedOnMissingRender(t *testing.T) {

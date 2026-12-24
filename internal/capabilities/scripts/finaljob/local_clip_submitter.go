@@ -118,7 +118,10 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 		}
 	}
 	var placements []LocalClipPlacement
-	seen := make(map[renderKey]struct{})
+	// Every timeline intent becomes a placement, even when two segments reuse
+	// the same clip and source_in: dropping the repeat shortened the joined
+	// video, and ffmpeg's -shortest then cut the narration at that point
+	// (ep01: 38 of 49 placements -> 17:31 instead of 24:29).
 	for _, segment := range result.CanonicalTimeline.Segments {
 		for _, intent := range segment.EffectiveAudioIntents() {
 			clipID := strings.TrimSpace(intent.ClipAssetID)
@@ -126,10 +129,6 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 				continue
 			}
 			key := renderKey{clip: clipID, in: intent.SourceInUS}
-			if _, dup := seen[key]; dup {
-				continue
-			}
-			seen[key] = struct{}{}
 			render, ok := renders[key]
 			if !ok {
 				return nil, fmt.Errorf("local clip finalizer: no certified render for clip %q source_in=%d (scene %s)", clipID, intent.SourceInUS, segment.ID)
