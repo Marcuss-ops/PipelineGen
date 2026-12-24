@@ -235,3 +235,10 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   `/tmp/geo_queue2.sh` ep01→ep10 (`job` ep01 inviato 19:25:22Z, Drive `- v2 clip originali`).
 - **2026-12-24 19:30** — - geo_ep01_ucraina_tregua_20261224 RUNNING 73% (render 12/49 (cache 0, fail 0))
   - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
+- **2026-12-24 19:31** — **pulizia pool clip**: 450 code pescavano da **131 clip** con una
+  clip ripetuta 30 volte. Ora la scelta è a punteggio (uso globale, autore del segmento,
+  durata) su tutto il catalogo: **211 clip distinte**, massimo riuso 11 (era 30), 0 clip
+  sotto i 20 s. Verificato via `/api/assets/operator/assets` che tutte le 490 clip del
+  catalogo hanno parlato (`has_speech=true`). `payloadlint` ok; preflight ok su 9/10
+  (ep01 occupato dal job in corso, in coda un redo `ep01_redo.sh` con suffisso Drive
+  «v3 clip varie»). ep02→ep10 usano già il pool distribuito.
