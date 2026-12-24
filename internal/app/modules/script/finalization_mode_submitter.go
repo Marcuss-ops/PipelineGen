@@ -18,6 +18,10 @@ type LocalClipCapable interface {
 	CanAssemble(result *scriptgen.GenerateResult) bool
 }
 
+type localClipReasonCapable interface {
+	CanAssembleReason(result *scriptgen.GenerateResult) (bool, string)
+}
+
 // FinalizationModeSubmitter routes the final render to the configured owner:
 //   - remote: the Master adapter (default, Producer/Master boundary);
 //   - local:  the official clip-only local assembler (ST-02 / VS-17);
@@ -59,8 +63,9 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 		if finaljob.NeedsStockWindowPreparation(req) {
 			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=local: mixed/stock plans (%q, %d stock bindings) must be rendered by the remote Master; use mode=auto or mode=remote", req.MediaMode, len(req.StockBindings))
 		}
-		if !s.localCanAssemble(result) {
-			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=local: result is not an assemblable clip-only plan (overlays, non-clip voiceover segments, or missing renders); use mode=auto to fall back to the Master")
+		ok, reason := s.localCanAssembleReason(result)
+		if !ok {
+			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=local: result is not an assemblable clip-only plan (%s); use mode=auto to fall back to the Master", reason)
 		}
 		observability.FinalJobOwnerDecisionsTotal.WithLabelValues("local", "configured_local").Inc()
 		return s.local.SubmitFinalJob(ctx, runID, req, result)
@@ -78,7 +83,8 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 			observability.FinalJobOwnerDecisionsTotal.WithLabelValues("remote", "needs_stock").Inc()
 			return s.remote.SubmitFinalJob(ctx, runID, req, result)
 		}
-		if s.localCanAssemble(result) {
+		ok, reason := s.localCanAssembleReason(result)
+		if ok {
 			if s.log != nil {
 				s.log.Info("finalization.mode=auto: clip-only plan assembled locally",
 					zap.String("run_id", runID))
@@ -87,11 +93,12 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 			return s.local.SubmitFinalJob(ctx, runID, req, result)
 		}
 		if s.remote == nil {
-			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=auto: local assembler cannot join this plan and no remote Master is wired")
+			return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("finalization.mode=auto: local assembler cannot join this plan (%s) and no remote Master is wired", reason)
 		}
 		if s.log != nil {
 			s.log.Info("finalization.mode=auto: plan needs the remote Master",
-				zap.String("run_id", runID))
+				zap.String("run_id", runID),
+				zap.String("reason", reason))
 		}
 		observability.FinalJobOwnerDecisionsTotal.WithLabelValues("remote", "not_assemblable").Inc()
 		return s.remote.SubmitFinalJob(ctx, runID, req, result)
@@ -104,13 +111,19 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 	}
 }
 
-func (s *FinalizationModeSubmitter) localCanAssemble(result *scriptgen.GenerateResult) bool {
+func (s *FinalizationModeSubmitter) localCanAssembleReason(result *scriptgen.GenerateResult) (bool, string) {
 	if s == nil || s.local == nil {
-		return false
+		return false, "no local submitter wired"
+	}
+	if detailed, ok := s.local.(localClipReasonCapable); ok {
+		return detailed.CanAssembleReason(result)
 	}
 	capable, ok := s.local.(LocalClipCapable)
 	if !ok {
-		return true
+		return true, "ok"
 	}
-	return capable.CanAssemble(result)
+	if capable.CanAssemble(result) {
+		return true, "ok"
+	}
+	return false, "not assemblable"
 }

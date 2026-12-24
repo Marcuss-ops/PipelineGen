@@ -181,3 +181,73 @@ func TestLocalSubmitFinalJobReturnsCertifiedReceipt(t *testing.T) {
 		t.Fatalf("assembled artifact missing: %v", err)
 	}
 }
+
+// TestCanAssembleAndPlanFromResolvedScenes mirrors the real runtime shape:
+// CanonicalTimeline.Segments carries empty VideoSegments, while ResolvedScenes
+// carries the actual visual bindings. CanonicalTimeline segment durations stay
+// authoritative (post-segment 52s -> 40s), and narration longer than a clip
+// tiles the certified render instead of truncating or freezing.
+func TestCanAssembleAndPlanFromResolvedScenes(t *testing.T) {
+	tmp := t.TempDir()
+	audioPath := filepath.Join(tmp, "final_audio.m4a")
+	renderA := filepath.Join(tmp, "renderA.mp4")
+	renderB := filepath.Join(tmp, "renderB.mp4")
+	for _, p := range []string{audioPath, renderA, renderB} {
+		if err := os.WriteFile(p, []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	result := &contract.GenerateResult{
+		AudioOutput: contract.AudioOutput{
+			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{
+				Version:    "v1",
+				DurationUS: 100_000_000,
+				Segments: []capabilityaudio.TimelineSegment{
+					{ID: "post-01", Index: 0, TimelineStartUS: 0, DurationUS: 40_000_000,
+						AudioIntents: []capabilityaudio.AudioIntent{{Mode: capabilityaudio.AudioClip, ClipAssetID: "clip-a", TimelineDurationUS: 40_000_000}}},
+					{ID: "nar-01", Index: 1, TimelineStartUS: 40_000_000, DurationUS: 60_000_000,
+						AudioIntents: []capabilityaudio.AudioIntent{{Mode: capabilityaudio.AudioVoiceover, TimelineDurationUS: 60_000_000}}},
+				},
+			},
+			FinalAudio: &contract.FinalAudioReference{Path: audioPath, DurationUS: 100_000_000},
+		},
+		ResolvedScenes: []contract.ResolvedScene{
+			{ID: "post-01", Index: 0, TimelineStartUS: 0, DurationUS: 52_000_000,
+				VideoSegments: []capabilityaudio.VideoSegment{{AssetID: "clip-a", SourceDurationUS: 52_000_000, TimelineDurationUS: 52_000_000}}},
+			{ID: "nar-01", Index: 1, TimelineStartUS: 52_000_000, DurationUS: 60_000_000,
+				VideoSegments: []capabilityaudio.VideoSegment{{AssetID: "clip-b", SourceDurationUS: 60_000_000, TimelineDurationUS: 60_000_000}}},
+		},
+		LocalizedRenders: []contract.LocalizedRenderResult{
+			{SceneID: "ep-a", ClipID: "clip-a", SourceInUS: 0, Status: "RENDERED", LocalPath: renderA, DurationUS: 52_000_000},
+			{SceneID: "post-01", ClipID: "clip-a", SourceInUS: 0, Status: "RENDERED", LocalPath: renderA, DurationUS: 40_000_000},
+			{SceneID: "nar-01", ClipID: "clip-b", SourceInUS: 0, Status: "RENDERED", LocalPath: renderB, DurationUS: 25_000_000},
+		},
+	}
+	submitter := NewLocalClipSubmitter(LocalClipFinalizerConfig{FFmpegPath: "ffmpeg", TempRoot: tmp})
+	ok, reason := submitter.CanAssembleReason(result)
+	if !ok {
+		t.Fatalf("CanAssembleReason() = false (%s), want true", reason)
+	}
+	placements, err := AssembleClipPlan(result)
+	if err != nil {
+		t.Fatalf("AssembleClipPlan() error = %v", err)
+	}
+	// post-01: 40s (prefers scene-matched 40s render over 52s)
+	// nar-01:  60s tiled from 25s render -> 25s + 25s + 10s
+	if len(placements) != 4 {
+		t.Fatalf("placements = %d (%+v), want 4", len(placements), placements)
+	}
+	if placements[0].SceneID != "post-01" || placements[0].Duration != 40_000_000 || placements[0].Render.DurationUS != 40_000_000 {
+		t.Fatalf("placements[0] = %+v, want post-01 40s scene-matched render", placements[0])
+	}
+	var sum int64
+	for _, p := range placements {
+		sum += p.Duration
+	}
+	if sum != 100_000_000 {
+		t.Fatalf("total placement duration = %d, want 100000000", sum)
+	}
+	if placements[1].OffsetUS != 40_000_000 || placements[2].Duration != 25_000_000 || placements[3].Duration != 10_000_000 {
+		t.Fatalf("tiling = %+v", placements[1:])
+	}
+}
