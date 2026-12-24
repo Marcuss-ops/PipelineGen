@@ -262,3 +262,5 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
 - **2026-12-24 20:00** — - nessun job attivo
   - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
+- **2026-12-24 20:05** — - nessun job attivo
+  - coda: post_writer_finalize: 6.348s (0.6485485813766025%) | CERTIFIED_SUMMARY job_id=job_1798138796090702813_d704d191 duration_video_s=3253.008 duration_audio_s=3253.008 
