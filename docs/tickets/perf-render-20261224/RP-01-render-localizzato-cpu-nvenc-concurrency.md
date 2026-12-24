@@ -135,3 +135,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   precedente alla modifica).
 - **2026-12-24 17:21** — benchmark libx264 vs NVENC eseguito (9,23 s vs 3,50 s su 35 s
   1080p24). Da decidere il passo 2 dopo la misura del passo 1.
+- **2026-12-24 17:30** — stato coda: geo ep01 v2 a render 36/49 (concurrency 2, partito
+  prima del cambio), wack100 ep01 in render. Nessun episodio con `render_concurrency=6`
+  è ancora partito: la prima misura sarà geo ep02, dopo la fine di ep01 v2.
