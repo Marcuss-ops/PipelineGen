@@ -165,7 +165,7 @@ questa sessione perché richiede il deploy Master 51.
 
 **Evidenza disponibile:** test mirati verdi e codice nel commit `3dc96533b`; i job storici conservano ancora i vecchi codici. Riepilogo in `00-INDEX.md`.
 
-## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `066e7241`)
+## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `00c7802e`, rilasciato in v1.4.101 (`66b063d5`))
 
 - Il polling M2M espone ora anche `cancelled_by` (da `cancel_source`) e `cancelled_at` (colonna `jobs.cancelled_at` aggiunta alla proiezione `jobColumns`).
 - Test aggiornato in `enqueue_persistence_failure_test.go` sul job annullato.

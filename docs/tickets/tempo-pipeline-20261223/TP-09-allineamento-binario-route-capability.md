@@ -71,7 +71,7 @@ curl -fsS -X OPTIONS -o /dev/null -w '%{http_code}\n' https://<master>/api/v1/as
 - `/health` **non** espone `service` né `routes_hash`; `/api/v1/jobs/capabilities` risponde 401 senza M2M token. Restano aperti i criteri lato Master/Worker.
 
 
-## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `066e7241`)
+## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `00c7802e`, rilasciato in v1.4.101 (`66b063d5`))
 
 - `/health` e `/ready` espongono ora `service` (`dataserver`), `version`, `commit`/`git_commit`, `build_time`, `routes_hash`, `route_count`, `contract_version` e `capabilities` derivate dal router.
 - `/api/v1/jobs/capabilities` include `routes`, `routes_hash`, `route_count`, `contract_capabilities` calcolati dal router montato (non più lista manoscritta).
@@ -80,3 +80,10 @@ curl -fsS -X OPTIONS -o /dev/null -w '%{http_code}\n' https://<master>/api/v1/as
 - Compatibilità contratto: header `X-Velox-Contract-Version` non supportato → 422 `CONTRACT_VERSION_UNSUPPORTED`.
 - Stabilità hash piano: test golden in `shared/contract/compiled_render_plan_v2_test.go` (hash canonico invariato al riordino asset).
 - Resta la prova live sul Master 51 (deploy + `/health` atteso + 0 `source_uri_rejected`).
+
+## Deploy live — 2026-12-24 (v1.4.101)
+
+- Master 51 su `66b063d5` (`velox-server@sha256:a3114427...`): `/health` espone `service=dataserver`, `version=1.4.101`, `commit`, `routes_hash=06e5da079f51...`, capabilities dal router; `/ready` 12 check verdi.
+- Worker 57 aggiornato via fleetctl (`velox-worker@sha256:8b0716f9...`): CONNECTED, HEALTHY, `software_version=v1.4.101`.
+- `verify-master-deploy.sh` OK (401 = rotta montata, non 404).
+- Resta il canary reale PREPARE → prefetch → FINALIZE.

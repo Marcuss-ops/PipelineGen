@@ -62,7 +62,7 @@ go test ./internal/app/modules/script ./internal/platform/... -run 'Journal|Bloc
 **Commit:** `-` (lato Producer in `006e00008` + `1d7d3812e`) · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
 
 
-## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `066e7241`)
+## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `00c7802e`, rilasciato in v1.4.101 (`66b063d5`))
 
 - `blocking_reason` usa stati finalize precisi (`finalization_queued|running|retry_wait|failed`) e `finalize_commit_rejected` quando il payload riporta `idempotency_key_reused`/`finalize_idempotency_conflict`.
 - `prefetch_issue` porta `observed_at` e viene scaduta su evidenza successiva (`prefetch.asset_ready`, `prefetch.prefetch_prepared`, eventi `finalize.*`/`assembly.*`).

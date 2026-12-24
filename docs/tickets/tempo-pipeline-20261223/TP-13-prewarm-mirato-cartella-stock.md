@@ -72,7 +72,7 @@ go test ./internal/app/modules/script ./internal/capabilities/script -run 'Prewa
 - Prewarm ancora rifiutato dal Master: `HTTP 400 source_uri_rejected`, perché per gli asset objectstore/senza drive id invia la signed `source_uri` (host non in allowlist del Master 51). Criterio live `used == requested` non ancora soddisfatto; serve intervento lato Master.
 
 
-## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `cbd5cf04`)
+## Lato Master — 2026-12-24 (`VeloxEditiingg` commit `2c1f9aec` (in attesa di push/release))
 
 - Aggiunti `reason` e `host` alla risposta `400 source_uri_rejected`; la causa del canary 24/12 è `allowlist_miss` verso l'IP objectstore `77.93.152.122`.
 - Azione live Master 51: allowlist dell'host objectstore in `VELOX_ALLOWED_EXTERNAL_DOMAINS` e redeploy.
