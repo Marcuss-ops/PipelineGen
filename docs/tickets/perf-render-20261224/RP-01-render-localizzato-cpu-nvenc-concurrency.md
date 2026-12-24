@@ -222,3 +222,14 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 19:11** — - geo_ep07_russia_impero_geografia_20261224 RUNNING 82% (render 62/72 (cache 0, fail 0))
   - wack100_arresto_20261224 RUNNING 70% (render running)
   - coda: "idempotency_key": "geo_ep07_russia_impero_geografia_20261224.generate-20261224T185949Z" | }
+- **2026-12-24 19:26** — **video geopolitica sbagliati: causa trovata e corretta.** Due difetti
+  del payload: (1) le code `post_segments` avevano **2 clip** e la seconda veniva trimmata
+  (es. 33 s + 6 s): il render risolveva però la clip intera (33 s + 34 s = 67 s) mentre
+  l'audio della coda copriva solo la prima (33 s) e la timeline dichiarava 39 s → si vedeva
+  una clip muta sopra l'audio di un'altra; (2) la scena VOICEOVER mostrava **la stessa clip**
+  che poi andava in onda muta. Ora: **1 clip originale per coda, durata intera**, e un
+  **b-roll muto diverso** (1–3 clip) legato alla scena voiceover. Aggiunto fallback cross-autore
+  per la clip primaria (≥ stima TTS) e prune dei duplicati in coda all'epilogo.
+  Tutti i 10 payload: `payloadlint` ok, preflight `ok=true`, 45 code da 1 clip, 48–49 min
+  stimati. Tutto il resto (coda, watchdog, postille) fermato e riavviato: nuova coda
+  `/tmp/geo_queue2.sh` ep01→ep10 (`job` ep01 inviato 19:25:22Z, Drive `- v2 clip originali`).
