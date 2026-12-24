@@ -269,3 +269,5 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 20:18** — - None QUEUED 0% 
   - geo_ep03_taiwan_pacifico_chip_20261224 RUNNING 77% (render 25/49 (cache 0, fail 0))
   - coda: "idempotency_key": "geo_ep03_taiwan_pacifico_chip_20261224.generate-20261224T201215Z" | }
+- **2026-12-24 20:29** — - geo_ep01_ucraina_tregua_20261224 RUNNING 83% (render 78/83 (cache 0, fail 0))
+  - coda: "idempotency_key": "geo_ep01_ucraina_tregua_20261224.generate-20261224T202439Z" | }
