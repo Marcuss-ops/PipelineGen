@@ -284,3 +284,5 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 21:02** — - geo_ep01_ucraina_tregua_20261224 QUEUED 0% (job queued)
   - geo_ep05_medio_oriente_hormuz_20261224 QUEUED 0% (job queued)
   - coda: "idempotency_key": "geo_ep05_medio_oriente_hormuz_20261224.generate-20261224T205218Z" | }
+- **2026-12-24 21:07** — - geo_ep01_ucraina_tregua_20261224 QUEUED 0% (job queued)
+  - coda: } | TIMING wall=0s queue=0s bottleneck=unattributed (0%) phases=0
