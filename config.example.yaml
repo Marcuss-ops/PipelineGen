@@ -394,7 +394,7 @@ concurrency:
   max_concurrent_stock_cuts: 5
   max_concurrent_stock_uploads: 6
   # Aggregate-ordered lanes draining one claimed media outbox batch.
-  media_outbox_concurrency: 4
+  media_outbox_concurrency: 8
 
 features:
   # Stable modules - enable as needed
@@ -433,9 +433,9 @@ clip_indexer:
 # VELOX_OUTBOX_WORKERS. Priority column (migration 186) lets
 # script-required index requests jump the bulk-folder-sync queue.
 outbox:
-  workers: 4
+  workers: 8
   poll_interval_ms: 500
-  batch_size: 10
+  batch_size: 20
   process_timeout_seconds: 300
   reclaim_interval_seconds: 60
   max_attempts: 5

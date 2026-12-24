@@ -439,6 +439,26 @@ func (w *PostgresIndexWorker) prefetchBatchVectors(ctx context.Context, claims [
 	return vectors
 }
 
+// maxOutboxLanes bounds the drain concurrency. Every lane opens a Drive HTTP
+// upload and a DB transaction; beyond 16 the provider throttling costs more
+// than the extra parallelism buys (AC-01, 2026-12-24).
+const maxOutboxLanes = 16
+
+// clampOutboxLanes resolves the number of drain lanes for a claimed batch.
+func clampOutboxLanes(configured, claims int) int {
+	lanes := configured
+	if lanes < 1 {
+		lanes = 1
+	}
+	if lanes > maxOutboxLanes {
+		lanes = maxOutboxLanes
+	}
+	if claims > 0 && lanes > claims {
+		lanes = claims
+	}
+	return lanes
+}
+
 // processClaims drains one claimed batch. Index events whose vector was
 // resolved by the batch leg skip the per-asset embed; every other event (and
 // every asset the batch leg could not resolve) goes through Handle. The loop
@@ -453,13 +473,7 @@ func (w *PostgresIndexWorker) prefetchBatchVectors(ctx context.Context, claims [
 func (w *PostgresIndexWorker) processClaims(ctx context.Context, claims []*OutboxClaim, log Logger) {
 	vectors := w.prefetchBatchVectors(ctx, claims)
 
-	lanes := w.outboxConcurrency
-	if lanes < 1 {
-		lanes = 1
-	}
-	if lanes > len(claims) {
-		lanes = len(claims)
-	}
+	lanes := clampOutboxLanes(w.outboxConcurrency, len(claims))
 
 	errs := make([]error, len(claims))
 	if lanes <= 1 {

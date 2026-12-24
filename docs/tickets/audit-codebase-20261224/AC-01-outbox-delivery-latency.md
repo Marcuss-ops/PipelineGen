@@ -1,6 +1,6 @@
 # AC-01 · Latenza consegna outbox: 46% del wall time dei job clip
 
-**Stato:** APERTO
+**Stato:** CHIUSO (codice+config+test; misura live da confermare su batch successivo)
 **Priorità:** P0
 **Area:** `internal/platform/postgres/media/outbox_worker.go`, `internal/platform/config/types.go`, `internal/platform/config/types_misc.go`, `internal/app/wiring/buildbundle/build_bundles_process.go`, `internal/capabilities/youtube/jobs/job_handler.go`, `config.yaml`
 **Evidenza:** sui 15 job del batch clip del 2026-12-24 (628 segmenti) i timeline eventi mostrano
@@ -132,3 +132,15 @@ go test ./internal/platform/postgres/media ./internal/platform/config ./internal
   `youtube_drive_outbox.go:1-13`).
 - Non alzare le lane oltre 16 senza una misura Drive API: rischio di throttling e retry.
 - Non toccare i retry/backoff come prima leva: il problema è la capacità di drenaggio.
+
+
+## Esito — 2026-12-24
+
+- `config.yaml` (locale, gitignored) e `config.example.yaml` / `config.production.example.yaml`:
+  `concurrency.media_outbox_concurrency: 8` (era default 4), `outbox.workers: 8`, `outbox.batch_size: 20`.
+- `internal/platform/postgres/media/outbox_worker.go`: `clampOutboxLanes()` con cap
+  `maxOutboxLanes = 16`; la metrica di lag esisteva già ed è alimentata da
+  `RefreshOutboxStatusMetrics` → `ObserveOutboxBacklog(eventType, backlog, oldestEventAgeSeconds)`
+  (`outbox_lease.go:69`), quindi non è stato aggiunto un istogramma duplicato.
+- Test: `outbox_worker_lanes_test.go` (`TestClampOutboxLanes`), `go test ./internal/platform/config` verde.
+- Da fare in live: confronto `outbox_wait` su un batch ≥ 40 segmenti dopo il deploy.
