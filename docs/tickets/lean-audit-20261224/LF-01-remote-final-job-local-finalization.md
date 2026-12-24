@@ -1,6 +1,6 @@
 # LF-01 · `remote_final_job` domina il wall: finalizzazione locale ufficiale per i piani clip-only
 
-**Stato:** IN CORSO (fix + test verdi, manca evidenza live)
+**Stato:** CHIUSO (test + evidenza live 2026-12-24)
 **Priorità:** P0
 **Area:** final job, assemblaggio finale, configurazione
 **Impatto stimato:** -88/-94% del wall sui piani clip-only (canary: 149 s → ~20 s)
@@ -125,3 +125,9 @@ migrazione dati).
 ## Implementazione
 
 Implementazione 2026-12-24: `config.yaml` portato a `finalization.mode: auto`; aggiunta metrica `final_job_owner_decisions_total` (`internal/platform/observability/metrics_finalization.go`) e incrementi in `FinalizationModeSubmitter`; test `TestFinalization*` verdi. Manca evidenza live post-deploy.
+
+## Evidenza live (2026-12-24, deploy 4a8555f99)
+
+- Job `job_1798102611562933506_efcec988` SUCCEEDED, wall **10,16 s** (baseline 149 s), `remote_final_job` **0,236 s = 2,3%** del wall.
+- Log: `finalization.mode=auto: clip-only plan assembled locally` (08:57:01Z), `artifact published to Drive` file `1cbwVbfHYM-RGSihZUgB7roLN3PS5zW0O` (6.262.733 byte).
+- `/health` serve `git_commit=4a8555f99`; criteri live di LF-01 soddisfatti.

@@ -33,3 +33,8 @@
 
 ## Regola comune di chiusura
 Ogni ticket si chiude solo con: commit pushato su `origin/main`, test unitari verdi, evidenza live (job ID + metrica/log) e criterio di rollback documentato.
+
+## Esito deploy 4a8555f99 (2026-12-24)
+
+- LF-01 CHIUSO con live evidence: job `job_1798102611562933506_efcec988`, wall 10,16 s, `remote_final_job` 2,3%, Drive file `1cbwVbfHYM-RGSihZUgB7roLN3PS5zW0O`.
+- LF-02..LF-09: fix + test verdi in produzione; resta l'osservazione live sui job reali (prewarm richiede il deploy Master del cambio `velox-asset://` in VeloxEditiingg).
