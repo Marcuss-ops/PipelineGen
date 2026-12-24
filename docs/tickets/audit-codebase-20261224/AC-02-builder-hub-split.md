@@ -1,6 +1,6 @@
 # AC-02 · `builder.go` è l'hotspot n.1: 920 LOC, 144 CC, 69 commit/90gg
 
-**Stato:** APERTO
+**Stato:** CHIUSO (codice+test)
 **Priorità:** P0
 **Area:** `internal/capabilities/scripts/builder.go`
 **Evidenza:** score hotspot 9936 (frequenza 90gg × complessità), 69 commit in 90 giorni,
@@ -131,3 +131,13 @@ go run ./cmd/archcheck --root . | jq '.violations | map(.file) | unique'
 - Non introdurre interfacce nuove: non serve per separare responsabilità di file nello stesso package.
 - Non toccare la logica di `final_job_payload_builder.go` in questo ticket: quel file è la prossima
   iterazione (AC-06).
+
+
+## Esito — 2026-12-24
+
+- `builder.go` 920 → 333 LOC (solo composizione: `BuildGenerateRequest`, `buildGenerateRequestCore`,
+  `applyBuilderOutput`, `normalizeImageToggleCoherence`, `defaultRenderSubfolderName`).
+- Nuovi file nello stesso package: `builder_input.go` (365), `builder_publish.go` (91),
+  `builder_visual.go` (159). Nessun rename, nessun import nuovo di dominio.
+- Test: `builder_split_guard_test.go` (guardia di dimensione) + suite esistente
+  `go test ./internal/capabilities/scripts -run 'Builder|BuildGenerateRequest'` verde.
