@@ -204,3 +204,6 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
 - **2026-12-24 18:41** — - geo_ep05_medio_oriente_hormuz_20261224 RUNNING 84% (render 66/68 (cache 0, fail 0))
   - wack100_arresto_20261224 RUNNING 70% (render running)
   - coda: "idempotency_key": "geo_ep05_medio_oriente_hormuz_20261224.generate-20261224T181831Z" | }
+- **2026-12-24 18:46** — - geo_ep06_guerra_ibrida_bigtech_20261224 RUNNING 74% (render 25/81 (cache 0, fail 0))
+  - wack100_arresto_20261224 RUNNING 70% (render running)
+  - coda: "idempotency_key": "geo_ep06_guerra_ibrida_bigtech_20261224.generate-20261224T184251Z" | }
