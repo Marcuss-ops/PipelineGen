@@ -666,7 +666,7 @@
           ],
           "foreground_scale_percent": 75,
           "grid": {
-            "scope": "foreground",
+            "scope": "full_canvas",
             "style": "lines",
             "color": "#7FA8C8",
             "spacing_px": 96,

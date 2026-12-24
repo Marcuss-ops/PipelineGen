@@ -196,7 +196,7 @@
             "color": "#7FA8C8",
             "line_width_px": 1,
             "opacity": 0.08,
-            "scope": "foreground",
+            "scope": "full_canvas",
             "spacing_px": 96,
             "style": "lines"
           },

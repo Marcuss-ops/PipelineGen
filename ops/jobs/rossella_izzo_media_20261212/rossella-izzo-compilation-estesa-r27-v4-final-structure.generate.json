@@ -539,7 +539,7 @@
           "effects": [],
           "foreground_scale_percent": 75,
           "grid": {
-            "scope": "foreground",
+            "scope": "full_canvas",
             "style": "lines",
             "spacing_px": 96,
             "color": "#F58FA4",
