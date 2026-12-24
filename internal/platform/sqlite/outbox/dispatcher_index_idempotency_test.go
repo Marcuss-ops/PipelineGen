@@ -358,7 +358,7 @@ func TestEnqueueIndexEvent_UnknownPrefixFailsClosed(t *testing.T) {
 	if err == nil {
 		t.Fatal("EnqueueIndexEvent with unknown assetID prefix must fail-closed (ErrEmptyProvider via OutboxKey)")
 	}
-	if !strings.Contains(err.Error(), "outbox event_key") {
+	if !strings.Contains(err.Error(), "build event_key") {
 		t.Errorf("error must mention the outbox event_key build failure; got: %v", err)
 	}
 	if len(rec.calls) != 0 {
