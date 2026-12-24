@@ -279,3 +279,5 @@ Se dopo i passi 1-2 il render resta >10 min/episodio, profilare per clip:
   - coda: "idempotency_key": "geo_ep03_taiwan_pacifico_chip_20261224.generate-20261224T203938Z" | }
 - **2026-12-24 20:52** — - nessun job attivo
   - coda: PROJECT_ALREADY_SUCCEEDED: ri-esecuzione autorizzata project=geo_ep05_medio_oriente_hormuz_20261224 motivo=red | job_1798136317195748124_7544fa7a status=SUCCEEDED completed=2026-12-24T18:42 key=geo_ep05_medio_oriente_hormuz
+- **2026-12-24 20:57** — - geo_ep05_medio_oriente_hormuz_20261224 QUEUED 0% (job queued)
+  - coda: "idempotency_key": "geo_ep05_medio_oriente_hormuz_20261224.generate-20261224T205218Z" | }
