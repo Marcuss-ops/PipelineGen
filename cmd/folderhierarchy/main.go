@@ -57,9 +57,9 @@ func run(args []string) int {
 
 	client := &http.Client{Timeout: 120 * time.Second}
 	deps := folderhierarchy.Deps{
-		Catalog:  folderhierarchy.PGCatalog{DB: db},
+		Catalog:  pgCatalog{DB: db},
 		Resolver: &folderhierarchy.HTTPResolver{Base: *base, Token: *token, Client: client},
-		Writer:   folderhierarchy.PGWriter{DB: db},
+		Writer:   pgWriter{DB: db},
 		Expectations: func(ctx context.Context) (map[string]string, error) {
 			return folderhierarchy.LoadJobExpectations(ctx, *jobsDir, *base, *token, client)
 		},

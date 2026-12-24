@@ -10,7 +10,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/delivery"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
 )
 
 // ── Composition-time fail-fast sentinels (P0 #3, June 2026) ────────────────

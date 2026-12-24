@@ -1,6 +1,6 @@
 # AC-05 · 115 inversioni di layering `platform → capabilities`
 
-**Stato:** APERTO
+**Stato:** PARZIALE (pilota vocabolario in kernel; restano Publisher/Registry)
 **Priorità:** P1
 **Area:** `internal/platform/*` (drive, postgres/media, sqlite/*, rustexec, httpserver, audio, youtube, downloader, …)
 **Evidenza:** 115 archi di import da `internal/platform/*` verso `internal/capabilities/*`
@@ -175,3 +175,15 @@ go run ./cmd/archcheck --root . | jq '.violations[] | select(.rule=="platform_mu
   per gli eventi) e rimuoverlo quando l'ultimo importatore è migrato.
 - Non rompere l'ordine di wiring nel composition root: gli adapter si registrano in
   `internal/app/wiring`.
+
+
+## Esito parziale — 2026-12-24
+
+- Vocabolario di delivery (`DestinationKey`, `ConflictPolicy`, `PublishRequest`,
+  `UploadOutcome`, `PublishAction`, `PublishResult`, `DeriveIdempotencyKey`) spostato in
+  `internal/kernel/delivery/publish_contract.go`.
+- `internal/capabilities/delivery/types.go` è ora un alias layer (nessun call-site cambiato).
+- `platform/drive/publisher_types.go` e `publisher_resolve.go` importano `kernel/delivery`.
+- Restano da migrare: `delivery.Publisher` (interfaccia) e `DestinationRegistry`/policy —
+  richiedono lo spostamento dell'intero contratto nel kernel (prossimo ticket AC-05b).
+- `kernel/delivery` già dichiarato in policy; aggiunti `indexevent` e `concurrency` ai subzones.

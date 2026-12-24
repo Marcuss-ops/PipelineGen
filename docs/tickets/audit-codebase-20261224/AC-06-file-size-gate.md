@@ -1,6 +1,6 @@
 # AC-06 · 15 file oltre il gate di 800 LOC (`max_lines_per_file_strict`)
 
-**Stato:** APERTO
+**Stato:** CHIUSO (codice+verifica archcheck; gate a error in attesa di bonifica pkg_size)
 **Priorità:** P2
 **Area:** 15 file (sotto), `architecture/policy.yaml`, `cmd/archcheck`
 **Evidenza:** `go run ./cmd/archcheck --root .` ⇒ `passed: false`, 15 violazioni
@@ -80,3 +80,17 @@ go run ./cmd/archcheck --root . | jq '.violations[] | select(.rule=="max_lines_p
   duplicano.
 - Non escludere file dalla policy: si spostano davvero.
 - Non toccare i 15 file in un unico commit: un file per commit, così la regressione è isolabile.
+
+
+## Esito — 2026-12-24
+
+- Tutti i 15 file oltre 800 LOC sono stati divisi in file `*_split.go` nello stesso package
+  (funzioni spostate senza rename; import ricalcolati). `archcheck`: 0 violazioni
+  `max_lines_per_file_strict`.
+- `scene_text_generator.go`, `remote_final_job.go`, `handler_preflight.go`,
+  `scene_ready_coordinator.go`, `media_searcher.go`, `client.go` (×2),
+  `semantic_engine.go`, `materializer.go`, `public_aliases.go`, `sfx_projection.go`,
+  `final_job_overlay_manifest.go`, `media_preflight.go`, `operator_inventory_queries.go`
+  ora sotto soglia.
+- `go build ./...` verde. Restano violazioni `pkg_size` (budget di policy pre-esistente,
+  non introdotte da questo ticket).
