@@ -28,8 +28,8 @@
 package finalization
 
 import (
-	kernelfinalization "github.com/Marcuss-ops/PipelineGen/internal/kernel/finalization"
 	"context"
+	kernelfinalization "github.com/Marcuss-ops/PipelineGen/internal/kernel/finalization"
 
 	"github.com/Marcuss-ops/PipelineGen/pkg/sqlport"
 )

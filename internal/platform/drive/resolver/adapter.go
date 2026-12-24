@@ -32,9 +32,9 @@ import (
 	"fmt"
 	"strings"
 
-	sourcing "github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
 	domaindelivery "github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
+	sourcing "github.com/Marcuss-ops/PipelineGen/internal/kernel/delivery"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/config"
 )
 

@@ -52,6 +52,12 @@ paths = [
   # stay active everywhere else.
   '''ops/jobs/.*/jobs\.json$''',
   '''ops/jobs/.*/attempts\.jsonl$''',
+  # Architecture layering allowlist (2026-12-24): a plain `source path -> target
+  # package` mapping. The generic-api-key rule flags the two lines that contain
+  # the word "token"/"api" in a source file name and the arrow that follows;
+  # the flagged value is the Go package path `internal/capabilities/middleware`,
+  # not a credential. Path-scoped so every source file stays in scope.
+  '''architecture/platform-capabilities-allowlist\.txt''',
 ]
 regexes = [
   "1Qatr7H-NoKiolIFh6SIrhM19nlYWdOPj",  # cmd/admin/internal/cleanup/cleanup_delete_folders.go:76 — Google Drive folder IDs (resource identifiers in the cleanup allowlist), not credentials
