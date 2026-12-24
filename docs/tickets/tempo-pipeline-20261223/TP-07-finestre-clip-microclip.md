@@ -70,4 +70,6 @@ go test ./internal/kernel/script ./internal/capabilities/script ./internal/capab
 - Payload Whack rigenerati con questo generatore e `payloadlint` verde.
 - Resta: un job live con intro microclip reso e consegnato.
 
+**Evidenza live 2026-12-24 (server `d4daf1113`):** i payload Whack rigenerati superano il preflight senza errori di finestra (`…-finaljob-v21` e `whack100_arrested_v23` → `ok:true`; solo warning di sovrascrittura cartella Drive e di overlap narrativo). Resta la consegna live di un video con intro microclip.
+
 **Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

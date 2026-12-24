@@ -127,6 +127,8 @@ Dopo il deploy: rilanciare la wave clip (14 job / 276 segmenti), verificare `ffp
 
 Evidenza live parziale (23/12 11:39Z): il servizio attivo (build dirty `a2b64265e`, che contiene il primo commit TP-15 `907a68445` ma non le rifiniture `1d7d3812e`) espone già `/metrics` con `ffprobe_probe_total{cache="hit"} 2`, `ffprobe_probe_total{cache="miss"} 1`, `ffprobe_probe_seconds_sum 2.07`, `ffprobe_probe_seconds_count 1`: cache e metriche sono attive in produzione. La misura sulla wave completa resta bloccata dal deploy (vedi TP-14).
 
+**Evidenza live 2026-12-24 (server `d4daf1113`):** il binario con cache/semaforo ffprobe è in esercizio (preflight v18/v21/v23 eseguiti in sequenza senza errori di probe). Resta la misura aggregata dei probe sulla prossima wave di job.
+
 **Commit:** `907a68445` + `1d7d3812e` · **Verifica:** test elencati sopra e `-race` verdi; `check-tickets.sh` ok; suite completa verde a `aab78a866`, dettaglio post-TP-15 in [00-INDEX](00-INDEX.md).
 
 

@@ -55,6 +55,8 @@ go test ./internal/app/modules/script ./internal/capabilities/script -run 'Prewa
 - Cartella stock estranea al progetto = errore bloccante `STOCK_FOLDER_FOREIGN` (`handler_preflight_stock.go`), test aggiornato `TestScriptPreflightRejectsStockFolderFromAnotherProject`.
 - Resta: misura live `PrewarmOfferedAssets == PrewarmUsedAssets` su un job riuscito.
 
+**Evidenza live 2026-12-24 (server `d4daf1113`):** preflight dei payload Whack (`…-v21`, `whack100_arrested_v23`) → `ok:true`, nessun errore `STOCK_FOLDER_FOREIGN`. Resta la misura `prewarm_assets_used == prewarm_assets_requested` su un job riuscito.
+
 **Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
 
 

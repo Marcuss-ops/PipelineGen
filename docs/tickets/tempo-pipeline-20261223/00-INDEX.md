@@ -1,6 +1,6 @@
 # Wave TP — Tempo perso e bonifiche strutturali · 2026-12-23
 
-**Stato:** 15 ticket (10 P0, 4 P1, 1 P2): 12 PRONTO codice (10 con test e chiusura live dopo deploy, 2 codice/payload), 3 PARZIALI (parte Master/Worker fuori `refactored/`). Nessun ticket è chiuso: la regola richiede evidenza live (job ID/metrica) o repo esterno.
+**Stato:** 15 ticket (10 P0, 4 P1, 1 P2): 12 PRONTO codice, 3 PARZIALI (TP-09, TP-10, TP-12: parte Master/Worker fuori `refactored/`). Producer **deployato** il 24/12 su `d4daf1113`; prove live parziali registrate nei singoli ticket (vedi «Verifica 2026-12-24»). Nessun ticket è ancora CHIUSO: la regola richiede evidenza live completa (job ID/metrica) o repo esterno.
 **Scopo:** eliminare il lavoro sprecato nella pipeline `script.generate` e nella sessione operativa del 23/12, spostando i controlli prima del fan-out e rendendo impossibili i retry identici.
 **Fonti:** sessione `freepi-session-2026-12-23T07-55-27-253Z` (07:55–10:05Z, 1.120 entry, 68 min di tool, 32 min di polling), [audit API del 23/12](../../../ops/reports/pipeline-api-time-audit-20261223.md) (55 job `script.generate`, 3.737 minuti di job-tempo) e stato del working tree di `refactored/`.
 
@@ -83,3 +83,13 @@ Per il registro dei ticket aperti:
 ```bash
 python3 ../ops/tools/tickets_open_register.py --check
 ```
+
+## Verifica 2026-12-24 (Producer `d4daf1113`)
+
+- **Deploy/identità:** `/health` → `release_sha=d4daf1113`, `git_dirty=false`, `build_time=2026-12-23T20:05:53Z`; `/ready` HTTP 200; servizio attivo dalle 07:35 UTC.
+- **Suite:** `go build ./...` OK; `go test ./... -count=1` → **382 pacchetti ok, 0 FAIL** (`TEST_EXIT=0`); `git status --short` vuoto in `refactored/`; `check-tickets.sh` → 17 file OK.
+- **Preflight live (`VELOX_PREFLIGHT_ONLY=1`):** `…-finaljob-v18` → `ok:false` (`PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`, chapter-01 ~56s su clip 38s); `…-finaljob-v21` → `ok:true`; `whack100_arrested_v23` → `ok:true`; `whack100_goodbye_forever_timeline_20261223-fx-chromatic-cliponly-hardhit-chill-sfx-finaljob-v21` → `ok:true`.
+- **Outbox:** 0 occorrenze di `asset.certification.decision` nei log dal riavvio (finestra 24 h da completare).
+- **Master 51:** `veloxmanager.duckdns.org/health` → `version=1.4.100`, `commit=6cd028f6…` = testa di `origin/main` del repo Master; mancano nel `/health` `service`/`routes_hash`/`capabilities` (TP-09 residuo).
+- **Worker 57:** SSH non accessibile da questo host (`Permission denied (publickey)`): deploy e verifica del Worker restano aperti.
+- **Ancora da fare:** submit dei tre payload Whack al segnale dell'operatore (TP-11/TP-07/TP-13/TP-14), finestra 24 h outbox (TP-04), misure aggregate probe (TP-15) e coda longform (TP-12).

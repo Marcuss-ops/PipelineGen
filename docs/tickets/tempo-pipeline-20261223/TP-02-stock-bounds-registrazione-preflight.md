@@ -63,4 +63,6 @@ go test ./internal/capabilities/script ./internal/kernel/script ./internal/app/w
 - Codici typed aggiunti: `ASSET_NOT_REGISTERED`, `ASSET_DURATION_UNVERIFIED`, `ASSET_PROBE_TIMEOUT`/`ASSET_PROBE_FAILED` con test dedicati (`stock_source_window_test.go`).
 - Resta: stream audio separato non modellato in `AssetPreflightFact` (nessun campo `audio_stream_duration_ms` nel catalogo) e replay live dei 27 fallimenti dopo il deploy.
 
+**Evidenza live 2026-12-24 (server `d4daf1113`):** preflight reale con `whack100_...-finaljob-v21` → `ok:true` (finestre e durate clampate nel report); negativo `…-v18` → `ok:false` con codice stabile `PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`. Resta il replay dei 27 fallimenti storici e il caso asset 4,04 s / finestra 4,79 s, che richiedono un payload dedicato.
+
 **Commit:** `eb13b53e9` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.

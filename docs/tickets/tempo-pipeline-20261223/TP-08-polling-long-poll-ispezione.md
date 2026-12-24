@@ -64,6 +64,8 @@ python3 ops/tools/job_inspect.py --help
 - `job_inspect.py --probe-metrics` legge anche `ffprobe_probe_total{cache}`, `ffprobe_probe_seconds_{sum,count}`, `ffprobe_inflight`, `video_certificate_cache_entries` da `/metrics` (commit `1d7d3812e`, test `parse_probe_metrics` + render).
 - Resta: misurare `GET`/job dopo il deploy (atteso ≤3).
 
+**Evidenza live 2026-12-24 (server `d4daf1113`):** il binario distribuito include il long-poll CLI e `job_inspect.py --probe-metrics` (`006e00008`, `1d7d3812e`). Resta la misura dell'attesa residua su un job reale.
+
 **Commit:** `006e00008` + `1d7d3812e` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok. Test Python `ops/tools/tests/test_job_inspect.py` 4 passed.
 
 

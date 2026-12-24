@@ -66,4 +66,6 @@ go test ./internal/capabilities/script ./internal/kernel/script ./internal/app/w
 - Aggiunta la metrica `script_submit_blocked_duplicate_total` (`internal/platform/observability/metrics_scripts.go`), incrementata sia dal preflight sia da `/generate` (`preflight_duplicate_retry.go`), con test `TestDuplicateRetryGuardCountsBlockedSubmissions` (commit `ab35e32c1`).
 - Resta: deploy e un terzo submit reale rifiutato con 422 con la metrica osservata dal vivo.
 
+**Evidenza live 2026-12-24 (server `d4daf1113`):** la guardia è attiva nel binario distribuito (preflight v21/v23 `ok:true` con `SCRIPT_DUPLICATE_OVERLAP` gestito come `ALLOWED` tracciato). Resta il terzo submit reale rifiutato con 422 e la lettura della metrica `script_submit_blocked_duplicate_total`.
+
 **Commit:** `76d0d6ae3` + `ab35e32c1` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok. Test `TestDuplicateRetryGuardCountsBlockedSubmissions` verde.

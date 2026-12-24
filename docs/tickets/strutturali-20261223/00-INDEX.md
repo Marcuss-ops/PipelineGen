@@ -45,3 +45,10 @@ Risultato 2026-12-23: tutti verdi (`ok`), `go build ./...` OK.
 - Preflight live: v18 → 422 (`PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`), v21 → `ok:true`.
 - Job v21 (`job_1798046380330001976_80c4cd52`): **SUCCEEDED**, 42,85 min, Drive
   `1_ge4qJ17XCtnujMYOZLSMV5T2wSnO8Wx`, filmato pubblicato.
+
+## Verifica 2026-12-24 (Producer `d4daf1113`)
+
+- Il binario in esercizio (`/health`: `release_sha=d4daf1113`, `git_dirty=false`, `/ready` 200) contiene la wave ST completa.
+- Preflight live riprodotto oggi: `…-finaljob-v18` → `ok:false` (`PRIMARY_CLIP_TTS_EXCEEDS_SOURCE`); `…-finaljob-v21` e `whack100_arrested_v23` → `ok:true` (ST-03 resta confermato).
+- `go build ./...` OK, `go test ./... -count=1` → 382 pacchetti ok, 0 FAIL.
+- Resta identica la chiusura live di ST-01, ST-02, ST-04, ST-05: serve un job reale con lane verbatim, finalizzatore locale, coalescing fixed-media e prewarm mirato.

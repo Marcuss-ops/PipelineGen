@@ -69,4 +69,6 @@ done
 - `VELOX_PREFLIGHT_ONLY=1 scripts/submit-and-poll.sh <payload> whack100` (con `VELOX_SKIP_LOCAL_PREFLIGHT=1` perché il servizio gira ancora con build dirty `a2b64265e`): `{"ok":true,"items":1,"clips":35,"final_job":true,"warnings":null,"errors":null}` per tutte e tre le varianti. Nessun job inviato.
 - Resta: deploy del Producer (TP-14) e, al segnale esplicito dell'operatore, un solo submit per variante (mai i tre in parallelo).
 
+**Evidenza live 2026-12-24 (server `d4daf1113`):** `whack100_arrested_v23` e `…-finaljob-v21` superano il preflight reale (`ok:true`, 48 clip, `delivery_mode=final_video`). Resta il submit live dei tre payload al segnale dell'operatore.
+
 **Commit:** `(payload rigenerati in ops/jobs, escluso localmente da .git/info/exclude)` · **Verifica:** `go build ./...` ok; test dei pacchetti toccati verdi; suite completa verde a `aab78a866` (382 pacchetti ok, 0 FAIL); post-TP-15 pacchetti impattati e `-race` verdi (dettaglio in [00-INDEX](00-INDEX.md)); `check-tickets.sh` ok.
