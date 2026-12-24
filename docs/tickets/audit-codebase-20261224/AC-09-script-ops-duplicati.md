@@ -1,6 +1,6 @@
 # AC-09 · Script ops duplicati e consolidamento in `ops/tools/`
 
-**Stato:** APERTO
+**Stato:** CHIUSO (codice+test)
 **Priorità:** P3
 **Area:** `scripts/ops/rebuild_search_text/main.go`, `scripts/ops/reindex_media_assets/main.go`, `ops/tools/`
 **Evidenza:** 24 blocchi duplicati ≥ 8 righe tra i due comandi (192 + 155 LOC, stessa struttura:
@@ -101,3 +101,13 @@ go test ./scripts/ops/... -count=1
 - Non cancellare i binari storici: gli operatori li invocano da runbook e cron.
 - Non riscrivere la logica DB: spostarla, non cambiarla in questo ticket.
 - Non duplicare gli help/flag: un `flag.FlagSet` per sottocomando.
+
+
+## Esito — 2026-12-24
+
+- Nuovo package `scripts/ops/mediareindex` (helper condivisi + `RunSearchText` + `RunEmbeddings`).
+- Nuovo comando canonico `scripts/ops/media_reindex` con sottocomandi `search-text` / `embeddings`.
+- I due entry point storici sono wrapper di 17-19 righe (soglia ≤30).
+- Test: `mediaops_test.go` (SplitIDs, ReadEnvValue, ResolveDSN).
+- Gli script locali in `ops/jobs/*` sono git-ignored: la consolidazione in `ops/tools/` resta
+  operativa manuale, non tracciata nel repo.
