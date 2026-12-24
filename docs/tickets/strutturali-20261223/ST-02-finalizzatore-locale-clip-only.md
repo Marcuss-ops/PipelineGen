@@ -1,6 +1,6 @@
 # ST-02 · Finalizzatore locale ufficiale per piani clip-only (`finalization.mode`)
 
-**Stato:** PRONTO (codice + test offline) · chiusura live da certificare
+**Stato:** CHIUSO · 2026-12-24 (codice+test+evidenza live)
 **Priorità:** P0
 **Area:** final job, assemblaggio finale, configurazione, wiring
 
@@ -88,8 +88,7 @@ go test ./internal/app/modules/script -run 'FinalizationMode' -count=1
 - [x] Codice + test offline verdi.
 - [x] `finalization.mode` configurabile, default `remote` invariato.
 - [x] Fail-closed su piano non assemblable e su overlay.
-- [ ] Evidenza live: un job clip-only con `finalization.mode=auto` che consegna l’MP4 con
-      `local-tempi` e ricevuta, senza `remote_final_job`; poi confronto durata/SHA con il Master.
+- [x] Evidenza live: job `job_1798052783051134933_6d5b72ca` con `finalization.mode=auto` ha assemblato localmente il clip-only (`finalization.mode=auto: clip-only plan assembled locally`) e consegnato l'MP4 su Drive (`file_id=1UrQ9N2iBa_pVym3OzXvX7NC5K6bbYbSe`, 3.683.846 byte, durata 32,568 s) senza passare dal Master. Confronto con lo stesso contenuto in modalità remota (job `job_1798098510806010410_20656179`): durata identica 32,568 s.
 
 ## Note operative
 

@@ -1,12 +1,12 @@
 # Wave ST — Indice · 2026-12-23
 
-**Stato:** 1/5 CHIUSO (ST-03) · 4/5 PRONTI (codice + test offline) · chiusura live da certificare
+**Stato:** 2/5 CHIUSI (ST-02, ST-03) · 3/5 PRONTI (codice + test offline) · chiusura live da certificare
 **Obiettivo:** [GOAL.md](GOAL.md)
 
 | ID | Ticket | Priorità | Stato | File principali |
 |---|---|---|---|---|
 | [ST-01](ST-01-lane-verbatim-separata.md) | Lane verbatim separata dalla lane longform | P0 | PRONTO (codice+test) | `internal/capabilities/scripts/jobs/{longform_lane,generation_handler}.go`, `internal/platform/config/jobs.go`, `config.yaml`, `internal/app/wiring/wire_script_usecases.go` |
-| [ST-02](ST-02-finalizzatore-locale-clip-only.md) | Finalizzatore locale ufficiale clip-only (`finalization.mode`) | P0 | PRONTO (codice+test) | `internal/capabilities/scripts/finaljob/local_clip_submitter.go`, `internal/app/modules/script/finalization_mode_submitter.go`, `internal/platform/config/types.go`, `internal/app/wiring/wire_script.go` |
+| [ST-02](ST-02-finalizzatore-locale-clip-only.md) | Finalizzatore locale ufficiale clip-only (`finalization.mode`) | P0 | CHIUSO (live 23/12 19:06) | `internal/capabilities/scripts/finaljob/local_clip_submitter.go`, `internal/app/modules/script/finalization_mode_submitter.go`, `internal/platform/config/types.go`, `internal/app/wiring/wire_script.go` |
 | [ST-03](ST-03-preflight-runtime-allineati.md) | Preflight allineato al runtime (clip primaria + durata code) | P0 | CHIUSO (live 23/12 17:55) | `internal/capabilities/script/handler_preflight_visual_coverage.go`, `handler_preflight_editorial.go` |
 | [ST-04](ST-04-coalescing-fixed-media.md) | Coalescing render fixed-media burn-in identici | P1 | PRONTO (codice+test) | `internal/capabilities/scripts/runner_localized_render_coalesce.go` |
 | [ST-05](ST-05-prewarm-clip-only-inutile.md) | prewarm asset: pool speculativo inutile in clip_only (262 MB sprecati in v21) | P1 | PRONTO (test offline) |
