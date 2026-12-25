@@ -261,6 +261,19 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 	// command's own events (deterministic order: command events first).
 	events = append(events, deferredDeliveryEvents...)
 
+	// Re-read the job row after artifact preparation/upload: large Drive
+	// uploads can outlive the pre-upload LeaseExpiry snapshot even while the
+	// worker heartbeat actively renews the lease in the store. Without this
+	// refresh, validateRequest falsely rejects already-published jobs with
+	// LEASE_EXPIRED.
+	if fresh, err := b.jobs.Get(ctx, cmd.JobID); err != nil {
+		return nil, fmt.Errorf("broker: refresh job lease for finalization: %w", err)
+	} else if fresh == nil {
+		return nil, fmt.Errorf("broker: job %q disappeared before finalization commit", cmd.JobID)
+	} else {
+		j = fresh
+	}
+
 	// LeaseExpiry is a *time.Time in the Job struct; default to 30s
 	// from now if nil (matches the Claim default).
 	leaseExpiresAt := time.Now().UTC().Add(30 * time.Second)

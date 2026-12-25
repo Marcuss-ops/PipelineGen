@@ -115,6 +115,7 @@ type stubJobFinalizer struct {
 	before        func()
 	gotIDs        []string
 	lastArtifacts []finalization.PublishedArtifact
+	lastLease     finalization.Lease
 }
 
 func (f *stubJobFinalizer) CompleteWithArtifacts(_ context.Context, req finalization.FinalizationRequest) (*finalization.FinalizationResult, error) {
@@ -122,6 +123,7 @@ func (f *stubJobFinalizer) CompleteWithArtifacts(_ context.Context, req finaliza
 		f.before()
 	}
 	f.calls++
+	f.lastLease = req.Lease
 	f.gotIDs = make([]string, len(req.Artifacts))
 	f.lastArtifacts = append([]finalization.PublishedArtifact(nil), req.Artifacts...)
 	for i, a := range req.Artifacts {
@@ -675,5 +677,74 @@ func TestVerifiedFromStagedRefDoesNotInventLanguage(t *testing.T) {
 				t.Errorf("ProjectID = %q, want the job identity fallback", verified.ProjectID)
 			}
 		})
+	}
+}
+
+type leaseRenewingPublisher struct {
+	store     *stubJobStore
+	newExpiry time.Time
+}
+
+func (p *leaseRenewingPublisher) Publish(_ context.Context, va finalization.VerifiedArtifact) (finalization.AssetLocation, error) {
+	renewed := *p.store.job
+	exp := p.newExpiry
+	renewed.LeaseExpiry = &exp
+	p.store.job = &renewed
+	return finalization.AssetLocation{Provider: "drive", FileID: "f-" + va.ArtifactID, Action: finalization.PublishCreated}, nil
+}
+
+// TestBroker_CompleteWithArtifacts_RefreshesLeaseExpiryAfterPublish pins the
+// fix for large uploads (>1 GB MP4s) outliving the pre-upload LeaseExpiry
+// snapshot even while the worker heartbeat renews the lease in the store.
+func TestBroker_CompleteWithArtifacts_RefreshesLeaseExpiryAfterPublish(t *testing.T) {
+	staleExpiry := time.Now().UTC().Add(-5 * time.Second)
+	renewedExpiry := time.Now().UTC().Add(5 * time.Minute)
+	store := &stubJobStore{job: &job.Job{
+		ID:          "job-lease-refresh",
+		Type:        "script.generate",
+		WorkerID:    "w-1",
+		LeaseID:     "lease-1",
+		Revision:    2,
+		RetryCount:  0,
+		LeaseExpiry: &staleExpiry,
+	}}
+	fin := &stubJobFinalizer{}
+	pub := &leaseRenewingPublisher{store: store, newExpiry: renewedExpiry}
+	b := brokerForFinalize(assetfinalizer.NewArtifactPreparation(pub, nil), fin)
+	b.jobs = store
+
+	data := []byte("mp4-bytes")
+	tmp := filepath.Join(t.TempDir(), "final_video.mp4")
+	if err := os.WriteFile(tmp, data, 0o600); err != nil {
+		t.Fatalf("write temp artifact: %v", err)
+	}
+	sum := sha256.Sum256(data)
+	stagedBytes, err := json.Marshal([]*remote.StagedArtifactReference{{
+		ArtifactID:  "job-lease-refresh:final_video",
+		Destination: "youtube_clip",
+		Path:        tmp,
+		Filename:    "final_video.mp4",
+		MIMEType:    "video/mp4",
+		SizeBytes:   int64(len(data)),
+		SHA256:      hex.EncodeToString(sum[:]),
+		Required:    true,
+		DriveGroup:  "job-lease-refresh",
+	}})
+	if err != nil {
+		t.Fatalf("marshal staged: %v", err)
+	}
+
+	if _, err := b.CompleteWithArtifacts(context.Background(), appjobs.CompleteWithArtifactsCommand{
+		WorkerID:         "w-1",
+		LeaseID:          "lease-1",
+		JobID:            "job-lease-refresh",
+		ExpectedRevision: 2,
+		StagedArtifacts:  stagedBytes,
+	}); err != nil {
+		t.Fatalf("CompleteWithArtifacts: %v", err)
+	}
+	if !fin.lastLease.ExpiresAt.Equal(renewedExpiry) {
+		t.Fatalf("finalizer lease ExpiresAt = %s, want refreshed %s (stale snapshot %s must not be reused)",
+			fin.lastLease.ExpiresAt, renewedExpiry, staleExpiry)
 	}
 }
