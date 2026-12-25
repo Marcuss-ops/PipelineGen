@@ -102,6 +102,12 @@ func (r *Runner) saveLocalizedRenderUnitEnvelope(ctx context.Context, runID stri
 		r.log.Debug("localized render envelope write skipped (cutover)", zap.String("run_id", runID))
 		return nil
 	}
+	// snapshot is a shallow struct copy of result whose internal maps (such as
+	// StageProgress) are still shared with concurrent localized-render workers.
+	// Hold localizedRenderMu across SavePartialResult so json.Marshal cannot
+	// race with another worker updating those maps.
+	r.localizedRenderMu.Lock()
+	defer r.localizedRenderMu.Unlock()
 	return r.repo.SavePartialResult(ctx, runID, snapshot)
 }
 
