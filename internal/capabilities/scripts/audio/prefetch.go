@@ -56,7 +56,7 @@ const (
 	// are resolved synchronously by audio compile, exactly as they would be
 	// without a prefetch — the budget therefore only ever removes work from
 	// the critical path, never adds it.
-	AudioPrefetchBudget = 25 * time.Second
+	AudioPrefetchBudget = 180 * time.Second
 )
 
 // dedupeIDs returns the ids with blank entries removed and duplicates
