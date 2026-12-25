@@ -319,3 +319,196 @@ func TestCanAssembleAndPlanBorrowsPostSegmentForNarration(t *testing.T) {
 		t.Fatalf("placements = %+v", placements)
 	}
 }
+
+func argValue(args []string, flag string) (string, bool) {
+	for i := 0; i < len(args)-1; i++ {
+		if args[i] == flag {
+			return args[i+1], true
+		}
+	}
+	return "", false
+}
+
+// TestLocalSubmitFinalJobUsesCumulativeFrameGrid prevents the per-segment
+// ceil() drift observed on mafia_ep01 (+0.42s), wack100_ep01 (+0.33s), and
+// geo_ep01 (+0.79s): every trimmed segment must use an exact cumulative
+// -frames:v count derived from the canonical timeline rather than -t <float>.
+func TestLocalSubmitFinalJobUsesCumulativeFrameGrid(t *testing.T) {
+	tmp := t.TempDir()
+	audioPath := filepath.Join(tmp, "final_audio.m4a")
+	renderA := filepath.Join(tmp, "renderA.mp4")
+	for _, p := range []string{audioPath, renderA} {
+		if err := os.WriteFile(p, []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var segs []capabilityaudio.TimelineSegment
+	var scenes []contract.ResolvedScene
+	var renders []contract.LocalizedRenderResult
+	var cursor int64
+	// 15 non-frame-aligned narration durations interleaved with exact post-segments.
+	voDurs := []int64{
+		49_464_000, 38_304_000, 37_632_000, 41_520_000, 38_712_000,
+		41_352_000, 41_424_000, 37_680_000, 36_792_000, 37_272_000,
+		39_111_000, 40_010_000, 38_222_000, 37_555_000, 42_015_000,
+	}
+	for i, d := range voDurs {
+		sid := "nar-" + string(rune('a'+i))
+		segs = append(segs, capabilityaudio.TimelineSegment{
+			ID: sid, Index: i, TimelineStartUS: cursor, DurationUS: d,
+			VideoSegments: []capabilityaudio.VideoSegment{{AssetID: "clip-a", SourceDurationUS: d, TimelineDurationUS: d}},
+		})
+		renders = append(renders, contract.LocalizedRenderResult{
+			SceneID: sid, ClipID: "clip-a", SourceInUS: 0, Status: "RENDERED", LocalPath: renderA, DurationUS: 60_000_000,
+		})
+		cursor += d
+	}
+	result := &contract.GenerateResult{
+		AudioOutput: contract.AudioOutput{
+			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{Version: "v1", DurationUS: cursor, Segments: segs},
+			FinalAudio:        &contract.FinalAudioReference{Path: audioPath, DurationUS: cursor},
+		},
+		ResolvedScenes:   scenes,
+		LocalizedRenders: renders,
+	}
+	var totalFrames int64
+	var trimCalls int
+	submitter := NewLocalClipSubmitter(LocalClipFinalizerConfig{
+		FFmpegPath: "ffmpeg", TempRoot: tmp,
+		Runner: func(_ context.Context, _ string, args ...string) error {
+			out := args[len(args)-1]
+			if strings.Contains(filepath.Base(out), "seg_") {
+				trimCalls++
+				if _, hasT := argValue(args, "-t"); hasT {
+					t.Fatalf("segment trim must not use floating -t: %v", args)
+				}
+				fcStr, ok := argValue(args, "-frames:v")
+				if !ok {
+					t.Fatalf("segment trim missing -frames:v: %v", args)
+				}
+				var fc int64
+				for _, ch := range fcStr {
+					fc = fc*10 + int64(ch-'0')
+				}
+				totalFrames += fc
+				if vs, ok := argValue(args, "-vsync"); !ok || vs != "cfr" {
+					t.Fatalf("segment trim missing -vsync cfr: %v", args)
+				}
+			}
+			return os.WriteFile(out, []byte("ok"), 0o644)
+		},
+	})
+	if _, err := submitter.SubmitFinalJob(context.Background(), "run-grid", contract.GenerateRequest{FinalJob: true}, result); err != nil {
+		t.Fatalf("SubmitFinalJob() error = %v", err)
+	}
+	if trimCalls != len(voDurs) {
+		t.Fatalf("trimCalls = %d, want %d", trimCalls, len(voDurs))
+	}
+	wantFrames := usToFrame(cursor)
+	if totalFrames != wantFrames {
+		t.Fatalf("cumulative emitted frames = %d, want exact %d (drift = %d frames)", totalFrames, wantFrames, totalFrames-wantFrames)
+	}
+}
+
+// TestLocalSubmitFinalJobPadsShortRenderWithinOldTolerance verifies that a
+// render 216ms shorter than its canonical segment (like geo_ep01 ep01-c25) is
+// padded with tpad to the exact frame count instead of silently dropping 216ms.
+func TestLocalSubmitFinalJobPadsShortRenderWithinOldTolerance(t *testing.T) {
+	tmp := t.TempDir()
+	audioPath := filepath.Join(tmp, "final_audio.m4a")
+	renderA := filepath.Join(tmp, "renderA.mp4")
+	for _, p := range []string{audioPath, renderA} {
+		if err := os.WriteFile(p, []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	result := &contract.GenerateResult{
+		AudioOutput: contract.AudioOutput{
+			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{
+				Version:    "v1",
+				DurationUS: 33_216_000,
+				Segments: []capabilityaudio.TimelineSegment{{
+					ID: "ep01-c25", Index: 0, TimelineStartUS: 0, DurationUS: 33_216_000,
+					VideoSegments: []capabilityaudio.VideoSegment{{AssetID: "clip-a", SourceDurationUS: 33_000_000, TimelineDurationUS: 33_216_000}},
+				}},
+			},
+			FinalAudio: &contract.FinalAudioReference{Path: audioPath, DurationUS: 33_216_000},
+		},
+		LocalizedRenders: []contract.LocalizedRenderResult{{
+			SceneID: "ep01-c25", ClipID: "clip-a", SourceInUS: 0, Status: "RENDERED", LocalPath: renderA, DurationUS: 33_000_000,
+		}},
+	}
+	var sawTpad bool
+	var gotFrames string
+	submitter := NewLocalClipSubmitter(LocalClipFinalizerConfig{
+		FFmpegPath: "ffmpeg", TempRoot: tmp,
+		Runner: func(_ context.Context, _ string, args ...string) error {
+			out := args[len(args)-1]
+			if strings.Contains(filepath.Base(out), "seg_") {
+				if vf, ok := argValue(args, "-vf"); ok && strings.Contains(vf, "tpad=") {
+					sawTpad = true
+				}
+				gotFrames, _ = argValue(args, "-frames:v")
+			}
+			return os.WriteFile(out, []byte("ok"), 0o644)
+		},
+	})
+	if _, err := submitter.SubmitFinalJob(context.Background(), "run-pad", contract.GenerateRequest{FinalJob: true}, result); err != nil {
+		t.Fatalf("SubmitFinalJob() error = %v", err)
+	}
+	if !sawTpad {
+		t.Fatal("expected short render (33.000s vs 33.216s) to be padded with tpad")
+	}
+	if gotFrames != "797" {
+		t.Fatalf("got -frames:v=%q, want 797", gotFrames)
+	}
+}
+
+// TestLocalSubmitFinalJobFillsInterSegmentGap verifies that a positive gap on
+// the canonical timeline emits a freeze gap-filler so concat stays aligned.
+func TestLocalSubmitFinalJobFillsInterSegmentGap(t *testing.T) {
+	tmp := t.TempDir()
+	audioPath := filepath.Join(tmp, "final_audio.m4a")
+	renderA := filepath.Join(tmp, "renderA.mp4")
+	for _, p := range []string{audioPath, renderA} {
+		if err := os.WriteFile(p, []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	result := &contract.GenerateResult{
+		AudioOutput: contract.AudioOutput{
+			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{
+				Version:    "v1",
+				DurationUS: 10_500_000,
+				Segments: []capabilityaudio.TimelineSegment{
+					{ID: "s1", Index: 0, TimelineStartUS: 0, DurationUS: 5_000_000,
+						VideoSegments: []capabilityaudio.VideoSegment{{AssetID: "clip-a", SourceDurationUS: 5_000_000, TimelineDurationUS: 5_000_000}}},
+					{ID: "s2", Index: 1, TimelineStartUS: 5_500_000, DurationUS: 5_000_000,
+						VideoSegments: []capabilityaudio.VideoSegment{{AssetID: "clip-a", SourceDurationUS: 5_000_000, TimelineDurationUS: 5_000_000}}},
+				},
+			},
+			FinalAudio: &contract.FinalAudioReference{Path: audioPath, DurationUS: 10_500_000},
+		},
+		LocalizedRenders: []contract.LocalizedRenderResult{
+			{SceneID: "s1", ClipID: "clip-a", SourceInUS: 0, Status: "RENDERED", LocalPath: renderA, DurationUS: 5_000_000},
+			{SceneID: "s2", ClipID: "clip-a", SourceInUS: 0, Status: "RENDERED", LocalPath: renderA, DurationUS: 5_000_000},
+		},
+	}
+	var gapFrames string
+	submitter := NewLocalClipSubmitter(LocalClipFinalizerConfig{
+		FFmpegPath: "ffmpeg", TempRoot: tmp,
+		Runner: func(_ context.Context, _ string, args ...string) error {
+			out := args[len(args)-1]
+			if strings.Contains(filepath.Base(out), "gap_") {
+				gapFrames, _ = argValue(args, "-frames:v")
+			}
+			return os.WriteFile(out, []byte("ok"), 0o644)
+		},
+	})
+	if _, err := submitter.SubmitFinalJob(context.Background(), "run-gap", contract.GenerateRequest{FinalJob: true}, result); err != nil {
+		t.Fatalf("SubmitFinalJob() error = %v", err)
+	}
+	if gapFrames != "12" {
+		t.Fatalf("gap filler -frames:v=%q, want 12 (0.5s at 24fps)", gapFrames)
+	}
+}

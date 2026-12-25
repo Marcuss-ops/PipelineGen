@@ -29,6 +29,28 @@ import (
 )
 
 // LocalClipFinalizerConfig wires the local assembler.
+const (
+	localClipFPS         = 24
+	localClipTimescale   = 90000
+	localClipHalfFrameUS = int64(20_000) // ~0.5 frame at 24fps (20.83ms)
+)
+
+func abs64(v int64) int64 {
+	if v < 0 {
+		return -v
+	}
+	return v
+}
+
+// usToFrame converts a canonical timeline timestamp in microseconds to the
+// nearest 24fps frame index using exact integer half-up rounding.
+func usToFrame(us int64) int64 {
+	if us <= 0 {
+		return 0
+	}
+	return (us*localClipFPS + 500_000) / 1_000_000
+}
+
 type LocalClipFinalizerConfig struct {
 	FFmpegPath string
 	TempRoot   string
@@ -324,7 +346,7 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 			if v.SourceInUS > render.SourceInUS && avail > (v.SourceInUS-render.SourceInUS) {
 				avail -= v.SourceInUS - render.SourceInUS
 			}
-			if v.Freeze || avail <= 0 || remaining <= avail+250_000 {
+			if v.Freeze || avail <= 0 || remaining <= avail+localClipHalfFrameUS {
 				placements = append(placements, LocalClipPlacement{
 					SceneID:  segment.ID,
 					ClipID:   clipID,
@@ -405,8 +427,12 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 				if duration <= 0 {
 					duration = render.DurationUS
 				}
-				if render.DurationUS > 0 && duration > render.DurationUS {
-					duration = render.DurationUS
+				avail := render.DurationUS
+				if v.SourceInUS > render.SourceInUS && avail > (v.SourceInUS-render.SourceInUS) {
+					avail -= v.SourceInUS - render.SourceInUS
+				}
+				if avail > 0 && duration > avail {
+					duration = avail
 				}
 				if duration <= 0 {
 					return nil, fmt.Errorf("local clip finalizer: clip %q has no duration on the timeline", clipID)
@@ -436,7 +462,13 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 				totalUS += duration
 				added = true
 			}
-			if segment.DurationUS <= 0 || segTotal >= segment.DurationUS-250_000 || !added {
+			if segment.DurationUS <= 0 || segTotal >= segment.DurationUS-localClipHalfFrameUS || !added {
+				if segment.DurationUS > 0 && segTotal < segment.DurationUS && segment.DurationUS-segTotal <= 250_000 && len(placements) > 0 && placements[len(placements)-1].SceneID == segment.ID {
+					rem := segment.DurationUS - segTotal
+					placements[len(placements)-1].Duration += rem
+					segTotal += rem
+					totalUS += rem
+				}
 				break
 			}
 		}
@@ -478,37 +510,83 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 	needsReencode := false
 	var tempSegments []string
 	var concat strings.Builder
+	var emittedFrames int64
+	prevRenderPath := ""
 	for i, p := range placements {
+		startFrame := usToFrame(p.OffsetUS)
+		endFrame := usToFrame(p.OffsetUS + p.Duration)
+		if startFrame > emittedFrames {
+			gapFrames := startFrame - emittedFrames
+			needsReencode = true
+			gapPath := filepath.Join(joinDir, fmt.Sprintf("gap_%04d.mp4", i))
+			gapSrc := p.Render.LocalPath
+			gapArgs := []string{"-hide_banner", "-loglevel", "error", "-y"}
+			if prevRenderPath != "" {
+				gapSrc = prevRenderPath
+				gapArgs = append(gapArgs, "-sseof", "-0.1")
+			}
+			gapDurSec := float64(gapFrames)/float64(localClipFPS) + 1.0
+			gapArgs = append(gapArgs,
+				"-i", gapSrc,
+				"-vf", fmt.Sprintf("tpad=stop_mode=clone:stop_duration=%.6f", gapDurSec),
+				"-frames:v", fmt.Sprintf("%d", gapFrames),
+				"-an",
+			)
+			gapArgs = append(gapArgs, s.videoEncodeArgs("20", "")...)
+			gapArgs = append(gapArgs, "-pix_fmt", "yuv420p", "-r", fmt.Sprintf("%d", localClipFPS), "-vsync", "cfr", "-video_track_timescale", fmt.Sprintf("%d", localClipTimescale), gapPath)
+			if err := s.run(ctx, s.ffmpeg, gapArgs...); err != nil {
+				return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: fill gap before segment %d (%s): %w", i, p.ClipID, err)
+			}
+			tempSegments = append(tempSegments, gapPath)
+			fmt.Fprintf(&concat, "file '%s'\n", strings.ReplaceAll(gapPath, "'", "'\\''"))
+			emittedFrames = startFrame
+		} else if emittedFrames > startFrame {
+			startFrame = emittedFrames
+		}
+		frameCount := endFrame - startFrame
+		if frameCount <= 0 {
+			continue
+		}
+
 		segPath := p.Render.LocalPath
 		srcIn := p.SourceIn - p.Render.SourceInUS
 		if srcIn < 0 {
 			srcIn = 0
 		}
-		durDelta := p.Render.DurationUS - p.Duration
-		if p.Freeze || srcIn > 250_000 || durDelta > 250_000 || (p.Render.DurationUS > 0 && p.Duration > p.Render.DurationUS+250_000) {
+		renderFrames := usToFrame(p.Render.DurationUS)
+		renderExactGrid := p.Render.DurationUS > 0 && abs64(p.Render.DurationUS*localClipFPS-renderFrames*1_000_000) <= localClipFPS*1_000
+		if p.Freeze || srcIn > localClipHalfFrameUS || !renderExactGrid || renderFrames != frameCount {
 			needsReencode = true
 			trimmed := filepath.Join(joinDir, fmt.Sprintf("seg_%04d.mp4", i))
 			var args []string
 			if p.Freeze {
+				durSec := float64(frameCount)/float64(localClipFPS) + 1.0
 				args = []string{
 					"-hide_banner", "-loglevel", "error", "-y",
 					"-sseof", "-0.1", "-i", p.Render.LocalPath,
-					"-frames:v", "1", "-vf", "tpad=stop_mode=clone:stop_duration=" + fmt.Sprintf("%.6f", float64(p.Duration)/1_000_000),
+					"-vf", fmt.Sprintf("tpad=stop_mode=clone:stop_duration=%.6f", durSec),
+					"-frames:v", fmt.Sprintf("%d", frameCount),
 					"-an",
 				}
-				args = append(args, s.videoEncodeArgs("20", "")...)
-				args = append(args, "-pix_fmt", "yuv420p", "-r", "24", "-video_track_timescale", "90000", trimmed)
 			} else {
 				args = []string{
 					"-hide_banner", "-loglevel", "error", "-y",
 					"-ss", fmt.Sprintf("%.6f", float64(srcIn)/1_000_000),
 					"-i", p.Render.LocalPath,
-					"-t", fmt.Sprintf("%.6f", float64(p.Duration)/1_000_000),
-					"-an",
 				}
-				args = append(args, s.videoEncodeArgs("20", "")...)
-				args = append(args, "-pix_fmt", "yuv420p", "-r", "24", "-video_track_timescale", "90000", trimmed)
+				availUS := p.Render.DurationUS - srcIn
+				availFrames := usToFrame(availUS)
+				if p.Render.DurationUS <= 0 || availFrames < frameCount {
+					padSec := float64(frameCount-availFrames)/float64(localClipFPS) + 1.0
+					if p.Render.DurationUS <= 0 {
+						padSec = float64(frameCount)/float64(localClipFPS) + 1.0
+					}
+					args = append(args, "-vf", fmt.Sprintf("tpad=stop_mode=clone:stop_duration=%.6f", padSec))
+				}
+				args = append(args, "-frames:v", fmt.Sprintf("%d", frameCount), "-an")
 			}
+			args = append(args, s.videoEncodeArgs("20", "")...)
+			args = append(args, "-pix_fmt", "yuv420p", "-r", fmt.Sprintf("%d", localClipFPS), "-vsync", "cfr", "-video_track_timescale", fmt.Sprintf("%d", localClipTimescale), trimmed)
 			if err := s.run(ctx, s.ffmpeg, args...); err != nil {
 				return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: trim segment %d (%s): %w", i, p.ClipID, err)
 			}
@@ -516,6 +594,8 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 			tempSegments = append(tempSegments, trimmed)
 		}
 		fmt.Fprintf(&concat, "file '%s'\n", strings.ReplaceAll(segPath, "'", "'\\''"))
+		emittedFrames = endFrame
+		prevRenderPath = p.Render.LocalPath
 	}
 	concatPath := filepath.Join(joinDir, "concat.txt")
 	if err := os.WriteFile(concatPath, []byte(concat.String()), 0o644); err != nil {
@@ -531,7 +611,7 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 			"-map", "0:v:0", "-map", "1:a:0",
 		}
 		args = append(args, s.videoEncodeArgs("26", "4M")...)
-		args = append(args, "-pix_fmt", "yuv420p", "-r", "24", "-c:a", "copy", "-movflags", "+faststart", "-shortest", outputPath)
+		args = append(args, "-pix_fmt", "yuv420p", "-r", fmt.Sprintf("%d", localClipFPS), "-vsync", "cfr", "-c:a", "copy", "-movflags", "+faststart", "-shortest", outputPath)
 	} else {
 		args = []string{
 			"-hide_banner", "-loglevel", "error", "-y",
