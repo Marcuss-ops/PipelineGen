@@ -58,6 +58,11 @@ paths = [
   # the flagged value is the Go package path `internal/capabilities/middleware`,
   # not a credential. Path-scoped so every source file stays in scope.
   '''architecture/platform-capabilities-allowlist\.txt''',
+  # RP-01 render operations log (2026-12-24): machine-logged progress notes
+  # whose flagged `idempotency_key` values are deterministic job identifiers
+  # produced by the submit script, not credentials. Path-scoped so the secret
+  # rules stay active for every source file.
+  '''docs/tickets/perf-render-20261224/RP-01-render-localizzato-cpu-nvenc-concurrency\.md''',
 ]
 regexes = [
   "1Qatr7H-NoKiolIFh6SIrhM19nlYWdOPj",  # cmd/admin/internal/cleanup/cleanup_delete_folders.go:76 — Google Drive folder IDs (resource identifiers in the cleanup allowlist), not credentials
