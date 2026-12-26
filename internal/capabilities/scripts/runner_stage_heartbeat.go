@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"go.uber.org/zap"
 )
 
@@ -563,6 +564,7 @@ func (r *Runner) writeRenderProgress(ctx context.Context, runID string, snap ren
 			snap.Total = snap.Terminal()
 		}
 	}
+	observability.PublishRenderSnapshot(snap.Completed, snap.Reused, snap.Failed, snap.Total)
 	r.writeJobStageProgressDetailed(ctx, runID, job.StageRender, snap.Terminal(), snap.Total, snap.Detail(), map[string]any{
 		"stage":     string(job.StageRender),
 		"completed": snap.Completed,

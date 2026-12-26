@@ -92,3 +92,54 @@ def test_render_text_shows_probe_counters_when_attached():
     text = _render_text(info)
     assert "probes: hit=12.0 miss=3.0" in text
     assert "ffprobe_seconds=41.5" in text
+
+
+def test_parse_probe_metrics_includes_media_budget():
+    from job_inspect import parse_probe_metrics
+
+    text = "\n".join([
+        "ffprobe_probe_total{cache=\"hit\"} 1",
+        "ffprobe_probe_total{cache=\"miss\"} 9",
+        "media_budget_inflight 3",
+        "media_budget_capacity 4",
+        "media_budget_wait_seconds_total 12.5",
+        "media_budget_clamped_total 2",
+    ])
+    metrics = parse_probe_metrics(text)
+    assert metrics["media_budget_inflight"] == 3
+    assert metrics["media_budget_capacity"] == 4
+    assert metrics["media_budget_wait_seconds"] == 12.5
+    assert metrics["media_budget_clamped"] == 2
+
+
+def test_queue_age_summary_groups_by_lane():
+    from datetime import datetime, timedelta, timezone
+
+    from job_inspect import queue_age_summary
+
+    now = datetime.now(timezone.utc)
+    jobs = [
+        {"type": "asset.text.materialize", "status": "QUEUED",
+         "created_at": (now - timedelta(minutes=10)).isoformat()},
+        {"type": "asset.text.materialize", "status": "QUEUED",
+         "created_at": (now - timedelta(minutes=2)).isoformat()},
+        {"type": "youtube_clip.extract", "status": "RUNNING",
+         "created_at": (now - timedelta(minutes=30)).isoformat()},
+    ]
+    summary = queue_age_summary(jobs, now=now)
+    assert summary["asset.text.materialize"]["queued"] == 2
+    assert summary["asset.text.materialize"]["oldest_minutes"] == 10.0
+    assert "youtube_clip.extract" not in summary
+
+
+def test_inspect_document_distinguishes_elapsed_from_wall():
+    from ops.tools.job_inspect import inspect_document
+    doc = {
+        "id": "j1", "status": "CANCELLED",
+        "created_at": "2026-12-26T00:00:00Z", "started_at": "2026-12-26T00:01:00Z",
+        "cancelled_at": "2026-12-26T00:03:30Z",
+        "timing": {"wall_ms": 90000, "bottleneck_stage": "render"},
+    }
+    out = inspect_document(doc)
+    assert out["timing"]["elapsed_ms"] == 150000
+    assert out["timing"]["wall_ms"] == 90000

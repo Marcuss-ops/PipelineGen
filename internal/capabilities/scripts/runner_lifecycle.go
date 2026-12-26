@@ -12,6 +12,7 @@ import (
 
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
@@ -407,6 +408,15 @@ func (r *Runner) completeRun(ctx context.Context, runID string, result *contract
 			result.RenderMetrics.Expected = result.ExpectedRenderCount
 			result.RenderMetrics.Successful = actual
 			result.RenderMetrics.Failed = failed
+		}
+		if len(result.ExpectedRenderKeys) > 0 {
+			audit := renderunits.AuditRenderReceiptKeys(result.ExpectedRenderKeys, result.LocalizedRenders)
+			if !audit.Complete() {
+				r.failRunWithRetry(ctx, runID, StagePublishingDocuments,
+					fmt.Errorf("INCOMPLETE_RENDER_SET: missing=%v duplicate=%v invalid_digest=%v",
+						audit.Missing, audit.Duplicate, audit.InvalidDigest))
+				return nil
+			}
 		}
 		if !renderSetSatisfiesExpectation(result.ExpectedRenderCount, actual, failed) {
 			r.failRunWithRetry(ctx, runID, StagePublishingDocuments,

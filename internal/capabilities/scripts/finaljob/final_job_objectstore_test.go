@@ -243,3 +243,15 @@ func TestExposeFinalJobTypedSourceURLsMirrorsSignedLocatorIntoLegacyURL(t *testi
 		t.Fatalf("legacy URL = %q, want the signed HTTPS source URI", assets[0].URL)
 	}
 }
+
+// SL-17: a HEAD that succeeds locally but 404s through the bridge URI must be
+// rejected before PREPARE, not discovered mid-assembly on the Master.
+func TestVerifyRuntimeAssetSourceURIRejectsBridge404(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer server.Close()
+	if err := verifyRuntimeAssetSourceURI(context.Background(), server.URL+"/fragment"); err == nil {
+		t.Fatal("bridge 404 accepted as reachable")
+	}
+}

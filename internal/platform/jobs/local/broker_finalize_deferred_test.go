@@ -229,3 +229,20 @@ func mustJSON(t *testing.T, v any) json.RawMessage {
 	}
 	return raw
 }
+
+// SL-20: a client that accepts a pending link may defer final_video too, while
+// the default keeps the verified-link behaviour for final delivery.
+func TestFinalizeDrivePublicationDeferrableFinalVideoOverride(t *testing.T) {
+	va := finalization.VerifiedArtifact{Kind: finalization.KindVideo}
+	if finalizeDrivePublicationDeferrable(deferredDriveJobType, va) {
+		t.Fatal("final_video must stay synchronous by default")
+	}
+	va.ArtifactMetadata = map[string]any{finalization.DrivePublicationMetadataKey: finalization.DrivePublicationDeferred}
+	if !finalizeDrivePublicationDeferrable(deferredDriveJobType, va) {
+		t.Fatal("explicit deferred override on final_video was ignored")
+	}
+	va.ArtifactMetadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationSync
+	if finalizeDrivePublicationDeferrable(deferredDriveJobType, va) {
+		t.Fatal("explicit sync override was ignored")
+	}
+}

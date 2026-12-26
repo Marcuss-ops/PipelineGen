@@ -52,6 +52,7 @@ func TestFailureRulesTable(t *testing.T) {
 		{"enqueue context cancelled", "", "ENQUEUE_FAILED", "context canceled", job.FailureDeadline, "enqueue_context_cancelled"},
 		{"enqueue plan compile", "", "ENQUEUE_FAILED", "plan compilation failed", job.FailureDeterministic, "enqueue_plan_compilation"},
 		{"text generation circuit breaker", "", "TEXT_GENERATION_FAILED", "circuit breaker", job.FailureProvider, "text_generation_circuit_breaker"},
+		{"localized render repeated stall", "", "LOCALIZED_RENDER_REPEATED_STALL", "", job.FailureDeterministic, "localized_render_repeated_stall"},
 		{"text generation no model", "", "TEXT_GENERATION_FAILED", "no model available", job.FailureConfiguration, "text_generation_no_model"},
 		{"remote capability probe", "", "REMOTE_CAPABILITY_PROBE_UNAVAILABLE", "", job.FailureInfrastructure, "remote_capability_probe_unavailable"},
 		{"remote capability missing", "", "REMOTE_CAPABILITY_MISSING", "", job.FailureConfiguration, "remote_capability_missing"},

@@ -12,6 +12,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
 	appjobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/remote"
+	kerneljob "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	"golang.org/x/sync/errgroup"
 )
@@ -271,6 +272,16 @@ func (b *Broker) CompleteWithArtifacts(ctx context.Context, cmd appjobs.Complete
 	} else if fresh == nil {
 		return nil, fmt.Errorf("broker: job %q disappeared before finalization commit", cmd.JobID)
 	} else {
+		// SL-09: the upload can outlive the lease snapshot checked before
+		// publication. Re-verify OWNERSHIP, not only the expiry timestamp:
+		// a renewed lease held by a different worker must never be completed
+		// by the stale uploader.
+		if strings.TrimSpace(fresh.WorkerID) != "" && fresh.WorkerID != cmd.WorkerID {
+			return nil, fmt.Errorf("broker: job %q reassigned to worker %q after upload: %w", cmd.JobID, fresh.WorkerID, kerneljob.ErrLeaseLost)
+		}
+		if strings.TrimSpace(fresh.LeaseID) != "" && fresh.LeaseID != cmd.LeaseID {
+			return nil, fmt.Errorf("broker: job %q lease changed after upload: %w", cmd.JobID, kerneljob.ErrLeaseLost)
+		}
 		j = fresh
 	}
 

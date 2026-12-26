@@ -97,7 +97,7 @@ func (e *ClipRenderExecutor) settle(ctx context.Context, plan cliprender.ClipRen
 			if errors.As(err, &stalled) && stalled.CancelErr == nil {
 				observability.SettleCancelledTotal.WithLabelValues("clip.render").Inc()
 			}
-			return nil, fmt.Errorf("%w: %v", cliprender.ErrRenderStalled, err)
+			return nil, fmt.Errorf("%w: %w", cliprender.ErrRenderStalled, err)
 		}
 		return nil, fmt.Errorf("renderinggen clip executor: wait: %w", err)
 	}

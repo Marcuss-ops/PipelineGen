@@ -126,3 +126,16 @@ func TestVisualSourcePreflightStopsBeforeTTS(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, "VISUAL_SOURCE_DURATION_UNVERIFIED", failed.ErrorCode)
 }
+
+// SL-10: the stable code stays intact, but the concrete reason must survive
+// the error path so four "epilogue-01" failures are no longer indistinguishable.
+func TestVisualSourcePreflightReportsLookupReason(t *testing.T) {
+	result := &GenerateResult{Scenes: []Scene{{
+		ID: "epilogo-01", DurationMS: 14_000,
+		Clips: []*ClipReference{{ID: "yt_missing_asset", SourceOutMS: 14_000, SourceWindowEstimated: true}},
+	}}}
+	runner := &Runner{}
+	err := runner.certifyVisualSourceDurationsBeforeTTS(context.Background(), result)
+	require.ErrorIs(t, err, ErrVisualSourceDurationUnverified)
+	require.Contains(t, err.Error(), "reason=no audio-asset resolver adapter")
+}

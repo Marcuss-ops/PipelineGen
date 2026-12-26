@@ -57,6 +57,25 @@ func TestEnginePrompt_BuildSegmentInstructions_NoSegments_ReturnsEmpty(t *testin
 
 // ── Single segment, no source_text ───────────────────────────────────────
 
+func TestEnginePromptIncludesActContext(t *testing.T) {
+	t.Parallel()
+	plan := &scriptpkg.ResolvedGenerationPlan{
+		Segments: []scriptpkg.ScriptSegment{{
+			Topic: "Il caso", Act: "Atto 2",
+			PrevAct: "Atto 1", NextAct: "Atto 3",
+			SourceText:  "Nel 1992 il tribunale apre il fascicolo.",
+			TargetWords: 80,
+		}},
+	}
+	got := blockOnly(t, buildSegmentInstructions(plan))
+	mustContain(t, got, []string{
+		"Act: Atto 2",
+		"Previous act (do not repeat its conclusion): Atto 1",
+		"Next act (leave a question open for it): Atto 3",
+		"AUDIO EVIDENCE",
+	})
+}
+
 func TestEnginePrompt_BuildSegmentInstructions_SingleSegment_NoSourceText_OmitsSourceLine(t *testing.T) {
 	t.Parallel()
 	plan := &scriptpkg.ResolvedGenerationPlan{

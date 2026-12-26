@@ -296,8 +296,14 @@ whisper-preflight:
 # verify-release — pre-deploy gate: the complete headless gate plus the
 # slow ./tests/... integration suite, which may depend on external services
 # (Drive, scraper). Run before deploy, NOT on every routine push.
-verify-release: verify-full verify-integration verify-lexicon-parity
+verify-release: verify-full verify-integration verify-lexicon-parity verify-edge-tts-current
 	@echo "✅ Release verification passed"
+
+# Keep the exact Edge TTS pin reviewed and current before producing a release.
+# Dependabot proposes normal dependency bumps; this gate prevents a release
+# from silently shipping an older bridge package when PyPI has moved ahead.
+verify-edge-tts-current:
+	@python3 scripts/ci/check_edge_tts_pin.py
 
 # verify-split — RETIRED 2026-09-13. Its driver
 # (scripts/ci/verify-split-contract.sh) was deleted by commit 7e6965aab, so the

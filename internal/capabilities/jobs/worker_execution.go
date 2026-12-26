@@ -386,7 +386,8 @@ func (w *Worker) finalizeRun(jobCtx context.Context, j *job.Job, result Result, 
 	postWriterFinalizeStarted := time.Now().UTC()
 	finalizeStartedAt := time.Now().UTC()
 	canonicalAssetIDs := w.finalizeJob(finalizationCtx, j, result, dispatchErr)
-	kernobs.RecordClipPhase(finalizationCtx, kernobs.ClipPhaseFinalize, finalizeStartedAt, time.Now().UTC(), kernobs.StageStatusCompleted, dispatchErr)
+	finalizeErr := w.finalizeJobError(finalizationCtx, j)
+	kernobs.RecordClipPhase(finalizationCtx, kernobs.ClipPhaseFinalize, finalizeStartedAt, time.Now().UTC(), kernobs.StageStatusCompleted, finalizeErr)
 
 	// CompleteWithArtifacts is outside the dispatcher-owned pipeline stages,
 	// but it is still on the worker critical path. Record it explicitly so

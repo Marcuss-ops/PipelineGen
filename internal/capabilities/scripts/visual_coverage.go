@@ -163,6 +163,31 @@ func visualSourcePhysicalDurationUS(asset capabilityaudio.ResolvedAudioAsset) in
 	return asset.DurationUS
 }
 
+// visualSourceDurationError keeps the stable failure code while preserving the
+// concrete lookup reason. The old code discarded ResolveClipAudioAsset's error
+// whenever the caller happened to see err == nil, which made four epilogues
+// indistinguishable from a missing adapter.
+type visualSourceDurationError struct {
+	sceneID string
+	clipID  string
+	reason  string
+	cause   error
+}
+
+func (e *visualSourceDurationError) Error() string {
+	msg := fmt.Sprintf("%v: scene %q clip %q could not be certified before TTS",
+		ErrVisualSourceDurationUnverified, e.sceneID, e.clipID)
+	if e.reason != "" {
+		msg += "; reason=" + e.reason
+	}
+	if e.cause != nil {
+		msg += "; cause=" + e.cause.Error()
+	}
+	return msg
+}
+
+func (e *visualSourceDurationError) Unwrap() error { return ErrVisualSourceDurationUnverified }
+
 // certifyVisualSourceDurationsBeforeTTS fills the certified total duration of
 // every narration-estimated clip that still lacks one. It returns the stable
 // VISUAL_SOURCE_DURATION_UNVERIFIED error when the registry cannot certify the
@@ -189,20 +214,36 @@ func (r *Runner) certifyVisualSourceDurationsBeforeTTS(ctx context.Context, resu
 				continue
 			}
 			physicalUS := int64(0)
+			reason := "no prefetched asset"
+			var lookupErr error
 			if result.AudioPrefetch != nil {
 				if asset, ok := result.AudioPrefetch.ResolvedAudio[clip.ID]; ok {
 					physicalUS = visualSourcePhysicalDurationUS(asset)
-				}
-			}
-			if physicalUS <= 0 && source != nil {
-				asset, err := source.ResolveClipAudioAsset(ctx, clip.ID)
-				if err == nil {
-					physicalUS = visualSourcePhysicalDurationUS(asset)
+					if physicalUS <= 0 {
+						reason = "prefetched asset has no measured video duration"
+					}
 				}
 			}
 			if physicalUS <= 0 {
-				return fmt.Errorf("%w: scene %q clip %q could not be certified before TTS",
-					ErrVisualSourceDurationUnverified, scene.ID, clip.ID)
+				if source == nil {
+					reason = "no audio-asset resolver adapter"
+				} else {
+					asset, err := source.ResolveClipAudioAsset(ctx, clip.ID)
+					if err != nil {
+						lookupErr = err
+						reason = "asset lookup failed"
+					} else if asset.AssetID == "" {
+						reason = "source asset not found"
+					} else {
+						physicalUS = visualSourcePhysicalDurationUS(asset)
+						if physicalUS <= 0 {
+							reason = "resolver returned zero measured duration"
+						}
+					}
+				}
+			}
+			if physicalUS <= 0 {
+				return &visualSourceDurationError{sceneID: scene.ID, clipID: clip.ID, reason: reason, cause: lookupErr}
 			}
 			clip.DurationUS = physicalUS
 			clip.Duration = float64(physicalUS) / 1e6

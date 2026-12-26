@@ -237,6 +237,14 @@ var ArtifactDrivePublishSkippedTotal = promauto.NewCounterVec(prometheus.Counter
 // deterministic contract verdicts (no retry can help) or provider/infra
 // transients (retry is the correct response). The class comes from the typed
 // job.ClassifiedFailure, never from parsing log text.
+// RenderSubmitIdentityTotal records why a submit addressed a resolved remote
+// id instead of the plan's natural one. A cancelled tombstone and a request
+// conflict are different events and must not be counted as generic retries.
+var RenderSubmitIdentityTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+	Name: "render_submit_identity_total",
+	Help: "Remote render submit identity resolutions by reason",
+}, []string{"reason"})
+
 // SettleProgressStallsTotal counts bounded settles aborted because the remote
 // render stopped reporting progress (ELIM-06). A non-zero rate is the signal
 // that a renderer/host is wedging, not that clip renders got slower.

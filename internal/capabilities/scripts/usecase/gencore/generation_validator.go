@@ -11,6 +11,7 @@ package gencore
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
@@ -240,29 +241,54 @@ func validateScriptSegmentShape(sp scriptpkg.ScriptSpec, ref string) []string {
 		}
 		// QT-05: un epitaffio/boilerplate ripetuto dentro lo stesso source_text
 		// triplica il testo senza aggiungere informazione.
-		if dup := repeatedSentenceInSegment(s.SourceText); dup != "" {
-			d = append(d, fmt.Sprintf("%s: script_params.segments[%d].source_text repeats its own sentence %q", ref, i, dup))
+		if !isCompilationShape(sp.Segments) {
+			if dup := repeatedSentenceInSegment(s.SourceText); dup != "" {
+				d = append(d, fmt.Sprintf("%s: script_params.segments[%d].source_text repeats its own sentence %q", ref, i, dup))
+			}
 		}
 	}
 	// QT-01: un source_text condiviso da molti segmenti è quasi sempre un
 	// boilerplate di padding, non contenuto. Lo rifiutiamo al preflight con il
 	// nome della frase, così il payload si corregge prima di bruciare un job.
-	if dup := duplicatedSourceSentence(sp.Segments, 3); dup != "" {
-		d = append(d, fmt.Sprintf("%s: script_params.segments share the same source_text sentence %q in 3+ segments (likely boilerplate): replace each segment's brief with its own story beat", ref, dup))
+	// Le compilation usano brief identici di proposito; la forma è rilevata da
+	// isCompilationShape (cutaway + bridge) e le guardie QT non si applicano.
+	if !isCompilationShape(sp.Segments) {
+		if dup := duplicatedSourceSentence(sp.Segments, 3); dup != "" {
+			d = append(d, fmt.Sprintf("%s: script_params.segments share the same source_text sentence %q in 3+ segments (likely boilerplate): replace each segment's brief with its own story beat", ref, dup))
+		}
+	}
+	// QT-REG-01: density, repeated incipit and unbalanced citations share one
+	// implementation with the preflight gate (payloadcheck.AntiTemplateFindings).
+	d = append(d, AntiTemplateFindings(sp.Segments, ref)...)
+	// QS-05: an enabled numbers overlay must point at a real figure in the
+	// same source_text; a new act with a date must not leave the lane dimmed.
+	for i, seg := range sp.Segments {
+		hasNumber := overlayNumberPattern.MatchString(seg.SourceText)
+		enabled := seg.OverlayCategories[scriptpkg.OverlayCategoryNumbers] == scriptpkg.ToggleEnabled
+		if enabled && !hasNumber {
+			d = append(d, fmt.Sprintf("%s: script_params.segments[%d] enables numbers overlay without a date/metric in source_text", ref, i))
+		}
+		if hasNumber && seg.Act != "" && seg.OverlayCategories[scriptpkg.OverlayCategoryNumbers] == "" {
+			d = append(d, fmt.Sprintf("%s: script_params.segments[%d] has a verifiable date but leaves numbers overlay unspecified", ref, i))
+		}
 	}
 	// QT-04: una clip ripetuta in segmenti consecutivi è quasi sempre tappabuchi.
 	// Il builder deve scegliere la clip che appartiene alla battuta.
-	last := ""
-	for i, s := range sp.Segments {
-		for _, cid := range s.ClipIDs {
-			if cid != "" && cid == last {
-				d = append(d, fmt.Sprintf("%s: script_params.segments[%d] repeats the previous segment's clip %q", ref, i, cid))
+	if !isCompilationShape(sp.Segments) {
+		last := ""
+		for i, s := range sp.Segments {
+			for _, cid := range s.ClipIDs {
+				if cid != "" && cid == last {
+					d = append(d, fmt.Sprintf("%s: script_params.segments[%d] repeats the previous segment's clip %q", ref, i, cid))
+				}
+				last = cid
 			}
-			last = cid
 		}
 	}
 	return d
 }
+
+var overlayNumberPattern = regexp.MustCompile(`\b\d{1,4}\b`)
 
 func validateScript(sp scriptpkg.ScriptSpec, ref string) []string {
 	var d []string

@@ -28,6 +28,7 @@ import (
 
 	youtubetypes "github.com/Marcuss-ops/PipelineGen/internal/capabilities/youtube/dto"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
+	mediabudget "github.com/Marcuss-ops/PipelineGen/internal/platform/media"
 )
 
 // extractFanOut fans out ProcessYouTubeSegmentUseCase.Execute across the
@@ -279,6 +280,15 @@ func (s *ExtractionService) fanOutConcurrency(req *youtubetypes.ExtractRequest) 
 	}
 	if req != nil && req.Concurrency > 0 && req.Concurrency < limit {
 		limit = req.Concurrency
+	}
+	// PA §2: the payload asks for a width, it does not grant host threads.
+	// The shared encode budget caps the fan-out even when the payload asks for
+	// more. Video jobs still have independent queues (lanes.go).
+	if budget := mediabudget.Shared(); mediabudget.EncodingMode() != "legacy" {
+		if limit > budget.Capacity() {
+			limit = budget.Capacity()
+			mediabudget.ObserveBudgetClamp()
+		}
 	}
 	return limit
 }

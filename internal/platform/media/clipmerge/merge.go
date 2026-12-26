@@ -25,6 +25,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/color"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media/clipsequence"
+	mediabudget "github.com/Marcuss-ops/PipelineGen/internal/platform/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/media/assemblyready"
 )
 
@@ -188,6 +189,13 @@ func mergeGroup(ctx context.Context, sequence clipsequence.Sequence, group clips
 	}
 	runCtx, cancel := context.WithTimeout(ctx, opts.timeout())
 	defer cancel()
+	if budget := mediabudget.Shared(); mediabudget.EncodingMode() != "legacy" {
+		release, err := budget.Acquire(runCtx)
+		if err != nil {
+			return Artifact{}, fmt.Errorf("clipmerge: %s: media budget: %w", group.ID, err)
+		}
+		defer release()
+	}
 	cmd := exec.CommandContext(runCtx, opts.ffmpeg(), args...)
 	var stderr strings.Builder
 	cmd.Stderr = &stderr

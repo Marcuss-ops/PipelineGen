@@ -1,6 +1,7 @@
 package renderunits
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"sort"
@@ -8,7 +9,9 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
 // ResolveOutputLanguage chooses one stable output language from the explicit
@@ -85,11 +88,13 @@ func RecordExpectations(req contract.GenerateRequest, scenes []contract.Scene, r
 		return nil
 	}
 	result.RenderMetrics = &contract.RenderMetrics{Concurrency: req.Render.RenderConcurrency}
+	observability.PublishRenderLane("requested", req.Render.RenderConcurrency)
 	if dispatchSealed {
 		return nil
 	}
 	expected := ExpectedRenderUnits(req, scenes)
 	result.ExpectedRenderCount = expected
+	result.ExpectedRenderKeys = ExpectedRenderKeys(req, scenes)
 	result.RenderMetrics.Expected = expected
 	if expected > 0 && !rendererWired {
 		return ErrRendererNotWired
@@ -310,4 +315,199 @@ func RecomputeLocalizedRenderMetrics(result *contract.GenerateResult) {
 		return
 	}
 	result.RenderMetrics.WallMS = 0
+}
+
+// ExpectedRenderIdentities is the exact per-placement form of ExpectedRenderUnits.
+// Counting units alone cannot catch a run that rendered the right NUMBER of
+// clips but swapped two languages or windows.
+// ExpectedRenderKeys serialises every acceptable window projection for the
+// expected placements. Dispatch paths are historically split: the audio-NONE
+// path bounds a unit by the scene window, the live TTS path by the single-unit
+// window, and fixed-media units keep their physical window. All are legitimate
+// identities for the SAME placement, so the exact audit checks the placement
+// and accepts only one of its certified windows.
+// expectedRenderLanguages lists every language a placement can legitimately
+// carry after the scene/TTS phases. The empty string is kept for legacy
+// top-level render receipts; live paths bind the scene language explicitly.
+func expectedRenderLanguages(req contract.GenerateRequest, scene contract.Scene) []contract.Language {
+	seen := make(map[contract.Language]struct{})
+	var out []contract.Language
+	add := func(lang contract.Language) {
+		if _, exists := seen[lang]; exists {
+			return
+		}
+		seen[lang] = struct{}{}
+		out = append(out, lang)
+	}
+	for _, lang := range RenderLanguages(req, scene) {
+		add(lang)
+	}
+	for _, lang := range req.Languages {
+		add(lang)
+	}
+	add(req.SourceLanguage)
+	for lang := range scene.Text {
+		add(contract.Language(lang))
+	}
+	if len(out) == 0 {
+		add(contract.Language(""))
+	}
+	return out
+}
+
+func ExpectedRenderKeys(req contract.GenerateRequest, scenes []contract.Scene) []string {
+	seen := make(map[string]struct{})
+	var keys []string
+	add := func(id LocalizedRenderIdentity) {
+		raw, err := json.Marshal(id)
+		if err != nil {
+			return
+		}
+		key := string(raw)
+		if _, exists := seen[key]; exists {
+			return
+		}
+		seen[key] = struct{}{}
+		keys = append(keys, key)
+	}
+	for _, scene := range scenes {
+		units := RenderUnitsForScene(scene)
+		if len(units) == 0 {
+			continue
+		}
+		langs := expectedRenderLanguages(req, scene)
+		for _, lang := range langs {
+			for _, unit := range units {
+				if unit.Clip == nil {
+					continue
+				}
+				windows := [][2]int64{}
+				in, out, _ := LocalizedRenderUnitWindow(unit)
+				windows = append(windows, [2]int64{in, out})
+				for _, bound := range []int64{
+					timeline.NarratedRenderWindowMS(scene),
+					timeline.NarratedRenderUnitWindowMS(scene, len(units)),
+				} {
+					ni, no, _ := LocalizedRenderUnitWindowForNarration(unit, bound)
+					windows = append(windows, [2]int64{ni, no})
+				}
+				for _, w := range windows {
+					add(LocalizedRenderIdentityForPlacement(scene.ID, lang, unit.Clip.ID, unit.ClipIndex, w[0]*1000, w[1]*1000))
+				}
+			}
+		}
+	}
+	return keys
+}
+
+func (i LocalizedRenderIdentity) placementKey() string {
+	return strings.Join([]string{i.SceneID, i.Language, i.ClipID, fmt.Sprint(i.PlacementIndex)}, "\x00")
+}
+
+func decodeRenderIdentity(raw string) (LocalizedRenderIdentity, error) {
+	var id LocalizedRenderIdentity
+	err := json.Unmarshal([]byte(raw), &id)
+	return id, err
+}
+
+// RenderReceiptAudit separates three failures that a count-based gate merges:
+// a missing placement, a duplicate receipt and a receipt without certified bytes.
+type RenderReceiptAudit struct {
+	Missing       []LocalizedRenderIdentity
+	Duplicate     []LocalizedRenderIdentity
+	InvalidDigest []LocalizedRenderIdentity
+}
+
+// Complete reports whether every expected placement has exactly one certified
+// receipt. A count match is explicitly not sufficient.
+func (a RenderReceiptAudit) Complete() bool {
+	return len(a.Missing) == 0 && len(a.Duplicate) == 0 && len(a.InvalidDigest) == 0
+}
+
+// AuditRenderReceipts compares actual receipts with the exact expected set.
+func AuditRenderReceipts(expected []LocalizedRenderIdentity, actual []contract.LocalizedRenderResult) RenderReceiptAudit {
+	byKey := make(map[string]LocalizedRenderIdentity, len(expected))
+	for _, id := range expected {
+		byKey[id.String()] = id
+	}
+	var audit RenderReceiptAudit
+	seen := make(map[string]int, len(actual))
+	for _, rendered := range actual {
+		id := LocalizedRenderIdentityForResult(rendered)
+		key := id.String()
+		seen[key]++
+		if len(rendered.SHA256) != 64 || strings.TrimSpace(rendered.AssetID) == "" {
+			if want, ok := byKey[key]; ok {
+				audit.InvalidDigest = append(audit.InvalidDigest, want)
+			}
+		}
+	}
+	for key, id := range byKey {
+		switch seen[key] {
+		case 0:
+			audit.Missing = append(audit.Missing, id)
+		case 1:
+		default:
+			audit.Duplicate = append(audit.Duplicate, id)
+		}
+	}
+	return audit
+}
+
+// RenderReceiptKeyAudit is the durable form of RenderReceiptAudit. Expected
+// keys are JSON-encoded identities (one per acceptable window projection) and
+// are grouped by placement before comparison.
+type RenderReceiptKeyAudit struct {
+	Missing       []string
+	Duplicate     []string
+	InvalidDigest []string
+}
+
+func (a RenderReceiptKeyAudit) Complete() bool {
+	return len(a.Missing) == 0 && len(a.Duplicate) == 0 && len(a.InvalidDigest) == 0
+}
+
+func AuditRenderReceiptKeys(expected []string, actual []contract.LocalizedRenderResult) RenderReceiptKeyAudit {
+	allowed := make(map[string]map[string]struct{})
+	labels := make(map[string]string)
+	for _, raw := range expected {
+		id, err := decodeRenderIdentity(raw)
+		if err != nil {
+			continue
+		}
+		placement := id.placementKey()
+		if allowed[placement] == nil {
+			allowed[placement] = make(map[string]struct{})
+			labels[placement] = id.String()
+		}
+		allowed[placement][id.String()] = struct{}{}
+	}
+	var audit RenderReceiptKeyAudit
+	seen := make(map[string]int)
+	for _, rendered := range actual {
+		id := LocalizedRenderIdentityForResult(rendered)
+		placement := id.placementKey()
+		candidates, ok := allowed[placement]
+		if !ok || len(candidates) == 0 {
+			continue
+		}
+		if _, ok := candidates[id.String()]; !ok {
+			audit.InvalidDigest = append(audit.InvalidDigest, labels[placement]+" (unexpected window "+id.String()+")")
+			continue
+		}
+		seen[placement]++
+		if len(rendered.SHA256) != 64 || strings.TrimSpace(rendered.AssetID) == "" {
+			audit.InvalidDigest = append(audit.InvalidDigest, id.String())
+		}
+	}
+	for placement := range allowed {
+		switch seen[placement] {
+		case 0:
+			audit.Missing = append(audit.Missing, labels[placement])
+		case 1:
+		default:
+			audit.Duplicate = append(audit.Duplicate, labels[placement])
+		}
+	}
+	return audit
 }

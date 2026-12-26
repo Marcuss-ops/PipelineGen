@@ -26,6 +26,7 @@ import (
 	"time"
 
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
+	platformobs "github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
 // LocalizeInput is the fully-resolved input for one localization fan-out.
@@ -166,8 +167,10 @@ func RenderWidth(machineBound, requested int) (effective int, cramped bool) {
 		requested = DefaultRenderConcurrency
 	}
 	if machineBound > 0 && machineBound < requested {
+		platformobs.PublishRenderLane("resolved", machineBound)
 		return machineBound, true
 	}
+	platformobs.PublishRenderLane("resolved", requested)
 	return requested, false
 }
 
@@ -278,7 +281,9 @@ func (s *Service) Localize(ctx context.Context, in LocalizeInput) (*LocalizeResu
 			// GPU admission is held by the executor around Submit/Settle only;
 			// renderer.Render still compiles, wires and hashes outside that slot.
 			renderStart := time.Now().UTC()
+			exitRender := platformobs.EnterRenderUnit()
 			rendered, renderErr := s.renderer.Render(ctx, plan)
+			exitRender()
 			renderEnd := time.Now().UTC()
 			kernobs.RecordClipPhase(ctx, kernobs.ClipPhaseFFmpeg, renderStart, renderEnd, kernobs.StageStatusCompleted, renderErr)
 			releaseLocal()

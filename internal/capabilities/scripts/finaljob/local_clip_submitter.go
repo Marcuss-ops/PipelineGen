@@ -26,6 +26,7 @@ import (
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
 // LocalClipFinalizerConfig wires the local assembler.
@@ -64,6 +65,10 @@ type LocalClipSubmitter struct {
 	useNVENC bool
 	tempRoot string
 	run      func(ctx context.Context, name string, args ...string) error
+	// profileErr records a failed synthetic encode probe. A binary that merely
+	// LISTS h264_nvenc can still reject the exact -rc/-cq combination used by
+	// trim (SL-15); routing must know before the first real segment.
+	profileErr error
 }
 
 func ffmpegSupportsNVENC(path string) bool {
@@ -74,6 +79,23 @@ func ffmpegSupportsNVENC(path string) bool {
 	return strings.Contains(string(out), "h264_nvenc")
 }
 
+// probeVideoEncodeProfile runs one synthetic black frame through the exact
+// encode arguments used by trim. stdin/stdout are discarded and stderr is
+// bounded by the injected runner, so a broken driver fails before any real
+// source window has been cut.
+func probeVideoEncodeProfile(ctx context.Context, ffmpeg string, encodeArgs []string, run func(context.Context, string, ...string) error) error {
+	if run == nil {
+		return nil
+	}
+	args := []string{"-hide_banner", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=16x16:r=1", "-frames:v", "1"}
+	args = append(args, encodeArgs...)
+	args = append(args, "-f", "null", "-")
+	return run(ctx, ffmpeg, args...)
+}
+
+// NewLocalClipSubmitter wires the local submitter and verifies the selected
+// encoder profile with a one-frame probe. The probe is skipped for injected
+// runners so unit tests stay hermetic.
 func NewLocalClipSubmitter(cfg LocalClipFinalizerConfig) *LocalClipSubmitter {
 	ffmpeg := strings.TrimSpace(cfg.FFmpegPath)
 	if ffmpeg == "" {
@@ -108,7 +130,21 @@ func NewLocalClipSubmitter(cfg LocalClipFinalizerConfig) *LocalClipSubmitter {
 			return nil
 		}
 	}
-	return &LocalClipSubmitter{ffmpeg: ffmpeg, useNVENC: useNVENC, tempRoot: strings.TrimSpace(cfg.TempRoot), run: run}
+	submitter := &LocalClipSubmitter{ffmpeg: ffmpeg, useNVENC: useNVENC, tempRoot: strings.TrimSpace(cfg.TempRoot), run: run}
+	if cfg.Runner == nil {
+		probeCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if useNVENC {
+			if err := probeVideoEncodeProfile(probeCtx, ffmpeg, submitter.videoEncodeArgs("20", "4M"), run); err == nil {
+				return submitter
+			}
+		}
+		submitter.useNVENC = false
+		if err := probeVideoEncodeProfile(probeCtx, ffmpeg, submitter.videoEncodeArgs("20", "4M"), run); err != nil {
+			submitter.profileErr = err
+		}
+	}
+	return submitter
 }
 
 func (s *LocalClipSubmitter) videoEncodeArgs(cq string, maxRate string) []string {
@@ -499,10 +535,14 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 	if s.tempRoot == "" {
 		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: persistent temp root is not configured")
 	}
+	planStarted := time.Now()
 	placements, err := AssembleClipPlan(result)
+	observability.ObserveFinalJobPhase("plan", time.Since(planStarted))
 	if err != nil {
 		return contract.RemoteFinalJobResult{}, err
 	}
+	assemblyStarted := time.Now()
+	defer func() { observability.ObserveFinalJobPhase("trim_and_concat", time.Since(assemblyStarted)) }()
 	joinDir := filepath.Join(s.tempRoot, "pipelinegen-local-final", runID)
 	if err := os.MkdirAll(joinDir, 0o755); err != nil {
 		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: mkdir %s: %w", joinDir, err)

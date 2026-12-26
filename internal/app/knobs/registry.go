@@ -114,6 +114,18 @@ var registry = []Knob{
 		Description:    "Parallel stock-video extraction jobs.",
 	},
 	{
+		Name: "VELOX_MEDIA_CPU_BUDGET_PERCENT", Kind: KindConfig, Default: "80",
+		Owner:          "internal/platform/media/budget.go",
+		SafeProduction: "80",
+		Description:    "Share of hardware threads all media encoders/cutters may use together; capacity = floor(cores*pct/100)/encoder_threads.",
+	},
+	{
+		Name: "VELOX_MEDIA_BUDGET_MODE", Kind: KindConfig, Default: "shared",
+		Owner:          "internal/platform/media/budget.go",
+		SafeProduction: "shared",
+		Description:    "shared = one host-wide media admission budget; legacy = pre-2026-12-26 per-launcher bounds.",
+	},
+	{
 		Name: "VELOX_CREDENTIALS_FILE", Kind: KindConfig, Default: "credentials.json",
 		Owner:          "internal/platform/config/types_misc.go",
 		SafeProduction: "/etc/pipelinegen/credentials.json",

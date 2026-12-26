@@ -48,6 +48,7 @@ func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.
 	// promise for runs whose render dispatch was intentionally closed.
 	if (req.FinalJob && len(req.MediaPlan.PostSegments) > 0) || result.ExpectedRenderCount > 0 {
 		result.ExpectedRenderCount = renderunits.ExpectedRenderUnits(req, result.Scenes)
+		result.ExpectedRenderKeys = renderunits.ExpectedRenderKeys(req, result.Scenes)
 		if result.RenderMetrics != nil {
 			result.RenderMetrics.Expected = result.ExpectedRenderCount
 		}

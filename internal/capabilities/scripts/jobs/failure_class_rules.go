@@ -84,6 +84,15 @@ var failureRules = []failureRule{
 		Class:      job.FailureDeterministic,
 	},
 	// 2026-12-22 job-failure wave (typed codes + historical text anchors).
+	// SL-12: a deterministic short-scene verdict must not be retried as a
+	// provider timeout after the runner repaired it twice.
+	{
+		Name:    "script_scene_text_invalid",
+		Or:      true,
+		Codes:   []string{"SCRIPT_SCENE_TEXT_INVALID"},
+		Anchors: []string{"SCRIPT_SCENE_TEXT_INVALID"},
+		Class:   job.FailureDeterministic,
+	},
 	{
 		Name:    "visual_source_duration_unverified",
 		Or:      true,
@@ -211,6 +220,13 @@ var failureRules = []failureRule{
 		Codes:   []string{"TEXT_GENERATION_FAILED"},
 		Anchors: []string{"circuit breaker"},
 		Class:   job.FailureProvider,
+	},
+	{
+		Name:    "localized_render_repeated_stall",
+		Or:      true, // the typed code alone is sufficient; the message is optional
+		Codes:   []string{"LOCALIZED_RENDER_REPEATED_STALL"},
+		Anchors: []string{"localized_render_repeated_stall", "repeated_stall_skipped"},
+		Class:   job.FailureDeterministic,
 	},
 	{
 		Name:    "text_generation_no_model",

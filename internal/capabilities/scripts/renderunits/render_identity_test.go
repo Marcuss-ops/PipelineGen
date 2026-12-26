@@ -1,6 +1,8 @@
 package renderunits
 
 import (
+	"encoding/json"
+	"strings"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
@@ -56,5 +58,57 @@ func TestResolveOutputLanguageNormalizesDuplicateCandidatesDeterministically(t *
 	second, secondErr := ResolveOutputLanguage("", "", []contract.Language{"IT", "it"})
 	if firstErr != nil || secondErr != nil || first != "IT" || second != first {
 		t.Fatalf("first=%q (%v), second=%q (%v); duplicate normalized candidates must resolve stably", first, firstErr, second, secondErr)
+	}
+}
+
+// SL-14: equal counts are not proof of a complete render set. A duplicated
+// receipt for one placement and a missing receipt for another must be named.
+func TestAuditRenderReceiptsSeparatesMissingDuplicateAndInvalid(t *testing.T) {
+	expected := []LocalizedRenderIdentity{
+		LocalizedRenderIdentityForPlacement("c01", "it", "k1", 0, 0, 10_000_000),
+		LocalizedRenderIdentityForPlacement("c02", "it", "k2", 0, 0, 10_000_000),
+	}
+	good := func(id LocalizedRenderIdentity) contract.LocalizedRenderResult {
+		return contract.LocalizedRenderResult{
+			SceneID: id.SceneID, Language: contract.Language(id.Language), ClipID: id.ClipID,
+			PlacementIndex: id.PlacementIndex, SourceInUS: id.SourceInUS, SourceOutUS: id.SourceOutUS,
+			AssetID: "asset-" + id.ClipID, SHA256: strings.Repeat("a", 64),
+		}
+	}
+	actual := []contract.LocalizedRenderResult{good(expected[0]), good(expected[0]), good(expected[1])}
+	actual[2].SHA256 = "short"
+	audit := AuditRenderReceipts(expected, actual)
+	if len(audit.Duplicate) != 1 || len(audit.InvalidDigest) != 1 {
+		t.Fatalf("audit = %+v, want one duplicate and one invalid digest", audit)
+	}
+	if audit.Complete() {
+		t.Fatal("audit with a duplicate must not be complete")
+	}
+}
+
+func TestAuditRenderReceiptKeysDurableProjection(t *testing.T) {
+	id := LocalizedRenderIdentityForPlacement("c01", "it", "k1", 0, 0, 10_000_000)
+	raw, err := json.Marshal(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	receipt := contract.LocalizedRenderResult{
+		SceneID: id.SceneID, Language: contract.Language(id.Language), ClipID: id.ClipID,
+		PlacementIndex: id.PlacementIndex, SourceInUS: id.SourceInUS, SourceOutUS: id.SourceOutUS,
+		AssetID: "asset-k1", SHA256: strings.Repeat("a", 64),
+	}
+	if got := AuditRenderReceiptKeys([]string{string(raw)}, []contract.LocalizedRenderResult{receipt}); !got.Complete() {
+		t.Fatalf("matching durable projection must be complete: %+v", got)
+	}
+	if got := AuditRenderReceiptKeys([]string{string(raw)}, nil); len(got.Missing) != 1 {
+		t.Fatalf("missing receipt = %+v", got)
+	}
+	receipt.SHA256 = "short"
+	if got := AuditRenderReceiptKeys([]string{string(raw)}, []contract.LocalizedRenderResult{receipt}); len(got.InvalidDigest) != 1 {
+		t.Fatalf("invalid digest = %+v", got)
+	}
+	dupes := AuditRenderReceiptKeys([]string{string(raw)}, []contract.LocalizedRenderResult{receipt, receipt})
+	if len(dupes.Duplicate) != 1 {
+		t.Fatalf("duplicate = %+v", dupes)
 	}
 }

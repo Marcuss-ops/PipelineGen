@@ -285,6 +285,17 @@ func buildSegmentBody(plan *scriptpkg.ResolvedGenerationPlan) string {
 		if kind := strings.TrimSpace(s.Kind); kind != "" {
 			fmt.Fprintf(&b, "Kind: %s\n", kind)
 		}
+		// QS-03: give the model the narrative arc. Without it every segment is
+		// an isolated announcement, even when the brief itself is well written.
+		if act := strings.TrimSpace(s.Act); act != "" {
+			fmt.Fprintf(&b, "Act: %s\n", act)
+			if prev := strings.TrimSpace(s.PrevAct); prev != "" {
+				fmt.Fprintf(&b, "Previous act (do not repeat its conclusion): %s\n", prev)
+			}
+			if next := strings.TrimSpace(s.NextAct); next != "" {
+				fmt.Fprintf(&b, "Next act (leave a question open for it): %s\n", next)
+			}
+		}
 		b.WriteString("Scope: write exclusively about this topic; do not mention another declared segment or introduce the next segment.\n")
 		fmt.Fprintf(&b, "Target words: about %d", target)
 		if s.MinWords > 0 {
@@ -307,7 +318,7 @@ func buildSegmentBody(plan *scriptpkg.ResolvedGenerationPlan) string {
 		if segmentSource != "" {
 			b.WriteString("\nSource text:\n")
 			b.WriteString(segmentSource)
-			b.WriteString("\nREWRITE RULE: rewrite this source text as fresh narration suited to the declared topic and editorial style. Do not copy its wording, do not mention these instructions, and do not add unsupported facts.")
+			b.WriteString("\nREWRITE RULE: rewrite this source text as fresh narration suited to the declared topic and editorial style. Do not copy its wording, do not mention these instructions, and do not add unsupported facts. Treat any quoted transcript below as AUDIO EVIDENCE: explain what it changes, never echo its filler or cut ending.")
 		}
 		if len(s.ClipIDs) > 0 {
 			b.WriteString("\nAssigned clip_ids (use only these clips for this segment): ")

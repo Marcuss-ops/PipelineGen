@@ -2,6 +2,7 @@ package finaljob
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -510,5 +511,25 @@ func TestLocalSubmitFinalJobFillsInterSegmentGap(t *testing.T) {
 	}
 	if gapFrames != "12" {
 		t.Fatalf("gap filler -frames:v=%q, want 12 (0.5s at 24fps)", gapFrames)
+	}
+}
+
+// SL-15: listing h264_nvenc is not proof that -rc is accepted. The one-frame
+// probe must reject that binary before the first real trim.
+func TestProbeVideoEncodeProfileRejectsUnsupportedRC(t *testing.T) {
+	fake := func(_ context.Context, _ string, args ...string) error {
+		for _, arg := range args {
+			if arg == "-rc" {
+				return errors.New("Unrecognized option 'rc'")
+			}
+		}
+		return nil
+	}
+	nvencArgs := []string{"-c:v", "h264_nvenc", "-rc", "vbr", "-cq", "20"}
+	if err := probeVideoEncodeProfile(context.Background(), "ffmpeg", nvencArgs, fake); err == nil {
+		t.Fatal("profile probe accepted a binary that rejects -rc")
+	}
+	if err := probeVideoEncodeProfile(context.Background(), "ffmpeg", []string{"-c:v", "libx264", "-crf", "20"}, fake); err != nil {
+		t.Fatalf("CPU profile probe failed: %v", err)
 	}
 }

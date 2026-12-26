@@ -7,6 +7,7 @@ import (
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"go.uber.org/zap"
 )
 
@@ -62,6 +63,14 @@ func (r *Runner) recordAudioCompileOperations(ctx context.Context, t AudioCompil
 // operation owning it, which is why a 14 s timeline could show 24 s of
 // audio_compile with only ~1.6 s explained.
 func (r *Runner) recordAudioRenderOperations(ctx context.Context, m contract.AudioPipelineMetrics) {
+	mode := "single_pass"
+	if m.AudioEncodeSegments > 1 {
+		mode = "segmented"
+	}
+	observability.PublishAudioPath(mode, "tts", m.TTSMS)
+	observability.PublishAudioPath(mode, "mix", m.MixMS)
+	observability.PublishAudioPath(mode, "aac_encode", m.AACEncodeMS)
+	observability.PublishAudioPath(mode, "total", m.TotalMS)
 	r.recordAudioOperation(ctx, "audio_prepare", "rust", m.PrepareMS)
 	r.recordAudioOperation(ctx, "audio_loudness", "rust", m.LoudnessMS)
 	r.recordAudioOperation(ctx, "mix", "audio", m.MixMS)

@@ -16,6 +16,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"go.uber.org/zap"
+	"go.uber.org/zap/zapcore"
 )
 
 // resolveOverlays seals a plan's REUSED overlay lineages into the compile
@@ -123,6 +124,8 @@ type RenderPlanExecutor struct {
 	// around Materialize: the download must not consume a GPU admission slot
 	// (CR-14). Nil means no external gate (tests/legacy callers).
 	gpuGate chan struct{}
+	// breaker stops a third identical failed attempt on the same sealed plan.
+	breaker *renderFailureBreaker
 }
 
 // NewRenderPlanExecutor builds the bridge. profile is normalized to defaults
@@ -132,7 +135,7 @@ func NewRenderPlanExecutor(renderer cliprender.RenderExecutor, profile mediaexec
 	if log == nil {
 		log = zap.NewNop()
 	}
-	return &RenderPlanExecutor{renderer: renderer, profile: profile.WithDefaults(), log: log}
+	return &RenderPlanExecutor{renderer: renderer, profile: profile.WithDefaults(), log: log, breaker: newRenderFailureBreaker()}
 }
 
 var _ localization.RenderPlanExecutor = (*RenderPlanExecutor)(nil)
@@ -187,12 +190,27 @@ func (a *RenderPlanExecutor) logPhase(phase, planID string, fields ...zap.Field)
 // instead of scattering the failure across Info-level progress lines that an
 // operator had to join by hand.
 func (a *RenderPlanExecutor) logPhaseFailure(phase, planID string, fields ...zap.Field) {
+	if a != nil && !hasEndpointIncidentField(fields) {
+		a.breaker.Record(planID, phase)
+	}
 	all := append([]zap.Field{
 		zap.String("subsystem", "localization_render"),
 		zap.String("phase", phase),
 		zap.String("plan_revision", planID),
 	}, fields...)
 	a.log.Warn("clip.render.localization.failed", all...)
+}
+
+func hasEndpointIncidentField(fields []zap.Field) bool {
+	for _, field := range fields {
+		if field.Type != zapcore.ErrorType {
+			continue
+		}
+		if err, ok := field.Interface.(error); ok && IsEndpointIncident(err) {
+			return true
+		}
+	}
+	return false
 }
 
 // Execute maps the sealed render.RenderPlan + subtitle ASS into a concrete
@@ -267,6 +285,10 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 		return localization.RenderFacts{}, fmt.Errorf("localization: render plan has no source manifest entry")
 	}
 	src := plan.Manifest[0]
+	if err := a.breaker.Allow(plan.Revision); err != nil {
+		a.logPhaseFailure("repeated_stall_skipped", plan.Revision, zap.Error(err))
+		return localization.RenderFacts{}, err
+	}
 	if src.Path == "" || src.SHA256 == "" {
 		a.logPhaseFailure("validate_failed", plan.Revision, zap.String("reason", "incomplete_source"))
 		return localization.RenderFacts{}, fmt.Errorf("localization: render plan source is incomplete")
@@ -389,6 +411,8 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 	renderStart := time.Now()
 	a.logPhase("render_start", plan.Revision,
 		zap.String("output_path", clipPlan.OutputPath),
+		zap.String("source_asset_id", src.AssetID),
+		zap.String("source_sha256", src.SHA256),
 	)
 	// Drive the same Submit/Settle continuation every other caller uses. The
 	// blocking Render form was DELETED in the 2026-09-13 audit: localized
@@ -432,7 +456,11 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 	releaseGPU()
 	renderMS := time.Since(renderStart).Milliseconds()
 	if err != nil {
-		a.logPhaseFailure("render_failed", plan.Revision, zap.Int64("duration_ms", renderMS), zap.Error(err))
+		a.logPhaseFailure("render_failed", plan.Revision,
+			zap.Int64("duration_ms", renderMS),
+			zap.String("source_sha256", src.SHA256),
+			zap.Error(err),
+		)
 		return localization.RenderFacts{}, fmt.Errorf("localization: execute clip render: %w", err)
 	}
 	if outcome == nil || outcome.SizeBytes <= 0 {
@@ -483,6 +511,7 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 		zap.Bool("certified_digest_reused", certifiedDigest),
 	)
 	totalMS := compileMS + renderMS + hashMS
+	a.breaker.Reset(plan.Revision)
 	a.log.Info("clip.render.localization.completed",
 		zap.String("subsystem", "localization_render"),
 		zap.String("plan_revision", plan.Revision),

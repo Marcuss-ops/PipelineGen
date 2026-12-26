@@ -46,8 +46,14 @@ type ScriptSegment struct {
 	// default/omitted inherits the GenerationItemV2 setting.
 	OverlayCategories map[OverlayCategory]Toggle `json:"overlay_categories,omitempty"`
 	Topic             string                     `json:"topic"`
-	SourceText        string                     `json:"source_text,omitempty"`
-	ClipIDs           []string                   `json:"clip_ids,omitempty"`
+	// Act/PrevAct/NextAct carry the editorial arc into the generation prompt
+	// (QS-03, 2026-12-26). They are optional: payloads without an arc keep
+	// their historical behaviour.
+	Act        string   `json:"act,omitempty"`
+	PrevAct    string   `json:"prev_act,omitempty"`
+	NextAct    string   `json:"next_act,omitempty"`
+	SourceText string   `json:"source_text,omitempty"`
+	ClipIDs    []string `json:"clip_ids,omitempty"`
 	// StockClipIDs marks, per clip, the clip_ids owned by this segment that
 	// are used AS STOCK: the clip's original audio joins the generated
 	// voiceover mix at full original volume, while its video is never

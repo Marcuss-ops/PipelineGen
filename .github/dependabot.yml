@@ -28,6 +28,21 @@ version: 2
 #   6. The yt-dlp Dockerfile ARG is explicitly ignored by the Docker
 #      ecosystem because we pin a verified official release manually.
 updates:
+  # ── Python TTS bridge ──────────────────────────────────────────
+  - package-ecosystem: "pip"
+    directory: "/scripts"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Rome"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(tts)"
+    labels:
+      - "dependencies"
+      - "tts"
+
   # ── Go modules ────────────────────────────────────────────────
   - package-ecosystem: "gomod"
     directory: "/"

@@ -39,6 +39,16 @@ di del della dei delle che con per tra fra sul sulla nel nella non una uno gli l
 and come piu piu' anche dove quando essere stato stata sono era erano suo sua loro
 """.split()
 )
+# The attribution sentence written by clips_enrich_editorial.py::compose is
+# embedding context, not a taxonomy. These tokens leaked into topics/tags of
+# the 2026-12-26 batch because _vec_words tokenized vector_description.
+BOILERPLATE_TAGS = set(
+    "questo questa video canale youtube dedicato segmento parla spiegazione "
+    "entita parole chiave descrizione basa trascrizione sorgente titolo clip "
+    "presentato sintetizza mantenere retrieval semantico ancorato fonte".split()
+)
+TERM_RE = re.compile(r"[A-Za-zÀ-ÿ0-9][A-Za-zÀ-ÿ0-9'’\-]*")
+SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 KIND_KEYS = {
     "clips": ("clips", "clip_id"),
@@ -350,15 +360,68 @@ def audit_coverage(ed: dict, duration_s: float) -> dict:
 # --------------------------------------------------------------------------
 # Build
 # --------------------------------------------------------------------------
-def _vec_words(item: dict) -> list:
+def _clean_term(word: str) -> str:
+    return word.strip(".,:;!?«»\"'()[]").strip()
+
+
+def topic_terms(item: dict, editorial: dict) -> list:
+    """Tags/topics from the segment's own content and named entities.
+
+    `vector_description` is deliberately NOT a source: it is an embedding
+    string whose first 30 words are a fixed attribution boilerplate.
+    """
+    sources = [
+        item.get("topic", ""),
+        item.get("summary", ""),
+        " ".join(str(p) for p in (editorial.get("mentioned_people") or []) if p),
+        " ".join(str(k) for k in (editorial.get("editorial_topics") or []) if k),
+    ]
     seen, out = set(), []
-    for w in item.get("vector_description", "").replace(",", " ").split():
-        key = w.lower().strip(".;:")
-        if len(key) <= 2 or key in STOP or key in seen:
+    for raw in TERM_RE.findall(" ".join(sources)):
+        word = _clean_term(raw)
+        key = word.casefold()
+        if len(key) < 4 or key in STOP or key in BOILERPLATE_TAGS:
+            continue
+        if key.isdigit() or key in seen:
             continue
         seen.add(key)
-        out.append(w)
-    return out[:24]
+        out.append(word)
+        if len(out) >= 24:
+            break
+    return out
+
+
+def full_sentence_topic(topic: str) -> str:
+    text = re.sub(r"\s+", " ", str(topic or "")).strip()
+    if not text:
+        return ""
+    sentences = [s for s in SENTENCE_RE.split(text) if s]
+    if sentences:
+        return sentences[0].strip()
+    if len(text) > 160:
+        return text[:160].rsplit(" ", 1)[0].rstrip(" ,;") + "…"
+    return text
+
+
+def full_summary(summary: str, max_chars: int = 280) -> str:
+    text = re.sub(r"\s+", " ", str(summary or "")).strip()
+    sentences = [s for s in SENTENCE_RE.split(text) if s]
+    out = " ".join(sentences[:2]).strip()
+    if len(out) > max_chars:
+        out = out[:max_chars].rsplit(" ", 1)[0].rstrip(" ,;") + "…"
+    return out
+
+
+def validate_segment_metadata(seg: dict) -> list:
+    errs = []
+    if not seg.get("name"):
+        errs.append("segment name is empty")
+    bad = sorted(BOILERPLATE_TAGS.intersection(t.casefold() for t in seg.get("tags", [])))
+    if bad:
+        errs.append("tags contain attribution boilerplate: " + ", ".join(bad))
+    if len([t for t in seg.get("topics", []) if len(t) >= 4]) < 2:
+        errs.append("topics do not carry at least two informative terms")
+    return errs
 
 
 def _item_id(item: dict, kind: str):
@@ -569,20 +632,24 @@ def _process_editorial(job_dir: pathlib.Path, path: pathlib.Path, *,
                 warnings.append(
                     f"{ident}: dichiarata {declared:g}s, finale {dur_r:.0f}s ({start_fmt}-{end_fmt})"
                 )
+            terms = topic_terms(item, ed)
             seg = {
                 "start": start_fmt,
                 "end": end_fmt,
-                "name": item["topic"],
+                "name": full_sentence_topic(item.get("topic", "")),
                 "category": category,
                 "source_title": ed["title"],
                 "source_channel": ed.get("channel", ""),
-                "summary": item.get("summary", ""),
-                "topics": [item["topic"].strip("«» ")] + _vec_words(item),
-                "tags": _vec_words(item),
+                "summary": full_summary(item.get("summary", "")),
+                "topics": [full_sentence_topic(item.get("topic", ""))] + terms,
+                "tags": terms,
                 "speakers": (item["speakers"] if "speakers" in item
                              else ed.get("speakers", [])),
                 "mentioned_people": ed.get("mentioned_people", []),
             }
+            metadata_errors = validate_segment_metadata(seg)
+            if metadata_errors:
+                errors.append(f"{ident}: " + "; ".join(metadata_errors))
             if not cue_list and not ed.get("blind"):
                 raise SystemExit(
                     f"{vid}: nessun cue nel trascritto; imposta \"blind\": true nell'editoriale"

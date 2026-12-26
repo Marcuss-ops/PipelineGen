@@ -7,6 +7,7 @@ import (
 
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 	renderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 	"github.com/Marcuss-ops/PipelineGen/pkg/corid"
 	queueclient "github.com/Marcuss-ops/RenderingGen/queue/client"
 )
@@ -97,6 +98,11 @@ func (e *ClipRenderExecutor) submit(ctx context.Context, plan cliprender.ClipRen
 		if !errors.Is(submitErr, renderqueue.ErrJobExists) && !errors.Is(submitErr, renderqueue.ErrRenderRequestConflict) {
 			return "", fmt.Errorf("renderinggen clip executor: submit: %w", submitErr)
 		}
+		reason := "job_exists"
+		if errors.Is(submitErr, renderqueue.ErrRenderRequestConflict) {
+			reason = "request_conflict"
+		}
+		observability.RenderSubmitIdentityTotal.WithLabelValues(reason).Inc()
 		existing, getErr := e.queue.Get(ctx, renderJobID)
 		if getErr != nil {
 			return "", fmt.Errorf("renderinggen clip executor: submit: %w", submitErr)
@@ -109,6 +115,7 @@ func (e *ClipRenderExecutor) submit(ctx context.Context, plan cliprender.ClipRen
 			if renewal >= maxCancelledIdentityRenewals {
 				return "", fmt.Errorf("renderinggen clip executor: %s has too many cancelled attempts", plan.RunID)
 			}
+			observability.RenderSubmitIdentityTotal.WithLabelValues("cancelled_tombstone").Inc()
 			renewed, renewErr := resolveRenderJobID(ctx, e.queue, plan.RunID)
 			if renewErr != nil {
 				return "", fmt.Errorf("renderinggen clip executor: %w", renewErr)

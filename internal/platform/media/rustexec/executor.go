@@ -12,6 +12,7 @@ import (
 	"sync"
 	"time"
 
+	mediabudget "github.com/Marcuss-ops/PipelineGen/internal/platform/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/rustworker"
 	"go.uber.org/zap"
 )
@@ -47,6 +48,9 @@ type Executor struct {
 	runnerPool  chan RustProcessRunner
 	outputLimit int64
 	timeout     time.Duration
+	// budget is set only by the production constructor. Test constructors keep
+	// it nil so their own bounded runner pools remain the sole gate.
+	budget *mediabudget.MediaBudget
 }
 
 type rustExecutionTimeoutContextKey struct{}
@@ -59,7 +63,16 @@ func withRustExecutionTimeout(ctx context.Context, timeout time.Duration) contex
 }
 
 func NewExecutor(binaryPath, ffmpegPath string, log *zap.Logger) *Executor {
-	return NewExecutorWithLimit(binaryPath, ffmpegPath, configuredExecutionSlots(), log)
+	budget := mediabudget.Shared()
+	slots := configuredExecutionSlots()
+	if mediabudget.EncodingMode() != "legacy" && slots > budget.Capacity() {
+		slots = budget.Capacity()
+	}
+	executor := NewExecutorWithLimit(binaryPath, ffmpegPath, slots, log)
+	if executor != nil {
+		executor.budget = budget
+	}
+	return executor
 }
 
 // configuredExecutionSlots controls bounded media concurrency without making
@@ -160,7 +173,17 @@ func (e *Executor) Run(ctx context.Context, input []byte) ([]byte, []byte, error
 		runCtx, cancel = context.WithTimeout(ctx, timeout)
 	}
 	defer cancel()
-	// Single admission control: the runner pool IS the concurrency bound.
+	// The shared media budget is the host-wide bound; the runner pool below is
+	// only the set of warm Rust processes. In legacy mode the pool stays the
+	// historical sole bound for this executor.
+	if e.budget != nil && mediabudget.EncodingMode() != "legacy" {
+		release, err := e.budget.Acquire(runCtx)
+		if err != nil {
+			return nil, nil, fmt.Errorf("acquire media execution budget: %w", err)
+		}
+		defer release()
+	}
+	// Within a budget slot, the runner pool selects a warm process.
 	// The previous design stacked a ResourceLimiter of the same capacity in
 	// front of the pool, so each request queued twice for the same slot while
 	// holding a limiter slot during the pool wait — a second queue with no

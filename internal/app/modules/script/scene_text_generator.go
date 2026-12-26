@@ -282,18 +282,27 @@ func (g *SceneTextGenerator) RepairSceneTextWithinBounds(
 		brief = fmt.Sprintf("Compress only the existing scene narration below from %d words into between %d and %d words. Keep every fact, name, date and quotation unchanged; remove repetition, filler and redundant phrasing; do not add new facts. Attempt %d of 2. Existing narration:\n\n%s",
 			currentWords, minimumWords, maximumWords, attempt, current)
 	} else {
-		target = minimumWords + minimumWords/10
-		if target < minimumWords+25 {
-			target = minimumWords + 25
+		// SL-12: a 35/45-word scene needs TEN words, not a fresh 70-word
+		// paragraph. Aim at the measured deficit plus a small buffer, capped
+		// by the declared bounds, so the repair stays minimal and facts are
+		// less likely to drift.
+		deficit := minimumWords - currentWords
+		if deficit < 1 {
+			deficit = 1
 		}
-		if req.ScriptParams.SegmentWords > target && (maximumWords <= 0 || req.ScriptParams.SegmentWords <= maximumWords) {
-			target = req.ScriptParams.SegmentWords
+		buffer := deficit / 3
+		if buffer > 5 {
+			buffer = 5
+		}
+		target = currentWords + deficit + buffer
+		if target < minimumWords {
+			target = minimumWords
 		}
 		if maximumWords > 0 && target > maximumWords {
 			target = maximumWords
 		}
-		brief = fmt.Sprintf("Expand only the existing scene narration below. Keep every fact, name, date and quotation unchanged; do not add new facts. Attempt %d of 2 must reach at least %d words and should read as natural spoken prose. Existing narration:\n\n%s",
-			attempt, minimumWords, current)
+		brief = fmt.Sprintf("Add only about %d words to the existing scene narration below. Keep every existing word, fact, name, date and quotation unchanged; do not add new claims. Attempt %d of 2 must reach at least %d words%s and should read as natural spoken prose. Existing narration:\n\n%s",
+			deficit, attempt, minimumWords, maxWordsHint(maximumWords), current)
 	}
 	if len(requiredFacts) > 0 {
 		brief += fmt.Sprintf("\nEvery required fact must appear verbatim: %s.", strings.Join(requiredFacts, "; "))
@@ -756,3 +765,10 @@ func (g *SceneTextGenerator) runSceneSegmentWorkers(ctx context.Context, segment
 }
 
 // resolveSceneWorkers applies the request and Engine concurrency ceilings.
+
+func maxWordsHint(maximumWords int) string {
+	if maximumWords <= 0 {
+		return ""
+	}
+	return fmt.Sprintf(" and stay below %d", maximumWords)
+}

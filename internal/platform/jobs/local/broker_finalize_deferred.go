@@ -19,9 +19,11 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
 // deferredDriveJobType is the only job type whose finalize artifacts defer
@@ -91,6 +93,8 @@ func (b *Broker) stageDeferredDrivePublication(ctx context.Context, jobID string
 	if b.deferredDriveStore == nil {
 		return finalization.FinalizeDriveDeliveryRequest{}, fmt.Errorf("broker: deferred Drive publication is not wired")
 	}
+	stageStarted := time.Now()
+	defer func() { observability.ObserveFinalJobDelivery("drive_publication", time.Since(stageStarted)) }()
 	file, err := os.Open(va.LocalPath)
 	if err != nil {
 		return finalization.FinalizeDriveDeliveryRequest{}, fmt.Errorf("broker: open staged artifact %q: %w", va.ArtifactID, err)

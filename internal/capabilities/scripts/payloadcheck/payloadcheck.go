@@ -19,6 +19,7 @@ import (
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/usecase/gencore"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -77,6 +78,10 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 			ref = fmt.Sprintf("items[%d]", i)
 		}
 		out = append(out, segmentBudgetFindings(ref, item.Model, item.ScriptParams.Segments, item.ScriptParams.SourceTextVerbatim, item.ScriptParams.AutoBeats, true)...)
+		// QT-REG-01: the same anti-template gate used by the generation
+		// validator runs here so `velox preflight`, payloadlint and the HTTP
+		// submit boundary reject the same body.
+		out = append(out, gencore.AntiTemplateFindings(item.ScriptParams.Segments, ref)...)
 		out = append(out, stockBindingErrors(item, ref)...)
 		// The delivery-contract and media-mode contradictions are hard gates at
 		// SUBMIT time only: the archive lint keeps historical payloads readable,

@@ -38,6 +38,7 @@
 package artifacts
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -193,3 +194,31 @@ func NewLocalStore(cfg Config) (*LocalStore, error) {
 // staging.Stager port. Drift in the method set is a build failure,
 // not a runtime panic.
 var _ staging.Stager = (*LocalStore)(nil)
+
+// ensurePartialDir recreates the structural .partial directory when an
+// external cleanup removed it. It never repairs a missing or non-directory
+// workspace, and it keeps collision, permission and space errors distinct.
+func (s *LocalStore) ensurePartialDir() error {
+	wsInfo, err := os.Stat(s.workspace)
+	if err != nil {
+		return fmt.Errorf("%w: workspace %q: %v", staging.ErrStagerWorkspaceMissing, s.workspace, err)
+	}
+	if !wsInfo.IsDir() {
+		return fmt.Errorf("%w: workspace %q is not a directory", staging.ErrStagerWorkspaceMissing, s.workspace)
+	}
+	partial := filepath.Join(s.workspace, partialDirName)
+	info, err := os.Stat(partial)
+	if err == nil {
+		if !info.IsDir() {
+			return fmt.Errorf("%w: %q is not a directory", staging.ErrStagerWorkspaceMissing, partial)
+		}
+		return nil
+	}
+	if !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("staging: inspect %q: %w", partial, err)
+	}
+	if err := os.Mkdir(partial, 0o700); err != nil && !errors.Is(err, os.ErrExist) {
+		return fmt.Errorf("%w: recreate %q: %v", staging.ErrStagerWorkspaceMissing, partial, err)
+	}
+	return nil
+}

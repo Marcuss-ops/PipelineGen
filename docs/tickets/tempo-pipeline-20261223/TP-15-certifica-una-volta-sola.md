@@ -138,3 +138,20 @@ Evidenza live parziale (23/12 11:39Z): il servizio attivo (build dirty `a2b64265
 
 - `/metrics` (Bearer `METRICS_AUTH_TOKEN`) esposto dal processo `d4daf1113`; dopo il riavvio del 24/12 07:35Z i contatori `ffprobe_probe_total` non hanno ancora serie (nessun probe miss/hit registrato). I canary del 24/12 usano asset materializzati in cache e non generano probe ffprobe.
 - `video_certificate_cache_entries 0`, `ffprobe_inflight 0`. La misura sulla wave (276 segmenti) resta da fare dopo job reali con clip nuove.
+
+## Misura 2026-12-26 11:16Z — parziale, ticket resta APERTO
+
+Campionamento su servizio attivo (`/health` build `4b84f173f`, `git_dirty=false`):
+
+```text
+ffprobe_probe_total{cache="hit"} 1
+ffprobe_probe_total{cache="miss"} 502
+ffprobe_probe_seconds_count 502, sum 4371.9 s
+ffprobe_inflight 0
+video_certificate_cache_entries 503
+load average 21.75 / 38.02 / 38.44 (24 core)
+```
+
+La cache è attiva e persistente (voci ≈ miss + hit), ma **questi contatori cumulativi non dimostrano il criterio di chiusura**: servono delta su una wave controllata di 14 job / 276 segmenti con hit sui retry. Inoltre il load a 5/15 min (38) è sopra la soglia `load 1m < 8` del ticket: è la contesa FFmpeg descritta in [PA §2](../perf-audit-20261226/AUDIT-20261226-soluzioni-strutturali.md#2-p0--budget-cpu--media-globale), non un difetto della cache probe.
+
+**Non si chiude**: il ticket resta APERTO finché non esiste una wave controllata con delta `miss` e `ffprobe_seconds` misurati prima/dopo. Nessuna modifica al codice TP-15 in questa sessione.

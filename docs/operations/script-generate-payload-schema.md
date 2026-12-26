@@ -1609,3 +1609,9 @@ No job, binary or service was started to verify these local contract changes.
   `final_job=true` remote handoff (`REMOTE_RENDER_PENDING`, the attach-aware
   retry, and the `VELOX_FINAL_JOB_ATTACH_SECONDS` wait budget).
 - `docs/api/ACTIVE_API_GENERATED.md` — the generated route manifest.
+
+## QS-04 / QS-05 — epilogo e overlay derivati (2026-12-26)
+
+- Un epilogo di un payload QS deve avere 350–500 parole, almeno 3 date/cifre verificabili e zero massime generiche (`GenericEpilogueFindings` nel preflight).
+- `overlay_categories` non deve essere un default globale `disabled`: ogni categoria attiva deve corrispondere a un fatto presente nel `source_text` della stessa scena (`overlay_for_beat` nel contratto Python + validatore Go).
+- I campi opzionali `act`, `prev_act`, `next_act` dei segmenti alimentano il prompt di generazione: i payload senza atti mantengono il comportamento storico.

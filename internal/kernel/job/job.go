@@ -65,6 +65,27 @@ const (
 	StatusCancelled          Status = "CANCELLED"
 )
 
+// ElapsedMS returns wall-clock time from the first start to the terminal
+// instant, distinct from duration_ms (active attempt time). CANCELLED rows may
+// carry duration_ms=0 while still having a real wall interval; callers must
+// treat the boolean as "unknown" instead of coercing it to zero.
+func (j *Job) ElapsedMS() (int64, bool) {
+	if j == nil || j.StartedAt == nil {
+		return 0, false
+	}
+	end := j.CompletedAt
+	if end == nil {
+		end = j.CancelledAt
+	}
+	if end == nil && j.IsTerminal() {
+		end = &j.UpdatedAt
+	}
+	if end == nil || end.Before(*j.StartedAt) {
+		return 0, false
+	}
+	return end.Sub(*j.StartedAt).Milliseconds(), true
+}
+
 // IsTerminal returns true if the status is a final state.
 // SCHEDULED is NOT terminal: the job is waiting for its start time.
 // PARTIALLY_SUCCEEDED is terminal: the job finished, some artifacts

@@ -271,6 +271,29 @@ step_drain() {
   sleep "$DRAIN_SECONDS"
 }
 
+step_sync_tts_runtime() {
+  if [ "${DEPLOY_TTS_SYNC:-1}" = "0" ]; then
+    log "TTS runtime sync: skipped by DEPLOY_TTS_SYNC=0"
+    return 0
+  fi
+  local python_bin="${DEPLOY_TTS_PYTHON:-$ROOT_DIR/.venv-whisper/bin/python3}"
+  local requirements="$ROOT_DIR/scripts/requirements-tts.txt"
+  [ -x "$python_bin" ] || die "TTS Python runtime not found: $python_bin"
+  [ -f "$requirements" ] || die "TTS requirements not found: $requirements"
+  local expected installed
+  expected="$(sed -nE 's/^edge-tts==([0-9]+(\.[0-9]+){1,3})$/\1/p' "$requirements")"
+  [ -n "$expected" ] || die "requirements-tts.txt must contain one exact edge-tts pin"
+  installed="$("$python_bin" -c 'import importlib.metadata as m; print(m.version("edge-tts"))' 2>/dev/null || true)"
+  if [ "$installed" != "$expected" ]; then
+    log "TTS runtime: syncing edge-tts $installed -> $expected"
+    "$python_bin" -m pip install --disable-pip-version-check --no-cache-dir --requirement "$requirements" \
+      || die "failed to install the pinned Edge TTS runtime"
+    installed="$("$python_bin" -c 'import importlib.metadata as m; print(m.version("edge-tts"))' 2>/dev/null || true)"
+  fi
+  [ "$installed" = "$expected" ] || die "TTS runtime version mismatch: expected $expected, found ${installed:-missing}"
+  log "TTS runtime: edge-tts $installed verified"
+}
+
 # ── 4. restart ────────────────────────────────────────────────────────
 step_restart() {
   if [ "$SKIP_RESTART" = "1" ]; then
@@ -400,6 +423,7 @@ step_refresh_rust
 step_build
 step_install
 step_drain
+step_sync_tts_runtime
 step_restart
 step_wait_health
 step_identity

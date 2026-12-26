@@ -748,3 +748,53 @@ func TestBroker_CompleteWithArtifacts_RefreshesLeaseExpiryAfterPublish(t *testin
 			fin.lastLease.ExpiresAt, renewedExpiry, staleExpiry)
 	}
 }
+
+type ownershipRotatingPublisher struct {
+	store *stubJobStore
+}
+
+func (p *ownershipRotatingPublisher) Publish(_ context.Context, va finalization.VerifiedArtifact) (finalization.AssetLocation, error) {
+	rotated := *p.store.job
+	rotated.WorkerID = "w-2"
+	rotated.LeaseID = "lease-2"
+	p.store.job = &rotated
+	return finalization.AssetLocation{Provider: "drive", FileID: "f-" + va.ArtifactID, Action: finalization.PublishCreated}, nil
+}
+
+// SL-09: a long upload followed by a lease rotation must fail closed even if
+// the new owner refreshed the expiry. Comparing only the timestamp would let
+// two workers finalize the same job.
+func TestBroker_CompleteWithArtifacts_RejectsOwnershipRotationAfterUpload(t *testing.T) {
+	expiry := time.Now().UTC().Add(5 * time.Minute)
+	store := &stubJobStore{job: &job.Job{
+		ID: "job-rotation", Type: "script.generate", WorkerID: "w-1", LeaseID: "lease-1",
+		Revision: 1, RetryCount: 0, LeaseExpiry: &expiry,
+	}}
+	fin := &stubJobFinalizer{}
+	b := brokerForFinalize(assetfinalizer.NewArtifactPreparation(&ownershipRotatingPublisher{store: store}, nil), fin)
+	b.jobs = store
+
+	tmp := filepath.Join(t.TempDir(), "final.mp4")
+	payload := []byte("mp4")
+	if err := os.WriteFile(tmp, payload, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(payload)
+	staged, err := json.Marshal([]*remote.StagedArtifactReference{{
+		ArtifactID: "job-rotation:final", Destination: "youtube_clip", Path: tmp,
+		Filename: "final.mp4", MIMEType: "video/mp4", SizeBytes: 3,
+		SHA256: hex.EncodeToString(sum[:]), Required: true, DriveGroup: "job-rotation",
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = b.CompleteWithArtifacts(context.Background(), appjobs.CompleteWithArtifactsCommand{
+		WorkerID: "w-1", LeaseID: "lease-1", JobID: "job-rotation", ExpectedRevision: 1, StagedArtifacts: staged,
+	})
+	if err == nil || !errors.Is(err, job.ErrLeaseLost) {
+		t.Fatalf("ownership rotation err = %v, want ErrLeaseLost", err)
+	}
+	if fin.calls != 0 {
+		t.Fatal("stale uploader completed the job after lease rotation")
+	}
+}

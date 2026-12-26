@@ -12,7 +12,9 @@ from clips_payload_builder import (  # noqa: E402
     mmss,
     round_end_down,
     sec,
+    topic_terms,
     validate_payloads,
+    validate_segment_metadata,
     write_result,
 )
 
@@ -441,6 +443,49 @@ def test_validate_job_append_uses_its_own_editorial_cap(tmp_path):
     more_payload.write_text(json.dumps(doc))
     bad = validate_payloads(tmp_path)
     assert len(bad) == 1 and "-more.json" in bad[0] and "fuori [4,10]" in bad[0]
+
+
+def test_topic_terms_ignore_vector_description_boilerplate():
+    item = {
+        "topic": "Il tribunale respinge la richiesta di revisione.",
+        "summary": "L'avvocato Mettica parla di nuove carte del 2009.",
+        "vector_description": (
+            "In questo video del canale YouTube Tag24 (Depistaggio e frode), "
+            "dedicato a Garlasco, il segmento parla di: questo video canale "
+            "YouTube dedicato segmento parla. Entit\u00e0 e parole chiave: poi, giudice."
+        ),
+    }
+    tags = topic_terms(item, {"mentioned_people": ["Mettica"], "editorial_topics": ["garlasco"]})
+    lowered = {t.casefold() for t in tags}
+    for bad in ("questo", "video", "canale", "youtube", "dedicato", "segmento", "parla"):
+        assert bad not in lowered
+    assert "tribunale" in lowered and "mettica" in lowered
+
+
+def test_built_segment_metadata_comes_from_topic_not_vector(tmp_path):
+    _write_transcript(tmp_path, "test", "VID12345678", [(0.0, 20.0), (10.0, 30.0)])
+    item = _item("00:00", "00:10", "Il procuratore cita tre atti del processo del 2019.", 1)
+    item["vector_description"] = (
+        "In questo video del canale YouTube Tag24, dedicato a Garlasco, "
+        "il segmento parla di: questo video canale YouTube dedicato segmento parla."
+    )
+    ed = _editorial(clips=[item], duration_s=30)
+    path = _write_ed(tmp_path, ed)
+    results = _build_files(tmp_path, [path], enforce_coverage=False)
+    seg = results[0]["payload"]["segments"][0]
+    assert seg["name"] == "Il procuratore cita tre atti del processo del 2019."
+    all_tags = {t.casefold() for t in seg["tags"] + seg["topics"]}
+    assert not (all_tags & {"questo", "video", "canale", "youtube", "dedicato", "segmento", "parla"})
+    assert validate_segment_metadata(seg) == []
+
+
+def test_validate_segment_metadata_flags_attribution_boilerplate():
+    errs = validate_segment_metadata({
+        "name": "Una frase completa.",
+        "tags": ["questo", "video", "garlasco"],
+        "topics": ["Una frase completa.", "garlasco", "processo"],
+    })
+    assert any("attribution boilerplate" in e for e in errs)
 
 
 def test_item_speakers_override_empty_and_absent_uses_video_level(tmp_path):

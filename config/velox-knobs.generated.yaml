@@ -43,6 +43,18 @@ knobs:
     safe_production: "5"
     owner: "internal/platform/config/types.go"
     description: "Parallel stock-video extraction jobs."
+  VELOX_MEDIA_CPU_BUDGET_PERCENT:
+    kind: config
+    default: "80"
+    safe_production: "80"
+    owner: "internal/platform/media/budget.go"
+    description: "Share of hardware threads all media encoders/cutters may use together; capacity = floor(cores*pct/100)/encoder_threads."
+  VELOX_MEDIA_BUDGET_MODE:
+    kind: config
+    default: "shared"
+    safe_production: "shared"
+    owner: "internal/platform/media/budget.go"
+    description: "shared = one host-wide media admission budget; legacy = pre-2026-12-26 per-launcher bounds."
   VELOX_CREDENTIALS_FILE:
     kind: config
     default: "credentials.json"

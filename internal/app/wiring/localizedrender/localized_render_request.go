@@ -16,6 +16,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/subtitlegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
 )
@@ -425,20 +426,7 @@ func normalizeLocalizedRenderSourceWindow(in *scriptgeneration.LocalizedRenderIn
 }
 
 func validateLocalizedRenderSourceWindow(in scriptgeneration.LocalizedRenderInput) error {
-	if in.ClipDurationMS <= 0 {
-		return nil
-	}
-	if in.SourceOutMS > in.ClipDurationMS {
-		return fmt.Errorf(
-			"LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP: scene %q source_out_ms=%d exceeds clip_duration_ms=%d; the source ends at %dms",
-			in.SceneID, in.SourceOutMS, in.ClipDurationMS, in.ClipDurationMS)
-	}
-	if in.MaxDurationMS > in.ClipDurationMS {
-		return fmt.Errorf(
-			"LOCALIZED_RENDER_WINDOW_EXCEEDS_CLIP: scene %q max_duration_ms=%d exceeds clip_duration_ms=%d; bind stock or split the scene instead of asking the source for missing frames",
-			in.SceneID, in.MaxDurationMS, in.ClipDurationMS)
-	}
-	return nil
+	return kernelscript.ValidateLocalizedSourceWindow(in.SceneID, in.SourceInMS, in.SourceOutMS, in.ClipDurationMS, in.MaxDurationMS)
 }
 
 // validateLocalizedRenderEffects is the single early gate for the native clip

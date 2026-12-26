@@ -58,10 +58,26 @@ func (a *RemoteFinalJobAdapter) SubmitFinalJob(ctx context.Context, runID string
 // publishes to a channel still waits for the delivery plan: what it refuses to
 // wait for is the Drive copy, not a post the caller asked for.
 func (a *RemoteFinalJobAdapter) attachFinalJob(ctx context.Context, jobID string, budget time.Duration, req scriptgen.GenerateRequest) (remotejob.Result, error) {
+	var (
+		receipt remotejob.Result
+		err     error
+	)
 	if req.Delivery.WaitsForDriveDelivery() || len(req.PublishingTargets) > 0 {
-		return a.client.Attach(ctx, jobID, budget)
+		receipt, err = a.client.Attach(ctx, jobID, budget)
+	} else {
+		receipt, err = a.client.AttachRender(ctx, jobID, budget)
 	}
-	return a.client.AttachRender(ctx, jobID, budget)
+	if errors.Is(err, remotejob.ErrRemoteSpoolCASConflict) {
+		// A CAS conflict only says TWO writers raced; it does not say which
+		// won. Re-read the authoritative state once and accept only a verified
+		// terminal success with the same job id.
+		fresh, pollErr := a.client.Poll(ctx, jobID)
+		if pollErr == nil && strings.EqualFold(strings.TrimSpace(fresh.Status), "SUCCEEDED") && fresh.JobID == jobID {
+			return fresh, nil
+		}
+		return receipt, fmt.Errorf("spool CAS conflict for %s could not be reconciled: %w", jobID, err)
+	}
+	return receipt, err
 }
 
 // materializeFinalReceipt pulls the composite back to this host, unless the
@@ -436,6 +452,14 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: prepared.Status, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()},
 			fmt.Errorf("remote preparation %s is %s and must be replaced: %w", prepared.JobID, prepared.Status, scriptgen.ErrFinalJobStaleReceipt)
 	}
+	finalizeDigest, digestErr := RemotePrepareEnvelopeDigest(finalize)
+	if digestErr != nil {
+		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("hash final-job envelope: %w", digestErr)
+	}
+	if err := validateRemotePrepareReceipt(runID, prepared.JobID, finalizeDigest, time.Now()); err != nil {
+		return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, err
+	}
+	recordRemotePrepareReceipt(runID, prepared.JobID, finalizeDigest, time.Now())
 	if err := a.client.Finalize(ctx, prepared.JobID, finalize); err != nil {
 		err = finalJobCapabilityError(err)
 		receipt := scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}
@@ -445,6 +469,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		}
 		return receipt, err
 	}
+	clearRemotePrepareReceipt(runID, prepared.JobID)
 	return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: "RUNNING", ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, nil
 }
 

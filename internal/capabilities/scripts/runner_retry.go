@@ -35,7 +35,7 @@ func deriveErrorCode(err error, stage Stage) string {
 		switch code := stable.StableFailureCode(); code {
 		case "VISUAL_SOURCE_DURATION_UNVERIFIED", "FROZEN_PLAN_CHANGED",
 			"REMOTE_JOB_CANCELLED", "SOURCE_FRAME_GRID_MISMATCH",
-			"LOCALIZED_RENDER_ENQUEUE_FAILED":
+			"LOCALIZED_RENDER_ENQUEUE_FAILED", "SCRIPT_SCENE_TEXT_INVALID":
 			return code
 		}
 	}

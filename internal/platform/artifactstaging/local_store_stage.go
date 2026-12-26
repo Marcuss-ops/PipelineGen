@@ -105,6 +105,13 @@ func (s *LocalStore) Stage(ctx context.Context, in staging.StageInput) (*staging
 		}
 	}
 
+	// A cleanup sweep may have removed the structural directory after the
+	// constructor ran. Recreate ONLY that directory; a missing workspace or a
+	// permission error still fails closed.
+	if err := s.ensurePartialDir(); err != nil {
+		return nil, err
+	}
+
 	// Open .partial/<id>.tmp with O_EXCL + 0600. O_EXCL rejects
 	// the subtle "another Stage with the same ID is mid-flight"
 	// race (only one writer can hold the tmp file). The 0600 mode

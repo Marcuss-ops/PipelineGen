@@ -402,9 +402,10 @@ func VerifyFinalJobRuntimeAssetAvailability(ctx context.Context, assets []kernel
 		return nil
 	}
 	type availabilityCheck struct {
-		assetID string
-		sha     string
-		size    int64
+		assetID   string
+		sha       string
+		size      int64
+		sourceURI string
 	}
 	checks := make([]availabilityCheck, 0, len(assets))
 	seen := make(map[string]int64, len(assets))
@@ -420,7 +421,7 @@ func VerifyFinalJobRuntimeAssetAvailability(ctx context.Context, assets []kernel
 			continue
 		}
 		seen[sha] = asset.SizeBytes
-		checks = append(checks, availabilityCheck{assetID: asset.AssetID, sha: sha, size: asset.SizeBytes})
+		checks = append(checks, availabilityCheck{assetID: asset.AssetID, sha: sha, size: asset.SizeBytes, sourceURI: strings.TrimSpace(asset.SourceURI)})
 	}
 	if len(checks) == 0 {
 		return nil
@@ -443,6 +444,13 @@ func VerifyFinalJobRuntimeAssetAvailability(ctx context.Context, assets []kernel
 			}
 			if err := ensureFinalJobObjectStored(ctx, check.sha, check.size); err != nil {
 				failures[index] = fmt.Errorf("final_job runtime asset %q is not available for handoff: %w", check.assetID, err)
+				return
+			}
+			// SL-17: the Master resolves velox-asset:// through the bridge at
+			// the SIGNED SOURCE URI, not through the producer's local cache.
+			// A local HEAD is not enough when the bridge endpoint is 404.
+			if err := verifyRuntimeAssetSourceURI(ctx, check.sourceURI); err != nil {
+				failures[index] = fmt.Errorf("final_job runtime asset %q source_uri is not reachable by the Master: %w", check.assetID, err)
 			}
 		})
 	}
@@ -521,4 +529,32 @@ func finalJobRenderArtifactRef(ctx context.Context, artifact *contract.RenderArt
 		}
 	}
 	return ref, nil
+}
+
+// verifyRuntimeAssetSourceURI probes the exact locator the consumer resolves.
+// An empty URI is left to the objectstore check; a non-HTTP scheme is a
+// deliberate bridge placeholder and is also left alone.
+func verifyRuntimeAssetSourceURI(ctx context.Context, sourceURI string) error {
+	if sourceURI == "" {
+		return nil
+	}
+	parsed, err := url.Parse(sourceURI)
+	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") {
+		return nil
+	}
+	probeCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(probeCtx, http.MethodHead, sourceURI, nil)
+	if err != nil {
+		return err
+	}
+	resp, err := finalJobObjectStoreHeadClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("HEAD %s: HTTP %d", parsed.Host, resp.StatusCode)
+	}
+	return nil
 }

@@ -15,6 +15,8 @@ a registry entry.
 | `VELOX_ASSET_PREWARM_MAX_BYTES` | config | 2147483648 | `internal/app/modules/script/remote_final_job_prewarm.go` | 2147483648 | Byte budget for speculative stock-pool prewarm; mandatory intro/outro and explicit stock bindings are always offered. |
 | `VELOX_CONCURRENT_OLLAMA_CALLS` | config | 4 | `internal/platform/config/types.go` | 4 | Parallel Ollama calls allowed per host. |
 | `VELOX_CONCURRENT_VIDEO_EXTRACTS` | config | 5 | `internal/platform/config/types.go` | 5 | Parallel stock-video extraction jobs. |
+| `VELOX_MEDIA_CPU_BUDGET_PERCENT` | config | 80 | `internal/platform/media/budget.go` | 80 | Share of hardware threads all media encoders/cutters may use together; capacity = floor(cores*pct/100)/encoder_threads. |
+| `VELOX_MEDIA_BUDGET_MODE` | config | shared | `internal/platform/media/budget.go` | shared | shared = one host-wide media admission budget; legacy = pre-2026-12-26 per-launcher bounds. |
 | `VELOX_CREDENTIALS_FILE` | config | credentials.json | `internal/platform/config/types_misc.go` | /etc/pipelinegen/credentials.json | OAuth client credentials file used by the Drive publisher. |
 | `VELOX_DRIVE_STRICT_STARTUP_VALIDATION` | config | true | `internal/app/wiring/build_bundles_drive_gates.go` | true | Fail boot when Drive credentials/roots are invalid; false is the soft-mode escape hatch. |
 | `VELOX_EDITORIAL_BACKGROUNDS_DIR` | env |  | `internal/app/modules/media/editorial_assets_bootstrap.go` | unset (plates are fetched and verified from Drive) | Local directory of certified editorial plate fixtures; an optimization, not the authority. |

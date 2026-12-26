@@ -120,6 +120,7 @@ CREATE TABLE jobs (
     started_at DATETIME,
     completed_at DATETIME,
     cancelled_at DATETIME,
+    duration_ms INTEGER NOT NULL DEFAULT 0,
     parent_state_typed TEXT NOT NULL DEFAULT '',
     parent_job_id TEXT NOT NULL DEFAULT '',
     root_job_id TEXT NOT NULL DEFAULT '',

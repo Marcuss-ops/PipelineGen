@@ -77,6 +77,7 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 			if s.log != nil {
 				s.log.Info("finalization.mode=auto: mixed/stock plan routed to the remote Master",
 					zap.String("run_id", runID),
+					zap.String("reason_code", "needs_stock"),
 					zap.String("media_mode", string(req.MediaMode)),
 					zap.Int("stock_bindings", len(req.StockBindings)))
 			}
@@ -87,7 +88,8 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 		if ok {
 			if s.log != nil {
 				s.log.Info("finalization.mode=auto: clip-only plan assembled locally",
-					zap.String("run_id", runID))
+					zap.String("run_id", runID),
+					zap.String("reason_code", "clip_only"))
 			}
 			observability.FinalJobOwnerDecisionsTotal.WithLabelValues("local", "clip_only").Inc()
 			return s.local.SubmitFinalJob(ctx, runID, req, result)
@@ -98,6 +100,7 @@ func (s *FinalizationModeSubmitter) SubmitFinalJob(ctx context.Context, runID st
 		if s.log != nil {
 			s.log.Info("finalization.mode=auto: plan needs the remote Master",
 				zap.String("run_id", runID),
+				zap.String("reason_code", "not_assemblable"),
 				zap.String("reason", reason))
 		}
 		observability.FinalJobOwnerDecisionsTotal.WithLabelValues("remote", "not_assemblable").Inc()

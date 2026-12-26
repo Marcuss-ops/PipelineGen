@@ -78,6 +78,7 @@ def inspect_document(doc: dict, events: int = 10) -> dict:
     started = _parse_ts(doc.get("started_at") or job.get("started_at"))
     updated = _parse_ts(doc.get("updated_at") or job.get("updated_at"))
     completed = _parse_ts(doc.get("completed_at") or job.get("completed_at"))
+    cancelled = _parse_ts(doc.get("cancelled_at") or job.get("cancelled_at"))
 
     status = doc.get("status") or job.get("status") or "UNKNOWN"
     stage = doc.get("current_stage") or doc.get("current_kind") or ""
@@ -111,8 +112,10 @@ def inspect_document(doc: dict, events: int = 10) -> dict:
         "progress": doc.get("progress", job.get("progress")),
         "error": error,
         "queue_wait_minutes": _minutes(created, started),
-        "run_minutes": _minutes(started, completed or updated),
+        "run_minutes": _minutes(started, completed or cancelled or updated),
         "timing": {
+            "elapsed_ms": (int((terminal - started).total_seconds() * 1000)
+                           if started and (terminal := (completed or cancelled or updated)) and terminal >= started else None),
             "wall_ms": timing.get("wall_ms"),
             "queue_wait_ms": timing.get("queue_wait_ms"),
             "bottleneck_stage": timing.get("bottleneck_stage"),
@@ -148,6 +151,11 @@ def parse_probe_metrics(text: str) -> dict:
         "probe_count": None,
         "inflight": None,
         "cache_entries": None,
+        # PA 2026-12-26: shared media admission (same /metrics endpoint)
+        "media_budget_inflight": None,
+        "media_budget_capacity": None,
+        "media_budget_wait_seconds": None,
+        "media_budget_clamped": None,
     }
     for raw_line in (text or "").splitlines():
         line = raw_line.strip()
@@ -170,6 +178,14 @@ def parse_probe_metrics(text: str) -> dict:
             metrics["inflight"] = value
         elif sample == "video_certificate_cache_entries":
             metrics["cache_entries"] = value
+        elif sample == "media_budget_inflight":
+            metrics["media_budget_inflight"] = value
+        elif sample == "media_budget_capacity":
+            metrics["media_budget_capacity"] = value
+        elif sample == "media_budget_wait_seconds_total":
+            metrics["media_budget_wait_seconds"] = value
+        elif sample == "media_budget_clamped_total":
+            metrics["media_budget_clamped"] = value
     return metrics
 
 
@@ -237,6 +253,29 @@ def _render_text(info: dict) -> str:
     return "\n".join(lines)
 
 
+def queue_age_summary(jobs, now=None):
+    """PA §4: per-lane QUEUED age. Noise-free even without /api/jobs/{id}/full."""
+    now = now or datetime.now(timezone.utc)
+    buckets = {}
+    for row in jobs or []:
+        if not isinstance(row, dict) or row.get("status") != "QUEUED":
+            continue
+        created = _parse_ts(row.get("created_at"))
+        if not created:
+            continue
+        lane = str(row.get("type") or "unknown")
+        buckets.setdefault(lane, []).append(max(0.0, (now - created).total_seconds() / 60))
+    out = {}
+    for lane, ages in sorted(buckets.items()):
+        ages.sort()
+        out[lane] = {
+            "queued": len(ages),
+            "oldest_minutes": round(ages[-1], 1),
+            "median_minutes": round(ages[len(ages) // 2], 1),
+        }
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Inspect a pipeline job in one command.")
     parser.add_argument("--job", help="job id to inspect")
@@ -245,13 +284,14 @@ def main(argv=None) -> int:
     parser.add_argument("--limit", type=int, default=20, help="max jobs for --project")
     parser.add_argument("--events", type=int, default=10, help="event tail size")
     parser.add_argument("--json", action="store_true", help="emit JSON")
-    parser.add_argument("--probe-metrics", action="store_true", help="also read ffprobe probe counters from /metrics")
+    parser.add_argument("--probe-metrics", action="store_true", help="also read ffprobe probe counters and media budget from /metrics")
+    parser.add_argument("--queue-ages", action="store_true", help="print QUEUED count and age by job type (PA §4)")
     parser.add_argument("--base-url", default=os.environ.get("VELOX_BASE_URL", "http://127.0.0.1:8000"))
     parser.add_argument("--token", default=os.environ.get("VELOX_ADMIN_TOKEN", ""))
     parser.add_argument("--metrics-token", default=os.environ.get("METRICS_AUTH_TOKEN", ""))
     args = parser.parse_args(argv)
-    if not args.job and not args.project:
-        parser.error("one of --job or --project is required")
+    if not args.job and not args.project and not args.queue_ages:
+        parser.error("one of --job, --project or --queue-ages is required")
     if not args.token:
         print("job_inspect: VELOX_ADMIN_TOKEN is not set (run inside scripts/with-velox-auth)", file=sys.stderr)
         return 2
@@ -275,6 +315,14 @@ def main(argv=None) -> int:
 
         listing = _http_get(args.base_url, args.token, f"/api/jobs?limit={args.limit}")
         jobs = listing.get("jobs") if isinstance(listing, dict) else listing
+        if args.queue_ages:
+            summary = queue_age_summary(jobs)
+            if args.json:
+                print(json.dumps(summary, indent=2, ensure_ascii=False))
+            else:
+                for lane, values in summary.items():
+                    print(f"{lane}: queued={values['queued']} median={values['median_minutes']}m oldest={values['oldest_minutes']}m")
+            return 0
         since = _parse_ts(args.since) if args.since else None
         rows = []
         for row in jobs or []:

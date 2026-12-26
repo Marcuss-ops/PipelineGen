@@ -52,6 +52,8 @@ package jobs
 
 import (
 	"context"
+	"errors"
+	"strings"
 
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 )
@@ -150,5 +152,20 @@ func (w *Worker) finalizeJob(ctx context.Context, j *job.Job, result map[string]
 		return w.finalizeJobArtifactPath(ctx, j, workerID, leaseID, finalRevision, result)
 	}
 	w.finalizeJobLegacyComplete(ctx, j, workerID, leaseID, finalRevision, result)
+	return nil
+}
+
+// finalizeJobError reads the terminal error left by the broker after
+// finalizeJob. The dispatch error alone is not enough: a successful dispatch
+// followed by a failed artifact completion was previously recorded as a
+// successful finalize phase.
+func (w *Worker) finalizeJobError(ctx context.Context, j *job.Job) error {
+	fresh, err := w.repo.Get(ctx, j.ID)
+	if err != nil {
+		return err
+	}
+	if fresh != nil && fresh.Status == job.StatusFailed && strings.TrimSpace(fresh.Error) != "" {
+		return errors.New(fresh.Error)
+	}
 	return nil
 }

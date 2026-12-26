@@ -127,9 +127,11 @@ func (r *SQLiteStore) Cancel(ctx context.Context, id string) error {
 	defer func() { _ = tx.Rollback() }()
 	res, err := tx.ExecContext(ctx,
 		`UPDATE jobs SET status = 'CANCELLED', cancelled_at = ?, worker_id = '',
-		 lease_id = '', lease_expiry = NULL, revision = revision + 1, updated_at = ?
+		 lease_id = '', lease_expiry = NULL, revision = revision + 1, updated_at = ?,
+		 duration_ms = CASE WHEN started_at IS NULL OR started_at = '' THEN 0
+		 ELSE CAST(MAX(0, (julianday(?) - julianday(started_at)) * 86400000.0) AS INTEGER) END
 		 WHERE id = ? AND status IN ('SCHEDULED', 'QUEUED', 'LEASED', 'RUNNING', 'FINALIZING', 'RETRY_WAIT')`,
-		nowStr, nowStr, id)
+		nowStr, nowStr, nowStr, id)
 	if err != nil {
 		return fmt.Errorf("cancel: %w", err)
 	}

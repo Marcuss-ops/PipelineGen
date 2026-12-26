@@ -1,6 +1,22 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-24
+**Aggiornato:** 2026-12-26
+
+## Latenza e fallimenti di script.generate — 2026-12-26
+
+[21 ticket SL aperti](script-latenza-20261226/00-INDEX.md) con [verifica sui 100 job e sul journal](script-latenza-20261226/VERIFICA.md). Primo intervento sul vuoto di heartbeat durante l’attesa GPU. Distinti gli stalli IPC, i cinque errori di pubblicazione e i due guasti di finalizzazione ricostruiti dagli eventi.
+
+## Audit prestazioni — 2026-12-26 (wave PA)
+
+[Wave perf-audit-20261226](perf-audit-20261226/00-INDEX.md) — verifica riga per riga dell'audit prestazioni consegnato il 26/12 contro codice e metriche live, con soluzioni strutturali file-per-file. Tre voci risultano già implementate (cache ffprobe TP-15, code separate, finalizzazione `auto`), due richiedono decisioni (budget CPU globale, breaker render in stallo), una è in contrasto con una decisione già presa (assemblaggio locale totale, #141). Dettaglio in [AUDIT-20261226-soluzioni-strutturali.md](perf-audit-20261226/AUDIT-20261226-soluzioni-strutturali.md); attuazione parziale in repository (budget CPU, breaker render, filtro BrainRust, metriche) registrata nel §15.
+
+## Regressione qualità testi — 2026-12-26 (wave QT-REG)
+
+[Wave qualita-testi-20261226](qualita-testi-20261226/00-INDEX.md) — 1 ticket P0 APERTO: i longform del 25/12 (Garlasco v8, Mafia v8, Malanga) sono tornati alla narrazione template-driven con topic e citazioni troncati dall'ASR, nonostante la wave QT del 24/12 fosse chiusa 5/5. Dettaglio in [QT-REG-01](qualita-testi-20261226/QT-REG-01-regressione-narrazione-template-e-asr-troncato.md); soluzione strutturale file-per-file verificata e attuata (tranne la rigenerazione Garlasco) in [QT-REG-01-SOLUZIONE-STRUTTURALE](qualita-testi-20261226/QT-REG-01-SOLUZIONE-STRUTTURALE.md).
+
+## Qualità delle scene prodotte — 2026-12-26 (wave QS)
+
+[Wave qualita-scene-20261226](qualita-scene-20261226/00-INDEX.md) — 5 ticket (2 P0, 2 P1, 1 P2) dal riesame dei 15 job `script.generate` `SUCCEEDED` del 25–26/12: template openers/closers ancora nei builder come codice morto, ASR grezzo/troncato e duplicato nel voiceover (180/240 segmenti Mafia con `…`), narrazione che annuncia la clip (190/240 finiscono con `Lo racconta…`), epiloghi con 0 numeri e massime generiche, overlay 100% disabilitati. Soluzione SSOT e file-per-file in [SOLUZIONI-STRUTTURALI.md](qualita-scene-20261226/SOLUZIONI-STRUTTURALI.md); misure e comandi in [VERIFICA.md](qualita-scene-20261226/VERIFICA.md).
 
 ## Tempo di render dei longform — 2026-12-24 (wave RP)
 

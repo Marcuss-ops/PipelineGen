@@ -57,6 +57,21 @@ var sourceInstructionSentencePatterns = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)^\s*compare this material with\b`),
 	regexp.MustCompile(`(?i)^\s*develop the chapter topic using\b`),
 	regexp.MustCompile(`(?i)\bfocus for this passage:\s*`),
+	// QT-REG-01: i connettivi dei builder one-off del 25/12. Sono dichiarativi
+	// ("Nel capitolo N, tratto da…"), non imperativi: i pattern del ticket 53
+	// non li vedevano. Anchor a inizio frase; \b dopo una vocale accentata non
+	// funziona in RE2, quindi quelle voci finiscono con (?:\s|$).
+	regexp.MustCompile(`(?i)^\s*nel capitolo\s+\d+\b`),
+	regexp.MustCompile(`(?i)^\s*con la sequenza\s+\d+\b`),
+	regexp.MustCompile(`(?i)^\s*il passaggio\s+\d+\b`),
+	regexp.MustCompile(`(?i)^\s*apriamo la sezione\s+\d+\b`),
+	regexp.MustCompile(`(?i)^\s*proseguendo la ricostruzione\b`),
+	regexp.MustCompile(`(?i)^\s*nella seconda met[àa](?:\s|$)`),
+	regexp.MustCompile(`(?i)^\s*nel passaggio numero\s+\d+\b`),
+	regexp.MustCompile(`(?i)^\s*passando alla seconda parte\b`),
+	regexp.MustCompile(`(?i)^\s*ascoltiamo ora l['’]audio integrale\b`),
+	regexp.MustCompile(`(?i)^\s*lasciamo scorrere la registrazione\b`),
+	regexp.MustCompile(`(?i)\bnel merito:\s*`),
 }
 
 // generatedMetaCommentaryPatterns match prose that talks about the script
@@ -96,6 +111,15 @@ var generatedMetaCommentaryPatterns = []*regexp.Regexp{
 	regexp.MustCompile(`(?i)(?:^|\s)è\s+necessario\s+analizzare\s+attentamente\s+i\s+termini(?:\s|$)`),
 	regexp.MustCompile(`(?i)\bogni affermazione deve essere mantenuta nel suo contesto\b`),
 	regexp.MustCompile(`(?i)\bse un passaggio emerge solo in forma indiretta\b`),
+	// QT-REG-01: frasi che parlano del mezzo (ascolto/clip/registrazione)
+	// invece del fatto. Vengono rimosse dal draft insieme alle policy QT-02.
+	regexp.MustCompile(`(?i)^\s*ascoltiamo (?:ora )?(?:integralmente )?(?:la|il|questo)\b`),
+	regexp.MustCompile(`(?i)^\s*lasciamo (?:spazio|scorrere)\b`),
+	regexp.MustCompile(`(?i)^\s*diamo parola al contributo\b`),
+	regexp.MustCompile(`(?i)^\s*passiamo subito all['’]ascolto\b`),
+	regexp.MustCompile(`(?i)^\s*riascoltiamo\b`),
+	regexp.MustCompile(`(?i)\bvale la pena ascoltare\b`),
+	regexp.MustCompile(`(?i)\bil cuore dell['’]estratto\b`),
 }
 
 // stripSourceInstructionSentences removes directive sentences from a model

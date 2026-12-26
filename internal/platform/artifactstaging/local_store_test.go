@@ -611,3 +611,28 @@ func filePerm(t *testing.T, path string) int {
 	}
 	return int(info.Mode().Perm())
 }
+
+// SL-08: an external cleanup that removes .partial must not turn a 49/49
+// render into ENOENT during final staging. The directory is structural and is
+// recreated once, with the workspace itself still fail-closed.
+func TestLocalStore_Stage_RecreatesMissingPartialDir(t *testing.T) {
+	tmp := newWorkspace(t)
+	s, err := NewLocalStore(Config{Workspace: tmp, MinFreeBytes: 1})
+	if err != nil {
+		t.Fatalf("NewLocalStore: %v", err)
+	}
+	if err := os.RemoveAll(filepath.Join(tmp, partialDirName)); err != nil {
+		t.Fatalf("simulate cleanup: %v", err)
+	}
+	payload := []byte("final-video")
+	receipt, err := s.Stage(context.Background(), staging.StageInput{
+		ArtifactID: "art_partial_recovered", MIME: "video/mp4",
+		SizeBytes: int64(len(payload)), Content: bytes.NewReader(payload),
+	})
+	if err != nil {
+		t.Fatalf("Stage after .partial removal: %v", err)
+	}
+	if receipt == nil {
+		t.Fatal("nil receipt after recovery")
+	}
+}

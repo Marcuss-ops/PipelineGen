@@ -152,6 +152,7 @@ func setupLifecycleTestDB(t *testing.T) (*SQLiteStore, *sql.DB) {
 			started_at TEXT,
 			completed_at TEXT,
 			cancelled_at TEXT,
+    duration_ms INTEGER NOT NULL DEFAULT 0,
 			revision INTEGER NOT NULL DEFAULT 0,
 			parent_state_typed TEXT NOT NULL DEFAULT '',
 			parent_job_id TEXT NOT NULL DEFAULT '',

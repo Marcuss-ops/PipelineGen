@@ -2,6 +2,7 @@ package remotejob
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"os"
@@ -65,6 +66,10 @@ func (c *Client) failedPollResult(ctx context.Context, jobID, path string, state
 				return resultFrom(jobID, retryState), nil
 			case "FAILED", "REJECTED":
 				state = retryState
+				if spoolCASConflict(retryState.Error) {
+					observability.RemoteAssetAdmissionRetriesTotal.WithLabelValues("spool_cas_conflict").Inc()
+					return c.spoolConflictResult(jobID, retryState)
+				}
 				if !remoteAdmissionNotVisible(retryState.Error) {
 					return resultFrom(jobID, retryState), fmt.Errorf("remote job %s ended %s: %s", jobID, retryState.Status, retryState.Error)
 				}
@@ -95,4 +100,37 @@ func remoteAdmissionNotVisible(message string) bool {
 		return true
 	}
 	return strings.Contains(lower, "asset not found") && strings.Contains(lower, "master_asset_bridge")
+}
+
+// ErrRemoteSpoolCASConflict marks a Master-side CAS rejection while marking an
+// upload spool ready. The losing writer is unknown to the Producer, so the
+// conflict is ambiguous: it must be preserved as structured diagnostics and
+// reconciled by re-reading the authoritative remote state, never treated as a
+// success from the message alone.
+var ErrRemoteSpoolCASConflict = errors.New("remote spool lifecycle CAS conflict")
+
+type RemoteSpoolCASConflict struct {
+	JobID   string
+	Phase   string
+	Code    string
+	Message string
+}
+
+func (e *RemoteSpoolCASConflict) Unwrap() error { return ErrRemoteSpoolCASConflict }
+
+func (e *RemoteSpoolCASConflict) Error() string {
+	return fmt.Sprintf("%v: job=%s phase=%s code=%s: %s", ErrRemoteSpoolCASConflict, e.JobID, e.Phase, e.Code, e.Message)
+}
+
+func spoolCASConflict(message string) bool {
+	lower := strings.ToLower(message)
+	return strings.Contains(lower, "lifecycle cas conflict") ||
+		(strings.Contains(lower, "spool") && strings.Contains(lower, "cas conflict"))
+}
+
+func (c *Client) spoolConflictResult(jobID string, state jobEnvelope) (Result, error) {
+	message := strings.TrimSpace(state.Error)
+	return resultFrom(jobID, state), &RemoteSpoolCASConflict{
+		JobID: jobID, Phase: "upload_spool_ready", Code: "LIFECYCLE_CAS_CONFLICT", Message: message,
+	}
 }

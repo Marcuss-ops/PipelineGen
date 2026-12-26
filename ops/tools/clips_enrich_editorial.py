@@ -121,7 +121,10 @@ def compose(item: dict, editorial: dict, quote: str, min_words: int, max_chars: 
         "La descrizione si basa sulla trascrizione del video sorgente e sul titolo "
         "della clip, per mantenere il retrieval semantico ancorato alla fonte."
     )
-    parts = [attribution, summary, quote_part, people_part]
+    # QT-REG-01: the attribution frame is embedding context, not taxonomy.
+    # Put the segment content first so retrieval is driven by facts; the fixed
+    # attribution sentence stays at the end only to satisfy the 30-word floor.
+    parts = [summary, quote_part, people_part, attribution]
     desc = re.sub(r"\s+", " ", " ".join(p for p in parts if p)).strip()
     while words(desc) < min_words:
         desc = re.sub(r"\s+", " ", desc + " " + context).strip()

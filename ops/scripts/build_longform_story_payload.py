@@ -37,6 +37,11 @@ import re
 import sys
 import urllib.request
 
+from longform_text_contract import (  # QT-REG-01 SSOT for text hygiene
+    normalize_topic,
+    validate_source_text,
+)
+
 META_RE = re.compile(
     r"(va mantenuta nel suo contesto|va attribuita a chi la propone|"
     r"verificare quale fonte sostiene|resta comprensibile senza promettere|"
@@ -105,6 +110,9 @@ def validate(ep: dict) -> list[str]:
                     f"beat[{i}] target_words={w} outside {MIN_BEAT_WORDS}-{MAX_BEAT_WORDS}"
                 )
     all_text = " ".join(source_text(b) for b in beats)
+    for i, b in enumerate(beats):
+        for finding in validate_source_text(source_text(b), f"beat[{i}].source_text"):
+            errs.append(finding)
     if META_RE.search(all_text):
         errs.append("a beat contains editorial/meta language; rewrite it as a fact or a quote")
     if len(re.findall(r"\b\d[\d.,]*\b", all_text)) < 3:
@@ -200,7 +208,7 @@ def build(ep: dict, auto_clips: bool = False) -> dict:
             {
                 "id": f"beats-{i:02d}",
                 "kind": "narration",
-                "topic": b["topic"],
+                "topic": normalize_topic(b["topic"], ep.get("theme", "")),
                 "source_text": source_text(b),
                 "target_words": int(b.get("target_words", 220)),
                 "clip_ids": list(b.get("clips", [])),
