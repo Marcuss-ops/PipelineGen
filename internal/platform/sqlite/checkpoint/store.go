@@ -38,9 +38,9 @@ func (s *Store) Get(ctx context.Context, jobID, stage, unitID string) (*capcheck
 	}
 	var c capcheckpoint.Checkpoint
 	var completedAt string
-	err := s.db.QueryRowContext(ctx, `SELECT job_id, stage, unit_id, input_fingerprint, status, artifact_sha256, artifact_uri, processor_version, completed_at
+	err := s.db.QueryRowContext(ctx, `SELECT job_id, stage, unit_id, input_fingerprint, status, artifact_sha256, artifact_uri, processor_version, render_budget_digest, render_budget_json, completed_at
 		FROM job_checkpoints WHERE job_id = ? AND stage = ? AND unit_id = ?`, jobID, stage, unitID).
-		Scan(&c.JobID, &c.Stage, &c.UnitID, &c.InputFingerprint, &c.Status, &c.ArtifactSHA256, &c.ArtifactURI, &c.ProcessorVersion, &completedAt)
+		Scan(&c.JobID, &c.Stage, &c.UnitID, &c.InputFingerprint, &c.Status, &c.ArtifactSHA256, &c.ArtifactURI, &c.ProcessorVersion, &c.RenderBudgetDigest, &c.RenderBudgetJSON, &completedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -63,16 +63,18 @@ func (s *Store) Complete(ctx context.Context, c capcheckpoint.Checkpoint) error 
 	if err := c.Validate(); err != nil {
 		return err
 	}
-	_, err := s.db.ExecContext(ctx, `INSERT INTO job_checkpoints (job_id, stage, unit_id, input_fingerprint, status, artifact_sha256, artifact_uri, processor_version, completed_at)
-		VALUES (?,?,?,?,?,?,?,?,?)
+	_, err := s.db.ExecContext(ctx, `INSERT INTO job_checkpoints (job_id, stage, unit_id, input_fingerprint, status, artifact_sha256, artifact_uri, processor_version, render_budget_digest, render_budget_json, completed_at)
+		VALUES (?,?,?,?,?,?,?,?,?,?,?)
 		ON CONFLICT(job_id, stage, unit_id) DO UPDATE SET
 			input_fingerprint = excluded.input_fingerprint,
 			status = excluded.status,
 			artifact_sha256 = excluded.artifact_sha256,
 			artifact_uri = excluded.artifact_uri,
 			processor_version = excluded.processor_version,
+			render_budget_digest = excluded.render_budget_digest,
+			render_budget_json = excluded.render_budget_json,
 			completed_at = excluded.completed_at`,
-		c.JobID, c.Stage, c.UnitID, c.InputFingerprint, c.Status, c.ArtifactSHA256, c.ArtifactURI, c.ProcessorVersion, c.CompletedAt.UTC().Format(time.RFC3339Nano))
+		c.JobID, c.Stage, c.UnitID, c.InputFingerprint, c.Status, c.ArtifactSHA256, c.ArtifactURI, c.ProcessorVersion, c.RenderBudgetDigest, c.RenderBudgetJSON, c.CompletedAt.UTC().Format(time.RFC3339Nano))
 	if err != nil {
 		return fmt.Errorf("complete checkpoint %s/%s/%s: %w", c.JobID, c.Stage, c.UnitID, err)
 	}

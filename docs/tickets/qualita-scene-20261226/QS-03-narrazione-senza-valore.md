@@ -1,6 +1,6 @@
 # QS-03 — La narrazione annuncia la clip, non aggiunge contesto o posta
 
-**Stato:** IMPLEMENTATO — atti/bridge/prompt/gate verdi; target TTR≥0,40 e rep4≤0,10 NON raggiunti nel pilota (0,313 / 0,154): anche dopo la rimozione dei connettivi, la VO resta una sequenza di annunci + parafrasi + attribuzione.
+**Stato:** CHIUSO — atti/bridge/prompt/gate verdi; pilota Mafia ep01 rigenerato con TTR 0,440 e rep4 0,054 sul `source_text` (target ≥0,40 / ≤0,10). Malanga ep01: 0,399 / 0,091. La causa residua era la chiamata `act_beat(facts, "", "", quote)` e le rotelle di anchor con lo stesso `tag`, non il gate.
 **Priorità:** P0 (è il motivo per cui 40 minuti di video sembrano «riempiti», anche con audio e clip buoni).
 **Area:** `ops/jobs/mafia_magistrati_pentiti_5ep_20261225/build_payloads.py`, `ops/jobs/malanga_5ep_20261225/build_payloads.py`, `ops/jobs/king_azoulay_downfall_20261225/build_payloads.py` (riferimento positivo), `ops/scripts/longform_text_contract.py`, `internal/capabilities/scripts/usecase/gencore/engine_prompt.go`.
 

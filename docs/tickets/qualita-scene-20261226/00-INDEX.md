@@ -1,6 +1,6 @@
 # Wave QS — Qualità delle scene già prodotte · 2026-12-26
 
-**Stato:** CHIUSURA PARZIALE — 5 ticket (2 P0, 2 P1, 1 P2): 4 chiusi, QS-03 implementato con residuo statistico. Analisi sui 15 job `script.generate` `SUCCEEDED` del 25–26/12, letti dall'API live (`/api/jobs?limit=1000`, campo `result.result.scenes[].text`) e confrontati con i builder e il codice del gate in `refactored/`.
+**Stato:** CHIUSI 5/5 — QS-03 chiuso il 2026-12-26 con il pilota Mafia ep01 a TTR 0,440 / rep4 0,054. Analisi sui 15 job `script.generate` `SUCCEEDED` del 25–26/12, letti dall'API live (`/api/jobs?limit=1000`, campo `result.result.scenes[].text`) e confrontati con i builder e il codice del gate in `refactored/`.
 **Scopo:** chiudere i 4 difetti di qualità editoriale emersi dal riesame dei 14 job italiani + King Azoulay, più l'osservazione trasversale sugli overlay. Complementa (non duplica) la wave [QT-REG 2026-12-26](../qualita-testi-20261226/00-INDEX.md): quella wave ha già rimosso i connettivi template dai payload rigenerati, ma **non** ha rimosso l'ASR grezzo, la ripetizione del topic, l'annuncio meccanico della clip e gli epiloghi moraleggianti.
 **Area:** `ops/jobs/{garlasco_recent_5ep_20261225,mafia_magistrati_pentiti_5ep_20261225,malanga_5ep_20261225,king_azoulay_downfall_20261225}`, `ops/scripts/longform_text_contract.py`, `internal/capabilities/scripts/usecase/gencore`, `docs/operations/script-generate-payload-schema.md`.
 
@@ -23,7 +23,7 @@ Fonte: job id `job_1798244952144773678_1c9778c4` (King), `job_179823769782176932
 |---|---|---|---|
 | [QS-01](QS-01-template-openers-closers.md) | Openers/closers fissi e costanti morte nei builder: il template può tornare | P1 | CHIUSO |
 | [QS-02](QS-02-raw-asr-nel-voiceover.md) | ASR grezzo, troncato e duplicato dentro `source_text` e voiceover | P0 | CHIUSO |
-| [QS-03](QS-03-narrazione-senza-valore.md) | La VO annuncia la clip e non aggiunge contesto, conflitto o posta | P0 | IMPLEMENTATO — residuo TTR/rep4 |
+| [QS-03](QS-03-narrazione-senza-valore.md) | La VO annuncia la clip e non aggiunge contesto, conflitto o posta | P0 | CHIUSO — TTR 0,440 / rep4 0,054 |
 | [QS-04](QS-04-epiloghi-generici.md) | Epiloghi moraleggianti, astratti e senza fatti nuovi | P1 | CHIUSO |
 | [QS-05](QS-05-overlay-disabilitati.md) | Tutti gli `overlay_categories` sono `disabled`: zero grafiche informate | P2 | CHIUSO |
 
@@ -48,4 +48,4 @@ Un unico documento, diviso per ticket, con causa radice, file da toccare, codice
 
 ## Stato finale — 2026-12-26
 
-QS-01, QS-02, QS-04, QS-05 **chiusi**; QS-03 **implementato ma con target statistico TTR/rep4 non raggiunto** (pilota Mafia ep01: 0,313 / 0,154 contro target 0,40 / 0,10). Tutti gli altri criteri deterministici sono verificati: 11/11 preflight OK, 0 ellipsi/ASR/echo/template, epiloghi concreti, overlay derivati. `go test ./... -count=1`, pytest e `check-tickets` verdi. Nessun restart di servizio eseguito.
+QS-01, QS-02, QS-03, QS-04, QS-05 **chiusi**. Il pilota Mafia ep01 è stato rigenerato dopo aver passato `turn`/`stakes` a `act_beat` ed eliminato le rotelle di anchor: TTR 0,440 e rep4 0,054 sul `source_text`, target raggiunti. Malanga ep01: 0,399 / 0,091. 11/11 preflight OK, 0 ellipsi/ASR/echo/template, epiloghi concreti, overlay derivati. `make verify-main`, pytest e `check-tickets` verdi. Nessun restart di servizio eseguito.

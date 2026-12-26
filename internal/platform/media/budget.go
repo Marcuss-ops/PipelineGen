@@ -129,6 +129,11 @@ func (b *MediaBudget) Acquire(ctx context.Context) (func(), error) {
 		ctx = context.Background()
 	}
 	started := time.Now()
+	// A cancelled caller must never consume a slot: select would otherwise
+	// pick the ready send case at random when capacity is available.
+	if err := ctx.Err(); err != nil {
+		return nil, fmt.Errorf("media budget: %w", err)
+	}
 	select {
 	case b.slots <- struct{}{}:
 		observeBudgetWait(started)

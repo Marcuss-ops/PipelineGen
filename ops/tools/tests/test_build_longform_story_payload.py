@@ -5,7 +5,9 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
 import build_longform_story_payload as b  # noqa: E402
 from longform_text_contract import (  # noqa: E402
+    act_beat,
     clean_asr_beat,
+    clean_asr_sentence,
     dedupe_topic,
     overlay_for_beat,
     validate_epilogue,
@@ -149,6 +151,22 @@ def test_qs05_overlay_is_derived_from_evidence():
     assert enabled["quotes"] == "enabled"
     assert enabled["titles"] == "enabled"
     assert enabled["maps"] == "disabled"
+
+
+def test_qs03_beats_never_inherit_the_default_fallback():
+    # clean_asr_beat keeps its historical default for external callers.
+    assert clean_asr_beat("Eh, dunque, ascoltate bene.") == "il punto decisivo"
+    # A story beat must drop the sentence instead: seven identical fallbacks
+    # in Malanga ep01 were the residual repeated 4-gram after QS-03.
+    assert clean_asr_sentence("Eh, dunque, ascoltate bene.") == ""
+    beat = act_beat(
+        "Il tribunale ha respinto la richiesta. Eh, dunque, ascoltate bene.",
+        "",
+        "",
+        "",
+    )
+    assert "punto decisivo" not in beat
+    assert beat.startswith("Il tribunale")
 
 
 def test_clip_matches_beat_requires_shared_token():

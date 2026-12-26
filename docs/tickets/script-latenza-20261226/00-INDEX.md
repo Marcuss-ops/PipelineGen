@@ -1,6 +1,6 @@
 # SL · Latenza e affidabilità di script.generate
 
-26 dicembre 2026 · 21 ticket Markdown (15 CHIUSO-CODICE, 6 PARZIALE: residui fuori repository o benchmark) · [Verifica e riproduzione](VERIFICA.md) · [Indice generale](../00-INDEX.md)
+26 dicembre 2026 · 21 ticket Markdown (15 CHIUSO-CODICE, 6 PARZIALE, 14 DA CERTIFICARE: la certificazione live non è ancora stata eseguita) · [Verifica e riproduzione](VERIFICA.md) · [Indice generale](../00-INDEX.md)
 
 ## Ordine di intervento
 
@@ -44,7 +44,7 @@ Coordinare il lavoro con [audit PA](../perf-audit-20261226/00-INDEX.md), [render
 
 ## Stato dopo l’attuazione locale — 2026-12-26
 
-Tutti i 21 ticket hanno ricevuto una modifica di codice o una verifica documentale. 15 sono **CHIUSO-CODICE** (test verdi nei repository locali); 6 restano **PARZIALE** perché il criterio completo richiede deploy, wave live, contratto Master o benchmark A/B non eseguibili qui.
+Tutti i 21 ticket hanno ricevuto una modifica di codice o una verifica documentale. **CHIUSO-CODICE** significa codice + test verdi nei repository locali, non ticket chiuso in produzione. Conteggio canonico (fonte di verità: questa tabella): 15 **CHIUSO-CODICE** (incluso SL-07), 6 **PARZIALE** (SL-05, 16, 18, 19, 20, 21: manca ancora codice/contratto), 14 **DA CERTIFICARE** (deploy, fault injection, wave, benchmark o log di proprietari esterni). Le due dimensioni si sovrappongono: un ticket CHIUSO-CODICE può essere anche DA CERTIFICARE.
 
 Comandi verificati:
 ```bash
@@ -60,6 +60,8 @@ Nessun servizio attivo è stato riavviato e nessun job/config di produzione è s
 
 
 ## Da fare — piano residuo
+
+Questa tabella elenca le azioni residue, non il conteggio degli stati: include sia i 6 PARZIALE sia i ticket CHIUSO-CODICE in attesa di certificazione. Gli stati canonici sono nella sezione precedente.
 
 | Ticket | Residuo | Dove si chiude |
 |---|---|---|

@@ -165,7 +165,8 @@ func TestSQLiteExtractionCheckpointStoreRoundTrip(t *testing.T) {
         job_id TEXT NOT NULL, stage TEXT NOT NULL, unit_id TEXT NOT NULL,
         input_fingerprint TEXT NOT NULL, status TEXT NOT NULL,
         artifact_sha256 TEXT NOT NULL DEFAULT '', artifact_uri TEXT NOT NULL DEFAULT '',
-        processor_version TEXT NOT NULL, completed_at TEXT NOT NULL,
+        processor_version TEXT NOT NULL, render_budget_digest TEXT NOT NULL DEFAULT '',
+        render_budget_json TEXT NOT NULL DEFAULT '', completed_at TEXT NOT NULL,
         PRIMARY KEY(job_id, stage, unit_id))`)
 	require.NoError(t, err)
 

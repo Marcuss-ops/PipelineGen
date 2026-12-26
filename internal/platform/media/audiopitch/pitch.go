@@ -13,11 +13,31 @@ import (
 	"os/exec"
 	"sort"
 	"strings"
+
+	mediabudget "github.com/Marcuss-ops/PipelineGen/internal/platform/media"
 )
+
+// acquireSlot joins the process-wide media admission budget (PA §2). Pitch
+// and decode are ffmpeg processes like any encoder and must share the cap.
+func acquireSlot(ctx context.Context) (func(), error) {
+	if mediabudget.EncodingMode() == "legacy" {
+		return func() {}, nil
+	}
+	release, err := mediabudget.Shared().Acquire(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("audio pitch: media budget: %w", err)
+	}
+	return release, nil
+}
 
 // NormalizePitch rewrites inputPath to outputPath with the rubberband pitch
 // filter at the given ratio (tempo preserved), encoded as MP3.
 func NormalizePitch(ctx context.Context, inputPath, outputPath string, ratio float64) error {
+	release, err := acquireSlot(ctx)
+	if err != nil {
+		return err
+	}
+	defer release()
 	filter := "rubberband=pitch=" + formatRatio(ratio) + ":tempo=1.0"
 	cmd := exec.CommandContext(ctx, "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", inputPath,
 		"-map", "0:a:0", "-vn", "-af", filter, "-c:a", "libmp3lame", "-q:a", "2", outputPath)
@@ -33,6 +53,11 @@ func formatRatio(ratio float64) string {
 
 // DecodeMono16k decodes an audio file to mono 16 kHz s16le PCM samples.
 func DecodeMono16k(ctx context.Context, path string) ([]float64, error) {
+	release, err := acquireSlot(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
 	cmd := exec.CommandContext(ctx, "ffmpeg", "-hide_banner", "-loglevel", "error", "-i", path,
 		"-map", "0:a:0", "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-acodec", "pcm_s16le", "pipe:1")
 	raw, err := cmd.Output()

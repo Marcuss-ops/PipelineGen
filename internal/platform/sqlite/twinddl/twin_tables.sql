@@ -60,6 +60,8 @@ CREATE TABLE IF NOT EXISTS job_checkpoints (
     artifact_sha256   TEXT NOT NULL DEFAULT '',
     artifact_uri      TEXT NOT NULL DEFAULT '',
     processor_version TEXT NOT NULL,
+    render_budget_digest TEXT NOT NULL DEFAULT '',
+    render_budget_json   TEXT NOT NULL DEFAULT '',
     completed_at      TEXT NOT NULL,
     PRIMARY KEY(job_id, stage, unit_id)
 );

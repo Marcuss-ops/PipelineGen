@@ -111,6 +111,18 @@ def clean_asr_beat(raw: str, fallback: str = "") -> str:
     return str(fallback or "il punto decisivo").strip()
 
 
+def clean_asr_sentence(raw: str) -> str:
+    """Strict variant for story beats: drop an unusable sentence, never pad.
+
+    clean_asr_beat keeps its historical default for callers that need a
+    speakable fallback. A beat must not inherit that fallback, otherwise the
+    same "il punto decisivo" sentence reappears in every act (QS-03).
+    """
+    sentinel = "\x00"
+    cleaned = clean_asr_beat(raw, sentinel)
+    return "" if cleaned == sentinel else cleaned
+
+
 def dedupe_topic(topic: str, body: str) -> str:
     """Drop the leading copy of a topic that is already the segment topic."""
     key = str(topic or "").casefold().strip(" .,:;…«»\"")
@@ -181,7 +193,11 @@ def act_beat(facts: str, turn: str, stakes: str, quote: str = "") -> str:
         if not str(value or "").strip():
             continue
         for sentence in complete_sentences(value):
-            cleaned = clean_asr_beat(sentence)
+            # QS-03: never let the default "il punto decisivo" fallback
+            # become a beat. Seven identical fallback sentences in one
+            # episode were the residual repeated 4-gram after the rotators
+            # were removed. An invalid sentence is dropped, not replaced.
+            cleaned = clean_asr_sentence(sentence)
             if cleaned and cleaned not in parts:
                 parts.append(cleaned)
     text = " ".join(parts).strip()
@@ -278,7 +294,9 @@ def build_epilogue(facts: dict, acts: list[dict]) -> list[str]:
     # 350-500-word floor is reached without repeating any sentence.
     pool: list[str] = []
     for i, act in enumerate(acts):
-        sentences = [act.get(key, "") for key in ("claim", "turn", "stakes")]
+        # QS-03: the numeric anchor stays in the epilogue only. Adding it to
+        # claim made the same 4-gram dominant in every narration beat.
+        sentences = [act.get(key, "") for key in ("claim", "turn", "stakes", "anchor")]
         sentences.append(f"L'atto {act.get('title','')} resta documentato dalle clip ad esso associate.")
         if i + 1 < len(acts):
             sentences.append(f"Il passaggio successivo verte su {acts[i + 1].get('title','')}.")

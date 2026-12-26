@@ -22,6 +22,7 @@ package checkpoint
 import (
 	"context"
 	"fmt"
+	"strings"
 )
 
 // Decision is the outcome of one unit resume decision.
@@ -41,6 +42,10 @@ const (
 type ExpectedInput struct {
 	InputFingerprint string
 	ProcessorVersion string
+	// RenderBudgetDigest is optional. A non-empty value requires the recorded
+	// checkpoint to carry the same budget, so a restarted worker cannot reuse
+	// a render produced under a different lane/profile decision (SL-05).
+	RenderBudgetDigest string
 }
 
 // ArtifactStatus is the verified state of a recorded artifact, produced by
@@ -75,6 +80,9 @@ func CanResume(cp *Checkpoint, expected ExpectedInput, artifact ArtifactStatus) 
 	}
 	if cp.ProcessorVersion != expected.ProcessorVersion {
 		return false, fmt.Sprintf("processor version changed: recorded %q != expected %q", cp.ProcessorVersion, expected.ProcessorVersion)
+	}
+	if strings.TrimSpace(expected.RenderBudgetDigest) != "" && cp.RenderBudgetDigest != expected.RenderBudgetDigest {
+		return false, fmt.Sprintf("render budget changed: recorded %q != expected %q", cp.RenderBudgetDigest, expected.RenderBudgetDigest)
 	}
 	if cp.ArtifactSHA256 != "" {
 		if !artifact.Exists {

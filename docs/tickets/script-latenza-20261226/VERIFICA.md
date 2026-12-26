@@ -108,7 +108,8 @@ PY
 | Esito | Conteggio | Dettaglio |
 |---|---:|---|
 | CHIUSO-CODICE | 15 | SL-01/02/03/04/06/07/08/09/10/11/12/13/14/15/17 + test verdi |
-| PARZIALE | 6 | SL-05, 07, 16, 18, 19, 20, 21 — residui: deploy/live, contratto Master, benchmark A/B, schema legacy |
+| PARZIALE | 6 | SL-05, 16, 18, 19, 20, 21 — residui di codice/contratto. SL-07 non è parziale: le quattro checkbox tecniche sono `[x]` e la chiusura è registrata nel ticket. |
+| DA CERTIFICARE | 14 | Tutti i ticket CHIUSO-CODICE con prova live/benchmark ancora pending: vedi tabella `Da fare — piano residuo` in `00-INDEX.md`. |
 
 Il file size ratchet di RenderingGen ha richiesto lo spostamento della logica di handoff lease in `cmd/renderinggen/gpu_lease_handoff.go`: `worker_pools.go` è tornato a 536 righe (baseline 540) e `go test ./...` è verde.
 

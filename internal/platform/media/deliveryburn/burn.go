@@ -11,7 +11,23 @@ import (
 	"os/exec"
 	"strconv"
 	"strings"
+
+	mediabudget "github.com/Marcuss-ops/PipelineGen/internal/platform/media"
 )
+
+// acquireSlot joins the process-wide media admission budget (PA §2). Legacy
+// mode keeps the historical unbudgeted behaviour; every other mode waits on
+// the shared capacity and honours cancellation while queued.
+func acquireSlot(ctx context.Context) (func(), error) {
+	if mediabudget.EncodingMode() == "legacy" {
+		return func() {}, nil
+	}
+	release, err := mediabudget.Shared().Acquire(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("delivery burn: media budget: %w", err)
+	}
+	return release, nil
+}
 
 // Stream is one ffprobe stream projection.
 type Stream struct {
@@ -71,6 +87,11 @@ func parseSeconds(value string) float64 {
 
 // SampleFrame decodes one RGB24 frame at the given timestamp.
 func SampleFrame(ctx context.Context, path string, at float64, width, height int) ([]byte, error) {
+	release, err := acquireSlot(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
 	cmd := exec.CommandContext(ctx, "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error",
 		"-ss", strconv.FormatFloat(at, 'f', 3, 64),
 		"-i", path,
@@ -110,6 +131,11 @@ func Burn(ctx context.Context, opts BurnOptions) error {
 	if opts.ASSName == "" {
 		opts.ASSName = "subtitles.ass"
 	}
+	release, err := acquireSlot(ctx)
+	if err != nil {
+		return err
+	}
+	defer release()
 	cmd := exec.CommandContext(ctx, "ffmpeg",
 		"-hide_banner", "-nostdin", "-loglevel", "error", "-y",
 		"-i", opts.InputPath,

@@ -73,6 +73,28 @@ func stagedScriptArtifact(t *testing.T, meta map[string]any) (remote.StagedArtif
 	}}, sha
 }
 
+func stagedFinalVideoArtifact(t *testing.T, meta map[string]any) remote.StagedArtifacts {
+	t.Helper()
+	content := []byte("fake-mp4-final-video")
+	path := filepath.Join(t.TempDir(), "final_video.mp4")
+	if err := os.WriteFile(path, content, 0644); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(content)
+	return remote.StagedArtifacts{{
+		ArtifactID:       "job-defer-1:final_video",
+		Destination:      "youtube_clip",
+		Path:             path,
+		Filename:         "final_video.mp4",
+		MIMEType:         "video/mp4",
+		SizeBytes:        int64(len(content)),
+		SHA256:           hex.EncodeToString(sum[:]),
+		Required:         true,
+		DriveGroup:       "job-defer-1",
+		ArtifactMetadata: meta,
+	}}
+}
+
 func deferTestBroker(t *testing.T, jobType string, store *cas.Store, finalizer finalization.JobFinalizer) *Broker {
 	t.Helper()
 	return &Broker{
@@ -244,5 +266,49 @@ func TestFinalizeDrivePublicationDeferrableFinalVideoOverride(t *testing.T) {
 	va.ArtifactMetadata[finalization.DrivePublicationMetadataKey] = finalization.DrivePublicationSync
 	if finalizeDrivePublicationDeferrable(deferredDriveJobType, va) {
 		t.Fatal("explicit sync override was ignored")
+	}
+}
+
+// SL-20: the final_video override must produce the same durable intent as a
+// script deliverable. A crash after staging or after the completion commit
+// replays the same deterministic event key against the same object-store copy.
+func TestBroker_DeferredFinalVideo_OutboxIntentIsReplaySafe(t *testing.T) {
+	meta := map[string]any{finalization.DrivePublicationMetadataKey: finalization.DrivePublicationDeferred}
+	staged := stagedFinalVideoArtifact(t, meta)
+	store := testObjectStore(t)
+	cmd := appjobs.CompleteWithArtifactsCommand{
+		WorkerID: "w-1", LeaseID: "lease-1", JobID: "job-defer-1", ExpectedRevision: 1,
+		StagedArtifacts: mustJSON(t, staged),
+	}
+
+	var keys []string
+	for i := 0; i < 2; i++ { // replay after crash before and after commit
+		finalizer := &captureFinalizer{}
+		b := deferTestBroker(t, "script.generate", store, finalizer)
+		if _, err := b.CompleteWithArtifacts(context.Background(), cmd); err != nil {
+			t.Fatalf("CompleteWithArtifacts replay %d: %v", i, err)
+		}
+		if len(finalizer.req.Events) != 1 {
+			t.Fatalf("replay %d: outbox events = %d, want 1", i, len(finalizer.req.Events))
+		}
+		keys = append(keys, finalizer.req.Events[0].EventKey)
+		var intent finalization.FinalizeDriveDeliveryRequest
+		if err := json.Unmarshal(finalizer.req.Events[0].Payload, &intent); err != nil {
+			t.Fatalf("decode intent: %v", err)
+		}
+		if err := intent.Validate(); err != nil {
+			t.Fatalf("final_video intent must be complete: %v", err)
+		}
+		artifact := finalizer.req.Artifacts[0]
+		if artifact.ArtifactMetadata["delivery_status"] != "pending" {
+			t.Fatalf("replay %d: delivery_status = %v, want pending", i, artifact.ArtifactMetadata["delivery_status"])
+		}
+	}
+	if keys[0] != keys[1] {
+		t.Fatalf("event key diverged across replay: %q vs %q", keys[0], keys[1])
+	}
+	exists, err := store.Exists(context.Background(), staged[0].SHA256)
+	if err != nil || !exists {
+		t.Fatalf("object store must hold one certified copy (exists=%v err=%v)", exists, err)
 	}
 }

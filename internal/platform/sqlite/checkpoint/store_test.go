@@ -21,11 +21,55 @@ CREATE TABLE job_checkpoints (
     artifact_sha256 TEXT NOT NULL DEFAULT '',
     artifact_uri TEXT NOT NULL DEFAULT '',
     processor_version TEXT NOT NULL,
+    render_budget_digest TEXT NOT NULL DEFAULT '',
+    render_budget_json TEXT NOT NULL DEFAULT '',
     completed_at TEXT NOT NULL,
     PRIMARY KEY(job_id, stage, unit_id)
 );`
 
 func hash64(c byte) string { return strings.Repeat(string(c), 64) }
+
+// SL-05: the render budget survives a store round trip, and a changed budget
+// invalidates resume even when the input fingerprint is unchanged.
+func TestStoreRoundTripsRenderBudget(t *testing.T) {
+	db, err := sql.Open("sqlite3", ":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := db.Exec(testSchema); err != nil {
+		t.Fatal(err)
+	}
+	store, err := New(db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	budgetJSON := `{"lanes":3,"profile":"libx264"}`
+	digest := capcheckpoint.RenderBudgetKey("fp-1", "subs-1", 3, "libx264")
+	cp := capcheckpoint.Checkpoint{
+		JobID: "job-1", Stage: capcheckpoint.StageRenderScene, UnitID: "scene_01",
+		InputFingerprint: "fp-1", Status: capcheckpoint.StatusCompleted,
+		ProcessorVersion: "v1", RenderBudgetDigest: digest, RenderBudgetJSON: budgetJSON,
+		CompletedAt: time.Now().UTC(),
+	}
+	if err := store.Complete(context.Background(), cp); err != nil {
+		t.Fatalf("Complete: %v", err)
+	}
+	got, err := store.Get(context.Background(), cp.JobID, cp.Stage, cp.UnitID)
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	if got.RenderBudgetDigest != digest || got.RenderBudgetJSON != budgetJSON {
+		t.Fatalf("budget lost: %+v", got)
+	}
+	ok, reason := capcheckpoint.CanResume(got, capcheckpoint.ExpectedInput{
+		InputFingerprint: "fp-1", ProcessorVersion: "v1",
+		RenderBudgetDigest: capcheckpoint.RenderBudgetKey("fp-1", "subs-2", 3, "libx264"),
+	}, capcheckpoint.ArtifactStatus{})
+	if ok || !strings.Contains(reason, "render budget changed") {
+		t.Fatalf("changed budget resumed: ok=%v reason=%q", ok, reason)
+	}
+}
 
 func newTestStore(t *testing.T) *Store {
 	t.Helper()

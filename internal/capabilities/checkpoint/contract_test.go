@@ -59,3 +59,21 @@ func TestCheckpointValidateRejectsIncompleteRecord(t *testing.T) {
 		}
 	}
 }
+
+func TestRenderBudgetCheckpointFieldsAreStable(t *testing.T) {
+	budget := RenderBudget{InputFingerprint: "fp-1", SubtitleDigest: "subs-1", Lanes: 3, Profile: "libx264"}
+	key, payload, err := budget.CheckpointFields()
+	if err != nil {
+		t.Fatal(err)
+	}
+	key2, payload2, err := budget.CheckpointFields()
+	if err != nil || key != key2 || payload != payload2 {
+		t.Fatalf("budget projection is not deterministic: %q/%q vs %q/%q (%v)", key, payload, key2, payload2, err)
+	}
+	other := budget
+	other.Lanes = 6
+	otherKey, _, err := other.CheckpointFields()
+	if err != nil || otherKey == key {
+		t.Fatalf("lane change must change the budget key: %q vs %q", otherKey, key)
+	}
+}

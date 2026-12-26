@@ -10,6 +10,7 @@ import (
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	segment "github.com/Marcuss-ops/PipelineGen/internal/kernel/media/finaljob"
+	mediabudget "github.com/Marcuss-ops/PipelineGen/internal/platform/media"
 )
 
 // Fragment pipeline: what one handoff measured while producing fragments, and
@@ -254,12 +255,30 @@ func finalJobHandoffScope(ctx context.Context) uint64 {
 	return scope
 }
 
+// acquireSlot joins the process-wide media admission budget (PA §2).
+// Fragment remux and window copy are ffmpeg processes, not probes.
+func acquireSlot(ctx context.Context) (func(), error) {
+	if mediabudget.EncodingMode() == "legacy" {
+		return func() {}, nil
+	}
+	release, err := mediabudget.Shared().Acquire(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("final-job fragment: media budget: %w", err)
+	}
+	return release, nil
+}
+
 // Fragment production: the ffmpeg commands that cut a certified window by packet copy
 // or encode one into an assembly-ready fragment.
 // remuxTaggedFragment copies the certified bitstream into a distinct container.
 // No pixel is decoded: the tag lives in the container metadata, so the pictures,
 // the keyframes and the closed GOP are exactly the ones the source certified.
 func (p *SegmentPreparer) remuxTaggedFragment(ctx context.Context, source, output, tag string) error {
+	release, err := acquireSlot(ctx)
+	if err != nil {
+		return err
+	}
+	defer release()
 	ffmpeg := p.ffmpeg
 	if ffmpeg == "" {
 		var err error
@@ -307,6 +326,11 @@ func (p *SegmentPreparer) fragmentEncoderSettings() (string, string, error) {
 }
 
 func (p *SegmentPreparer) copyCertifiedWindow(ctx context.Context, source, output string, request segment.VideoSegmentRequest) error {
+	release, err := acquireSlot(ctx)
+	if err != nil {
+		return err
+	}
+	defer release()
 	ffmpeg := p.ffmpeg
 	if ffmpeg == "" {
 		var err error

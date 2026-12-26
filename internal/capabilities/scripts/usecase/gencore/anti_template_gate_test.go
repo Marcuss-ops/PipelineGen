@@ -125,6 +125,36 @@ func TestGenericEpilogueAndOverlayGuards(t *testing.T) {
 	}
 }
 
+// QS-03: acted stories must not narrate by attribution. The same ratio must
+// not be enforced on historical payloads that do not declare an act.
+func TestAttributionRatioGuardsActedStoriesOnly(t *testing.T) {
+	make := func(n, attributed int, withAct bool) []scriptpkg.ScriptSegment {
+		var out []scriptpkg.ScriptSegment
+		for i := 0; i < n; i++ {
+			text := fmt.Sprintf("Nel 1992 il tribunale ha esaminato %d atti consultabili.", i+1)
+			if i < attributed {
+				text = "Lo racconta il canale XML. " + text
+			}
+			seg := scriptpkg.ScriptSegment{ID: fmt.Sprintf("c%02d", i+1), SourceText: text}
+			if withAct {
+				seg.Act = "Le stragi"
+			}
+			out = append(out, seg)
+		}
+		return out
+	}
+
+	if joined := strings.Join(validateScript(scriptpkg.ScriptSpec{Segments: make(12, 6, true)}, "item"), " |"); !strings.Contains(joined, "attribute the clip") {
+		t.Fatalf("acted payload with 50%% attribution was accepted: %v", joined)
+	}
+	if joined := strings.Join(validateScript(scriptpkg.ScriptSpec{Segments: make(12, 1, true)}, "item"), " |"); strings.Contains(joined, "attribute the clip") {
+		t.Fatalf("acted payload with 1/12 attribution was rejected: %v", joined)
+	}
+	if joined := strings.Join(validateScript(scriptpkg.ScriptSpec{Segments: make(12, 6, false)}, "item"), " |"); strings.Contains(joined, "attribute the clip") {
+		t.Fatalf("historical payload without acts was rejected retroactively: %v", joined)
+	}
+}
+
 func TestRepeatedIncipitGuardNeedsSixSegments(t *testing.T) {
 	makeSegs := func(n int) []scriptpkg.ScriptSegment {
 		var out []scriptpkg.ScriptSegment

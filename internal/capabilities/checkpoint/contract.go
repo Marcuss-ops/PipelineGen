@@ -24,11 +24,14 @@ package checkpoint
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	"strconv"
 	"strings"
 	"time"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // Canonical stage vocabulary shared by every workflow stage. Stages are
@@ -72,7 +75,11 @@ type Checkpoint struct {
 	ArtifactSHA256   string
 	ArtifactURI      string
 	ProcessorVersion string
-	CompletedAt      time.Time
+	// RenderBudgetDigest/JSON pin the render admission decision to a stable
+	// digest of input + subtitles (SL-05). Empty values mean a legacy row.
+	RenderBudgetDigest string
+	RenderBudgetJSON   string
+	CompletedAt        time.Time
 }
 
 // Validate fails closed on a structurally incomplete checkpoint: a
@@ -94,10 +101,50 @@ func (c Checkpoint) Validate() error {
 	if c.ArtifactSHA256 != "" && !digest.IsCanonicalSHA256(c.ArtifactSHA256) {
 		return fmt.Errorf("%w: artifact_sha256 must be a valid SHA256", ErrInvalidCheckpoint)
 	}
+	if c.RenderBudgetDigest != "" && !digest.IsCanonicalSHA256(c.RenderBudgetDigest) {
+		return fmt.Errorf("%w: render_budget_digest must be a valid SHA256", ErrInvalidCheckpoint)
+	}
+	if c.RenderBudgetDigest != "" && strings.TrimSpace(c.RenderBudgetJSON) == "" {
+		return fmt.Errorf("%w: render_budget_json is required with a digest", ErrInvalidCheckpoint)
+	}
 	if c.CompletedAt.IsZero() {
 		return fmt.Errorf("%w: completed_at is required", ErrInvalidCheckpoint)
 	}
 	return nil
+}
+
+// RenderBudget is the durable projection of a render admission decision.
+// It is deliberately a value object: callers serialize it once and store
+// both the JSON and its key, so a restart can compare them without hiring
+// the renderer that made the original decision.
+type RenderBudget struct {
+	InputFingerprint string `json:"input_fingerprint"`
+	SubtitleDigest   string `json:"subtitle_digest"`
+	Lanes            int    `json:"lanes"`
+	Profile          string `json:"profile"`
+}
+
+// CheckpointFields returns the two columns persisted with a work unit.
+func (b RenderBudget) CheckpointFields() (string, string, error) {
+	payload, err := json.Marshal(b)
+	if err != nil {
+		return "", "", fmt.Errorf("encode render budget: %w", err)
+	}
+	key := RenderBudgetKey(b.InputFingerprint, b.SubtitleDigest, b.Lanes, b.Profile)
+	return key, string(payload), nil
+}
+
+// RenderBudgetKey derives one stable key for a render admission decision.
+// The retry counter of the parent job is deliberately excluded: two parents
+// waiting on the same clip MUST converge on the same budget identity.
+func RenderBudgetKey(inputFingerprint, subtitleDigest string, lanes int, profile string) string {
+	canonical := strings.Join([]string{
+		strings.TrimSpace(inputFingerprint),
+		strings.TrimSpace(subtitleDigest),
+		strconv.Itoa(lanes),
+		strings.TrimSpace(profile),
+	}, "\x00")
+	return digest.SHA256String(canonical)
 }
 
 // Store is the durable checkpoint port. Get returns (nil, nil) when the

@@ -78,6 +78,44 @@ var rawASRPatterns = []*regexp.Regexp{
 // measured separation on the 25/12 corpus is 53-100% (bad) vs 0% (clean longform).
 const maxConnectorTemplateRatio = 0.15
 
+// QS-03: an attribution is a source courtesy, not narration. When every beat
+// ends with "Lo racconta <channel>" the voiceover announces clips instead of
+// carrying a story. The gate applies only to payloads that declare an act, so
+// historical payloads without an arc are not rejected retroactively.
+var attributionPattern = regexp.MustCompile(`(?i)\b(?:lo racconta|riporta|secondo|according to|reports)\b`)
+
+const maxAttributionRatio = 1.0 / 6.0
+
+func attributionRatio(segments []scriptpkg.ScriptSegment) float64 {
+	total, hits := 0, 0
+	for _, seg := range segments {
+		if seg.NoVoiceover || strings.TrimSpace(seg.SourceText) == "" {
+			continue
+		}
+		total++
+		if attributionPattern.MatchString(seg.SourceText) {
+			hits++
+		}
+	}
+	if total == 0 {
+		return 0
+	}
+	return float64(hits) / float64(total)
+}
+
+func segmentsDeclareAct(segments []scriptpkg.ScriptSegment) bool {
+	if len(segments) == 0 {
+		return false
+	}
+	acted := 0
+	for _, seg := range segments {
+		if strings.TrimSpace(seg.Act) != "" {
+			acted++
+		}
+	}
+	return acted*2 >= len(segments)
+}
+
 // connectorTemplateRatio returns the share of non-empty source_texts that open
 // with a known template connector, plus one sample for the error message.
 func connectorTemplateRatio(segments []scriptpkg.ScriptSegment) (float64, string) {
@@ -138,6 +176,11 @@ func AntiTemplateFindings(segments []scriptpkg.ScriptSegment, ref string) []stri
 	}
 	if incipit := repeatedIncipitInSegments(segments, 6); incipit != "" {
 		out = append(out, fmt.Sprintf("%s: script_params.segments share the same first five content words %q in 6+ segments: rewrite the repeated beat", ref, incipit))
+	}
+	if segmentsDeclareAct(segments) {
+		if ratio := attributionRatio(segments); ratio > maxAttributionRatio {
+			out = append(out, fmt.Sprintf("%s: %.0f%% of acted segments attribute the clip (max %.0f%%): keep the source, drop the narration-by-attribution", ref, ratio*100, maxAttributionRatio*100))
+		}
 	}
 	for i, seg := range segments {
 		open, close := strings.Count(seg.SourceText, "«"), strings.Count(seg.SourceText, "»")
