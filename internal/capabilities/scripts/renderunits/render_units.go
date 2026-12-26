@@ -475,6 +475,29 @@ func LocalizedRenderErrorCapacity(req contract.GenerateRequest, scenes []contrac
 		}
 		capacity += units * len(RenderLanguages(req, scene))
 	}
+	// projectVoiceoverMetrics appends finaljob-post-segment-* scenes AFTER
+	// renderErrors is allocated; reserve their slots here so fan-out
+	// cancellations never block before defer wg.Done() and deadlock
+	// finishLocalizedRenderJoin on <-join.done (zombie RUNNING jobs).
+	if req.FinalJob && len(req.MediaPlan.PostSegments) > 0 {
+		langCount := len(req.Languages)
+		hasSource := false
+		for _, l := range req.Languages {
+			if l == req.SourceLanguage {
+				hasSource = true
+				break
+			}
+		}
+		if req.SourceLanguage != "" && !hasSource {
+			langCount++
+		}
+		if langCount < 1 {
+			langCount = 1
+		}
+		for _, post := range req.MediaPlan.PostSegments {
+			capacity += len(post.Clips) * langCount
+		}
+	}
 	if capacity < 1 {
 		return 1
 	}

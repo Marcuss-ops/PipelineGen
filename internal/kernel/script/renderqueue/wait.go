@@ -157,10 +157,11 @@ var ErrRenderQueueStalled = errors.New("render queue job reported no progress")
 var watchedProgressSlice = 30 * time.Second
 
 // DefaultRenderStallAfter is how long a render may go without a new frame
-// before the settle watchdog aborts it. 180 s is above the p99 of normal clip
-// renders in the measured window, so a slow-but-advancing render is never
-// cancelled (ELIM-06).
-const DefaultRenderStallAfter = 180 * time.Second
+// before the settle watchdog aborts it. Raised from 180 s to 600 s on
+// 2026-12-26: RenderingGen claims items as "running" at frames=0 while
+// EffectStackNode clips hold the 4 GPU lanes for 284-454 s, so 180 s
+// falsely aborted healthy items before frame 1 began.
+const DefaultRenderStallAfter = 600 * time.Second
 
 // RenderQueueCanceller is the optional capability the watchdog needs to release
 // the GPU lane. A client without it still reports the stall but cannot cancel.
