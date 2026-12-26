@@ -12,6 +12,7 @@ internal/capabilities/jobs/worker.go                            # probe/chiamata
 internal/capabilities/jobs/worker_execution.go                  # finalizationCtx allowlisted (AGENTS.md context-util-table)
 internal/capabilities/jobs/worker_metrics.go                    # fallback quando ctx nil
 internal/capabilities/scripts/finaljob/final_job_image_preflight.go  # wrapper senza ctx (API storica)
+internal/capabilities/scripts/finaljob/local_clip_submitter.go       # probe encoder bounded 5s nel costruttore senza ctx (API storica)
 internal/capabilities/scripts/run_starter.go                    # esecuzione runner in goroutine di background
 internal/capabilities/scripts/runner_stage_heartbeat.go         # heartbeat di stage in goroutine di background
 internal/capabilities/scripts/semanticcache/cache.go            # fallback quando ctx nil

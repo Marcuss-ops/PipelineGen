@@ -1,8 +1,6 @@
 package scriptgeneration
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"sort"
@@ -10,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // errDAGJoinBinding classifies a frozen-plan violation at the audio/render
@@ -69,8 +68,7 @@ func planProjectionHash(audioPlanSHA, finalAudioSHA string, timelineUS int64, re
 		b.WriteString(receipts[k])
 		b.WriteByte('\n')
 	}
-	sum := sha256.Sum256([]byte(b.String()))
-	return hex.EncodeToString(sum[:])
+	return digest.SHA256String(b.String())
 }
 
 // freezeDAGJoinBinding snapshots the plan identity before the two branches
@@ -222,6 +220,5 @@ func structuralJSON(v any) string {
 }
 
 func structuralHash(values ...string) string {
-	sum := sha256.Sum256([]byte(strings.Join(values, "\x00")))
-	return hex.EncodeToString(sum[:])
+	return digest.SHA256String(strings.Join(values, "\x00"))
 }

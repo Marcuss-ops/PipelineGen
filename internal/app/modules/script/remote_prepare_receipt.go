@@ -1,8 +1,6 @@
 package script
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -10,6 +8,7 @@ import (
 	"time"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // remotePrepareTTL is the conservative local bound for a PREPARE receipt when
@@ -36,8 +35,7 @@ func RemotePrepareEnvelopeDigest(finalize map[string]any) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	sum := sha256.Sum256(canonical)
-	return hex.EncodeToString(sum[:]), nil
+	return digest.SHA256Bytes(canonical), nil
 }
 
 func canonicalFinalJobJSON(value any) ([]byte, error) {
