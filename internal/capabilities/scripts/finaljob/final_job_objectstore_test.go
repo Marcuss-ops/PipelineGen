@@ -244,8 +244,8 @@ func TestExposeFinalJobTypedSourceURLsMirrorsSignedLocatorIntoLegacyURL(t *testi
 	}
 }
 
-// SL-17: a HEAD that succeeds locally but 404s through the bridge URI must be
-// rejected before PREPARE, not discovered mid-assembly on the Master.
+// SL-17: a probe that 404s through the bridge URI must be rejected before
+// PREPARE, not discovered mid-assembly on the Master.
 func TestVerifyRuntimeAssetSourceURIRejectsBridge404(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNotFound)
@@ -253,5 +253,26 @@ func TestVerifyRuntimeAssetSourceURIRejectsBridge404(t *testing.T) {
 	defer server.Close()
 	if err := verifyRuntimeAssetSourceURI(context.Background(), server.URL+"/fragment"); err == nil {
 		t.Fatal("bridge 404 accepted as reachable")
+	}
+}
+
+// Regression for 2026-12-26: signed ObjectStore URLs bind HMAC signatures to
+// GET, so probing with HEAD returned HTTP 401 on valid objects. The probe must
+// use a 1-byte ranged GET and accept 206 Partial Content.
+func TestVerifyRuntimeAssetSourceURIUsesRangedGET(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			w.WriteHeader(http.StatusUnauthorized)
+			return
+		}
+		if r.Header.Get("Range") != "bytes=0-0" {
+			t.Errorf("Range = %q, want bytes=0-0", r.Header.Get("Range"))
+		}
+		w.WriteHeader(http.StatusPartialContent)
+		_, _ = w.Write([]byte("x"))
+	}))
+	defer server.Close()
+	if err := verifyRuntimeAssetSourceURI(context.Background(), server.URL+"/objects/sha?expires=1&sig=abc"); err != nil {
+		t.Fatalf("ranged GET probe failed: %v", err)
 	}
 }

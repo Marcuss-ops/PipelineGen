@@ -544,17 +544,23 @@ func verifyRuntimeAssetSourceURI(ctx context.Context, sourceURI string) error {
 	}
 	probeCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	req, err := http.NewRequestWithContext(probeCtx, http.MethodHead, sourceURI, nil)
+	// ObjectStore HMAC query signatures bind the HTTP method to GET
+	// ("GET\n/objects/<sha>\n<expires>"). Sending HEAD produces a signature
+	// mismatch (HTTP 401) and fails every final_job handoff even though the
+	// object exists and the Master's GET succeeds (2026-12-26). Probe with a
+	// 1-byte ranged GET instead.
+	req, err := http.NewRequestWithContext(probeCtx, http.MethodGet, sourceURI, nil)
 	if err != nil {
 		return err
 	}
+	req.Header.Set("Range", "bytes=0-0")
 	resp, err := finalJobObjectStoreHeadClient.Do(req)
 	if err != nil {
 		return err
 	}
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return fmt.Errorf("HEAD %s: HTTP %d", parsed.Host, resp.StatusCode)
+		return fmt.Errorf("GET %s: HTTP %d", parsed.Host, resp.StatusCode)
 	}
 	return nil
 }
