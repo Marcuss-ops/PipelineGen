@@ -30,6 +30,11 @@ func TestLocalizedRenderClampsMaxDurationToClip(t *testing.T) {
 			in:   scriptgeneration.LocalizedRenderInput{SceneID: "epilogo", ClipDurationMS: 62_000, SourceInMS: 10_000, MaxDurationMS: 70_000},
 			want: 62_000,
 		},
+		{
+			name: "max past explicit source window",
+			in:   scriptgeneration.LocalizedRenderInput{SceneID: "scene-intro", ClipDurationMS: 15_000, SourceInMS: 0, SourceOutMS: 12_000, MaxDurationMS: 15_000},
+			want: 12_000,
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			normalizeLocalizedRenderSourceWindow(&tc.in)

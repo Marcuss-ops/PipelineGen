@@ -83,7 +83,12 @@ func (r *Runner) launchFixedMediaRenders(
 					// the worker renders the whole source clip and the final-job
 					// duration check rejects the certified render (V1 intro: 9 s
 					// requested, 46 s produced).
-					MaxDurationMS: clipDurationMS,
+					MaxDurationMS: func() int64 {
+						if sourceOutMS > sourceInMS && (clipDurationMS <= 0 || sourceOutMS <= clipDurationMS) {
+							return sourceOutMS - sourceInMS
+						}
+						return clipDurationMS
+					}(),
 					SourceInMS:    sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 					FixedMedia: true,
 					OnRendered: sink.OnRendered,

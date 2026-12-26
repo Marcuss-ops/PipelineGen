@@ -420,8 +420,12 @@ func normalizeLocalizedRenderSourceWindow(in *scriptgeneration.LocalizedRenderIn
 	if in == nil || in.ClipDurationMS <= 0 {
 		return
 	}
-	if in.MaxDurationMS > in.ClipDurationMS {
-		in.MaxDurationMS = in.ClipDurationMS
+	available := in.ClipDurationMS
+	if in.SourceOutMS > in.SourceInMS && in.SourceOutMS <= in.ClipDurationMS {
+		available = in.SourceOutMS - in.SourceInMS
+	}
+	if in.MaxDurationMS > available {
+		in.MaxDurationMS = available
 	}
 }
 
