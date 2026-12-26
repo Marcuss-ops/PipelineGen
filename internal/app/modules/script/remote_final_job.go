@@ -404,8 +404,12 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 			if len(items) == 0 {
 				continue
 			}
+			reqID := fmt.Sprintf("%d-%s", bi+1, runID)
+			if len(reqID) > 128 {
+				reqID = reqID[:128]
+			}
 			receipt, err := a.client.PrewarmAssets(ctx, remotejob.AssetPrewarmRequest{
-				RequestID: fmt.Sprintf("%d-%s", bi+1, runID)[:128],
+				RequestID: reqID,
 				WorkerID:  workerID,
 				Assets:    items,
 			})
