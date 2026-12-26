@@ -14,7 +14,7 @@
       "subtitles_verified": true,
       "active_revision": "v34",
       "payload": "ops/jobs/batch_20261219/payloads-clean-20261221/villa-milano-01-rapina-barbieri-v34-1p1x.generate.json",
-      "payload_sha256": "a12de057312178d19f4f6c3919299605b9c8aeb2fd193fb85eb5f27ae7bc0c13"
+      "payload_sha256": "ef3ef69bed3dad3af791d0c2309ae509103bf84eab33fd7e1809456a3de6242b"
     },
     {
       "group": "villa",
@@ -28,7 +28,7 @@
       "tts_rate": "1.1x",
       "active_revision": "v2",
       "payload": "ops/jobs/goal_batch_20261221/payloads/villa-milano-02-longform-v2.generate.json",
-      "payload_sha256": "46bf58ae50057b6997f84bfb0c24a667fed0f82a5f42e797983cbd58dc0dd3d1"
+      "payload_sha256": "ca76079a42a913cb67b0b941e300835816163529a3dcd0de0c4a197097fec00e"
     },
     {
       "group": "villa",
@@ -42,7 +42,7 @@
       "tts_rate": "1.1x",
       "active_revision": "v2",
       "payload": "ops/jobs/goal_batch_20261221/payloads/villa-milano-03-indagini-v2.generate.json",
-      "payload_sha256": "21415341fad1c27157f7234e278d71c2b8bbd26430dd609daac77a0e64d1a2fe"
+      "payload_sha256": "0fa77208db455d96ddb6bcb084fe11bab3b800910c75b201d7d81815a1cb143a"
     },
     {
       "group": "argint",
@@ -56,7 +56,7 @@
       "tts_rate": "1.1x",
       "active_revision": "v20",
       "payload": "ops/jobs/batch_20261219/payloads-clean-20261221/argint-01-ricostruzione-indagine-v20.generate.json",
-      "payload_sha256": "41367432d6fc32833d8383df54bd2253534a33b5325933f626c63356bacc8a1d"
+      "payload_sha256": "231fe297508b5b847219bd481357c454354fd74b52f9aee5b71b2d3785280940"
     },
     {
       "group": "argint",
@@ -70,7 +70,7 @@
       "tts_rate": "1.1x",
       "active_revision": "v2",
       "payload": "ops/jobs/goal_batch_20261221/payloads/argint-02-via-dezza-500-euro-v2.generate.json",
-      "payload_sha256": "38538e826002ec2a70f8e4525672700ba1fac880e47ca687401e266d4dfae72d"
+      "payload_sha256": "b53f8c7cb7e846aa47656af64ae0e70ef5f9ca66a9eb29cc4cb68f085ffe9009"
     },
     {
       "group": "argint",
@@ -84,7 +84,7 @@
       "tts_rate": "1.1x",
       "active_revision": "v2",
       "payload": "ops/jobs/goal_batch_20261221/payloads/argint-03-memoriale-bande-punti-aperti-v2.generate.json",
-      "payload_sha256": "ff6e6c8bffaab522befc5a3848391ffa3e19a6cee11ae546ff0b6d4f2ef37933"
+      "payload_sha256": "a1f1bf1b5fa17a9b6fd7874c6109bccee783b210615e7a22ce10fd9d4c825d98"
     },
     {
       "group": "fredo",
@@ -99,7 +99,7 @@
       "bgm": "bgm5",
       "active_revision": "v4",
       "payload": "ops/jobs/goal_batch_20261221/payloads/boosie-fredo-01-verbatim-bgm5-1p1x-v4.generate.json",
-      "payload_sha256": "e20fdd5eca92bf5ff18ba56abb2dd9881a22dc3b5811f505507d206b41590f0b"
+      "payload_sha256": "987dba7605bdd7c741a877bf18a786d637f0c7b7a442a6e3a073c4c61201b5a0"
     },
     {
       "group": "fredo",
@@ -114,7 +114,7 @@
       "bgm": "bgm2",
       "active_revision": "v4",
       "payload": "ops/jobs/goal_batch_20261221/payloads/boosie-fredo-02-verbatim-bgm2-1p1x-v4.generate.json",
-      "payload_sha256": "28f8fb7512d51ebf34a0c28898f260ac283eb3733d423d967a2eecd9785a949e"
+      "payload_sha256": "598dbd4deb9a12f8fc12309a09aaa15592e2c08756d46394b232d20875ca9564"
     },
     {
       "group": "sauce_walka",
@@ -129,7 +129,7 @@
       "bgm": "bgm1",
       "active_revision": "v4",
       "payload": "ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-01-verbatim-bgm1-1p1x-v4.generate.json",
-      "payload_sha256": "75279b48f342d23d0d0f2b4455033fcc2ec024a8a8b6e1f993fb1207dada48fe"
+      "payload_sha256": "66256ed48036600a81f5eb029c80c640478a6b1738dc1b5ad18f636cb8f7ac9d"
     },
     {
       "group": "sauce_walka",
@@ -144,7 +144,7 @@
       "bgm": "bgm3",
       "active_revision": "v4",
       "payload": "ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-02-verbatim-bgm3-1p1x-v4.generate.json",
-      "payload_sha256": "99950f04cf148c62587d451c78580304eda9839b56abbd1a0158366af877733e"
+      "payload_sha256": "f995214b0e342e93c7698bf6f668a522afa53e81d601cbffaef60147b56b4ddb"
     },
     {
       "group": "sauce_walka",
@@ -159,7 +159,7 @@
       "bgm": "bgm4",
       "active_revision": "v4",
       "payload": "ops/jobs/goal_batch_20261221/payloads/sauce-walka-upd-03-verbatim-bgm4-1p1x-v4.generate.json",
-      "payload_sha256": "2abaed85728d5522112a85c64b8523ba046657146b8da5a477cfa3302ebadf06"
+      "payload_sha256": "11cede0230cbab2f8a065e8c83dcead7c4af3b5b260b06544d10a0a5fdc26689"
     },
     {
       "group": "subway_extra",
@@ -172,7 +172,7 @@
       "note": "Audio fixed; 51 clips [track_unusable] block burned subs",
       "active_revision": "v19",
       "payload": "ops/jobs/batch_20261219/payloads-clean-20261221/subway-attack-01-jacky-liang-v19.generate.json",
-      "payload_sha256": "d013477b0d68b25d56abcc7ef2c69180a6a516ca8f4a93b23b5136bec1307323"
+      "payload_sha256": "e53f269c67038038730495fddfc77efb586790abd31e49264ad37162d298a6b2"
     }
   ],
   "queue_ready_preflight_ok_1p1x": [],
