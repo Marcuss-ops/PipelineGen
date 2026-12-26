@@ -45,3 +45,48 @@ func TestResidualChunkStaysOnGOPGrid(t *testing.T) {
 		t.Fatalf("residual = %d frames from %dus, want 10 frames from the aligned cut start 0", last.FrameCount, last.SourceInUS)
 	}
 }
+
+func TestBaseSegmentAfterMidClipOverlaySnapsToGOPGrid(t *testing.T) {
+	// Regression for 2026-12-26 jakepaul_ep02 (segment-0056 at 6.5s) and
+	// mayweather_ep01 (segment-0006 at 8.375s): resuming a certified 2s-GOP
+	// base clip after a mid-clip overlay must stay on the 2s GOP grid.
+	cases := []struct {
+		name      string
+		startUS   int64
+		endUS     int64
+		wantInUS  int64
+		sourceDur int64
+	}{
+		{"jakepaul_ep02_6.5s", 6_500_000, 18_500_000, 6_000_000, 30_000_000},
+		{"mayweather_ep01_8.375s", 8_375_000, 33_875_000, 8_000_000, 38_000_000},
+		{"already_aligned", 6_000_000, 18_000_000, 6_000_000, 30_000_000},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			base := []FinalJobBaseSegment{{
+				StartUS: 0, EndUS: tc.sourceDur,
+				SourceInUS: 0, SourceDurationUS: tc.sourceDur,
+				AssetID: "clip-split", SHA256: clipTailSHA,
+			}}
+			physical := map[string]finalJobPhysicalExtent{
+				"clip-split": {DurationUS: tc.sourceDur, FrameCount: tc.sourceDur * 24 / 1_000_000},
+			}
+			startFrame := FinalJobFrameAtUS(tc.startUS, 24, 1)
+			segments, _, err := finalJobAppendBaseSegmentsWithPhysical(
+				base, tc.startUS, tc.endUS, nil, startFrame, 24, 1, physical,
+			)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if len(segments) != 1 {
+				t.Fatalf("segments = %d, want 1", len(segments))
+			}
+			if segments[0].SourceInUS != tc.wantInUS {
+				t.Fatalf("SourceInUS = %d, want %d", segments[0].SourceInUS, tc.wantInUS)
+			}
+			if segments[0].SourceInUS%2_000_000 != 0 {
+				t.Fatalf("SourceInUS = %d is off the 2s GOP grid", segments[0].SourceInUS)
+			}
+		})
+	}
+}

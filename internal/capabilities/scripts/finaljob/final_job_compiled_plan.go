@@ -602,6 +602,20 @@ func finalJobAppendBaseSegmentsWithPhysical(base []FinalJobBaseSegment, startUS,
 			continue
 		}
 		sourceInUS := source.SourceInUS + (inUS - source.StartUS)
+		// When an overlay splits a certified base clip mid-window (e.g. ending at
+		// 6.5s or 8.375s), resuming at source.SourceInUS+(inUS-source.StartUS)
+		// lands off the 2s GOP grid and SegmentPreparer rejects the whole video
+		// with LOCAL_ENCODE_FORBIDDEN/off_gop_grid after all renders finish
+		// (2026-12-26: jakepaul_ep02 segment-0056 at 6500000us, mayweather_ep01
+		// segment-0006 at 8375000us). Snap back to the enclosing 2s GOP boundary
+		// when the base cut itself is GOP-aligned; frame count stays exact.
+		const finalJobGOPGridUS int64 = 2_000_000
+		if !source.SourceLocked && inUS > source.StartUS &&
+			source.SourceInUS%finalJobGOPGridUS == 0 && sourceInUS%finalJobGOPGridUS != 0 {
+			if aligned := (sourceInUS / finalJobGOPGridUS) * finalJobGOPGridUS; aligned >= source.SourceInUS {
+				sourceInUS = aligned
+			}
+		}
 		sourceDurationUS := outUS - inUS
 		// A fixed-media clip can outlast its own source by the one frame the
 		// output grid adds at a scene boundary. Split the overrun into a full
