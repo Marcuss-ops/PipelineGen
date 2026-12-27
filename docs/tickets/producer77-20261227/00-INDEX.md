@@ -2,7 +2,7 @@
 
 [Indice generale](../00-INDEX.md) · [Trilogie](../trilogie-20261227/00-INDEX.md) · [FX-LIGHT](../fx-light-20261227/00-INDEX.md)
 
-Nota recovery 2026-12-27: il worktree è stato riportato da un processo esterno a `04343ef8d` e il lavoro di questa wave è stato recuperato da `stash@{0} codex-preserve-preexisting-work-before-overlay-release`. I binari distribuiti provengono ancora dalla build `b8c5699a1`: riallineamento pending.
+Nota recovery 2026-12-27: il worktree è stato riportato da un processo esterno a `04343ef8d` e il lavoro è stato recuperato dagli stash; il lavoro è stato poi committato localmente fino a `39b55dc2e` per evitare nuove perdite. Server, CLI e worker sono stati ricostruiti e reinstallati da quella revisione.
 
 Aggiornato 2026-12-27 10:05 UTC: P77-01 e P77-02 CHIUSI; P77-03 CHIUSO-CODICE e distribuito, con sola simulazione ENOSPC live rimasta.
 
