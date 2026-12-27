@@ -105,3 +105,25 @@ func TestCF04SkipsSilentLeadInOfCatalogTransition(t *testing.T) {
 		t.Fatalf("source_in = %dms, want 90ms to skip the transition's silent lead-in", intents[0].SourceInMS)
 	}
 }
+
+func TestCF04ClampsWindowWhenCatalogLeadInIsSkipped(t *testing.T) {
+	cfg := &scriptpkg.ClipEffectsConfig{
+		Seed: "lead-in-clamp",
+		SFX: &scriptpkg.ClipEffectPolicy{
+			Enabled: true, Mode: "fixed",
+			AssetIDs:   []string{"1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe"},
+			DurationMS: func() *int64 { v := int64(405); return &v }(),
+		},
+	}
+	windows := []ClipStartWindow{{SceneID: "long", AssetID: "clip-a", StartUS: 0, EndUS: 3_000_000}}
+	intents, err := ClipEffectsSFXIntents(windows, cfg, []string{"1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) == 0 {
+		t.Fatal("no intent")
+	}
+	if intents[0].SourceInMS != 40 || intents[0].DurationMS != 343 {
+		t.Fatalf("window = source_in %dms duration %dms, want 40/343 for the 383ms impact", intents[0].SourceInMS, intents[0].DurationMS)
+	}
+}

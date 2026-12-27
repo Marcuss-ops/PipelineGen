@@ -74,29 +74,38 @@ func ClipEffectsSFXIntents(windows []ClipStartWindow, cfg *scriptpkg.ClipEffects
 			AssetID: assetID, AtMS: atMS, DurationMS: durationMS, GainDB: gain,
 			FadeOutMS: fadeMS,
 		}
-		intent.SourceInMS = clipEffectSourceInMS(assetID, durationMS)
+		sourceInMS, durationMS := clipEffectSourceWindow(assetID, durationMS)
+		intent.DurationMS = durationMS
+		intent.SourceInMS = sourceInMS
 		intents = append(intents, intent)
 	}
 	return intents, nil
 }
 
-// clipEffectSourceInMS skips the silent lead-in of catalog assets whose first
-// audible transient starts later. Without this a short random window would
-// play only pre-roll silence and fail the decoded audibility gate.
-func clipEffectSourceInMS(assetID string, durationMS int64) int64 {
+// clipEffectSourceWindow skips the silent lead-in of catalog assets whose
+// first audible transient starts later, and clamps the requested window to the
+// material that remains. Without this a short random window would play only
+// pre-roll silence and fail the decoded audibility gate, or overrun the file.
+func clipEffectSourceWindow(assetID string, durationMS int64) (int64, int64) {
 	switch strings.TrimSpace(assetID) {
-	case "1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe":
-		if durationMS > 40 {
-			return 40
+	case "1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe": // impact accent, 383 ms source
+		const skip = int64(40)
+		if durationMS > skip {
+			if max := int64(383) - skip; durationMS > max {
+				durationMS = max
+			}
+			return skip, durationMS
 		}
-		return 0
-	case "1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI", "1Xxsi56Zb11BIf8kcmsxGwWe11jmSYGUq":
-		if durationMS > 90 {
-			return 90
+	case "1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI", "1Xxsi56Zb11BIf8kcmsxGwWe11jmSYGUq": // transition, 938 ms source
+		const skip = int64(90)
+		if durationMS > skip {
+			if max := int64(938) - skip; durationMS > max {
+				durationMS = max
+			}
+			return skip, durationMS
 		}
-		return 0
 	}
-	return clipStartAttackSkipMS(assetID, durationMS)
+	return clipStartAttackSkipMS(assetID, durationMS), durationMS
 }
 
 func intersectCertifiedIDs(requested, certified []string) []string {
