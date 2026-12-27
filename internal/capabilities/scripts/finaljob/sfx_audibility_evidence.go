@@ -76,7 +76,18 @@ func CertifyClipEffectsAudio(ctx context.Context, result *contract.GenerateResul
 		}
 	}
 	if receipt.SFXAudibleVerified < receipt.SFXRequested {
-		return fmt.Errorf("clip-effects audio evidence: %d of %d requested SFX cuts are inaudible in the decoded master", receipt.SFXRequested-receipt.SFXAudibleVerified, receipt.SFXRequested)
+		var details []string
+		for i := range receipt.Cuts {
+			cut := &receipt.Cuts[i]
+			if cut.SFXState == contract.ClipEffectVerified {
+				continue
+			}
+			details = append(details, fmt.Sprintf("scene=%s at=%dms dur=%dms sfx=%.1fdB baseline=%.1fdB",
+				cut.SceneID, cut.SFXAtUS/1000, cut.SFXDurationUS/1000,
+				cut.SFXWindowRMSDB, cut.SFXBaselineRMSDB))
+		}
+		return fmt.Errorf("clip-effects audio evidence: %d of %d requested SFX cuts are inaudible in the decoded master: %s",
+			receipt.SFXRequested-receipt.SFXAudibleVerified, receipt.SFXRequested, strings.Join(details, "; "))
 	}
 	return nil
 }
