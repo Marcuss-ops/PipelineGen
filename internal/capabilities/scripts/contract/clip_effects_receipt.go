@@ -33,22 +33,25 @@ type ClipCutReceipt struct {
 	TransitionState      ClipEffectState `json:"transition_state,omitempty"`
 	MotionID             string          `json:"motion_id,omitempty"`
 	TransitionDurationUS int64           `json:"transition_duration_us,omitempty"`
+	TransitionLumaDelta  float64         `json:"transition_luma_delta,omitempty"`
+	TransitionVisible    bool            `json:"transition_visible,omitempty"`
 	Reason               string          `json:"reason,omitempty"`
 }
 
 // ClipEffectsReceipt is the durable per-run certificate. The counts make a
 // mandatory selection without an event visible as a delivery error.
 type ClipEffectsReceipt struct {
-	Seed                 string           `json:"seed,omitempty"`
-	EligibleClips        int              `json:"eligible_clips"`
-	SFXRequested         int              `json:"sfx_requested"`
-	SFXMaterialized      int              `json:"sfx_materialized"`
-	SFXVerified          int              `json:"sfx_verified"`
-	SFXFadesVerified     int              `json:"sfx_fades_verified"`
-	SFXAudibleVerified   int              `json:"sfx_audible_verified"`
-	TransitionsRequested int              `json:"transitions_requested"`
-	TransitionsRendered  int              `json:"transitions_rendered"`
-	TransitionsVerified  int              `json:"transitions_verified"`
-	AVDriftUS            int64            `json:"av_drift_us,omitempty"`
-	Cuts                 []ClipCutReceipt `json:"cuts,omitempty"`
+	Seed                      string           `json:"seed,omitempty"`
+	EligibleClips             int              `json:"eligible_clips"`
+	SFXRequested              int              `json:"sfx_requested"`
+	SFXMaterialized           int              `json:"sfx_materialized"`
+	SFXVerified               int              `json:"sfx_verified"`
+	SFXFadesVerified          int              `json:"sfx_fades_verified"`
+	SFXAudibleVerified        int              `json:"sfx_audible_verified"`
+	TransitionsRequested      int              `json:"transitions_requested"`
+	TransitionsRendered       int              `json:"transitions_rendered"`
+	TransitionsVerified       int              `json:"transitions_verified"`
+	TransitionsVisualVerified int              `json:"transitions_visual_verified"`
+	AVDriftUS                 int64            `json:"av_drift_us,omitempty"`
+	Cuts                      []ClipCutReceipt `json:"cuts,omitempty"`
 }

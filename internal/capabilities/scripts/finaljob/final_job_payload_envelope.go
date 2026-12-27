@@ -104,6 +104,9 @@ func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.Ge
 	if err := CertifyClipEffectsAudio(ctx, result, nil); err != nil {
 		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err
 	}
+	if err := CertifyClipEffectsVisual(ctx, result, nil); err != nil {
+		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err
+	}
 	remoteScenes := builder.remoteScenes
 	runtimeAssets := builder.runtimeAssets
 	seenRuntimeAssets := builder.seenRuntimeAssets

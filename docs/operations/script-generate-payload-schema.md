@@ -1228,7 +1228,9 @@ without effects) is a separate certification step and is not claimed by the
 receipt alone. When the final audio has a local path, `CertifyClipEffectsAudio`
 also decodes each SFX window with ffmpeg/astats and compares its RMS against
 the pre-cut bed; a mandatory cue that is not above −55 dBFS and at least 2 dB
-above the bed blocks delivery.
+above the bed blocks delivery. `CertifyClipEffectsVisual` does the same for
+light leaks with ffmpeg/signalstats: the decoded frames at the cut must differ
+by at least 2 YUV luma units from the neighbouring frames or delivery fails.
 
 `items[].clip_silence_edges` is the optional source-side silence policy
 (`off|report|edges`, `threshold_db`, `min_ms`, `margin_ms`, `clip_ids`).

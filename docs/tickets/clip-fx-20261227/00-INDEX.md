@@ -12,7 +12,7 @@ Aggiornamento del 27 dicembre: CF-01, CF-02 e CF-04 sono RISOLTI nel codice con 
 | [CF-04](CF-04.md) | P1 | **RISOLTO-CODICE** — blocco `clip_effects` e selezione per occorrenza |
 | [CF-05](CF-05.md) | P1 | **RISOLTO-CODICE** — durata adattiva, fade e prova PCM decodificato |
 | [CF-06](CF-06.md) | P1 | **RISOLTO-CODICE** — request + compiler Rust aggiornati; prova frame residua |
-| [CF-07](CF-07.md) | P1 | **PARZIALE** — receipt e gate attivi; A/B decodificato residuo |
+| [CF-07](CF-07.md) | P1 | **RISOLTO-CODICE** — receipt, PCM e frame decodificati nel gate |
 
 CF-01, 02 e la misurazione di CF-03 si possono affrontare sul Producer. CF-04 definisce il contratto usato da CF-05/06. CF-06 richiede anche BrainRust e la prova del percorso con overlay sul Master e sul worker. Nessuna modifica dei video consegnati.
 
@@ -23,5 +23,5 @@ CF-01, 02 e la misurazione di CF-03 si possono affrontare sul Producer. CF-04 de
 go test ./internal/... -count=1
 ```
 
-Nessun pacchetto in `internal/` risulta in failing state. Il PCM decodificato è ora verificato automaticamente per gli SFX; restano un
-job canarino reale e la prova visiva A/B sui frame dei light leak.
+Nessun pacchetto in `internal/` risulta in failing state. Il PCM e frame decodificati sono entrambi verificati nel gate di consegna; resta
+l’esecuzione del job canarino reale con le evidenze allegate.
