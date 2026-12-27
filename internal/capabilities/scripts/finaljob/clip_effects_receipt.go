@@ -52,7 +52,7 @@ func BuildAndValidateClipEffectsReceipt(req contract.GenerateRequest, result *co
 		}
 		if cfg.SFX == nil || !cfg.SFX.Enabled {
 			cut.SFXState = contract.ClipEffectDisabled
-		} else if event, ok := sfxAt[scriptaudio.ClipStartUSForMS(window.StartUS)]; ok {
+		} else if event, ok := sfxAt[scriptaudio.ClipStartUSRounded(window.StartUS)]; ok {
 			cut.SFXState = contract.ClipEffectRendered
 			cut.SFXAssetID = event.AssetID
 			cut.SFXAtUS = event.TimelineStartUS

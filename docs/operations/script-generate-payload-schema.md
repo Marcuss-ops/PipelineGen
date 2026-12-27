@@ -1164,6 +1164,69 @@ policy, capped by `MaxEntranceSFXDurationMS`), clamped to the item's visible
 window and to the resolved file's own duration; a clip-start cue defaults to
 -6 dB / 250 ms.
 
+### Per-cut effects (`items[].clip_effects`)
+
+The optional `clip_effects` block addresses the two cut channels independently.
+It is the CF-04 contract implemented in `internal/kernel/script/clip_effects.go`
+and selected against the real visual cuts recovered from `resolved_scenes`
+(`internal/capabilities/scripts/audio/clip_start_sfx_projection.go`), so an
+audio-only master never loses its SFX just because the timeline carries no video
+segments. Omitting the block preserves the legacy flags byte-for-byte.
+
+~~~json
+{
+  "clip_effects": {
+    "seed": "episode-02-variant-B",
+    "include_first": true,
+    "sfx": {
+      "enabled": true, "mode": "random", "probability": 1,
+      "asset_ids": ["whoosh1", "whoosh2"],
+      "min_ms": 100, "max_ms": 1000, "gain_db": -6
+    },
+    "transition": {
+      "enabled": true, "mode": "random", "probability": 1,
+      "types": ["light_leak"],
+      "motion_ids": ["lightleak_anamorphic_pass", "lightleak_bokeh_pass"],
+      "min_ms": 200, "max_ms": 1000
+    },
+    "overrides": [
+      {"scene_id": "intro", "placement_index": 0,
+       "sfx": {"enabled": true, "mode": "fixed", "asset_ids": ["whoosh1"], "duration_ms": 400},
+       "transition": {"enabled": false}}
+    ]
+  }
+}
+~~~
+
+`mode=fixed` requires exactly one certified id, `mode=random` draws only from
+the listed ids; a payload id outside the certified catalog is rejected instead
+of silently falling back to another effect. `probability=1` covers every real
+cut; a lower value draws on which cuts to act. Sound and image use independent
+seeds, so changing an SFX never reshuffles the light leaks. A retry with the
+same seed replays the same choices, a new seed produces a new variant. SFX
+durations are adaptive within 100–1000 ms (never crossing the next cut);
+light-leak durations are validated within 200–1000 ms. The only supported
+transition `type` today is `light_leak`; other types require a certified
+renderer and are rejected at ingress. The narrowed motion subset, the
+independent seed and the duration window travel to the overlay compiler in
+`light_leak_motions`, `light_leak_seed`, `light_leak_min_ms` and
+`light_leak_max_ms`.
+
+At the final-job boundary `clip_effects_receipt` records, per cut, whether the
+channel was disabled, excluded, planned, rendered or impossible, and it blocks
+delivery when a mandatory cue is absent from the compiled audio plan, when the
+overlay plan is empty despite a requested transition, or when the A/V drift
+exceeds one 24fps frame. Frame-level A/B proof (decoded PCM and frames with and
+without effects) is a separate certification step and is not claimed by the
+receipt alone.
+
+`items[].clip_silence_edges` is the optional source-side silence policy
+(`off|report|edges`, `threshold_db`, `min_ms`, `margin_ms`, `clip_ids`).
+`report` measures edge silence on the original clip channel before BGM and
+ducking and attaches a proposal without changing any source window; `edges`
+proposes a margin-preserving trim only for leading/trailing silence. Internal
+pauses are preserved in both modes.
+
 ```json
 "audio": {
   "overlay_group_sfx": {

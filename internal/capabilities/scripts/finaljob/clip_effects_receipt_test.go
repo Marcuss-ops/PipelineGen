@@ -27,14 +27,20 @@ func receiptFixture() (contract.GenerateRequest, *contract.GenerateResult) {
 				DurationUS: 2_000_000,
 				Tracks: []capabilityaudio.AudioTrack{{
 					TrackID: "sfx", Role: capabilityaudio.TrackSFX,
-					Events: []capabilityaudio.AudioEvent{{EventID: "sfx-0", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 0, DurationUS: 250_000}},
+					Events: []capabilityaudio.AudioEvent{
+						{EventID: "sfx-0", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 0, DurationUS: 250_000},
+						{EventID: "sfx-1", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 1_042_000, DurationUS: 250_000},
+					},
 				}},
 			},
 			FinalAudio: &contract.FinalAudioReference{DurationUS: 2_000_000},
 		},
 		ResolvedScenes: []contract.ResolvedScene{{
 			ID: "intro", Index: 0, DurationUS: 2_000_000,
-			VideoSegments: []capabilityaudio.VideoSegment{{AssetID: "clip-a", TimelineOffsetUS: 0, TimelineDurationUS: 2_000_000}},
+			VideoSegments: []capabilityaudio.VideoSegment{
+				{AssetID: "clip-a", TimelineOffsetUS: 0, TimelineDurationUS: 1_000_000},
+				{AssetID: "clip-b", TimelineOffsetUS: 1_041_667, TimelineDurationUS: 958_333},
+			},
 		}},
 		OverlayPlan: &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{ID: "leak", SceneID: "intro", StartMs: 0, EndMs: 400}}},
 	}
@@ -47,7 +53,7 @@ func TestCF07ReceiptCertifiesRenderedEffects(t *testing.T) {
 		t.Fatalf("certification rejected a fully materialized run: %v", err)
 	}
 	r := result.ClipEffectsReceipt
-	if r == nil || r.SFXRequested != 1 || r.SFXMaterialized != 1 || r.TransitionsRequested != 1 || r.TransitionsRendered != 1 {
+	if r == nil || r.SFXRequested != 2 || r.SFXMaterialized != 2 || r.TransitionsRequested != 2 || r.TransitionsRendered != 2 {
 		t.Fatalf("receipt = %+v", r)
 	}
 	if r.Cuts[0].SFXState != capabilityStateRendered() {
