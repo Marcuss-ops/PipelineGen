@@ -38,6 +38,20 @@ func TestClassifyYearCardsUsesDateMotion(t *testing.T) {
 	}
 }
 
+func TestRequestedPhraseOverlayLimitHonorsExplicitDisable(t *testing.T) {
+	if got := requestedPhraseOverlayLimit(OverlayCanvasSpec{OverlayCategories: map[scriptpkg.OverlayCategory]scriptpkg.Toggle{
+		scriptpkg.OverlayCategoryPhrases: scriptpkg.ToggleDisabled,
+	}}); got >= 0 {
+		t.Fatalf("explicitly disabled phrase lane returned limit %d; want disabled sentinel", got)
+	}
+	if got := requestedPhraseOverlayLimit(OverlayCanvasSpec{}); got != 0 {
+		t.Fatalf("omitted phrase policy returned %d; want default sentinel 0", got)
+	}
+	if got := requestedPhraseOverlayLimit(OverlayCanvasSpec{MaxPhraseOverlays: 10}); got != 10 {
+		t.Fatalf("explicit phrase limit returned %d; want 10", got)
+	}
+}
+
 func TestEditorialGateConfigExcludesFixedMediaFromSceneDensityFloor(t *testing.T) {
 	result := &contract.GenerateResult{Scenes: []contract.Scene{
 		{ID: "scene-intro", ExecutionMode: scriptpkg.SceneExecutionFixedMedia},

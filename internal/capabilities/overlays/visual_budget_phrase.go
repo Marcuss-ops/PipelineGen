@@ -46,7 +46,13 @@ func ApplyPhraseBudgetPolicy(budget PhraseOverlayBudget, policy string) (PhraseO
 }
 
 func MeasurePhraseOverlayBudgetWithLimit(items []capmodel.OverlayItem, requested int) PhraseOverlayBudget {
-	budget := PhraseOverlayBudget{Requested: EffectivePhraseOverlayLimit(requested)}
+	limit := EffectivePhraseOverlayLimit(requested)
+	if requested < 0 {
+		// A negative value is an internal sentinel for an explicitly disabled
+		// phrase lane. Public payload limits remain non-negative.
+		limit = 0
+	}
+	budget := PhraseOverlayBudget{Requested: limit}
 	seen := make(map[string]struct{})
 	add := func(text string) {
 		if key := strings.ToLower(strings.Join(strings.Fields(text), " ")); key != "" {

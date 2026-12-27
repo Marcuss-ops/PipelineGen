@@ -31,6 +31,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/editorialgate"
 	overlaystatus "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlaystatus"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // CompileResultOverlayPlan attaches the sealed source/localized plans and
@@ -78,7 +79,7 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 		result.OverlayPlanIntake = plan.Intake
 	}
 	phraseBudget, phraseBudgetErr := capabilityoverlay.ApplyPhraseBudgetPolicy(
-		capabilityoverlay.MeasurePhraseOverlayBudgetWithLimit(phraseItems, canvas.MaxPhraseOverlays),
+		capabilityoverlay.MeasurePhraseOverlayBudgetWithLimit(phraseItems, requestedPhraseOverlayLimit(canvas)),
 		phraseOverlayBudgetPolicy(),
 	)
 	result.PhraseOverlayBudget = &phraseBudget
@@ -193,6 +194,29 @@ func CompileResultOverlayPlan(ctx context.Context, result *contract.GenerateResu
 		return err
 	}
 	return nil
+}
+
+// requestedPhraseOverlayLimit distinguishes an omitted phrase policy (which
+// keeps the certified default) from an explicit disable. The planner already
+// respects per-scene phrase toggles; the durable budget must use the same
+// effective intent or disabled phrase lanes are reported as false shortfalls.
+func requestedPhraseOverlayLimit(canvas OverlayCanvasSpec) int {
+	if toggle, explicit := canvas.OverlayCategories[scriptpkg.OverlayCategoryPhrases]; explicit && toggle == scriptpkg.ToggleDisabled {
+		return -1
+	}
+	if len(canvas.OverlayCategorySegments) > 0 {
+		anyPhraseEnabled := false
+		for _, segment := range canvas.OverlayCategorySegments {
+			if toggle, explicit := segment.OverlayCategories[scriptpkg.OverlayCategoryPhrases]; !explicit || toggle != scriptpkg.ToggleDisabled {
+				anyPhraseEnabled = true
+				break
+			}
+		}
+		if !anyPhraseEnabled && canvas.MaxPhraseOverlays <= 0 {
+			return -1
+		}
+	}
+	return canvas.MaxPhraseOverlays
 }
 
 // editorialGatePolicy reads the operator policy. Strict fails closed before any
