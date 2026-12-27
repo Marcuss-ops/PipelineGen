@@ -161,6 +161,9 @@ func (s *Service) persistSubmit(ctx context.Context, req SubmitRequest, prior *O
 	}
 	if runID := strings.TrimSpace(req.RunID); runID != "" {
 		outboxPayload["run_id"] = runID
+		if key := strings.TrimSpace(req.IdempotencyKey); key != "" {
+			outboxPayload["idempotency_key"] = key
+		}
 	}
 	payloadJSON, err := json.Marshal(outboxPayload)
 	if err != nil {

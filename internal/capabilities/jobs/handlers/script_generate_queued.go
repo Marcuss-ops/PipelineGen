@@ -15,15 +15,26 @@ type JobLookup interface {
 	Get(context.Context, string) (*job.Job, error)
 }
 
+// RunMaterializer ensures the durable submission run ledger row exists and
+// points at the committed job. Implementations must be idempotent.
+type RunMaterializer interface {
+	EnsureSubmissionRun(ctx context.Context, runID, jobID, idempotencyKey string) error
+}
+
 type ScriptGenerateQueuedHandler struct {
 	jobs JobLookup
+	runs RunMaterializer
 }
 
 func NewScriptGenerateQueuedHandler(jobs JobLookup) (*ScriptGenerateQueuedHandler, error) {
+	return NewScriptGenerateQueuedHandlerWithRuns(jobs, nil)
+}
+
+func NewScriptGenerateQueuedHandlerWithRuns(jobs JobLookup, runs RunMaterializer) (*ScriptGenerateQueuedHandler, error) {
 	if jobs == nil {
 		return nil, fmt.Errorf("script.generate.queued handler: jobs repository is required")
 	}
-	return &ScriptGenerateQueuedHandler{jobs: jobs}, nil
+	return &ScriptGenerateQueuedHandler{jobs: jobs, runs: runs}, nil
 }
 
 func (h *ScriptGenerateQueuedHandler) EventType() string {
@@ -36,8 +47,10 @@ func (h *ScriptGenerateQueuedHandler) IdempotencyKey() string {
 
 func (h *ScriptGenerateQueuedHandler) Handle(ctx context.Context, evt outbox.Event) error {
 	var payload struct {
-		OperationID string `json:"operation_id"`
-		JobID       string `json:"job_id"`
+		OperationID    string `json:"operation_id"`
+		JobID          string `json:"job_id"`
+		RunID          string `json:"run_id"`
+		IdempotencyKey string `json:"idempotency_key"`
 	}
 	if err := json.Unmarshal([]byte(evt.PayloadJSON), &payload); err != nil {
 		return fmt.Errorf("script.generate.queued payload: %w", err)
@@ -51,6 +64,11 @@ func (h *ScriptGenerateQueuedHandler) Handle(ctx context.Context, evt outbox.Eve
 	}
 	if j == nil {
 		return fmt.Errorf("script.generate.queued references missing job %q", payload.JobID)
+	}
+	if payload.RunID != "" && h.runs != nil {
+		if err := h.runs.EnsureSubmissionRun(ctx, payload.RunID, payload.JobID, payload.IdempotencyKey); err != nil {
+			return fmt.Errorf("script.generate.queued materialize run %q: %w", payload.RunID, err)
+		}
 	}
 	return nil
 }

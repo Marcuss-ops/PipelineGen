@@ -230,13 +230,17 @@ func (h *HandlerGenerate) GenerateRoute(r *gin.RouterGroup) {
 // recordRunJobID persists the job correlation with short detached retries and a
 // final reconciler pass. The job is already committed; failure here is logged
 // but never fails the HTTP response (SG-01).
-func (h *HandlerGenerate) recordRunJobID(runID, idempotencyKey, jobID string) error {
+func (h *HandlerGenerate) recordRunJobID(parent context.Context, runID, idempotencyKey, jobID string) error {
 	if h == nil || h.scriptgenSvc == nil || jobID == "" {
 		return nil
 	}
 	var lastErr error
+	base := context.TODO()
+	if parent != nil {
+		base = context.WithoutCancel(parent)
+	}
 	for attempt := 0; attempt < 3; attempt++ {
-		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		ctx, cancel := context.WithTimeout(base, 2*time.Second)
 		if attempt == 0 {
 			lastErr = h.scriptgenSvc.SetJobID(ctx, runID, jobID)
 		} else {
@@ -371,7 +375,7 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 		// submit into a 500 nor mark the run FAILED (SG-01). Retry with a
 		// detached context and let the reconciler converge the ledger.
 		run.JobID = jobID
-		if err := h.recordRunJobID(run.ID, submitReq.IdempotencyKey, jobID); err != nil {
+		if err := h.recordRunJobID(c.Request.Context(), run.ID, submitReq.IdempotencyKey, jobID); err != nil {
 			h.log.Error("script.generate: job committed but run correlation deferred to reconciler",
 				zap.String("run_id", run.ID), zap.String("job_id", jobID), zap.Error(err))
 		}

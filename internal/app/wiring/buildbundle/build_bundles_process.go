@@ -63,6 +63,7 @@ import (
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outbox"
 	outboxevents "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/outboxevents"
+	sqlitescripts "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/scripts"
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"go.uber.org/zap"
 )
@@ -159,12 +160,13 @@ func BuildOutboxBundle(ctx context.Context, cfg *config.Config, dbs *Databases, 
 		return nil, nil, fmt.Errorf("BuildOutboxBundle: register PostgreSQL delete-saga handler: %w", err)
 	}
 
-	publisherHandler, driveUploadHandler, err := registerOutboxWorkers(eventsRegistry, log, outboxDeps, metadataExportHandler, jobs, stagingSvc, repo, drivePublisher)
+	runMaterializer := newOutboxRunMaterializer(dbs, log)
+	publisherHandler, driveUploadHandler, err := registerOutboxWorkers(eventsRegistry, log, outboxDeps, metadataExportHandler, jobs, stagingSvc, repo, drivePublisher, runMaterializer)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	if err := registerSplitJobsQueuedHandler(dbs, jobsRegistry, jobs); err != nil {
+	if err := registerSplitJobsQueuedHandler(dbs, jobsRegistry, jobs, runMaterializer); err != nil {
 		return nil, nil, err
 	}
 	// Derived performance projection: job.completed events → performance_runs/
@@ -469,11 +471,35 @@ func newOutboxDriveDeleteDeps(repos *RepoBundle, dispatcher *outbox.Dispatcher, 
 // script.generate.queued on the execution plane. Generation submission writes
 // that event to the execution-plane outbox, so the handler must exist there or
 // the event is dead-lettered as "no handler registered".
-func registerSplitJobsQueuedHandler(dbs *Databases, jobsRegistry *outboxevents.HandlerRegistry, jobs *JobsBundle) error {
+func newOutboxRunMaterializer(dbs *Databases, log *zap.Logger) interface {
+	EnsureSubmissionRun(context.Context, string, string, string) error
+} {
+	if dbs == nil || dbs.Set == nil || dbs.Set.Observability == nil {
+		return nil
+	}
+	repo, err := sqlitescripts.NewSQLiteRunRepository(dbs.Set.Observability.DB, log)
+	if err != nil {
+		if log != nil {
+			log.Warn("BuildOutboxBundle: script run materializer unavailable", zap.Error(err))
+		}
+		return nil
+	}
+	return repo
+}
+
+func registerSplitJobsQueuedHandler(dbs *Databases, jobsRegistry *outboxevents.HandlerRegistry, jobs *JobsBundle, runs interface {
+	EnsureSubmissionRun(context.Context, string, string, string) error
+}) error {
 	if dbs.Jobs == nil {
 		return nil
 	}
-	queuedHandler, err := jobsoutbox.NewScriptGenerateQueuedHandler(jobs.Repo)
+	var queuedHandler outboxevents.Handler
+	var err error
+	if runs == nil {
+		queuedHandler, err = jobsoutbox.NewScriptGenerateQueuedHandler(jobs.Repo)
+	} else {
+		queuedHandler, err = jobsoutbox.NewScriptGenerateQueuedHandlerWithRuns(jobs.Repo, runs)
+	}
 	if err != nil {
 		return fmt.Errorf("BuildOutboxBundle: split jobs script.generate.queued handler: %w", err)
 	}

@@ -31,6 +31,32 @@ func TestScriptGenerateQueuedHandlerValidatesDurableJob(t *testing.T) {
 	}
 }
 
+type scriptQueuedRunMaterializer struct {
+	calls [][3]string
+}
+
+func (m *scriptQueuedRunMaterializer) EnsureSubmissionRun(_ context.Context, runID, jobID, idempotencyKey string) error {
+	m.calls = append(m.calls, [3]string{runID, jobID, idempotencyKey})
+	return nil
+}
+
+func TestScriptGenerateQueuedHandlerMaterializesRunFromPayload(t *testing.T) {
+	m := &scriptQueuedRunMaterializer{}
+	h, err := NewScriptGenerateQueuedHandlerWithRuns(scriptQueuedJobLookup{found: true}, m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = h.Handle(context.Background(), outboxevents.Event{
+		PayloadJSON: `{"operation_id":"op-1","job_id":"job-1","run_id":"run-1","idempotency_key":"idem-1"}`,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(m.calls) != 1 || m.calls[0] != [3]string{"run-1", "job-1", "idem-1"} {
+		t.Fatalf("materializer calls = %#v", m.calls)
+	}
+}
+
 func TestScriptGenerateQueuedHandlerRejectsMissingJob(t *testing.T) {
 	h, err := NewScriptGenerateQueuedHandler(scriptQueuedJobLookup{})
 	if err != nil {

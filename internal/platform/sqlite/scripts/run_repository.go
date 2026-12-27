@@ -87,6 +87,35 @@ func (r *SQLiteRunRepository) Create(ctx context.Context, run *runport.Generatio
 	return nil
 }
 
+// EnsureSubmissionRun materializes the durable run ledger row for a committed
+// submission. It is idempotent: an existing run only gets its job correlation
+// repaired, while a missing run is recreated from the outbox payload (SG-01).
+func (r *SQLiteRunRepository) EnsureSubmissionRun(ctx context.Context, runID, jobID, idempotencyKey string) error {
+	if strings.TrimSpace(runID) == "" || strings.TrimSpace(jobID) == "" {
+		return errors.New("scriptgeneration: EnsureSubmissionRun requires run and job IDs")
+	}
+	run, err := r.Get(ctx, runID)
+	if err != nil {
+		return err
+	}
+	if run != nil {
+		if run.JobID != jobID {
+			return r.SetJobID(ctx, runID, jobID)
+		}
+		return nil
+	}
+	now := time.Now().UTC()
+	return r.Create(ctx, &runport.GenerationRun{
+		ID:           runID,
+		JobID:        jobID,
+		Status:       runport.RunStatusPending,
+		CurrentStage: runport.StageNormalizing,
+		Request:      runport.GenerateRequest{IdempotencyKey: strings.TrimSpace(idempotencyKey)},
+		CreatedAt:    now,
+		UpdatedAt:    now,
+	})
+}
+
 func (r *SQLiteRunRepository) SetJobID(ctx context.Context, runID, jobID string) error {
 	if runID == "" || jobID == "" {
 		return errors.New("scriptgeneration: SetJobID requires run and job IDs")

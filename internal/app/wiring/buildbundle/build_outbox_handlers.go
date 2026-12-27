@@ -201,6 +201,9 @@ func registerOutboxWorkers(
 	stagingSvc staging.Store,
 	repo detail.ArtifactStageRepository,
 	drivePublisher delivery.Publisher,
+	runs interface {
+		EnsureSubmissionRun(context.Context, string, string, string) error
+	},
 ) (*publishoutbox.Handler, *publishdrive.Handler, error) {
 	// Optional handlers: best-effort. Missing deps here are logged
 	// and skipped; missing deps do NOT abort boot (delivery,
@@ -211,7 +214,13 @@ func registerOutboxWorkers(
 	if err := jobsoutbox.RegisterOptionalHandlers(eventsRegistry, log, outboxDeps, metadataExportHandler); err != nil {
 		return nil, nil, fmt.Errorf("BuildOutboxBundle: register optional outbox handlers: %w", err)
 	}
-	queuedHandler, queuedErr := jobsoutbox.NewScriptGenerateQueuedHandler(jobs.Repo)
+	var queuedHandler outboxevents.Handler
+	var queuedErr error
+	if runs == nil {
+		queuedHandler, queuedErr = jobsoutbox.NewScriptGenerateQueuedHandler(jobs.Repo)
+	} else {
+		queuedHandler, queuedErr = jobsoutbox.NewScriptGenerateQueuedHandlerWithRuns(jobs.Repo, runs)
+	}
 	if queuedErr != nil {
 		return nil, nil, fmt.Errorf("BuildOutboxBundle: script.generate.queued handler: %w", queuedErr)
 	}

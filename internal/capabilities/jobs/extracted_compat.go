@@ -198,6 +198,10 @@ func NewScriptGenerateQueuedHandler(jobs JobLookup) (*ScriptGenerateQueuedHandle
 	return handlers.NewScriptGenerateQueuedHandler(jobs)
 }
 
+func NewScriptGenerateQueuedHandlerWithRuns(jobs JobLookup, runs handlers.RunMaterializer) (*ScriptGenerateQueuedHandler, error) {
+	return handlers.NewScriptGenerateQueuedHandlerWithRuns(jobs, runs)
+}
+
 func checkM2MQuota(client *mwm2m.M2MClient, payload any) *M2MQuotaDecision {
 	return handlers.CheckM2MQuota(client, payload)
 }

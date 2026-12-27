@@ -39,8 +39,8 @@ type AssetPreflightFact struct {
 	// these the preflight could only say "asset non trovato" and leave the
 	// operator without the path the resolver expects or the reason it is
 	// unreachable.
-	LocalPath    string
-	DriveLink    string
+	LocalPath    string `json:"-"`
+	DriveLink    string `json:"-"`
 	HasLocalFile bool
 	HasDriveFile bool
 	// ObjectStoreSHA256 identifies a durable content-addressed copy. The
