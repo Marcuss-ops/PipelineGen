@@ -542,12 +542,14 @@ func entityImageFailureReason(entity scriptpkg.AnnotatedEntity, seg scriptpkg.Vi
 	want = strings.TrimSpace(strings.TrimPrefix(want, "describe "))
 	candidates := append(append([]scriptpkg.SegmentAssetCandidate(nil), seg.Assets.Candidates...), seg.Assets.SecondaryImages...)
 	matching := 0
+	internetCandidates := 0
 	unverified := false
 	unmaterialized := false
 	for _, candidate := range candidates {
 		if !scriptpkg.IsInternetImageSourceProvider(candidate.Provider) {
 			continue
 		}
+		internetCandidates++
 		identity := normalizeEntityMatch(candidate.Entity)
 		query := normalizeEntityMatch(candidate.Query)
 		if want != "" && identity != want && !strings.Contains(query, want) {
@@ -580,8 +582,17 @@ func entityImageFailureReason(entity scriptpkg.AnnotatedEntity, seg scriptpkg.Vi
 		}
 	}
 	if matching == 0 {
+		if strings.EqualFold(strings.TrimSpace(seg.Cache.InternetImages), "BYPASSED") {
+			return "SEARCH_DISABLED"
+		}
+		if internetCandidates > 0 {
+			return "IDENTITY_MISMATCH"
+		}
 		if len(seg.Insights.ImageQueries) == 0 {
-			return "NO_QUERY"
+			return "SEARCH_NOT_EXECUTED"
+		}
+		if seg.Cache.InternetImagesProviderSearches == 0 {
+			return "SEARCH_NOT_EXECUTED"
 		}
 		return "PROVIDER_EMPTY"
 	}

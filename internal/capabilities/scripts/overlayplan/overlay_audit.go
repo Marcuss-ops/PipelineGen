@@ -63,7 +63,26 @@ func BuildOverlayAuditWithLineage(bundle *capabilityoverlay.SemanticRenderBundle
 			entry := contract.OverlayAuditItem{
 				ID: item.ID, SceneID: item.SceneID, Kind: kind, Class: class,
 				Text: item.Text, WordCount: words, StartMS: item.StartMs, EndMS: item.EndMs,
-				HasMap: item.Map != nil || strings.Contains(kind, "map"),
+				HasMap: item.Map != nil || strings.Contains(kind, "map"), MotionID: item.MotionID,
+			}
+			if segments, ok := item.Segments(); ok {
+				entry.ChainSegments = make([]contract.OverlayAuditChainSegment, 0, len(segments))
+				for _, segment := range segments {
+					startMS := segment.StartUS / 1000
+					endMS := (segment.StartUS + segment.DurationUS + 999) / 1000
+					entry.ChainSegments = append(entry.ChainSegments, contract.OverlayAuditChainSegment{
+						Kind: strings.TrimSpace(segment.Kind), Text: segment.Text,
+						MotionID: strings.TrimSpace(segment.MotionID), StartMS: startMS, EndMS: endMS,
+					})
+				}
+			}
+			if item.Map != nil {
+				entry.MapPins = make([]contract.OverlayAuditMapPin, 0, len(item.Map.Pins))
+				for _, pin := range item.Map.Pins {
+					entry.MapPins = append(entry.MapPins, contract.OverlayAuditMapPin{
+						Label: pin.Label, Scope: pin.Scope, Latitude: pin.Latitude, Longitude: pin.Longitude,
+					})
+				}
 			}
 			if item.EntityRef != nil {
 				entry.Entity = item.EntityRef.SurfaceText

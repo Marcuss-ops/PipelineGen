@@ -39,16 +39,19 @@ const (
 	// EntityImageReasonNoVerifiedAsset means the resolver left no verified
 	// content-addressed asset for this entity: discovery, download or the
 	// visual verdict did not produce one.
-	EntityImageReasonNoVerifiedAsset  = "no_verified_asset"
-	EntityImageReasonUploadFailed     = "UPLOAD_FAILED"
-	EntityImageReasonSearchEmpty      = "SEARCH_EMPTY"
-	EntityImageReasonDownloadFailed   = "DOWNLOAD_FAILED"
-	EntityImageReasonUnverified       = "UNVERIFIED_IMAGE"
-	EntityImageReasonIdentityMismatch = "IDENTITY_MISMATCH"
-	EntityImageReasonBudgetExhausted  = "BUDGET_EXHAUSTED"
-	EntityImageReasonBindingMissing   = "BINDING_MISSING"
-	EntityImageReasonSegmentMissing   = "SEGMENT_MISSING"
-	EntityImageReasonNotMaterialized  = "NOT_MATERIALIZED"
+	EntityImageReasonNoVerifiedAsset   = "no_verified_asset"
+	EntityImageReasonUploadFailed      = "UPLOAD_FAILED"
+	EntityImageReasonSearchEmpty       = "SEARCH_EMPTY"
+	EntityImageReasonSearchDisabled    = "SEARCH_DISABLED"
+	EntityImageReasonSearchNotExecuted = "SEARCH_NOT_EXECUTED"
+	EntityImageReasonProviderEmpty     = "PROVIDER_EMPTY"
+	EntityImageReasonDownloadFailed    = "DOWNLOAD_FAILED"
+	EntityImageReasonUnverified        = "UNVERIFIED_IMAGE"
+	EntityImageReasonIdentityMismatch  = "IDENTITY_MISMATCH"
+	EntityImageReasonBudgetExhausted   = "BUDGET_EXHAUSTED"
+	EntityImageReasonBindingMissing    = "BINDING_MISSING"
+	EntityImageReasonSegmentMissing    = "SEGMENT_MISSING"
+	EntityImageReasonNotMaterialized   = "NOT_MATERIALIZED"
 	// EntityImageReasonVerifiedNotBound means a verified asset EXISTS in the
 	// bundle but the plan did not bind it to this entity. That is a planner
 	// bug, not a media miss.
@@ -453,7 +456,8 @@ func ApplyRequestedEntityImageContract(audit *contract.OverlayAudit, bundle *cap
 // this keeps that distinction in the reason the gate reports.
 func EntityImageOutcome(entity contract.OverlayAuditEntity, verified map[string]bool) string {
 	switch strings.ToUpper(strings.TrimSpace(entity.ImageFailureReason)) {
-	case EntityImageReasonSearchEmpty, EntityImageReasonDownloadFailed, EntityImageReasonUnverified,
+	case EntityImageReasonSearchEmpty, EntityImageReasonSearchDisabled, EntityImageReasonSearchNotExecuted,
+		EntityImageReasonProviderEmpty, EntityImageReasonDownloadFailed, EntityImageReasonUnverified,
 		EntityImageReasonUploadFailed, EntityImageReasonIdentityMismatch, EntityImageReasonBudgetExhausted,
 		EntityImageReasonBindingMissing, EntityImageReasonSegmentMissing, EntityImageReasonNotMaterialized:
 		return strings.ToUpper(strings.TrimSpace(entity.ImageFailureReason))

@@ -109,17 +109,41 @@ type OverlayAuditEntityConflict struct {
 }
 
 type OverlayAuditItem struct {
-	ID         string   `json:"id"`
-	SceneID    string   `json:"scene_id,omitempty"`
-	Kind       string   `json:"kind"`
-	Class      string   `json:"class"`
-	Entity     string   `json:"entity,omitempty"`
-	EntityType string   `json:"entity_type,omitempty"`
-	Text       string   `json:"text,omitempty"`
-	WordCount  int      `json:"word_count,omitempty"`
-	AssetIDs   []string `json:"asset_ids,omitempty"`
-	ImageCount int      `json:"image_count,omitempty"`
-	HasMap     bool     `json:"has_map,omitempty"`
-	StartMS    int64    `json:"start_ms"`
-	EndMS      int64    `json:"end_ms"`
+	ID            string                     `json:"id"`
+	SceneID       string                     `json:"scene_id,omitempty"`
+	Kind          string                     `json:"kind"`
+	Class         string                     `json:"class"`
+	Entity        string                     `json:"entity,omitempty"`
+	EntityType    string                     `json:"entity_type,omitempty"`
+	Text          string                     `json:"text,omitempty"`
+	WordCount     int                        `json:"word_count,omitempty"`
+	AssetIDs      []string                   `json:"asset_ids,omitempty"`
+	ImageCount    int                        `json:"image_count,omitempty"`
+	HasMap        bool                       `json:"has_map,omitempty"`
+	MotionID      string                     `json:"motion_id,omitempty"`
+	ChainSegments []OverlayAuditChainSegment `json:"chain_segments,omitempty"`
+	MapPins       []OverlayAuditMapPin       `json:"map_pins,omitempty"`
+	StartMS       int64                      `json:"start_ms"`
+	EndMS         int64                      `json:"end_ms"`
+}
+
+// OverlayAuditMapPin keeps the geographic scope and coordinates that were
+// actually handed to the renderer, so an audit can distinguish an extraction
+// problem from a presentation-level mismatch.
+type OverlayAuditMapPin struct {
+	Label     string  `json:"label"`
+	Scope     string  `json:"scope,omitempty"`
+	Latitude  float64 `json:"latitude"`
+	Longitude float64 `json:"longitude"`
+}
+
+// OverlayAuditChainSegment exposes the actual semantic content and motion
+// assigned to each nested element. A chain's aggregate kind alone cannot show
+// whether an inner date, metric, phrase, or image received the intended motion.
+type OverlayAuditChainSegment struct {
+	Kind     string `json:"kind,omitempty"`
+	Text     string `json:"text,omitempty"`
+	MotionID string `json:"motion_id,omitempty"`
+	StartMS  int64  `json:"start_ms"`
+	EndMS    int64  `json:"end_ms"`
 }

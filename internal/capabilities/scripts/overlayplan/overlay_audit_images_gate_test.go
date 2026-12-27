@@ -5,8 +5,44 @@ import (
 	"testing"
 
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
+	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 )
+
+func TestBuildOverlayAuditIncludesNestedChainMotions(t *testing.T) {
+	chain := capmodel.OverlayItem{ID: "chain-1", Kind: "mixed_chain", StartMs: 1000, EndMs: 5000, MotionID: "chain_motion"}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "date", Text: "December 16, 2026", MotionID: "typewriter_date", StartUS: 1_000_000, DurationUS: 1_500_000},
+		{Kind: "money", Text: "$2 million", MotionID: "typewriter_metric", StartUS: 2_500_000, DurationUS: 2_000_000},
+	})
+	audit := BuildOverlayAuditWithLineage(nil, &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{chain}}, nil)
+	if len(audit.PlannedOverlays) != 1 {
+		t.Fatalf("planned overlay count = %d, want 1", len(audit.PlannedOverlays))
+	}
+	item := audit.PlannedOverlays[0]
+	if item.MotionID != "chain_motion" || len(item.ChainSegments) != 2 {
+		t.Fatalf("chain audit = %+v", item)
+	}
+	if item.ChainSegments[0].Text != "December 16, 2026" || item.ChainSegments[0].MotionID != "typewriter_date" || item.ChainSegments[1].MotionID != "typewriter_metric" {
+		t.Fatalf("nested semantic motions = %+v", item.ChainSegments)
+	}
+}
+
+func TestBuildOverlayAuditIncludesRenderedMapPinScope(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "map-nevada", Kind: "map", Map: &capmodel.MapOverlay{Pins: []capmodel.MapOverlayPin{{
+			ID: "nevada", Label: "Nevada", Scope: "region", Latitude: 39.0, Longitude: -116.5,
+		}}},
+	}}}
+	audit := BuildOverlayAuditWithLineage(nil, plan, nil)
+	if len(audit.PlannedOverlays) != 1 || len(audit.PlannedOverlays[0].MapPins) != 1 {
+		t.Fatalf("map audit = %+v", audit.PlannedOverlays)
+	}
+	pin := audit.PlannedOverlays[0].MapPins[0]
+	if pin.Label != "Nevada" || pin.Scope != "region" || pin.Latitude != 39.0 || pin.Longitude != -116.5 {
+		t.Fatalf("map pin audit = %+v", pin)
+	}
+}
 
 func TestEnforceEntityImageGateRejectsZeroSelectedWhenRequired(t *testing.T) {
 	audit := &contract.OverlayAudit{EntityImages: &contract.OverlayAuditEntityImages{

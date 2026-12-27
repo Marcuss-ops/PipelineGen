@@ -10,9 +10,23 @@ import (
 
 func requiredEntityEnvelope() *scriptpkg.GenerationEnvelopeV2 {
 	env := envelopeWithExtraction(media.ImageSearchModeAutomatic, true)
+	env.Items[0].MediaPlan.ProviderPolicy.InternetImages = media.MediaToggleEnabled
 	env.Items[0].MediaPlan.Extraction.EntityImages.Required = true
 	env.Items[0].MediaPlan.Extraction.EntityImages.EntityTypes = []string{"person"}
 	return env
+}
+
+func TestRequiredEntityImagesRejectsDisabledInternetImageProvider(t *testing.T) {
+	env := requiredEntityEnvelope()
+	env.Items[0].MediaPlan.ProviderPolicy.InternetImages = media.MediaToggleDisabled
+	requireFinding(t, SubmissionErrors(env), "REQUIRED_ENTITY_IMAGES_WITHOUT_PROVIDER")
+}
+
+func TestOptionalEntityImagesRejectsProviderThatCannotRun(t *testing.T) {
+	env := requiredEntityEnvelope()
+	env.Items[0].MediaPlan.Extraction.EntityImages.Required = false
+	env.Items[0].MediaPlan.ProviderPolicy.InternetImages = media.MediaToggleDisabled
+	requireFinding(t, SubmissionErrors(env), "ENTITY_IMAGES_WITHOUT_PROVIDER")
 }
 
 func TestRequiredEntityImagesRejectsDisabledOverlay(t *testing.T) {

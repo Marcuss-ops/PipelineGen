@@ -65,3 +65,22 @@ func requiredEntityImageSurfaceErrors(item *scriptpkg.GenerationItemV2, ref stri
 	}
 	return out
 }
+
+func entityImageProviderErrors(item *scriptpkg.GenerationItemV2, ref string) []string {
+	if item == nil || !item.MediaPlan.Extraction.EntityImages.Enabled {
+		return nil
+	}
+	policy := item.MediaPlan.ProviderPolicy.InternetImages
+	if policy == media.MediaToggleEnabled {
+		return nil
+	}
+	policyText := strings.TrimSpace(string(policy))
+	if policyText == "" || policy == media.MediaToggleDefault {
+		policyText = "not enabled"
+	}
+	code := "ENTITY_IMAGES_WITHOUT_PROVIDER"
+	if item.MediaPlan.Extraction.EntityImages.Required {
+		code = "REQUIRED_ENTITY_IMAGES_WITHOUT_PROVIDER"
+	}
+	return []string{fmt.Sprintf("%s: %s: entity_images.enabled=true but provider_policy.internet_images=%s; set it to enabled", ref, code, policyText)}
+}

@@ -99,6 +99,7 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		// independent of `required`: required controls the missing-image
 		// verdict, not whether the payload contradicts itself.
 		out = append(out, entityImageSurfaceErrors(item, ref)...)
+		out = append(out, entityImageProviderErrors(item, ref)...)
 		out = append(out, requiredEntityImageSurfaceErrors(item, ref)...)
 		out = append(out, introSegmentErrors(item, ref)...)
 	}

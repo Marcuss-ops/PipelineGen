@@ -126,10 +126,19 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 			r.log.Info("final assembly invalidation: forcing a fresh remote final job",
 				zap.String("run_id", runID))
 		}
-	} else if receipt == nil {
-		receipt = r.finalJobDurableReceipt(ctx, runID)
-		if receipt != nil && result != nil {
-			result.RemoteFinalJob = receipt
+	} else {
+		// A retry may reconstruct its in-memory result from an older
+		// workflow checkpoint while settleFinalJob has already persisted a
+		// terminal receipt. Prefer the durable receipt when it is from a newer
+		// attempt, or when the same attempt is durably terminal. Otherwise a
+		// stale PREPARED copy can re-enter validation and replay the exact
+		// expired Master identity on every retry.
+		durable := r.finalJobDurableReceipt(ctx, runID)
+		if preferDurableFinalJobReceipt(durable, receipt) {
+			receipt = durable
+			if result != nil {
+				result.RemoteFinalJob = durable
+			}
 		}
 	}
 	if finalJobReceiptSucceeded(receipt) {
@@ -331,6 +340,19 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 	}
 	remote, err := r.finalJobSubmitter.SubmitFinalJob(ctx, runID, req, result)
 	return r.settleFinalJob(ctx, runID, result, remote, 0, err)
+}
+
+func preferDurableFinalJobReceipt(durable, current *RemoteFinalJobResult) bool {
+	if durable == nil {
+		return false
+	}
+	if current == nil {
+		return true
+	}
+	if durable.Attempt != current.Attempt {
+		return durable.Attempt > current.Attempt
+	}
+	return finalJobReceiptTerminal(durable) && !finalJobReceiptTerminal(current) && !finalJobReceiptSucceeded(current)
 }
 
 // attachFinalJobForDelivery resumes a pending Master job under the SAME delivery

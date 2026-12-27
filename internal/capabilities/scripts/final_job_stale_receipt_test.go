@@ -116,6 +116,60 @@ func TestStaleRemotePreparationIsArchivedAndRotatedByTheNextAttempt(t *testing.T
 	}
 }
 
+// An expired split PREPARE is rejected before FINALIZE, so the normal remote
+// submitter never gets a chance to return a terminal Master status. The local
+// receipt still has to be durably terminal and the next PREPARE must carry a
+// new attempt number (and therefore a new idempotency key).
+func TestExpiredPreparedReceiptRotatesBeforeNextPrepare(t *testing.T) {
+	const runID = "run-expired-prepare-rotate"
+	submitter := &stubStaleThenFresh{
+		startResults: []RemoteFinalJobResult{{JobID: "master-fresh", Status: "RUNNING"}},
+		startErrs:    []error{nil},
+		attachResult: RemoteFinalJobResult{JobID: "master-fresh", Status: "SUCCEEDED", ArtifactURL: "velox-drive://final"},
+	}
+	result := &GenerateResult{RemoteFinalJob: &RemoteFinalJobResult{
+		JobID: "master-expired", PreparedJobID: "master-expired", Status: "PREPARED",
+		PreparedAt: time.Now().UTC().Add(-11 * time.Minute).Format(time.RFC3339Nano),
+		Attempt:    3, Split: true,
+	}}
+	staleInMemoryCopy := *result.RemoteFinalJob
+	runner, repo := newFinalJobRunner(submitter, runID, result)
+
+	if runner.submitFinalJob(context.Background(), runID, defaultTestRequest(), result) {
+		t.Fatal("expired PREPARE must be rejected before FINALIZE")
+	}
+	failed, err := repo.Get(context.Background(), runID)
+	if err != nil {
+		t.Fatalf("Get after stale receipt: %v", err)
+	}
+	if failed.Result == nil || failed.Result.RemoteFinalJob == nil || failed.Result.RemoteFinalJob.Status != "REJECTED" {
+		t.Fatalf("durable stale receipt = %+v, want terminal REJECTED", failed.Result)
+	}
+	if !preferDurableFinalJobReceipt(failed.Result.RemoteFinalJob, &staleInMemoryCopy) {
+		t.Fatalf("durable receipt did not outrank stale memory: durable=%+v memory=%+v", failed.Result.RemoteFinalJob, staleInMemoryCopy)
+	}
+	if got := finalJobPreparedID(failed.Result.RemoteFinalJob); got != "" {
+		t.Fatalf("terminal durable receipt still has prepared id %q", got)
+	}
+	// Simulate a retry reconstructed from an older workflow snapshot. The
+	// terminal durable receipt must win over this still-PREPARED memory copy.
+	retryResult := *result
+	retryResult.RemoteFinalJob = &staleInMemoryCopy
+	if !runner.submitFinalJob(context.Background(), runID, defaultTestRequest(), &retryResult) {
+		latest, _ := repo.Get(context.Background(), runID)
+		t.Fatalf("fresh PREPARE should complete; calls=%d attempts=%v latest receipt=%+v error=%q", submitter.startCalls, submitter.attempts, latest.Result.RemoteFinalJob, latest.ErrorMessage)
+	}
+	if len(submitter.attempts) != 1 || submitter.attempts[0] != 4 {
+		t.Fatalf("fresh PREPARE attempts = %v, want [4] after expired attempt 3", submitter.attempts)
+	}
+	if len(retryResult.RemoteFinalJobHistory) != 1 || retryResult.RemoteFinalJobHistory[0].JobID != "master-expired" {
+		t.Fatalf("receipt history = %+v, want the expired PREPARE archived", retryResult.RemoteFinalJobHistory)
+	}
+	if retryResult.RemoteFinalJob == nil || retryResult.RemoteFinalJob.JobID != "master-fresh" || retryResult.RemoteFinalJob.Status != "SUCCEEDED" {
+		t.Fatalf("new remote receipt = %+v, want fresh SUCCEEDED job", retryResult.RemoteFinalJob)
+	}
+}
+
 // TestOwnerCancelledFinalJobIsTerminalWithoutKeyRotation separates the two
 // cancellation classes: a cancelled PREPARE is stale and rotates the identity,
 // while an owner-cancelled FINALIZE is the end of this run. The receipt is
