@@ -1,6 +1,6 @@
 # FX-LIGHT · Effetti render troppo forti e gap operativi del 27/12/2026
 
-27 dicembre 2026 · 3 ticket CHIUSO-CODICE · [Indice generale](../00-INDEX.md)
+27 dicembre 2026 · 3 ticket CHIUSO-CODICE · LIGHT verificati · [Indice generale](../00-INDEX.md)
 
 ## Contesto
 
@@ -33,3 +33,10 @@ Per entrambi è stata preparata e lanciata una variante **LIGHT** con il solo
 Tutti i ticket sono **CHIUSO-CODICE** con test eseguiti il 2026-12-27; restano da certificare live (deploy e/o nuovi job).
 Il workaround operativo LIGHT è già stato applicato e i due job sono stati
 sottomessi; il ticket FX-01 chiude il problema alla radice nel contratto.
+
+
+## Esito LIGHT (2026-12-27)
+
+- `job_1798360007845103747_310dcae8` — `SUCCEEDED` alle 09:19:38Z.
+- `job_1798360008799979449_7b2ca844` — `SUCCEEDED` alle 09:49:50Z.
+- Profilo `light` canonicale e assenza di effetti forti verificati da `ops/tools/tests/test_render_profiles.py`; i due job non certificano il nuovo binario con overlay attivo.
