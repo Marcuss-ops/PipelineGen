@@ -33,3 +33,36 @@ ffprobe -v error -show_entries stream=codec_name,start_time,duration,avg_frame_r
 ffmpeg -nostdin -hide_banner -i "$file" -vn -af silencedetect=n=-45dB:d=0.35 -f null -
 ffmpeg -hide_banner -sseof -1.9 -i "$file" -vn -af volumedetect -f null -
 ~~~
+
+## Aggiornamento del 27 dicembre — prove del codice
+
+Tutti i ticket CF-01…CF-07 sono RISOLTI-CODICE. Rispetto alla sezione storica
+sopra, sono cambiati i gate di consegna: la ricevuta `clip_effects_receipt`
+verifica SFX materializzati, dissolvenza, transizioni e drift A/V entro un
+frame; `CertifyClipEffectsAudio` misura il RMS del PCM decodificato (cue
+> −55 dBFS e ≥ +2 dB sopra il letto pre-taglio); `CertifyClipEffectsVisual`
+misura lo scarto YAVG dei frame decodificati (≥ 2 unità). Un lampo invisibile
+oppure un cue inudibile blocca la consegna. La revisione estetica umana resta
+fuori dal gate automatico.
+
+Prove eseguite:
+
+~~~sh
+go build ./...
+go test ./internal/kernel/script/... ./internal/capabilities/scripts/... -count=1
+go test ./internal/capabilities/audio/ ./internal/capabilities/scripts/audio/ ./internal/capabilities/scripts/finaljob/ -count=1
+go test ./internal/capabilities/scripts/workunits/ -run TrimmedSources -count=1
+cargo check -p overlay-compiler   # in BrainRust
+~~~
+
+I cinque AAC della cartella `New Sounds` sono stati indicizzati nel catalogo
+SFX canonico con `index-provided-sound-effects` e verificati su PostgreSQL
+media SSOT come `sfx`/`sound_effect`/`file`/`ACTIVE`, idonei al pool di
+`clip_effects.sfx.asset_ids`. Vedi
+[`ops/reports/new-sounds-sfx-catalog-20261227.md`](../../../ops/reports/new-sounds-sfx-catalog-20261227.md).
+
+**Residuo operativo:** eseguire il job canarino reale (4 clip, un riuso,
+`clip_effects` attivo, final audio/video locali) e allegare i valori RMS/YAVG
+misurati; produrre gli asset pre-tagliati per i tre silenzi reali citati sopra
+e rieseguire il job CF-03; distribuire il binary overlay-compiler con il commit
+BrainRust `8d2faa7`.

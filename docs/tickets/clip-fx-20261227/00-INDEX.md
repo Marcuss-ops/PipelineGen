@@ -14,7 +14,7 @@ Aggiornamento del 27 dicembre: CF-01, CF-02 e CF-04 sono RISOLTI nel codice con 
 | [CF-06](CF-06.md) | P1 | **RISOLTO-CODICE** — request + compiler Rust aggiornati; prova frame residua |
 | [CF-07](CF-07.md) | P1 | **RISOLTO-CODICE** — receipt, PCM e frame decodificati nel gate |
 
-CF-01, 02 e la misurazione di CF-03 si possono affrontare sul Producer. CF-04 definisce il contratto usato da CF-05/06. CF-06 richiede anche BrainRust e la prova del percorso con overlay sul Master e sul worker. Nessuna modifica dei video consegnati.
+CF-04 definisce il contratto usato da CF-05/06. CF-06 richiede anche BrainRust (commit `8d2faa7` nel binary distribuito). Nessuna modifica dei video consegnati. I cinque nuovi SFX Artlist sono nel catalogo canonico: vedi [PAYLOAD.md](PAYLOAD.md) e il report `ops/reports/new-sounds-sfx-catalog-20261227.md`.
 
 
 ## Prova eseguita il 27 dicembre
