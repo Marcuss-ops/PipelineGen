@@ -149,15 +149,16 @@ func geocodeAnnotatedEntity(ctx context.Context, geocoder capabilitygeocoding.Ge
 		// cannot change between retry frames, so no lookup is paid for it.
 		return nil
 	}
+	lookupLevel := placeLookupLevel(name, language, level)
 	lookupContext := placeLookupContext(name, language, geoContext)
-	cacheKey := GeocodeCacheKey(language, name, lookupContext)
+	cacheKey := GeocodeCacheKey(language, name, lookupContext) + "\x00level:" + lookupLevel
 	if state.refused(cacheKey) {
 		return nil
 	}
 	result, ok := state.resolved[cacheKey]
 	if !ok {
 		var err error
-		result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: name, Language: language, Context: lookupContext, Level: level})
+		result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: name, Language: language, Context: lookupContext, Level: lookupLevel})
 		if err != nil {
 			if errors.Is(err, capabilitygeocoding.ErrNoResult) {
 				// Unresolvable, ambiguous-without-context, or malformed generated
@@ -175,11 +176,19 @@ func geocodeAnnotatedEntity(ctx context.Context, geocoder capabilitygeocoding.Ge
 		if err := result.Validate(); err != nil {
 			return fmt.Errorf("geocode grounded place %q returned invalid coordinates: %w", name, err)
 		}
-		if level != "" && !capabilitygeocoding.ScopeFitsLevel(result.Scope, level) {
+		if lookupLevel != "" && !capabilitygeocoding.ScopeFitsLevel(result.Scope, lookupLevel) {
 			// An adapter that ignores the level hint can still answer with a
 			// place this map cannot render. Leave the entity unlocated instead
 			// of handing the planner a coordinate it would drop, and remember
 			// the refusal so the retry frames do not pay for it again.
+			state.refuse(cacheKey)
+			return nil
+		}
+		if isKnownAdministrativeRegion(name, language) && capabilitygeocoding.CanonicalScope(result.Scope) != "region" {
+			// A state or province name must resolve to that administrative
+			// region. Nominatim can return a homonymous locality in another
+			// country (for example, California in Honduras); a valid coordinate
+			// and a broadly compatible map level do not make that identity safe.
 			state.refuse(cacheKey)
 			return nil
 		}
@@ -200,6 +209,17 @@ func geocodeAnnotatedEntity(ctx context.Context, geocoder capabilitygeocoding.Ge
 	// scene names after it (never the reverse: context is only ever grounded).
 	AdoptGeoContext(geoContext, entity)
 	return nil
+}
+
+// placeLookupLevel preserves the requested map scale while making a known
+// administrative-region name resolve at its own scope. A region map may
+// include city pins, so ScopeFitsLevel alone is too permissive for names such
+// as California: it would admit an unrelated city with the same label.
+func placeLookupLevel(name, language, requested string) string {
+	if isKnownAdministrativeRegion(name, language) {
+		return capabilitygeocoding.LevelRegion
+	}
+	return requested
 }
 
 // normalizeGeocodePlaceQuery removes the Portuguese sentence article in the

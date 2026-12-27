@@ -586,20 +586,6 @@ func mapPinTimingWire(p mapRenderPresentation) []map[string]any {
 func (p mapRenderPresentation) payload(plan capmodel.OverlayPlan, renderWidth, renderHeight int, sampler string, profile capoverlay.MapEncodeProfile) map[string]any {
 	item := plan.Items[0]
 	pins := p.Pins
-	if strings.EqualFold(strings.TrimSpace(p.Label), "none") {
-		// Pin labels are not rendered in this mode. Removing localized text from
-		// the render payload lets identical maps share their content cache across
-		// language variants without changing the visual output.
-		pins = make([]map[string]any, len(p.Pins))
-		for i, pin := range p.Pins {
-			pins[i] = make(map[string]any, len(pin))
-			for key, value := range pin {
-				if key != "label" {
-					pins[i][key] = value
-				}
-			}
-		}
-	}
 	payload := map[string]any{
 		"width": renderWidth, "height": renderHeight,
 		"fps_num": plan.FPSNum, "fps_den": plan.FPSDen,

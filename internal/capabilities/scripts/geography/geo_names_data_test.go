@@ -29,14 +29,19 @@ func TestGeoNameWordSetsComeFromTheRustLanguageSources(t *testing.T) {
 			t.Errorf("Italian country_names is missing %q", country)
 		}
 	}
-	// A language that has not curated the set has no regions: it must never
-	// inherit Italian geography.
+	// English carries its own US administrative regions and must not inherit
+	// Italian regions from the profile fallback.
 	en, err := registry.ResolveRequired("en")
 	if err != nil {
 		t.Fatalf("resolve en profile: %v", err)
 	}
-	if _, ok := en.WordSets["admin_regions"]; ok {
-		t.Fatal("English profile must not carry Italian admin regions")
+	for _, region := range []string{"california", "nevada"} {
+		if _, ok := en.WordSets["admin_regions"][region]; !ok {
+			t.Errorf("English admin_regions is missing %q", region)
+		}
+	}
+	if _, ok := en.WordSets["admin_regions"]["toscana"]; ok {
+		t.Fatal("English profile inherited Italian admin region Toscana")
 	}
 }
 

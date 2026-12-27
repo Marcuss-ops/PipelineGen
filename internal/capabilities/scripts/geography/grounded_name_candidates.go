@@ -208,7 +208,8 @@ func geocodeGroundedCandidate(ctx context.Context, geocoder capabilitygeocoding.
 		}
 	}
 	lookupContext := placeLookupContext(name, language, &lookupFrame)
-	cacheKey := GeocodeCacheKey(language, name, lookupContext)
+	lookupLevel := placeLookupLevel(name, language, level)
+	cacheKey := GeocodeCacheKey(language, name, lookupContext) + "\x00level:" + lookupLevel
 	if state.refused(cacheKey) {
 		return false, nil
 	}
@@ -217,7 +218,7 @@ func geocodeGroundedCandidate(ctx context.Context, geocoder capabilitygeocoding.
 		if !state.tryLookup() {
 			return true, nil
 		}
-		result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: name, Language: language, Context: lookupContext, Level: level})
+		result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: name, Language: language, Context: lookupContext, Level: lookupLevel})
 		if errors.Is(err, capabilitygeocoding.ErrNoResult) {
 			// The same normalized span appears in every scene that names the
 			// place; refuse the key for the rest of the run instead of asking
@@ -239,7 +240,8 @@ func geocodeGroundedCandidate(ctx context.Context, geocoder capabilitygeocoding.
 	// The requested level decides what this map may pin. A provider that
 	// ignores the hint (or a cached answer from before the level existed) must
 	// not slip a city onto a country-level plate here either.
-	if !capabilitygeocoding.ScopeFitsLevel(result.Scope, level) {
+	if !capabilitygeocoding.ScopeFitsLevel(result.Scope, lookupLevel) ||
+		(isKnownAdministrativeRegion(name, language) && capabilitygeocoding.CanonicalScope(result.Scope) != "region") {
 		state.refuse(cacheKey)
 		return false, nil
 	}

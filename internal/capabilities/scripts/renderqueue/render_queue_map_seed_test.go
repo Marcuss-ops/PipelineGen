@@ -41,11 +41,10 @@ func TestMapRunSeedPrefersCreativeIdentity(t *testing.T) {
 	}
 }
 
-// TestMapPayloadDropsPinLabelsOnlyWhenLabelsAreOff pins the cross-language
-// cache contract: with labels disabled the localized text leaves the render
-// payload so identical maps share a content cache across languages, while the
-// labelled path keeps the label.
-func TestMapPayloadDropsPinLabelsOnlyWhenLabelsAreOff(t *testing.T) {
+// TestMapPayloadKeepsPinLabelsWhenLabelAnimationIsOff pins the native map
+// contract: "none" disables label motion, not the visible place name. Omitting
+// the label makes the renderer fall back to the machine identity in pin.id.
+func TestMapPayloadKeepsPinLabelsWhenLabelAnimationIsOff(t *testing.T) {
 	plan := capmodel.OverlayPlan{
 		Items:  []capmodel.OverlayItem{{}},
 		FPSNum: 25, FPSDen: 1, DurationMS: 1000,
@@ -66,10 +65,10 @@ func TestMapPayloadDropsPinLabelsOnlyWhenLabelsAreOff(t *testing.T) {
 		Pins:  []map[string]any{{"id": "city:roma", "label": "Roma", "latitude": 41.9, "longitude": 12.5}},
 	}
 	pins = unlabelled.payload(plan, 1920, 1080, "cpu", profile)["pins"].([]map[string]any)
-	if _, present := pins[0]["label"]; present {
-		t.Fatalf("label=none must strip the pin label from the payload, got %v", pins[0])
+	if pins[0]["label"] != "Roma" {
+		t.Fatalf("label animation none must keep the visible place name, got %v", pins[0])
 	}
 	if pins[0]["id"] != "city:roma" {
-		t.Fatalf("label stripping must keep pin identity, got %v", pins[0])
+		t.Fatalf("label animation none must keep pin identity, got %v", pins[0])
 	}
 }

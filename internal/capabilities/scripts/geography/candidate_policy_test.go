@@ -153,6 +153,21 @@ func (g *nameRecoveryGeocoder) Geocode(_ context.Context, request capabilitygeoc
 	return capabilitygeocoding.Result{Latitude: 52.52, Longitude: 13.405, Scope: "city", Country: "Germany", CountryCode: "de"}, nil
 }
 
+func TestKnownEnglishAdminRegionRejectsHomonymousCityResult(t *testing.T) {
+	geocoder := &nameRecoveryGeocoder{}
+	entity := place("California")
+	state := &enrichState{resolved: map[string]capabilitygeocoding.Result{}}
+	if err := geocodeAnnotatedEntity(context.Background(), geocoder, state, &entity, 0, "en", "region", nil); err != nil {
+		t.Fatalf("geocode California: %v", err)
+	}
+	if len(geocoder.calls) != 1 || geocoder.calls[0].Level != capabilitygeocoding.LevelRegion {
+		t.Fatalf("geocoder calls = %+v, want one region-level lookup", geocoder.calls)
+	}
+	if entity.Geo != nil {
+		t.Fatalf("homonymous city was accepted as California: %+v", entity.Geo)
+	}
+}
+
 func TestGroundedRecoveryAcceptsThreeRunePlaceName(t *testing.T) {
 	installMapLevelLexicon(t)
 	geocoder := &nameRecoveryGeocoder{}
