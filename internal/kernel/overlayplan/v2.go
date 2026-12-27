@@ -136,6 +136,12 @@ type Canvas struct {
 	// LightLeakMotions is the certified `image.lightleak` registry group. Same
 	// rule: the catalog is the single owner, the planner never keeps a copy.
 	LightLeakMotions []string `json:"light_leak_motions,omitempty"`
+	// LightLeakSeed, LightLeakMinMS and LightLeakMaxMS carry the per-cut
+	// clip_effects.transition contract: an independent seed and an inclusive
+	// 200..1000ms duration window. Zero durations keep the planner preset.
+	LightLeakSeed  string `json:"light_leak_seed,omitempty"`
+	LightLeakMinMS int64  `json:"light_leak_min_ms,omitempty"`
+	LightLeakMaxMS int64  `json:"light_leak_max_ms,omitempty"`
 	// SourceHighlightMotions is the certified `phrase.documentary` group: the
 	// compatible pool a source-highlight recipe selects from instead of pinning
 	// `doc_04_archival_source_highlight` on every hit (ANIMRAND-05).

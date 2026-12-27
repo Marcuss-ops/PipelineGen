@@ -20,7 +20,7 @@ func TestCF02RejectsTwoSecondAudioTail(t *testing.T) {
 	err := validateClipPlacements([]LocalClipPlacement{
 		{ClipID: "clip-a", OffsetUS: 0, Duration: 5_000_000},
 		{ClipID: "clip-b", OffsetUS: 5_000_000, Duration: 5_000_000},
-	}, result.CanonicalTimeline.DurationUS, finalAudioDurationUS(result))
+	}, result.CanonicalTimeline, finalAudioDurationUS(result))
 	if err == nil || !strings.Contains(err.Error(), "frame") {
 		t.Fatalf("2s audio tail accepted: %v", err)
 	}
@@ -34,7 +34,13 @@ func TestCF02RejectsGapCompensatedByOverlap(t *testing.T) {
 		{ClipID: "clip-b", OffsetUS: 1_250_000, Duration: 1_000_000}, // gap of 6 frames
 		{ClipID: "clip-c", OffsetUS: 2_000_000, Duration: 2_000_000}, // overlap of 6 frames
 	}
-	err := validateClipPlacements(placements, 4_000_000, 4_000_000)
+	segments := &capabilityaudio.CanonicalTimeline{
+		DurationUS: 4_000_000,
+		Segments: []capabilityaudio.TimelineSegment{{
+			ID: "s0", Index: 0, TimelineStartUS: 0, DurationUS: 4_000_000,
+		}},
+	}
+	err := validateClipPlacements(placements, segments, 4_000_000)
 	if err == nil || !strings.Contains(err.Error(), "gap") {
 		t.Fatalf("gap-compensated-by-overlap accepted: %v", err)
 	}

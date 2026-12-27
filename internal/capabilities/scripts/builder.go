@@ -200,6 +200,7 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		EntityImageMotions:             append([]string(nil), item.EntityImageMotions...),
 		EntityCaptionMotions:           append([]string(nil), item.EntityCaptionMotions...),
 		RandomLightLeakOnClipStart:     item.RandomLightLeakOnClipStart,
+		ClipEffects:                    item.ClipEffects,
 		RandomLightLeakOnOverlayStart:  item.RandomLightLeakOnOverlayStart,
 		RandomLightLeakOnOverlayEnd:    item.RandomLightLeakOnOverlayEnd,
 		RandomImageEffects:             item.RandomImageEffects,

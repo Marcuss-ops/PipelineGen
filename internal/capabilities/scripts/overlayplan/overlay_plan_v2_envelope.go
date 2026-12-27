@@ -150,7 +150,10 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 		DateMotions:                dateMotions,
 		MetricMotions:              metricMotions,
 		MotionFamilies:             animreg.MotionFamilies(),
-		LightLeakMotions:           lightLeakMotions,
+		LightLeakMotions:           clipEffectsLightLeakMotions(canvas, lightLeakMotions),
+		LightLeakSeed:              clipEffectsLightLeakSeed(canvas),
+		LightLeakMinMS:             clipEffectsLightLeakMinMS(canvas),
+		LightLeakMaxMS:             clipEffectsLightLeakMaxMS(canvas),
 		SourceHighlightMotions:     sourceHighlightMotions,
 		ImageMotions:               imageMotions,
 		ImageWithTextMotions:       append([]string(nil), canvas.ImageWithTextMotions...),
@@ -170,7 +173,7 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 		DisableChartOverlays:       canvas.DisableChartOverlays,
 		DisableNumberOverlays:      canvas.DisableNumberOverlays,
 		MapsOnly:                   canvas.MapsOnly,
-		LightLeakOnClipStart:       canvas.RandomLightLeakOnClipStart,
+		LightLeakOnClipStart:       clipEffectsLightLeakOnClipStart(canvas),
 		LightLeakOnOverlayStart:    canvas.RandomLightLeakOnOverlayStart,
 		LightLeakOnOverlayEnd:      canvas.RandomLightLeakOnOverlayEnd,
 		EditorialBulletStyles:      bulletStyles,
@@ -671,4 +674,55 @@ func speechTimingToWire(timing *capabilityaudio.SpeechTimingArtifact) *overlaypl
 		})
 	}
 	return out
+}
+
+// clipEffectsLightLeakMotions narrows the certified light-leak motion pool to
+// the payload's explicit subset. An empty intersection fails open to the
+// certified catalog only when no clip_effects.transition was requested; with
+// an explicit request the caller validation has already rejected unknown ids.
+func clipEffectsLightLeakMotions(canvas OverlayCanvasSpec, certified []string) []string {
+	cfg := canvas.ClipEffects
+	if cfg == nil || cfg.Transition == nil || len(cfg.Transition.MotionIDs) == 0 {
+		return certified
+	}
+	set := make(map[string]struct{}, len(certified))
+	for _, id := range certified {
+		set[strings.TrimSpace(id)] = struct{}{}
+	}
+	out := make([]string, 0, len(cfg.Transition.MotionIDs))
+	for _, id := range cfg.Transition.MotionIDs {
+		id = strings.TrimSpace(id)
+		if _, ok := set[id]; ok {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
+func clipEffectsLightLeakSeed(canvas OverlayCanvasSpec) string {
+	if canvas.ClipEffects == nil || canvas.ClipEffects.Transition == nil {
+		return ""
+	}
+	return canvas.ClipEffects.EffectiveSeed() + ":transition"
+}
+
+func clipEffectsLightLeakMinMS(canvas OverlayCanvasSpec) int64 {
+	if canvas.ClipEffects == nil || canvas.ClipEffects.Transition == nil || canvas.ClipEffects.Transition.MinMS == nil {
+		return 0
+	}
+	return *canvas.ClipEffects.Transition.MinMS
+}
+
+func clipEffectsLightLeakMaxMS(canvas OverlayCanvasSpec) int64 {
+	if canvas.ClipEffects == nil || canvas.ClipEffects.Transition == nil || canvas.ClipEffects.Transition.MaxMS == nil {
+		return 0
+	}
+	return *canvas.ClipEffects.Transition.MaxMS
+}
+
+func clipEffectsLightLeakOnClipStart(canvas OverlayCanvasSpec) bool {
+	if canvas.ClipEffects != nil && canvas.ClipEffects.Transition != nil {
+		return canvas.ClipEffects.Transition.Enabled
+	}
+	return canvas.RandomLightLeakOnClipStart
 }

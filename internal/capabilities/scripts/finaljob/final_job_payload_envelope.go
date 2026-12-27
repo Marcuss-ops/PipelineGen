@@ -96,6 +96,11 @@ func finalJobPlanHasImageItems(plan *capmodel.OverlayPlan) bool {
 // It is the only place that serializes the compiled plan and the runtime
 // assets; the scene builder never sees the wire DTO.
 func finalJobFinalizeEnvelope(ctx context.Context, runID string, req contract.GenerateRequest, result *contract.GenerateResult, builder *finalJobSceneBuilder, preparers []FinalJobVideoSegmentPreparer, hasFinalAudio, imageRequested bool) (finaljob.PrepareV1, finaljob.FinalizeEnvelopeV1, error) {
+	// CF-07: certify the per-cut effect decisions against the sealed plan
+	// before any delivery envelope is published.
+	if err := BuildAndValidateClipEffectsReceipt(req, result); err != nil {
+		return finaljob.PrepareV1{}, finaljob.FinalizeEnvelopeV1{}, err
+	}
 	remoteScenes := builder.remoteScenes
 	runtimeAssets := builder.runtimeAssets
 	seenRuntimeAssets := builder.seenRuntimeAssets

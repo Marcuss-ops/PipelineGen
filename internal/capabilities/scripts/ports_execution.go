@@ -111,9 +111,8 @@ func (noopExecutionRecorder) RecordOperation(context.Context, ExecutionContext, 
 	return nil
 }
 
-// CompileCanonicalAudioPlanAudioOnlyWithIntentsPool is the same compile with
-// an explicit clip-start SFX selection pool (the indexed SFX library). An
-// empty pool keeps the built-in whoosh vocabulary.
+// CompileCanonicalAudioPlanAudioOnlyWithIntentsPool keeps the legacy call
+// shape. Pass clip_effects through the extended variant below.
 func CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(
 	ctx context.Context,
 	result contract.GenerateResult,
@@ -129,16 +128,35 @@ func CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(
 	sfxPool []string,
 	familyPools map[string][]string,
 ) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, audiocontract.CompileTimings, error) {
-	// The same selector used by the no-intents audio-only path removes
-	// ordinary clip intents before timeline resolution and asset lookup, while
-	// retaining protected and stock original tracks under VOICEOVER_ONLY.
+	return CompileAudioOnlyWithClipEffects(ctx, result, language, profile, source, policy, bgm, sfx,
+		clipStartSFX, randomSFXOnClipStart, overlayGroupSFX, sfxPool, familyPools, nil)
+}
+
+// CompileAudioOnlyWithClipEffects is the audio-only compile used by final
+// jobs. It passes the same real cut windows to the legacy and the clip_effects
+// selectors, so a payload that opts into the new contract never falls back to
+// the legacy group policy (CF-04).
+func CompileAudioOnlyWithClipEffects(
+	ctx context.Context,
+	result contract.GenerateResult,
+	language contract.Language,
+	profile audio.CanonicalAudioProfile,
+	source contract.AudioAssetSource,
+	policy audio.AudioMixPolicy,
+	bgm []scriptpkg.BackgroundMusicIntent,
+	sfx []scriptpkg.SoundEffectIntent,
+	clipStartSFX []scriptpkg.ClipStartSoundEffectIntent,
+	randomSFXOnClipStart bool,
+	overlayGroupSFX map[string]scriptpkg.GroupSFXPolicy,
+	sfxPool []string,
+	familyPools map[string][]string,
+	clipEffects *scriptpkg.ClipEffectsConfig,
+) (audio.CanonicalTimeline, audio.CompiledAudioPlan, audio.ResolvedAudioAssets, audiocontract.CompileTimings, error) {
 	timeline, primaryAssets, timings, err := buildCanonicalTimelineAndPrimaryAssetsWithMixPolicy(result, language, false, policy)
 	if err != nil {
 		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
 	}
 	// CF-01: recover the real visual clip starts from the resolved scenes.
-	// The audio-only timeline strips video windows so the narration governs
-	// scene duration, but the effect selectors must still see every real cut.
 	clipWindows, err := scriptaudio.VisualClipStartsForTimeline(timeline, result, language)
 	if err != nil {
 		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
@@ -156,7 +174,16 @@ func CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(
 	for _, cue := range clipStartSFX {
 		excluded = append(excluded, cue.ClipID)
 	}
-	groupIntents := scriptaudio.ClipStartGroupSFXIntentsForWindows(clipWindows, overlayGroupSFX, randomSFXOnClipStart, sfxPool, familyPools, excluded)
+	var groupIntents []scriptpkg.SoundEffectIntent
+	if clipEffects != nil && clipEffects.SFX != nil {
+		// The new channel is authoritative and uses only certified IDs.
+		groupIntents, err = scriptaudio.ClipEffectsSFXIntents(clipWindows, clipEffects, sfxPool, excluded)
+		if err != nil {
+			return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
+		}
+	} else {
+		groupIntents = scriptaudio.ClipStartGroupSFXIntentsForWindows(clipWindows, overlayGroupSFX, randomSFXOnClipStart, sfxPool, familyPools, excluded)
+	}
 	clipStartIntents = append(clipStartIntents, groupIntents...)
 	sfx = append(append([]scriptpkg.SoundEffectIntent(nil), sfx...), groupIntents...)
 	if err := scriptaudio.VerifyClipStartSFXCoverage(clipWindows, clipStartSFX, overlayGroupSFX, randomSFXOnClipStart, clipStartIntents); err != nil {

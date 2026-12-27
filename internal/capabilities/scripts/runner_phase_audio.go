@@ -190,7 +190,7 @@ func (r *Runner) runAudioCompilePhase(ctx context.Context, runID string, req con
 				}
 				// ONE listing serves both the flat pool and the family pools.
 				sfxPool, sfxFamilyPools := r.soundEffectPools(ctx, runID)
-				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(ctx, audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile(), audioSource, policy, req.BackgroundMusic, req.SoundEffects, req.ClipStartSoundEffects, req.RandomSFXOnClipStart, req.OverlayGroupSFX, sfxPool, sfxFamilyPools)
+				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileAudioOnlyWithClipEffects(ctx, audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile(), audioSource, policy, req.BackgroundMusic, req.SoundEffects, req.ClipStartSoundEffects, req.RandomSFXOnClipStart, req.OverlayGroupSFX, sfxPool, sfxFamilyPools, req.ClipEffects)
 			} else {
 				canonicalTimeline, compiledAudioPlan, audioAssets, compileTimings, err = CompileCanonicalAudioPlanAudioOnlyWithMixPolicy(audioInput, audioLanguage, capabilityaudio.DefaultAudioProfile(), policy)
 			}

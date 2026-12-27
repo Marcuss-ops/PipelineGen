@@ -205,3 +205,7 @@ func VerifyClipStartSFXCoverage(windows []ClipStartWindow, cues []scriptpkg.Clip
 	}
 	return nil
 }
+
+// ClipStartUSForMS converts a millisecond SFX placement back to the canonical
+// microsecond grid used by compiled audio events.
+func ClipStartUSForMS(ms int64) int64 { return ms * 1000 }

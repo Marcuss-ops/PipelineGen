@@ -93,7 +93,9 @@ type OverlayCanvasSpec struct {
 	// AnimationContractVersion must be >= 2 when directives are present.
 	AnimationContractVersion int
 	// AnimationCatalogDigest pinna la vista capacità runtime (P0-3).
-	AnimationCatalogDigest        string
+	AnimationCatalogDigest string
+	// ClipEffects carries the per-cut transition policy (CF-04/CF-06).
+	ClipEffects                   *scriptpkg.ClipEffectsConfig
 	RandomLightLeakOnClipStart    bool
 	RandomLightLeakOnOverlayStart bool
 	RandomLightLeakOnOverlayEnd   bool

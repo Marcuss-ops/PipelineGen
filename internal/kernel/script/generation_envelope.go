@@ -286,6 +286,12 @@ type GenerationItemV2 struct {
 	// leaks can be selected through an image animation directive. Pair with
 	// audio.random_sfx_on_clip_start or explicit audio.sound_effects for sound.
 	RandomLightLeakOnClipStart bool `json:"random_light_leak_on_clip_start,omitempty"`
+	// ClipEffects is the per-cut SFX/transition selection contract (CF-04).
+	// Omitting it preserves the legacy overlay_group_sfx / random_light_leak
+	// behaviour byte-for-byte.
+	ClipEffects *ClipEffectsConfig `json:"clip_effects,omitempty"`
+	// ClipSilenceEdges is the optional source-edge silence policy (CF-03).
+	ClipSilenceEdges *ClipSilenceEdgesSpec `json:"clip_silence_edges,omitempty"`
 	// RandomLightLeakOnOverlayStart emits a deterministic short leak at each
 	// finalized visual overlay's start.
 	RandomLightLeakOnOverlayStart bool `json:"random_light_leak_on_overlay_start,omitempty"`

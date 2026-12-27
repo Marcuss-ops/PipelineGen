@@ -536,7 +536,7 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 		return placements[i].OffsetUS < placements[j].OffsetUS
 	})
 	_ = totalUS
-	if err := validateClipPlacements(placements, result.CanonicalTimeline.DurationUS, finalAudioDurationUS(result)); err != nil {
+	if err := validateClipPlacements(placements, result.CanonicalTimeline, finalAudioDurationUS(result)); err != nil {
 		return nil, err
 	}
 	return placements, nil
@@ -553,46 +553,63 @@ func finalAudioDurationUS(result *contract.GenerateResult) int64 {
 }
 
 // validateClipPlacements is the CF-02 fail-closed frame-grid check. It rejects
-// internal gaps, overlaps that would silently compensate a missing segment,
-// and any trailing coverage shortfall larger than one 24fps frame. A two-second
-// audio tail used to pass because coverage only had a 5s tolerance.
-func validateClipPlacements(placements []LocalClipPlacement, timelineDurationUS, audioDurationUS int64) error {
-	if len(placements) == 0 {
+// gaps and overlaps inside a canonical segment, and any trailing coverage
+// shortfall larger than one 24fps frame. Gaps BETWEEN declared segments are
+// canonical (the assembler fills them with an explicit freeze); a gap inside a
+// segment was previously masked by a later overlap and let a two-second audio
+// tail reach SUCCEEDED.
+func validateClipPlacements(placements []LocalClipPlacement, timeline *capabilityaudio.CanonicalTimeline, audioDurationUS int64) error {
+	if timeline == nil || len(timeline.Segments) == 0 || len(placements) == 0 {
 		return fmt.Errorf("local clip finalizer: canonical timeline has no clip placements")
 	}
-	var prevEnd int64
-	for i, p := range placements {
-		startFrame := usToFrame(p.OffsetUS)
-		endFrame := usToFrame(p.OffsetUS + p.Duration)
-		if endFrame <= startFrame {
-			return fmt.Errorf("local clip finalizer: placement %d (%s) covers zero frames at %dus", i, p.ClipID, p.OffsetUS)
+	ordered := append([]LocalClipPlacement(nil), placements...)
+	sort.SliceStable(ordered, func(i, j int) bool { return ordered[i].OffsetUS < ordered[j].OffsetUS })
+	for _, segment := range timeline.Segments {
+		segEnd := segment.TimelineStartUS + segment.DurationUS
+		coveredFrom := segment.TimelineStartUS
+		coveredTo := segment.TimelineStartUS
+		count := 0
+		for _, p := range ordered {
+			if p.OffsetUS < segment.TimelineStartUS || p.OffsetUS >= segEnd {
+				continue
+			}
+			count++
+			startFrame := usToFrame(p.OffsetUS)
+			endFrame := usToFrame(p.OffsetUS + p.Duration)
+			if endFrame <= startFrame {
+				return fmt.Errorf("local clip finalizer: placement %d (%s) covers zero frames at %dus", count-1, p.ClipID, p.OffsetUS)
+			}
+			if startFrame > usToFrame(coveredTo) && count > 1 {
+				return fmt.Errorf("local clip finalizer: gap of %d frame(s) inside segment %s before %s", startFrame-usToFrame(coveredTo), segment.ID, p.ClipID)
+			}
+			if coveredTo > segment.TimelineStartUS && startFrame < usToFrame(coveredTo) {
+				return fmt.Errorf("local clip finalizer: overlap of %d frame(s) inside segment %s at %s", usToFrame(coveredTo)-startFrame, segment.ID, p.ClipID)
+			}
+			coveredFrom = p.OffsetUS
+			coveredTo = p.OffsetUS + p.Duration
 		}
-		if startFrame > prevEnd {
-			return fmt.Errorf("local clip finalizer: gap of %d frame(s) before placement %d (%s) at %dus", startFrame-prevEnd, i, p.ClipID, p.OffsetUS)
+		if count == 0 {
+			continue // segment without visuals is refused by CanAssembleReason
 		}
-		if startFrame < prevEnd {
-			return fmt.Errorf("local clip finalizer: overlap of %d frame(s) at placement %d (%s) at %dus", prevEnd-startFrame, i, p.ClipID, p.OffsetUS)
+		_ = coveredFrom
+		if delta := abs64(usToFrame(coveredTo) - usToFrame(segEnd)); delta > 1 {
+			return fmt.Errorf("local clip finalizer: segment %s ends at frame %d but canonical boundary is frame %d (delta %d frames)", segment.ID, usToFrame(coveredTo), usToFrame(segEnd), delta)
 		}
-		prevEnd = endFrame
 	}
-	if timelineDurationUS > 0 {
-		timelineFrames := usToFrame(timelineDurationUS)
-		if abs64(prevEnd-timelineFrames) > 1 {
-			return fmt.Errorf("local clip finalizer: video ends at frame %d but canonical timeline ends at frame %d (delta %d frames)", prevEnd, timelineFrames, prevEnd-timelineFrames)
+	lastEnd := timeline.Segments[len(timeline.Segments)-1].TimelineStartUS + timeline.Segments[len(timeline.Segments)-1].DurationUS
+	if timeline.DurationUS > 0 {
+		if delta := abs64(usToFrame(lastEnd) - usToFrame(timeline.DurationUS)); delta > 1 {
+			return fmt.Errorf("local clip finalizer: canonical segments end at frame %d but timeline ends at frame %d (delta %d frames)", usToFrame(lastEnd), usToFrame(timeline.DurationUS), delta)
 		}
 	}
 	if audioDurationUS > 0 {
-		audioFrames := usToFrame(audioDurationUS)
-		if abs64(prevEnd-audioFrames) > 1 {
-			return fmt.Errorf("local clip finalizer: video ends at frame %d but final audio ends at frame %d (delta %d frames)", prevEnd, audioFrames, prevEnd-audioFrames)
+		if delta := abs64(usToFrame(audioDurationUS) - usToFrame(timeline.DurationUS)); delta > 1 {
+			return fmt.Errorf("local clip finalizer: video/timeline ends at frame %d but final audio ends at frame %d (delta %d frames)", usToFrame(timeline.DurationUS), usToFrame(audioDurationUS), delta)
 		}
 	}
 	return nil
 }
 
-// SubmitFinalJob assembles the clip-only MP4 locally and returns a receipt with
-// the same fields the Master receipts carry, so persistence, Drive publication
-// and the delivery manifest stay unchanged.
 func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _ contract.GenerateRequest, result *contract.GenerateResult) (contract.RemoteFinalJobResult, error) {
 	started := time.Now()
 	if s == nil {

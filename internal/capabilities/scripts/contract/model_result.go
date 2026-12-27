@@ -84,6 +84,9 @@ type GenerateResult struct {
 	// ResolvedScenes is the sealed technical projection consumed by canonical
 	// timeline/audio/render compilation. Scenes remain editorial input.
 	ResolvedScenes []ResolvedScene `json:"resolved_scenes,omitempty"`
+	// ClipEffectsReceipt certifies the per-cut SFX and transition decisions
+	// against the compiled plan before a final video is delivered (CF-07).
+	ClipEffectsReceipt *ClipEffectsReceipt `json:"clip_effects_receipt,omitempty"`
 
 	// AudioCertificates carries the probed original-audio source certificates
 	// (ticket #123) keyed by clip asset ID. When populated, the audio compiler
