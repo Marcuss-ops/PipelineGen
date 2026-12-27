@@ -1,8 +1,9 @@
 # SG-04 — Eliminare N+1 su asset e sottotitoli
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P1
 **Area:** `script.preflight` / media catalog
+**Evidenza:** AssetPreflightBatchReader/ClipSubtitleBatchProber in preflight_report.go; preflight_assets.go; preflight_batch_test.go
 
 ## Problema
 `collectPreflightAssets` risolve ogni `ClipRequirement` con una chiamata al reader; `collectPreflightSubtitles` ripete probe per ogni clip, finestra e lingua. I costi crescono linearmente e il preflight diventa lento su payload con molti clip.

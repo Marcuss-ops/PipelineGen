@@ -35,6 +35,7 @@
 package script
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -176,37 +177,59 @@ var removedGenerateFields = map[string]string{
 	"assemble_final": "removed from the script.generate contract: localized clip rendering is the only render mode",
 }
 
-// removedFieldReason walks the raw request JSON and returns a descriptive
-// reason when the payload still carries a retired contract key. It returns
-// an empty string for any well-formed document without one; malformed JSON
-// is left to the structured bind below to report.
+// removedFieldReason scans the raw request JSON token-by-token and returns a
+// descriptive reason when the payload carries a retired contract key. It never
+// allocates a full map[string]any tree (SG-10); malformed JSON is left to the
+// strict decoder to report.
 func removedFieldReason(body []byte) string {
-	var doc any
-	if err := json.Unmarshal(body, &doc); err != nil {
+	dec := json.NewDecoder(bytes.NewReader(body))
+	reason, err := scanRemovedFieldValue(dec)
+	if err != nil {
 		return ""
 	}
-	var walk func(any) string
-	walk = func(v any) string {
-		switch node := v.(type) {
-		case map[string]any:
-			for k, child := range node {
-				if reason, removed := removedGenerateFields[k]; removed {
-					return fmt.Sprintf("%q: %s", k, reason)
-				}
-				if reason := walk(child); reason != "" {
-					return reason
-				}
+	return reason
+}
+
+func scanRemovedFieldValue(dec *json.Decoder) (string, error) {
+	token, err := dec.Token()
+	if err != nil {
+		return "", err
+	}
+	delim, ok := token.(json.Delim)
+	if !ok {
+		return "", nil
+	}
+	switch delim {
+	case '{':
+		for dec.More() {
+			keyToken, err := dec.Token()
+			if err != nil {
+				return "", err
 			}
-		case []any:
-			for _, child := range node {
-				if reason := walk(child); reason != "" {
-					return reason
-				}
+			key, _ := keyToken.(string)
+			if reason, removed := removedGenerateFields[key]; removed {
+				return fmt.Sprintf("%q: %s", key, reason), nil
+			}
+			if reason, err := scanRemovedFieldValue(dec); err != nil {
+				return "", err
+			} else if reason != "" {
+				return reason, nil
 			}
 		}
-		return ""
+		_, err = dec.Token()
+		return "", err
+	case '[':
+		for dec.More() {
+			if reason, err := scanRemovedFieldValue(dec); err != nil {
+				return "", err
+			} else if reason != "" {
+				return reason, nil
+			}
+		}
+		_, err = dec.Token()
+		return "", err
 	}
-	return walk(doc)
+	return "", nil
 }
 
 func bindGeneratePreflightError(c *gin.Context, err error) {
@@ -299,15 +322,16 @@ func buildGenerateCommand(
 	c *gin.Context,
 	validator *gencore.PayloadValidator,
 ) (submission.GenerateCommand, bool) {
-	// Step 1: bind envelope + run validator + apply the submission semantic
-	// gate (writes its own errors).
-	env, ok := bindGenerateEnvelopeForSubmit(c, validator)
+	// Step 1: validate the idempotency header before parsing the body. The
+	// guard order is fixed: infrastructure -> header -> schema -> gates (SG-11).
+	idempotencyKey, ok := validateIdempotencyKey(c)
 	if !ok {
 		return submission.GenerateCommand{}, false
 	}
 
-	// Step 2: validate the idempotency header (writes its own 400).
-	idempotencyKey, ok := validateIdempotencyKey(c)
+	// Step 2: bind envelope + run validator + apply the submission semantic
+	// gate (writes its own errors).
+	env, ok := bindGenerateEnvelopeForSubmit(c, validator)
 	if !ok {
 		return submission.GenerateCommand{}, false
 	}

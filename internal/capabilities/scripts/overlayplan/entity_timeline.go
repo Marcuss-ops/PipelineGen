@@ -25,6 +25,7 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	capabilityentities "github.com/Marcuss-ops/PipelineGen/internal/capabilities/entities"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -69,6 +70,13 @@ func CompileResultEntityTimeline(ctx context.Context, aligner PhraseAligner, res
 			continue
 		}
 		sources := EntitySourcesFromAnnotations(annotations, text)
+		// BrainRust's selected entity-card candidates are the authoritative
+		// semantic identities for visual production. Some legacy annotation
+		// projections still split names such as "50 Cent" into a NUMBER span
+		// and omit the PERSON. Restore only source-grounded person candidates
+		// selected by BrainRust and scoped to this exact scene.
+		sources = appendSemanticPersonCandidates(sources, result.SemanticConsolidation, scene.ID, text)
+		sources = dropNumericFragmentsOverlappingEntities(sources)
 		// A translated annotation can outlive the exact surface that produced
 		// it (for example when the final translation is regenerated). Keep the
 		// low-level projection available for compatibility/audit callers, but do
@@ -155,6 +163,77 @@ func CompileResultEntityTimeline(ctx context.Context, aligner PhraseAligner, res
 	}
 	result.EntityTimeline = &timeline
 	return nil
+}
+
+func dropNumericFragmentsOverlappingEntities(sources []capabilityentities.EntitySource) []capabilityentities.EntitySource {
+	protected := make([]annotationRuneSpan, 0, len(sources))
+	for _, source := range sources {
+		if !isNumericAnnotationType(source.Type) && source.TextStart >= 0 && source.TextEnd > source.TextStart {
+			protected = append(protected, annotationRuneSpan{start: source.TextStart, end: source.TextEnd})
+		}
+	}
+	filtered := sources[:0]
+	for _, source := range sources {
+		if isNumericAnnotationType(source.Type) && source.TextStart >= 0 && source.TextEnd > source.TextStart && spanOverlapsAny(source.TextStart, source.TextEnd, protected) {
+			continue
+		}
+		filtered = append(filtered, source)
+	}
+	return filtered
+}
+
+func appendSemanticPersonCandidates(sources []capabilityentities.EntitySource, consolidation *contract.SemanticVisualConsolidation, sceneID, sceneText string) []capabilityentities.EntitySource {
+	if consolidation == nil {
+		return sources
+	}
+	seen := make(map[string]struct{}, len(sources))
+	for _, source := range sources {
+		seen[normalizeEntityPhrase(source.Name)] = struct{}{}
+	}
+	for _, candidate := range consolidation.ProductionCandidates {
+		if candidate.Recipe != "entity_card" || !semanticCandidateInScene(candidate, sceneID) || !semanticCandidateHasPersonID(candidate.EntityIDs) {
+			continue
+		}
+		name := strings.TrimSpace(candidate.Title)
+		key := normalizeEntityPhrase(name)
+		if name == "" {
+			continue
+		}
+		if _, ok := seen[key]; ok {
+			continue
+		}
+		span, ok := findEntitySpan(sceneText, name)
+		if !ok {
+			continue
+		}
+		sources = append(sources, capabilityentities.EntitySource{
+			Name: name, SpokenName: span.Text, Type: "PERSON", Confidence: candidate.Priority,
+			TextStart: span.StartRune, TextEnd: span.EndRune,
+		})
+		seen[key] = struct{}{}
+	}
+	return sources
+}
+
+func semanticCandidateInScene(candidate contract.SemanticProductionCandidate, sceneID string) bool {
+	if candidate.SceneID == sceneID {
+		return true
+	}
+	for _, id := range candidate.SceneIDs {
+		if id == sceneID {
+			return true
+		}
+	}
+	return false
+}
+
+func semanticCandidateHasPersonID(ids []string) bool {
+	for _, id := range ids {
+		if strings.HasPrefix(strings.ToLower(strings.TrimSpace(id)), "person_") {
+			return true
+		}
+	}
+	return false
 }
 
 func normalizeEntityPhrase(value string) string {
@@ -254,7 +333,59 @@ func EntitySourcesFromAnnotations(ann *scriptpkg.SceneAnnotations, sceneText str
 		}
 		appendEntity(entity)
 	}
+	// Numeric annotations are often parser fragments of a richer mention:
+	// years/month/day pieces inside a DATE, or a leading number in a named
+	// entity such as "50 Cent". They are not independent visual entities.
+	// Keep a number only when its certified mention does not overlap a date or
+	// named-entity mention in this scene.
+	if len(out) > 1 {
+		protected := annotationProtectedSpans(ann)
+		filtered := out[:0]
+		for _, source := range out {
+			if isNumericAnnotationType(source.Type) && source.TextStart >= 0 && source.TextEnd > source.TextStart && spanOverlapsAny(source.TextStart, source.TextEnd, protected) {
+				continue
+			}
+			filtered = append(filtered, source)
+		}
+		out = filtered
+	}
 	return out
+}
+
+type annotationRuneSpan struct{ start, end int }
+
+func annotationProtectedSpans(ann *scriptpkg.SceneAnnotations) []annotationRuneSpan {
+	var spans []annotationRuneSpan
+	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), ann.PrimaryEntities...), ann.SecondaryEntities...) {
+		typ := scriptpkg.NormalizeAnnotationType(entity.Type)
+		if typ != "DATE" && typ != "PERSON" && typ != "ORG" && typ != "GPE" && typ != "LOCATION" && typ != "PRODUCT" && typ != "WORK_OF_ART" {
+			continue
+		}
+		for _, mention := range entity.Mentions {
+			if mention.StartRune >= 0 && mention.EndRune > mention.StartRune {
+				spans = append(spans, annotationRuneSpan{start: mention.StartRune, end: mention.EndRune})
+			}
+		}
+	}
+	return spans
+}
+
+func isNumericAnnotationType(value string) bool {
+	switch scriptpkg.NormalizeAnnotationType(value) {
+	case "NUMBER", "CARDINAL", "ORDINAL", "MONEY", "PERCENT":
+		return true
+	default:
+		return false
+	}
+}
+
+func spanOverlapsAny(start, end int, spans []annotationRuneSpan) bool {
+	for _, span := range spans {
+		if start < span.end && span.start < end {
+			return true
+		}
+	}
+	return false
 }
 
 // annotationSpokenSurface returns the exact text at the grounded mention span

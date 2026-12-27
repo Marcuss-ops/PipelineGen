@@ -1,8 +1,9 @@
 # SG-15 — Consolidare codici e costanti dei gate
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P3
 **Area:** `script.generate` / contratto errori
+**Evidenza:** internal/capabilities/script/contract/errors.go specs+Status; contract/errors_test.go
 
 ## Problema
 I codici di errore sono stringhe sparse (`STOCK_VALIDATION_FAILED`, `DUPLICATE_RETRY_LIMIT`, `SCRIPT_DUPLICATE_OVERLAP`, ecc.) in file diversi. La stessa stringa viene ricostruita in più punti; un rename o un nuovo gate può divergere dalla documentazione e dai client.

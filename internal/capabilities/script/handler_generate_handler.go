@@ -58,6 +58,7 @@ import (
 	"errors"
 	"net/http"
 	"sync"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
@@ -146,6 +147,11 @@ type HandlerGenerate struct {
 	// gateCache shares the immutable SubmissionGate verdict between /preflight
 	// and /generate for the same payload identity (SG-03).
 	gateCache *submissionGateCache
+	// preflightService and submissionService own the two halves of the handler
+	// surface (SG-09). Lazily initialised for bare test structs.
+	serviceOnce       sync.Once
+	preflightService  *PreflightService
+	submissionService *SubmissionService
 }
 
 // NewHandlerGenerate constructs the handler from the canonical deps.
@@ -180,7 +186,7 @@ func NewHandlerGenerate(
 	if len(preflight) > 0 {
 		researchPreflight = preflight[0]
 	}
-	return &HandlerGenerate{
+	h := &HandlerGenerate{
 		submitter:    submitter,
 		scriptgenSvc: scriptgenSvc,
 		factory:      factory,
@@ -189,6 +195,22 @@ func NewHandlerGenerate(
 		preflight:    researchPreflight,
 		gateCache:    newSubmissionGateCache(gateReportTTL),
 	}
+	h.services()
+	return h
+}
+
+func (h *HandlerGenerate) services() {
+	if h == nil {
+		return
+	}
+	h.serviceOnce.Do(func() {
+		if h.preflightService == nil {
+			h.preflightService = newPreflightService(h)
+		}
+		if h.submissionService == nil {
+			h.submissionService = newSubmissionService(h)
+		}
+	})
 }
 
 // GenerateRoute registers the POST /generate route on the given
@@ -203,6 +225,30 @@ func (h *HandlerGenerate) GenerateRoute(r *gin.RouterGroup) {
 		return
 	}
 	r.POST("/generate", h.Generate)
+}
+
+// recordRunJobID persists the job correlation with short detached retries and a
+// final reconciler pass. The job is already committed; failure here is logged
+// but never fails the HTTP response (SG-01).
+func (h *HandlerGenerate) recordRunJobID(runID, idempotencyKey, jobID string) error {
+	if h == nil || h.scriptgenSvc == nil || jobID == "" {
+		return nil
+	}
+	var lastErr error
+	for attempt := 0; attempt < 3; attempt++ {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		if attempt == 0 {
+			lastErr = h.scriptgenSvc.SetJobID(ctx, runID, jobID)
+		} else {
+			lastErr = h.scriptgenSvc.ReconcileJobID(ctx, idempotencyKey, jobID)
+		}
+		cancel()
+		if lastErr == nil {
+			return nil
+		}
+		time.Sleep(time.Duration(attempt+1) * 50 * time.Millisecond)
+	}
+	return lastErr
 }
 
 // Generate handles POST /api/script/generate.
@@ -231,6 +277,12 @@ func (h *HandlerGenerate) GenerateRoute(r *gin.RouterGroup) {
 // godlike/07 fail-closed: every step short-circuits with a structured
 // HTTP error and never reaches the next step on failure.
 func (h *HandlerGenerate) Generate(c *gin.Context) {
+	// Infrastructure guard first: a process without a wired submitter answers
+	// 503 before doing any I/O or parsing (SG-11).
+	if h == nil || h.submitter == nil {
+		c.JSON(http.StatusServiceUnavailable, gin.H{"ok": false, "error": "operations service not initialized"})
+		return
+	}
 	cmd, ok := buildGenerateCommand(c, h.validator)
 	if !ok {
 		return
@@ -239,19 +291,12 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 	// Unified submission gate: the same immutable verdict /preflight reports,
 	// cached by canonical payload identity so a direct /generate after a green
 	// preflight does not repeat the reader I/O.
-	if report := h.evaluateSubmissionGate(c.Request.Context(), cmd.Envelope); len(report.Errors) > 0 {
-		writeGateErrors(c, report.Errors)
+	h.services()
+	if errs := h.submissionService.Validate(c.Request.Context(), cmd.Envelope); len(errs) > 0 {
+		writeGateErrors(c, errs)
 		return
 	}
 
-	// nil-submitter fail-closed (godlike/07). Tested only via
-	// composition-time fixtures; when the application service is not
-	// wired (e.g. minimal test wiring), the request still gets the
-	// canonical 503 from this guard.
-	if h.submitter == nil {
-		c.JSON(http.StatusServiceUnavailable, gin.H{"ok": false, "error": "operations service not initialized"})
-		return
-	}
 	if h.preflight != nil {
 		for _, item := range cmd.Envelope.Items {
 			if err := h.preflight.Validate(c.Request.Context(), item); err != nil {
@@ -318,19 +363,14 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 		}
 
 		jobID := extractJobID(res)
-		// Set the JobID on the run for GET /full correlation.
+		// Set the JobID on the run for GET /full correlation. The job is
+		// already committed: a ledger failure must NOT turn a successful
+		// submit into a 500 nor mark the run FAILED (SG-01). Retry with a
+		// detached context and let the reconciler converge the ledger.
 		run.JobID = jobID
-		if err := h.scriptgenSvc.SetJobID(c.Request.Context(), run.ID, jobID); err != nil {
-			// The job WAS submitted: the run ledger could not record its id. The
-			// run is marked failed (the caller gets an error and no usable
-			// correlation) and a failure of THAT write is surfaced, because the
-			// alternative is a run stuck in RUNNING with no trace of why.
-			if failErr := h.scriptgenSvc.Fail(c.Request.Context(), run.ID, err); failErr != nil {
-				h.log.Error("script.generate: failed to record the run failure after a job-id correlation error",
-					zap.String("run_id", run.ID), zap.String("job_id", jobID), zap.Error(err), zap.Error(failErr))
-			}
-			writeGenerateSubmitError(c, err)
-			return
+		if err := h.recordRunJobID(run.ID, submitReq.IdempotencyKey, jobID); err != nil {
+			h.log.Error("script.generate: job committed but run correlation deferred to reconciler",
+				zap.String("run_id", run.ID), zap.String("job_id", jobID), zap.Error(err))
 		}
 		writeGenerationRunSuccess(c, run, jobID, res, res != nil && res.IsIdempotencyHit, cmd.Envelope)
 		return

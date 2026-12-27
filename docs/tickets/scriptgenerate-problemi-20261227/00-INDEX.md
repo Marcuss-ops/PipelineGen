@@ -1,6 +1,6 @@
 # SG · Problemi script.generate
 
-27 dicembre 2026 · 14 ticket aperti · Audit di [script-generate-problemi-20261227](../../../../ops/reports/script-generate-problems-20261227.md)
+27 dicembre 2026 · 15 ticket chiusi · Audit di [script-generate-problemi-20261227](../../../../ops/reports/script-generate-problems-20261227.md)
 
 ## Ordine di intervento
 
@@ -27,6 +27,7 @@
 | [SG-12](SG-12-cancelled-timeout.md) | P3 | Distinguere cancel client e timeout enqueue |
 | [SG-13](SG-13-retry-unico.md) | P3 | Unificare la decisione di retry run/job |
 | [SG-14](SG-14-file-grandi.md) | P3 | Spezzare preflight.go e handler_preflight_stock.go |
+| [SG-15](SG-15-codici-audit.md) | P3 | Consolidare codici e costanti dei gate |
 
 ## Legami
 

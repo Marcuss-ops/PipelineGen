@@ -1,8 +1,9 @@
 # SG-14 — Spezzare preflight.go e handler_preflight_stock.go
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P3
 **Area:** `script.preflight` / manutenibilità
+**Evidenza:** split preflight_report.go, preflight_assets.go, generation_handler_failure.go, generation_handler_disk.go (all <600 lines)
 
 ## Problema
 `handler_preflight_stock.go` ha 796 righe, `handler_preflight.go` 702, `generation_handler.go` 747. Sono file che concentrano più responsabilità e rendono difficile il code review e il testing mirato.

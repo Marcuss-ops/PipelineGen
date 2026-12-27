@@ -72,3 +72,6 @@ func writeGateError(c *gin.Context, err contract.GateError) {
 }
 
 var _ = http.StatusUnprocessableEntity
+
+// GateError is the canonical typed gate error (alias for callers).
+type GateError = contract.GateError

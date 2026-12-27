@@ -1,8 +1,9 @@
 # SG-10 — Decodifica JSON in un solo passaggio
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P2
 **Area:** `script.generate` / parsing
+**Evidenza:** removedFieldReason streaming json.Decoder in handler_generate_request.go; handler_unknown_fields_test.go
 
 ## Problema
 `bindGenerateEnvelope` esegue un `json.Unmarshal` generico per `removedFieldReason` e poi `DecodeGenerationEnvelopeStrict`. Ogni richiesta decodifica due volte lo stesso corpo; il primo parse alloca l'intero albero.

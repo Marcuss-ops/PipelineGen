@@ -171,6 +171,30 @@ func (s *GenerationRunStarter) SetJobID(ctx context.Context, runID, jobID string
 	return setter.SetJobID(ctx, runID, jobID)
 }
 
+// ReconcileJobID looks up the run by idempotency key and records the job id.
+// It is used when the post-submit SetJobID write failed: the job is already
+// committed, so the ledger converges instead of marking the run FAILED
+// (SG-01). Returns nil when no run matches the key.
+func (s *GenerationRunStarter) ReconcileJobID(ctx context.Context, idempotencyKey, jobID string) error {
+	if s == nil || s.repo == nil || strings.TrimSpace(idempotencyKey) == "" || strings.TrimSpace(jobID) == "" {
+		return nil
+	}
+	finder, ok := s.repo.(interface {
+		GetByIdempotencyKey(context.Context, string) (*GenerationRun, error)
+	})
+	if !ok {
+		return nil
+	}
+	run, err := finder.GetByIdempotencyKey(ctx, idempotencyKey)
+	if err != nil || run == nil {
+		return err
+	}
+	if run.JobID == jobID {
+		return nil
+	}
+	return s.SetJobID(ctx, run.ID, jobID)
+}
+
 // Fail marks a submission-created run as failed when the enqueue transaction
 // or the post-submit correlation step fails. It is intentionally best-effort
 // at the HTTP boundary: the original error remains the client-facing error.

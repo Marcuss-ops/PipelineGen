@@ -1,8 +1,9 @@
 # SG-06 — Cache del probe semantico
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P2
 **Area:** `script.preflight` / motore semantico
+**Evidenza:** handler_preflight_semantic.go probeCache + singleflight; handler_preflight_semantic_cache_test.go
 
 ## Problema
 `collectPreflightSemanticEngine` esegue un probe del binario semantico a ogni richiesta. Stessa lingua e stesso motore producono lo stesso esito, quindi il costo è ripetuto inutilmente.

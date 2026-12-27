@@ -1,8 +1,9 @@
 # SG-13 — Unificare la decisione di retry run/job
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P3
 **Area:** `script.generate` / retry
+**Evidenza:** internal/capabilities/scripts/retry.go DecideRetry; generation_handler.go/failure uses it; retry_test.go
 
 ## Problema
 La decisione di retry è distribuita tra `GenerationRun.NextRetryAt`, `pendingRunRetry`, `clearRunRetrySchedule` e commenti che dichiarano `ShouldRetry` senza caller di produzione. Esistono due budget (run e job) e la pulizia del retry avviene con una scrittura detached. Rischio di schedule orfani o job FAILED mentre il run aspetta un retry.

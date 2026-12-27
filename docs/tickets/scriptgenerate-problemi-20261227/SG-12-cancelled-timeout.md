@@ -1,8 +1,9 @@
 # SG-12 — Distinguere cancel client e timeout enqueue
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P3
 **Area:** `script.generate` / error mapping
+**Evidenza:** writeGenerateSubmitError splits DeadlineExceeded (504) and Canceled (499) in handler_generate_response.go; handler_guard_order_test.go
 
 ## Problema
 `writeGenerateSubmitError` mappa sia `context.Canceled` sia `context.DeadlineExceeded` su `504 JOB_ENQUEUE_TIMEOUT`. Una cancellazione del client viene presentata come timeout del server, rendendo difficile la diagnostica e i retry.

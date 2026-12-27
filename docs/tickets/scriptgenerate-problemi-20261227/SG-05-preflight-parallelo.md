@@ -1,8 +1,9 @@
 # SG-05 — Parallelizzare i collector di preflight
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P1
 **Area:** `script.preflight`
+**Evidenza:** preflight_parallel.go runParallel; preflight_plan.go runPreflightCollectors; preflight_parallel_test.go
 
 ## Problema
 `buildPreflightReport` esegue in serie asset, sottotitoli, stock, publishing, Drive folder, background, clip semantic, semantic engine, overlap e duplicate retry. Un collector lento blocca tutti gli altri.

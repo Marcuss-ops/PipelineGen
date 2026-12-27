@@ -1,8 +1,9 @@
 # SG-02 — Error code corretto per ogni gate di submit
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P1
 **Area:** `script.generate` / contratto HTTP
+**Evidenza:** internal/capabilities/script/submission_errors.go; handler_gate_codes_test.go; gate_errors typed projection in preflightReport
 
 ## Problema
 `collectFinalJobStockPoolIdentity`, `collectDurationBudget` e `collectFinalJobCapabilities` scrivono in `report.Errors`; poi il codice chiama `writeStockSubmissionError`, che risponde sempre con `code: STOCK_VALIDATION_FAILED`. Un errore di durata o di capability viene quindi comunicato come stock pool.

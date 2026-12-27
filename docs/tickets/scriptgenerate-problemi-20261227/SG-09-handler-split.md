@@ -1,8 +1,9 @@
 # SG-09 — Separare HandlerGenerate in servizi
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P2
 **Area:** `script.generate` / struttura
+**Evidenza:** preflight_service.go PreflightService; submission_service.go SubmissionService; handler services()
 
 ## Problema
 `HandlerGenerate` è presentato come “narrow” ma possiede ~20 campi opzionali, setter e dipendenze di preflight. Il costruttore e i test devono conoscere troppe cose; il file mischia trasporto HTTP, orchestrazione gate e wiring.

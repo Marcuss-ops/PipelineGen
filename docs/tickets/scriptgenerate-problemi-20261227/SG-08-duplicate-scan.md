@@ -1,8 +1,9 @@
 # SG-08 — Unica query per duplicate e payload attivo
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P2
 **Area:** `script.generate` / deduplica
+**Evidenza:** SubmissionLedger/RecentSubmits in preflight_duplicate_retry.go, sqlite/jobs/recent_submits.go, adapter; preflight_duplicate_ledger_test.go
 
 ## Problema
 `duplicateRetryProblems` e `activeDuplicatePayloadProblems` eseguono due query separate per progetto, ricalcolano `CanonicalPayloadSHA256` e scandiscono le stesse righe recenti. Inoltre il controllo avviene due volte (preflight e generate).

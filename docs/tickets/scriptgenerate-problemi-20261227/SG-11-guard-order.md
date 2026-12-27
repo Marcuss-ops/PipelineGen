@@ -1,8 +1,9 @@
 # SG-11 — Guard infrastrutturali prima dei gate costosi
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P2
 **Area:** `script.generate` / ordine validazione
+**Evidenza:** nil-submitter guard first in handler_generate_handler.go; header validation before body in handler_generate_request.go; handler_guard_order_test.go
 
 ## Problema
 Il controlla `h.submitter == nil` avviene dopo stock, final job, duplicate retry e preflight; se il servizio non è cablato, la richiesta esegue comunque I/O costoso prima di rispondere 503. Anche `Idempotency-Key` viene validata dopo il parse completo del payload.

@@ -16,7 +16,7 @@ import (
 // here spent LLM/TTS/render money on the Al Bano job.
 func TestGenerateRejectsSemanticSubmissionErrors(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-	handler := NewHandlerGenerate(nil, nil, nil, nil, nil)
+	handler := NewHandlerGenerate(&fakeSubmissionService{}, nil, nil, nil, nil)
 	router := gin.New()
 	handler.GenerateRoute(router.Group("/api/script"))
 

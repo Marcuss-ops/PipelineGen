@@ -16,7 +16,7 @@ import (
 func newGenerateRouterWithStock(t *testing.T, stock StockPreflightReader, folders StockFolderPreflightReader) *gin.Engine {
 	t.Helper()
 	gin.SetMode(gin.TestMode)
-	h := NewHandlerGenerate(nil, nil, nil, nil, nil)
+	h := NewHandlerGenerate(&fakeSubmissionService{}, nil, nil, nil, nil)
 	h.SetStockPreflight(stock, folders)
 	r := gin.New()
 	h.GenerateRoute(r.Group("/api/script"))
@@ -45,8 +45,8 @@ func TestGenerateAllowsMixedStockPoolToSubmission(t *testing.T) {
 		},
 	}
 	rec := postGenerateTo(t, newGenerateRouterWithStock(t, fakeStockReader{}, folders), preflightR12Payload, "stock-pool-gate")
-	if rec.Code != http.StatusServiceUnavailable {
-		t.Fatalf("status=%d body=%s, want the nil-submitter 503 past the mixed-pool gate", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusAccepted {
+		t.Fatalf("status=%d body=%s, want 202 past the mixed-pool gate", rec.Code, rec.Body.String())
 	}
 	if strings.Contains(rec.Body.String(), "STOCK_VALIDATION_FAILED") {
 		t.Fatalf("mixed pool with a certified asset was rejected: %s", rec.Body.String())
@@ -108,8 +108,8 @@ func TestGeneratePassesFullyIndexedStockPoolToSubmission(t *testing.T) {
 		},
 	}
 	rec := postGenerateTo(t, newGenerateRouterWithStock(t, fakeStockReader{}, folders), preflightR12Payload, "stock-pool-gate-ok")
-	if rec.Code != http.StatusServiceUnavailable {
-		t.Fatalf("status=%d body=%s, want the nil-submitter 503 past the stock gate", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusAccepted {
+		t.Fatalf("status=%d body=%s, want 202 past the stock gate", rec.Code, rec.Body.String())
 	}
 	if strings.Contains(rec.Body.String(), "STOCK_VALIDATION_FAILED") {
 		t.Fatalf("resolvable pool blocked: %s", rec.Body.String())

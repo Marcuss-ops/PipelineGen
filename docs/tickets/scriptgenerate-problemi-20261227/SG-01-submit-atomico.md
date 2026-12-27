@@ -1,8 +1,9 @@
 # SG-01 — Submit atomico di run, job e outbox
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P1
 **Area:** `script.generate` / persistenza
+**Evidenza:** internal/capabilities/scripts/submission/submission.go; handler_generate_handler.go recordRunJobID/ReconcileJobID; submission_test.go
 
 ## Problema
 `HandlerGenerate.Generate` esegue tre scritture separate: `scriptgenSvc.Start` (run ledger su observability DB), `submitter.Submit` (job + operation + outbox su jobs DB), `scriptgenSvc.SetJobID`. Un errore dopo `Submit` lascia un job in coda con run `FAILED`; un crash tra `Start` e `Submit` lascia un run orfano. Il chiamante può ricevere 500/504 pur avendo un job attivo.

@@ -70,6 +70,7 @@ func buildRawOverlayScenes(
 		)
 		ann := annotationsForLanguage(scene, language, result.SourceLanguage)
 		if ann != nil {
+			ann = filterOverlayNumericFragments(ann, scene.Text[language], result.SemanticConsolidation, scene.ID)
 			for _, span := range ann.ImportantPhrases {
 				text := strings.TrimSpace(span.Text)
 				if text == "" {
@@ -271,6 +272,7 @@ func sourceNumericValuesForScene(scene contract.Scene, result *contract.Generate
 	if source == nil {
 		return nil
 	}
+	source = filterOverlayNumericFragments(source, scene.Text[result.SourceLanguage], result.SemanticConsolidation, scene.ID)
 	seen := map[string]struct{}{}
 	var out []string
 	appendEntities := func(entities []scriptpkg.AnnotatedEntity) {
@@ -292,6 +294,53 @@ func sourceNumericValuesForScene(scene contract.Scene, result *contract.Generate
 	}
 	appendEntities(source.PrimaryEntities)
 	appendEntities(source.SecondaryEntities)
+	return out
+}
+
+// filterOverlayNumericFragments removes parser-produced number/date pieces
+// when a grounded date or named identity already occupies the same text. A
+// selected BrainRust person-card span also protects its numeric prefix (for
+// example 50 in the spoken identity "50 Cent"). Standalone metrics remain.
+func filterOverlayNumericFragments(annotation *scriptpkg.SceneAnnotations, text string, consolidation *contract.SemanticVisualConsolidation, sceneID string) *scriptpkg.SceneAnnotations {
+	if annotation == nil {
+		return nil
+	}
+	filtered := *annotation
+	filtered.PrimaryEntities = append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...)
+	filtered.SecondaryEntities = append([]scriptpkg.AnnotatedEntity(nil), annotation.SecondaryEntities...)
+	protected := annotationProtectedSpans(annotation)
+	if consolidation != nil && strings.TrimSpace(text) != "" {
+		for _, candidate := range consolidation.ProductionCandidates {
+			if candidate.Recipe != "entity_card" || !semanticCandidateInScene(candidate, sceneID) || !semanticCandidateHasPersonID(candidate.EntityIDs) {
+				continue
+			}
+			if span, ok := findEntitySpan(text, candidate.Title); ok {
+				protected = append(protected, annotationRuneSpan{start: span.StartRune, end: span.EndRune})
+			}
+		}
+	}
+	filtered.SecondaryEntities = filterNumericEntitySlice(filtered.SecondaryEntities, protected)
+	filtered.PrimaryEntities = filterNumericEntitySlice(filtered.PrimaryEntities, protected)
+	return &filtered
+}
+
+func filterNumericEntitySlice(entities []scriptpkg.AnnotatedEntity, protected []annotationRuneSpan) []scriptpkg.AnnotatedEntity {
+	out := entities[:0]
+	for _, entity := range entities {
+		if isNumericAnnotationType(entity.Type) {
+			remove := false
+			for _, mention := range entity.Mentions {
+				if mention.StartRune >= 0 && mention.EndRune > mention.StartRune && spanOverlapsAny(mention.StartRune, mention.EndRune, protected) {
+					remove = true
+					break
+				}
+			}
+			if remove {
+				continue
+			}
+		}
+		out = append(out, entity)
+	}
 	return out
 }
 

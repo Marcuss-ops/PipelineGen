@@ -1,8 +1,9 @@
 # SG-07 — Probe semantico per tutte le lingue
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P2
 **Area:** `script.preflight` / motore semantico
+**Evidenza:** preflightProbeLanguages + SemanticEngines map; handler_preflight_semantic_cache_test.go
 
 ## Problema
 `preflightProbeLanguage` restituisce solo la prima lingua non vuota del payload. Un payload multilingua può superare il preflight senza che le altre lingue siano state provate.

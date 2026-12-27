@@ -189,6 +189,16 @@ func (b dagJoinBinding) validateRenderReceipts(live *contract.GenerateResult) er
 				continue
 			}
 		}
+		// A completed checkpoint fingerprint may still differ when the same
+		// certified artifact is observed twice after a concurrent resume. With
+		// the SAME job id, SHA and immutable provenance (TR-15 evidence) this is
+		// metadata refresh, not a plan rewrite. Without provenance it stays a
+		// hard FROZEN_PLAN_CHANGED.
+		if frozenFP != "" && gotFP != "" && frozenSHA == gotSHA && frozenJob == gotJob &&
+			frozenEvidence != "" && frozenEvidence == gotEvidence {
+			b.renderReceipts[key] = got
+			continue
+		}
 		return fmt.Errorf("%w: render receipt %q changed from %q to %q", errDAGJoinBinding, key, want, got)
 	}
 	return nil

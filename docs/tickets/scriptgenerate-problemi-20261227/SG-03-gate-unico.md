@@ -1,8 +1,9 @@
 # SG-03 — Unico SubmissionGate tra preflight e generate
 
-**Stato:** APERTO
+**Stato:** FATTO
 **Priorità:** P1
 **Area:** `script.preflight` / `script.generate`
+**Evidenza:** internal/capabilities/script/gate/gate.go; preflight_cache.go; submission_gate.go; submission_gate_test.go
 
 ## Problema
 `buildPreflightReport` e `HandlerGenerate.Generate` eseguono gli stessi gate pesanti con chiamate separate. La stessa regola esiste in due posti: un fix in uno può divergere dall'altro (semantic drift), e `/generate` paga di nuovo Drive/DB/stock pool già verificati.

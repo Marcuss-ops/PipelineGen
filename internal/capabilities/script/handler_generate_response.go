@@ -87,11 +87,15 @@ func deliveryFromEnvelope(env *scriptpkg.GenerationEnvelopeV2) (channelID string
 // (409). All other errors propagate through the canonical mapErrorToHTTP
 // table which understands the full P0 classification.
 func writeGenerateSubmitError(c *gin.Context, err error) {
-	// 504 — provider timeout (changed from 503 per P0 verdetto).
-	// Canceled is treated as timeout because the request context was
-	// cancelled by the WithTimeout deadline, which is a timeout condition.
-	if errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) {
-		c.JSON(http.StatusGatewayTimeout, gin.H{"ok": false, "error": "JOB_ENQUEUE_TIMEOUT"})
+	// 504 — provider timeout. A client cancellation is NOT a server timeout
+	// (SG-12): it surfaces as 499 REQUEST_CANCELED so diagnostics and retries
+	// stay distinct.
+	if errors.Is(err, context.DeadlineExceeded) {
+		c.JSON(http.StatusGatewayTimeout, gin.H{"ok": false, "error": contract.CodeJobEnqueueTimeout})
+		return
+	}
+	if errors.Is(err, context.Canceled) {
+		c.JSON(499, gin.H{"ok": false, "error": contract.CodeRequestCanceled})
 		return
 	}
 
