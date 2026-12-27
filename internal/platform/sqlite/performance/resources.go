@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	capperformance "github.com/Marcuss-ops/PipelineGen/internal/capabilities/performance"
@@ -36,7 +37,7 @@ func (s *ResourceStore) RecordResourceObservation(ctx context.Context, o capperf
 	if strings.TrimSpace(o.ObservedAt) == "" {
 		o.ObservedAt = time.Now().UTC().Format(time.RFC3339Nano)
 	}
-	_, err := s.db.ExecContext(ctx, `INSERT INTO resource_observations
+	err := execResourceWrite(ctx, s.db, `INSERT INTO resource_observations
 		(observation_id,run_id,job_id,attempt_id,worker_id,host,observed_at,
 		 cpu_avg_pct,cpu_peak_pct,rss_avg_bytes,rss_peak_bytes,
 		 swap_in_bytes,swap_out_bytes,disk_read_bytes,disk_write_bytes,
@@ -65,6 +66,78 @@ func (s *ResourceStore) RecordResourceObservation(ctx context.Context, o capperf
 	}
 	return nil
 }
+
+var (
+	resourceBusyRetries atomic.Int64
+	resourceDropped     atomic.Int64
+)
+
+// ResourceSamplingCounters exposes the bounded busys and the samples that
+// could not be persisted before their deadline. Delivery/outbox events are
+// NEVER dropped by this path: it owns resource samples only.
+func ResourceSamplingCounters() (retries, dropped int64) {
+	return resourceBusyRetries.Load(), resourceDropped.Load()
+}
+
+const resourceBusyMaxAttempts = 3
+const resourceBusyBaseDelay = 20 * time.Millisecond
+
+func isResourceBusy(err error) bool {
+	if err == nil {
+		return false
+	}
+	message := strings.ToLower(err.Error())
+	return strings.Contains(message, "sqlite_busy") ||
+		strings.Contains(message, "database is locked") ||
+		strings.Contains(message, "database table is locked")
+}
+
+// execResourceWrite keeps the sampler off the writer while it waits. It never
+// opens a transaction: SQLite's single INSERT is the whole critical section.
+func execResourceWrite(ctx context.Context, db *sql.DB, query string, args ...any) error {
+	var last error
+	for attempt := 0; attempt < resourceBusyMaxAttempts; attempt++ {
+		_, last = db.ExecContext(ctx, query, args...)
+		if last == nil || !isResourceBusy(last) {
+			return last
+		}
+		resourceBusyRetries.Add(1)
+		deadline, ok := ctx.Deadline()
+		if ok && time.Until(deadline) <= resourceBusyBaseDelay {
+			break
+		}
+		delay := resourceBusyBaseDelay + time.Duration(attempt*10)*time.Millisecond
+		if ok && time.Until(deadline) < delay {
+			delay = time.Until(deadline) / 2
+		}
+		if delay <= 0 {
+			break
+		}
+		timer := time.NewTimer(delay)
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			last = ctx.Err()
+			resourceDropped.Add(1)
+			return &BusyRetryError{Operation: "record_resource_observation", Err: last}
+		case <-timer.C:
+		}
+	}
+	if isResourceBusy(last) || errors.Is(last, context.DeadlineExceeded) {
+		resourceDropped.Add(1)
+		return &BusyRetryError{Operation: "record_resource_observation", Err: last}
+	}
+	return last
+}
+
+// BusyRetryError is the typed, countable refusal of a resource sample.
+type BusyRetryError struct {
+	Operation string
+	Err       error
+}
+
+func (e *BusyRetryError) Error() string { return e.Operation + ": " + e.Err.Error() }
+func (e *BusyRetryError) Unwrap() error { return e.Err }
 
 // SampleProvider isolates OS/GPU-specific collection from orchestration. A
 // provider may leave unsupported fields nil.

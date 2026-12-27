@@ -328,16 +328,24 @@ func (p *Pool) reclaim(ctx context.Context) {
 }
 
 func (p *Pool) pollAndProcess(ctx context.Context, workerName string) {
+	busyAttempts := 0
 	for {
-		// Claim next event
+		// Claim next event. SQLITE_BUSY means ANOTHER writer owns the file:
+		// nothing was claimed, so no delivery attempt may be burned and the
+		// pool waits with jitter inside the caller's deadline.
 		claim, err := p.repo.ClaimNext(ctx, workerName, p.cfg.ProcessTimeout)
 		if err != nil {
-			// Check if it's no rows
-			// ClaimNext returns nil, nil or nil, err if no row is claimed without error.
-			// Let's verify what ClaimNext returns in repository.go
+			if IsSQLiteBusy(err) {
+				if !waitBusy(ctx, busyAttempts, p.cfg.PollInterval) {
+					return
+				}
+				busyAttempts++
+				continue
+			}
 			p.log.Error("failed to claim next outbox event", zap.Error(err))
 			return
 		}
+		busyAttempts = 0
 		if claim == nil {
 			return
 		}

@@ -1,0 +1,159 @@
+package audio
+
+import (
+	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+)
+
+// ClipStartWindow is one real visual clip placement on the canonical timeline.
+// It is the single timing surface the clip-start SFX and light-leak selectors
+// consume. The audio-only compiler strips video windows from the timeline so a
+// long evidence clip never stretches the narration; this projection keeps the
+// real visual starts available to the effect selectors without re-introducing
+// those windows into the audio timeline (CF-01).
+type ClipStartWindow struct {
+	SceneID        string
+	SceneIndex     int
+	PlacementIndex int
+	AssetID        string
+	StartUS        int64
+	EndUS          int64
+	// Freeze marks a synthetic freeze tail (never a real cut).
+	Freeze bool
+}
+
+// postSegmentScenePrefix mirrors finaljob.finalJobPostSegmentScenePrefix. The
+// audio package cannot import finaljob (that would be an import cycle), so the
+// wire prefix is owned here once and asserted by a test.
+const postSegmentScenePrefix = "finaljob-post-segment-"
+
+// usToSFXMS converts a microsecond clip start to the millisecond SFX placement
+// grid by rounding to the nearest millisecond. The canonical timeline can
+// start a clip at a non-multiple of 1000us (41667us, 41666us...). Dropping
+// those clips silently was the CF-01 root cause; rounding keeps the cue on the
+// cut within half a millisecond.
+func usToSFXMS(us int64) int64 {
+	if us < 0 {
+		return 0
+	}
+	return (us + 500) / 1000
+}
+
+// ClipStartWindowsFromTimeline builds the visual clip-start list from a
+// timeline that still carries its video segments.
+func ClipStartWindowsFromTimeline(timeline audio.CanonicalTimeline) []ClipStartWindow {
+	windows := make([]ClipStartWindow, 0)
+	for _, segment := range timeline.Segments {
+		for i, clip := range segment.EffectiveVideoSegments() {
+			assetID := strings.TrimSpace(clip.AssetID)
+			if assetID == "" {
+				continue
+			}
+			startUS := segment.TimelineStartUS + clip.TimelineOffsetUS
+			durationUS := clip.TimelineDurationUS
+			if durationUS <= 0 {
+				durationUS = clip.SourceDurationUS
+			}
+			if durationUS <= 0 {
+				durationUS = segment.DurationUS - clip.TimelineOffsetUS
+			}
+			windows = append(windows, ClipStartWindow{
+				SceneID:        segment.ID,
+				SceneIndex:     segment.Index,
+				PlacementIndex: i,
+				AssetID:        assetID,
+				StartUS:        startUS,
+				EndUS:          startUS + durationUS,
+				Freeze:         clip.Freeze,
+			})
+		}
+	}
+	return windows
+}
+
+// VisualClipStartsForTimeline resolves the real visual clip starts that match a
+// compiled canonical timeline. The timeline itself is authoritative for scene
+// starts and durations; the visual segments are recovered from the resolved
+// scenes (including the post-segment coda fallback used by the local final
+// assembler) so the audio-only timeline stays VO-governed while the effect
+// selectors still see every real cut.
+func VisualClipStartsForTimeline(timeline audio.CanonicalTimeline, result contract.GenerateResult, language contract.Language) ([]ClipStartWindow, error) {
+	if len(timeline.Segments) == 0 {
+		return nil, nil
+	}
+	resolved := result.ResolvedScenes
+	if len(resolved) == 0 {
+		var err error
+		resolved, err = ResolveScenesFor(result, language, true)
+		if err != nil {
+			return nil, err
+		}
+	}
+	byID := make(map[string]contract.ResolvedScene, len(resolved))
+	for _, scene := range resolved {
+		byID[strings.TrimSpace(scene.ID)] = scene
+	}
+	windows := make([]ClipStartWindow, 0)
+	for _, segment := range timeline.Segments {
+		videos := segment.EffectiveVideoSegments()
+		visualID := segment.ID
+		if len(videos) == 0 {
+			if rs, ok := byID[strings.TrimSpace(segment.ID)]; ok {
+				videos = resolvedSceneVideos(rs)
+				visualID = segment.ID
+			}
+		}
+		if len(videos) == 0 {
+			postID := postSegmentScenePrefix + strings.TrimSpace(segment.ID)
+			if rs, ok := byID[postID]; ok {
+				if postVideos := resolvedSceneVideos(rs); len(postVideos) > 0 {
+					videos = postVideos
+					visualID = postID
+				}
+			}
+		}
+		if len(videos) == 0 {
+			continue
+		}
+		for i, clip := range videos {
+			assetID := strings.TrimSpace(clip.AssetID)
+			if assetID == "" {
+				continue
+			}
+			startUS := segment.TimelineStartUS + clip.TimelineOffsetUS
+			durationUS := clip.TimelineDurationUS
+			if durationUS <= 0 {
+				durationUS = clip.SourceDurationUS
+			}
+			if durationUS <= 0 {
+				durationUS = segment.DurationUS - clip.TimelineOffsetUS
+			}
+			windows = append(windows, ClipStartWindow{
+				SceneID:        visualID,
+				SceneIndex:     segment.Index,
+				PlacementIndex: i,
+				AssetID:        assetID,
+				StartUS:        startUS,
+				EndUS:          startUS + durationUS,
+				Freeze:         clip.Freeze,
+			})
+		}
+	}
+	return windows, nil
+}
+
+func resolvedSceneVideos(scene contract.ResolvedScene) []audio.VideoSegment {
+	if len(scene.VideoSegments) > 0 {
+		return append([]audio.VideoSegment(nil), scene.VideoSegments...)
+	}
+	if strings.TrimSpace(scene.Video.AssetID) != "" {
+		video := scene.Video
+		if video.TimelineDurationUS == 0 {
+			video.TimelineDurationUS = scene.DurationUS
+		}
+		return []audio.VideoSegment{video}
+	}
+	return nil
+}
