@@ -99,6 +99,13 @@ func RunDBRetention(ctx context.Context, args []string) error {
 	}
 
 	for _, plan := range plans {
+		if len(plan.Ops) == 0 {
+			// A plan with no ops is not a failure: ApplyRetentionPlan correctly
+			// rejects an empty plan, but that must not abort retention of the
+			// other databases (media telemetry lives in observability).
+			report.Skipped = append(report.Skipped, plan.Path+" (no retention ops)")
+			continue
+		}
 		if _, err := os.Stat(plan.Path); err != nil {
 			if os.IsNotExist(err) {
 				report.Skipped = append(report.Skipped, plan.Path)

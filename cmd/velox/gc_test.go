@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 	"time"
 
@@ -388,5 +389,77 @@ func TestCmdGCRefusesToSweepCASWithoutArchiveProtection(t *testing.T) {
 	}
 	if _, err := os.Stat(object); err != nil {
 		t.Fatalf("the CAS must not be swept when archive protection is unavailable: %v", err)
+	}
+}
+
+// TR-01: the finalize-staging root and its two structural children must
+// survive a recursive sweep even when no expired file was collected.
+func TestTrilogyStagingRoots(t *testing.T) {
+	root := filepath.Join(t.TempDir(), "finalize-staging")
+	ws := filepath.Join(root, ".staging")
+	partial := filepath.Join(ws, ".partial")
+	if err := os.MkdirAll(partial, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	var report gcTarget
+	if err := sweepGCFiles(root, "", nil, time.Now().Add(-24*time.Hour), true, &report); err != nil {
+		t.Fatal(err)
+	}
+	for _, dir := range []string{root, ws, partial} {
+		if _, err := os.Stat(dir); err != nil {
+			t.Errorf("structural staging dir removed: %s: %v", dir, err)
+		}
+	}
+	if report.Entries != 0 {
+		t.Fatalf("empty sweep reported entries=%d, want 0", report.Entries)
+	}
+}
+
+// P77-02: a concurrent Stage must not lose its structural directories when a
+// GC sweep happens to run in the same window. The stager recreates a missing
+// .partial, but it never recreates the workspace root once the sweep has
+// removed it; this test pins the two sides against that race.
+func TestTrilogyStagingRootsSurviveConcurrentSweep(t *testing.T) {
+	t.Setenv("VELOX_GC_VAR_TMP_DIR", "-")
+	root := filepath.Join(t.TempDir(), "finalize-staging")
+	workspace := filepath.Join(root, ".staging")
+	partial := filepath.Join(workspace, ".partial")
+	if err := os.MkdirAll(partial, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	ageTree(t, root, time.Now().Add(-48*time.Hour))
+
+	var wg sync.WaitGroup
+	errCh := make(chan error, 32)
+	for i := 0; i < 8; i++ {
+		wg.Add(2)
+		go func() {
+			defer wg.Done()
+			var report gcTarget
+			if err := sweepGCFiles(root, "", nil, time.Now().Add(-24*time.Hour), true, &report); err != nil {
+				errCh <- err
+			}
+		}()
+		go func() {
+			defer wg.Done()
+			if err := os.MkdirAll(partial, 0o700); err != nil {
+				errCh <- err
+			}
+		}()
+	}
+	wg.Wait()
+	close(errCh)
+	for err := range errCh {
+		t.Errorf("concurrent sweep/stage: %v", err)
+	}
+	for _, dir := range []string{root, workspace, partial} {
+		info, err := os.Stat(dir)
+		if err != nil {
+			t.Errorf("structural staging dir removed during concurrent sweep: %s: %v", dir, err)
+			continue
+		}
+		if !info.IsDir() || info.Mode().Perm() != 0o700 {
+			t.Errorf("%s: mode = %v, want directory 0700", dir, info.Mode())
+		}
 	}
 }

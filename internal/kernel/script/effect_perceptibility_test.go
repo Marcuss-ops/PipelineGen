@@ -259,3 +259,35 @@ func TestGridPerceptibilityWarnings(t *testing.T) {
 	require.Contains(t, warnings[0], "EFFECT_NEARLY_INVISIBLE: grid opacity=0.010")
 	require.Contains(t, warnings[0], "floor 0.03")
 }
+
+func TestEffectProfileLightRejectsHeavyDocumentaryStack(t *testing.T) {
+	err := ValidateVideoClipEffectProfile("light", []VideoClipEffectSpec{
+		{Type: "glitch", Amount: 0.35, Seed: 7},
+		{Type: "chromatic_aberration", Amount: 2.4},
+		{Type: "gaussian_blur", Radius: 1},
+	})
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "EFFECT_TOO_HEAVY")
+	require.NoError(t, ValidateVideoClipEffectProfile("light", []VideoClipEffectSpec{
+		{Type: "vignette", Amount: 0.10, Radius: 0.90, Softness: 0.70},
+	}))
+	require.NoError(t, ValidateVideoClipEffectProfile("strong", []VideoClipEffectSpec{
+		{Type: "glitch", Amount: 0.35, Seed: 7},
+	}))
+	require.ErrorContains(t, ValidateVideoClipEffectProfile("clean", []VideoClipEffectSpec{
+		{Type: "vignette", Amount: 0.10, Radius: 0.90, Softness: 0.70},
+	}), "clean")
+}
+
+func TestEffectProfileWarningsCoverHeavyStackWithoutBlocking(t *testing.T) {
+	warnings := EffectProfileWarnings("", []VideoClipEffectSpec{
+		{Type: "glitch", Amount: 0.35, Seed: 7},
+		{Type: "chromatic_aberration", Amount: 2.4},
+		{Type: "gaussian_blur", Radius: 1},
+	})
+	joined := strings.Join(warnings, "\n")
+	require.Contains(t, joined, "EFFECT_TOO_HEAVY")
+	require.Contains(t, joined, "glitch amount=0.350")
+	require.Contains(t, joined, "chromatic_aberration amount=2.400")
+	require.Empty(t, EffectProfileWarnings("strong", []VideoClipEffectSpec{{Type: "glitch", Amount: 0.35}}))
+}

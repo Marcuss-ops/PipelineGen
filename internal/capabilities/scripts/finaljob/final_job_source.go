@@ -102,7 +102,10 @@ func FinalJobPreparedID(receipt *contract.RemoteFinalJobResult) string {
 	if receipt == nil || !strings.EqualFold(strings.TrimSpace(receipt.Status), "PREPARED") {
 		return ""
 	}
-	return strings.TrimSpace(receipt.JobID)
+	if jobID := strings.TrimSpace(receipt.JobID); jobID != "" {
+		return jobID
+	}
+	return strings.TrimSpace(receipt.PreparedJobID)
 }
 
 // finalJobDurableReceipt reads the receipt the RUN has persisted, which is the

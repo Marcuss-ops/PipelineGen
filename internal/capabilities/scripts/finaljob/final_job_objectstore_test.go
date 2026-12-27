@@ -268,11 +268,65 @@ func TestVerifyRuntimeAssetSourceURIUsesRangedGET(t *testing.T) {
 		if r.Header.Get("Range") != "bytes=0-0" {
 			t.Errorf("Range = %q, want bytes=0-0", r.Header.Get("Range"))
 		}
+		w.Header().Set("Content-Range", "bytes 0-0/10")
 		w.WriteHeader(http.StatusPartialContent)
 		_, _ = w.Write([]byte("x"))
 	}))
 	defer server.Close()
 	if err := verifyRuntimeAssetSourceURI(context.Background(), server.URL+"/objects/sha?expires=1&sig=abc"); err != nil {
 		t.Fatalf("ranged GET probe failed: %v", err)
+	}
+}
+
+func TestVerifyRuntimeAssetSourceURIRejectsEmptyAndMalformedRanges(t *testing.T) {
+	cases := []struct {
+		name    string
+		status  int
+		cr      string
+		body    string
+		wantErr string
+	}{
+		{"204 no content", http.StatusNoContent, "", "", "HTTP 204"},
+		{"206 empty body", http.StatusPartialContent, "bytes 0-0/10", "", "empty or unreadable"},
+		{"206 malformed range", http.StatusPartialContent, "bytes 5-9/10", "x", "invalid Content-Range"},
+		{"206 unknown total", http.StatusPartialContent, "bytes 0-0/*", "x", "invalid Content-Range"},
+		{"200 empty body", http.StatusOK, "", "", "empty or unreadable"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if tc.cr != "" {
+					w.Header().Set("Content-Range", tc.cr)
+				}
+				w.WriteHeader(tc.status)
+				_, _ = w.Write([]byte(tc.body))
+			}))
+			defer server.Close()
+			err := verifyRuntimeAssetSourceURI(context.Background(), server.URL+"/objects/sha?expires=1&sig=SECRET")
+			if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
+				t.Fatalf("err = %v, want %q", err, tc.wantErr)
+			}
+			if strings.Contains(err.Error(), "SECRET") {
+				t.Fatalf("error leaked the signature: %v", err)
+			}
+		})
+	}
+}
+
+func TestVerifyRuntimeAssetSourceURIAcceptsFullBodyAndRefusesRedirect(t *testing.T) {
+	full := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte("payload"))
+	}))
+	defer full.Close()
+	if err := verifyRuntimeAssetSourceURI(context.Background(), full.URL+"/objects/sha?sig=SECRET"); err != nil {
+		t.Fatalf("full 200 body should be usable: %v", err)
+	}
+	redirect := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, full.URL+"/objects/sha?sig=SECRET", http.StatusTemporaryRedirect)
+	}))
+	defer redirect.Close()
+	err := verifyRuntimeAssetSourceURI(context.Background(), redirect.URL+"/objects/sha?sig=SECRET")
+	if err == nil || !strings.Contains(err.Error(), "redirect refused") {
+		t.Fatalf("redirect should be refused: %v", err)
 	}
 }

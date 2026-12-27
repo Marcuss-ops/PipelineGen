@@ -1,6 +1,22 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-26
+**Aggiornato:** 2026-12-27
+
+## SFX, transizioni e silenzi delle clip · 27 dicembre 2026
+
+[7 ticket aperti](clip-fx-20261227/00-INDEX.md) · [Audit di 14 job e 2 MP4](clip-fx-20261227/VERIFICA.md) · [Proposta di payload per taglio](clip-fx-20261227/PAYLOAD.md)
+
+## Producer 77 e RenderingGen locale · 27 dicembre 2026
+
+[12 attività operative aperte](producer77-20261227/00-INDEX.md) derivate dai ticket TR, FX e OPS. Iniziare da [export delle chiavi](producer77-20261227/P77-01.md) e [rilascio della protezione GC](producer77-20261227/P77-02.md).
+
+## Trilogie del 26–27 dicembre 2026
+
+[18 ticket TR](trilogie-20261227/00-INDEX.md) e [registro dei 51 invii](trilogie-20261227/VERIFICA.md). Le priorità riguardano staging, spazio sul worker, riuso dei render, finalizzazione remota e protezione degli oggetti. [TR-01](trilogie-20261227/TR-01.md) include la prova del difetto del GC e la modifica sperimentale.
+
+## Effetti render troppo forti — 2026-12-27
+
+[Wave fx-light-20261227](fx-light-20261227/00-INDEX.md) — 3 ticket chiusi nel codice e da certificare sui due video finali del 26/12 (Mayweather EP02 e Jake Paul EP03) prodotti con effetti troppo invasivi: profilo `light` e budget di distorsione nel contratto effetti (FX-01), drift tra `build_payloads.py` e payload renderizzati (FX-02), `submit-and-poll.sh` che perde il manifest se la cartella padre non esiste (OPS-01). I due rilanci LIGHT sono stati sottomessi come `job_1798360007845103747_310dcae8` e `job_1798360008799979449_7b2ca844`.
 
 ## Latenza e fallimenti di script.generate — 2026-12-26
 

@@ -157,6 +157,9 @@ func validateEnvelopeOutput(item *GenerationItemV2, ref string) error {
 	if err := ValidateVideoClipEffects(item.Output.Render.Effects, item.Output.Render.Grid); err != nil {
 		return &PlanInvalidError{ItemID: item.ID, Details: []string{ref + ": output.render." + err.Error()}}
 	}
+	if err := ValidateVideoClipEffectProfile(item.Output.Render.EffectProfile, item.Output.Render.Effects); err != nil {
+		return &PlanInvalidError{ItemID: item.ID, Details: []string{ref + ": output.render." + err.Error()}}
+	}
 	// Validate tri-state output and segment overrides at the structural
 	// boundary so unknown toggles never degrade into an implicit default.
 	if !validEntityExtractionToggle(item.Output.ExtractEntities) {

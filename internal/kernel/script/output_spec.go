@@ -221,7 +221,11 @@ type VideoRenderSpec struct {
 	// rendered by script.generate. Their shapes mirror clip.render's output
 	// contract while keeping kernel/script independent of that capability.
 	Effects []VideoClipEffectSpec `json:"effects,omitempty"`
-	Grid    *VideoClipGridSpec    `json:"grid,omitempty"`
+	// EffectProfile is the requested intensity envelope for Effects:
+	// "clean" (no effect), "light" (default for longform documentary),
+	// "standard", "strong". Empty keeps legacy validation for archived payloads.
+	EffectProfile string             `json:"effect_profile,omitempty"`
+	Grid          *VideoClipGridSpec `json:"grid,omitempty"`
 	// SubtitlePresets are reusable request-local styles selected by
 	// subtitles.preset or subtitles.style_id.
 	SubtitlePresets        map[string]VideoVisualStyleSpec `json:"subtitle_presets,omitempty"`

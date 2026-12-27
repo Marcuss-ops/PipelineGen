@@ -427,6 +427,7 @@ var (
 	finalJobObjectStoreConfigured   = finaljob.FinalJobObjectStoreConfigured
 	finalJobPendingID               = finaljob.FinalJobPendingID
 	finalJobPreparedID              = finaljob.FinalJobPreparedID
+	validateDurablePrepareReceipt   = finaljob.ValidateDurablePrepareReceipt
 	finalJobPreRenderPreflight      = finaljob.FinalJobPreRenderPreflight
 	FinalJobStockPoolFolder         = finaljob.FinalJobStockPoolFolder
 	finalJobReceiptSucceeded        = finaljob.FinalJobReceiptSucceeded

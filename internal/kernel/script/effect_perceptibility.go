@@ -185,3 +185,66 @@ func ExpandEffectPreset(e VideoClipEffectSpec) (VideoClipEffectSpec, error) {
 	e.Wavelength = look.Wavelength
 	return e, nil
 }
+
+// effectCap is the upper bound of a light-profile parameter, in the same unit
+// as effectVisibilityFloors. The floors keep an effect visible; these caps keep
+// a visible effect from making the underlying clip unreadable.
+type effectCap struct {
+	field string
+	max   float64
+	value func(VideoClipEffectSpec) float64
+}
+
+// effectLightCaps limits the "light" profile. Values above these limits are
+// legal for the raw renderer but must be requested with "standard"/"strong".
+var effectLightCaps = map[string][]effectCap{
+	"glitch":               {{field: "amount", max: 0.10, value: amount}},
+	"chromatic_aberration": {{field: "amount", max: 1.0, value: absAmount}},
+	"gaussian_blur":        {{field: "radius", max: 0.40, value: radius}},
+	"bloom":                {{field: "radius", max: 12, value: radius}, {field: "intensity", max: 0.20, value: intensity}},
+	"glow":                 {{field: "radius", max: 14, value: radius}, {field: "intensity", max: 0.25, value: intensity}},
+	"scanlines":            {{field: "amount", max: 0.20, value: amount}},
+	"noise":                {{field: "amount", max: 0.05, value: amount}},
+	"vignette":             {{field: "amount", max: 0.25, value: amount}},
+	"mosaic":               {{field: "block_size", max: 6, value: blockSize}},
+	"sharpen":              {{field: "amount", max: 0.50, value: amount}},
+	"radial_blur":          {{field: "amount", max: 0.50, value: amount}},
+	"bulge":                {{field: "amount", max: 0.10, value: absAmount}},
+	"echo":                 {{field: "amount", max: 0.10, value: amount}},
+	"twirl":                {{field: "angle", max: 10, value: absAngle}},
+	"ripple":               {{field: "amount", max: 0.10, value: amount}},
+}
+
+// EffectProfileWarnings reports effects that are visible but too heavy for the
+// requested profile. An empty profile is treated like "light" for warning
+// visibility on archived payloads; it never blocks validation.
+func EffectProfileWarnings(profile string, effects []VideoClipEffectSpec) []string {
+	p := strings.ToLower(strings.TrimSpace(profile))
+	if p != "" && p != "light" && p != "clean" {
+		return nil
+	}
+	var out []string
+	for i, raw := range effects {
+		effective := raw
+		if strings.TrimSpace(effective.Preset) != "" {
+			if expanded, err := ExpandEffectPreset(effective); err == nil {
+				effective = expanded
+			}
+		}
+		for _, cap := range effectLightCaps[strings.ToLower(strings.TrimSpace(effective.Type))] {
+			if v := cap.value(effective); v > cap.max {
+				out = append(out, fmt.Sprintf(
+					"EFFECT_TOO_HEAVY: effects[%d] %s %s=%.3f supera il tetto %s %.3f",
+					i, effective.Type, cap.field, v, profileOrDefault(p), cap.max))
+			}
+		}
+	}
+	return out
+}
+
+func profileOrDefault(p string) string {
+	if p == "" {
+		return "light"
+	}
+	return p
+}

@@ -307,6 +307,10 @@ type RemoteFinalJobAdapter struct {
 	rendererCapabilities finalJobRendererCapabilitySource
 	segments             scriptgen.FinalJobVideoSegmentPreparer
 	preflight            finalJobMediaPreflighter
+	// prepareCheckpoint persists the accepted PREPARE identity before FINALIZE.
+	// It is wired by the runner's durable repository; nil means the adapter is
+	// used in a unit test without a run store.
+	prepareCheckpoint func(context.Context, string, *scriptgen.GenerateResult, scriptgen.RemoteFinalJobResult) error
 	// artifactToken is the Master admin bearer used only for the final
 	// artifact GET. It is deliberately separate from the M2M token in
 	// client.Token: the M2M credential submits jobs, while artifact download
@@ -510,6 +514,15 @@ func NewRemoteFinalJobAdapter(cfg RemoteFinalJobConfig) (*RemoteFinalJobAdapter,
 		return nil, fmt.Errorf("remote final-job adapter requires configured persistent temp root")
 	}
 	return &RemoteFinalJobAdapter{tempRoot: strings.TrimSpace(cfg.TempRoot), media: cfg.Media, stock: cfg.Stock, client: cfg.Client, attachBudget: cfg.AttachBudget, queueBudget: cfg.QueueBudget, artifactToken: strings.TrimSpace(cfg.ArtifactToken)}, nil
+}
+
+// SetPrepareCheckpoint wires the durable PREPARE receipt writer. FINALIZE is
+// forbidden until this callback succeeded, so a process that dies between the
+// two phases can only resume the job whose id was actually saved.
+func (a *RemoteFinalJobAdapter) SetPrepareCheckpoint(checkpoint func(context.Context, string, *scriptgen.GenerateResult, scriptgen.RemoteFinalJobResult) error) {
+	if a != nil {
+		a.prepareCheckpoint = checkpoint
+	}
 }
 
 func (a *RemoteFinalJobAdapter) BaseURL() string {

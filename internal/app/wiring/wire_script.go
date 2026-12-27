@@ -598,7 +598,7 @@ func finalJobHandoffRequired(root *ComposeRoot) bool {
 	return false
 }
 
-func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, root *ComposeRoot, log *zap.Logger) error {
+func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, root *ComposeRoot, runRepo scriptgen.RunRepository, log *zap.Logger) error {
 	runtimefacts.SetFinalJobHandoffWired(false)
 	if scriptwiring.FakeFinalJobRequested() {
 		runner.SetFinalJobSubmitter(scriptwiring.NewFakeFinalJobSubmitter())
@@ -617,6 +617,16 @@ func wireScriptGenerationFinalJob(runner *scriptgen.Runner, cfg *config.Config, 
 		log.Warn("remote final-job handoff unavailable; final_job=true requests will fail closed", zap.Error(err))
 		return nil
 	}
+	if runRepo == nil {
+		return fmt.Errorf("remote final-job requires the run repository to checkpoint PREPARE before FINALIZE")
+	}
+	remoteFinalJob.SetPrepareCheckpoint(func(ctx context.Context, runID string, result *scriptgen.GenerateResult, receipt scriptgen.RemoteFinalJobResult) error {
+		if result == nil {
+			return fmt.Errorf("cannot checkpoint PREPARED receipt for %s: run result is nil", runID)
+		}
+		result.RemoteFinalJob = &receipt
+		return runRepo.SavePartialResult(ctx, runID, result)
+	})
 	if cfg == nil || root == nil || strings.TrimSpace(cfg.External.FfmpegPath) == "" || strings.TrimSpace(cfg.External.RustMusclesPath) == "" {
 		return fmt.Errorf("remote final-job requires the Rust media preflight, local non-stock fragment certifier, and configured ffmpeg")
 	}

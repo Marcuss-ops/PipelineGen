@@ -151,7 +151,9 @@ func recordFinalJobTimingOperations(ctx context.Context, receipt *contract.Remot
 	}{
 		{"handoff", t.HandoffMS, 0},
 		{"payload", t.PayloadMS, 0},
+		{"prewarm", t.PrewarmMS, 0},
 		{"prepare", t.PrepareMS, 0},
+		{"finalize", t.FinalizeMS, 0},
 		{"queue", t.QueueMS, 0},
 		{"execution", t.ExecutionMS, 0},
 		{"wait", t.WaitMS, 0},

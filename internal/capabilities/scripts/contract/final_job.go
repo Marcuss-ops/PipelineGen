@@ -11,8 +11,17 @@ type RemoteFinalJobResult struct {
 	// Attempt distinguishes a new Master lease from a replay of PREPARE for
 	// the same logical render. Retries of a terminal receipt increment it;
 	// retries of PREPARE_INTENT keep it stable for idempotent reconciliation.
-	Attempt        int    `json:"attempt,omitempty"`
-	WorkerID       string `json:"worker_id,omitempty"`
+	Attempt  int    `json:"attempt,omitempty"`
+	WorkerID string `json:"worker_id,omitempty"`
+	// PreparedJobID, PreparedDigest and PreparedAt are the durable PREPARE
+	// checkpoint. FINALIZE must only be sent when this receipt was persisted;
+	// an ID observed in memory but lost on disk is not a legitimate handle.
+	PreparedJobID  string `json:"prepared_job_id,omitempty"`
+	PreparedDigest string `json:"prepared_digest,omitempty"`
+	PreparedAt     string `json:"prepared_at,omitempty"`
+	// Phase names the last locally observed boundary of the handoff. It is
+	// diagnostic only and never decides terminal state.
+	Phase          string `json:"phase,omitempty"`
 	ArtifactURL    string `json:"artifact_url,omitempty"`
 	DeliveryStatus string `json:"delivery_status,omitempty"`
 	DriveFileID    string `json:"drive_file_id,omitempty"`
@@ -141,6 +150,9 @@ type RemoteFinalJobTiming struct {
 	// separate from PrepareMS because the two phases run on opposite sides of
 	// the overlay render and must not be folded into one opaque number.
 	FinalizeMS int64 `json:"finalize_ms,omitempty"`
+	// PrewarmMS is the local asset-prewarm loop before PREPARE. A prewarm that
+	// stalls here used to be indistinguishable from a PREPARE stall.
+	PrewarmMS int64 `json:"prewarm_ms,omitempty"`
 	// FinalizePayloadMS is the local overlay-supplement build that precedes
 	// that FINALIZE. The base payload build stays in PayloadMS.
 	FinalizePayloadMS int64 `json:"finalize_payload_ms,omitempty"`
@@ -215,7 +227,7 @@ func (t *RemoteFinalJobTiming) Merge(other *RemoteFinalJobTiming) *RemoteFinalJo
 	for _, phase := range []struct {
 		dst *int64
 		src int64
-	}{{&t.QueueMS, other.QueueMS}, {&t.ExecutionMS, other.ExecutionMS}, {&t.HandoffMS, other.HandoffMS}, {&t.HandoffResolveMS, other.HandoffResolveMS}, {&t.PayloadMS, other.PayloadMS}, {&t.PrepareMS, other.PrepareMS}, {&t.FinalizeMS, other.FinalizeMS}, {&t.FinalizePayloadMS, other.FinalizePayloadMS}, {&t.SplitPrepareMS, other.SplitPrepareMS}, {&t.SplitOverlapMS, other.SplitOverlapMS}, {&t.WaitMS, other.WaitMS}, {&t.PollLagMS, other.PollLagMS}, {&t.ArtifactDownloadMS, other.ArtifactDownloadMS}, {&t.ArtifactDownloadBytes, other.ArtifactDownloadBytes}, {&t.PrewarmOfferedAssets, other.PrewarmOfferedAssets}, {&t.PrewarmOfferedBytes, other.PrewarmOfferedBytes}, {&t.PrewarmUsedAssets, other.PrewarmUsedAssets}, {&t.PrewarmWastedAssets, other.PrewarmWastedAssets}, {&t.PrewarmWastedBytes, other.PrewarmWastedBytes}, {&t.PrewarmSHAMismatchCount, other.PrewarmSHAMismatchCount}} {
+	}{{&t.QueueMS, other.QueueMS}, {&t.ExecutionMS, other.ExecutionMS}, {&t.HandoffMS, other.HandoffMS}, {&t.HandoffResolveMS, other.HandoffResolveMS}, {&t.PayloadMS, other.PayloadMS}, {&t.PrepareMS, other.PrepareMS}, {&t.FinalizeMS, other.FinalizeMS}, {&t.PrewarmMS, other.PrewarmMS}, {&t.FinalizePayloadMS, other.FinalizePayloadMS}, {&t.SplitPrepareMS, other.SplitPrepareMS}, {&t.SplitOverlapMS, other.SplitOverlapMS}, {&t.WaitMS, other.WaitMS}, {&t.PollLagMS, other.PollLagMS}, {&t.ArtifactDownloadMS, other.ArtifactDownloadMS}, {&t.ArtifactDownloadBytes, other.ArtifactDownloadBytes}, {&t.PrewarmOfferedAssets, other.PrewarmOfferedAssets}, {&t.PrewarmOfferedBytes, other.PrewarmOfferedBytes}, {&t.PrewarmUsedAssets, other.PrewarmUsedAssets}, {&t.PrewarmWastedAssets, other.PrewarmWastedAssets}, {&t.PrewarmWastedBytes, other.PrewarmWastedBytes}, {&t.PrewarmSHAMismatchCount, other.PrewarmSHAMismatchCount}} {
 		if phase.src > 0 {
 			*phase.dst = phase.src
 		}

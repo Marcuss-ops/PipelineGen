@@ -44,21 +44,37 @@ func terminalRenderState(state string) bool {
 	}
 }
 
+// RenderTerminalError carries the stable cause code of a terminal render
+// state. A missing FailReason is an explicit diagnosis, not an opaque string:
+// operators can count reason-less cancellations and retry policy can refuse to
+// retry an explicit stop (TR-14).
+type RenderTerminalError struct {
+	JobID  string
+	State  string
+	Reason string
+	Code   string
+}
+
+func (e *RenderTerminalError) Error() string {
+	return fmt.Sprintf("render job %s %s: %s", e.JobID, e.State, e.Reason)
+}
+
 // terminalRenderResult is the single classifier for terminal queue states.
 func terminalRenderResult(job RenderQueueJob, id string, metrics RenderCompletionMetrics) (RenderQueueJob, RenderCompletionMetrics, error) {
 	switch job.State {
 	case RenderQueueStateCompleted:
 		return job, metrics, nil
 	case RenderQueueStateFailed, RenderQueueStateCancelled:
-		reason := job.FailReason
+		reason := strings.TrimSpace(job.FailReason)
+		code := "RENDER_TERMINAL_REASON_PRESENT"
 		if reason == "" {
 			if job.State == RenderQueueStateCancelled {
-				reason = "unknown reason"
+				reason, code = "unknown reason", "RENDER_CANCELLED_REASON_MISSING"
 			} else {
-				reason = "unknown failure"
+				reason, code = "unknown failure", "RENDER_FAILED_REASON_MISSING"
 			}
 		}
-		return job, metrics, fmt.Errorf("render job %s %s: %s", id, job.State, reason)
+		return job, metrics, &RenderTerminalError{JobID: id, State: string(job.State), Reason: reason, Code: code}
 	default:
 		return job, metrics, fmt.Errorf("render job %s reached unrecognised terminal state %q", id, job.State)
 	}
@@ -167,6 +183,13 @@ const DefaultRenderStallAfter = 600 * time.Second
 // the GPU lane. A client without it still reports the stall but cannot cancel.
 type RenderQueueCanceller interface {
 	Cancel(ctx context.Context, id string) error
+}
+
+// RenderQueueCancellerWithCause is the optional richer seam. A client that
+// persists reasons records the watchdog cause instead of "unknown reason";
+// clients implementing only Cancel keep working unchanged.
+type RenderQueueCancellerWithCause interface {
+	CancelWithCause(ctx context.Context, id, reason, origin, correlationID string) error
 }
 
 // RenderStalledError is the typed stall report: child id, last known frame and
@@ -341,7 +364,12 @@ func WaitRenderQueueTerminalWatched(ctx context.Context, client RenderQueueClien
 					JobID: id, FramesDone: framesDone, TotalFrames: totalFrames,
 					LastProgressAt: lastProgress, StalledFor: now.Sub(lastProgress),
 				}
-				if canceller, ok := client.(RenderQueueCanceller); ok {
+				cause := stalled.Error()
+				if canceller, ok := client.(RenderQueueCancellerWithCause); ok {
+					if cancelErr := canceller.CancelWithCause(ctx, id, cause, "watchdog", id); cancelErr != nil {
+						stalled.CancelErr = cancelErr
+					}
+				} else if canceller, ok := client.(RenderQueueCanceller); ok {
 					if cancelErr := canceller.Cancel(ctx, id); cancelErr != nil {
 						stalled.CancelErr = cancelErr
 					}

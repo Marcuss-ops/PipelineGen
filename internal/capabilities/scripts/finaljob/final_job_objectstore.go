@@ -30,6 +30,16 @@ import (
 var (
 	finalJobObjectStoreHeadClient   = &http.Client{Timeout: 20 * time.Second, Transport: finalJobObjectStoreTransport()}
 	finalJobObjectStoreUploadClient = &http.Client{Timeout: 10 * time.Minute, Transport: finalJobObjectStoreTransport()}
+	// A signed source URI must be answered by the store itself: following a
+	// redirect would resend the signature to another host and hide a broken
+	// policy behind a 200 from a proxy.
+	finalJobSourceProbeClient = &http.Client{
+		Timeout:   20 * time.Second,
+		Transport: finalJobObjectStoreTransport(),
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return fmt.Errorf("signed source probe: redirect refused")
+		},
+	}
 )
 
 func finalJobObjectStoreTransport() *http.Transport {
@@ -551,16 +561,39 @@ func verifyRuntimeAssetSourceURI(ctx context.Context, sourceURI string) error {
 	// 1-byte ranged GET instead.
 	req, err := http.NewRequestWithContext(probeCtx, http.MethodGet, sourceURI, nil)
 	if err != nil {
-		return err
+		return sanitizeSourceProbeError(err, parsed.Host)
 	}
 	req.Header.Set("Range", "bytes=0-0")
-	resp, err := finalJobObjectStoreHeadClient.Do(req)
+	resp, err := finalJobSourceProbeClient.Do(req)
 	if err != nil {
-		return err
+		return sanitizeSourceProbeError(err, parsed.Host)
 	}
 	defer func() { _ = resp.Body.Close() }()
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+	switch resp.StatusCode {
+	case http.StatusPartialContent:
+		cr := resp.Header.Get("Content-Range")
+		var first, last, total int64
+		if _, scanErr := fmt.Sscanf(cr, "bytes %d-%d/%d", &first, &last, &total); scanErr != nil ||
+			first != 0 || last != 0 || total <= 0 {
+			return fmt.Errorf("GET %s: invalid Content-Range %q", parsed.Host, cr)
+		}
+	case http.StatusOK:
+		// A server may ignore Range and answer the full object; that is still
+		// a usable source only when it actually returns a byte.
+	default:
 		return fmt.Errorf("GET %s: HTTP %d", parsed.Host, resp.StatusCode)
 	}
+	var one [1]byte
+	if _, err := io.ReadFull(resp.Body, one[:]); err != nil {
+		return fmt.Errorf("GET %s: empty or unreadable source body: %w", parsed.Host, err)
+	}
 	return nil
+}
+
+// sanitizeSourceProbeError keeps signed query parameters out of job errors.
+func sanitizeSourceProbeError(err error, host string) error {
+	if urlErr, ok := err.(*url.Error); ok {
+		return fmt.Errorf("GET %s: %s", host, urlErr.Err)
+	}
+	return fmt.Errorf("GET %s: %s", host, err)
 }

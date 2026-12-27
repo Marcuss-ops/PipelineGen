@@ -306,3 +306,27 @@ func ValidateVideoClipEffects(effects []VideoClipEffectSpec, grid *VideoClipGrid
 	}
 	return nil
 }
+
+// ValidateVideoClipEffectProfile enforces the requested intensity envelope.
+// An empty profile stays backward compatible with archived payloads; "clean"
+// forbids effects and "light" rejects values above effectLightCaps. The raw
+// contract in ValidateVideoClipEffects remains the upper hard bound.
+func ValidateVideoClipEffectProfile(profile string, effects []VideoClipEffectSpec) error {
+	p := strings.ToLower(strings.TrimSpace(profile))
+	switch p {
+	case "", "clean", "light", "standard", "strong":
+	default:
+		return fmt.Errorf("effect_profile %q non valido (ammessi: clean, light, standard, strong)", profile)
+	}
+	if p == "clean" && len(effects) > 0 {
+		return fmt.Errorf("effects non ammessi con effect_profile clean")
+	}
+	if p == "light" || p == "clean" {
+		for i, e := range effects {
+			if warnings := EffectProfileWarnings(p, []VideoClipEffectSpec{e}); len(warnings) > 0 {
+				return fmt.Errorf("effects[%d]: %s", i, warnings[0])
+			}
+		}
+	}
+	return nil
+}

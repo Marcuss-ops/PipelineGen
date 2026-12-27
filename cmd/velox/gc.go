@@ -410,6 +410,22 @@ func varTmpScratchDir() string {
 // directories it leaves behind. Used by sharded content-addressed staging,
 // where a whole-directory age test would be dominated by a freshly created
 // shard directory.
+// gcStructuralDirs returns the directory paths that belong to a finalize
+// staging root and must survive even when the GC reports zero expired files.
+// The stager creates them at construction; deleting them turns a successful
+// assembly into ENOENT at publish time (TR-01, 2026-12-27).
+func gcStructuralDirs(root string) map[string]bool {
+	if filepath.Base(root) != "finalize-staging" {
+		return nil
+	}
+	workspace := filepath.Join(root, ".staging")
+	return map[string]bool{
+		root:                                 true,
+		workspace:                            true,
+		filepath.Join(workspace, ".partial"): true,
+	}
+}
+
 func sweepGCFiles(root, prefix string, protected map[string]bool, cutoff time.Time, apply bool, out *gcTarget) error {
 	var dirs []string
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, walkErr error) error {
@@ -464,7 +480,11 @@ func sweepGCFiles(root, prefix string, protected map[string]bool, cutoff time.Ti
 	}
 	// Deepest first, so a parent becomes empty only after its children.
 	sort.Sort(sort.Reverse(sort.StringSlice(dirs)))
+	structural := gcStructuralDirs(root)
 	for _, dir := range dirs {
+		if structural[dir] {
+			continue // structural staging roots are never GC output (TR-01)
+		}
 		_ = os.Remove(dir) // only succeeds when empty; that is the point
 	}
 	return nil

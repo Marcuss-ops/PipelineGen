@@ -151,25 +151,15 @@ func NewLocalStore(cfg Config) (*LocalStore, error) {
 		cfg.statfsFn = syscallStatfs
 	}
 
-	// MkdirAll 0700 (workspace). Defensive post-Stat: ensure the
-	// mode bits match the requested 0700 so a sibling process
-	// changing them post-MkdirAll surfaces Stage-time. Note: we
-	// tolerate a slightly more-restrictive umask result here (e.g.
-	// 0700 vs 0755 with no write bit) — only reject permissive
-	// results (e.g. 0755 with write bit for group/other).
+	// MkdirAll 0700 (workspace), then validate/recreate BOTH structural
+	// directories with the same helper used at Stage time. An external
+	// GC may remove .staging/.partial between construction and the first
+	// Stage; one canonical owner prevents the two paths from drifting.
 	if err := os.MkdirAll(cfg.Workspace, 0o700); err != nil {
 		return nil, fmt.Errorf("%w: MkdirAll(%q, 0700): %v", staging.ErrStagerWorkspaceMissing, cfg.Workspace, err)
 	}
-	if err := verifyPermission0700(cfg.Workspace); err != nil {
-		return nil, fmt.Errorf("%w: workspace=%q perm rejected: %v", staging.ErrStagerWorkspaceMissing, cfg.Workspace, err)
-	}
-
-	// MkdirAll the .partial subdirectory. Same 0700 expected (we
-	// do not need parent+child to differ; both at 0700 keeps the
-	// file-discovery surface minimal — see also the partial/*.tmp
-	// unlink path in RecoverOrphans).
-	if err := os.MkdirAll(filepath.Join(cfg.Workspace, partialDirName), 0o700); err != nil {
-		return nil, fmt.Errorf("%w: MkdirAll(.partial, 0700): %v", staging.ErrStagerWorkspaceMissing, err)
+	if err := ensureStagingStructure(cfg.Workspace); err != nil {
+		return nil, err
 	}
 
 	s := &LocalStore{
@@ -199,26 +189,38 @@ var _ staging.Stager = (*LocalStore)(nil)
 // external cleanup removed it. It never repairs a missing or non-directory
 // workspace, and it keeps collision, permission and space errors distinct.
 func (s *LocalStore) ensurePartialDir() error {
-	wsInfo, err := os.Stat(s.workspace)
+	return ensureStagingStructure(s.workspace)
+}
+
+// ensureStagingStructure is the single owner of the workspace/.partial
+// layout. It refuses symlinks and permissive modes with Lstat, recreates a
+// missing .partial under a trusted workspace, and never repairs a missing
+// workspace itself (TR-01).
+func ensureStagingStructure(workspace string) error {
+	wsInfo, err := os.Lstat(workspace)
 	if err != nil {
-		return fmt.Errorf("%w: workspace %q: %v", staging.ErrStagerWorkspaceMissing, s.workspace, err)
+		return fmt.Errorf("%w: workspace %q: %v", staging.ErrStagerWorkspaceMissing, workspace, err)
 	}
-	if !wsInfo.IsDir() {
-		return fmt.Errorf("%w: workspace %q is not a directory", staging.ErrStagerWorkspaceMissing, s.workspace)
+	if !wsInfo.IsDir() || wsInfo.Mode()&os.ModeSymlink != 0 {
+		return fmt.Errorf("%w: workspace %q is not a real directory", staging.ErrStagerWorkspaceMissing, workspace)
 	}
-	partial := filepath.Join(s.workspace, partialDirName)
-	info, err := os.Stat(partial)
-	if err == nil {
-		if !info.IsDir() {
-			return fmt.Errorf("%w: %q is not a directory", staging.ErrStagerWorkspaceMissing, partial)
+	if err := verifyPermission0700(workspace); err != nil {
+		return fmt.Errorf("%w: workspace=%q perm rejected: %v", staging.ErrStagerWorkspaceMissing, workspace, err)
+	}
+	partial := filepath.Join(workspace, partialDirName)
+	info, err := os.Lstat(partial)
+	switch {
+	case errors.Is(err, os.ErrNotExist):
+		if err := os.Mkdir(partial, 0o700); err != nil && !errors.Is(err, os.ErrExist) {
+			return fmt.Errorf("%w: recreate %q: %v", staging.ErrStagerWorkspaceMissing, partial, err)
 		}
-		return nil
-	}
-	if !errors.Is(err, os.ErrNotExist) {
+	case err != nil:
 		return fmt.Errorf("staging: inspect %q: %w", partial, err)
+	case !info.IsDir() || info.Mode()&os.ModeSymlink != 0:
+		return fmt.Errorf("%w: %q is not a real directory", staging.ErrStagerWorkspaceMissing, partial)
 	}
-	if err := os.Mkdir(partial, 0o700); err != nil && !errors.Is(err, os.ErrExist) {
-		return fmt.Errorf("%w: recreate %q: %v", staging.ErrStagerWorkspaceMissing, partial, err)
+	if err := verifyPermission0700(partial); err != nil {
+		return fmt.Errorf("%w: partial=%q perm rejected: %v", staging.ErrStagerWorkspaceMissing, partial, err)
 	}
 	return nil
 }

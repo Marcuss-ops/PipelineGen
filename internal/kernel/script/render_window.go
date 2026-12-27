@@ -33,3 +33,27 @@ func ValidateLocalizedSourceWindow(sceneID string, sourceInMS, sourceOutMS, clip
 	}
 	return nil
 }
+
+// NormalizeLocalizedRenderWindow is the single pure owner of the max-duration
+// clamp used by both the fixed-media runner and the localized-render wiring.
+// It never invents a duration: a missing explicit cap stays zero when the
+// physical clip duration is unknown, so the caller can request metadata.
+func NormalizeLocalizedRenderWindow(sourceInMS, sourceOutMS, clipDurationMS, maxDurationMS int64) int64 {
+	if sourceInMS < 0 || sourceOutMS < 0 || (sourceOutMS > 0 && sourceOutMS <= sourceInMS) {
+		return maxDurationMS // validation owns the malformed-window error
+	}
+	available := clipDurationMS
+	if sourceOutMS > sourceInMS && (clipDurationMS <= 0 || sourceOutMS <= clipDurationMS) {
+		available = sourceOutMS - sourceInMS
+	}
+	if available <= 0 {
+		return maxDurationMS
+	}
+	if maxDurationMS <= 0 {
+		return maxDurationMS
+	}
+	if maxDurationMS > available {
+		return available
+	}
+	return maxDurationMS
+}

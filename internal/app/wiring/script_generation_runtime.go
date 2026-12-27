@@ -286,7 +286,7 @@ func BuildScriptGenerationRuntime(cfg *config.Config, root *ComposeRoot, runRepo
 	if err := wireScriptGenerationAudioAssets(runner, cfg, root, committer, audioRenderer, log); err != nil {
 		return nil, err
 	}
-	if err := wireScriptGenerationFinalJob(runner, cfg, root, log); err != nil {
+	if err := wireScriptGenerationFinalJob(runner, cfg, root, runRepo, log); err != nil {
 		return nil, err
 	}
 	wireScriptGenerationCheckpointResolver(runner, root, committer, log)

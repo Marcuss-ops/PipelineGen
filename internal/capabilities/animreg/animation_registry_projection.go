@@ -214,3 +214,24 @@ func phraseFamilyTag(entry AnimationEntry) (string, bool) {
 	}
 	return "", false
 }
+
+// AnimationCandidatesForFamily returns the selectable ids of one group that
+// carry the requested ChrononTemplate presentation family. The empty result is
+// the precise drift signal TR-12 needs: a family requested by a payload has no
+// renderable motion in the certified registry.
+func AnimationCandidatesForFamily(group, family string) []string {
+	family = strings.TrimSpace(family)
+	if family == "" {
+		return nil
+	}
+	out := make([]string, 0)
+	for _, id := range AnimationCandidates(group) {
+		for _, entry := range canonicalAnimationRegistry.Entries() {
+			if entry.ID == id && strings.EqualFold(entry.ChrononTemplateFamily, family) {
+				out = append(out, id)
+				break
+			}
+		}
+	}
+	return out
+}

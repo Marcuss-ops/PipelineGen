@@ -190,7 +190,7 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 	b.pending = nil
 	b.bytes = 0
 	b.seq++
-	requestID := fmt.Sprintf("%s-prewarm-%d", b.runID, b.seq)
+	requestID := prewarmBatchRequestID(b.runID, b.workerID, b.seq)
 	b.lastUsed = time.Now()
 	b.mu.Unlock()
 
@@ -218,7 +218,7 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 				// A 409 says the submitted identity is stale. Resend ONLY the
 				// items whose SHA-256 or size actually changed; replaying an
 				// unchanged identity would reproduce the same conflict.
-				acceptedRequestID = requestID + "-refresh"
+				acceptedRequestID = prewarmRefreshRequestID(b.runID, b.workerID, b.seq)
 				receipt, err = b.prewarmWithRetry(ctx, remotejob.AssetPrewarmRequest{
 					RequestID: acceptedRequestID, WorkerID: b.workerID, Assets: fresh,
 				})

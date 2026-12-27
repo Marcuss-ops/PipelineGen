@@ -50,6 +50,16 @@ func (a *RemoteFinalJobAdapter) SubmitFinalJob(ctx context.Context, runID string
 	return receipt, finalJobWaitError(waitErr)
 }
 
+// checkpointPrepare persists the PREPARE identity before FINALIZE. A nil
+// callback is only possible in unit tests that do not exercise a durable run;
+// production wiring always supplies the run repository.
+func (a *RemoteFinalJobAdapter) checkpointPrepare(ctx context.Context, runID string, result *scriptgen.GenerateResult, receipt scriptgen.RemoteFinalJobResult) error {
+	if a == nil || a.prepareCheckpoint == nil {
+		return nil
+	}
+	return a.prepareCheckpoint(ctx, runID, result, receipt)
+}
+
 // attachFinalJob waits on the job this attempt submitted. The delivery contract
 // decides the wait: `required` waits for the Master's upload too, `optional`
 // stops at the rendered composite, and `none` has nothing to wait for.
@@ -273,7 +283,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("remote final-job non-stock segment certifier is not configured; refusing to send uncertified copy segments")
 	}
 	handoffStarted := time.Now()
-	var resolveMS, prepareMS int64
+	var resolveMS, prepareMS, prewarmMS, finalizeMS int64
 	var payloadBuiltAt time.Time
 	var prewarmRuntimeAssets []kerneljob.RuntimeAssetV1
 	var prewarmManifestAccepted int64
@@ -285,6 +295,8 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 			HandoffMS:           time.Since(handoffStarted).Milliseconds(),
 			HandoffResolveMS:    resolveMS,
 			PrepareMS:           prepareMS,
+			PrewarmMS:           prewarmMS,
+			FinalizeMS:          finalizeMS,
 			StockSizeCatalog:    a.stockSizeCatalog.Load(),
 			StockSizeFallback:   a.stockSizeFallback.Load(),
 			StockSizeDriveCalls: a.stockSizeDriveCalls.Load(),
@@ -374,6 +386,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	// Selective prewarm manifest (ticket #134): extract only the finalized
 	// scene fragments and push them to the pinned worker BEFORE PREPARE so
 	// they warm the render cache while the transport serializes the payload.
+	prewarmStarted := time.Now()
 	pmanifest = prewarmmanifest.Build(envelope.Finalize.RuntimeAssets, "")
 	if len(pmanifest) > 0 {
 		batches := pmanifest.ToPrewarmItems("req-"+strings.ReplaceAll(runID, "-", ""), workerID, 500)
@@ -404,10 +417,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 			if len(items) == 0 {
 				continue
 			}
-			reqID := fmt.Sprintf("%d-%s", bi+1, runID)
-			if len(reqID) > 128 {
-				reqID = reqID[:128]
-			}
+			reqID := prewarmFinalJobRequestID(bi+1, runID)
 			receipt, err := a.client.PrewarmAssets(ctx, remotejob.AssetPrewarmRequest{
 				RequestID: reqID,
 				WorkerID:  workerID,
@@ -421,6 +431,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		}
 	}
 
+	prewarmMS = time.Since(prewarmStarted).Milliseconds()
 	// final_job=true on the local script request triggers this Master handoff.
 	// PREPARE carries the scene plan; FINALIZE attaches runtime assets and
 	// overlays so the Master refreshes prefetch before the worker starts. The id
@@ -463,8 +474,24 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	if err := validateRemotePrepareReceipt(runID, prepared.JobID, finalizeDigest, time.Now()); err != nil {
 		return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, err
 	}
-	recordRemotePrepareReceipt(runID, prepared.JobID, finalizeDigest, time.Now())
+	preparedAt := time.Now()
+	recordRemotePrepareReceipt(runID, prepared.JobID, finalizeDigest, preparedAt)
+	durableReceipt := scriptgen.RemoteFinalJobResult{
+		JobID:          prepared.JobID,
+		Status:         "PREPARED",
+		PreparedJobID:  prepared.JobID,
+		PreparedDigest: finalizeDigest,
+		PreparedAt:     preparedAt.UTC().Format(time.RFC3339Nano),
+		Phase:          "finalize",
+		ReportOwner:    scriptgen.FinalJobReportOwner,
+		Timing:         handoffTiming(),
+	}
+	if err := a.checkpointPrepare(ctx, runID, result, durableReceipt); err != nil {
+		return durableReceipt, fmt.Errorf("%w: persist PREPARED receipt for %s: %v", scriptgen.ErrFinalJobReceiptCheckpoint, prepared.JobID, err)
+	}
+	finalizeStarted := time.Now()
 	if err := a.client.Finalize(ctx, prepared.JobID, finalize); err != nil {
+		finalizeMS = time.Since(finalizeStarted).Milliseconds()
 		err = finalJobCapabilityError(err)
 		receipt := scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}
 		if errors.Is(err, remotejob.ErrRemoteStaleJob) {
@@ -473,6 +500,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		}
 		return receipt, err
 	}
+	finalizeMS = time.Since(finalizeStarted).Milliseconds()
 	clearRemotePrepareReceipt(runID, prepared.JobID)
 	return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: "RUNNING", ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, nil
 }

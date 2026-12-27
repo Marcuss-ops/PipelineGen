@@ -2,13 +2,34 @@ package scriptgeneration
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"go.uber.org/zap"
 )
+
+// finalJobDurablePlanDigest derives a stable identity for the sealed scene
+// plan. It excludes runtime-only fields so a replay after a process restart
+// produces the same value; a changed plan must fail the PREPARE replay.
+func finalJobDurablePlanDigest(result *GenerateResult) string {
+	if result == nil {
+		return ""
+	}
+	canonical, err := json.Marshal(struct {
+		Scenes []Scene                   `json:"scenes"`
+		Render scriptpkg.VideoRenderSpec `json:"render"`
+	}{Scenes: result.Scenes, Render: result.Render})
+	if err != nil {
+		return ""
+	}
+	return digest.SHA256Bytes(canonical)
+}
 
 // Source preparation for the final job: the local preflight and the durable
 // receipt the runner reads back. Stock bytes never enter this path; the Master
@@ -188,6 +209,9 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 		}
 	}
 	if jobID := finalJobPreparedID(receipt); jobID != "" {
+		if err := validateDurablePrepareReceipt(receipt, time.Now()); err != nil {
+			return r.settleFinalJob(ctx, runID, result, *receipt, 0, err)
+		}
 		finalizer, ok := r.finalJobSubmitter.(FinalJobSplitFinalizer)
 		if !ok {
 			r.failRunWithRetry(ctx, runID, StagePublishingDocuments, fmt.Errorf(
@@ -262,7 +286,13 @@ func (r *Runner) submitFinalJob(ctx context.Context, runID string, req GenerateR
 		if result == nil {
 			return r.settleFinalJob(ctx, runID, result, RemoteFinalJobResult{}, 0, fmt.Errorf("remote final job has no result to checkpoint before PREPARE"))
 		}
-		intent := RemoteFinalJobResult{Status: "PREPARE_INTENT", Attempt: attempt}
+		intent := RemoteFinalJobResult{
+			Status:         "PREPARE_INTENT",
+			Phase:          "prepare",
+			Attempt:        attempt,
+			PreparedDigest: finalJobDurablePlanDigest(result),
+			ReportOwner:    FinalJobReportOwner,
+		}
 		result.RemoteFinalJob = &intent
 		if err := r.repo.SavePartialResult(ctx, runID, result); err != nil {
 			return r.settleFinalJob(ctx, runID, result, intent, 0, fmt.Errorf("%w: checkpoint PREPARE intent: %w", ErrFinalJobReceiptCheckpoint, err))

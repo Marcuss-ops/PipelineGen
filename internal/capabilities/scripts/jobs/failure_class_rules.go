@@ -136,6 +136,26 @@ var failureRules = []failureRule{
 		},
 		Class: job.FailureDeterministic,
 	},
+	// TR-13: the final job asked for a clip-only scene whose certified
+	// rendered clip was never produced. The payload is incomplete, not the
+	// remote runtime; retrying repeats the same PUBLISHING_DOCUMENTS verdict.
+	{
+		Name: "clip_only_scene_without_certified_render",
+		Anchors: []string{
+			"has no certified rendered clip for language", "phrase-only fallback did not apply",
+		},
+		Class: job.FailureDeterministic,
+	},
+	// TR-12: an empty motion pool for an explicitly requested family is a
+	// deterministic contract drift between the payload and the registry, not
+	// a transient provider failure.
+	{
+		Name: "phrase_motion_family_empty",
+		Anchors: []string{
+			"invalid canvas.phrase_motion_family", "no motion in the supplied pool matches requested family",
+		},
+		Class: job.FailureConfiguration,
+	},
 	{
 		Name:  "certification_or_preflight_code",
 		Codes: []string{"EMPTY_RESULT", "SEMANTIC_CERTIFICATION_FAILED", "DOCUMENT_FAILED", "IMAGE_PREFLIGHT_FAILED"},
@@ -202,6 +222,26 @@ var failureRules = []failureRule{
 		Codes:   []string{"ENQUEUE_FAILED"},
 		Anchors: []string{"ipc dial", "dial unix", "connection refused"},
 		Class:   job.FailureInfrastructure,
+	},
+	// TR-14: a cancellation is a terminal remote intent. Do not classify it
+	// as a retryable provider error just because the generic overlay rule also
+	// matches the word "render". A missing reason is itself the diagnosis.
+	{
+		Name:  "render_cancelled_reason_missing",
+		Codes: []string{"RENDER_CANCELLED_REASON_MISSING"},
+		Anchors: []string{
+			"cancelled: unknown reason", "render job cancelled: unknown reason",
+		},
+		Or:    true,
+		Class: job.FailureRemoteCancelled,
+	},
+	{
+		Name: "render_cancelled_explicit",
+		Anchors: []string{
+			"cancelled: operator", "cancelled: watchdog", "explicit stop",
+			"cancel_requested", "cancelled by operator",
+		},
+		Class: job.FailureRemoteCancelled,
 	},
 	{
 		Name:    "enqueue_render_job_failed",

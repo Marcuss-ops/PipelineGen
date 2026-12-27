@@ -92,6 +92,13 @@ export CURL_BIN
 AUTH_BIN="${VELOX_AUTH_BIN:-$ROOT/scripts/with-velox-auth}"
 
 [[ -r "$PAYLOAD" ]] || { echo "payload non leggibile: $PAYLOAD" >&2; exit 2; }
+if [[ -n "$MANIFEST" ]]; then
+  manifest_dir="$(dirname "$MANIFEST")"
+  if ! mkdir -p "$manifest_dir"; then
+    echo "manifest: impossibile creare la cartella $manifest_dir" >&2
+    exit 2
+  fi
+fi
 [[ "$TIMEOUT_SECONDS" =~ ^[0-9]+$ ]] || { echo "timeout non valido: $TIMEOUT_SECONDS" >&2; exit 2; }
 [[ "$MIN_FREE_BYTES" =~ ^[0-9]+$ ]] || { echo "VELOX_MIN_FREE_BYTES non valido: $MIN_FREE_BYTES" >&2; exit 2; }
 [[ "$MIN_FREE_PERCENT" =~ ^[0-9]+$ ]] && (( MIN_FREE_PERCENT <= 100 )) || { echo "VELOX_MIN_FREE_PERCENT non valido: $MIN_FREE_PERCENT" >&2; exit 2; }
@@ -468,15 +475,20 @@ run_submit_or_preflight() {
       -H "Idempotency-Key: $idem" --data-binary "@$payload")
     job_id=$(printf "%s" "$response" | jq -r ".job_id // empty")
     [[ -n "$job_id" ]] || { printf "%s\n" "$response"; exit 1; }
-    if [[ -n "$manifest" ]]; then
-      tmp="$manifest.tmp.$$"
-      jq -n --arg project "$project" --arg key "$idem" --arg job "$job_id" \
-        --arg payload "$payload" --arg sha "$payload_sha" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-        "{project: \$project, idempotency_key: \$key, job_id: \$job, payload: \$payload, payload_sha256: \$sha, created_at: \$at}" > "$tmp"
-      mv -f "$tmp" "$manifest"
-    fi
     printf "%s\n" "$response" | jq --arg project "$project" --arg key "$idem" \
       ". + {project: \$project, idempotency_key: \$key}"
+    if [[ -n "$manifest" ]]; then
+      tmp="$manifest.tmp.$$"
+      if jq -n --arg project "$project" --arg key "$idem" --arg job "$job_id" \
+          --arg payload "$payload" --arg sha "$payload_sha" --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+          "{project: \$project, idempotency_key: \$key, job_id: \$job, payload: \$payload, payload_sha256: \$sha, created_at: \$at}" > "$tmp" \
+          && mv -f "$tmp" "$manifest"; then
+        :
+      else
+        rm -f "$tmp"
+        echo "manifest: scrittura fallita per $manifest (job_id=$job_id; il polling continua)" >&2
+      fi
+    fi
   fi
   deadline=$(( $(date +%s) + $5 ))
   misses=0

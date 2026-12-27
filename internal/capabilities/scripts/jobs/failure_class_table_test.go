@@ -91,3 +91,32 @@ func firedRule(stage, code, message string) string {
 
 func upperTrim(s string) string { return strings.ToUpper(strings.TrimSpace(s)) }
 func lowerTrim(s string) string { return strings.ToLower(strings.TrimSpace(s)) }
+
+func TestTR14CancelledRendersAreNotProviderRetries(t *testing.T) {
+	cases := []struct {
+		code, message string
+	}{
+		{"RENDER_CANCELLED_REASON_MISSING", "overlay render for en failed: render job cancelled: unknown reason"},
+		{"", "cancelled: operator requested stop"},
+		{"", "cancelled: watchdog stall"},
+	}
+	for _, tc := range cases {
+		if got := classifyRunFailure("COMPILING_AUDIO", tc.code, tc.message); got != job.FailureRemoteCancelled {
+			t.Fatalf("%s/%q = %s, want remote_cancelled", tc.code, tc.message, got)
+		}
+	}
+}
+
+func TestTR12EmptyMotionPoolIsConfiguration(t *testing.T) {
+	msg := "overlay plan: compile v2: invalid canvas.phrase_motion_family: no motion in the supplied pool matches requested family \"documentary_highlighting_v1\""
+	if got := classifyRunFailure("COMPILING_AUDIO", "DOCUMENT_FAILED", msg); got != job.FailureConfiguration {
+		t.Fatalf("class = %s, want configuration", got)
+	}
+}
+
+func TestTR13ClipOnlyWithoutCertifiedRenderIsDeterministic(t *testing.T) {
+	msg := `final_job clip-only scene "c01" has no certified rendered clip for language "en": phrase-only fallback did not apply for scene "c01"`
+	if got := classifyRunFailure("PUBLISHING_DOCUMENTS", "ENQUEUE_FAILED", msg); got != job.FailureDeterministic {
+		t.Fatalf("class = %s, want deterministic_contract", got)
+	}
+}

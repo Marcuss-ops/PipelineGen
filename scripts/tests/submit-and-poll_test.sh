@@ -293,6 +293,14 @@ out="$(run_poll key-manifest 10 0 "$MANIFEST" 2>&1)" || fail "manifest resume fa
 grep -q 'manifest: resume job_id=job-test key=key-manifest' <<<"$out" || fail "resume not reported: $out"
 [[ ! -f "$TMP/state/generate_called" ]] || fail "resume submitted a second job"
 
+# 11b. A manifest in a missing directory is created instead of losing the job.
+nested="$TMP/newdir/sub/manifest.json"
+rm -rf "$TMP/newdir" "$TMP/state/generate_called" "$TMP/state/polls"
+out="$(run_poll key-manifest-nested 10 0 "$nested" 2>&1)" || fail "nested manifest run failed: $out"
+[[ -s "$nested" ]] || fail "nested manifest not written"
+[[ "$(jq -r '.job_id' "$nested")" == "job-test" ]] || fail "nested manifest job_id wrong: $(cat "$nested")"
+grep -q 'job-test' <<<"$out" || fail "nested manifest job id not printed: $out"
+
 # 12. The same key bound to a different payload is refused, not resubmitted.
 printf '{"different": true}\n' > "$TMP/other.json"
 set +e

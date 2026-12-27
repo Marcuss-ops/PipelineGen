@@ -93,6 +93,7 @@ func SubmissionErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 		}
 		out = append(out, subtitleFontErrors(item, ref)...)
 		out = append(out, mediaModeImageErrors(item, ref)...)
+		out = append(out, phraseMotionFamilyErrors(item, ref)...)
 		// Static entity-image contradictions must fail at SUBMIT, not after
 		// LLM/TTS (ticket belen-stefano-postmortem/08). Coherence findings are
 		// independent of `required`: required controls the missing-image
@@ -262,6 +263,9 @@ func effectPerceptibilityWarnings(ref string, item *scriptpkg.GenerationItemV2) 
 		for _, warning := range scriptpkg.EffectPerceptibilityWarnings(effective) {
 			out = append(out, ref+": "+warning)
 		}
+	}
+	for _, warning := range scriptpkg.EffectProfileWarnings(item.Output.Render.EffectProfile, item.Output.Render.Effects) {
+		out = append(out, ref+": "+warning)
 	}
 	for _, warning := range scriptpkg.GridPerceptibilityWarnings(item.Output.Render.Grid) {
 		out = append(out, ref+": "+warning)

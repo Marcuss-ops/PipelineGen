@@ -417,16 +417,11 @@ func (a *localizedRenderEnqueuerAdapter) localizeInput(in scriptgeneration.Local
 // actually has is a planning error, never a reason to fail after TTS: the
 // render simply stops at the end of the clip.
 func normalizeLocalizedRenderSourceWindow(in *scriptgeneration.LocalizedRenderInput) {
-	if in == nil || in.ClipDurationMS <= 0 {
+	if in == nil {
 		return
 	}
-	available := in.ClipDurationMS
-	if in.SourceOutMS > in.SourceInMS && in.SourceOutMS <= in.ClipDurationMS {
-		available = in.SourceOutMS - in.SourceInMS
-	}
-	if in.MaxDurationMS > available {
-		in.MaxDurationMS = available
-	}
+	in.MaxDurationMS = kernelscript.NormalizeLocalizedRenderWindow(
+		in.SourceInMS, in.SourceOutMS, in.ClipDurationMS, in.MaxDurationMS)
 }
 
 func validateLocalizedRenderSourceWindow(in scriptgeneration.LocalizedRenderInput) error {

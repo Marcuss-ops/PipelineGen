@@ -636,3 +636,35 @@ func TestLocalStore_Stage_RecreatesMissingPartialDir(t *testing.T) {
 		t.Fatal("nil receipt after recovery")
 	}
 }
+
+// TR-01: the structural layout is validated with Lstat; a symlink must never
+// be accepted as .partial, and a missing workspace is not silently repaired.
+func TestLocalStore_EnsurePartialDirRejectsSymlinkAndMissingWorkspace(t *testing.T) {
+	tmp := newWorkspace(t)
+	s, err := NewLocalStore(Config{Workspace: tmp, MinFreeBytes: 1})
+	if err != nil {
+		t.Fatalf("NewLocalStore: %v", err)
+	}
+	outside := filepath.Join(t.TempDir(), "outside")
+	if err := os.Mkdir(outside, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.RemoveAll(filepath.Join(tmp, partialDirName)); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(outside, filepath.Join(tmp, partialDirName)); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.ensurePartialDir(); !errors.Is(err, staging.ErrStagerWorkspaceMissing) {
+		t.Fatalf("symlink .partial: got %v, want ErrStagerWorkspaceMissing", err)
+	}
+	if err := os.RemoveAll(tmp); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.ensurePartialDir(); !errors.Is(err, staging.ErrStagerWorkspaceMissing) {
+		t.Fatalf("missing workspace: got %v, want ErrStagerWorkspaceMissing", err)
+	}
+	if _, err := os.Stat(tmp); !os.IsNotExist(err) {
+		t.Fatalf("missing workspace must not be recreated by ensurePartialDir (err=%v)", err)
+	}
+}
