@@ -1,10 +1,12 @@
 package audio
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // ClipStartWindow is one real visual clip placement on the canonical timeline.
@@ -29,11 +31,11 @@ type ClipStartWindow struct {
 // wire prefix is owned here once and asserted by a test.
 const postSegmentScenePrefix = "finaljob-post-segment-"
 
-// clipStartRoundingUS is the half-millisecond bias used when converting a
-// microsecond clip start to the millisecond SFX placement grid. The canonical
-// timeline can start a clip at a non-multiple of 1000us (41667us, 41666us...).
-// Dropping those clips silently was the CF-01 root cause; rounding to the
-// nearest millisecond keeps the cue on the cut within half a millisecond.
+// usToSFXMS converts a microsecond clip start to the millisecond SFX placement
+// grid by rounding to the nearest millisecond. The canonical timeline can
+// start a clip at a non-multiple of 1000us (41667us, 41666us...). Dropping
+// those clips silently was the CF-01 root cause; rounding keeps the cue on the
+// cut within half a millisecond.
 func usToSFXMS(us int64) int64 {
 	if us < 0 {
 		return 0
@@ -154,6 +156,52 @@ func resolvedSceneVideos(scene contract.ResolvedScene) []audio.VideoSegment {
 			video.TimelineDurationUS = scene.DurationUS
 		}
 		return []audio.VideoSegment{video}
+	}
+	return nil
+}
+
+// VerifyClipStartSFXCoverage fails closed when clip-start SFX are requested but
+// an eligible real clip received no cue. It reports every uncovered clip with
+// its scene and timeline position instead of letting the run succeed with a
+// silent audio plan (CF-01). When neither the explicit lane nor a policy lane
+// is requested, no coverage is required.
+func VerifyClipStartSFXCoverage(windows []ClipStartWindow, cues []scriptpkg.ClipStartSoundEffectIntent, policies map[string]scriptpkg.GroupSFXPolicy, legacyRandom bool, intents []scriptpkg.SoundEffectIntent) error {
+	policy, configured := policies["clips"]
+	if !configured {
+		policy, configured = policies["default"]
+	}
+	policyActive := configured && strings.TrimSpace(policy.Mode) != "none"
+	explicit := make(map[string]struct{}, len(cues))
+	for _, cue := range cues {
+		explicit[strings.TrimSpace(cue.ClipID)] = struct{}{}
+	}
+	if !policyActive && !legacyRandom && len(explicit) == 0 {
+		return nil
+	}
+	coveredAt := make(map[int64]int, len(intents))
+	for _, intent := range intents {
+		coveredAt[intent.AtMS]++
+	}
+	var missing []string
+	for _, w := range windows {
+		if w.Freeze || strings.TrimSpace(w.AssetID) == "" {
+			continue
+		}
+		clipID := strings.TrimSpace(w.AssetID)
+		if len(explicit) > 0 {
+			if _, pinned := explicit[clipID]; !pinned && !policyActive && !legacyRandom {
+				continue
+			}
+		}
+		atMS := usToSFXMS(w.StartUS)
+		if coveredAt[atMS] > 0 {
+			coveredAt[atMS]--
+			continue
+		}
+		missing = append(missing, fmt.Sprintf("%s@%dms (scene %s placement %d)", clipID, atMS, w.SceneID, w.PlacementIndex))
+	}
+	if len(missing) > 0 {
+		return fmt.Errorf("clip-start SFX requested but %d eligible clip(s) received no cue: %s", len(missing), strings.Join(missing, ", "))
 	}
 	return nil
 }

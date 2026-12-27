@@ -77,8 +77,11 @@ type finalJobPrewarmBatcher struct {
 	seq          int
 	timer        *time.Timer
 	failures     int
-	disabled     bool
-	lastUsed     time.Time
+	// policySuppressed pauses equivalent batches after the Master reports a
+	// missing source policy. A successful capability check clears it.
+	policySuppressed bool
+	disabled         bool
+	lastUsed         time.Time
 }
 
 func newFinalJobPrewarmBatcher(client *remotejob.Client, runID, workerID string, maxBytes int64, refresh finalJobPrewarmRefresher) *finalJobPrewarmBatcher {
@@ -139,7 +142,7 @@ func (b *finalJobPrewarmBatcher) offer(parent context.Context, item remotejob.As
 	}
 
 	b.mu.Lock()
-	if b.disabled {
+	if b.disabled || b.policySuppressed {
 		b.mu.Unlock()
 		return
 	}
@@ -225,6 +228,17 @@ func (b *finalJobPrewarmBatcher) flush(parent context.Context) {
 			}
 		}
 		if err != nil {
+			if errors.Is(err, remotejob.ErrAssetPrewarmPolicyMissing) {
+				// Configuration fault for this origin: refreshing signed URLs
+				// or replaying equivalent batches cannot help. Keep the run
+				// alive on the PREPARE path and wait for a positive check.
+				log.Printf("asset prewarm source policy missing (best effort) run_id=%s request=%s assets=%d err=%v",
+					b.runID, requestID, len(items), err)
+				b.mu.Lock()
+				b.policySuppressed = true
+				b.mu.Unlock()
+				return
+			}
 			if prewarmTooManyRequests(err) {
 				// A rate-limit burst is not evidence that prewarm is broken.
 				// Leave the feature enabled and let the next batch try again;
@@ -434,4 +448,16 @@ func (b *finalJobPrewarmBatcher) pushOneCAS(ctx context.Context, item remotejob.
 		return fmt.Errorf("source fetch HTTP %d", resp.StatusCode)
 	}
 	return b.client.PutBlob(ctx, item.SHA256, item.SizeBytes, resp.Body)
+}
+
+// ClearPolicySuppression re-opens the speculative prewarm path after a
+// positive capability check. It never re-enables a batcher disabled by
+// repeated non-policy failures.
+func (b *finalJobPrewarmBatcher) ClearPolicySuppression() {
+	if b == nil {
+		return
+	}
+	b.mu.Lock()
+	b.policySuppressed = false
+	b.mu.Unlock()
 }

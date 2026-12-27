@@ -474,17 +474,30 @@ func (e *Execution) parallelFanOut() bool {
 			for _, cue := range e.req.ClipStartSoundEffects {
 				sfxIDs = append(sfxIDs, cue.AssetID)
 			}
-			if e.req.RandomSFXOnClipStart || len(e.req.OverlayGroupSFX) > 0 {
+			if e.req.RandomSFXOnClipStart || len(e.req.OverlayGroupSFX) > 0 || len(e.req.ClipStartSoundEffects) > 0 {
+				// CF-01: resolve the same real clip-start windows the audio
+				// compile will use, so the prefetched SFX asset is the asset
+				// the compiler selects (no divergent prefetch selection).
 				clipStartTimeline, timelineErr := scriptaudio.CompileCanonicalTimeline(*e.result)
 				if timelineErr != nil {
 					e.host.Logger().Warn("clip-start SFX prefetch timeline unavailable; compile will resolve assets synchronously", zap.String("run_id", e.runID), zap.Error(timelineErr))
 				} else {
-					excluded := make([]string, 0, len(e.req.ClipStartSoundEffects))
-					for _, cue := range e.req.ClipStartSoundEffects {
-						excluded = append(excluded, cue.ClipID)
-					}
-					for _, intent := range scriptaudio.ClipStartGroupSFXIntents(clipStartTimeline, e.req.OverlayGroupSFX, e.req.RandomSFXOnClipStart, e.host.SoundEffectPool(prepareCtx, e.runID), nil, excluded) {
-						sfxIDs = append(sfxIDs, intent.AssetID)
+					windows, windowErr := scriptaudio.VisualClipStartsForTimeline(clipStartTimeline, *e.result, e.req.PrimaryVoiceoverLanguage())
+					if windowErr != nil {
+						e.host.Logger().Warn("clip-start SFX prefetch windows unavailable; compile will resolve assets synchronously", zap.String("run_id", e.runID), zap.Error(windowErr))
+					} else {
+						excluded := make([]string, 0, len(e.req.ClipStartSoundEffects))
+						for _, cue := range e.req.ClipStartSoundEffects {
+							excluded = append(excluded, cue.ClipID)
+						}
+						if explicit, cueErr := scriptaudio.ClipStartSFXIntentsForWindows(windows, e.req.ClipStartSoundEffects); cueErr == nil {
+							for _, intent := range explicit {
+								sfxIDs = append(sfxIDs, intent.AssetID)
+							}
+						}
+						for _, intent := range scriptaudio.ClipStartGroupSFXIntentsForWindows(windows, e.req.OverlayGroupSFX, e.req.RandomSFXOnClipStart, e.host.SoundEffectPool(prepareCtx, e.runID), nil, excluded) {
+							sfxIDs = append(sfxIDs, intent.AssetID)
+						}
 					}
 				}
 			}

@@ -562,3 +562,22 @@ func firstPrewarmValue(values ...string) string {
 	}
 	return ""
 }
+
+// clearPrewarmPolicySuppressions re-opens batchers whose only failure was a
+// missing Master source policy. It is called after a positive capability
+// probe, so a still-broken Master keeps the fail-closed suppression.
+func (a *RemoteFinalJobAdapter) clearPrewarmPolicySuppressions() {
+	if a == nil {
+		return
+	}
+	a.prewarmMu.Lock()
+	batchers := make([]*finalJobPrewarmBatcher, 0, len(a.prewarmRuns))
+	for _, batcher := range a.prewarmRuns {
+		batchers = append(batchers, batcher)
+	}
+	a.prewarmMu.Unlock()
+	for _, batcher := range batchers {
+		batchers := batcher
+		batchers.ClearPolicySuppression()
+	}
+}

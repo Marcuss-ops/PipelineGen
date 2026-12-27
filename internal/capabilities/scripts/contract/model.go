@@ -452,3 +452,11 @@ type GenerateOutput struct {
 	// durable output.text contract) so the runner can warn and count it.
 	SourceLanguageFallbackUsed bool `json:"-"`
 }
+
+// PrimaryVoiceoverLanguage is the language of the narration the run actually
+// renders. SourceLanguage is authoritative; Languages lists translation
+// targets and must not silently become the audio language of a prefetched
+// clip (CF-01).
+func (r GenerateRequest) PrimaryVoiceoverLanguage() Language {
+	return r.SourceLanguage
+}

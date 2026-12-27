@@ -136,18 +136,32 @@ func CompileCanonicalAudioPlanAudioOnlyWithIntentsPool(
 	if err != nil {
 		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
 	}
+	// CF-01: recover the real visual clip starts from the resolved scenes.
+	// The audio-only timeline strips video windows so the narration governs
+	// scene duration, but the effect selectors must still see every real cut.
+	clipWindows, err := scriptaudio.VisualClipStartsForTimeline(timeline, result, language)
+	if err != nil {
+		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
+	}
+	var clipStartIntents []scriptpkg.SoundEffectIntent
 	if len(clipStartSFX) > 0 {
-		explicit, err := scriptaudio.ClipStartSFXIntents(timeline, clipStartSFX)
+		explicit, err := scriptaudio.ClipStartSFXIntentsForWindows(clipWindows, clipStartSFX)
 		if err != nil {
 			return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
 		}
+		clipStartIntents = append(clipStartIntents, explicit...)
 		sfx = append(append([]scriptpkg.SoundEffectIntent(nil), sfx...), explicit...)
 	}
 	excluded := make([]string, 0, len(clipStartSFX))
 	for _, cue := range clipStartSFX {
 		excluded = append(excluded, cue.ClipID)
 	}
-	sfx = append(append([]scriptpkg.SoundEffectIntent(nil), sfx...), scriptaudio.ClipStartGroupSFXIntents(timeline, overlayGroupSFX, randomSFXOnClipStart, sfxPool, familyPools, excluded)...)
+	groupIntents := scriptaudio.ClipStartGroupSFXIntentsForWindows(clipWindows, overlayGroupSFX, randomSFXOnClipStart, sfxPool, familyPools, excluded)
+	clipStartIntents = append(clipStartIntents, groupIntents...)
+	sfx = append(append([]scriptpkg.SoundEffectIntent(nil), sfx...), groupIntents...)
+	if err := scriptaudio.VerifyClipStartSFXCoverage(clipWindows, clipStartSFX, overlayGroupSFX, randomSFXOnClipStart, clipStartIntents); err != nil {
+		return audio.CanonicalTimeline{}, audio.CompiledAudioPlan{}, nil, timings, err
+	}
 	planStarted := time.Now()
 	compiled, err := CompileAudioWithIntents(ctx, timeline, profile, policy, bgm, sfx, source)
 	timings.AudioPlanCompileMS = time.Since(planStarted).Milliseconds()

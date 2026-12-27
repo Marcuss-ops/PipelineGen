@@ -8,9 +8,11 @@ package remotejob
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"strings"
 )
 
@@ -64,6 +66,61 @@ func (e *AssetPrewarmConflictError) Error() string {
 
 func (e *AssetPrewarmConflictError) Unwrap() error { return ErrAssetPrewarmContentConflict }
 
+// ErrAssetPrewarmPolicyMissing is the Master's deterministic refusal of a
+// prewarm because no source policy is configured on this origin. Refreshing
+// the signed URL cannot repair it: the next useful step is the capability
+// check and a Master deployment, not another batch.
+var ErrAssetPrewarmPolicyMissing = errors.New("asset prewarm: source policy is not configured")
+
+// AssetPrewarmPolicyError carries only sanitized, machine-readable fields.
+// The raw response body (which may contain a signed URL) is never retained.
+type AssetPrewarmPolicyError struct {
+	StatusCode int
+	Host       string
+	Code       string
+	Reason     string
+	Index      int
+}
+
+func (e *AssetPrewarmPolicyError) Error() string {
+	if e == nil {
+		return ErrAssetPrewarmPolicyMissing.Error()
+	}
+	detail := e.Reason
+	if strings.TrimSpace(detail) == "" {
+		detail = e.Code
+	}
+	return fmt.Sprintf("%s (host=%s code=%s index=%d): %s",
+		ErrAssetPrewarmPolicyMissing.Error(), e.Host, e.Code, e.Index, detail)
+}
+
+func (e *AssetPrewarmPolicyError) Unwrap() error { return ErrAssetPrewarmPolicyMissing }
+
+type assetPrewarmRejectedBody struct {
+	Error  string `json:"error"`
+	Reason string `json:"reason"`
+	Code   string `json:"code"`
+	Index  int    `json:"index"`
+}
+
+func (c *Client) prewarmRejection(statusErr *HTTPStatusError) error {
+	body := assetPrewarmRejectedBody{}
+	_ = json.Unmarshal([]byte(statusErr.Body), &body)
+	code := strings.ToLower(strings.TrimSpace(body.Code))
+	reason := strings.ToLower(strings.TrimSpace(body.Reason))
+	combined := code + " " + reason + " " + strings.ToLower(strings.TrimSpace(body.Error))
+	host := ""
+	if parsed, err := url.Parse(c.BaseURL); err == nil {
+		host = parsed.Host
+	}
+	if strings.Contains(combined, "source policy is not configured") ||
+		strings.Contains(combined, "source_policy_not_configured") ||
+		code == "source_uri_rejected" {
+		return &AssetPrewarmPolicyError{StatusCode: statusErr.StatusCode, Host: host, Code: body.Code, Reason: body.Reason, Index: body.Index}
+	}
+	return fmt.Errorf("asset prewarm rejected by Master (host=%s code=%s reason=%s index=%d)", host, body.Code, body.Reason, body.Index)
+}
+
 // AssetPrewarmReceipt is the enqueue acknowledgement, not a completion
 // receipt. QueuedAssets counts the deduplicated items accepted by the Master.
 type AssetPrewarmReceipt struct {
@@ -103,6 +160,9 @@ func (c *Client) PrewarmAssets(ctx context.Context, req AssetPrewarmRequest) (As
 		var statusErr *HTTPStatusError
 		if errors.As(err, &statusErr) && statusErr.StatusCode == http.StatusConflict {
 			return receipt, &AssetPrewarmConflictError{StatusCode: statusErr.StatusCode, Detail: statusErr.Body}
+		}
+		if errors.As(err, &statusErr) && statusErr.StatusCode == http.StatusBadRequest {
+			return receipt, c.prewarmRejection(statusErr)
 		}
 		return receipt, err
 	}

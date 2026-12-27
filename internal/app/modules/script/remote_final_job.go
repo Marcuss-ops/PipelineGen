@@ -214,9 +214,14 @@ func (a *RemoteFinalJobAdapter) CheckFinalJobCapabilities(ctx context.Context, r
 			return fmt.Errorf("FINAL_JOB_ROUTE_UNAVAILABLE: %w", err)
 		}
 		if needsStock {
-			return a.client.CheckCapabilities(ctx, scriptgen.FinalJobStockSourceCertificationCapability)
+			err := a.client.CheckCapabilities(ctx, scriptgen.FinalJobStockSourceCertificationCapability)
+			if err == nil {
+				a.clearPrewarmPolicySuppressions()
+			}
+			return err
 		}
 	}
+	a.clearPrewarmPolicySuppressions()
 	return nil
 }
 
