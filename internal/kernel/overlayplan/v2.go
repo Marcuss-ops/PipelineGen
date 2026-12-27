@@ -142,6 +142,9 @@ type Canvas struct {
 	LightLeakSeed  string `json:"light_leak_seed,omitempty"`
 	LightLeakMinMS int64  `json:"light_leak_min_ms,omitempty"`
 	LightLeakMaxMS int64  `json:"light_leak_max_ms,omitempty"`
+	// ClipTransitionTypes is the closed family list for clip-cut transitions
+	// (light_leak, flash, dip_to_black). Empty keeps the light-leak family.
+	ClipTransitionTypes []string `json:"clip_transition_types,omitempty"`
 	// SourceHighlightMotions is the certified `phrase.documentary` group: the
 	// compatible pool a source-highlight recipe selects from instead of pinning
 	// `doc_04_archival_source_highlight` on every hit (ANIMRAND-05).

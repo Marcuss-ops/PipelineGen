@@ -42,6 +42,65 @@ type ClipEffectPolicy struct {
 	FadeOutMS *int64 `json:"fade_out_ms,omitempty"`
 }
 
+// Supported transition families for clip_effects.transition.types.
+// `light_leak` selects a certified ChrononTemplate light_leak_v1 motion; the
+// other families are asset-less full-canvas overlays lowered by RenderingGen
+// (FLASH is a white peak, DIP_TO_BLACK fades through black). The set is
+// closed: an unknown type is rejected at validation time.
+const (
+	ClipTransitionLightLeak  = "light_leak"
+	ClipTransitionFlash      = "flash"
+	ClipTransitionDipToBlack = "dip_to_black"
+)
+
+var clipTransitionTypeOrder = []string{
+	ClipTransitionLightLeak,
+	ClipTransitionFlash,
+	ClipTransitionDipToBlack,
+}
+
+// SupportedClipTransitionTypes returns the closed transition family list in
+// stable order.
+func SupportedClipTransitionTypes() []string {
+	return append([]string(nil), clipTransitionTypeOrder...)
+}
+
+// IsSupportedClipTransitionType reports whether name is a closed family.
+func IsSupportedClipTransitionType(name string) bool {
+	name = strings.ToLower(strings.TrimSpace(name))
+	for _, supported := range clipTransitionTypeOrder {
+		if name == supported {
+			return true
+		}
+	}
+	return false
+}
+
+// EffectiveTransitionTypes returns the normalized family list for a
+// transition policy. An omitted list means the existing light-leak family.
+func (p *ClipEffectPolicy) EffectiveTransitionTypes() []string {
+	if p == nil || len(p.Types) == 0 {
+		return []string{ClipTransitionLightLeak}
+	}
+	out := make([]string, 0, len(p.Types))
+	seen := make(map[string]struct{}, len(p.Types))
+	for _, raw := range p.Types {
+		name := strings.ToLower(strings.TrimSpace(raw))
+		if name == "" {
+			continue
+		}
+		if _, dup := seen[name]; dup {
+			continue
+		}
+		seen[name] = struct{}{}
+		out = append(out, name)
+	}
+	if len(out) == 0 {
+		return []string{ClipTransitionLightLeak}
+	}
+	return out
+}
+
 // ClipEffectOverride tunes one clip occurrence. Omitted channels inherit the
 // global rule; supplied lists replace it.
 type ClipEffectOverride struct {
@@ -198,17 +257,40 @@ func ValidateClipEffectsConfig(cfg *ClipEffectsConfig) error {
 			ids = p.MotionIDs
 		}
 		if channel.name == "transition" {
-			for _, typ := range p.Types {
-				if strings.TrimSpace(typ) != "light_leak" {
-					return fmt.Errorf("clip_effects.transition.types contains unsupported type %q", typ)
+			seenTypes := make(map[string]struct{}, len(p.Types))
+			hasNonLightLeak := false
+			for _, raw := range p.Types {
+				typ := strings.ToLower(strings.TrimSpace(raw))
+				if !IsSupportedClipTransitionType(typ) {
+					return fmt.Errorf("clip_effects.transition.types contains unsupported type %q (supported: %s)", raw, strings.Join(SupportedClipTransitionTypes(), ", "))
+				}
+				if _, dup := seenTypes[typ]; dup {
+					return fmt.Errorf("clip_effects.transition.types contains duplicated type %q", raw)
+				}
+				seenTypes[typ] = struct{}{}
+				if typ != ClipTransitionLightLeak {
+					hasNonLightLeak = true
 				}
 			}
-		}
-		if len(ids) == 0 {
+			if len(p.MotionIDs) > 0 && (len(seenTypes) > 0 && !hasTransitionType(seenTypes, ClipTransitionLightLeak)) {
+				return fmt.Errorf("clip_effects.transition.motion_ids requires the light_leak type")
+			}
+			if len(p.MotionIDs) == 0 && len(p.Types) == 0 {
+				return fmt.Errorf("clip_effects.transition requires types or motion_ids")
+			}
+			_ = hasNonLightLeak
+		} else if len(ids) == 0 {
 			return fmt.Errorf("clip_effects.%s requires a non-empty id list", channel.name)
 		}
-		if mode := strings.ToLower(strings.TrimSpace(p.Mode)); mode == string(ClipEffectModeFixed) && len(ids) != 1 {
-			return fmt.Errorf("clip_effects.%s.mode=fixed requires exactly one id", channel.name)
+		if mode := strings.ToLower(strings.TrimSpace(p.Mode)); mode == string(ClipEffectModeFixed) {
+			if channel.name == "transition" {
+				choices := transitionChoiceCount(p)
+				if choices != 1 {
+					return fmt.Errorf("clip_effects.transition.mode=fixed requires exactly one type/motion combination")
+				}
+			} else if len(ids) != 1 {
+				return fmt.Errorf("clip_effects.%s.mode=fixed requires exactly one id", channel.name)
+			}
 		}
 		seen := make(map[string]struct{}, len(ids))
 		for _, id := range ids {
@@ -265,6 +347,27 @@ func ValidateClipEffectsConfig(cfg *ClipEffectsConfig) error {
 		}
 	}
 	return nil
+}
+
+func hasTransitionType(seen map[string]struct{}, name string) bool {
+	_, ok := seen[name]
+	return ok
+}
+
+// transitionChoiceCount counts the deterministic options a fixed transition
+// policy may resolve to. A light-leak family without explicit motion_ids uses
+// one implicit certified-pool choice; each explicit motion_id is one option.
+func transitionChoiceCount(p *ClipEffectPolicy) int {
+	types := p.EffectiveTransitionTypes()
+	choices := 0
+	for _, typ := range types {
+		if typ == ClipTransitionLightLeak && len(p.MotionIDs) > 0 {
+			choices += len(p.MotionIDs)
+		} else {
+			choices++
+		}
+	}
+	return choices
 }
 
 func minClipEffectMS(channel string) int64 {

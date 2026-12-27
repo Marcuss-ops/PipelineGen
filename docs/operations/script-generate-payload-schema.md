@@ -1185,7 +1185,7 @@ segments. Omitting the block preserves the legacy flags byte-for-byte.
     },
     "transition": {
       "enabled": true, "mode": "random", "probability": 1,
-      "types": ["light_leak"],
+      "types": ["light_leak", "flash", "dip_to_black"],
       "motion_ids": ["lightleak_anamorphic_pass", "lightleak_bokeh_pass"],
       "min_ms": 200, "max_ms": 1000
     },
@@ -1205,13 +1205,16 @@ cut; a lower value draws on which cuts to act. Sound and image use independent
 seeds, so changing an SFX never reshuffles the light leaks. A retry with the
 same seed replays the same choices, a new seed produces a new variant. SFX
 durations are adaptive within 100–1000 ms (never crossing the next cut);
-light-leak durations are validated within 200–1000 ms. The only supported
-transition `type` today is `light_leak`; other types require a certified
-renderer and are rejected at ingress. The narrowed motion subset, the
-independent seed and the duration window travel to the overlay compiler in
-`light_leak_motions`, `light_leak_seed`, `light_leak_min_ms` and
-`light_leak_max_ms`, e il planner Rust li usa per una durata deterministica
-per taglio entro la finestra 200-1000 ms.
+light-leak durations are validated within 200–1000 ms. The supported transition
+`types` are the closed set `light_leak`, `flash`, and `dip_to_black`. `flash`
+(white peak) and `dip_to_black` (black peak) are asset-less full-canvas
+overlays lowered as `CLIP_TRANSITION` shape layers with an opacity envelope;
+`motion_ids` applies only to the `light_leak` family. An unknown type is
+rejected at ingress. The narrowed motion subset, the independent seed, the
+duration window and the family list travel to the overlay compiler in
+`light_leak_motions`, `light_leak_seed`, `light_leak_min_ms`,
+`light_leak_max_ms` and `clip_transition_types`, e il planner Rust li usa per
+una scelta deterministica per taglio entro la finestra 200-1000 ms.
 
 `sfx.fade_out_ms` is optional (0–1000 ms, default 40 ms, explicit 0 disables
 it). It is clamped to one third of the cue and compiled as canonical SFX-track

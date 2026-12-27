@@ -54,6 +54,8 @@ func TestClipEffectsValidationFailClosed(t *testing.T) {
 		{"sfx too long", &ClipEffectsConfig{SFX: &ClipEffectPolicy{Enabled: true, Mode: "random", AssetIDs: []string{"a"}, MaxMS: func() *int64 { v := int64(1200); return &v }()}}},
 		{"transition too short", &ClipEffectsConfig{Transition: &ClipEffectPolicy{Enabled: true, Mode: "random", MotionIDs: []string{"m"}, DurationMS: func() *int64 { v := int64(100); return &v }()}}},
 		{"unsupported type", &ClipEffectsConfig{Transition: &ClipEffectPolicy{Enabled: true, Mode: "random", MotionIDs: []string{"m"}, Types: []string{"glitch"}}}},
+		{"motion ids without light leak", &ClipEffectsConfig{Transition: &ClipEffectPolicy{Enabled: true, Mode: "random", MotionIDs: []string{"m"}, Types: []string{"flash"}}}},
+		{"transition fixed with two families", &ClipEffectsConfig{Transition: &ClipEffectPolicy{Enabled: true, Mode: "fixed", Types: []string{"flash", "dip_to_black"}}}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -71,5 +73,27 @@ func TestClipEffectsProbabilityZeroSkipsEveryCut(t *testing.T) {
 		if _, ok := SelectClipEffect(cfg, "sfx", "scene", i, []string{"a"}); ok {
 			t.Fatalf("probability 0 selected at placement %d", i)
 		}
+	}
+}
+
+func TestClipEffectsTransitionFamiliesValidateAndProject(t *testing.T) {
+	cfg := &ClipEffectsConfig{
+		Seed: "families",
+		Transition: &ClipEffectPolicy{Enabled: true, Mode: "random",
+			Types: []string{"light_leak", "flash", "dip_to_black"}},
+	}
+	if err := ValidateClipEffectsConfig(cfg); err != nil {
+		t.Fatalf("valid multi-family transition rejected: %v", err)
+	}
+	got := cfg.Transition.EffectiveTransitionTypes()
+	if len(got) != 3 || got[0] != ClipTransitionLightLeak || got[1] != ClipTransitionFlash || got[2] != ClipTransitionDipToBlack {
+		t.Fatalf("EffectiveTransitionTypes = %v", got)
+	}
+	fixed := &ClipEffectsConfig{Transition: &ClipEffectPolicy{Enabled: true, Mode: "fixed", Types: []string{"flash"}}}
+	if err := ValidateClipEffectsConfig(fixed); err != nil {
+		t.Fatalf("fixed flash rejected: %v", err)
+	}
+	if types := (&ClipEffectPolicy{}).EffectiveTransitionTypes(); len(types) != 1 || types[0] != ClipTransitionLightLeak {
+		t.Fatalf("default transition family = %v, want light_leak", types)
 	}
 }

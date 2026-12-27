@@ -333,7 +333,7 @@ func minSceneMoments(moments map[string]int) (int, string) {
 // coverageKind mirrors the planner's coverage owner: decorative light leaks and
 // full-canvas backgrounds are not editorial cards and cannot mask a desert.
 func coverageKind(item capmodel.OverlayItem) bool {
-	if strings.EqualFold(strings.TrimSpace(item.Kind), "light_leak") {
+	if kind := strings.ToLower(strings.TrimSpace(item.Kind)); kind == "light_leak" || kind == "clip_transition" {
 		return false
 	}
 	switch strings.ToLower(strings.TrimSpace(item.TemplateID)) {

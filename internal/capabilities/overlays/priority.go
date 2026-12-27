@@ -55,7 +55,7 @@ func contentPriorityForTemplateLegacy(item capmodel.OverlayItem) int {
 		return PriorityWord
 	case "IMAGE_OVERLAY", "PRODUCT", "LOGO", "image_popup":
 		return PriorityImage
-	case "LIGHT_LEAK":
+	case "LIGHT_LEAK", "CLIP_TRANSITION":
 		return PriorityEffect
 	default:
 		return PriorityStructural

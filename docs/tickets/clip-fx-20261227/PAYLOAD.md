@@ -33,7 +33,7 @@ indicizzati nel catalogo SFX canonico il 27 dicembre 2026. Dettagli e durate in
     },
     "transition": {
       "enabled": true, "mode": "random", "probability": 1,
-      "types": ["light_leak"],
+      "types": ["light_leak", "flash", "dip_to_black"],
       "motion_ids": ["lightleak_anamorphic_pass", "lightleak_bokeh_pass", "lightleak_diagonal_sweep"],
       "min_ms": 200, "max_ms": 1000
     },
@@ -56,8 +56,13 @@ fuori catalogo viene rifiutato invece di cadere su un suono diverso. Senza
 seed ne viene generata una per nuova variante e va salvata prima del primo
 tentativo: un retry ripete le stesse scelte. SFX e transizioni usano seed
 indipendenti. Le eccezioni ereditano i campi omessi, le liste sostituiscono
-quelle globali. Il primo tipo supportato è `light_leak`; altri tipi richiedono
-capacità certificate.
+quelle globali. Tipi supportati (insieme chiuso): `light_leak`, `flash`, `dip_to_black`.
+`light_leak` usa le motion certificate in `motion_ids`; `flash` e
+`dip_to_black` sono overlay full-canvas senza asset (picco bianco o nero sul
+taglio). `motion_ids` è valido solo con il tipo `light_leak`; un tipo
+sconosciuto viene rifiutato al preflight. Il planner sceglie la famiglia in
+modo deterministico dal seed `clip_effects.transition`, quindi un retry ripete
+la stessa scelta.
 
 `gain_db` è applicato all'evento SFX del piano (non viene sostituito dal
 default di politica) e per gli asset con lead-in silenzioso la finestra parte

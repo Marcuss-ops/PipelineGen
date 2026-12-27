@@ -154,6 +154,7 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 		LightLeakSeed:              clipEffectsLightLeakSeed(canvas),
 		LightLeakMinMS:             clipEffectsLightLeakMinMS(canvas),
 		LightLeakMaxMS:             clipEffectsLightLeakMaxMS(canvas),
+		ClipTransitionTypes:        clipEffectsTransitionTypes(canvas),
 		SourceHighlightMotions:     sourceHighlightMotions,
 		ImageMotions:               imageMotions,
 		ImageWithTextMotions:       append([]string(nil), canvas.ImageWithTextMotions...),
@@ -718,6 +719,16 @@ func clipEffectsLightLeakMaxMS(canvas OverlayCanvasSpec) int64 {
 		return 0
 	}
 	return *canvas.ClipEffects.Transition.MaxMS
+}
+
+// clipEffectsTransitionTypes projects the closed transition family list to the
+// Rust planner. An absent transition channel keeps the field empty so the
+// legacy light-leak default remains untouched.
+func clipEffectsTransitionTypes(canvas OverlayCanvasSpec) []string {
+	if canvas.ClipEffects == nil || canvas.ClipEffects.Transition == nil || !canvas.ClipEffects.Transition.Enabled {
+		return nil
+	}
+	return canvas.ClipEffects.Transition.EffectiveTransitionTypes()
 }
 
 func clipEffectsLightLeakOnClipStart(canvas OverlayCanvasSpec) bool {
