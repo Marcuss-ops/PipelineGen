@@ -156,6 +156,18 @@ func (h *HandlerGenerate) collectPreflightSubtitles(ctx context.Context, reqs []
 	if h == nil || report == nil {
 		return
 	}
+	type subProbeBinding struct {
+		checkIndex int
+		language   string
+		clipID     string
+		scene      string
+		windowed   bool
+		key        string
+	}
+	var bindings []subProbeBinding
+	var batchReqs []SubtitleProbeRequest
+	seen := make(map[string]struct{})
+	batch, batchOK := h.preflightSubtitles.(ClipSubtitleBatchProber)
 	for i := range reqs {
 		req := reqs[i]
 		if !req.NeedSpeech {
@@ -184,28 +196,95 @@ func (h *HandlerGenerate) collectPreflightSubtitles(ctx context.Context, reqs []
 		}
 		for _, window := range windows {
 			for _, language := range languages {
-				var err error
-				if windowed, ok := h.preflightSubtitles.(scriptgen.ClipWindowSubtitleProber); ok && window.DurationMS > 0 {
-					err = windowed.ProbeClipSubtitleWindow(ctx, req.ClipID, language, window.StartMS, window.StartMS+window.DurationMS)
-				} else {
-					err = h.preflightSubtitles.ProbeClipSubtitle(ctx, req.ClipID, language)
+				binding := subProbeBinding{
+					checkIndex: i,
+					language:   language,
+					clipID:     req.ClipID,
+					scene:      window.SceneID,
+					windowed:   window.DurationMS > 0,
 				}
-				if err == nil {
+				if binding.windowed {
+					binding.key = fmt.Sprintf("%s|%s|%d|%d", req.ClipID, language, window.StartMS, window.StartMS+window.DurationMS)
+				} else {
+					binding.key = fmt.Sprintf("%s|%s|windowless", req.ClipID, language)
+				}
+				bindings = append(bindings, binding)
+				if _, dup := seen[binding.key]; dup {
 					continue
 				}
-				if i < len(checks) {
-					where := window.SceneID
-					if where != "" {
-						err = fmt.Errorf("scene %s: %w", where, err)
+				seen[binding.key] = struct{}{}
+				if batchOK {
+					startMS, endMS := int64(0), int64(0)
+					if binding.windowed {
+						startMS = window.StartMS
+						endMS = window.StartMS + window.DurationMS
 					}
-					checks[i].Problems = append(checks[i].Problems, err.Error())
-					checks[i].OK = false
-				} else {
-					report.Errors = append(report.Errors, "asset "+req.ClipID+": "+err.Error())
+					batchReqs = append(batchReqs, SubtitleProbeRequest{
+						ClipID: req.ClipID, Language: language, StartMS: startMS, EndMS: endMS,
+					})
 				}
 			}
 		}
 	}
+	batchErrs := map[string]error{}
+	if batchOK && len(batchReqs) > 0 {
+		errs, err := batch.ProbeClipSubtitleWindows(ctx, batchReqs)
+		if err == nil {
+			batchErrs = errs
+		} else {
+			batchOK = false
+		}
+	}
+	for _, binding := range bindings {
+		var err error
+		if batchOK {
+			if batchErr, ok := batchErrs[binding.key]; ok {
+				err = batchErr
+			}
+		} else if binding.windowed {
+			if windowed, ok := h.preflightSubtitles.(scriptgen.ClipWindowSubtitleProber); ok {
+				key := strings.Split(binding.key, "|")
+				_ = key
+				err = windowed.ProbeClipSubtitleWindow(ctx, binding.clipID, binding.language, parseKeyStart(binding.key), parseKeyEnd(binding.key))
+			} else {
+				err = h.preflightSubtitles.ProbeClipSubtitle(ctx, binding.clipID, binding.language)
+			}
+		} else {
+			err = h.preflightSubtitles.ProbeClipSubtitle(ctx, binding.clipID, binding.language)
+		}
+		if err == nil {
+			continue
+		}
+		if binding.checkIndex < len(checks) {
+			if binding.scene != "" {
+				err = fmt.Errorf("scene %s: %w", binding.scene, err)
+			}
+			checks[binding.checkIndex].Problems = append(checks[binding.checkIndex].Problems, err.Error())
+			checks[binding.checkIndex].OK = false
+		} else {
+			report.Errors = append(report.Errors, "asset "+binding.clipID+": "+err.Error())
+		}
+	}
+}
+
+func parseKeyStart(key string) int64 {
+	parts := strings.Split(key, "|")
+	if len(parts) != 4 {
+		return 0
+	}
+	var value int64
+	fmt.Sscanf(parts[2], "%d", &value)
+	return value
+}
+
+func parseKeyEnd(key string) int64 {
+	parts := strings.Split(key, "|")
+	if len(parts) != 4 {
+		return 0
+	}
+	var value int64
+	fmt.Sscanf(parts[3], "%d", &value)
+	return value
 }
 
 // collectFinalJobPlanDryRun publishes the boundary of the final-job verdict.

@@ -21,6 +21,22 @@ func NewRecentFailedSubmitsAdapter(store *sqlitejobs.SQLiteStore) scriptapi.Rece
 	return &recentFailedSubmitsAdapter{store: store}
 }
 
+// RecentSubmits satisfies the unified SubmissionLedger port with one query.
+func (a *recentFailedSubmitsAdapter) RecentSubmits(ctx context.Context, project string, since time.Time, limit int) ([]scriptapi.SubmissionRecord, error) {
+	rows, err := a.store.RecentSubmits(ctx, project, since, limit)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]scriptapi.SubmissionRecord, 0, len(rows))
+	for _, row := range rows {
+		out = append(out, scriptapi.SubmissionRecord{
+			JobID: row.JobID, Status: row.Status,
+			PayloadSHA256: row.PayloadSHA256, CreatedAt: row.CreatedAt,
+		})
+	}
+	return out, nil
+}
+
 func (a *recentFailedSubmitsAdapter) RecentPayloadSubmits(ctx context.Context, project string, since time.Time, limit int) ([]scriptapi.DuplicatePayloadHit, error) {
 	rows, err := a.store.RecentPayloadSubmits(ctx, project, since, limit)
 	if err != nil {

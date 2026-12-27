@@ -38,6 +38,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	opsapp "github.com/Marcuss-ops/PipelineGen/internal/capabilities/operations"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -99,7 +100,7 @@ func writeGenerateSubmitError(c *gin.Context, err error) {
 		c.JSON(http.StatusConflict, gin.H{
 			"ok":    false,
 			"error": "Idempotency-Key reused with different payload",
-			"code":  "IDEMPOTENCY_KEY_CONFLICT",
+			"code":  contract.CodeIdempotencyConflict,
 		})
 		return
 	}
@@ -114,7 +115,7 @@ func writeGenerateSubmitError(c *gin.Context, err error) {
 		"error": "operations submission failed",
 		"cause": gin.H{
 			"stage":  "submission",
-			"code":   "SCRIPT_GENERATION_SUBMISSION_FAILED",
+			"code":   contract.CodeSubmissionFailed,
 			"reason": fmt.Sprintf("%v", err),
 		},
 	})

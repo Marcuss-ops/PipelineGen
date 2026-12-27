@@ -44,6 +44,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
@@ -136,7 +137,7 @@ func bindGenerateEnvelope(c *gin.Context, validator *gencore.PayloadValidator) (
 		c.JSON(status, gin.H{
 			"ok": false,
 			"error": gin.H{
-				"code":      "INVALID_PAYLOAD",
+				"code":      contract.CodeInvalidPayload,
 				"message":   err.Error(),
 				"stage":     "request.validation",
 				"retryable": false,
@@ -218,7 +219,7 @@ func bindGeneratePreflightError(c *gin.Context, err error) {
 		return
 	}
 	c.JSON(http.StatusBadRequest, gin.H{"ok": false, "error": gin.H{
-		"code": "INVALID_PAYLOAD", "message": err.Error(),
+		"code": contract.CodeInvalidPayload, "message": err.Error(),
 		"stage": "request.validation", "retryable": false,
 	}})
 }
@@ -239,7 +240,7 @@ func validateIdempotencyKey(c *gin.Context) (string, bool) {
 		c.JSON(http.StatusBadRequest, gin.H{
 			"ok":    false,
 			"error": "Idempotency-Key header is required",
-			"code":  "IDEMPOTENCY_KEY_REQUIRED",
+			"code":  contract.CodeIdempotencyRequired,
 		})
 		return "", false
 	}
@@ -247,7 +248,7 @@ func validateIdempotencyKey(c *gin.Context) (string, bool) {
 		c.JSON(http.StatusBadRequest, gin.H{
 			"ok":    false,
 			"error": "Idempotency-Key must be printable ASCII and at most 255 characters",
-			"code":  "INVALID_IDEMPOTENCY_KEY",
+			"code":  contract.CodeInvalidIdempotencyKey,
 		})
 		return "", false
 	}
@@ -275,7 +276,7 @@ func bindGenerateEnvelopeForSubmit(c *gin.Context, validator *gencore.PayloadVal
 	c.JSON(http.StatusUnprocessableEntity, gin.H{
 		"ok": false,
 		"error": gin.H{
-			"code":      "SEMANTIC_VALIDATION_FAILED",
+			"code":      contract.CodeSemanticValidationFailed,
 			"message":   strings.Join(findings, "; "),
 			"stage":     "request.validation",
 			"retryable": false,

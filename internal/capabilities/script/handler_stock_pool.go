@@ -14,6 +14,8 @@ import (
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/gin-gonic/gin"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
 )
 
 // stockSubmissionErrors is the submit-path half of the stock gate. Ticket 47
@@ -41,7 +43,7 @@ func writeStockSubmissionError(c *gin.Context, problems []string) {
 	c.JSON(http.StatusUnprocessableEntity, gin.H{
 		"ok": false,
 		"error": gin.H{
-			"code":      "STOCK_VALIDATION_FAILED",
+			"code":      contract.CodeStockValidation,
 			"message":   strings.Join(problems, "; "),
 			"stage":     "request.validation",
 			"retryable": false,

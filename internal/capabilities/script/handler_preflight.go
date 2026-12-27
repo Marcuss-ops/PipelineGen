@@ -45,6 +45,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/gate"
+
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/payloadcheck"
@@ -102,6 +105,25 @@ type AssetPreflightFact struct {
 // failure, never an empty success. A non-nil error means "not verified".
 type AssetPreflightReader interface {
 	PreflightAssetFacts(ctx context.Context, clipID string) (fact AssetPreflightFact, found bool, err error)
+}
+
+// AssetPreflightBatchReader is the optional batch extension: one indexed query
+// for every clip id instead of N round-trips (SG-04).
+type AssetPreflightBatchReader interface {
+	PreflightAssetFactsBatch(ctx context.Context, ids []string) (map[string]AssetPreflightFact, error)
+}
+
+// SubtitleProbeRequest names one windowed subtitle probe (SG-04).
+type SubtitleProbeRequest struct {
+	ClipID   string
+	Language string
+	StartMS  int64
+	EndMS    int64
+}
+
+// ClipSubtitleBatchProber is the optional batch extension for subtitle probes.
+type ClipSubtitleBatchProber interface {
+	ProbeClipSubtitleWindows(ctx context.Context, reqs []SubtitleProbeRequest) (map[string]error, error)
 }
 
 // Stock reference kinds are owned by the kernel walker (CollectStockReferences);
@@ -385,6 +407,9 @@ type preflightReport struct {
 	StockRefs int                   `json:"stock_refs"`
 	Stock     []stockPreflightCheck `json:"stock,omitempty"`
 	Errors    []string              `json:"errors,omitempty"`
+	// GateErrors is the typed projection of Errors: every blocking gate carries
+	// a stable contract code so clients do not parse message prefixes.
+	GateErrors []contract.GateError `json:"gate_errors,omitempty"`
 	// DuplicateRetry is "verified" when the retry-budget ledger answered and
 	// "unverified" when no reader is wired. It is audit metadata, not a
 	// warning: an unwired guard is not a payload defect.
@@ -429,6 +454,8 @@ type preflightReport struct {
 	// SemanticEngine is the verdict of the engine probe: "ok" or the failure
 	// code. Empty means the route has no probe wired and proves nothing.
 	SemanticEngine string `json:"semantic_engine,omitempty"`
+	// SemanticEngines carries the per-language probe verdict (SG-07).
+	SemanticEngines map[string]string `json:"semantic_engines,omitempty"`
 
 	// BackgroundFallbackFrom names the first plate the policy had to skip
 	// because it was not materializable. It is empty when the preferred plate
@@ -608,6 +635,16 @@ func (h *HandlerGenerate) buildPreflightReport(ctx context.Context, env *scriptp
 	// run spends LLM/TTS/render time. payloadlint keeps the advisory band.
 	report.Errors = append(report.Errors, payloadcheck.SubmissionErrors(env)...)
 	report.Warnings = append(report.Warnings, payloadcheck.SubmissionWarnings(env)...)
+	// A green preflight warms the SAME gate cache /generate reads (SG-03): a
+	// direct generate with the same payload identity reuses this verdict instead
+	// of repeating the reader I/O.
+	if key := gateCacheKey(env); key != "" && len(report.Errors) == 0 {
+		h.gateCache.Put(key, gate.Report{
+			PayloadSHA256: scriptpkg.CanonicalPayloadSHA256(env),
+			Verified:      true,
+		})
+	}
+	report.GateErrors = gateErrorsFromMessages(report.Errors)
 	report.OK = len(report.Errors) == 0 && !report.Unverified
 	report.Verified = !report.Unverified
 	return report

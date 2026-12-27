@@ -10,6 +10,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
@@ -39,6 +40,21 @@ type RecentFailedSubmit struct {
 // check explicitly unverified; it never silently approves a third attempt.
 type RecentFailedSubmitReader interface {
 	RecentFailedSubmits(ctx context.Context, project string, since time.Time, limit int) ([]RecentFailedSubmit, error)
+}
+
+// SubmissionRecord is one row of the unified submission ledger (SG-08).
+type SubmissionRecord struct {
+	JobID         string
+	Status        string
+	PayloadSHA256 string
+	CreatedAt     time.Time
+}
+
+// SubmissionLedger reads failed, active and succeeded submissions for a
+// project in one query. Adapters that implement it replace the two legacy
+// probes.
+type SubmissionLedger interface {
+	RecentSubmits(ctx context.Context, project string, since time.Time, limit int) ([]SubmissionRecord, error)
 }
 
 // DuplicatePayloadHit is one active or successful job matching the submitted
@@ -176,15 +192,15 @@ func (h *HandlerGenerate) activeDuplicatePayloadProblems(ctx context.Context, en
 // of unchanged bytes. It is deliberately a distinct code from the stock gate
 // so an operator can tell "fix the payload" from "fix the source registry".
 func writeDuplicateRetrySubmissionError(c *gin.Context, problems []string) {
-	code := "DUPLICATE_RETRY_LIMIT"
+	code := contract.CodeDuplicateRetry
 	if len(problems) > 0 {
 		switch {
 		case strings.HasPrefix(problems[0], "DUPLICATE_PAYLOAD_ACTIVE:"):
-			code = "DUPLICATE_PAYLOAD_ACTIVE"
+			code = contract.CodeDuplicatePayloadActive
 		case strings.HasPrefix(problems[0], "DUPLICATE_PAYLOAD_SUCCEEDED:"):
-			code = "DUPLICATE_PAYLOAD_SUCCEEDED"
+			code = contract.CodeDuplicatePayloadSucceeded
 		case strings.HasPrefix(problems[0], "DUPLICATE_PAYLOAD_UNVERIFIED:"):
-			code = "DUPLICATE_PAYLOAD_UNVERIFIED"
+			code = contract.CodeDuplicatePayloadUnverified
 		}
 	}
 	if c != nil {
@@ -207,3 +223,84 @@ func writeDuplicateRetrySubmissionError(c *gin.Context, problems []string) {
 		},
 	})
 }
+
+// duplicateProblems returns the combined duplicate-retry and duplicate-payload
+// verdicts from ONE ledger read per project (SG-08). The canonical payload hash
+// is computed by the caller and passed in.
+func (h *HandlerGenerate) duplicateProblems(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2, sha string) []string {
+	if h == nil || env == nil || h.preflightRecentFailures == nil {
+		return nil
+	}
+	if sha == "" {
+		sha = scriptpkg.CanonicalPayloadSHA256(env)
+	}
+	if sha == "" {
+		return nil
+	}
+	projects := projectNames(env)
+	since := time.Now().UTC().Add(-DuplicateRetryWindow)
+
+	if ledger, ok := h.preflightRecentFailures.(SubmissionLedger); ok {
+		var problems []string
+		for _, project := range projects {
+			records, err := ledger.RecentSubmits(ctx, project, since, 64)
+			if err != nil {
+				problems = append(problems, fmt.Sprintf(
+					"DUPLICATE_RETRY_UNVERIFIED: %s: non è possibile leggere i tentativi falliti recenti: %v", project, err))
+				continue
+			}
+			problems = append(problems, duplicateProblemsFromRecords(project, sha, records)...)
+		}
+		return problems
+	}
+
+	// Compatibility fallback for adapters that only implement the legacy ports.
+	problems := h.duplicateRetryProblems(ctx, env)
+	return append(problems, h.activeDuplicatePayloadProblems(ctx, env)...)
+}
+
+func projectNames(env *scriptpkg.GenerationEnvelopeV2) []string {
+	projects := make(map[string]struct{})
+	for index := range env.Items {
+		if project := strings.TrimSpace(env.Items[index].Project); project != "" {
+			projects[project] = struct{}{}
+		}
+	}
+	names := make([]string, 0, len(projects))
+	for project := range projects {
+		names = append(names, project)
+	}
+	sort.Strings(names)
+	return names
+}
+
+// duplicateProblemsFromRecords applies the status switch once over one ledger
+// result set, preserving the exact codes and messages of the legacy guards.
+func duplicateProblemsFromRecords(project, sha string, records []SubmissionRecord) []string {
+	failed := 0
+	var problems []string
+	for _, record := range records {
+		if !strings.EqualFold(strings.TrimSpace(record.PayloadSHA256), sha) {
+			continue
+		}
+		status := strings.ToUpper(strings.TrimSpace(record.Status))
+		switch status {
+		case "FAILED", "CANCELLED":
+			failed++
+		case "QUEUED", "RUNNING", "SCHEDULED", "LEASED", "FINALIZING":
+			problems = append(problems, fmt.Sprintf("DUPLICATE_PAYLOAD_ACTIVE: %s ha già il job %s in stato %s con payload_sha256=%s", project, record.JobID, status, sha[:16]))
+		case "SUCCEEDED":
+			problems = append(problems, fmt.Sprintf("DUPLICATE_PAYLOAD_SUCCEEDED: %s ha già il job %s SUCCEEDED con payload_sha256=%s", project, record.JobID, sha[:16]))
+		}
+	}
+	if failed >= DuplicateRetryMaxAttempts {
+		problems = append(problems, fmt.Sprintf(
+			"DUPLICATE_RETRY_LIMIT: %s ha già %d tentativi terminali falliti con lo stesso payload_sha256=%s nelle ultime %s; correggi il payload o attendi prima di rilanciare",
+			project, failed, sha[:16], DuplicateRetryWindow))
+	}
+	return problems
+}
+
+// writeDuplicateRetrySubmissionError is the canonical 422 for a third submit
+// of unchanged bytes. It is deliberately a distinct code from the stock gate
+// so an operator can tell "fix the payload" from "fix the source registry".

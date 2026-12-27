@@ -57,6 +57,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"sync"
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
@@ -138,6 +139,13 @@ type HandlerGenerate struct {
 	// the preflight can refuse a certified impossibility (Remy + it-IT) before
 	// TTS. nil leaves the check to the runner's fail-closed gate.
 	voiceForLanguage func(language string) string
+	// semanticProbeCache caches the semantic engine probe verdict per language
+	// (SG-06). Lazily initialised so bare test structs keep working.
+	semanticProbeOnce  sync.Once
+	semanticProbeCache *probeCache
+	// gateCache shares the immutable SubmissionGate verdict between /preflight
+	// and /generate for the same payload identity (SG-03).
+	gateCache *submissionGateCache
 }
 
 // NewHandlerGenerate constructs the handler from the canonical deps.
@@ -179,6 +187,7 @@ func NewHandlerGenerate(
 		log:          log,
 		validator:    validator,
 		preflight:    researchPreflight,
+		gateCache:    newSubmissionGateCache(gateReportTTL),
 	}
 }
 
@@ -227,36 +236,11 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 		return
 	}
 
-	// Stock sources must resolve in the registry the final-job handoff reads;
-	// otherwise the run dies in PUBLISHING_DOCUMENTS after the render (tickets
-	// 50/54). Apply the same gate the preflight reports, at the submit boundary.
-	if problems := h.stockSubmissionErrors(c.Request.Context(), cmd.Envelope); len(problems) > 0 {
-		writeStockSubmissionError(c, problems)
-		return
-	}
-
-	// Deterministic contract gates are submit-side, not preflight-only: calling
-	// /generate directly must not start a run that is guaranteed to fail after
-	// TTS/render (stock pool with two folders, narration shorter than the
-	// declared minimum).
-	{
-		var report preflightReport
-		collectFinalJobStockPoolIdentity(cmd.Envelope, &report)
-		collectDurationBudget(cmd.Envelope, &report)
-		collectFinalJobCapabilities(c.Request.Context(), cmd.Envelope, &report)
-		if len(report.Errors) > 0 {
-			writeStockSubmissionError(c, report.Errors)
-			return
-		}
-	}
-
-	// The retry-budget gate is submit-side as well: a preflight-only guard is
-	// bypassable by calling /generate directly. Two terminal failures with the
-	// same canonical bytes are enough to stop the third longform queue entry.
-	problems := h.duplicateRetryProblems(c.Request.Context(), cmd.Envelope)
-	problems = append(problems, h.activeDuplicatePayloadProblems(c.Request.Context(), cmd.Envelope)...)
-	if len(problems) > 0 {
-		writeDuplicateRetrySubmissionError(c, problems)
+	// Unified submission gate: the same immutable verdict /preflight reports,
+	// cached by canonical payload identity so a direct /generate after a green
+	// preflight does not repeat the reader I/O.
+	if report := h.evaluateSubmissionGate(c.Request.Context(), cmd.Envelope); len(report.Errors) > 0 {
+		writeGateErrors(c, report.Errors)
 		return
 	}
 

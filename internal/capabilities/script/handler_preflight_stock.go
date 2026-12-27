@@ -297,6 +297,27 @@ func (h *HandlerGenerate) checkPreflightAssets(ctx context.Context, reqs []scrip
 	if len(reqs) == 0 {
 		return []assetPreflightCheck{}
 	}
+	// One batch lookup for every unique clip id when the reader supports it.
+	if batch, ok := h.preflightAssets.(AssetPreflightBatchReader); ok {
+		ids := make([]string, 0, len(reqs))
+		seen := make(map[string]struct{}, len(reqs))
+		for _, req := range reqs {
+			if _, dup := seen[req.ClipID]; dup {
+				continue
+			}
+			seen[req.ClipID] = struct{}{}
+			ids = append(ids, req.ClipID)
+		}
+		facts, err := batch.PreflightAssetFactsBatch(ctx, ids)
+		if err == nil {
+			results := make([]assetPreflightCheck, 0, len(reqs))
+			for _, req := range reqs {
+				fact, found := facts[req.ClipID]
+				results = append(results, preflightAssetCheckWithFact(req, fact, found, nil))
+			}
+			return results
+		}
+	}
 	const maxParallel = 8
 	// Bounded worker pool from pkg/concurrent: the transport package must not
 	// spawn raw goroutines (TestStaticGate_NoConcreteInfrastructureInTransport).
@@ -315,6 +336,15 @@ func preflightAssetCheck(ctx context.Context, reader AssetPreflightReader, req s
 		return check
 	}
 	fact, found, err := reader.PreflightAssetFacts(ctx, req.ClipID)
+	return preflightAssetCheckWithFactErr(req, fact, found, err)
+}
+
+func preflightAssetCheckWithFact(req scriptpkg.ClipRequirement, fact AssetPreflightFact, found bool, factErr error) (check assetPreflightCheck) {
+	return preflightAssetCheckWithFactErr(req, fact, found, factErr)
+}
+
+func preflightAssetCheckWithFactErr(req scriptpkg.ClipRequirement, fact AssetPreflightFact, found bool, err error) (check assetPreflightCheck) {
+	check = assetPreflightCheck{ClipID: req.ClipID, Scenes: append([]string(nil), req.Scenes...)}
 	if err != nil {
 		// TP-02: a probe timeout is a named operational verdict; the old
 		// generic message made the operator re-run instead of checking the
