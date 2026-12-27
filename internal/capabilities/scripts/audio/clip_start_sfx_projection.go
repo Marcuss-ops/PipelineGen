@@ -54,6 +54,12 @@ func ClipStartWindowsFromTimeline(timeline audio.CanonicalTimeline) []ClipStartW
 				continue
 			}
 			startUS := segment.TimelineStartUS + clip.TimelineOffsetUS
+			if segment.DurationUS > 0 && clip.TimelineOffsetUS >= segment.DurationUS {
+				continue
+			}
+			if timeline.DurationUS > 0 && usToSFXMS(startUS)*1000 >= timeline.DurationUS {
+				continue
+			}
 			durationUS := clip.TimelineDurationUS
 			if durationUS <= 0 {
 				durationUS = clip.SourceDurationUS
@@ -61,13 +67,17 @@ func ClipStartWindowsFromTimeline(timeline audio.CanonicalTimeline) []ClipStartW
 			if durationUS <= 0 {
 				durationUS = segment.DurationUS - clip.TimelineOffsetUS
 			}
+			endUS := startUS + durationUS
+			if timeline.DurationUS > 0 && endUS > timeline.DurationUS {
+				endUS = timeline.DurationUS
+			}
 			windows = append(windows, ClipStartWindow{
 				SceneID:        segment.ID,
 				SceneIndex:     segment.Index,
 				PlacementIndex: i,
 				AssetID:        assetID,
 				StartUS:        startUS,
-				EndUS:          startUS + durationUS,
+				EndUS:          endUS,
 				Freeze:         clip.Freeze,
 			})
 		}
@@ -125,6 +135,12 @@ func VisualClipStartsForTimeline(timeline audio.CanonicalTimeline, result contra
 				continue
 			}
 			startUS := segment.TimelineStartUS + clip.TimelineOffsetUS
+			if segment.DurationUS > 0 && clip.TimelineOffsetUS >= segment.DurationUS {
+				continue
+			}
+			if timeline.DurationUS > 0 && usToSFXMS(startUS)*1000 >= timeline.DurationUS {
+				continue
+			}
 			durationUS := clip.TimelineDurationUS
 			if durationUS <= 0 {
 				durationUS = clip.SourceDurationUS
@@ -132,13 +148,17 @@ func VisualClipStartsForTimeline(timeline audio.CanonicalTimeline, result contra
 			if durationUS <= 0 {
 				durationUS = segment.DurationUS - clip.TimelineOffsetUS
 			}
+			endUS := startUS + durationUS
+			if timeline.DurationUS > 0 && endUS > timeline.DurationUS {
+				endUS = timeline.DurationUS
+			}
 			windows = append(windows, ClipStartWindow{
 				SceneID:        visualID,
 				SceneIndex:     segment.Index,
 				PlacementIndex: i,
 				AssetID:        assetID,
 				StartUS:        startUS,
-				EndUS:          startUS + durationUS,
+				EndUS:          endUS,
 				Freeze:         clip.Freeze,
 			})
 		}
