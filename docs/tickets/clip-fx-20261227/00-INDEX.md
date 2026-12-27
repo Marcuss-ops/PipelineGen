@@ -10,7 +10,7 @@ Aggiornamento del 27 dicembre: CF-01, CF-02 e CF-04 sono RISOLTI nel codice con 
 | [CF-02](CF-02.md) | P0 | **RISOLTO-CODICE** — gate A/V post-mux entro un frame |
 | [CF-03](CF-03.md) | P1 | **PARZIALE** — report/edges sulla sorgente; applicazione al piano residua |
 | [CF-04](CF-04.md) | P1 | **RISOLTO-CODICE** — blocco `clip_effects` e selezione per occorrenza |
-| [CF-05](CF-05.md) | P1 | **PARZIALE** — durata 100-1000 ms; fade e prova PCM residui |
+| [CF-05](CF-05.md) | P1 | **RISOLTO-CODICE** — durata adattiva, fade e prova PCM decodificato |
 | [CF-06](CF-06.md) | P1 | **RISOLTO-CODICE** — request + compiler Rust aggiornati; prova frame residua |
 | [CF-07](CF-07.md) | P1 | **PARZIALE** — receipt e gate attivi; A/B decodificato residuo |
 
@@ -23,6 +23,5 @@ CF-01, 02 e la misurazione di CF-03 si possono affrontare sul Producer. CF-04 de
 go test ./internal/... -count=1
 ```
 
-Nessun pacchetto in `internal/` risulta in failing state. I residui indicati
-nei ticket PARZIALI richiedono modifiche al renderer Rust (fade/PFM,
-light-leak timing) o un job reale con misure sui frame/PCM decodificati.
+Nessun pacchetto in `internal/` risulta in failing state. Il PCM decodificato è ora verificato automaticamente per gli SFX; restano un
+job canarino reale e la prova visiva A/B sui frame dei light leak.

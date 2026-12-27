@@ -1181,7 +1181,7 @@ segments. Omitting the block preserves the legacy flags byte-for-byte.
     "sfx": {
       "enabled": true, "mode": "random", "probability": 1,
       "asset_ids": ["whoosh1", "whoosh2"],
-      "min_ms": 100, "max_ms": 1000, "gain_db": -6
+      "min_ms": 100, "max_ms": 1000, "gain_db": -6, "fade_out_ms": 40
     },
     "transition": {
       "enabled": true, "mode": "random", "probability": 1,
@@ -1213,13 +1213,22 @@ independent seed and the duration window travel to the overlay compiler in
 `light_leak_max_ms`, e il planner Rust li usa per una durata deterministica
 per taglio entro la finestra 200-1000 ms.
 
+`sfx.fade_out_ms` is optional (0–1000 ms, default 40 ms, explicit 0 disables
+it). It is clamped to one third of the cue and compiled as canonical SFX-track
+automation (5 ms attack, release up to half the cue), so the release shape is
+audible in the decoded master and auditable in the plan. The receipt records
+`sfx_fade_out_us` per cut.
+
 At the final-job boundary `clip_effects_receipt` records, per cut, whether the
 channel was disabled, excluded, planned, rendered or impossible, and it blocks
 delivery when a mandatory cue is absent from the compiled audio plan, when the
 overlay plan is empty despite a requested transition, or when the A/V drift
 exceeds one 24fps frame. Frame-level A/B proof (decoded PCM and frames with and
 without effects) is a separate certification step and is not claimed by the
-receipt alone.
+receipt alone. When the final audio has a local path, `CertifyClipEffectsAudio`
+also decodes each SFX window with ffmpeg/astats and compares its RMS against
+the pre-cut bed; a mandatory cue that is not above −55 dBFS and at least 2 dB
+above the bed blocks delivery.
 
 `items[].clip_silence_edges` is the optional source-side silence policy
 (`off|report|edges`, `threshold_db`, `min_ms`, `margin_ms`, `clip_ids`).
