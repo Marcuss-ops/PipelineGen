@@ -104,6 +104,14 @@ type VidRushDriveLinkWaiter interface {
 	AwaitDriveLink(context.Context, string, time.Duration) (string, error)
 }
 
+// VidRushDrivePublicationPolicy reports whether the active deployment policy
+// requires a Drive link for this materialized candidate. The payload flag is
+// only intent; deployments using deliverables-only publication may keep entity
+// images in the local content-addressed store for rendering.
+type VidRushDrivePublicationPolicy interface {
+	RequiresDrivePublication(scriptpkg.SegmentAssetCandidate, bool) bool
+}
+
 // VidRushCachePort is the durable L2 cache for provider discovery and
 // materialization. Implementations belong to infrastructure; processors only
 // exchange JSON payloads through this typed port so warm replay survives a

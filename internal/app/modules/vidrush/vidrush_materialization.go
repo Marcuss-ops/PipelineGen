@@ -397,6 +397,17 @@ func (f *vidRushArtifactFinalizer) drivePolicyIsHistorical() bool {
 	return reporter.DrivePolicy().Mode != finalization.DrivePolicyDeliverables
 }
 
+// RequiresDrivePublication exposes the same effective policy decision to the
+// VidRush processor. In particular, the payload's historical upload flag must
+// not make an intermediate entity image wait for a Drive projection when the
+// deployment publishes deliverables only.
+func (f *vidRushArtifactFinalizer) RequiresDrivePublication(candidate scriptpkg.SegmentAssetCandidate, requested bool) bool {
+	if f == nil {
+		return requested
+	}
+	return artifactRequireDrive(candidate, requested, f.drivePolicyIsHistorical())
+}
+
 // entityImageLibraryDestination resolves the canonical image library location of
 // an entity image: <imagesRoot>/<canonical-entity-slug>. It returns ok=false
 // when the artifact is not an entity image, when its name yields no canonical
