@@ -151,41 +151,64 @@ func clipStartAttackSkipMS(assetID string, windowMS int64) int64 {
 // with a set of clip IDs that already carry an explicit cue. It keeps the
 // explicit choice authoritative while still covering every other real clip.
 func RandomClipStartSFXIntentsWithPoolExcluding(timeline capabilityaudio.CanonicalTimeline, pool []string, excludedClipIDs []string) []scriptpkg.SoundEffectIntent {
+	return RandomClipStartSFXIntentsForWindows(ClipStartWindowsFromTimeline(timeline), pool, excludedClipIDs)
+}
+
+// RandomClipStartSFXIntentsForWindows is the window-based random clip-start
+// lane. It is the same selector the audio-only compiler and the prefetch use,
+// so the asset chosen at compile time is the asset that was prefetched.
+func RandomClipStartSFXIntentsForWindows(windows []ClipStartWindow, pool []string, excludedClipIDs []string) []scriptpkg.SoundEffectIntent {
 	excluded := make(map[string]struct{}, len(excludedClipIDs))
 	for _, clipID := range excludedClipIDs {
 		if clipID = strings.TrimSpace(clipID); clipID != "" {
 			excluded[clipID] = struct{}{}
 		}
 	}
+	timeline := windowSelectionTimeline(windows)
 	intents := make([]scriptpkg.SoundEffectIntent, 0)
-	for _, scene := range timeline.Segments {
-		for _, clip := range scene.EffectiveVideoSegments() {
-			if clip.AssetID == "" || clip.Freeze {
-				continue
-			}
-			if _, skip := excluded[strings.TrimSpace(clip.AssetID)]; skip {
-				continue
-			}
-			startUS := scene.TimelineStartUS + clip.TimelineOffsetUS
-			if startUS < 0 || startUS >= timeline.DurationUS || startUS%1000 != 0 {
-				continue
-			}
-			intent := scriptpkg.SoundEffectIntent{AtMS: startUS / 1000, GainDB: -6}
-			intent.AssetID = RandomSFXID(timeline, len(intents), intent, pool)
-			// Keep the cue short and clearly below the voice/music bed.
-			// The canonical SFX bus is -10 dB, so -6 dB here yields -16 dB.
-			intent.DurationMS = scriptpkg.DefaultClipStartSFXDurationMS
-			intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
-			intents = append(intents, intent)
+	for _, clip := range windows {
+		if clip.AssetID == "" || clip.Freeze || clip.StartUS < 0 {
+			continue
 		}
+		if _, skip := excluded[strings.TrimSpace(clip.AssetID)]; skip {
+			continue
+		}
+		if clip.StartUS >= timeline.DurationUS {
+			continue
+		}
+		intent := scriptpkg.SoundEffectIntent{AtMS: usToSFXMS(clip.StartUS), GainDB: -6}
+		intent.AssetID = RandomSFXID(timeline, len(intents), intent, pool)
+		// Keep the cue short and clearly below the voice/music bed.
+		// The canonical SFX bus is -10 dB, so -6 dB here yields -16 dB.
+		intent.DurationMS = scriptpkg.DefaultClipStartSFXDurationMS
+		intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
+		intents = append(intents, intent)
 	}
 	return intents
+}
+
+// windowSelectionTimeline projects the windows onto the timeline shape
+// RandomSFXID seeds from. Both prefetch and compile build the identical
+// projection from the identical windows, so the selection is stable.
+func windowSelectionTimeline(windows []ClipStartWindow) capabilityaudio.CanonicalTimeline {
+	var durationUS int64
+	for _, w := range windows {
+		if w.EndUS > durationUS {
+			durationUS = w.EndUS
+		}
+	}
+	return capabilityaudio.CanonicalTimeline{Version: capabilityaudio.TimelineVersion, DurationUS: durationUS}
 }
 
 // ClipStartGroupSFXIntents applies the clips group policy, then its default
 // policy, then the legacy random flag. Explicitly pinned clip IDs are excluded
 // here because their separately resolved intents have higher precedence.
 func ClipStartGroupSFXIntents(timeline capabilityaudio.CanonicalTimeline, policies map[string]scriptpkg.GroupSFXPolicy, legacyRandom bool, pool []string, familyPools map[string][]string, excludedClipIDs []string) []scriptpkg.SoundEffectIntent {
+	return ClipStartGroupSFXIntentsForWindows(ClipStartWindowsFromTimeline(timeline), policies, legacyRandom, pool, familyPools, excludedClipIDs)
+}
+
+// ClipStartGroupSFXIntentsForWindows is the window-based group policy lane.
+func ClipStartGroupSFXIntentsForWindows(windows []ClipStartWindow, policies map[string]scriptpkg.GroupSFXPolicy, legacyRandom bool, pool []string, familyPools map[string][]string, excludedClipIDs []string) []scriptpkg.SoundEffectIntent {
 	policy, configured := policies["clips"]
 	if !configured {
 		policy, configured = policies["default"]
@@ -194,7 +217,7 @@ func ClipStartGroupSFXIntents(timeline capabilityaudio.CanonicalTimeline, polici
 		if !legacyRandom {
 			return nil
 		}
-		return RandomClipStartSFXIntentsWithPoolExcluding(timeline, pool, excludedClipIDs)
+		return RandomClipStartSFXIntentsForWindows(windows, pool, excludedClipIDs)
 	}
 	if policy.Mode == "none" {
 		return nil
@@ -212,35 +235,33 @@ func ClipStartGroupSFXIntents(timeline capabilityaudio.CanonicalTimeline, polici
 	for _, id := range excludedClipIDs {
 		excluded[strings.TrimSpace(id)] = struct{}{}
 	}
+	timeline := windowSelectionTimeline(windows)
 	intents := make([]scriptpkg.SoundEffectIntent, 0)
-	for _, scene := range timeline.Segments {
-		for _, clip := range scene.EffectiveVideoSegments() {
-			clipID := strings.TrimSpace(clip.AssetID)
-			if clipID == "" || clip.Freeze {
-				continue
-			}
-			if _, skip := excluded[clipID]; skip {
-				continue
-			}
-			startUS := scene.TimelineStartUS + clip.TimelineOffsetUS
-			if startUS < 0 || startUS >= timeline.DurationUS || startUS%1000 != 0 {
-				continue
-			}
-			intent := scriptpkg.SoundEffectIntent{AtMS: startUS / 1000, GainDB: scriptpkg.DefaultClipStartSFXGainDB, DurationMS: scriptpkg.DefaultClipStartSFXDurationMS}
-			if policy.Mode == "fixed" {
-				intent.AssetID = strings.TrimSpace(policy.AssetID)
-			} else {
-				intent.AssetID = RandomSFXID(timeline, len(intents), intent, selectionPool)
-			}
-			if policy.GainDB != nil {
-				intent.GainDB = *policy.GainDB
-			}
-			if policy.DurationMS != nil {
-				intent.DurationMS = *policy.DurationMS
-			}
-			intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
-			intents = append(intents, intent)
+	for _, clip := range windows {
+		clipID := strings.TrimSpace(clip.AssetID)
+		if clipID == "" || clip.Freeze || clip.StartUS < 0 {
+			continue
 		}
+		if _, skip := excluded[clipID]; skip {
+			continue
+		}
+		if clip.StartUS >= timeline.DurationUS {
+			continue
+		}
+		intent := scriptpkg.SoundEffectIntent{AtMS: usToSFXMS(clip.StartUS), GainDB: scriptpkg.DefaultClipStartSFXGainDB, DurationMS: scriptpkg.DefaultClipStartSFXDurationMS}
+		if policy.Mode == "fixed" {
+			intent.AssetID = strings.TrimSpace(policy.AssetID)
+		} else {
+			intent.AssetID = RandomSFXID(timeline, len(intents), intent, selectionPool)
+		}
+		if policy.GainDB != nil {
+			intent.GainDB = *policy.GainDB
+		}
+		if policy.DurationMS != nil {
+			intent.DurationMS = *policy.DurationMS
+		}
+		intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
+		intents = append(intents, intent)
 	}
 	return intents
 }
@@ -251,6 +272,12 @@ func ClipStartGroupSFXIntents(timeline capabilityaudio.CanonicalTimeline, polici
 // segment is a compile error, never a silent drop. The same clip used in two
 // scenes intentionally emits one cue at each start.
 func ClipStartSFXIntents(timeline capabilityaudio.CanonicalTimeline, cues []scriptpkg.ClipStartSoundEffectIntent) ([]scriptpkg.SoundEffectIntent, error) {
+	return ClipStartSFXIntentsForWindows(ClipStartWindowsFromTimeline(timeline), cues)
+}
+
+// ClipStartSFXIntentsForWindows expands explicit cues over the real clip
+// placement windows (freeze tails are excluded).
+func ClipStartSFXIntentsForWindows(windows []ClipStartWindow, cues []scriptpkg.ClipStartSoundEffectIntent) ([]scriptpkg.SoundEffectIntent, error) {
 	if len(cues) == 0 {
 		return nil, nil
 	}
@@ -266,32 +293,30 @@ func ClipStartSFXIntents(timeline capabilityaudio.CanonicalTimeline, cues []scri
 		}
 		byClip[clipID] = cue
 	}
+	timeline := windowSelectionTimeline(windows)
 	intents := make([]scriptpkg.SoundEffectIntent, 0, len(cues))
 	seen := make(map[string]struct{}, len(cues))
-	for _, scene := range timeline.Segments {
-		for _, clip := range scene.EffectiveVideoSegments() {
-			if clip.AssetID == "" || clip.Freeze {
-				continue
-			}
-			clipID := strings.TrimSpace(clip.AssetID)
-			cue, ok := byClip[clipID]
-			if !ok {
-				continue
-			}
-			startUS := scene.TimelineStartUS + clip.TimelineOffsetUS
-			if startUS < 0 || startUS >= timeline.DurationUS {
-				return nil, fmt.Errorf("clip-start SFX: clip %q starts at %dus outside the %dus timeline", clipID, startUS, timeline.DurationUS)
-			}
-			intent := scriptpkg.SoundEffectIntent{
-				AssetID:    strings.TrimSpace(cue.AssetID),
-				AtMS:       startUS / 1000,
-				DurationMS: cue.EffectiveDurationMS(),
-				GainDB:     cue.EffectiveGainDB(),
-			}
-			intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
-			intents = append(intents, intent)
-			seen[clipID] = struct{}{}
+	for _, clip := range windows {
+		if clip.AssetID == "" || clip.Freeze {
+			continue
 		}
+		clipID := strings.TrimSpace(clip.AssetID)
+		cue, ok := byClip[clipID]
+		if !ok {
+			continue
+		}
+		if clip.StartUS < 0 || clip.StartUS >= timeline.DurationUS {
+			return nil, fmt.Errorf("clip-start SFX: clip %q starts at %dus outside the %dus timeline", clipID, clip.StartUS, timeline.DurationUS)
+		}
+		intent := scriptpkg.SoundEffectIntent{
+			AssetID:    strings.TrimSpace(cue.AssetID),
+			AtMS:       usToSFXMS(clip.StartUS),
+			DurationMS: cue.EffectiveDurationMS(),
+			GainDB:     cue.EffectiveGainDB(),
+		}
+		intent.SourceInMS = clipStartAttackSkipMS(intent.AssetID, intent.DurationMS)
+		intents = append(intents, intent)
+		seen[clipID] = struct{}{}
 	}
 	for clipID := range byClip {
 		if _, ok := seen[clipID]; !ok {

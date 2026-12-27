@@ -155,13 +155,14 @@ func (b dagJoinBinding) validateRenderReceipts(live *contract.GenerateResult) er
 	if live == nil {
 		return fmt.Errorf("%w: nil render result", errDAGJoinBinding)
 	}
-	for _, rendered := range live.LocalizedRenders {
-		key := localizedRenderReceiptKey(rendered)
+	for i := range live.LocalizedRenders {
+		rendered := &live.LocalizedRenders[i]
+		key := localizedRenderReceiptKey(*rendered)
 		want, frozen := b.renderReceipts[key]
 		if !frozen {
 			continue
 		}
-		got := localizedRenderReceiptValue(rendered)
+		got := localizedRenderReceiptValue(*rendered)
 		if got == want {
 			continue
 		}
@@ -170,18 +171,30 @@ func (b dagJoinBinding) validateRenderReceipts(live *contract.GenerateResult) er
 		// an empty -> populated fingerprint is a legitimate completion, not a
 		// plan rewrite (2026-12-22 JF-02 / Argint 02). Accept it exactly once:
 		// adopting the completed value keeps a later fingerprint swap fail-closed.
-		frozenSHA, frozenFP, frozenJob := splitLocalizedRenderReceipt(want)
-		gotSHA, gotFP, gotJob := splitLocalizedRenderReceipt(got)
-		if frozenFP == "" && gotFP != "" && frozenSHA == gotSHA && frozenJob == gotJob {
-			b.renderReceipts[key] = got
-			continue
+		frozenSHA, frozenFP, frozenJob, frozenEvidence := splitLocalizedRenderReceipt(want)
+		gotSHA, gotFP, gotJob, gotEvidence := splitLocalizedRenderReceipt(got)
+		if frozenFP == "" && gotFP != "" && frozenSHA == gotSHA {
+			if frozenJob == gotJob {
+				b.renderReceipts[key] = got
+				continue
+			}
+			// TR-15: the fingerprint producer sometimes drops RenderJobID while
+			// keeping the certified bytes. Restore it ONLY with a provenance
+			// proof captured at freeze; two different IDs or a missing proof
+			// remain FROZEN_PLAN_CHANGED.
+			if gotJob == "" && frozenJob != "" && frozenEvidence != "" && frozenEvidence == gotEvidence {
+				rendered.RenderJobID = frozenJob
+				restored := localizedRenderReceiptValue(*rendered)
+				b.renderReceipts[key] = restored
+				continue
+			}
 		}
 		return fmt.Errorf("%w: render receipt %q changed from %q to %q", errDAGJoinBinding, key, want, got)
 	}
 	return nil
 }
 
-func splitLocalizedRenderReceipt(value string) (sha, fingerprint, renderJob string) {
+func splitLocalizedRenderReceipt(value string) (sha, fingerprint, renderJob, evidence string) {
 	parts := strings.Split(value, "\x00")
 	if len(parts) > 0 {
 		sha = parts[0]
@@ -192,7 +205,10 @@ func splitLocalizedRenderReceipt(value string) (sha, fingerprint, renderJob stri
 	if len(parts) > 2 {
 		renderJob = parts[2]
 	}
-	return sha, fingerprint, renderJob
+	if len(parts) > 3 {
+		evidence = parts[3]
+	}
+	return sha, fingerprint, renderJob, evidence
 }
 
 func localizedRenderReceiptKey(rendered contract.LocalizedRenderResult) string {
@@ -205,7 +221,40 @@ func localizedRenderReceiptKey(rendered contract.LocalizedRenderResult) string {
 }
 
 func localizedRenderReceiptValue(rendered contract.LocalizedRenderResult) string {
-	return strings.Join([]string{rendered.SHA256, rendered.CheckpointFingerprint, rendered.RenderJobID}, "\x00")
+	return strings.Join([]string{
+		rendered.SHA256,
+		rendered.CheckpointFingerprint,
+		rendered.RenderJobID,
+		localizedRenderEvidence(rendered),
+	}, "\x00")
+}
+
+// localizedRenderEvidence seals the immutable artifact identity a later join
+// can use to restore a dropped RenderJobID. It deliberately excludes status,
+// timings and folder resolution, which can legitimately change after upload.
+func localizedRenderEvidence(rendered contract.LocalizedRenderResult) string {
+	explicit := strings.TrimSpace(rendered.RenderJobIDEvidence)
+	// Scene/clip/placement are already in the receipt KEY; evidence must be
+	// independent artifact identity, not a restatement of the key. Otherwise
+	// every receipt would look "proven" and an ID-less producer could be
+	// believed without any durable proof.
+	identityParts := []string{
+		rendered.DriveFileID, rendered.StorageKey, rendered.ArtifactURL,
+		strconv.FormatInt(rendered.FrameCount, 10), strconv.FormatInt(rendered.DurationUS, 10),
+		rendered.ProfileID, rendered.ExtradataSHA256,
+	}
+	hasIdentity := false
+	for _, part := range identityParts {
+		value := strings.TrimSpace(part)
+		if value != "" && value != "0" {
+			hasIdentity = true
+			break
+		}
+	}
+	if explicit == "" && !hasIdentity {
+		return ""
+	}
+	return digest.SHA256String(explicit + "\x00" + strings.Join(identityParts, "\x00"))
 }
 
 // structuralJSON serialises a slice-backed plan field into an owned string.

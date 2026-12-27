@@ -33,10 +33,14 @@ type LocalizedRenderResult struct {
 	// worked on a fresh run and returned "no queue record resolved" on a run
 	// that reused cached renders.
 	RenderJobID string `json:"render_job_id,omitempty"`
-	AssetID     string `json:"asset_id"`
-	SHA256      string `json:"sha256"`
-	DriveFileID string `json:"drive_file_id,omitempty"`
-	DriveLink   string `json:"drive_link,omitempty"`
+	// RenderJobIDEvidence binds the render identity to immutable artifact
+	// facts. A DAG join may restore an ID lost by a later producer only when
+	// this evidence is present and unchanged; a bare matching SHA is not proof.
+	RenderJobIDEvidence string `json:"render_job_id_evidence,omitempty"`
+	AssetID             string `json:"asset_id"`
+	SHA256              string `json:"sha256"`
+	DriveFileID         string `json:"drive_file_id,omitempty"`
+	DriveLink           string `json:"drive_link,omitempty"`
 	// DriveFolderID is the RESOLVED destination folder the artifact was
 	// published into (<job>/<language> under the clips root). It is projected so
 	// the destination of a render is readable on the run result instead of

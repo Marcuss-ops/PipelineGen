@@ -173,3 +173,39 @@ func TestDAGJoinBindingDetectsInPlacePlanSliceMutation(t *testing.T) {
 	frozen.AudioPlan.Events[0].DurationUS = 99
 	require.ErrorIs(t, rebinding.validateAudioSnapshot(frozen), errDAGJoinBinding)
 }
+
+func TestDAGJoinBindingRestoresOnlyProvenRenderJobID(t *testing.T) {
+	proven := contract.LocalizedRenderResult{
+		SceneID: "scene-intro", Language: "en", ClipID: "clip-c01", PlacementIndex: 1,
+		SHA256: "sha-proven", CheckpointFingerprint: "", RenderJobID: "job-original",
+		RenderJobIDEvidence: "evidence-1", DriveFileID: "drive-1",
+	}
+	provenFrozen := &contract.GenerateResult{LocalizedRenders: []contract.LocalizedRenderResult{proven}}
+	binding := freezeDAGJoinBinding(provenFrozen)
+
+	live := *provenFrozen
+	live.LocalizedRenders = []contract.LocalizedRenderResult{proven}
+	live.LocalizedRenders[0].CheckpointFingerprint = "fp-1"
+	live.LocalizedRenders[0].RenderJobID = ""
+	require.NoError(t, binding.validateRenderReceipts(&live))
+	require.Equal(t, "job-original", live.LocalizedRenders[0].RenderJobID)
+
+	noEvidence := *provenFrozen
+	noEvidence.LocalizedRenders = []contract.LocalizedRenderResult{proven}
+	noEvidence.LocalizedRenders[0].RenderJobIDEvidence = ""
+	noEvidence.LocalizedRenders[0].DriveFileID = ""
+	noEvidenceBinding := freezeDAGJoinBinding(&noEvidence)
+	unproven := *provenFrozen
+	unproven.LocalizedRenders = []contract.LocalizedRenderResult{proven}
+	unproven.LocalizedRenders[0].CheckpointFingerprint = "fp-1"
+	unproven.LocalizedRenders[0].RenderJobID = ""
+	unproven.LocalizedRenders[0].RenderJobIDEvidence = ""
+	unproven.LocalizedRenders[0].DriveFileID = ""
+	require.ErrorIs(t, noEvidenceBinding.validateRenderReceipts(&unproven), errDAGJoinBinding)
+
+	twoJobs := *provenFrozen
+	twoJobs.LocalizedRenders = []contract.LocalizedRenderResult{proven}
+	twoJobs.LocalizedRenders[0].CheckpointFingerprint = "fp-1"
+	twoJobs.LocalizedRenders[0].RenderJobID = "job-different"
+	require.ErrorIs(t, binding.validateRenderReceipts(&twoJobs), errDAGJoinBinding)
+}

@@ -91,8 +91,9 @@ func (a *localizedRenderEnqueuerAdapter) UploadRendered(ctx context.Context, in 
 	if in.OnRendered != nil {
 		return in.OnRendered(scriptgeneration.LocalizedRenderResult{
 			SceneID: published.SceneID, SceneIndex: in.SceneIndex, Language: scriptgeneration.Language(published.Language),
-			RenderJobID: published.PlanRevision,
-			Reused:      published.Reused, RenderSource: published.RenderSource,
+			RenderJobID:         published.PlanRevision,
+			RenderJobIDEvidence: staged.RenderJobIDEvidence,
+			Reused:              published.Reused, RenderSource: published.RenderSource,
 			ClipID: published.ClipID, AssetID: published.AssetID, SHA256: published.SHA256,
 			DriveFileID: published.DriveFileID, DriveLink: published.DriveLink, DriveFolderID: published.DriveFolderID,
 			DurationMS: published.DurationMS, SizeBytes: published.SizeBytes,
