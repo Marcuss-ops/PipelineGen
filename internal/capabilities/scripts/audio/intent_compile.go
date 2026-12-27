@@ -81,8 +81,18 @@ func CompileWithIntents(
 			// past the video end; an out-of-timeline start still fails above.
 			duration = remaining
 		}
-		if sourceDuration := durationByID[sfx.AssetID]; sourceDuration > 0 && sfx.SourceInUS > sourceDuration-duration {
-			return fail(fmt.Errorf("sfx %s source trim [%d,%d) overruns the %dus source", sfx.AssetID, sfx.SourceInUS, sfx.SourceInUS+duration, sourceDuration))
+		if sourceDuration := durationByID[sfx.AssetID]; sourceDuration > 0 {
+			// The policy duration is an upper bound, not a promise about the
+			// selected sample: a short catalog entry (for example a 383ms
+			// accent) must not fail the whole run just because the deterministic
+			// draw asked for 477ms. Trim to the material that actually exists,
+			// then keep the original overrun check as a safety net.
+			if available := sourceDuration - sfx.SourceInUS; duration > available {
+				duration = available
+			}
+			if duration <= 0 || sfx.SourceInUS > sourceDuration-duration {
+				return fail(fmt.Errorf("sfx %s source trim [%d,%d) overruns the %dus source", sfx.AssetID, sfx.SourceInUS, sfx.SourceInUS+duration, sourceDuration))
+			}
 		}
 		sfxLayers = append(sfxLayers, capabilityaudio.AudioLayer{
 			AssetID: sfx.AssetID, TimelineStartUS: sfx.TimelineStartUS,
