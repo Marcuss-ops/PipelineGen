@@ -22,7 +22,6 @@ import (
 	"time"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/finalization"
-	appjobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
@@ -98,12 +97,12 @@ func (b *Broker) stageDeferredDrivePublication(ctx context.Context, jobID string
 	defer func() { observability.ObserveFinalJobDelivery("drive_publication", time.Since(stageStarted)) }()
 	file, err := os.Open(va.LocalPath)
 	if err != nil {
-		return finalization.FinalizeDriveDeliveryRequest{}, appjobs.FinalizeStagingWait(jobID, va, fmt.Errorf("open staged artifact %q: %w", va.ArtifactID, err))
+		return finalization.FinalizeDriveDeliveryRequest{}, job.FinalizeStagingWait(jobID, va.ArtifactID, va.SHA256, va.SizeBytes, va.LocalPath, fmt.Errorf("open staged artifact %q: %w", va.ArtifactID, err))
 	}
 	defer func() { _ = file.Close() }()
 	object, err := b.deferredDriveStore.Put(ctx, file)
 	if err != nil {
-		return finalization.FinalizeDriveDeliveryRequest{}, appjobs.FinalizeStagingWait(jobID, va, fmt.Errorf("stage artifact %q into the object store: %w", va.ArtifactID, err))
+		return finalization.FinalizeDriveDeliveryRequest{}, job.FinalizeStagingWait(jobID, va.ArtifactID, va.SHA256, va.SizeBytes, va.LocalPath, fmt.Errorf("stage artifact %q into the object store: %w", va.ArtifactID, err))
 	}
 	if object.SHA256 != strings.ToLower(strings.TrimSpace(va.SHA256)) || object.SizeBytes != va.SizeBytes {
 		return finalization.FinalizeDriveDeliveryRequest{}, fmt.Errorf(

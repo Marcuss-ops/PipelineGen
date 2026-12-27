@@ -221,6 +221,16 @@ func (r *Runner) assembleSceneTextResult(ctx context.Context, runID string, req 
 	// localized render for it. This runs before render expectations and the
 	// output word budget, so the cutaway is not counted as narration.
 	applySegmentNoVoiceoverScenes(req, scenes)
+	// CF-03 small-change path: the payload may point to an already-trimmed
+	// asset. Swapping it before render expectations seals one coherent
+	// video/audio timeline instead of trimming audio after the mux.
+	trimReceipts, trimErr := applyTrimmedSources(req, scenes)
+	if trimErr != nil {
+		cause := fmt.Errorf("trimmed source application failed: %w", hb.annotate(trimErr))
+		r.failExecutionStepBestEffort(ctx, exec, scriptStep, cause)
+		r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
+		return nil, false
+	}
 	// Caller-provided important phrases are an explicit overlay contract.
 	// Keep them grounded in the final narration text even when a small/local
 	// model paraphrases the brief and drops the requested literal surface.
@@ -253,6 +263,13 @@ func (r *Runner) assembleSceneTextResult(ctx context.Context, runID string, req 
 		TranslationMetrics:       streamTranslationMetrics,
 		AudioOutput:              AudioOutput{AudioMetrics: streamAudioMetrics},
 		EntityImageDecisionOwner: ResolveEntityImageDecisionOwner(req.MediaPlan),
+		AppliedTrimmedSources:    trimReceipts,
+	}
+	if trimReceiptErr := validateTrimmedSourceReceipts(&req, trimReceipts); trimReceiptErr != nil {
+		cause := fmt.Errorf("trimmed source receipt: %w", hb.annotate(trimReceiptErr))
+		r.failExecutionStepBestEffort(ctx, exec, scriptStep, cause)
+		r.failRunWithRetry(ctx, runID, StageGeneratingSceneText, cause)
+		return nil, false
 	}
 	if renderErr := r.setSceneRenderExpectations(req, scenes, result); renderErr != nil {
 		cause := fmt.Errorf("localized render preflight: %w", hb.annotate(renderErr))

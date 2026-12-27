@@ -2,6 +2,10 @@
 
 **Aggiornato:** 2026-12-27
 
+## Problemi script.generate · 27 dicembre 2026
+
+[15 ticket SG aperti](scriptgenerate-problemi-20261227/00-INDEX.md) — audit di problemi e soluzioni strutturali file-per-file su submit atomico, gate condiviso, N+1 preflight, cache semantica, duplicati e retry. Report di audit: [script-generate-problemi-20261227](../../../ops/reports/script-generate-problems-20261227.md).
+
 ## SFX, transizioni e silenzi delle clip · 27 dicembre 2026
 
 [7 ticket aperti](clip-fx-20261227/00-INDEX.md) · [Audit di 14 job e 2 MP4](clip-fx-20261227/VERIFICA.md) · [Proposta di payload per taglio](clip-fx-20261227/PAYLOAD.md)

@@ -84,6 +84,8 @@ var (
 	applyFixedSections              = workunits.ApplyFixedSections
 	applySegmentClipBindings        = workunits.ApplySegmentClipBindings
 	applySegmentNoVoiceoverScenes   = workunits.ApplySegmentNoVoiceoverScenes
+	applyTrimmedSources             = workunits.ApplyTrimmedSources
+	validateTrimmedSourceReceipts   = workunits.ValidateTrimmedSourceReceipts
 	buildSceneLanguageWork          = workunits.BuildSceneLanguageWork
 	buildVoiceoverLanguageWork      = workunits.BuildVoiceoverLanguageWork
 	committedSegmentSourceText      = workunits.CommittedSegmentSourceText

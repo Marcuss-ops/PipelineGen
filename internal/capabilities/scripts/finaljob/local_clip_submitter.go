@@ -20,13 +20,13 @@ import (
 	"os/exec"
 	"path/filepath"
 	"sort"
-	"strconv"
 	"strings"
 	"time"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	mediaprobe "github.com/Marcuss-ops/PipelineGen/internal/platform/media/probe"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
@@ -813,42 +813,20 @@ func (s *LocalClipSubmitter) verifyAssembledMP4(ctx context.Context, path string
 	return nil
 }
 
-// ffprobeMP4Durations reads the presented stream durations with ffprobe.
+// ffprobeMP4Durations reads the presented stream durations through the
+// canonical media probe boundary (direct subprocesses stay in platform/media).
 func ffprobeMP4Durations(ctx context.Context, path string) (FinalMediaProbe, error) {
-	cmd := exec.CommandContext(ctx, "ffprobe", "-v", "error",
-		"-show_entries", "stream=codec_type,duration", "-of", "default=nw=1", path)
-	out, err := cmd.Output()
+	videoUS, audioUS, err := mediaprobe.MP4Durations(ctx, path)
 	if err != nil {
-		return FinalMediaProbe{}, fmt.Errorf("ffprobe %s: %w", path, err)
+		return FinalMediaProbe{}, err
 	}
-	var probe FinalMediaProbe
-	for _, line := range strings.Split(string(out), "\n") {
-		line = strings.TrimSpace(line)
-		switch {
-		case line == "codec_type=video":
-			probe.VideoDurationUS = -1
-		case line == "codec_type=audio":
-			probe.AudioDurationUS = -1
-		case strings.HasPrefix(line, "duration="):
-			sec, convErr := strconv.ParseFloat(strings.TrimPrefix(line, "duration="), 64)
-			if convErr != nil {
-				continue
-			}
-			us := int64(sec * 1_000_000)
-			if probe.VideoDurationUS < 0 {
-				probe.VideoDurationUS = us
-			} else if probe.AudioDurationUS < 0 {
-				probe.AudioDurationUS = us
-			}
-		}
+	if videoUS < 0 {
+		videoUS = 0
 	}
-	if probe.VideoDurationUS < 0 {
-		probe.VideoDurationUS = 0
+	if audioUS < 0 {
+		audioUS = 0
 	}
-	if probe.AudioDurationUS < 0 {
-		probe.AudioDurationUS = 0
-	}
-	return probe, nil
+	return FinalMediaProbe{VideoDurationUS: videoUS, AudioDurationUS: audioUS}, nil
 }
 
 func fileSHA256Hex(path string) (string, error) {

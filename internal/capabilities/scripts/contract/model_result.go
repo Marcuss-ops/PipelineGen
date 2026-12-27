@@ -87,6 +87,9 @@ type GenerateResult struct {
 	// ClipEffectsReceipt certifies the per-cut SFX and transition decisions
 	// against the compiled plan before a final video is delivered (CF-07).
 	ClipEffectsReceipt *ClipEffectsReceipt `json:"clip_effects_receipt,omitempty"`
+	// AppliedTrimmedSources records caller-supplied, pre-trimmed assets that
+	// replaced original clips in the sealed scene plan (CF-03).
+	AppliedTrimmedSources []AppliedTrimmedSource `json:"applied_trimmed_sources,omitempty"`
 
 	// AudioCertificates carries the probed original-audio source certificates
 	// (ticket #123) keyed by clip asset ID. When populated, the audio compiler
@@ -390,4 +393,12 @@ type OverlayBatchRenderReference struct {
 	// Manifest preserves the certified per-batch timing and packed mapping.
 	// A split reference cannot safely reconstruct these facts from item rows.
 	Manifest *capmodel.OverlayManifest `json:"manifest,omitempty"`
+}
+
+// AppliedTrimmedSource is the audit record for one CF-03 source replacement.
+type AppliedTrimmedSource struct {
+	OriginalAssetID string `json:"original_asset_id"`
+	TrimmedAssetID  string `json:"trimmed_asset_id"`
+	DurationUS      int64  `json:"duration_us"`
+	SceneID         string `json:"scene_id,omitempty"`
 }

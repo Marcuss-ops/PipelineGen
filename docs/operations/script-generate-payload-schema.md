@@ -1239,6 +1239,33 @@ ducking and attaches a proposal without changing any source window; `edges`
 proposes a margin-preserving trim only for leading/trailing silence. Internal
 pauses are preserved in both modes.
 
+For `edges`, the caller can supply the already-trimmed asset directly. This is
+the supported small-change path: no audio is retimed after the mux, the whole
+replacement asset is consumed, and the scene timeline is sealed to its declared
+`duration_us`. The replacement must be a certified media asset and its audio
+certificate must use the same `asset_id`.
+
+```json
+{
+  "clip_silence_edges": {
+    "mode": "edges",
+    "threshold_db": -45,
+    "min_ms": 350,
+    "margin_ms": 100,
+    "trimmed_sources": {
+      "original_clip_asset_id": {
+        "asset_id": "pretrimmed_clip_asset_id",
+        "duration_us": 11250000
+      }
+    }
+  }
+}
+```
+
+Declarations that do not match a scene clip, that use `off|report`, or that
+carry a non-positive duration fail the payload. `applied_trimmed_sources` in the
+result records the swap per scene.
+
 ```json
 "audio": {
   "overlay_group_sfx": {

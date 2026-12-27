@@ -31,6 +31,7 @@ func (r GenerateRequest) Generation() generation.Request {
 		EntityCaptionMotions:          r.EntityCaptionMotions,
 		RandomLightLeakOnClipStart:    r.RandomLightLeakOnClipStart,
 		ClipEffects:                   r.ClipEffects,
+		ClipSilenceEdges:              r.ClipSilenceEdges,
 		RandomLightLeakOnOverlayStart: r.RandomLightLeakOnOverlayStart,
 		RandomLightLeakOnOverlayEnd:   r.RandomLightLeakOnOverlayEnd,
 		RandomImageEffects:            r.RandomImageEffects,

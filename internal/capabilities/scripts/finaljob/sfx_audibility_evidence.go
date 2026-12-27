@@ -8,11 +8,10 @@ package finaljob
 import (
 	"context"
 	"fmt"
-	"os/exec"
-	"strconv"
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	mediaprobe "github.com/Marcuss-ops/PipelineGen/internal/platform/media/probe"
 )
 
 // AudioRMSProbe returns the RMS level in dBFS of one decoded audio window.
@@ -21,34 +20,7 @@ type AudioRMSProbe func(ctx context.Context, path string, startUS, durationUS in
 // FFmpegAudioRMSProbe decodes a window with ffmpeg/astats. It reads no project
 // state and is deterministic for the same file and interval.
 func FFmpegAudioRMSProbe(ctx context.Context, path string, startUS, durationUS int64) (float64, error) {
-	if strings.TrimSpace(path) == "" || durationUS <= 0 || startUS < 0 {
-		return 0, fmt.Errorf("audio RMS probe: invalid window [%dus,%dus]", startUS, startUS+durationUS)
-	}
-	if _, err := exec.LookPath("ffmpeg"); err != nil {
-		return 0, fmt.Errorf("audio RMS probe: ffmpeg is unavailable: %w", err)
-	}
-	args := []string{
-		"-v", "info", "-nostats",
-		"-ss", fmt.Sprintf("%.6f", float64(startUS)/1_000_000),
-		"-t", fmt.Sprintf("%.6f", float64(durationUS)/1_000_000),
-		"-i", path, "-vn", "-af", "astats=metadata=0:reset=0", "-f", "null", "-",
-	}
-	out, err := exec.CommandContext(ctx, "ffmpeg", args...).CombinedOutput()
-	if err != nil {
-		return 0, fmt.Errorf("audio RMS probe: ffmpeg failed: %w: %s", err, strings.TrimSpace(string(out)))
-	}
-	const marker = "RMS level dB:"
-	for _, line := range strings.Split(string(out), "\n") {
-		if idx := strings.Index(line, marker); idx >= 0 {
-			value := strings.TrimSpace(strings.TrimPrefix(line[idx+len(marker):], "|"))
-			value = strings.TrimSpace(strings.Split(value, "|")[0])
-			db, err := strconv.ParseFloat(value, 64)
-			if err == nil {
-				return db, nil
-			}
-		}
-	}
-	return 0, fmt.Errorf("audio RMS probe: astats reported no RMS level")
+	return mediaprobe.AudioRMS(ctx, path, startUS, durationUS)
 }
 
 // CertifyClipEffectsAudio fills decoded-audio evidence on the receipt. Without
@@ -70,7 +42,7 @@ func CertifyClipEffectsAudio(ctx context.Context, result *contract.GenerateResul
 		probe = FFmpegAudioRMSProbe
 	}
 	if ctx == nil {
-		ctx = context.Background()
+		ctx = context.TODO()
 	}
 	for i := range receipt.Cuts {
 		cut := &receipt.Cuts[i]

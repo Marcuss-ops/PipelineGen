@@ -107,6 +107,7 @@ type ResolvedGenerationPlan struct {
 	OverlayCategories             map[OverlayCategory]Toggle `json:"overlay_categories,omitempty"`
 	RandomLightLeakOnClipStart    bool                       `json:"random_light_leak_on_clip_start,omitempty"`
 	ClipEffects                   *ClipEffectsConfig         `json:"clip_effects,omitempty"`
+	ClipSilenceEdges              *ClipSilenceEdgesSpec      `json:"clip_silence_edges,omitempty"`
 	RandomLightLeakOnOverlayStart bool                       `json:"random_light_leak_on_overlay_start,omitempty"`
 	RandomLightLeakOnOverlayEnd   bool                       `json:"random_light_leak_on_overlay_end,omitempty"`
 	RandomImageEffects            bool                       `json:"random_image_effects,omitempty"`

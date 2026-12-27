@@ -1,10 +1,10 @@
 package script
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"fmt"
 	"strings"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
 // boundedPrewarmRequestID keeps every historical short request id byte-for-byte
@@ -19,8 +19,7 @@ func boundedPrewarmRequestID(legacy string, parts ...string) string {
 	for _, part := range parts {
 		encoded += fmt.Sprintf("|%d:%s", len(part), part)
 	}
-	digest := sha256.Sum256([]byte(encoded))
-	prefix := "prewarm-" + hex.EncodeToString(digest[:])
+	prefix := "prewarm-" + digest.SHA256String(encoded)
 	if len(prefix) > 128 {
 		return prefix[:128]
 	}

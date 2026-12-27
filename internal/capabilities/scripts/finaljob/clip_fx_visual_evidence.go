@@ -52,7 +52,7 @@ func CertifyClipEffectsVisual(ctx context.Context, result *contract.GenerateResu
 		probe = FFmpegFrameLumaProbe
 	}
 	if ctx == nil {
-		ctx = context.Background()
+		ctx = context.TODO()
 	}
 	receipt := result.ClipEffectsReceipt
 	for i := range receipt.Cuts {

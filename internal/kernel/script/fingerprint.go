@@ -98,6 +98,7 @@ type GenerationFingerprintInput struct {
 	OverlayCategories             map[OverlayCategory]Toggle `json:"overlay_categories,omitempty"`
 	RandomLightLeakOnClipStart    bool                       `json:"random_light_leak_on_clip_start,omitempty"`
 	ClipEffects                   *ClipEffectsConfig         `json:"clip_effects,omitempty"`
+	ClipSilenceEdges              *ClipSilenceEdgesSpec      `json:"clip_silence_edges,omitempty"`
 	RandomLightLeakOnOverlayStart bool                       `json:"random_light_leak_on_overlay_start,omitempty"`
 	RandomLightLeakOnOverlayEnd   bool                       `json:"random_light_leak_on_overlay_end,omitempty"`
 	RandomImageEffects            bool                       `json:"random_image_effects,omitempty"`
@@ -209,6 +210,7 @@ func FingerprintInputFromPlan(plan *ResolvedGenerationPlan) GenerationFingerprin
 	input.OverlayCategories = CloneOverlayCategories(plan.OverlayCategories)
 	input.RandomLightLeakOnClipStart = plan.RandomLightLeakOnClipStart
 	input.ClipEffects = plan.ClipEffects
+	input.ClipSilenceEdges = plan.ClipSilenceEdges
 	input.RandomLightLeakOnOverlayStart = plan.RandomLightLeakOnOverlayStart
 	input.RandomLightLeakOnOverlayEnd = plan.RandomLightLeakOnOverlayEnd
 	input.RandomImageEffects = plan.RandomImageEffects
@@ -269,6 +271,7 @@ func FingerprintInputFromItem(item GenerationItemV2) GenerationFingerprintInput 
 		OverlayCategories:             CloneOverlayCategories(item.OverlayCategories),
 		RandomLightLeakOnClipStart:    item.RandomLightLeakOnClipStart,
 		ClipEffects:                   item.ClipEffects,
+		ClipSilenceEdges:              item.ClipSilenceEdges,
 		RandomLightLeakOnOverlayStart: item.RandomLightLeakOnOverlayStart,
 		RandomLightLeakOnOverlayEnd:   item.RandomLightLeakOnOverlayEnd,
 		RandomImageEffects:            item.RandomImageEffects,
