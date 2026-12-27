@@ -30,6 +30,7 @@ func BuildAndValidateClipEffectsReceipt(req contract.GenerateRequest, result *co
 	}
 	receipt := &contract.ClipEffectsReceipt{Seed: cfg.EffectiveSeed(), EligibleClips: len(windows)}
 	sfxAt := make(map[int64]capabilityaudio.AudioEvent)
+	sfxFadeAt := make(map[int64]int64)
 	if result.AudioPlan != nil {
 		for _, track := range result.AudioPlan.Tracks {
 			if track.Role != capabilityaudio.TrackSFX {
@@ -39,7 +40,17 @@ func BuildAndValidateClipEffectsReceipt(req contract.GenerateRequest, result *co
 				sfxAt[event.TimelineStartUS] = event
 			}
 		}
+		for _, a := range result.AudioPlan.Automation {
+			if a.TargetTrackID == "sfx" && a.TriggerTrackID == "" && a.ReleaseUS > 0 {
+				sfxFadeAt[a.StartUS] = a.ReleaseUS
+			}
+		}
 	}
+	requestedFade := int64(0)
+	if cfg.SFX != nil {
+		requestedFade = cfg.SFX.EffectiveFadeOutMS()
+	}
+	fadesMissing := 0
 	transitionEnabled := cfg.Transition != nil && cfg.Transition.Enabled
 	overlayCompiled := result.OverlayPlan != nil && len(result.OverlayPlan.Items) > 0
 	for _, window := range windows {
@@ -57,8 +68,15 @@ func BuildAndValidateClipEffectsReceipt(req contract.GenerateRequest, result *co
 			cut.SFXAssetID = event.AssetID
 			cut.SFXAtUS = event.TimelineStartUS
 			cut.SFXDurationUS = event.DurationUS
+			cut.SFXFadeOutUS = sfxFadeAt[event.TimelineStartUS]
 			receipt.SFXMaterialized++
 			receipt.SFXVerified++
+			if requestedFade > 0 && cut.SFXFadeOutUS == 0 {
+				fadesMissing++
+				cut.Reason = "SFX fade requested but no release automation in the compiled audio plan"
+			} else if cut.SFXFadeOutUS > 0 {
+				receipt.SFXFadesVerified++
+			}
 		} else {
 			cut.SFXState = contract.ClipEffectImpossible
 			cut.Reason = "SFX requested but no SFX event at the cut in the compiled audio plan"
@@ -98,6 +116,9 @@ func BuildAndValidateClipEffectsReceipt(req contract.GenerateRequest, result *co
 			}
 		}
 		return fmt.Errorf("clip-effects certification: %d of %d requested SFX cuts have no audio event", missing, receipt.SFXRequested)
+	}
+	if fadesMissing > 0 {
+		return fmt.Errorf("clip-effects certification: %d of %d SFX cuts have no fade-out automation", fadesMissing, receipt.SFXRequested)
 	}
 	if receipt.TransitionsRequested > 0 && receipt.TransitionsRendered < receipt.TransitionsRequested {
 		return fmt.Errorf("clip-effects certification: %d of %d requested transitions are absent from the overlay plan", receipt.TransitionsRequested-receipt.TransitionsRendered, receipt.TransitionsRequested)

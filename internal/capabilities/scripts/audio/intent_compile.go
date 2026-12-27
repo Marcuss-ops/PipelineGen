@@ -87,6 +87,7 @@ func CompileWithIntents(
 		sfxLayers = append(sfxLayers, capabilityaudio.AudioLayer{
 			AssetID: sfx.AssetID, TimelineStartUS: sfx.TimelineStartUS,
 			DurationUS: duration, SourceInUS: sfx.SourceInUS, GainDB: sfx.GainDB,
+			FadeOutUS: sfx.FadeOutUS,
 		})
 	}
 

@@ -66,8 +66,13 @@ func ClipEffectsSFXIntents(windows []ClipStartWindow, cfg *scriptpkg.ClipEffects
 		if policy.GainDB != nil {
 			gain = *policy.GainDB
 		}
+		fadeMS := policy.EffectiveFadeOutMS()
+		if fadeMS > durationMS/3 {
+			fadeMS = durationMS / 3 // never swallow most of a short cue
+		}
 		intent := scriptpkg.SoundEffectIntent{
 			AssetID: assetID, AtMS: atMS, DurationMS: durationMS, GainDB: gain,
+			FadeOutMS: fadeMS,
 		}
 		intent.SourceInMS = clipStartAttackSkipMS(assetID, durationMS)
 		intents = append(intents, intent)

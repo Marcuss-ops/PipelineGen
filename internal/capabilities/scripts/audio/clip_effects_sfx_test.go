@@ -60,3 +60,27 @@ func TestCF04PerOccurrenceOverrideCanDisableOneChannel(t *testing.T) {
 		t.Fatalf("override failed: %+v", intents)
 	}
 }
+
+func TestCF05ClipEffectsFadeOutDefaultAndOverride(t *testing.T) {
+	cfg := &scriptpkg.ClipEffectsConfig{
+		Seed: "cf05",
+		SFX:  &scriptpkg.ClipEffectPolicy{Enabled: true, Mode: "fixed", AssetIDs: []string{"whoosh1"}, DurationMS: func() *int64 { v := int64(300); return &v }()},
+	}
+	intents, err := ClipEffectsSFXIntents(cf04Windows(), cfg, []string{"whoosh1"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) == 0 || intents[0].FadeOutMS != scriptpkg.DefaultClipEffectSFXFadeOutMS {
+		t.Fatalf("default fade missing: %+v", intents)
+	}
+	short := intents[0].FadeOutMS
+	if short > intents[0].DurationMS/3 {
+		t.Fatalf("fade %dms swallows cue %dms", short, intents[0].DurationMS)
+	}
+	off := func() *int64 { v := int64(0); return &v }()
+	cfg.SFX.FadeOutMS = off
+	intents, err = ClipEffectsSFXIntents(cf04Windows(), cfg, []string{"whoosh1"}, nil)
+	if err != nil || len(intents) == 0 || intents[0].FadeOutMS != 0 {
+		t.Fatalf("explicit fade_out_ms=0 not honored: %+v err=%v", intents, err)
+	}
+}

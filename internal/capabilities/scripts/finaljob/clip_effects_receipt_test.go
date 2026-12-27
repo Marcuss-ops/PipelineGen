@@ -32,6 +32,10 @@ func receiptFixture() (contract.GenerateRequest, *contract.GenerateResult) {
 						{EventID: "sfx-1", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 1_042_000, DurationUS: 250_000},
 					},
 				}},
+				Automation: []capabilityaudio.AudioAutomation{
+					{TargetTrackID: "sfx", StartUS: 0, EndUS: 250_000, ReleaseUS: 40_000},
+					{TargetTrackID: "sfx", StartUS: 1_042_000, EndUS: 1_292_000, ReleaseUS: 40_000},
+				},
 			},
 			FinalAudio: &contract.FinalAudioReference{DurationUS: 2_000_000},
 		},
@@ -53,7 +57,7 @@ func TestCF07ReceiptCertifiesRenderedEffects(t *testing.T) {
 		t.Fatalf("certification rejected a fully materialized run: %v", err)
 	}
 	r := result.ClipEffectsReceipt
-	if r == nil || r.SFXRequested != 2 || r.SFXMaterialized != 2 || r.TransitionsRequested != 2 || r.TransitionsRendered != 2 {
+	if r == nil || r.SFXRequested != 2 || r.SFXMaterialized != 2 || r.SFXFadesVerified != 2 || r.TransitionsRequested != 2 || r.TransitionsRendered != 2 {
 		t.Fatalf("receipt = %+v", r)
 	}
 	if r.Cuts[0].SFXState != capabilityStateRendered() {
@@ -83,3 +87,15 @@ func TestCF07ReceiptDetectsMuteBusAndEmptyOverlay(t *testing.T) {
 }
 
 func capabilityStateRendered() contract.ClipEffectState { return contract.ClipEffectRendered }
+
+func TestCF07ReceiptDetectsMissingSFXFade(t *testing.T) {
+	req, result := receiptFixture()
+	result.AudioPlan.Automation = nil
+	err := BuildAndValidateClipEffectsReceipt(req, result)
+	if err == nil || !strings.Contains(err.Error(), "fade-out automation") {
+		t.Fatalf("missing fade accepted: %v", err)
+	}
+	if result.ClipEffectsReceipt == nil || result.ClipEffectsReceipt.SFXFadesVerified != 0 {
+		t.Fatalf("fade count wrong: %+v", result.ClipEffectsReceipt)
+	}
+}

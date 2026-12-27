@@ -37,6 +37,9 @@ type ClipEffectPolicy struct {
 	MaxMS       *int64   `json:"max_ms,omitempty"`
 	DurationMS  *int64   `json:"duration_ms,omitempty"`
 	GainDB      *float64 `json:"gain_db,omitempty"`
+	// FadeOutMS is the SFX release ramp. Omitted means the editorial 40 ms
+	// default; an explicit 0 disables the fade. Valid range: 0..1000 ms.
+	FadeOutMS *int64 `json:"fade_out_ms,omitempty"`
 }
 
 // ClipEffectOverride tunes one clip occurrence. Omitted channels inherit the
@@ -88,6 +91,20 @@ func (p *ClipEffectPolicy) EffectiveDurationMS(seed, channel, sceneID string, pl
 	}
 	h := selectDigest(seed, channel+":duration", sceneID, strconv.Itoa(placementIndex))
 	return minMS + int64(h%uint64(maxMS-minMS+1))
+}
+
+// DefaultClipEffectSFXFadeOutMS is the editorial release applied to a
+// cut-triggered SFX when the payload omits fade_out_ms. It removes the last
+// sample click without softening the attack of the effect.
+const DefaultClipEffectSFXFadeOutMS int64 = 40
+
+// EffectiveFadeOutMS resolves the SFX release for one occurrence. An explicit
+// zero remains zero (no fade); an omitted value uses the 40 ms default.
+func (p *ClipEffectPolicy) EffectiveFadeOutMS() int64 {
+	if p == nil || p.FadeOutMS == nil {
+		return DefaultClipEffectSFXFadeOutMS
+	}
+	return *p.FadeOutMS
 }
 
 // SelectClipEffect picks one id from allowed for one occurrence. It returns
@@ -220,6 +237,9 @@ func ValidateClipEffectsConfig(cfg *ClipEffectsConfig) error {
 		}
 		if p.GainDB != nil && (*p.GainDB < -96 || *p.GainDB > 24 || math.IsNaN(*p.GainDB)) {
 			return fmt.Errorf("clip_effects.sfx.gain_db must be within [-96,24]")
+		}
+		if channel.name == "sfx" && p.FadeOutMS != nil && (*p.FadeOutMS < 0 || *p.FadeOutMS > 1000) {
+			return fmt.Errorf("clip_effects.sfx.fade_out_ms must be within [0,1000]")
 		}
 	}
 	seenOverrides := make(map[string]struct{}, len(cfg.Overrides))

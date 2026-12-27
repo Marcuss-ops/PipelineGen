@@ -92,6 +92,7 @@ func (r *AudioIntentResolver) ResolveSoundEffects(timeline audio.CanonicalTimeli
 			SourceInUS:      sourceInUS,
 			DurationUS:      durationUS,
 			GainDB:          intent.GainDB,
+			FadeOutUS:       intent.FadeOutMS * 1000,
 		})
 	}
 	return out, nil

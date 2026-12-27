@@ -26,6 +26,7 @@ type ClipCutReceipt struct {
 	SFXAssetID           string          `json:"sfx_asset_id,omitempty"`
 	SFXAtUS              int64           `json:"sfx_at_us,omitempty"`
 	SFXDurationUS        int64           `json:"sfx_duration_us,omitempty"`
+	SFXFadeOutUS         int64           `json:"sfx_fade_out_us,omitempty"`
 	TransitionState      ClipEffectState `json:"transition_state,omitempty"`
 	MotionID             string          `json:"motion_id,omitempty"`
 	TransitionDurationUS int64           `json:"transition_duration_us,omitempty"`
@@ -40,6 +41,7 @@ type ClipEffectsReceipt struct {
 	SFXRequested         int              `json:"sfx_requested"`
 	SFXMaterialized      int              `json:"sfx_materialized"`
 	SFXVerified          int              `json:"sfx_verified"`
+	SFXFadesVerified     int              `json:"sfx_fades_verified"`
 	TransitionsRequested int              `json:"transitions_requested"`
 	TransitionsRendered  int              `json:"transitions_rendered"`
 	TransitionsVerified  int              `json:"transitions_verified"`

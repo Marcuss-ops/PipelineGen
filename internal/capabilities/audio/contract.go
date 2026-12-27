@@ -197,6 +197,9 @@ type AudioLayer struct {
 	// events always restart from 0.
 	SourceInUS int64   `json:"source_in_us,omitempty"`
 	GainDB     float64 `json:"gain_db,omitempty"`
+	// FadeOutUS adds a release ramp to a one-shot layer (SFX). Zero keeps
+	// the historical hard stop; the compiler emits canonical automation.
+	FadeOutUS int64 `json:"fade_out_us,omitempty"`
 }
 
 // ResolvedBGM is one fully resolved background-music layer: an absolute
@@ -243,6 +246,7 @@ type ResolvedSFX struct {
 	SourceInUS      int64   `json:"source_in_us,omitempty"`
 	DurationUS      int64   `json:"duration_us,omitempty"`
 	GainDB          float64 `json:"gain_db,omitempty"`
+	FadeOutUS       int64   `json:"fade_out_us,omitempty"`
 }
 
 type AudioAutomation struct {

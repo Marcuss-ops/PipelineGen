@@ -257,6 +257,9 @@ type SoundEffectIntent struct {
 	DurationMS int64 `json:"duration_ms,omitempty"`
 	// GainDB is the effect gain. Zero means unity (0 dB).
 	GainDB float64 `json:"gain_db,omitempty"`
+	// FadeOutMS adds a release ramp at the event end through canonical
+	// automation. Zero keeps the historical hard stop.
+	FadeOutMS int64 `json:"fade_out_ms,omitempty"`
 }
 
 // UnmarshalJSON applies safe defaults for the built-in one-shot catalog.

@@ -114,6 +114,20 @@ func compilePlan(t CanonicalTimeline, profile CanonicalAudioProfile, bgm, sfx []
 	for i, layer := range filteredSFX {
 		track := findOrCreateLayerTrack(&p.Tracks, TrackSFX, "sfx")
 		track.Events = append(track.Events, AudioEvent{EventID: fmt.Sprintf("sfx-%d", i), Type: EventSFX, AssetID: layer.AssetID, TimelineStartUS: layer.TimelineStartUS, DurationUS: layer.DurationUS, SourceInUS: layer.SourceInUS, SourceDurationUS: layer.DurationUS, GainDB: audio.SoundEffectGainDB})
+		if layer.FadeOutUS > 0 {
+			release := min(layer.FadeOutUS, layer.DurationUS/2)
+			attack := min(int64(5_000), layer.DurationUS/4)
+			if release > 0 {
+				p.Automation = append(p.Automation, AudioAutomation{
+					TargetTrackID: "sfx",
+					StartUS:       layer.TimelineStartUS,
+					EndUS:         layer.TimelineStartUS + layer.DurationUS,
+					GainDB:        layer.GainDB,
+					AttackUS:      attack,
+					ReleaseUS:     release,
+				})
+			}
+		}
 	}
 	p.Automation = filterAutomationOutsideProtectedWindows(p.Automation, protected)
 	applyMixPolicy(&p)
