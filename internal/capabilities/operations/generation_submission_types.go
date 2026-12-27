@@ -130,6 +130,10 @@ type SubmitRequest struct {
 	// Optional pre-generated IDs. Empty → service generates.
 	OperationID string
 	JobID       string
+	// RunID is the script generation run identity, carried into the
+	// script.generate.queued outbox payload so a consumer can materialize the
+	// run ledger entry without a distributed transaction (SG-01).
+	RunID string
 }
 
 // SubmitResult is the canonical FASE 2 submission output.

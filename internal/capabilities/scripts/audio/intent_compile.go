@@ -87,7 +87,10 @@ func CompileWithIntents(
 			// duration (DurationUS<=0, filled from the source) may be trimmed
 			// to the material that actually exists.
 			if available := sourceDuration - sfx.SourceInUS; duration > available {
-				if sfx.DurationUS > 0 {
+				// A cue starting at the head of a short catalog asset may be
+				// clamped to the material that exists. A non-zero source trim is
+				// an explicit editorial cut: an overrun is a hard error.
+				if sfx.SourceInUS > 0 && sfx.DurationUS > 0 {
 					return fail(fmt.Errorf("sfx %s source trim [%d,%d) overruns the %dus source", sfx.AssetID, sfx.SourceInUS, sfx.SourceInUS+duration, sourceDuration))
 				}
 				duration = available

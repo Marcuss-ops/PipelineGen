@@ -59,6 +59,7 @@ func NewGenerationRunStarterWithRepo(runner *Runner, repo RunRepository) *Genera
 // Returns the run so the handler can include current_stage in the
 // 202 Accepted response.
 func (s *GenerationRunStarter) Start(ctx context.Context, req contract.GenerateRequest) (*GenerationRun, error) {
+	runID := deterministicRunID(req.IdempotencyKey)
 	// Replays must reuse the existing run just as the submission service
 	// reuses the existing operation/job. The optional interface keeps the
 	// domain port backwards-compatible with lightweight test repositories.
@@ -91,7 +92,7 @@ func (s *GenerationRunStarter) Start(ctx context.Context, req contract.GenerateR
 		attemptNumber = 1
 	}
 	run := &GenerationRun{
-		ID:                   "run_" + uuid.New().String(),
+		ID:                   runID,
 		Request:              req,
 		EpisodeID:            episodeID,
 		EpisodeRevision:      revision,
@@ -130,6 +131,17 @@ func (s *GenerationRunStarter) Start(ctx context.Context, req contract.GenerateR
 	}
 
 	return run, nil
+}
+
+// deterministicRunID derives a stable run identity from the idempotency key so
+// a crash between Start and Submit cannot create a second run on retry
+// (SG-01). Empty keys fall back to a random UUID.
+func deterministicRunID(idempotencyKey string) string {
+	key := strings.TrimSpace(idempotencyKey)
+	if key == "" {
+		return "run_" + uuid.New().String()
+	}
+	return "run_" + uuid.NewSHA1(uuid.NameSpaceOID, []byte(key)).String()
 }
 
 // failRunOnPanic persists a terminal failure when the background runner

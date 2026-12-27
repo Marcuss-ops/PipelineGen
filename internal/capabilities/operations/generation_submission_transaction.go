@@ -35,6 +35,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"time"
 
 	"go.uber.org/zap"
@@ -154,10 +155,14 @@ func (s *Service) persistSubmit(ctx context.Context, req SubmitRequest, prior *O
 	}
 
 	// ── Step 10: INSERT outbox_events row ───────────────────────────
-	payloadJSON, err := json.Marshal(map[string]string{
+	outboxPayload := map[string]string{
 		"operation_id": operationID,
 		"job_id":       jobID,
-	})
+	}
+	if runID := strings.TrimSpace(req.RunID); runID != "" {
+		outboxPayload["run_id"] = runID
+	}
+	payloadJSON, err := json.Marshal(outboxPayload)
 	if err != nil {
 		return nil, fmt.Errorf("operations.Submit: marshal outbox payload: %w", err)
 	}
