@@ -609,12 +609,12 @@ func finalJobAppendBaseSegmentsWithPhysical(base []FinalJobBaseSegment, startUS,
 		// (2026-12-26: jakepaul_ep02 segment-0056 at 6500000us, mayweather_ep01
 		// segment-0006 at 8375000us). Snap back to the enclosing 2s GOP boundary
 		// when the base cut itself is GOP-aligned; frame count stays exact.
-		const finalJobGOPGridUS int64 = 2_000_000
-		if !source.SourceLocked && inUS > source.StartUS &&
-			source.SourceInUS%finalJobGOPGridUS == 0 && sourceInUS%finalJobGOPGridUS != 0 {
-			if aligned := (sourceInUS / finalJobGOPGridUS) * finalJobGOPGridUS; aligned >= source.SourceInUS {
-				sourceInUS = aligned
-			}
+		if inUS > source.StartUS {
+			// TR-09: the editorial offset and the physical decode offset are now
+			// computed by one owner. Legacy snapping stays enabled until the
+			// Master consumer accepts the versioned explicit-preroll contract.
+			gop := kerneljob.ResolveGOPWindow(sourceInUS, source.SourceInUS, source.SourceLocked, true)
+			sourceInUS = gop.DecodeInUS
 		}
 		sourceDurationUS := outUS - inUS
 		// A fixed-media clip can outlast its own source by the one frame the

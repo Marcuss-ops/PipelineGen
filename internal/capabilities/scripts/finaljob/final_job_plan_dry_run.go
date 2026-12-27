@@ -56,10 +56,9 @@ const (
 	DryRunCodeOffGOPGrid = "SOURCE_WINDOW_OFF_GOP_GRID"
 )
 
-// finalJobGOPGridUS is the packet-copy keyframe grid (2s). It matches
-// finalJobDelivery.KeyframeInterval and finalJobWindowOnGOPGrid; the dry-run
-// test asserts the compiler and the preparer agree on it.
-const finalJobGOPGridUS int64 = 2_000_000
+// finalJobGOPGridUS is an alias of the kernel-owned grid; the compiler and
+// this validator now read the same constant.
+const finalJobGOPGridUS = kerneljob.GOPGridUS
 
 // DryRunIssue is one concrete reason the hand-off would fail. Field names the
 // asset, segment or track the operator has to fix; Message is the sentence.
