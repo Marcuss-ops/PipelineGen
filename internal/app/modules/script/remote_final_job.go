@@ -444,7 +444,29 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	// expires still reports a handle the next attempt can resume from — the job
 	// exists on the Master either way.
 	prepareStarted := time.Now()
-	prepared, err := a.client.PrepareJob(ctx, pre)
+	var prepared remotejob.Result
+	for attemptIdx := 0; attemptIdx < 2; attemptIdx++ {
+		prepared, err = a.client.PrepareJob(ctx, pre)
+		if err != nil {
+			// A terminal PREPARE identity (e.g. a job that expired while the
+			// producer was restarting) can never be FINALIZEd. Rotate the
+			// idempotency key once so the retry asks the Master for a fresh
+			// job instead of replaying the dead one forever.
+			if errors.Is(err, remotejob.ErrRemoteStaleJob) && attemptIdx == 0 && rotateTerminalPrepareKeys(pre, finalize) {
+				log.Printf("final_job terminal stale prepare; retrying with a fresh idempotency key")
+				continue
+			}
+			break
+		}
+		if remotePrepareDispositionFor(prepared.Status) != remotePrepareTerminal {
+			break
+		}
+		if attemptIdx == 0 && rotateTerminalPrepareKeys(pre, finalize) {
+			log.Printf("final_job prepare %s returned terminal status %s; retrying with a fresh idempotency key", prepared.JobID, prepared.Status)
+			continue
+		}
+		break
+	}
 	prepareMS = time.Since(prepareStarted).Milliseconds()
 	if err != nil {
 		err = finalJobCapabilityError(err)
@@ -596,6 +618,30 @@ const (
 	remotePrepareSucceeded
 	remotePrepareTerminal
 )
+
+// rotateTerminalPrepareKeys gives a PREPARE/FINALIZE pair a fresh idempotency
+// identity after the Master reported the prepared job as terminal. The plan
+// bytes are unchanged; only the identity rotates, which is what turns a
+// dead PREPARE (expired TTL, FAILED, CANCELLED) into a new remote job instead
+// of an infinite REMOTE_JOB_STALE loop.
+func rotateTerminalPrepareKeys(pre, finalize map[string]any) bool {
+	if pre == nil {
+		return false
+	}
+	preKey, _ := pre["idempotency_key"].(string)
+	if strings.TrimSpace(preKey) == "" {
+		return false
+	}
+	newKey := preKey + fmt.Sprintf("-r%d", time.Now().UnixNano())
+	pre["idempotency_key"] = newKey
+	if finalize != nil {
+		if finKey, _ := finalize["idempotency_key"].(string); strings.TrimSpace(finKey) != "" {
+			suffix := strings.TrimPrefix(finKey, preKey)
+			finalize["idempotency_key"] = newKey + suffix
+		}
+	}
+	return true
+}
 
 func remotePrepareDispositionFor(status string) remotePrepareDisposition {
 	switch strings.ToUpper(strings.TrimSpace(status)) {
