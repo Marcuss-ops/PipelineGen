@@ -89,7 +89,7 @@ func (r *Runner) launchFixedMediaRenders(
 						}
 						return clipDurationMS
 					}(),
-					SourceInMS:    sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
+					SourceInMS: sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 					FixedMedia: true,
 					OnRendered: sink.OnRendered,
 					OnFailed:   sink.OnFailed,
