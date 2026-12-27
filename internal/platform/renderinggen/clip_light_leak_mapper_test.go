@@ -9,10 +9,11 @@ import (
 	cliprender "github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
 )
 
-// TestMapClipPlanToOverlayPlan_EmitsAssetlessClipTailLeak pins the clip-tail
-// light leak wire item: an asset-less light_leak item whose window ends on the
-// clip's last frame and whose motion is the one the payload selected.
-func TestMapClipPlanToOverlayPlan_EmitsAssetlessClipTailLeak(t *testing.T) {
+// TestMapClipPlanToOverlayPlan_EmitsAssetlessClipOpeningLeak pins the
+// clip-opening light leak wire item: an asset-less light_leak item whose
+// window starts on the clip's first frame and whose motion is the one the
+// payload selected.
+func TestMapClipPlanToOverlayPlan_EmitsAssetlessClipOpeningLeak(t *testing.T) {
 	sourceBytes := []byte("light leak mapper source")
 	plan := cliprender.ClipRenderPlanV1{
 		Version:    cliprender.PlanVersion,
@@ -29,7 +30,7 @@ func TestMapClipPlanToOverlayPlan_EmitsAssetlessClipTailLeak(t *testing.T) {
 		},
 		Audio:      cliprender.PlanAudio{Mode: cliprender.AudioModeCopyIfCompatible, Codec: "aac", SampleRate: 48000, Channels: 2},
 		OutputPath: "/tmp/out.mp4",
-		LightLeak:  &cliprender.PlanLightLeak{MotionID: "lightleak_film_burn", StartMS: 9_100, EndMS: 10_000},
+		LightLeak:  &cliprender.PlanLightLeak{MotionID: "lightleak_film_burn", StartMS: 0, EndMS: 900},
 	}
 	if err := plan.Seal(); err != nil {
 		t.Fatalf("seal: %v", err)
@@ -58,8 +59,8 @@ func TestMapClipPlanToOverlayPlan_EmitsAssetlessClipTailLeak(t *testing.T) {
 	if item.MotionID != "lightleak_film_burn" {
 		t.Fatalf("motion = %q", item.MotionID)
 	}
-	if item.StartMS != 9_100 || item.EndMS != 10_000 {
-		t.Fatalf("window = [%d,%d), want [9100,10000)", item.StartMS, item.EndMS)
+	if item.StartMS != 0 || item.EndMS != 900 {
+		t.Fatalf("window = [%d,%d), want [0,900)", item.StartMS, item.EndMS)
 	}
 	if len(item.Assets) != 0 {
 		t.Fatalf("asset_refs = %+v, want none for an asset-less leak", item.Assets)

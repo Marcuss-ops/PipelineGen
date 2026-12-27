@@ -363,7 +363,7 @@ type ClipRenderPlanV1 struct {
 	Watermark  *PlanWatermark  `json:"watermark,omitempty"`
 	Subtitles  *PlanSubtitles  `json:"subtitles,omitempty"`
 	Overlay    *PlanOverlay    `json:"overlay,omitempty"`
-	// LightLeak closes the clip on its last frame. The window is resolved in
+	// LightLeak opens the clip on its first frame. The window is resolved in
 	// the sealed plan (end == DurationMS), so the render worker never derives
 	// the anchoring from a start offset.
 	LightLeak  *PlanLightLeak `json:"light_leak,omitempty"`
@@ -438,7 +438,7 @@ type CompileInput struct {
 	// ExternalAudio is the audio-only master carrying those cues. The video
 	// source is never replaced, so its SHA remains the original one.
 	ExternalAudio *MaterializedAsset
-	// LightLeak is the request's clip-tail light leak; the plan resolves its
+	// LightLeak is the request's clip-opening light leak; the plan resolves its
 	// window against the final clip duration.
 	LightLeak *LightLeakSpec
 	Grid      *ClipGridSpec

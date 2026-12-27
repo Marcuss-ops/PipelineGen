@@ -308,7 +308,7 @@ type SoundEffectSpec struct {
 	GainDB float64 `json:"gain_db,omitempty"`
 	// Anchor selects the timeline origin AtMS is measured from:
 	//   - "" / "clip_start": the clip timeline start (historical behaviour);
-	//   - "light_leak_start": the first frame of the clip-tail light leak.
+	//   - "light_leak_start": the first frame of the clip-opening light leak.
 	// When a clip declares a light leak and the cue has no explicit anchor and
 	// at_ms == 0, the cue anchors automatically to the light leak start so the
 	// foley lands on the transition instead of being buried at the clip head.

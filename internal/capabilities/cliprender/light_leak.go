@@ -3,9 +3,9 @@ package cliprender
 // light_leak.go owns the optional light-leak transition of a clip.render
 // request. A light leak is an asset-less overlay: the renderer draws the glow
 // itself from the registered light_leak_v1 motion, so the payload selects only
-// WHICH animation and HOW LONG, and the plan anchors it to the last frame.
+// WHICH animation and HOW LONG, and the plan anchors it to the first frame.
 //
-// The end anchoring is the contract, not a convention: a leak that starts at
+// The start anchoring is the contract, not a convention: a leak that starts at
 // the end of the clip (or later) closes the clip on the leak instead of
 // opening it, and the shared media contract caps it at one second. Both rules
 // are enforced here at the request boundary and again on the sealed plan, so a
@@ -19,7 +19,7 @@ import (
 
 const (
 	// MaxLightLeakDurationMS is the shared ceiling: a light leak may never run
-	// longer than one second on the clip tail.
+	// longer than one second at the clip start.
 	MaxLightLeakDurationMS int64 = 1000
 	// MinLightLeakDurationMS keeps the effect above a single-frame flicker.
 	MinLightLeakDurationMS int64 = 200
@@ -58,9 +58,9 @@ func LightLeakMotions() []string {
 	return out
 }
 
-// LightLeakSpec selects the clip-tail light leak. The leak always ENDS on the
-// clip's last frame: StartMS is derived as duration - duration_ms, never sent
-// by the caller.
+// LightLeakSpec selects the clip-opening light leak. The leak always STARTS on
+// the clip's first frame: StartMS is 0 and EndMS is duration_ms, never sent by
+// the caller.
 type LightLeakSpec struct {
 	// MotionID is one of the registered light_leak_v1 motions.
 	MotionID string `json:"motion_id"`
@@ -97,17 +97,17 @@ func ValidateLightLeakSpec(spec *LightLeakSpec, clipDurationMS int64) error {
 	return nil
 }
 
-// PlanLightLeak is the resolved tail transition: the motion and its window on
-// the clip timeline. EndMS is always the clip duration, so the leak closes the
-// clip on its last frame.
+// PlanLightLeak is the resolved clip-opening transition: the motion and its
+// window on the clip timeline. StartMS is always 0, so the leak opens the clip
+// on its first frame.
 type PlanLightLeak struct {
 	MotionID string `json:"motion_id"`
 	StartMS  int64  `json:"start_ms"`
 	EndMS    int64  `json:"end_ms"`
 }
 
-// ValidatePlanLightLeak enforces the sealed window: it ends exactly on the
-// clip duration and never runs longer than the shared cap.
+// ValidatePlanLightLeak enforces the sealed window: it starts exactly on the
+// clip's first frame and never runs longer than the shared cap.
 func ValidatePlanLightLeak(leak *PlanLightLeak, clipDurationMS int64) error {
 	if leak == nil {
 		return nil
@@ -118,11 +118,11 @@ func ValidatePlanLightLeak(leak *PlanLightLeak, clipDurationMS int64) error {
 	if clipDurationMS <= 0 {
 		return fmt.Errorf("%w: light leak requires a positive clip duration", ErrInvalidClipPlan)
 	}
-	if leak.EndMS != clipDurationMS {
-		return fmt.Errorf("%w: light leak must end on the clip's last frame (%dms), got %dms", ErrInvalidClipPlan, clipDurationMS, leak.EndMS)
+	if leak.StartMS != 0 {
+		return fmt.Errorf("%w: light leak must start on the clip's first frame (0ms), got %dms", ErrInvalidClipPlan, leak.StartMS)
 	}
-	if leak.StartMS < 0 || leak.EndMS <= leak.StartMS {
-		return fmt.Errorf("%w: light leak window [%d,%d) is invalid", ErrInvalidClipPlan, leak.StartMS, leak.EndMS)
+	if leak.EndMS <= leak.StartMS || leak.EndMS > clipDurationMS {
+		return fmt.Errorf("%w: light leak window [%d,%d) is invalid for a %dms clip", ErrInvalidClipPlan, leak.StartMS, leak.EndMS, clipDurationMS)
 	}
 	if leak.EndMS-leak.StartMS > MaxLightLeakDurationMS {
 		return fmt.Errorf("%w: light leak is %dms, above the %dms cap", ErrInvalidClipPlan, leak.EndMS-leak.StartMS, MaxLightLeakDurationMS)

@@ -15,15 +15,16 @@ func TestSoundEffectAnchorResolvesToLightLeakStart(t *testing.T) {
 	leak := &LightLeakSpec{MotionID: "lightleak_edge_warm", DurationMS: 900}
 	const dur = int64(8000)
 
-	// No explicit anchor, at_ms 0, leak declared: automatic sync to leak start.
+	// No explicit anchor, at_ms 0, leak declared: automatic sync to leak start,
+	// which is the clip's first frame.
 	start, err := SoundEffectStartMS(SoundEffectSpec{}, dur, leak)
-	if err != nil || start != 7100 {
-		t.Fatalf("auto anchor start = %d err=%v, want 7100", start, err)
+	if err != nil || start != 0 {
+		t.Fatalf("auto anchor start = %d err=%v, want 0", start, err)
 	}
 	// at_ms is an offset from the leak start.
 	start, err = SoundEffectStartMS(SoundEffectSpec{Anchor: SoundEffectAnchorLightLeakStart, AtMS: 50}, dur, leak)
-	if err != nil || start != 7150 {
-		t.Fatalf("leak-start offset = %d err=%v, want 7150", start, err)
+	if err != nil || start != 50 {
+		t.Fatalf("leak-start offset = %d err=%v, want 50", start, err)
 	}
 	// Explicit clip_start wins over the leak (even with at_ms 0).
 	start, err = SoundEffectStartMS(SoundEffectSpec{Anchor: SoundEffectAnchorClipStart}, dur, leak)

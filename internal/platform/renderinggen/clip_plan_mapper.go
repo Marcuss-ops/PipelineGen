@@ -478,9 +478,9 @@ func mapClipPlanToOverlayPlan(plan cliprender.ClipRenderPlanV1, includeAudio boo
 		}
 	}
 
-	// Clip-tail light leak: an asset-less item the renderer lowers from the
-	// registered light_leak_v1 motion. The window already ends on the clip's
-	// last frame (sealed plan), so the item reproduces the requested closing
+	// Clip-opening light leak: an asset-less item the renderer lowers from the
+	// registered light_leak_v1 motion. The window already starts on the clip's
+	// first frame (sealed plan), so the item reproduces the requested opening
 	// animation without any pixels from the producer.
 	if plan.LightLeak != nil {
 		item := overlayItem{

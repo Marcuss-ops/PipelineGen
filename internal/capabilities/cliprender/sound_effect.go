@@ -115,7 +115,7 @@ func SoundEffectStartMS(spec SoundEffectSpec, durationMS int64, leak *LightLeakS
 		if resolved.DurationMS > durationMS {
 			return 0, fmt.Errorf("light_leak.duration_ms %d exceeds clip duration %d", resolved.DurationMS, durationMS)
 		}
-		return durationMS - resolved.DurationMS + spec.AtMS, nil
+		return spec.AtMS, nil
 	default:
 		return 0, fmt.Errorf("unsupported sound effect anchor %q", anchor)
 	}

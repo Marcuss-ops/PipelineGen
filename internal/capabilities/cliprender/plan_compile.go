@@ -81,9 +81,9 @@ func applyPlanExternalAudio(plan *ClipRenderPlanV1, in CompileInput) {
 	}
 }
 
-// applyPlanLightLeak anchors the optional tail transition to the clip's last
-// frame. The duration is already bounded at the request boundary, so this
-// block only resolves the window; the plan validator re-checks it.
+// applyPlanLightLeak anchors the optional opening transition to the clip's
+// first frame. The duration is already bounded at the request boundary, so
+// this block only resolves the window; the plan validator re-checks it.
 func applyPlanLightLeak(plan *ClipRenderPlanV1, in CompileInput) {
 	if in.LightLeak == nil {
 		return
@@ -92,8 +92,8 @@ func applyPlanLightLeak(plan *ClipRenderPlanV1, in CompileInput) {
 	spec.Normalize()
 	plan.LightLeak = &PlanLightLeak{
 		MotionID: spec.MotionID,
-		StartMS:  in.DurationMS - spec.DurationMS,
-		EndMS:    in.DurationMS,
+		StartMS:  0,
+		EndMS:    spec.DurationMS,
 	}
 }
 

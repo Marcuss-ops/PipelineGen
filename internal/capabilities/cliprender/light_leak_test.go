@@ -73,10 +73,10 @@ func TestFingerprintIncludesLightLeak(t *testing.T) {
 	}
 }
 
-// TestCompile_AnchorsLightLeakToLastFrame pins the contract the payload
+// TestCompile_AnchorsLightLeakToFirstFrame pins the contract the payload
 // documents: the caller sends only the duration, the plan resolves the window
-// so the leak ENDS on the clip's last frame.
-func TestCompile_AnchorsLightLeakToLastFrame(t *testing.T) {
+// so the leak STARTS on the clip's first frame.
+func TestCompile_AnchorsLightLeakToFirstFrame(t *testing.T) {
 	in := baseCompileInput()
 	in.DurationMS = 10_000
 	in.LightLeak = &LightLeakSpec{MotionID: "lightleak_horizontal_sweep", DurationMS: 900}
@@ -87,8 +87,8 @@ func TestCompile_AnchorsLightLeakToLastFrame(t *testing.T) {
 	if plan.LightLeak == nil {
 		t.Fatal("light leak missing from the sealed plan")
 	}
-	if plan.LightLeak.StartMS != 9_100 || plan.LightLeak.EndMS != 10_000 {
-		t.Fatalf("window = [%d,%d), want [9100,10000)", plan.LightLeak.StartMS, plan.LightLeak.EndMS)
+	if plan.LightLeak.StartMS != 0 || plan.LightLeak.EndMS != 900 {
+		t.Fatalf("window = [%d,%d), want [0,900)", plan.LightLeak.StartMS, plan.LightLeak.EndMS)
 	}
 	if plan.LightLeak.MotionID != "lightleak_horizontal_sweep" {
 		t.Fatalf("motion = %q", plan.LightLeak.MotionID)
@@ -104,16 +104,16 @@ func TestCompile_AnchorsLightLeakToLastFrame(t *testing.T) {
 		t.Fatal("leak above the 1s cap must be rejected")
 	}
 
-	// Tampering with the sealed end breaks the plan: the window is part of the
-	// contract, not a suggestion the worker recomputes.
+	// Tampering with the sealed start breaks the plan: the window is part of
+	// the contract, not a suggestion the worker recomputes.
 	in.LightLeak = &LightLeakSpec{MotionID: "lightleak_pulse", DurationMS: 900}
 	plan, err = Compile(in)
 	if err != nil {
 		t.Fatalf("Compile: %v", err)
 	}
-	plan.LightLeak.EndMS -= 200
+	plan.LightLeak.StartMS += 200
 	if err := plan.Validate(); err == nil {
-		t.Fatal("a leak that does not end on the last frame must fail validation")
+		t.Fatal("a leak that does not start on the first frame must fail validation")
 	}
 }
 
