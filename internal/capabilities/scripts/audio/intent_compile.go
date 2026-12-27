@@ -82,12 +82,14 @@ func CompileWithIntents(
 			duration = remaining
 		}
 		if sourceDuration := durationByID[sfx.AssetID]; sourceDuration > 0 {
-			// The policy duration is an upper bound, not a promise about the
-			// selected sample: a short catalog entry (for example a 383ms
-			// accent) must not fail the whole run just because the deterministic
-			// draw asked for 477ms. Trim to the material that actually exists,
-			// then keep the original overrun check as a safety net.
+			// An explicit SourceInMS/DurationMS is a certified trim: an overrun
+			// is an error, never silently shortened. Only a policy-selected
+			// duration (DurationUS<=0, filled from the source) may be trimmed
+			// to the material that actually exists.
 			if available := sourceDuration - sfx.SourceInUS; duration > available {
+				if sfx.DurationUS > 0 {
+					return fail(fmt.Errorf("sfx %s source trim [%d,%d) overruns the %dus source", sfx.AssetID, sfx.SourceInUS, sfx.SourceInUS+duration, sourceDuration))
+				}
 				duration = available
 			}
 			if duration <= 0 || sfx.SourceInUS > sourceDuration-duration {
