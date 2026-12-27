@@ -610,7 +610,7 @@ func validateClipPlacements(placements []LocalClipPlacement, timeline *capabilit
 	return nil
 }
 
-func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _ contract.GenerateRequest, result *contract.GenerateResult) (contract.RemoteFinalJobResult, error) {
+func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, req contract.GenerateRequest, result *contract.GenerateResult) (contract.RemoteFinalJobResult, error) {
 	started := time.Now()
 	if s == nil {
 		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer is nil")
@@ -755,14 +755,27 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 	if err := s.verifyAssembledMP4(ctx, outputPath, result); err != nil {
 		return contract.RemoteFinalJobResult{}, err
 	}
+	// CF-07: the local assembler is a finalization owner too; run the same
+	// clip-effects certificate and decoded audio/visual evidence gates that
+	// the remote Master path runs, so a local render cannot bypass them.
+	info, statErr := os.Stat(outputPath)
+	if statErr != nil || !info.Mode().IsRegular() || info.Size() <= 0 {
+		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: output missing or empty at %s", outputPath)
+	}
+	result.LocalFinalVideo = &contract.LocalFinalVideoArtifact{Path: outputPath, SizeBytes: info.Size()}
+	if err := BuildAndValidateClipEffectsReceipt(req, result); err != nil {
+		return contract.RemoteFinalJobResult{}, err
+	}
+	if err := CertifyClipEffectsAudio(ctx, result, nil); err != nil {
+		return contract.RemoteFinalJobResult{}, err
+	}
+	if err := CertifyClipEffectsVisual(ctx, result, nil); err != nil {
+		return contract.RemoteFinalJobResult{}, err
+	}
 	for _, seg := range tempSegments {
 		_ = os.Remove(seg)
 	}
 	_ = os.Remove(concatPath)
-	info, err := os.Stat(outputPath)
-	if err != nil || !info.Mode().IsRegular() || info.Size() <= 0 {
-		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: output missing or empty at %s", outputPath)
-	}
 	sha, err := fileSHA256Hex(outputPath)
 	if err != nil {
 		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: sha256 output: %w", err)
