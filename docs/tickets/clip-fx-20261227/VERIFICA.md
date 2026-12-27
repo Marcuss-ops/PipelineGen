@@ -90,11 +90,31 @@ Il gate ha quindi rifiutato correttamente un cue non udibile. Dopo lo skip del
 lead-in e il gain onorato il cue a 26,976 s parte dal transiente (90 ms
 saltati) invece che dal silenzio.
 
-**Residuo operativo:** il canarino completo non è ancora arrivato a
-`SUCCEEDED` perché l'handoff al Master remoto resta in `PREPARED` (il servizio
-Master risponde `healthy`, ma la coda non elabora il job); l'ultimo tentativo
-`job_1798378616891515028_7532cc54` è fermo lì. Appena il Master riprende,
-allegare i valori RMS/YAVG della ricevuta `clip_effects_receipt`. Restano
-inoltre da produrre gli asset pre-tagliati per i tre silenzi reali del CF-03.
-Il binary `overlay-compiler` distribuito include già BrainRust `8d2faa7`
+Un quarto difetto riguardava il finalizzatore locale: l'assemblaggio
+clip-only non eseguiva i gate CF-07. Ora `LocalClipSubmitter.SubmitFinalJob`
+chiama `BuildAndValidateClipEffectsReceipt`, `CertifyClipEffectsAudio` e
+`CertifyClipEffectsVisual` prima di dichiarare `SUCCEEDED` (commit `bc67898e5`).
+
+#### Canarino locale riuscito (4 clip, 1 riuso, SFX attivi, transizioni off)
+
+Job `job_1798384064960585592_cd1b521b` — `SUCCEEDED`, durata A/V 93,432 s
+con `av_delta_frames=0`, final MP4
+`e84f88a9dcb36d9471703f6ff7cbb84c0c9d274969676e27a487a781fddf742e`.
+La ricevuta `clip_effects_receipt` persistita riporta:
+
+- `sfx_requested=4`, `sfx_materialized=4`, `sfx_verified=4`,
+  `sfx_fades_verified=4`, `sfx_audible_verified=4`
+- taglio 0 s (`1RS6…`): 343 ms, fade 40 ms, RMS `-11,92 dBFS` (baseline
+  `-11,92 dBFS`, prima clip: soglia assoluta)
+- taglio 26,976 s (`1xRx…`): 773 ms, fade 40 ms, RMS `-17,44 dBFS` contro
+  baseline `-30,18 dBFS` (`+12,74 dB`)
+- taglio 51,264 s (`1RS6…`): 343 ms, fade 40 ms, RMS `-12,33 dBFS` contro
+  baseline `-40,66 dBFS` (`+28,33 dB`)
+- taglio 72,792 s (`1xRx…`): 705 ms, fade 40 ms, RMS `-16,53 dBFS` contro
+  baseline `-45,41 dBFS` (`+28,89 dB`)
+
+La prova visiva (YAVG) richiede il canarino con `light_leak` attivo (il
+finalizzatore locale non assembla overlay): tentativo remoto v10 in corso.
+Restano da produrre gli asset pre-tagliati per i tre silenzi reali del CF-03.
+Il binary `overlay-compiler` distribuito include BrainRust `8d2faa7`
 (merge-base verificato, manifest `f110784`).
