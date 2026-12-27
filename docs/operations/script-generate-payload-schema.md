@@ -1210,7 +1210,8 @@ transition `type` today is `light_leak`; other types require a certified
 renderer and are rejected at ingress. The narrowed motion subset, the
 independent seed and the duration window travel to the overlay compiler in
 `light_leak_motions`, `light_leak_seed`, `light_leak_min_ms` and
-`light_leak_max_ms`.
+`light_leak_max_ms`, e il planner Rust li usa per una durata deterministica
+per taglio entro la finestra 200-1000 ms.
 
 At the final-job boundary `clip_effects_receipt` records, per cut, whether the
 channel was disabled, excluded, planned, rendered or impossible, and it blocks

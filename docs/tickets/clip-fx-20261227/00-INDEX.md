@@ -11,7 +11,7 @@ Aggiornamento del 27 dicembre: CF-01, CF-02 e CF-04 sono RISOLTI nel codice con 
 | [CF-03](CF-03.md) | P1 | **PARZIALE** — report/edges sulla sorgente; applicazione al piano residua |
 | [CF-04](CF-04.md) | P1 | **RISOLTO-CODICE** — blocco `clip_effects` e selezione per occorrenza |
 | [CF-05](CF-05.md) | P1 | **PARZIALE** — durata 100-1000 ms; fade e prova PCM residui |
-| [CF-06](CF-06.md) | P1 | **PARZIALE** — request compiler aggregiornata; consume Rust e prova frame residui |
+| [CF-06](CF-06.md) | P1 | **RISOLTO-CODICE** — request + compiler Rust aggiornati; prova frame residua |
 | [CF-07](CF-07.md) | P1 | **PARZIALE** — receipt e gate attivi; A/B decodificato residuo |
 
 CF-01, 02 e la misurazione di CF-03 si possono affrontare sul Producer. CF-04 definisce il contratto usato da CF-05/06. CF-06 richiede anche BrainRust e la prova del percorso con overlay sul Master e sul worker. Nessuna modifica dei video consegnati.
