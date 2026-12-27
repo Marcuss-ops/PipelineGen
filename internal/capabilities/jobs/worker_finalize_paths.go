@@ -251,6 +251,13 @@ func (w *Worker) finalizeJobArtifactPath(ctx context.Context, j *job.Job, worker
 		},
 	})
 	if completionErr != nil {
+		if deferral, ok := FinalizeDeliveryDeferralFrom(completionErr); ok {
+			// The render is already certified. Re-running the handler rebuilds
+			// the result and pays for another mux; the deferral keeps the job
+			// non-terminal and retries only the Drive publication.
+			w.finalizeJobDeferral(ctx, j, workerID, leaseID, finalRevision, deferral)
+			return nil
+		}
 		if retry.IsTransient(completionErr) {
 			observability.WorkerFinalizationDBLockedTotal.WithLabelValues(j.Type, "terminal").Inc()
 		}

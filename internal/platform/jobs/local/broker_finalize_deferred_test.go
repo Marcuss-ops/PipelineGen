@@ -9,8 +9,10 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	assetfinalizer "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/finalizer"
@@ -310,5 +312,25 @@ func TestBroker_DeferredFinalVideo_OutboxIntentIsReplaySafe(t *testing.T) {
 	exists, err := store.Exists(context.Background(), staged[0].SHA256)
 	if err != nil || !exists {
 		t.Fatalf("object store must hold one certified copy (exists=%v err=%v)", exists, err)
+	}
+}
+
+func TestStageDeferredDrivePublicationMissingBytesIsDeferral(t *testing.T) {
+	b := &Broker{deferredDriveStore: testObjectStore(t)}
+	va := finalization.VerifiedArtifact{
+		ArtifactID: "final-video",
+		LocalPath:  filepath.Join(t.TempDir(), "assembled.mp4"),
+		SHA256:     strings.Repeat("b", 64),
+		SizeBytes:  1234,
+	}
+	_, err := b.stageDeferredDrivePublication(context.Background(), "job-1", va)
+	if err == nil {
+		t.Fatal("missing staged artifact must fail")
+	}
+	if !errors.Is(err, appjobs.ErrFinalizeDeliveryPending) {
+		t.Fatalf("missing bytes must be a typed delivery deferral: %v", err)
+	}
+	if _, ok := appjobs.FinalizeDeliveryDeferralFrom(err); !ok {
+		t.Fatalf("broker wrap must stay recognizable after the worker boundary: %v", err)
 	}
 }
