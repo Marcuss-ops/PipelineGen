@@ -1,0 +1,83 @@
+{
+  "job_id": "job_1798384064960585592_cd1b521b",
+  "status": "SUCCEEDED",
+  "final_mp4_sha256": "e84f88a9dcb36d9471703f6ff7cbb84c0c9d274969676e27a487a781fddf742e",
+  "clip_effects_receipt": {
+    "seed": "clipfx-canary-local-20261227-v2",
+    "eligible_clips": 4,
+    "sfx_requested": 4,
+    "sfx_materialized": 4,
+    "sfx_verified": 4,
+    "sfx_fades_verified": 4,
+    "sfx_audible_verified": 4,
+    "transitions_requested": 0,
+    "transitions_rendered": 0,
+    "transitions_verified": 0,
+    "transitions_visual_verified": 0,
+    "cuts": [
+      {
+        "scene_id": "c01",
+        "clip_asset_id": "yt_ipL2ADIm3sc_230_270_v1",
+        "placement_index": 0,
+        "start_us": 0,
+        "end_us": 26976000,
+        "sfx_state": "verified",
+        "sfx_asset_id": "1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe",
+        "sfx_duration_us": 343000,
+        "sfx_fade_out_us": 40000,
+        "sfx_window_rms_db": -11.915958,
+        "sfx_baseline_rms_db": -11.915958,
+        "sfx_audible": true,
+        "transition_state": "disabled"
+      },
+      {
+        "scene_id": "c02",
+        "clip_asset_id": "yt_5X_nSK-fIBA_134_174_v1",
+        "placement_index": 0,
+        "start_us": 26976000,
+        "end_us": 51264000,
+        "sfx_state": "verified",
+        "sfx_asset_id": "1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI",
+        "sfx_at_us": 26976000,
+        "sfx_duration_us": 773000,
+        "sfx_fade_out_us": 40000,
+        "sfx_window_rms_db": -17.442589,
+        "sfx_baseline_rms_db": -30.178069,
+        "sfx_audible": true,
+        "transition_state": "disabled"
+      },
+      {
+        "scene_id": "c03",
+        "clip_asset_id": "yt_iNJC90EqOhw_190_230_v1",
+        "placement_index": 0,
+        "start_us": 51264000,
+        "end_us": 72792000,
+        "sfx_state": "verified",
+        "sfx_asset_id": "1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe",
+        "sfx_at_us": 51264000,
+        "sfx_duration_us": 343000,
+        "sfx_fade_out_us": 40000,
+        "sfx_window_rms_db": -12.333238,
+        "sfx_baseline_rms_db": -40.660005,
+        "sfx_audible": true,
+        "transition_state": "disabled"
+      },
+      {
+        "scene_id": "c04",
+        "clip_asset_id": "yt_ipL2ADIm3sc_230_270_v1",
+        "placement_index": 0,
+        "start_us": 72792000,
+        "end_us": 93432000,
+        "sfx_state": "verified",
+        "sfx_asset_id": "1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI",
+        "sfx_at_us": 72792000,
+        "sfx_duration_us": 705000,
+        "sfx_fade_out_us": 40000,
+        "sfx_window_rms_db": -16.525601,
+        "sfx_baseline_rms_db": -45.412029,
+        "sfx_audible": true,
+        "transition_state": "disabled"
+      }
+    ]
+  }
+}

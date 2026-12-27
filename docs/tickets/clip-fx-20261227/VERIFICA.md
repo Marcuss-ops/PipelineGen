@@ -113,8 +113,15 @@ La ricevuta `clip_effects_receipt` persistita riporta:
 - taglio 72,792 s (`1xRx…`): 705 ms, fade 40 ms, RMS `-16,53 dBFS` contro
   baseline `-45,41 dBFS` (`+28,89 dB`)
 
+Ricevuta completa salvata in
+[`ops/reports/clip-fx-canary-20261227-local-receipt.json`](../../../ops/reports/clip-fx-canary-20261227-local-receipt.json).
+
 La prova visiva (YAVG) richiede il canarino con `light_leak` attivo (il
-finalizzatore locale non assembla overlay): tentativo remoto v10 in corso.
+finalizzatore locale non assembla overlay). Il tentativo remoto v10
+(`job_1798384577635608173_387f43be`) è fermo di nuovo su ricevute PREPARE
+scadute dopo 10 minuti: il Master risponde ma non mette in esecuzione il job.
+La sonda YAVG ffmpeg sul video sintetico resta verde
+(`TestFFmpegFrameLumaProbeOnGeneratedVideo`).
 Restano da produrre gli asset pre-tagliati per i tre silenzi reali del CF-03.
 Il binary `overlay-compiler` distribuito include BrainRust `8d2faa7`
 (merge-base verificato, manifest `f110784`).
