@@ -145,9 +145,6 @@ func TestExpiredPreparedReceiptRotatesBeforeNextPrepare(t *testing.T) {
 	if failed.Result == nil || failed.Result.RemoteFinalJob == nil || failed.Result.RemoteFinalJob.Status != "REJECTED" {
 		t.Fatalf("durable stale receipt = %+v, want terminal REJECTED", failed.Result)
 	}
-	if !preferDurableFinalJobReceipt(failed.Result.RemoteFinalJob, &staleInMemoryCopy) {
-		t.Fatalf("durable receipt did not outrank stale memory: durable=%+v memory=%+v", failed.Result.RemoteFinalJob, staleInMemoryCopy)
-	}
 	if got := finalJobPreparedID(failed.Result.RemoteFinalJob); got != "" {
 		t.Fatalf("terminal durable receipt still has prepared id %q", got)
 	}

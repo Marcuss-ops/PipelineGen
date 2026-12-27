@@ -125,8 +125,8 @@ func TestCompileWithLayersAndPolicy_KeepsSFXAtProtectedBoundaries(t *testing.T) 
 	kept := make(map[string]bool, len(sfxTrack.Events))
 	for _, event := range sfxTrack.Events {
 		kept[event.AssetID] = true
-		if event.GainDB != kernelaudio.SoundEffectGainDB {
-			t.Fatalf("SFX gain = %v, want canonical %v", event.GainDB, kernelaudio.SoundEffectGainDB)
+		if event.GainDB != 0 {
+			t.Fatalf("SFX gain = %v, want payload gain 0", event.GainDB)
 		}
 	}
 	if !kept["whoosh-start"] || !kept["whop-end"] {
@@ -408,7 +408,7 @@ func TestCompileWithMixPolicy_StockClipBesideOrdinaryClipDucksOnlyOrdinary(t *te
 	}
 }
 
-func TestCompileWithLayers_PreservesPayloadBGMAndCanonicalSFXLevels(t *testing.T) {
+func TestCompileWithLayers_PreservesPayloadBGMAndSFXLevels(t *testing.T) {
 	bgm := []AudioLayer{{AssetID: "music", TimelineStartUS: 0, DurationUS: 10_000_000, GainDB: -2}}
 	sfx := []AudioLayer{{AssetID: "whoosh", TimelineStartUS: 2_000_000, DurationUS: 500_000, GainDB: 0}}
 	plan, err := CompileWithLayers(combinedTimeline(), DefaultAudioProfile(), bgm, sfx, nil)
@@ -420,7 +420,7 @@ func TestCompileWithLayers_PreservesPayloadBGMAndCanonicalSFXLevels(t *testing.T
 	if bgmTrack == nil || len(bgmTrack.Events) != 1 || bgmTrack.Events[0].GainDB != -2 {
 		t.Fatalf("BGM gain = %+v, want payload gain -2 dB", bgmTrack)
 	}
-	if sfxTrack == nil || len(sfxTrack.Events) != 1 || sfxTrack.Events[0].GainDB != kernelaudio.SoundEffectGainDB {
-		t.Fatalf("SFX gain = %+v, want %.1f dB", sfxTrack, kernelaudio.SoundEffectGainDB)
+	if sfxTrack == nil || len(sfxTrack.Events) != 1 || sfxTrack.Events[0].GainDB != 0 {
+		t.Fatalf("SFX gain = %+v, want payload gain 0 dB", sfxTrack)
 	}
 }

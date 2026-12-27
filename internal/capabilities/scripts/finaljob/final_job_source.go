@@ -84,6 +84,18 @@ func FinalJobReceiptTerminal(receipt *contract.RemoteFinalJobResult) bool {
 	}
 }
 
+// PreferDurableFinalJobReceipt selects a persisted newer attempt or terminal
+// same-attempt receipt over a stale in-memory workflow copy.
+func PreferDurableFinalJobReceipt(durable, current *contract.RemoteFinalJobResult) bool {
+	if durable == nil {
+		return false
+	}
+	if current == nil || durable.Attempt > current.Attempt {
+		return true
+	}
+	return durable.Attempt == current.Attempt && FinalJobReceiptTerminal(durable) && !FinalJobReceiptTerminal(current) && !FinalJobReceiptSucceeded(current)
+}
+
 // FinalJobPendingID returns the Master job id a previous attempt left in
 // flight, or "" when there is nothing to resume.
 func FinalJobPendingID(receipt *contract.RemoteFinalJobResult) string {

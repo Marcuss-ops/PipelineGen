@@ -147,9 +147,9 @@ func TestCompileAudioWithIntents_FundamentalPlan(t *testing.T) {
 	// SFX: whoosh with trims, impact/boom sized from their source assets.
 	sfx := eventsForRole(plan, audio.TrackSFX)
 	wantSFX := []audio.AudioEvent{
-		{EventID: "sfx-0", Type: audio.EventSFX, AssetID: "sfx_whoosh", TimelineStartUS: 12_000_000, DurationUS: 900_000, SourceInUS: 250_000, SourceDurationUS: 900_000, GainDB: audio.SoundEffectGainDB},
-		{EventID: "sfx-1", Type: audio.EventSFX, AssetID: "sfx_impact", TimelineStartUS: 31_000_000, DurationUS: 500_000, SourceInUS: 0, SourceDurationUS: 500_000, GainDB: audio.SoundEffectGainDB},
-		{EventID: "sfx-2", Type: audio.EventSFX, AssetID: "sfx_boom", TimelineStartUS: 69_000_000, DurationUS: 300_000, SourceInUS: 0, SourceDurationUS: 300_000, GainDB: audio.SoundEffectGainDB},
+		{EventID: "sfx-0", Type: audio.EventSFX, AssetID: "sfx_whoosh", TimelineStartUS: 12_000_000, DurationUS: 900_000, SourceInUS: 250_000, SourceDurationUS: 900_000, GainDB: -8},
+		{EventID: "sfx-1", Type: audio.EventSFX, AssetID: "sfx_impact", TimelineStartUS: 31_000_000, DurationUS: 500_000, SourceInUS: 0, SourceDurationUS: 500_000, GainDB: -5},
+		{EventID: "sfx-2", Type: audio.EventSFX, AssetID: "sfx_boom", TimelineStartUS: 69_000_000, DurationUS: 300_000, SourceInUS: 0, SourceDurationUS: 300_000, GainDB: -3},
 	}
 	if len(sfx) != len(wantSFX) {
 		t.Fatalf("sfx events = %+v, want %d", sfx, len(wantSFX))
