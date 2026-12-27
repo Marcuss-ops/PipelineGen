@@ -96,26 +96,21 @@ func TestCF01AudioOnlySFXCoversRealClipStarts(t *testing.T) {
 			sfxEvents = append(sfxEvents, track.Events...)
 		}
 	}
-	// 4 intro clips + 1 body coda clip + 1 reuse + 1 real freeze clip = 7 real
-	// cuts; the synthetic freeze tail is never a cut.
-	if len(sfxEvents) != 7 {
-		t.Fatalf("SFX events = %d, want one per real cut (7): %+v", len(sfxEvents), sfxEvents)
+	// 4 intro clips + 1 body (borrowed coda footage at 41667us) + 1 coda scene
+	// + 1 reuse + 1 real freeze clip = 8 real cuts; the synthetic freeze tail
+	// is never a cut.
+	if len(sfxEvents) != 8 {
+		t.Fatalf("SFX events = %d, want one per real cut (8): %+v", len(sfxEvents), sfxEvents)
 	}
 	starts := map[int64]int{}
 	for _, event := range sfxEvents {
 		starts[event.TimelineStartUS/1000]++
 	}
-	if starts[2042] != 1 {
-		t.Fatalf("clip at 41667us offset (2042ms absolute) missing: %v", starts)
-	}
-	if starts[2000] < 1 {
-		t.Fatalf("reuse clip at 2000ms missing: %v", starts)
-	}
-	// The narration scene at 41667us in the coda: body starts at 2000ms +
-	// 41667us rounded -> 2042ms. (Same bucket as the offset clip above is a
-	// coincidence of the fixture; both must be present -> count 2.)
-	if starts[2042] != 2 {
-		t.Fatalf("expected two distinct cues at 2042ms (coda offset + ...): got %d, all=%v", starts[2042], starts)
+	wantStarts := []int64{0, 500, 1000, 1500, 2042, 4042, 6000, 8000}
+	for _, at := range wantStarts {
+		if starts[at] != 1 {
+			t.Fatalf("cue at %dms count = %d, all = %v", at, starts[at], starts)
+		}
 	}
 	// Voice duration must be unchanged by the SFX lane.
 	if plan.DurationUS != timeline.DurationUS {
