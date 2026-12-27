@@ -61,8 +61,40 @@ media SSOT come `sfx`/`sound_effect`/`file`/`ACTIVE`, idonei al pool di
 `clip_effects.sfx.asset_ids`. Vedi
 [`ops/reports/new-sounds-sfx-catalog-20261227.md`](../../../ops/reports/new-sounds-sfx-catalog-20261227.md).
 
-**Residuo operativo:** eseguire il job canarino reale (4 clip, un riuso,
-`clip_effects` attivo, final audio/video locali) e allegare i valori RMS/YAVG
-misurati; produrre gli asset pre-tagliati per i tre silenzi reali citati sopra
-e rieseguire il job CF-03; distribuire il binary overlay-compiler con il commit
-BrainRust `8d2faa7`.
+### Canarino del 27 dicembre — difetti trovati e corretti
+
+Le prime esecuzioni reali del canarino (payload `clip_effects` con i cinque
+asset Artlist) hanno fatto emergere tre difetti che i test unitari non
+coprivano, tutti corretti e coperti da test:
+
+1. `finalJobInputFor` copiava timeline e overlay ma **non l'`AudioPlan`**: il
+   gate CF-07 vedeva zero eventi SFX anche quando il master li conteneva.
+   Correzione in `internal/capabilities/scripts/finaljob/final_job_payload.go`
+   con test `TestFinalJobInputKeepsCertificationArtifacts`.
+2. `compiler.go` sostituiva il `GainDB` del layer SFX con il default di
+   politica (-10 dB): `clip_effects.sfx.gain_db` non arrivava al master.
+   Correzione: l'evento usa `layer.GainDB`; test
+   `TestSFXLayerGainIsPreservedInPlan`.
+3. Gli asset di transizione indicizzati hanno ~90 ms di silenzio iniziale: una
+   finestra casuale di 132 ms leggeva solo pre-roll e falliva il gate di
+   udibilità. Aggiunto lo skip del lead-in (`clipEffectSourceWindow`) con
+   clamp alla durata della sorgente; test
+   `TestCF04SkipsSilentLeadInOfCatalogTransition` e
+   `TestCF04ClampsWindowWhenCatalogLeadInIsSkipped`.
+
+Misure reali sul master del canarino v6 (prima delle correzioni 2 e 3): taglio
+a 26,976 s, finestra 132 ms `-40,33 dBFS` contro baseline `-30,31 dBFS`
+(`-10,02 dB`); gli altri tre tagli erano già sopra il letto (`+15,35 dB` e
+`+21,88 dB`; il primo taglio a 0 s è misurato con la sola soglia assoluta).
+Il gate ha quindi rifiutato correttamente un cue non udibile. Dopo lo skip del
+lead-in e il gain onorato il cue a 26,976 s parte dal transiente (90 ms
+saltati) invece che dal silenzio.
+
+**Residuo operativo:** il canarino completo non è ancora arrivato a
+`SUCCEEDED` perché l'handoff al Master remoto resta in `PREPARED` (il servizio
+Master risponde `healthy`, ma la coda non elabora il job); l'ultimo tentativo
+`job_1798378616891515028_7532cc54` è fermo lì. Appena il Master riprende,
+allegare i valori RMS/YAVG della ricevuta `clip_effects_receipt`. Restano
+inoltre da produrre gli asset pre-tagliati per i tre silenzi reali del CF-03.
+Il binary `overlay-compiler` distribuito include già BrainRust `8d2faa7`
+(merge-base verificato, manifest `f110784`).

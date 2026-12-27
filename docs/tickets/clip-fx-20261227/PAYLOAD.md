@@ -59,9 +59,11 @@ indipendenti. Le eccezioni ereditano i campi omessi, le liste sostituiscono
 quelle globali. Il primo tipo supportato è `light_leak`; altri tipi richiedono
 capacità certificate.
 
-`fade_out_ms` è facoltativo (0–1000 ms, default 40, 0 disattiva). La durata
-SFX resta adattiva entro 100–1000 ms e non attraversa il taglio successivo;
-le light leak sono validate entro 200–1000 ms.
+`gain_db` è applicato all'evento SFX del piano (non viene sostituito dal
+default di politica) e per gli asset con lead-in silenzioso la finestra parte
+dal transiente. `fade_out_ms` è facoltativo (0–1000 ms, default 40, 0
+disattiva). La durata SFX resta adattiva entro 100–1000 ms e non attraversa il
+taglio successivo; le light leak sono validate entro 200–1000 ms.
 
 ## Trim sorgente dichiarato (CF-03)
 
