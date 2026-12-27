@@ -10,7 +10,6 @@ import (
 // preflightCollector is one branch of the preflight DAG (SG-05).
 type preflightCollector struct {
 	name string
-	deps []string
 	run  func(context.Context, *preflightReport)
 }
 

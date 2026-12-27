@@ -9,13 +9,9 @@ package script
 import (
 	"context"
 	"fmt"
-	"net/http"
 	"strings"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
-	"github.com/gin-gonic/gin"
-
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
 )
 
 // stockSubmissionErrors is the submit-path half of the stock gate. Ticket 47
@@ -35,21 +31,6 @@ func (h *HandlerGenerate) stockSubmissionErrors(ctx context.Context, env *script
 		}
 	}
 	return problems
-}
-
-// writeStockSubmissionError is the canonical 422 for an unresolvable stock
-// source on the submit path.
-func writeStockSubmissionError(c *gin.Context, problems []string) {
-	c.JSON(http.StatusUnprocessableEntity, gin.H{
-		"ok": false,
-		"error": gin.H{
-			"code":      contract.CodeStockValidation,
-			"message":   strings.Join(problems, "; "),
-			"stage":     "request.validation",
-			"retryable": false,
-			"extra":     gin.H{"errors": problems},
-		},
-	})
 }
 
 // stockPoolUnindexedSampleLimit bounds how many file names a 422 repeats. The

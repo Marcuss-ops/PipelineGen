@@ -5,7 +5,6 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/gate"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -69,5 +68,3 @@ func (h *HandlerGenerate) evaluateSubmissionGate(ctx context.Context, env *scrip
 	}
 	return report
 }
-
-func gateErrorsToContract(errs []contract.GateError) []contract.GateError { return errs }

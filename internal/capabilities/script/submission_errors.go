@@ -1,8 +1,6 @@
 package script
 
 import (
-	"net/http"
-
 	"github.com/gin-gonic/gin"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
@@ -65,13 +63,6 @@ func joinGateMessages(messages []string) string {
 	}
 	return out
 }
-
-// writeGateError is a convenience wrapper for a single gate failure.
-func writeGateError(c *gin.Context, err contract.GateError) {
-	writeGateErrors(c, []contract.GateError{err})
-}
-
-var _ = http.StatusUnprocessableEntity
 
 // GateError is the canonical typed gate error (alias for callers).
 type GateError = contract.GateError

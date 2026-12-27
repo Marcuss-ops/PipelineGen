@@ -303,7 +303,11 @@ func finalJobInputFor(result *contract.GenerateResult) *contract.GenerateResult 
 	return &contract.GenerateResult{
 		AudioOutput: contract.AudioOutput{
 			CanonicalTimeline: result.CanonicalTimeline,
-			FinalAudio:        result.FinalAudio,
+			// CF-07: the certification gate runs on this projected result.
+			// Dropping the compiled audio plan here made every requested SFX
+			// look absent even when the master contained its events.
+			AudioPlan:  result.AudioOutput.AudioPlan,
+			FinalAudio: result.FinalAudio,
 		},
 		Scenes: result.Scenes,
 		// ResolvedScenes carries the pre-coda scene starts. The overlay
@@ -315,6 +319,7 @@ func finalJobInputFor(result *contract.GenerateResult) *contract.GenerateResult 
 		OverlayRender:       result.OverlayRender,
 		LocalizedRenders:    result.LocalizedRenders,
 		RemoteFinalJob:      result.RemoteFinalJob,
+		LocalFinalVideo:     result.LocalFinalVideo,
 		FinalJobPreflight:   result.FinalJobPreflight,
 		PhraseOverlayBudget: result.PhraseOverlayBudget,
 	}

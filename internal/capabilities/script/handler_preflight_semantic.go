@@ -196,13 +196,3 @@ func preflightProbeLanguages(env *scriptpkg.GenerationEnvelopeV2) []string {
 	sort.Strings(out)
 	return out
 }
-
-// preflightProbeLanguage is kept for callers that only need the primary
-// language; the probe itself now covers all languages.
-func preflightProbeLanguage(env *scriptpkg.GenerationEnvelopeV2) string {
-	languages := preflightProbeLanguages(env)
-	if len(languages) == 0 {
-		return ""
-	}
-	return languages[0]
-}

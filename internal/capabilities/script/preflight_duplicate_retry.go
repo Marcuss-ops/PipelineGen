@@ -3,14 +3,10 @@ package script
 import (
 	"context"
 	"fmt"
-	"net/http"
 	"sort"
 	"strings"
 	"time"
 
-	"github.com/gin-gonic/gin"
-
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
@@ -186,42 +182,6 @@ func (h *HandlerGenerate) activeDuplicatePayloadProblems(ctx context.Context, en
 		}
 	}
 	return problems
-}
-
-// writeDuplicateRetrySubmissionError is the canonical 422 for a third submit
-// of unchanged bytes. It is deliberately a distinct code from the stock gate
-// so an operator can tell "fix the payload" from "fix the source registry".
-func writeDuplicateRetrySubmissionError(c *gin.Context, problems []string) {
-	code := contract.CodeDuplicateRetry
-	if len(problems) > 0 {
-		switch {
-		case strings.HasPrefix(problems[0], "DUPLICATE_PAYLOAD_ACTIVE:"):
-			code = contract.CodeDuplicatePayloadActive
-		case strings.HasPrefix(problems[0], "DUPLICATE_PAYLOAD_SUCCEEDED:"):
-			code = contract.CodeDuplicatePayloadSucceeded
-		case strings.HasPrefix(problems[0], "DUPLICATE_PAYLOAD_UNVERIFIED:"):
-			code = contract.CodeDuplicatePayloadUnverified
-		}
-	}
-	if c != nil {
-		for _, problem := range problems {
-			if strings.HasPrefix(problem, "DUPLICATE_RETRY_LIMIT:") ||
-				strings.HasPrefix(problem, "DUPLICATE_PAYLOAD_ACTIVE:") ||
-				strings.HasPrefix(problem, "DUPLICATE_PAYLOAD_SUCCEEDED:") {
-				observability.ScriptSubmitBlockedDuplicateTotal.Inc()
-			}
-		}
-	}
-	c.JSON(http.StatusUnprocessableEntity, gin.H{
-		"ok": false,
-		"error": gin.H{
-			"code":      code,
-			"message":   strings.Join(problems, "; "),
-			"stage":     "request.validation",
-			"retryable": false,
-			"extra":     gin.H{"errors": problems},
-		},
-	})
 }
 
 // duplicateProblems returns the combined duplicate-retry and duplicate-payload

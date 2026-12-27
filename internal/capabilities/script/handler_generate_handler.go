@@ -346,6 +346,9 @@ func (h *HandlerGenerate) Generate(c *gin.Context) {
 			writeGenerateSubmitError(c, startErr)
 			return
 		}
+		// Carry the run identity into the jobs outbox payload so a consumer
+		// can materialize the run ledger entry idempotently (SG-01).
+		submitReq.RunID = run.ID
 
 		res, err := h.submitter.Submit(submitCtx, submitReq)
 		if err != nil {

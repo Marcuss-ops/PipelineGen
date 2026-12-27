@@ -3,7 +3,7 @@
 **Stato:** FATTO
 **Priorità:** P1
 **Area:** `script.generate` / persistenza
-**Evidenza:** internal/capabilities/scripts/submission/submission.go; handler_generate_handler.go recordRunJobID/ReconcileJobID; submission_test.go
+**Evidenza:** internal/capabilities/scripts/submission/submission.go; deterministic run id (run_starter.go); run_id nel payload outbox (generation_submission_transaction.go); recordRunJobID/ReconcileJobID; run_starter_deterministic_test.go
 
 ## Problema
 `HandlerGenerate.Generate` esegue tre scritture separate: `scriptgenSvc.Start` (run ledger su observability DB), `submitter.Submit` (job + operation + outbox su jobs DB), `scriptgenSvc.SetJobID`. Un errore dopo `Submit` lascia un job in coda con run `FAILED`; un crash tra `Start` e `Submit` lascia un run orfano. Il chiamante può ricevere 500/504 pur avendo un job attivo.

@@ -1,8 +1,6 @@
 package script
 
 import (
-	"fmt"
-
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/finaljob"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -23,6 +21,6 @@ func collectFinalVideoObjectStoreGate(env *scriptpkg.GenerationEnvelopeV2, repor
 	if finaljob.FinalJobObjectStoreConfigured() {
 		return
 	}
-	report.Errors = append(report.Errors, fmt.Sprintf(
-		"OBJECTSTORE_NOT_CONFIGURED: final_video delivery (final_job=true) requires OBJECTSTORE_PUBLIC_URL on the Producer; without it intermediate renders are published to Drive and certified clips are rejected for a missing DriveFileID — configure the Object Store before submitting"))
+	report.Errors = append(report.Errors,
+		"OBJECTSTORE_NOT_CONFIGURED: final_video delivery (final_job=true) requires OBJECTSTORE_PUBLIC_URL on the Producer; without it intermediate renders are published to Drive and certified clips are rejected for a missing DriveFileID — configure the Object Store before submitting")
 }

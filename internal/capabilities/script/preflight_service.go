@@ -3,8 +3,6 @@ package script
 import (
 	"context"
 
-	"sync"
-
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
 	scriptports "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/ports"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -15,8 +13,7 @@ import (
 // compatibility, but the report-building path goes through this service so the
 // handler itself no longer knows how to orchestrate readers.
 type PreflightService struct {
-	h  *HandlerGenerate
-	mu sync.Mutex
+	h *HandlerGenerate
 }
 
 func newPreflightService(h *HandlerGenerate) *PreflightService {
