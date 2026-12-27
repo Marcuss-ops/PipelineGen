@@ -90,6 +90,13 @@ Il gate ha quindi rifiutato correttamente un cue non udibile. Dopo lo skip del
 lead-in e il gain onorato il cue a 26,976 s parte dal transiente (90 ms
 saltati) invece che dal silenzio.
 
+Un quinto difetto riguardava i retry del Master: quando un `PREPARE` tornava
+terminale (`FAILED`/`STALE`) il client riusava la stessa chiave di
+idempotenza, ripetendo all'infinito il job morto. Ora `StartFinalJob` ruota la
+chiave di `PREPARE` e `FINALIZE` una volta dopo una risposta terminale
+(`rotateTerminalPrepareKeys`, commit `75d524364`, test
+`TestRotateTerminalPrepareKeysMintsFreshIdentity`).
+
 Un quarto difetto riguardava il finalizzatore locale: l'assemblaggio
 clip-only non eseguiva i gate CF-07. Ora `LocalClipSubmitter.SubmitFinalJob`
 chiama `BuildAndValidateClipEffectsReceipt`, `CertifyClipEffectsAudio` e
