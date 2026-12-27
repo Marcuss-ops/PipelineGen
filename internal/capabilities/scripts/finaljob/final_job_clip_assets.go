@@ -166,7 +166,16 @@ func clipSceneRuntimeAsset(ctx context.Context, resolver FinalJobAssetResolver, 
 	}
 	rendered := certifiedLocalizedRendersForScene(result, SceneID, renderLanguage)
 	if len(rendered) == 0 {
-		return nil, 0, fmt.Errorf("final_job clip-only scene %q has no certified rendered clip for language %q: refusing to hand the unmodified source clip to the runtime", SceneID, renderLanguage)
+		rejections := DiagnoseLocalizedRenders(result, SceneID, renderLanguage)
+		if len(rejections) == 0 {
+			return nil, 0, fmt.Errorf("final_job clip-only scene %q has no certified rendered clip for language %q and no render record to diagnose: refusing to hand the unmodified source clip to the runtime", SceneID, renderLanguage)
+		}
+		parts := make([]string, 0, len(rejections))
+		for _, rejection := range rejections {
+			parts = append(parts, rejection.String())
+		}
+		return nil, 0, fmt.Errorf("final_job clip-only scene %q has no certified rendered clip for language %q (rejected render records: %s): refusing to hand the unmodified source clip to the runtime",
+			SceneID, renderLanguage, strings.Join(parts, "; "))
 	}
 	if len(rendered) > 1 {
 		return nil, 0, fmt.Errorf("final_job clip-only scene %q has %d certified rendered clips for language %q: a clip-only final job sends exactly one rendered clip per scene", SceneID, len(rendered), renderLanguage)
@@ -470,4 +479,62 @@ func finalJobRenderedCertification(asset map[string]any, rendered contract.Local
 	asset["width"], asset["height"] = delivery.Width, delivery.Height
 	asset["fps_num"], asset["fps_den"] = delivery.FPS.Num, delivery.FPS.Den
 	return asset
+}
+
+// LocalizedRenderRejection explains why one render record cannot certify a
+// clip-only scene. It is diagnostic only: selection still uses the strict
+// certified helpers above, never this reason list.
+type LocalizedRenderRejection struct {
+	Code     string `json:"code"`
+	SceneID  string `json:"scene_id"`
+	ClipID   string `json:"clip_id,omitempty"`
+	Language string `json:"language,omitempty"`
+	Detail   string `json:"detail"`
+}
+
+func (r LocalizedRenderRejection) String() string {
+	return fmt.Sprintf("%s(clip=%q lang=%q): %s", r.Code, r.ClipID, r.Language, r.Detail)
+}
+
+// DiagnoseLocalizedRenders reports every concrete reason a render of this
+// scene/language was rejected. An empty list with no certified render means
+// no render was ever recorded; a populated list distinguishes language,
+// identity and certificate faults instead of the old single "no clip" line.
+func DiagnoseLocalizedRenders(result *contract.GenerateResult, sceneID, language string) []LocalizedRenderRejection {
+	if result == nil {
+		return nil
+	}
+	var out []LocalizedRenderRejection
+	for _, rendered := range result.LocalizedRenders {
+		if !strings.EqualFold(strings.TrimSpace(rendered.SceneID), sceneID) {
+			continue
+		}
+		base := LocalizedRenderRejection{
+			SceneID: sceneID, ClipID: strings.TrimSpace(rendered.ClipID),
+			Language: strings.TrimSpace(string(rendered.Language)),
+		}
+		if language != "" && !strings.EqualFold(base.Language, language) {
+			base.Code = "language_mismatch"
+			base.Detail = fmt.Sprintf("recorded %q, requested %q", base.Language, language)
+			out = append(out, base)
+			continue
+		}
+		switch {
+		case len(strings.TrimSpace(rendered.SHA256)) != 64:
+			base.Code, base.Detail = "sha256_missing", "render has no 64-character digest"
+		case rendered.DurationMS <= 0:
+			base.Code, base.Detail = "duration_missing", "render has no positive duration"
+		case !finalJobRenderedCertificateCoherent(rendered):
+			base.Code, base.Detail = "certificate_incoherent", "render identity fields disagree"
+		case !FinalJobObjectStoreConfigured() && strings.TrimSpace(rendered.DriveFileID) == "":
+			base.Code, base.Detail = "drive_identity_missing", "render has no Drive file id"
+		case FinalJobObjectStoreConfigured() && strings.TrimSpace(rendered.LocalPath) == "" && rendered.SizeBytes <= 0 &&
+			strings.TrimSpace(rendered.StorageKey) == "" && strings.TrimSpace(rendered.ArtifactURL) == "":
+			base.Code, base.Detail = "object_identity_missing", "render has neither local bytes nor an immutable storage identity"
+		default:
+			continue
+		}
+		out = append(out, base)
+	}
+	return out
 }

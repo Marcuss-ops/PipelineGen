@@ -280,3 +280,41 @@ func certificateDigest(cert Certificate, cues []detail.TimedCue) string {
 }
 
 var ErrStaleCertificate = errors.New("subtitle window certificate is stale")
+
+// BatchResult freezes every requested window before a fan-out. A single
+// violation blocks the whole set: a worker must never be enqueued for a plan
+// whose other scene has an unusable track.
+type BatchResult struct {
+	Certificates map[string]Certificate `json:"certificates,omitempty"`
+	Violations   []*Violation           `json:"violations,omitempty"`
+}
+
+// OK reports whether all windows in the batch can be enqueued.
+func (b BatchResult) OK() bool { return len(b.Violations) == 0 }
+
+// IssueAll validates all windows with one lookup seam. The lookup is supplied
+// by the caller (a PostgreSQL batch read in production, a fixture in tests) so
+// this validator stays pure and cannot perform I/O.
+func IssueAll(requests []Request, lookup func(Request) (*detail.TextTrack, []detail.TimedCue, error)) BatchResult {
+	out := BatchResult{Certificates: make(map[string]Certificate, len(requests))}
+	for _, req := range requests {
+		var track *detail.TextTrack
+		var cues []detail.TimedCue
+		if lookup != nil {
+			found, foundCues, err := lookup(req)
+			if err != nil {
+				out.Violations = append(out.Violations, violation("track_lookup_failed", req,
+					fmt.Sprintf("read subtitle track: %v", err), "retry after the media catalog is available"))
+				continue
+			}
+			track, cues = found, foundCues
+		}
+		cert, violation := Issue(req, track, cues)
+		if violation != nil {
+			out.Violations = append(out.Violations, violation)
+			continue
+		}
+		out.Certificates[req.SceneID] = cert
+	}
+	return out
+}

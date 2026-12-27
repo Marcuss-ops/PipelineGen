@@ -139,3 +139,29 @@ func TestViolationShapeAndDigitDeterministic(t *testing.T) {
 		t.Fatalf("digest = %q, want sha256 hex", c1.Digest)
 	}
 }
+
+func TestIssueAllBlocksTheWholeFanOut(t *testing.T) {
+	cues := []detail.TimedCue{{StartMs: 0, EndMs: 2000, Text: "ciao"}}
+	requests := []Request{
+		{SceneID: "valid", AssetID: "clip-1", Language: "it", StartMS: 0, EndMS: 1000},
+		{SceneID: "prompt", AssetID: "clip-2", Language: "it", StartMS: 0, EndMS: 1000},
+	}
+	batch := IssueAll(requests, func(req Request) (*detail.TextTrack, []detail.TimedCue, error) {
+		if req.SceneID == "prompt" {
+			return readyTrack("it", "Clip description: unauthoritative"), cues, nil
+		}
+		return readyTrack("it", "ciao"), cues, nil
+	})
+	if batch.OK() || len(batch.Violations) != 1 || batch.Violations[0].Code != "track_unusable" {
+		t.Fatalf("batch must block on the prompt-only track: %+v", batch)
+	}
+	if _, ok := batch.Certificates["valid"]; !ok {
+		t.Fatal("the valid window certificate must still be reported for diagnosis")
+	}
+	batch = IssueAll(requests[:1], func(Request) (*detail.TextTrack, []detail.TimedCue, error) {
+		return readyTrack("it", "ciao"), cues, nil
+	})
+	if !batch.OK() || len(batch.Certificates) != 1 {
+		t.Fatalf("valid batch = %+v", batch)
+	}
+}
