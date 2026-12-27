@@ -40,3 +40,25 @@ func TestSFXWithoutFadeKeepsHardStop(t *testing.T) {
 		}
 	}
 }
+
+func TestSFXLayerGainIsPreservedInPlan(t *testing.T) {
+	plan, err := CompileWithLayers(combinedTimeline(), DefaultAudioProfile(), nil,
+		[]AudioLayer{{AssetID: "sfx-gain", TimelineStartUS: 500_000, DurationUS: 100_000, GainDB: -3}}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, track := range plan.Tracks {
+		if track.Role != TrackSFX {
+			continue
+		}
+		for _, event := range track.Events {
+			if event.AssetID == "sfx-gain" {
+				if event.GainDB != -3 {
+					t.Fatalf("event gain = %v dB, want -3 dB (payload gain must not be replaced by the policy default)", event.GainDB)
+				}
+				return
+			}
+		}
+	}
+	t.Fatal("compiled plan has no sfx-gain event")
+}

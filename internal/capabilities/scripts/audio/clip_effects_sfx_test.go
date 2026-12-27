@@ -84,3 +84,24 @@ func TestCF05ClipEffectsFadeOutDefaultAndOverride(t *testing.T) {
 		t.Fatalf("explicit fade_out_ms=0 not honored: %+v err=%v", intents, err)
 	}
 }
+
+func TestCF04SkipsSilentLeadInOfCatalogTransition(t *testing.T) {
+	cfg := &scriptpkg.ClipEffectsConfig{
+		Seed: "lead-in",
+		SFX: &scriptpkg.ClipEffectPolicy{
+			Enabled: true, Mode: "fixed",
+			AssetIDs:   []string{"1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI"},
+			DurationMS: func() *int64 { v := int64(132); return &v }(),
+		},
+	}
+	intents, err := ClipEffectsSFXIntents(cf04Windows(), cfg, []string{"1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) == 0 {
+		t.Fatal("no intent")
+	}
+	if intents[0].SourceInMS != 90 {
+		t.Fatalf("source_in = %dms, want 90ms to skip the transition's silent lead-in", intents[0].SourceInMS)
+	}
+}

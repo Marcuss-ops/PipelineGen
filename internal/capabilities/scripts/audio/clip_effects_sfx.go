@@ -74,10 +74,29 @@ func ClipEffectsSFXIntents(windows []ClipStartWindow, cfg *scriptpkg.ClipEffects
 			AssetID: assetID, AtMS: atMS, DurationMS: durationMS, GainDB: gain,
 			FadeOutMS: fadeMS,
 		}
-		intent.SourceInMS = clipStartAttackSkipMS(assetID, durationMS)
+		intent.SourceInMS = clipEffectSourceInMS(assetID, durationMS)
 		intents = append(intents, intent)
 	}
 	return intents, nil
+}
+
+// clipEffectSourceInMS skips the silent lead-in of catalog assets whose first
+// audible transient starts later. Without this a short random window would
+// play only pre-roll silence and fail the decoded audibility gate.
+func clipEffectSourceInMS(assetID string, durationMS int64) int64 {
+	switch strings.TrimSpace(assetID) {
+	case "1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe":
+		if durationMS > 40 {
+			return 40
+		}
+		return 0
+	case "1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI", "1Xxsi56Zb11BIf8kcmsxGwWe11jmSYGUq":
+		if durationMS > 90 {
+			return 90
+		}
+		return 0
+	}
+	return clipStartAttackSkipMS(assetID, durationMS)
 }
 
 func intersectCertifiedIDs(requested, certified []string) []string {

@@ -102,8 +102,8 @@ func compilePlan(t CanonicalTimeline, profile CanonicalAudioProfile, bgm, sfx []
 		}
 	}
 	// Asset metadata must never set editorial gain. The layer gain is an
-	// explicit mix instruction from the payload/policy and is preserved here;
-	// SFX continue to use their canonical policy level.
+	// explicit mix instruction from the payload/policy and is preserved here:
+	// both BGM and SFX carry the gain resolved by their payload layer (CF-04).
 	protected := protectedAudioWindows(t)
 	filteredBGM := filterAudioLayersOutsideProtectedWindows(bgm, protected)
 	filteredSFX := filterSFXOutsideProtectedWindows(sfx, protected)
@@ -113,7 +113,7 @@ func compilePlan(t CanonicalTimeline, profile CanonicalAudioProfile, bgm, sfx []
 	}
 	for i, layer := range filteredSFX {
 		track := findOrCreateLayerTrack(&p.Tracks, TrackSFX, "sfx")
-		track.Events = append(track.Events, AudioEvent{EventID: fmt.Sprintf("sfx-%d", i), Type: EventSFX, AssetID: layer.AssetID, TimelineStartUS: layer.TimelineStartUS, DurationUS: layer.DurationUS, SourceInUS: layer.SourceInUS, SourceDurationUS: layer.DurationUS, GainDB: audio.SoundEffectGainDB})
+		track.Events = append(track.Events, AudioEvent{EventID: fmt.Sprintf("sfx-%d", i), Type: EventSFX, AssetID: layer.AssetID, TimelineStartUS: layer.TimelineStartUS, DurationUS: layer.DurationUS, SourceInUS: layer.SourceInUS, SourceDurationUS: layer.DurationUS, GainDB: layer.GainDB})
 		if layer.FadeOutUS > 0 {
 			release := min(layer.FadeOutUS, layer.DurationUS/2)
 			attack := min(int64(5_000), layer.DurationUS/4)
