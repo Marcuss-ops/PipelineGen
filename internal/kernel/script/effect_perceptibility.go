@@ -215,12 +215,13 @@ var effectLightCaps = map[string][]effectCap{
 	"ripple":               {{field: "amount", max: 0.10, value: amount}},
 }
 
-// EffectProfileWarnings reports effects that are visible but too heavy for the
-// requested profile. An empty profile is treated like "light" for warning
-// visibility on archived payloads; it never blocks validation.
+// EffectProfileWarnings reports effects that are too heavy for an EXPLICIT
+// light/clean profile. An omitted profile belongs to archived payloads whose
+// renderer already exists; warning on them made canonical fixtures unlintable
+// and never changed how those bytes were produced.
 func EffectProfileWarnings(profile string, effects []VideoClipEffectSpec) []string {
 	p := strings.ToLower(strings.TrimSpace(profile))
-	if p != "" && p != "light" && p != "clean" {
+	if p != "light" && p != "clean" {
 		return nil
 	}
 	var out []string

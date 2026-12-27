@@ -20,6 +20,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -52,11 +53,25 @@ func usToFrame(us int64) int64 {
 	return (us*localClipFPS + 500_000) / 1_000_000
 }
 
+// FinalMediaProbe reports the presented stream durations of an assembled MP4.
+type FinalMediaProbe struct {
+	VideoDurationUS int64
+	AudioDurationUS int64
+}
+
+// FinalMediaProber measures the assembled MP4 streams. It is injectable so
+// tests can simulate a 48-frame mismatch without a real encode (CF-02).
+type FinalMediaProber func(ctx context.Context, path string) (FinalMediaProbe, error)
+
 type LocalClipFinalizerConfig struct {
 	FFmpegPath string
 	TempRoot   string
 	// Runner is injectable for tests; nil uses os/exec directly.
 	Runner func(ctx context.Context, name string, args ...string) error
+	// Probe verifies the assembled MP4 stream durations before SUCCEEDED.
+	// Nil uses ffprobe on the real path; when Runner is injected and Probe is
+	// nil the verification is skipped so hermetic tests keep working.
+	Probe FinalMediaProber
 }
 
 // LocalClipSubmitter implements FinalJobSubmitter for clip-only runs.
@@ -65,6 +80,7 @@ type LocalClipSubmitter struct {
 	useNVENC bool
 	tempRoot string
 	run      func(ctx context.Context, name string, args ...string) error
+	probe    FinalMediaProber
 	// profileErr records a failed synthetic encode probe. A binary that merely
 	// LISTS h264_nvenc can still reject the exact -rc/-cq combination used by
 	// trim (SL-15); routing must know before the first real segment.
@@ -130,7 +146,11 @@ func NewLocalClipSubmitter(cfg LocalClipFinalizerConfig) *LocalClipSubmitter {
 			return nil
 		}
 	}
-	submitter := &LocalClipSubmitter{ffmpeg: ffmpeg, useNVENC: useNVENC, tempRoot: strings.TrimSpace(cfg.TempRoot), run: run}
+	probe := cfg.Probe
+	if probe == nil && cfg.Runner == nil {
+		probe = ffprobeMP4Durations
+	}
+	submitter := &LocalClipSubmitter{ffmpeg: ffmpeg, useNVENC: useNVENC, tempRoot: strings.TrimSpace(cfg.TempRoot), run: run, probe: probe}
 	if cfg.Runner == nil {
 		probeCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
@@ -515,10 +535,59 @@ func AssembleClipPlan(result *contract.GenerateResult) ([]LocalClipPlacement, er
 	sort.SliceStable(placements, func(i, j int) bool {
 		return placements[i].OffsetUS < placements[j].OffsetUS
 	})
-	if result.FinalAudio != nil && result.FinalAudio.DurationUS > 0 && totalUS < result.FinalAudio.DurationUS-5_000_000 {
-		return nil, fmt.Errorf("local clip finalizer: video coverage %d us is shorter than final audio %d us", totalUS, result.FinalAudio.DurationUS)
+	_ = totalUS
+	if err := validateClipPlacements(placements, result.CanonicalTimeline.DurationUS, finalAudioDurationUS(result)); err != nil {
+		return nil, err
 	}
 	return placements, nil
+}
+
+func finalAudioDurationUS(result *contract.GenerateResult) int64 {
+	if result == nil || result.FinalAudio == nil {
+		return 0
+	}
+	if result.FinalAudio.DurationUS > 0 {
+		return result.FinalAudio.DurationUS
+	}
+	return result.FinalAudio.DurationMS * 1000
+}
+
+// validateClipPlacements is the CF-02 fail-closed frame-grid check. It rejects
+// internal gaps, overlaps that would silently compensate a missing segment,
+// and any trailing coverage shortfall larger than one 24fps frame. A two-second
+// audio tail used to pass because coverage only had a 5s tolerance.
+func validateClipPlacements(placements []LocalClipPlacement, timelineDurationUS, audioDurationUS int64) error {
+	if len(placements) == 0 {
+		return fmt.Errorf("local clip finalizer: canonical timeline has no clip placements")
+	}
+	var prevEnd int64
+	for i, p := range placements {
+		startFrame := usToFrame(p.OffsetUS)
+		endFrame := usToFrame(p.OffsetUS + p.Duration)
+		if endFrame <= startFrame {
+			return fmt.Errorf("local clip finalizer: placement %d (%s) covers zero frames at %dus", i, p.ClipID, p.OffsetUS)
+		}
+		if startFrame > prevEnd {
+			return fmt.Errorf("local clip finalizer: gap of %d frame(s) before placement %d (%s) at %dus", startFrame-prevEnd, i, p.ClipID, p.OffsetUS)
+		}
+		if startFrame < prevEnd {
+			return fmt.Errorf("local clip finalizer: overlap of %d frame(s) at placement %d (%s) at %dus", prevEnd-startFrame, i, p.ClipID, p.OffsetUS)
+		}
+		prevEnd = endFrame
+	}
+	if timelineDurationUS > 0 {
+		timelineFrames := usToFrame(timelineDurationUS)
+		if abs64(prevEnd-timelineFrames) > 1 {
+			return fmt.Errorf("local clip finalizer: video ends at frame %d but canonical timeline ends at frame %d (delta %d frames)", prevEnd, timelineFrames, prevEnd-timelineFrames)
+		}
+	}
+	if audioDurationUS > 0 {
+		audioFrames := usToFrame(audioDurationUS)
+		if abs64(prevEnd-audioFrames) > 1 {
+			return fmt.Errorf("local clip finalizer: video ends at frame %d but final audio ends at frame %d (delta %d frames)", prevEnd, audioFrames, prevEnd-audioFrames)
+		}
+	}
+	return nil
 }
 
 // SubmitFinalJob assembles the clip-only MP4 locally and returns a receipt with
@@ -651,7 +720,7 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 			"-map", "0:v:0", "-map", "1:a:0",
 		}
 		args = append(args, s.videoEncodeArgs("26", "4M")...)
-		args = append(args, "-pix_fmt", "yuv420p", "-r", fmt.Sprintf("%d", localClipFPS), "-vsync", "cfr", "-c:a", "copy", "-movflags", "+faststart", "-shortest", outputPath)
+		args = append(args, "-pix_fmt", "yuv420p", "-r", fmt.Sprintf("%d", localClipFPS), "-vsync", "cfr", "-c:a", "copy", "-movflags", "+faststart", outputPath)
 	} else {
 		args = []string{
 			"-hide_banner", "-loglevel", "error", "-y",
@@ -660,11 +729,14 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 			"-map", "0:v:0", "-map", "1:a:0",
 			"-c:v", "copy", "-c:a", "copy",
 			"-movflags", "+faststart",
-			"-shortest", outputPath,
+			outputPath,
 		}
 	}
 	if err := s.run(ctx, s.ffmpeg, args...); err != nil {
 		return contract.RemoteFinalJobResult{}, fmt.Errorf("local clip finalizer: ffmpeg concat/mux: %w", err)
+	}
+	if err := s.verifyAssembledMP4(ctx, outputPath, result); err != nil {
+		return contract.RemoteFinalJobResult{}, err
 	}
 	for _, seg := range tempSegments {
 		_ = os.Remove(seg)
@@ -692,6 +764,74 @@ func (s *LocalClipSubmitter) SubmitFinalJob(ctx context.Context, runID string, _
 			PrepareMS:   finished.Sub(started).Milliseconds(),
 		},
 	}, nil
+}
+
+// verifyAssembledMP4 enforces the CF-02 delivery gate: the assembled MP4 must
+// have both streams and their presented ends must agree within one frame at
+// 24fps, and the video must cover the canonical timeline within the same
+// tolerance. A silent mismatch never reaches SUCCEEDED.
+func (s *LocalClipSubmitter) verifyAssembledMP4(ctx context.Context, path string, result *contract.GenerateResult) error {
+	if s.probe == nil {
+		return nil
+	}
+	probe, err := s.probe(ctx, path)
+	if err != nil {
+		return fmt.Errorf("local clip finalizer: probe assembled mp4: %w", err)
+	}
+	frameUS := int64(1_000_000) / localClipFPS // 41,666us
+	if probe.VideoDurationUS <= 0 {
+		return fmt.Errorf("local clip finalizer: assembled mp4 has no video stream duration")
+	}
+	if probe.AudioDurationUS <= 0 {
+		return fmt.Errorf("local clip finalizer: assembled mp4 has no audio stream duration")
+	}
+	if delta := abs64(probe.AudioDurationUS - probe.VideoDurationUS); delta > frameUS {
+		return fmt.Errorf("local clip finalizer: assembled audio/video drift %dus (%d frames) exceeds one frame", delta, delta/frameUS)
+	}
+	if result != nil && result.CanonicalTimeline != nil && result.CanonicalTimeline.DurationUS > 0 {
+		if delta := abs64(probe.VideoDurationUS - result.CanonicalTimeline.DurationUS); delta > frameUS {
+			return fmt.Errorf("local clip finalizer: assembled video %dus diverges from canonical timeline %dus by %dus", probe.VideoDurationUS, result.CanonicalTimeline.DurationUS, delta)
+		}
+	}
+	return nil
+}
+
+// ffprobeMP4Durations reads the presented stream durations with ffprobe.
+func ffprobeMP4Durations(ctx context.Context, path string) (FinalMediaProbe, error) {
+	cmd := exec.CommandContext(ctx, "ffprobe", "-v", "error",
+		"-show_entries", "stream=codec_type,duration", "-of", "default=nw=1", path)
+	out, err := cmd.Output()
+	if err != nil {
+		return FinalMediaProbe{}, fmt.Errorf("ffprobe %s: %w", path, err)
+	}
+	var probe FinalMediaProbe
+	for _, line := range strings.Split(string(out), "\n") {
+		line = strings.TrimSpace(line)
+		switch {
+		case line == "codec_type=video":
+			probe.VideoDurationUS = -1
+		case line == "codec_type=audio":
+			probe.AudioDurationUS = -1
+		case strings.HasPrefix(line, "duration="):
+			sec, convErr := strconv.ParseFloat(strings.TrimPrefix(line, "duration="), 64)
+			if convErr != nil {
+				continue
+			}
+			us := int64(sec * 1_000_000)
+			if probe.VideoDurationUS < 0 {
+				probe.VideoDurationUS = us
+			} else if probe.AudioDurationUS < 0 {
+				probe.AudioDurationUS = us
+			}
+		}
+	}
+	if probe.VideoDurationUS < 0 {
+		probe.VideoDurationUS = 0
+	}
+	if probe.AudioDurationUS < 0 {
+		probe.AudioDurationUS = 0
+	}
+	return probe, nil
 }
 
 func fileSHA256Hex(path string) (string, error) {

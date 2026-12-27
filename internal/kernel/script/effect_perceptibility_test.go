@@ -280,7 +280,7 @@ func TestEffectProfileLightRejectsHeavyDocumentaryStack(t *testing.T) {
 }
 
 func TestEffectProfileWarningsCoverHeavyStackWithoutBlocking(t *testing.T) {
-	warnings := EffectProfileWarnings("", []VideoClipEffectSpec{
+	warnings := EffectProfileWarnings("light", []VideoClipEffectSpec{
 		{Type: "glitch", Amount: 0.35, Seed: 7},
 		{Type: "chromatic_aberration", Amount: 2.4},
 		{Type: "gaussian_blur", Radius: 1},
@@ -290,4 +290,5 @@ func TestEffectProfileWarningsCoverHeavyStackWithoutBlocking(t *testing.T) {
 	require.Contains(t, joined, "glitch amount=0.350")
 	require.Contains(t, joined, "chromatic_aberration amount=2.400")
 	require.Empty(t, EffectProfileWarnings("strong", []VideoClipEffectSpec{{Type: "glitch", Amount: 0.35}}))
+	require.Empty(t, EffectProfileWarnings("", []VideoClipEffectSpec{{Type: "glitch", Amount: 0.35}}), "archived payloads without a profile are not warned")
 }

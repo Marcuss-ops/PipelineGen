@@ -214,3 +214,9 @@ Implementazione: `output_spec.go` ha `EffectProfile`; `effect_perceptibility.go`
    `--strict`).
 3. I payload LIGHT già preparati devono passare il preflight senza warning di
    effetto e i due job LIGHT devono completare con `SUCCEEDED`.
+
+
+## Correzione dopo verifica completa (2026-12-27)
+
+- `EffectProfileWarnings` ora emette `EFFECT_TOO_HEAVY` solo per profili ESPLICITI `light`/`clean`. I payload archiviati senza `effect_profile`, inclusa la reference canonicale di compilazione, restano puliti: il warning non cambiava il modo in cui quei byte furono prodotti e faceva fallire `cmd/payloadlint`.
+- Test aggiornato: heavy stack con `light` produce ancora gli warning; profilo vuoto e profilo `strong` non ne producono.
