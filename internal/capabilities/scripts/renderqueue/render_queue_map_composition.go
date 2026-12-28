@@ -1,8 +1,11 @@
 package renderqueue
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"os"
 	"strings"
 	"sync"
@@ -295,6 +298,37 @@ func marshalDynamicMapImport(plan capmodel.OverlayPlan, sha string, size int64, 
 		return nil, fmt.Errorf("encode dynamic map import request: %w", err)
 	}
 	return encoded, nil
+}
+
+// validateDynamicMapImportWire checks the producer attestation against the
+// import contract. It intentionally does not call ValidateOverlayPlanWire:
+// overlay.import is a distinct queue job type and carries no semantic plan.
+func validateDynamicMapImportWire(raw []byte) error {
+	if len(raw) == 0 {
+		return fmt.Errorf("dynamic map import wire is empty")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.DisallowUnknownFields()
+	var request dynamicMapImportRequest
+	if err := decoder.Decode(&request); err != nil {
+		return fmt.Errorf("decode dynamic map import wire: %w", err)
+	}
+	var trailing any
+	if err := decoder.Decode(&trailing); err == nil {
+		return fmt.Errorf("dynamic map import wire contains trailing JSON")
+	} else if !errors.Is(err, io.EOF) {
+		return fmt.Errorf("decode dynamic map import trailing data: %w", err)
+	}
+	if request.SchemaVersion != dynamicMapImportSchema || request.Producer != "pipelinegen-map-v2" ||
+		strings.TrimSpace(request.PlanID) == "" || strings.TrimSpace(request.VideoID) == "" ||
+		len(request.ItemIDs) != 1 || strings.TrimSpace(request.ItemIDs[0]) == "" ||
+		len(request.SourceSHA256) != 64 || strings.Trim(request.SourceSHA256, "0123456789abcdef") != "" ||
+		request.SourceSizeBytes <= 0 || request.Width <= 0 || request.Height <= 0 ||
+		request.FPSNum <= 0 || request.FPSDen <= 0 || request.DurationUS <= 0 || request.FrameCount <= 0 ||
+		len(request.ProducerTelemetry) == 0 || !json.Valid(request.ProducerTelemetry) {
+		return fmt.Errorf("dynamic map import wire violates schema, identity, media or telemetry invariants")
+	}
+	return nil
 }
 
 // hashDynamicMapVideo identifies finalized bytes before cache storage copies

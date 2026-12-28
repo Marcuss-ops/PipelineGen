@@ -69,8 +69,14 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 	// Fail before fan-out when the wire carries a node the worker cannot decode
 	// (RJ-02): the error names schema version, node and key and issues zero
 	// renders.
-	if err := ValidateOverlayPlanWire(spec); err != nil {
-		return contract.RenderReference{}, err
+	var wireErr error
+	if len(dynamicMapImportSpec) > 0 {
+		wireErr = validateDynamicMapImportWire(spec)
+	} else {
+		wireErr = ValidateOverlayPlanWire(spec)
+	}
+	if wireErr != nil {
+		return contract.RenderReference{}, wireErr
 	}
 	assets, err := e.stageChrononPlanAssets(plan, semanticPlan, dynamicMapImportSpec, dynamicMapImportSHA)
 	if err != nil {
