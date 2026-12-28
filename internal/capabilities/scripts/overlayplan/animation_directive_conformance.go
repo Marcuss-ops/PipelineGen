@@ -23,11 +23,13 @@ func ValidateExactAnimationDirectives(plan *capmodel.OverlayPlan, directives []s
 		}
 		matches := 0
 		visibleCandidates := make([]string, 0, 4)
+		sceneCandidates := make([]string, 0, 8)
 		if plan != nil {
 			for itemIndex, item := range plan.Items {
 				if strings.TrimSpace(item.SceneID) != strings.TrimSpace(directive.SceneRef) {
 					continue
 				}
+				sceneCandidates = append(sceneCandidates, fmt.Sprintf("item[%d] id=%q kind=%q text=%q motion=%q", itemIndex, item.ID, item.Kind, strings.TrimSpace(item.Text), strings.TrimSpace(item.MotionID)))
 				if itemMatchesExactAnimationDirective(item, directive) {
 					matches++
 				}
@@ -36,6 +38,7 @@ func ValidateExactAnimationDirectives(plan *capmodel.OverlayPlan, directives []s
 				}
 				if segments, ok := item.Segments(); ok {
 					for segmentIndex, segment := range segments {
+						sceneCandidates = append(sceneCandidates, fmt.Sprintf("item[%d].segment[%d] kind=%q text=%q motion=%q", itemIndex, segmentIndex, segment.Kind, strings.TrimSpace(segment.Text), strings.TrimSpace(segment.MotionID)))
 						if segmentMatchesExactAnimationDirective(segment, directive) {
 							matches++
 						}
@@ -50,7 +53,10 @@ func ValidateExactAnimationDirectives(plan *capmodel.OverlayPlan, directives []s
 			if len(visibleCandidates) > 8 {
 				visibleCandidates = append(visibleCandidates[:8], fmt.Sprintf("... %d more", len(visibleCandidates)-8))
 			}
-			return fmt.Errorf("exact animation directive %d (scene=%q target=%q content=%q motion=%q) matched %d visible plan leaves; want exactly one; visible_candidates=%v", index, directive.SceneRef, directive.Target, strings.TrimSpace(directive.Content), directive.MotionID, matches, visibleCandidates)
+			if len(sceneCandidates) > 12 {
+				sceneCandidates = append(sceneCandidates[:12], fmt.Sprintf("... %d more", len(sceneCandidates)-12))
+			}
+			return fmt.Errorf("exact animation directive %d (scene=%q target=%q content=%q motion=%q) matched %d visible plan leaves; want exactly one; visible_candidates=%v scene_plan_items=%v", index, directive.SceneRef, directive.Target, strings.TrimSpace(directive.Content), directive.MotionID, matches, visibleCandidates, sceneCandidates)
 		}
 	}
 	return validateExactChainSequences(plan, directives)

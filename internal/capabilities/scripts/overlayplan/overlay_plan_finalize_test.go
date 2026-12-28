@@ -66,7 +66,7 @@ func TestValidateExactAnimationDirectivesRequiresUniqueVisibleLeaf(t *testing.T)
 		t.Fatalf("matching exact directive rejected: %v", err)
 	}
 	plan.Items[0].SetChainSegments([]capmodel.ChainSegment{{Kind: "date", Text: "2000", MotionID: "other_motion"}})
-	if err := ValidateExactAnimationDirectives(plan, []scriptpkg.AnimationDirective{directive}); err == nil || !strings.Contains(err.Error(), `visible_candidates=[item[0].segment[0] kind="date" text="2000" motion="other_motion"]`) {
+	if err := ValidateExactAnimationDirectives(plan, []scriptpkg.AnimationDirective{directive}); err == nil || !strings.Contains(err.Error(), `visible_candidates=[item[0].segment[0] kind="date" text="2000" motion="other_motion"]`) || !strings.Contains(err.Error(), `scene_plan_items=[item[0] id="chain-1" kind="mixed_chain" text="" motion="" item[0].segment[0] kind="date" text="2000" motion="other_motion"]`) {
 		t.Fatalf("wrong motion should fail exact directive, got %v", err)
 	}
 }
