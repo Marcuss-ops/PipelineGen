@@ -12,7 +12,7 @@
 # binaries. The server also verifies ffmpeg/ffprobe before opening a listener.
 
 # ─── builder ─────────────────────────────────────────────────────
-FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm AS builder
 ARG TARGETOS=linux
 ARG TARGETPLATFORM
 ARG VERSION=dev
