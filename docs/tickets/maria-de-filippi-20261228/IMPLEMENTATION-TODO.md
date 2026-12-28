@@ -19,6 +19,11 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 - [x] `scripts/deploy/pipelinegen_deploy.sh --dry-run` passed its deploy preflight, including `sudo -n` permission and disk checks.
 - [x] `go test ./internal/capabilities/scripts/payloadcheck -count=1` and `make verify-agent` passed after fixing the false missing-stock-source warning for direct asset and Drive-file bindings.
 - [x] `go test ./internal/capabilities/scripts/overlayplan ./internal/kernel/script -count=1` and `make verify-agent` passed after fixing zero-valued exact-chain sequence serialization.
+- [x] R28 reached the post-directive editorial gate: the exact ordered date chain no longer failed after preserving `sequence_index: 0` on the Go → Rust wire.
+- [x] R29 forced a fresh portrait search and produced two distinct person-image SHA-256 digests; R30+ no longer reported missing font leaves after styling text-only entity cards inside chains.
+- [x] R32–R37 used the strict profile report to locate and close the coverage deficit; R40 reached render with the editorial profile no longer reporting coverage, font, portrait, phrase, chapter/bullet or exact-directive violations.
+- [x] `go test ./internal/capabilities/scripts/renderqueue -count=1` passed after adding a dedicated validator for `renderinggen.overlay-import.v1` map-import jobs.
+- [x] `make verify-agent` passed after the map-import validation change; commit `983c46ce0` has a clean build and package-level pre-commit checks.
 
 ## Structural acceptance criteria
 
@@ -33,11 +38,14 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 
 ## Canary and handoff
 
-- [ ] Run the canary only after preflight passes and the deployed binary identities match the source under test.
-- [ ] Verify the sealed plan: required phrases, two distinct portraits, correct geography, exact two-date chain, uniform typography, and no chapter/bullet metadata.
+- [x] Run R28–R40 only after each payload preflight passed and its required code fix was present in the deployed binary.
+- [x] R40 reached the render boundary with the editorial gate clear, including required phrases, two distinct portrait digests, the ordered 1989 → 1995 chain, uniform typography, and no chapter/bullet leaves.
+- [ ] Verify the rendered map and final file. R40 failed before producing a final render or delivery artifact.
 - [ ] Verify the rendered file visually and audibly; record duration, AV sync, report, file hash, and Drive metadata.
-- [ ] Update MD-01…MD-13 and this checklist with observed results; close only criteria backed by evidence.
+- [ ] Update MD-01…MD-13 and this checklist with rendered-output evidence; close only criteria backed by evidence.
 
 ## Current blocker
 
-- R24 (`job_1798487000051467751_255bcf46`) failed exact-directive validation because the first sequence member was absent from the Rust chain. R25 (`job_1798487235665806583_07343c05`) and R26 (`job_1798487324449993154_65c2e424`) had visible dates but no exact chain; R27 (`job_1798487450746306700_532ee46c`) still lost the second member. The common cause is now fixed in Go: `sequence_index: 0` was omitted at the Go → Rust JSON boundary. The regression test proves index zero remains present. This fix still needs commit, deployment, and a fresh R28 canary before the timeline criterion can be marked complete.
+- R40 (`job_1798490117327053748_0297c25d`) passed the editorial gate and failed rendering item `static__roma__map__02`: the queue rejected `renderinggen.overlay-import.v1` as though it were `renderinggen.overlay-plan.v1`. Commit `983c46ce0` now validates map-import requests against their own strict contract. The package test and `make verify-agent` pass.
+- The official deploy of `983c46ce0` is still pending because `pipelinegenctl` found active, unrelated `youtube_clip.extract` jobs and refused the restart. The build is ready at SHA-256 `2d8f6abf64cdce3abe1a6e6576a1cf9d1261c06d7037f14ee94d977da1c87985`; the live runtime remains `08d72a20a`. Do not mark map geography or final-render criteria complete until the deploy and a fresh canary pass.
+- R40 is the best current structural evidence, not a deliverable: no MP4 or Drive final artifact was produced, so visual/audible review, file hash, AV sync, and handoff remain open.
