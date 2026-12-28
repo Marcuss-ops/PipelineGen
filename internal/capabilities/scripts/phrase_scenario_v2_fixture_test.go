@@ -87,6 +87,10 @@ func phraseScenarioV2Fixtures(t *testing.T) []mapPlanV2Fixture {
 		canvas.OverlayCategories = map[scriptpkg.OverlayCategory]scriptpkg.Toggle{
 			scriptpkg.OverlayCategoryPhrases: scriptpkg.ToggleEnabled,
 			scriptpkg.OverlayCategoryMaps:    scriptpkg.ToggleDisabled,
+			// This corpus certifies phrase selection. Numeric categories are
+			// disabled so a narrated year cannot consume the one visual slot
+			// reserved for the phrase in that scene.
+			scriptpkg.OverlayCategoryNumbers: scriptpkg.ToggleDisabled,
 		}
 		shortCount := 0
 		for _, phrase := range scenario.phrases {

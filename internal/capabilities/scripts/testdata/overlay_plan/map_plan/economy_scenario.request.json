@@ -16,6 +16,7 @@
   "canvas": {
     "overlay_categories": {
       "maps": "disabled",
+      "numbers": "disabled",
       "phrases": "enabled"
     },
     "max_overlays_per_scene": 1,
