@@ -452,7 +452,7 @@ func finalizeSealedOverlayPlan(plan capmodel.OverlayPlan, result *contract.Gener
 		normalizeLegacyChainSegmentTemplates(&plan.Items[i])
 	}
 	if err := ValidateExactAnimationDirectives(&plan, canvas.AnimationDirectives); err != nil {
-		return nil, fmt.Errorf("overlay plan exact animation contract: %w", err)
+		return nil, fmt.Errorf("overlay plan exact animation contract: %w; preseal_date_timing=%s", err, exactDateResultTimingDiagnostics(result, language, canvas.AnimationDirectives))
 	}
 	plan.RecapCards = countRecapItems(plan.Items)
 	plan.ChartCards = countChartItems(plan.Items)
