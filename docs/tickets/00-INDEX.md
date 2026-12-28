@@ -1,6 +1,10 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-27
+**Aggiornato:** 2026-12-28
+
+## Job del 27–28 dicembre 2026
+
+[19 ticket RJ aperti](jobs-20261228/00-INDEX.md) · 7 P0 e 12 P1 con ID dei job, riferimenti al codice e prove di chiusura.
 
 ## Problemi script.generate · 27 dicembre 2026
 
