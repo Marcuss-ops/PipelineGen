@@ -2,6 +2,10 @@
 
 **Aggiornato:** 2026-12-28
 
+## Maria De Filippi · 28 dicembre 2026
+
+[13 ticket MD aperti](maria-de-filippi-20261228/00-INDEX.md) · 5 P0 e 8 P1 su geografia, testi, font, immagini, date e verifica del risultato finale.
+
 ## Job del 27–28 dicembre 2026
 
 [19 ticket RJ aperti](jobs-20261228/00-INDEX.md) · 7 P0 e 12 P1 con ID dei job, riferimenti al codice e prove di chiusura.
