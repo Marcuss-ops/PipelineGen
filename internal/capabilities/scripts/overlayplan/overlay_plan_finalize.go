@@ -379,7 +379,7 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 					changed = true
 					continue
 				}
-				if capabilityoverlay.IsTextOverlayKind(segment.Kind) || chainSegmentHasCaption(*segment) || textOnlyEntityCardSegment(*segment) {
+				if capabilityoverlay.IsTextOverlayKind(segment.Kind) || strings.EqualFold(strings.TrimSpace(segment.Kind), "lower_third") || chainSegmentHasCaption(*segment) || textOnlyEntityCardSegment(*segment) {
 					style := runStyle
 					// A phrase-family marker protects the planner preset only when
 					// the payload did not explicitly choose a run font. An explicit

@@ -260,17 +260,22 @@ func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCard(t *testing.T) {
 func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCardInChain(t *testing.T) {
 	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{FontFamily: "inter"}}
 	item := capmodel.OverlayItem{ID: "chain", Kind: capmodel.KindMixedChain, TemplateID: capmodel.TemplateMixedChain}
-	item.SetChainSegments([]capmodel.ChainSegment{{Kind: "entity_card", Text: "Maurizio Costanzo", EntityID: "person-1"}})
+	item.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "entity_card", Text: "Maurizio Costanzo", EntityID: "person-1"},
+		{Kind: "lower_third", Text: "Maria De Filippi\ngiornalista"},
+	})
 	items := []capmodel.OverlayItem{item}
 
 	ApplyPayloadOverlayStyleToItems(items, canvas)
 
 	segments, ok := items[0].Segments()
-	if !ok || len(segments) != 1 {
-		t.Fatalf("chain segments = %#v, want one entity card", segments)
+	if !ok || len(segments) != 2 {
+		t.Fatalf("chain segments = %#v, want entity card and lower third", segments)
 	}
-	if got := segments[0].Params["font_family"]; got != "inter" {
-		t.Fatalf("text-only entity card chain font_family = %v, want inter", got)
+	for i, segment := range segments {
+		if got := segment.Params["font_family"]; got != "inter" {
+			t.Fatalf("text-only editorial segment %d (%s) font_family = %v, want inter", i, segment.Kind, got)
+		}
 	}
 }
 
