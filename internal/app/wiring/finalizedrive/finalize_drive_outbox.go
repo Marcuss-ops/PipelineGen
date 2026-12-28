@@ -393,7 +393,7 @@ func BuildLegacyFinalizeDriveObjectStore(cfg *config.Config) (*cas.Store, error)
 }
 
 func buildFinalizeCASStore(root string) (*cas.Store, error) {
-	stager, err := infraartifacts.NewLocalStore(infraartifacts.Config{Workspace: filepath.Join(root, ".staging")})
+	stager, err := infraartifacts.NewLocalStore(infraartifacts.Config{Workspace: filepath.Join(root, ".staging"), TrustedRoot: root})
 	if err != nil {
 		return nil, fmt.Errorf("finalize Drive delivery: local store: %w", err)
 	}

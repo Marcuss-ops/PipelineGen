@@ -108,6 +108,50 @@ func TestEnrichKeepsTheCountryFrameForASingleCountryScene(t *testing.T) {
 	}
 }
 
+type stalePaviaGeocoder struct{ calls []capabilitygeocoding.Request }
+
+func (g *stalePaviaGeocoder) Geocode(_ context.Context, req capabilitygeocoding.Request) (capabilitygeocoding.Result, error) {
+	g.calls = append(g.calls, req)
+	if req.Query != "Pavia" || req.Context.CountryCode != "it" {
+		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
+	}
+	return capabilitygeocoding.Result{Latitude: 45.1847, Longitude: 9.1582, Scope: "city", Country: "Italia", CountryCode: "it", AdminRegion: "Lombardia"}, nil
+}
+
+func TestEnrichRechecksCachedCityAgainstExplicitCountry(t *testing.T) {
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{
+		grounded("Pavia", 10.7748057, 122.5419293, "city", "Philippines", "ph"),
+		grounded("Italia", 42.6384, 12.6743, "country", "Italia", "it"),
+	}}
+	geocoder := &stalePaviaGeocoder{}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "it"); err != nil {
+		t.Fatalf("Enrich: %v", err)
+	}
+	if got := annotation.PrimaryEntities[0].Geo; got == nil || got.CountryCode != "it" || got.Latitude != 45.1847 {
+		t.Fatalf("Pavia retained stale or wrong coordinates: %+v", got)
+	}
+	if len(geocoder.calls) != 1 || geocoder.calls[0].Context.CountryCode != "it" {
+		t.Fatalf("Pavia was not re-resolved under explicit Italy context: %+v", geocoder.calls)
+	}
+}
+
+func TestEnrichOmitsConflictingCachedCityPinsWithoutCountryEvidence(t *testing.T) {
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{
+		grounded("Pavia", 10.7748057, 122.5419293, "city", "Philippines", "ph"),
+		grounded("Milano", 45.4642, 9.19, "city", "Italia", "it"),
+	}}
+	geocoder := &stalePaviaGeocoder{}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "it"); err != nil {
+		t.Fatalf("Enrich: %v", err)
+	}
+	if annotation.PrimaryEntities[0].Geo != nil || annotation.PrimaryEntities[1].Geo != nil {
+		t.Fatalf("conflicting city countries must not leave a guessed map pin: %+v", annotation.PrimaryEntities)
+	}
+	if len(geocoder.calls) != 0 {
+		t.Fatalf("provider/cache order must not resolve an ambiguous scene: %+v", geocoder.calls)
+	}
+}
+
 type explicitContextGeocoder struct {
 	calls []capabilitygeocoding.Request
 }

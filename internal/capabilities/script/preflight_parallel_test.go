@@ -13,12 +13,12 @@ func TestRunParallelRunsBranchesConcurrently(t *testing.T) {
 	var completed int32
 	fns := []func(context.Context) error{
 		func(context.Context) error {
-			time.Sleep(100 * time.Millisecond)
+			time.Sleep(120 * time.Millisecond)
 			atomic.AddInt32(&completed, 1)
 			return nil
 		},
 		func(context.Context) error {
-			time.Sleep(100 * time.Millisecond)
+			time.Sleep(120 * time.Millisecond)
 			atomic.AddInt32(&completed, 1)
 			return nil
 		},
@@ -29,7 +29,7 @@ func TestRunParallelRunsBranchesConcurrently(t *testing.T) {
 	if atomic.LoadInt32(&completed) != 2 {
 		t.Fatalf("completed = %d, want 2", completed)
 	}
-	if elapsed := time.Since(start); elapsed > 190*time.Millisecond {
+	if elapsed := time.Since(start); elapsed > 210*time.Millisecond {
 		t.Fatalf("elapsed = %s, collectors ran serially", elapsed)
 	}
 }

@@ -47,3 +47,24 @@ func TestValidateDurablePrepareReceipt(t *testing.T) {
 		t.Fatalf("legacy PREPARED receipt must remain resumable: %v", err)
 	}
 }
+
+func TestValidateDurablePrepareReceiptSeparatesMalformedAndAged(t *testing.T) {
+	now := time.Date(2026, 12, 27, 10, 0, 0, 0, time.UTC)
+	malformed := &contract.RemoteFinalJobResult{JobID: "job 1", PreparedAt: now.Format(time.RFC3339Nano)}
+	if err := ValidateDurablePrepareReceipt(malformed, now); !errors.Is(err, ErrPrepareReceiptMalformed) || errors.Is(err, ErrPrepareReceiptAged) {
+		t.Fatalf("malformed receipt error = %v, want ErrPrepareReceiptMalformed only", err)
+	}
+	aged := &contract.RemoteFinalJobResult{JobID: "job-1", PreparedAt: now.Add(-11 * time.Minute).Format(time.RFC3339Nano)}
+	if err := ValidateDurablePrepareReceipt(aged, now); !errors.Is(err, ErrPrepareReceiptAged) || errors.Is(err, ErrPrepareReceiptMalformed) {
+		t.Fatalf("aged receipt error = %v, want ErrPrepareReceiptAged only", err)
+	}
+	// The reconciliation TTL boundary: 10m passes, 10m+1ns is aged.
+	at := &contract.RemoteFinalJobResult{JobID: "job-1", PreparedAt: now.Add(-10 * time.Minute).Format(time.RFC3339Nano)}
+	if err := ValidateDurablePrepareReceipt(at, now); err != nil {
+		t.Fatalf("10m boundary rejected: %v", err)
+	}
+	over := &contract.RemoteFinalJobResult{JobID: "job-1", PreparedAt: now.Add(-10*time.Minute - time.Nanosecond).Format(time.RFC3339Nano)}
+	if err := ValidateDurablePrepareReceipt(over, now); !errors.Is(err, ErrPrepareReceiptAged) {
+		t.Fatalf("10m+1ns error = %v, want aged", err)
+	}
+}

@@ -57,14 +57,23 @@ func ClipEffectsSFXIntents(windows []ClipStartWindow, cfg *scriptpkg.ClipEffects
 		if durationMS > 1000 {
 			durationMS = 1000
 		}
-		// Adaptive duration: the cue ends on or before the next real cut.
-		availableMS := (w.EndUS - w.StartUS) / 1000
-		if availableMS > 0 && durationMS > availableMS && availableMS >= 100 {
+		// Adaptive duration from the QUANTIZED start: the cue ends on or before
+		// the next real cut and the timeline end.
+		quantStartUS := atMS * 1000
+		availableMS := (w.EndUS - quantStartUS) / 1000
+		if availableMS <= 0 {
+			continue
+		}
+		if durationMS > availableMS {
 			durationMS = availableMS
 		}
 		gain := scriptpkg.DefaultClipStartSFXGainDB
 		if policy.GainDB != nil {
 			gain = *policy.GainDB
+		}
+		sourceInMS, durationMS := clipEffectSourceWindow(assetID, durationMS)
+		if durationMS <= 0 {
+			continue
 		}
 		fadeMS := policy.EffectiveFadeOutMS()
 		if fadeMS > durationMS/3 {
@@ -72,11 +81,8 @@ func ClipEffectsSFXIntents(windows []ClipStartWindow, cfg *scriptpkg.ClipEffects
 		}
 		intent := scriptpkg.SoundEffectIntent{
 			AssetID: assetID, AtMS: atMS, DurationMS: durationMS, GainDB: gain,
-			FadeOutMS: fadeMS,
+			FadeOutMS: fadeMS, SourceInMS: sourceInMS,
 		}
-		sourceInMS, durationMS := clipEffectSourceWindow(assetID, durationMS)
-		intent.DurationMS = durationMS
-		intent.SourceInMS = sourceInMS
 		intents = append(intents, intent)
 	}
 	return intents, nil
@@ -86,26 +92,53 @@ func ClipEffectsSFXIntents(windows []ClipStartWindow, cfg *scriptpkg.ClipEffects
 // first audible transient starts later, and clamps the requested window to the
 // material that remains. Without this a short random window would play only
 // pre-roll silence and fail the decoded audibility gate, or overrun the file.
+// clipEffectSourceMeta is the verified metadata of one catalog source file.
+// It replaces the historical hard-coded literals inside clipEffectSourceWindow
+// and can be refreshed from probed asset metadata before selection.
+type clipEffectSourceMeta struct {
+	SourceDurationMS int64
+	AttackSkipMS     int64
+}
+
+var clipEffectSourceMetadata = map[string]clipEffectSourceMeta{
+	"1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe": {SourceDurationMS: 383, AttackSkipMS: 40},
+	"1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI": {SourceDurationMS: 938, AttackSkipMS: 90},
+	"1Xxsi56Zb11BIf8kcmsxGwWe11jmSYGUq": {SourceDurationMS: 938, AttackSkipMS: 90},
+}
+
 func clipEffectSourceWindow(assetID string, durationMS int64) (int64, int64) {
-	switch strings.TrimSpace(assetID) {
-	case "1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe": // impact accent, 383 ms source
-		const skip = int64(40)
-		if durationMS > skip {
-			if max := int64(383) - skip; durationMS > max {
-				durationMS = max
-			}
-			return skip, durationMS
+	meta, ok := clipEffectSourceMetadata[strings.TrimSpace(assetID)]
+	if !ok {
+		meta.AttackSkipMS = clipStartAttackSkipMS(assetID, durationMS)
+	}
+	if durationMS <= 0 {
+		return 0, 0
+	}
+	if meta.SourceDurationMS > 0 {
+		if meta.AttackSkipMS >= meta.SourceDurationMS {
+			return 0, 0
 		}
-	case "1xRxE2yFpKu75dJeFC5L3ENLcaX0LzziI", "1Xxsi56Zb11BIf8kcmsxGwWe11jmSYGUq": // transition, 938 ms source
-		const skip = int64(90)
-		if durationMS > skip {
-			if max := int64(938) - skip; durationMS > max {
-				durationMS = max
-			}
-			return skip, durationMS
+		if durationMS > meta.SourceDurationMS {
+			durationMS = meta.SourceDurationMS
 		}
 	}
-	return clipStartAttackSkipMS(assetID, durationMS), durationMS
+	if meta.AttackSkipMS > 0 {
+		remaining := durationMS
+		if meta.SourceDurationMS > 0 {
+			max := meta.SourceDurationMS - meta.AttackSkipMS
+			if max <= 0 {
+				return 0, 0
+			}
+			if remaining > max {
+				remaining = max
+			}
+		}
+		return meta.AttackSkipMS, remaining
+	}
+	if meta.SourceDurationMS > 0 && durationMS > meta.SourceDurationMS {
+		durationMS = meta.SourceDurationMS
+	}
+	return 0, durationMS
 }
 
 func intersectCertifiedIDs(requested, certified []string) []string {

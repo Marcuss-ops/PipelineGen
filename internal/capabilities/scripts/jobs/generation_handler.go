@@ -491,6 +491,13 @@ func (h *GenerateJobHandler) Handle(
 					zap.Int("run_attempt", updated.AttemptCount),
 					zap.Duration("delay", delay))
 			}
+			if updated.Status == scriptgen.RunStatusRunning && ctx.Err() != nil {
+				stage := strings.TrimSpace(string(updated.CurrentStage))
+				if stage == "" {
+					stage = "UNKNOWN_STAGE"
+				}
+				return nil, fmt.Errorf("generate job handler: durable run %s interrupted while RUNNING in stage %s: %w", updated.ID, stage, ctx.Err())
+			}
 			outcomeErr := incompleteRunError(updated)
 			// A deterministic/configuration failure cannot change on retry: the
 			// durable request is immutable by construction. Clear the run's
@@ -569,9 +576,21 @@ func (h *GenerateJobHandler) Handle(
 // run's canonical document intent. Submission payload and pipeline_run are
 // committed by separate boundaries, so the persisted run—not a potentially
 // divergent job envelope—owns whether Docs publication was requested.
-func buildDurableRunRequest(_ *domainScript.GenerationEnvelopeV2, run *scriptgen.GenerationRun) (scriptgen.GenerateRequest, error) {
+func buildDurableRunRequest(env *domainScript.GenerationEnvelopeV2, run *scriptgen.GenerationRun) (scriptgen.GenerateRequest, error) {
 	if run == nil {
 		return scriptgen.GenerateRequest{}, fmt.Errorf("generate job handler: durable run is required")
+	}
+	if env != nil && len(env.Items) > 0 {
+		declared := env.Items[0].Source.Type
+		if strings.TrimSpace(string(run.Request.Source.Type)) == "" {
+			return scriptgen.GenerateRequest{}, fmt.Errorf("generate job handler: durable run %s has an empty source type", run.ID)
+		}
+		if !domainScript.IsKnownSourceType(run.Request.Source.Type) {
+			return scriptgen.GenerateRequest{}, fmt.Errorf("generate job handler: durable run %s has unsupported source type %q", run.ID, run.Request.Source.Type)
+		}
+		if declared != run.Request.Source.Type {
+			return scriptgen.GenerateRequest{}, fmt.Errorf("generate job handler: durable run %s source type %q diverges from persisted envelope source type %q", run.ID, run.Request.Source.Type, declared)
+		}
 	}
 	// The persisted request is the canonical execution payload. Rebuilding it
 	// from the job envelope lets a retry execute a payload that differs from

@@ -168,16 +168,24 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 		r.log.Info("voiceover TTS circuit breaker half-open — probing")
 	}
 
-	// Retry loop with exponential backoff.
+	// Retry loop with exponential backoff. Count the calls actually made: the
+	// historical wrapper printed the configured maximum even when retry.Do
+	// stopped after a permanent 422 (RJ-15).
 	var out voiceover.TTSOutput
+	actualCalls := 0
 	err := retry.Do(ctx, func() error {
+		actualCalls++
 		var attemptErr error
 		out, attemptErr = r.inner.Synthesize(ctx, input)
 		if attemptErr != nil {
-			r.log.Warn("voiceover TTS synthesis attempt failed (will retry)",
-				zap.String("filename", input.Filename),
-				zap.Error(attemptErr),
-			)
+			permanent422 := strings.Contains(strings.ToLower(attemptErr.Error()), "synthesize returned 422:")
+			if !permanent422 && retry.IsTransient(attemptErr) && actualCalls < r.maxRetries {
+				r.log.Warn("voiceover TTS synthesis attempt failed (will retry)",
+					zap.String("filename", input.Filename),
+					zap.Int("actual_attempt", actualCalls),
+					zap.Error(attemptErr),
+				)
+			}
 		}
 		return attemptErr
 	}, retry.Options{
@@ -192,9 +200,10 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 		if !countsTowardTTSCircuitBreaker(err) {
 			r.log.Warn("voiceover TTS failure excluded from circuit breaker",
 				zap.String("filename", input.Filename),
+				zap.Int("actual_attempts", actualCalls),
 				zap.Error(err),
 			)
-			return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed: %w", r.maxRetries, err)
+			return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed (configured max %d): %w", actualCalls, r.maxRetries, err)
 		}
 		// All retries exhausted — increment circuit breaker counter.
 		failures := r.consecutiveFailures.Add(1)
@@ -225,7 +234,7 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 				)
 			}
 		}
-		return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed: %w", r.maxRetries, err)
+		return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed (configured max %d): %w", actualCalls, r.maxRetries, err)
 	}
 
 	// Success — reset circuit breaker state.

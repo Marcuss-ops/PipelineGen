@@ -97,25 +97,38 @@ func MapCompositionPresentationCompatible(id string, input MapCompositionInput) 
 
 // MapCompositionGeographyCompatible reports whether every pin lies inside the
 // composition's authored geography (editorial scenes only).
-func MapCompositionGeographyCompatible(id string, pins []map[string]any) bool {
+// MapCompositionGeographyViolation returns the first offending pin index, the
+// authored bounds and a readable coordinate detail, or (-1, "", "") when all
+// pins are inside the authored scene.
+func MapCompositionGeographyViolation(id string, pins []map[string]any) (int, string, string) {
 	bounds, authored := MapEditorialSceneBounds[id]
 	if !authored {
-		return true
+		return -1, "", ""
 	}
+	limit := fmt.Sprintf("[%g,%g]..[%g,%g]", bounds[0], bounds[1], bounds[2], bounds[3])
 	if len(pins) == 0 {
-		return false
+		// No pins cannot satisfy an authored geography: keep the historic
+		// false compatibility (RJ-16) while still giving a diagnostic.
+		return 0, limit, "no pins"
 	}
-	for _, pin := range pins {
+	for i, pin := range pins {
 		lat, okLat := MapPinFloat(pin, "latitude")
 		lon, okLon := MapPinFloat(pin, "longitude")
 		if !okLat || !okLon {
-			return false
+			return i, limit, "has non-numeric coordinates"
 		}
 		if lat < bounds[0] || lat > bounds[2] || lon < bounds[1] || lon > bounds[3] {
-			return false
+			return i, limit, fmt.Sprintf("(lat=%g lon=%g)", lat, lon)
 		}
 	}
-	return true
+	return -1, "", ""
+}
+
+// MapCompositionGeographyCompatible is the boolean projection of the single
+// geography rule.
+func MapCompositionGeographyCompatible(id string, pins []map[string]any) bool {
+	idx, _, _ := MapCompositionGeographyViolation(id, pins)
+	return idx < 0
 }
 
 // MapPinFloat reads one numeric pin coordinate from a wire-shaped pin entry.
@@ -297,8 +310,10 @@ func AdmitMapComposition(id string, input MapCompositionInput, certified []strin
 	// MapCompositionGeographyCompatible returns false for them — so skip here
 	// and let the full-input path fail closed instead of rejecting every
 	// pin-less explicit check.
-	if len(input.Pins) > 0 && !MapCompositionGeographyCompatible(id, input.Pins) {
-		return fmt.Errorf("map_animation %q is incompatible with pin geography: at least one pin lies outside its authored bounds", id)
+	if len(input.Pins) > 0 {
+		if idx, limit, detail := MapCompositionGeographyViolation(id, input.Pins); idx >= 0 {
+			return fmt.Errorf("map_animation %q is incompatible with pin geography: pin[%d] %s exceeds authored bounds %s", id, idx, detail, limit)
+		}
 	}
 	return nil
 }

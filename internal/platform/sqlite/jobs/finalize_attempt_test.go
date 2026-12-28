@@ -35,6 +35,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -813,5 +814,39 @@ func TestFinalizeAttempt_DeferredRejectsUnknownOutcome(t *testing.T) {
 		LeaseID: "lease-1", ExpectedRevision: 1, ErrorMessage: "nope",
 	}); !errors.Is(err, ErrFinalizeAttemptOutcomeInvalid) {
 		t.Fatalf("err = %v, want ErrFinalizeAttemptOutcomeInvalid", err)
+	}
+}
+
+// RJ-06: a terminal failure whose message arrives only through EventData is
+// persisted identically in jobs.error and the job_failed event, and a
+// retry-exhaustion suffix is applied to both in the same transaction.
+func TestFinalizeAttempt_TerminalErrorParityAcrossEventAndRow(t *testing.T) {
+	store, jobID := setupFinalizeTestDB(t)
+	ctx := context.Background()
+	cmd := jobs.FinalizeAttemptCommand{
+		JobID:            jobID,
+		Outcome:          jobs.OutcomeFailedPermanent,
+		WorkerID:         "worker-A",
+		LeaseID:          "lease-1",
+		ExpectedRevision: 1,
+		EventType:        "job_failed",
+		EventData:        map[string]any{"error": "staging root disappeared"},
+	}
+	if _, err := store.FinalizeAttempt(ctx, cmd); err != nil {
+		t.Fatalf("FinalizeAttempt: %v", err)
+	}
+	row := readFinalJob(t, store.DB(), jobID)
+	if row.errorMessage != "staging root disappeared" {
+		t.Fatalf("jobs.error = %q, want event message", row.errorMessage)
+	}
+	var eventMessage, eventData string
+	if err := store.DB().QueryRow(`SELECT message, data_json FROM job_events WHERE job_id = ? AND type = 'job_failed' ORDER BY id DESC LIMIT 1`, jobID).Scan(&eventMessage, &eventData); err != nil {
+		t.Fatalf("read job_failed event: %v", err)
+	}
+	if eventMessage != row.errorMessage {
+		t.Fatalf("event message = %q, jobs.error = %q", eventMessage, row.errorMessage)
+	}
+	if !strings.Contains(eventData, "staging root disappeared") {
+		t.Fatalf("event data lost the message: %s", eventData)
 	}
 }

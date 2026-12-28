@@ -165,6 +165,41 @@ func TestBuildGenerateRequestCarriesAnimationCounts(t *testing.T) {
 	}
 }
 
+func TestBuildGenerateRequestCarriesAnimationDirectives(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"timeline","language":"it","source":{"type":"text","topic":"topic"},"animation_contract_version":2,"animation_directives":[{"scope":"element","scene_ref":"scene-01","target":"date","mode":"exact","motion_id":"date_typewriter_01"}]}]}`), &env); err != nil {
+		t.Fatal(err)
+	}
+	request, err := BuildGenerateRequest(&env, "animation-directive")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if request.AnimationContractVersion != 2 || len(request.AnimationDirectives) != 1 {
+		t.Fatalf("animation directive contract lost: version=%d directives=%+v", request.AnimationContractVersion, request.AnimationDirectives)
+	}
+	got := request.Generation()
+	if got.AnimationContractVersion != 2 || len(got.AnimationDirectives) != 1 || got.AnimationDirectives[0].SceneRef != "scene-01" {
+		t.Fatalf("generation projection lost directive: %+v", got)
+	}
+}
+
+func TestBuildGenerateRequestCarriesGenerateMetadata(t *testing.T) {
+	var env scriptpkg.GenerationEnvelopeV2
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"plain","language":"it","source":{"type":"text","topic":"topic"},"output":{"generate_metadata":false}}]}`), &env); err != nil {
+		t.Fatal(err)
+	}
+	request, err := BuildGenerateRequest(&env, "metadata-disabled")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if request.GenerateMetadata.AsBool() {
+		t.Fatal("generate_metadata=false became enabled")
+	}
+	if request.Generation().GenerateMetadata.AsBool() {
+		t.Fatal("generation projection lost generate_metadata=false")
+	}
+}
+
 func TestBuildGenerateRequestDefaultsOverlayChainGapToFiveSeconds(t *testing.T) {
 	for _, tc := range []struct {
 		name   string

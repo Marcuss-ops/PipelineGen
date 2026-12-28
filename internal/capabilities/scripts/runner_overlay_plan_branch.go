@@ -215,6 +215,8 @@ func (r *Runner) computeOverlayPlanProjection(ctx context.Context, runID string,
 	canvas.EditorialGatePolicy = req.EditorialGatePolicy
 	canvas.MinVisualMomentsPerScene = req.MinVisualMomentsPerScene
 	canvas.AnimationCounts = cloneAnimationCounts(req.AnimationCounts)
+	canvas.AnimationContractVersion = req.AnimationContractVersion
+	canvas.AnimationDirectives = append([]scriptpkg.AnimationDirective(nil), req.AnimationDirectives...)
 	canvas.OverlayGroupLimits = cloneOverlayGroupLimits(req.OverlayGroupLimits)
 	canvas.OverlayCategories = scriptpkg.CloneOverlayCategories(req.OverlayCategories)
 	canvas.OverlayCategorySegments = scriptpkg.CloneScriptSegments(req.ScriptParams.Segments)

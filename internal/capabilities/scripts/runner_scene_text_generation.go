@@ -180,9 +180,6 @@ func shouldComputeEditorialEnrichment(req contract.GenerateRequest, transcript s
 	if !req.ScriptParams.SourceTextVerbatim {
 		return true
 	}
-	if req.DisableEditorialOverlays {
-		return false
-	}
 	return utf8.RuneCountInString(transcript) <= maxVerbatimEditorialTranscriptRunes
 }
 

@@ -43,6 +43,7 @@ import (
 	"os"
 	"path/filepath"
 	"sync/atomic"
+	"syscall"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/staging"
 )
@@ -85,6 +86,13 @@ type Config struct {
 	// surfaces Stage-time via wrapped ErrStagerWorkspaceMissing).
 	Workspace string
 
+	// TrustedRoot is the optional durable parent of Workspace. When set,
+	// Workspace is a structural child of this root: a cleanup that removed
+	// Workspace can be bounced back through this single bootstrap owner
+	// after re-validating that the root is a real directory owned by the
+	// current user. Without it a missing Workspace stays fail-closed.
+	TrustedRoot string
+
 	// MaxArtifactBytes is the per-stage size cap. 0 = use
 	// DefaultMaxArtifactBytes.
 	MaxArtifactBytes int64
@@ -114,7 +122,8 @@ type Config struct {
 // cached; on any read failure the Stager re-walks the workspace
 // (so a counter drift can't block production stages).
 type LocalStore struct {
-	workspace string
+	workspace   string
+	trustedRoot string
 
 	maxArtifactBytes  int64
 	maxWorkspaceBytes int64
@@ -155,6 +164,11 @@ func NewLocalStore(cfg Config) (*LocalStore, error) {
 	// directories with the same helper used at Stage time. An external
 	// GC may remove .staging/.partial between construction and the first
 	// Stage; one canonical owner prevents the two paths from drifting.
+	if cfg.TrustedRoot != "" {
+		if err := validateTrustedRoot(cfg.TrustedRoot); err != nil {
+			return nil, fmt.Errorf("%w: trusted root %q: %v", staging.ErrStagerWorkspaceMissing, cfg.TrustedRoot, err)
+		}
+	}
 	if err := os.MkdirAll(cfg.Workspace, 0o700); err != nil {
 		return nil, fmt.Errorf("%w: MkdirAll(%q, 0700): %v", staging.ErrStagerWorkspaceMissing, cfg.Workspace, err)
 	}
@@ -164,6 +178,7 @@ func NewLocalStore(cfg Config) (*LocalStore, error) {
 
 	s := &LocalStore{
 		workspace:         cfg.Workspace,
+		trustedRoot:       cfg.TrustedRoot,
 		maxArtifactBytes:  cfg.MaxArtifactBytes,
 		maxWorkspaceBytes: cfg.MaxWorkspaceBytes,
 		minFreeBytes:      cfg.MinFreeBytes,
@@ -189,7 +204,49 @@ var _ staging.Stager = (*LocalStore)(nil)
 // external cleanup removed it. It never repairs a missing or non-directory
 // workspace, and it keeps collision, permission and space errors distinct.
 func (s *LocalStore) ensurePartialDir() error {
+	if err := s.bootstrapWorkspaceIfMissing(); err != nil {
+		return err
+	}
 	return ensureStagingStructure(s.workspace)
+}
+
+// bootstrapWorkspaceIfMissing re-creates a structural Workspace under an
+// explicitly configured TrustedRoot. It re-validates the root (real directory,
+// owned by this user, no symlink) and re-applies the 0700 layout; a symlinked
+// or foreign-owned target is never repaired.
+func (s *LocalStore) bootstrapWorkspaceIfMissing() error {
+	if s == nil || s.trustedRoot == "" {
+		return nil
+	}
+	if _, err := os.Lstat(s.workspace); err == nil {
+		return nil
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("%w: workspace %q: %v", staging.ErrStagerWorkspaceMissing, s.workspace, err)
+	}
+	if err := validateTrustedRoot(s.trustedRoot); err != nil {
+		return fmt.Errorf("%w: trusted root %q: %v", staging.ErrStagerWorkspaceMissing, s.trustedRoot, err)
+	}
+	if err := os.MkdirAll(s.workspace, 0o700); err != nil {
+		return fmt.Errorf("%w: bootstrap workspace %q: %v", staging.ErrStagerWorkspaceMissing, s.workspace, err)
+	}
+	return nil
+}
+
+func validateTrustedRoot(root string) error {
+	info, err := os.Lstat(root)
+	if err != nil {
+		return err
+	}
+	if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+		return fmt.Errorf("not a real directory")
+	}
+	if st, ok := info.Sys().(*syscall.Stat_t); ok && int(st.Uid) != os.Getuid() {
+		return fmt.Errorf("owner uid %d does not match current uid %d", st.Uid, os.Getuid())
+	}
+	if info.Mode().Perm()&0o077 != 0 {
+		return fmt.Errorf("permissions %o are too permissive", info.Mode().Perm())
+	}
+	return nil
 }
 
 // ensureStagingStructure is the single owner of the workspace/.partial

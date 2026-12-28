@@ -20,7 +20,11 @@ import (
 )
 
 // ErrPreTTSImageGate is the typed failure of the pre-TTS entity-image gate.
-var ErrPreTTSImageGate = errors.New("scriptgeneration: pre-TTS entity image gate failed")
+var (
+	ErrPreTTSImageGate                   = errors.New("scriptgeneration: pre-TTS entity image gate failed")
+	ErrPreTTSImageGateZeroEligiblePeople = errors.New("REQUIRED_ENTITY_IMAGES_ZERO_ENTITIES")
+	ErrPreTTSImageGateMissingAsset       = errors.New("REQUIRED_ENTITY_IMAGES_MISSING_ASSET")
+)
 
 // entityImagePolicy returns the explicit entity-image requirement. Only the
 // opt-in strict contract arms the gate: the documented default keeps the
@@ -37,6 +41,9 @@ func PreTTSImageGate(req contract.GenerateRequest, prepared PrepareResult) error
 		return nil
 	}
 	names := map[string]struct{}{}
+	annotationsCount := len(prepared.Annotations)
+	personAnnotations := 0
+	eligibleOccurrences := 0
 	for _, annotations := range prepared.Annotations {
 		if annotations == nil {
 			continue
@@ -46,12 +53,14 @@ func PreTTSImageGate(req contract.GenerateRequest, prepared PrepareResult) error
 				if !strings.EqualFold(strings.TrimSpace(entity.Type), "PERSON") {
 					continue
 				}
+				personAnnotations++
 				name := strings.TrimSpace(entity.CanonicalName)
 				if name == "" {
 					name = strings.TrimSpace(entity.Text)
 				}
 				if name != "" {
-					names[name] = struct{}{}
+					names[strings.ToLower(name)] = struct{}{}
+					eligibleOccurrences++
 				}
 			}
 		}
@@ -59,5 +68,6 @@ func PreTTSImageGate(req contract.GenerateRequest, prepared PrepareResult) error
 	if len(names) > 0 {
 		return nil
 	}
-	return fmt.Errorf("%w: REQUIRED_ENTITY_IMAGES_ZERO_ENTITIES: entity_images.required=true but the resolved plan selected zero entity-image occurrences; refusing to pay TTS for a deterministically empty image surface", ErrPreTTSImageGate)
+	return fmt.Errorf("%w: %w (annotations=%d person_annotations=%d normalized_people=%d eligible_occurrences=%d): entity_images.required=true but the resolved plan selected zero eligible PERSON occurrences; refusing to pay TTS for a deterministically empty image surface",
+		ErrPreTTSImageGate, ErrPreTTSImageGateZeroEligiblePeople, annotationsCount, personAnnotations, len(names), eligibleOccurrences)
 }

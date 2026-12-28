@@ -97,7 +97,10 @@ func (b *Broker) stageDeferredDrivePublication(ctx context.Context, jobID string
 	defer func() { observability.ObserveFinalJobDelivery("drive_publication", time.Since(stageStarted)) }()
 	file, err := os.Open(va.LocalPath)
 	if err != nil {
-		return finalization.FinalizeDriveDeliveryRequest{}, job.FinalizeStagingWait(jobID, va.ArtifactID, va.SHA256, va.SizeBytes, va.LocalPath, fmt.Errorf("open staged artifact %q: %w", va.ArtifactID, err))
+		// A disappeared staged source is surfaced as a recoverable staging wait
+		// with the explicit cause; no delivery intent is registered until the
+		// bytes are present and digest-verified again (RJ-05).
+		return finalization.FinalizeDriveDeliveryRequest{}, job.FinalizeStagingWait(jobID, va.ArtifactID, va.SHA256, va.SizeBytes, va.LocalPath, fmt.Errorf("open staged artifact %q (source unavailable): %w", va.ArtifactID, err))
 	}
 	defer func() { _ = file.Close() }()
 	object, err := b.deferredDriveStore.Put(ctx, file)

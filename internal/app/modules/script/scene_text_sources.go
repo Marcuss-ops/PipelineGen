@@ -230,9 +230,15 @@ func (g *SceneTextGenerator) buildPlan(ctx context.Context, req scriptgen.Genera
 
 	// Non-text sources require source resolution to populate clip
 	// evidence and the canonical source text.
+	if strings.TrimSpace(string(req.Source.Type)) == "" {
+		return nil, fmt.Errorf("scenetext: source.type is required for source lookup (empty discriminator is a contract error)")
+	}
+	if !scriptpkg.IsKnownSourceType(req.Source.Type) {
+		return nil, fmt.Errorf("scenetext: unsupported source type %q", req.Source.Type)
+	}
 	if req.Source.Type != scriptgen.SourceText {
 		if g.Registry == nil {
-			return nil, fmt.Errorf("scenetext: source registry not configured for source type %q", req.Source.Type)
+			return nil, fmt.Errorf("scenetext: source registry not wired for source type %q", req.Source.Type)
 		}
 		resolved, err := g.Registry.Resolve(ctx, genSourceToSourceSpec(req.Source), genRequestToResolutionContext(req))
 		if err != nil {

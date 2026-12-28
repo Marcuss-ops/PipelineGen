@@ -99,3 +99,61 @@ func TestCF07ReceiptDetectsMissingSFXFade(t *testing.T) {
 		t.Fatalf("fade count wrong: %+v", result.ClipEffectsReceipt)
 	}
 }
+
+// RJ-09: simultaneous cuts, a repeated clip and a fractional start each consume
+// exactly one compiled event; removing one event fails 3/4.
+func TestRJ09ReceiptMatchesEachOccurrenceOneToOne(t *testing.T) {
+	req := contract.GenerateRequest{ClipEffects: &scriptpkg.ClipEffectsConfig{
+		Seed: "rj09", SFX: &scriptpkg.ClipEffectPolicy{Enabled: true, Mode: "fixed", AssetIDs: []string{"sfx-a"}},
+	}}
+	result := &contract.GenerateResult{
+		AudioOutput: contract.AudioOutput{
+			CanonicalTimeline: &capabilityaudio.CanonicalTimeline{Version: capabilityaudio.TimelineVersion, DurationUS: 3_000_000,
+				Segments: []capabilityaudio.TimelineSegment{{ID: "s", Index: 0, TimelineStartUS: 0, DurationUS: 3_000_000}}},
+			AudioPlan: &capabilityaudio.CompiledAudioPlan{
+				DurationUS: 3_000_000,
+				Tracks: []capabilityaudio.AudioTrack{{TrackID: "sfx", Role: capabilityaudio.TrackSFX, Events: []capabilityaudio.AudioEvent{
+					{EventID: "e0", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 0, DurationUS: 200_000},
+					{EventID: "e1", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 0, DurationUS: 200_000},
+					{EventID: "e2", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 1_000_000, DurationUS: 200_000},
+					{EventID: "e3", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 2_417_000, DurationUS: 200_000},
+				}}},
+				Automation: []capabilityaudio.AudioAutomation{
+					{TargetTrackID: "sfx", StartUS: 0, EndUS: 200_000, ReleaseUS: 40_000},
+					{TargetTrackID: "sfx", StartUS: 0, EndUS: 200_000, ReleaseUS: 40_000},
+					{TargetTrackID: "sfx", StartUS: 1_000_000, EndUS: 1_200_000, ReleaseUS: 40_000},
+					{TargetTrackID: "sfx", StartUS: 2_417_000, EndUS: 2_617_000, ReleaseUS: 40_000},
+				},
+			},
+			FinalAudio: &contract.FinalAudioReference{DurationUS: 3_000_000},
+		},
+		ResolvedScenes: []contract.ResolvedScene{{ID: "s", Index: 0, DurationUS: 3_000_000, VideoSegments: []capabilityaudio.VideoSegment{
+			{AssetID: "clip-a", TimelineOffsetUS: 0, TimelineDurationUS: 500_000},
+			{AssetID: "clip-a", TimelineOffsetUS: 0, TimelineDurationUS: 500_000},
+			{AssetID: "clip-a", TimelineOffsetUS: 1_000_000, TimelineDurationUS: 500_000},
+			{AssetID: "clip-a", TimelineOffsetUS: 2_416_667, TimelineDurationUS: 500_000},
+		}}},
+		OverlayPlan: &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{ID: "x"}}},
+	}
+	if err := BuildAndValidateClipEffectsReceipt(req, result); err != nil {
+		t.Fatalf("4/4 occurrences rejected: %v", err)
+	}
+	if result.ClipEffectsReceipt.SFXMaterialized != 4 {
+		t.Fatalf("materialized = %d, want 4", result.ClipEffectsReceipt.SFXMaterialized)
+	}
+	keys := map[string]bool{}
+	for _, cut := range result.ClipEffectsReceipt.Cuts {
+		if cut.OccurrenceKey == "" || keys[cut.OccurrenceKey] {
+			t.Fatalf("occurrence keys not stable/unique: %+v", result.ClipEffectsReceipt.Cuts)
+		}
+		keys[cut.OccurrenceKey] = true
+	}
+	// Remove one event: 3/4 must fail.
+	result.AudioOutput.AudioPlan.Tracks[0].Events = result.AudioOutput.AudioPlan.Tracks[0].Events[:3]
+	if err := BuildAndValidateClipEffectsReceipt(req, result); err == nil {
+		t.Fatal("missing fourth event was accepted")
+	}
+	if result.ClipEffectsReceipt.SFXMaterialized != 3 {
+		t.Fatalf("materialized after removal = %d, want 3", result.ClipEffectsReceipt.SFXMaterialized)
+	}
+}

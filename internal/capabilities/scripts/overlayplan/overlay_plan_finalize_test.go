@@ -1,6 +1,7 @@
 package overlayplan
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
@@ -49,6 +50,38 @@ func TestRequestedPhraseOverlayLimitHonorsExplicitDisable(t *testing.T) {
 	}
 	if got := requestedPhraseOverlayLimit(OverlayCanvasSpec{MaxPhraseOverlays: 10}); got != 10 {
 		t.Fatalf("explicit phrase limit returned %d; want 10", got)
+	}
+}
+
+func TestValidateExactAnimationDirectivesRequiresUniqueVisibleLeaf(t *testing.T) {
+	directive := scriptpkg.AnimationDirective{
+		SceneRef: "scene-01", Target: scriptpkg.AnimationTargetDate,
+		Mode: scriptpkg.AnimationDirectiveExact, MotionID: "date_typewriter_timeline_feed", Content: "2000",
+	}
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "chain-1", SceneID: "scene-01", Kind: "mixed_chain",
+	}}}
+	plan.Items[0].SetChainSegments([]capmodel.ChainSegment{{Kind: "date", Text: "2000", MotionID: "date_typewriter_timeline_feed"}})
+	if err := ValidateExactAnimationDirectives(plan, []scriptpkg.AnimationDirective{directive}); err != nil {
+		t.Fatalf("matching exact directive rejected: %v", err)
+	}
+	plan.Items[0].SetChainSegments([]capmodel.ChainSegment{{Kind: "date", Text: "2000", MotionID: "other_motion"}})
+	if err := ValidateExactAnimationDirectives(plan, []scriptpkg.AnimationDirective{directive}); err == nil || !strings.Contains(err.Error(), "matched 0") {
+		t.Fatalf("wrong motion should fail exact directive, got %v", err)
+	}
+}
+
+func TestValidateExactAnimationDirectivesRejectsAmbiguousContent(t *testing.T) {
+	directive := scriptpkg.AnimationDirective{
+		SceneRef: "scene-01", Target: scriptpkg.AnimationTargetDate,
+		Mode: scriptpkg.AnimationDirectiveExact, MotionID: "date_typewriter_timeline_feed",
+	}
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{
+		{ID: "date-1", SceneID: "scene-01", Kind: "date", Text: "1992", MotionID: directive.MotionID},
+		{ID: "date-2", SceneID: "scene-01", Kind: "date", Text: "2000", MotionID: directive.MotionID},
+	}}
+	if err := ValidateExactAnimationDirectives(plan, []scriptpkg.AnimationDirective{directive}); err == nil || !strings.Contains(err.Error(), "matched 2") {
+		t.Fatalf("ambiguous exact directive should fail, got %v", err)
 	}
 }
 

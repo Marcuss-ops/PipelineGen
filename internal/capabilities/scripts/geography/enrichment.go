@@ -177,11 +177,13 @@ func Enrich(ctx context.Context, geocoder capabilitygeocoding.Geocoder, annotati
 			continue
 		}
 		policy := request.policy(state, annotation, index)
+		refuseConflictingCityCountries(annotation, state)
 		// The scene's own already-grounded places are the lookup context: a
 		// homonymous name is disambiguated by the country/region the scene has
 		// already certified, never by invented geography. The context grows as
 		// coarse places resolve, so a later city lookup sees them.
 		geoContext := sceneGeoContext(annotation)
+		clearCityGeoConflictingWithExplicitCountry(annotation, geoContext)
 		if err := enrichExplicitFollowingPlaceContext(ctx, geocoder, state, annotation, request.sceneTexts[index], request.documentText, language, index, &geoContext, request.personTokens); err != nil {
 			return err
 		}
@@ -477,7 +479,42 @@ func sceneGeoContext(annotation *scriptpkg.SceneAnnotations) capabilitygeocoding
 	if annotation == nil {
 		return ctx
 	}
-	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...) {
+	entities := append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...)
+	// Explicit country/region annotations outrank the countries attached to
+	// city lookups. A stale city cache hit must not become the scene's frame
+	// before an independently grounded country mention is considered.
+	for _, entity := range entities {
+		if entity.Geo == nil || !strings.EqualFold(strings.TrimSpace(entity.Geo.Scope), "country") {
+			continue
+		}
+		countryCode := strings.ToLower(strings.TrimSpace(entity.Geo.CountryCode))
+		if ctx.CountryCode != "" && countryCode != "" && ctx.CountryCode != countryCode {
+			return capabilitygeocoding.Context{}
+		}
+		if ctx.CountryCode == "" {
+			ctx.CountryCode = countryCode
+			ctx.Country = strings.TrimSpace(entity.Geo.Country)
+			if ctx.Country == "" {
+				ctx.Country = strings.TrimSpace(entity.CanonicalName)
+			}
+		}
+	}
+	if ctx.CountryCode != "" || ctx.Country != "" {
+		return ctx
+	}
+	cityCountries := make(map[string]struct{})
+	for _, entity := range entities {
+		if entity.Geo != nil && strings.EqualFold(strings.TrimSpace(entity.Geo.Scope), "city") {
+			code := strings.ToLower(strings.TrimSpace(entity.Geo.CountryCode))
+			if code != "" {
+				cityCountries[code] = struct{}{}
+			}
+		}
+	}
+	if len(cityCountries) > 1 {
+		return capabilitygeocoding.Context{}
+	}
+	for _, entity := range entities {
 		if entity.Geo == nil {
 			continue
 		}
@@ -509,6 +546,70 @@ func sceneGeoContext(annotation *scriptpkg.SceneAnnotations) capabilitygeocoding
 		}
 	}
 	return ctx
+}
+
+// refuseConflictingCityCountries omits city pins when pre-geocoded city
+// results in one scene disagree on country and the scene has no explicit
+// country annotation to resolve the conflict. Provider order and cache order
+// are not geographic evidence, so none of these points is safe to render.
+func refuseConflictingCityCountries(annotation *scriptpkg.SceneAnnotations, state *enrichState) {
+	if annotation == nil || state == nil {
+		return
+	}
+	explicitCountries := make(map[string]struct{})
+	cityCountries := make(map[string]struct{})
+	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), annotation.PrimaryEntities...), annotation.SecondaryEntities...) {
+		if entity.Geo == nil {
+			continue
+		}
+		code := strings.ToLower(strings.TrimSpace(entity.Geo.CountryCode))
+		switch strings.ToLower(strings.TrimSpace(entity.Geo.Scope)) {
+		case "country":
+			if code != "" {
+				explicitCountries[code] = struct{}{}
+			}
+		case "city":
+			if code != "" {
+				cityCountries[code] = struct{}{}
+			}
+		}
+	}
+	if len(explicitCountries) != 0 || len(cityCountries) < 2 {
+		return
+	}
+	for _, entities := range [][]scriptpkg.AnnotatedEntity{annotation.PrimaryEntities, annotation.SecondaryEntities} {
+		for index := range entities {
+			entity := &entities[index]
+			if entity.Geo == nil || !strings.EqualFold(strings.TrimSpace(entity.Geo.Scope), "city") {
+				continue
+			}
+			state.refuseName(entity.CanonicalName)
+			entity.Geo = nil
+		}
+	}
+}
+
+// clearCityGeoConflictingWithExplicitCountry removes a cached/provider city
+// point that contradicts the one explicit country grounded in the scene. The
+// normal enrichment pass then performs a country-scoped lookup; if that lookup
+// cannot establish the identity, the place stays unlocated and cannot produce
+// a map pin.
+func clearCityGeoConflictingWithExplicitCountry(annotation *scriptpkg.SceneAnnotations, context capabilitygeocoding.Context) {
+	if annotation == nil || strings.TrimSpace(context.CountryCode) == "" {
+		return
+	}
+	for _, entities := range [][]scriptpkg.AnnotatedEntity{annotation.PrimaryEntities, annotation.SecondaryEntities} {
+		for index := range entities {
+			entity := &entities[index]
+			if entity.Geo == nil || !strings.EqualFold(strings.TrimSpace(entity.Geo.Scope), "city") {
+				continue
+			}
+			countryCode := strings.ToLower(strings.TrimSpace(entity.Geo.CountryCode))
+			if countryCode != "" && countryCode != strings.ToLower(strings.TrimSpace(context.CountryCode)) {
+				entity.Geo = nil
+			}
+		}
+	}
 }
 
 // adoptGeoContext lets a freshly resolved coarse place (country/region)

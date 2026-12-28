@@ -47,6 +47,7 @@ func TestRunnerConsumesEditorialProductsFromTheUnifiedSemanticBatch(t *testing.T
 	runner.SetSceneSemanticAnalyzer(combined)
 
 	req := defaultTestRequest()
+	req.GenerateMetadata = scriptpkg.ToggleEnabled
 	runID := "run-unified-semantic-editorial-001"
 	require.NoError(t, repo.Create(context.Background(), &GenerationRun{
 		ID: runID, Request: req, Status: RunStatusPending, CurrentStage: StageNormalizing,

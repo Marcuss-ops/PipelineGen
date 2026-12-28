@@ -18,7 +18,9 @@ func validateFinalizeAttemptCommand(cmd domjob.FinalizeAttemptCommand) error {
 		return ErrFinalizeAttemptResultMissing
 	}
 	if cmd.Outcome != domjob.OutcomeSucceeded && cmd.ErrorMessage == "" {
-		return ErrFinalizeAttemptErrorMissing
+		if raw, ok := cmd.EventData["error"].(string); !ok || raw == "" {
+			return ErrFinalizeAttemptErrorMissing
+		}
 	}
 	// A deferral MUST state the instant it may come back: the requeue sweep
 	// honours jobs.deferred_until, so a deferral without a delay would park the

@@ -29,23 +29,26 @@ func BuildAndValidateClipEffectsReceipt(req contract.GenerateRequest, result *co
 		return fmt.Errorf("clip-effects certification: %w", err)
 	}
 	receipt := &contract.ClipEffectsReceipt{Seed: cfg.EffectiveSeed(), EligibleClips: len(windows)}
-	sfxAt := make(map[int64]capabilityaudio.AudioEvent)
-	sfxFadeAt := make(map[int64]int64)
+	// Events are matched one-to-one per occurrence. A single map keyed by
+	// timestamp lost simultaneous cuts and repeated clips (RJ-09).
+	sfxAt := make(map[int64][]capabilityaudio.AudioEvent)
+	sfxFadeAt := make(map[int64][]int64)
 	if result.AudioPlan != nil {
 		for _, track := range result.AudioPlan.Tracks {
 			if track.Role != capabilityaudio.TrackSFX {
 				continue
 			}
 			for _, event := range track.Events {
-				sfxAt[event.TimelineStartUS] = event
+				sfxAt[event.TimelineStartUS] = append(sfxAt[event.TimelineStartUS], event)
 			}
 		}
 		for _, a := range result.AudioPlan.Automation {
 			if a.TargetTrackID == "sfx" && a.TriggerTrackID == "" && a.ReleaseUS > 0 {
-				sfxFadeAt[a.StartUS] = a.ReleaseUS
+				sfxFadeAt[a.StartUS] = append(sfxFadeAt[a.StartUS], a.ReleaseUS)
 			}
 		}
 	}
+	language := req.PrimaryVoiceoverLanguage()
 	requestedFade := int64(0)
 	if cfg.SFX != nil {
 		requestedFade = cfg.SFX.EffectiveFadeOutMS()
@@ -60,17 +63,40 @@ func BuildAndValidateClipEffectsReceipt(req contract.GenerateRequest, result *co
 		cut := contract.ClipCutReceipt{
 			SceneID: window.SceneID, ClipAssetID: window.AssetID,
 			PlacementIndex: window.PlacementIndex, StartUS: window.StartUS, EndUS: window.EndUS,
+			OccurrenceKey: window.OccurrenceKey(string(language)),
 		}
-		if cfg.SFX == nil || !cfg.SFX.Enabled {
+		sfxDisabled := cfg.SFX == nil || !cfg.SFX.Enabled
+		if override := cfg.OverrideFor(window.SceneID, window.PlacementIndex); override != nil && override.SFX != nil {
+			sfxDisabled = !override.SFX.Enabled
+		}
+		atUS := scriptaudio.ClipStartUSRounded(window.StartUS)
+		if sfxDisabled {
 			cut.SFXState = contract.ClipEffectDisabled
-		} else if event, ok := sfxAt[scriptaudio.ClipStartUSRounded(window.StartUS)]; ok {
+		} else if events := sfxAt[atUS]; len(events) > 0 {
+			event := events[0]
+			if len(events) == 1 {
+				delete(sfxAt, atUS)
+			} else {
+				sfxAt[atUS] = events[1:]
+			}
+			var fadeUS int64
+			if fades := sfxFadeAt[atUS]; len(fades) > 0 {
+				fadeUS = fades[0]
+				if len(fades) == 1 {
+					delete(sfxFadeAt, atUS)
+				} else {
+					sfxFadeAt[atUS] = fades[1:]
+				}
+			}
 			cut.SFXState = contract.ClipEffectRendered
 			cut.SFXAssetID = event.AssetID
 			cut.SFXAtUS = event.TimelineStartUS
 			cut.SFXDurationUS = event.DurationUS
-			cut.SFXFadeOutUS = sfxFadeAt[event.TimelineStartUS]
+			cut.SFXSourceInUS = event.SourceInUS
+			cut.SFXSourceDurationUS = event.SourceDurationUS
+			cut.SFXGainDB = event.GainDB
+			cut.SFXFadeOutUS = fadeUS
 			receipt.SFXMaterialized++
-			receipt.SFXVerified++
 			if requestedFade > 0 && cut.SFXFadeOutUS == 0 {
 				fadesMissing++
 				cut.Reason = "SFX fade requested but no release automation in the compiled audio plan"
@@ -81,7 +107,7 @@ func BuildAndValidateClipEffectsReceipt(req contract.GenerateRequest, result *co
 			cut.SFXState = contract.ClipEffectImpossible
 			cut.Reason = "SFX requested but no SFX event at the cut in the compiled audio plan"
 		}
-		if cfg.SFX != nil && cfg.SFX.Enabled {
+		if !sfxDisabled {
 			receipt.SFXRequested++
 		}
 		if !transitionEnabled {

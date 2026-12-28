@@ -34,6 +34,26 @@ func CertifyClipEffectsAudio(ctx context.Context, result *contract.GenerateResul
 	if receipt.SFXRequested == 0 {
 		return nil
 	}
+	// Every certification starts clean: derived audibility counters must not
+	// carry over from a previous run on the same receipt (RJ-10).
+	receipt.SFXAudibleVerified = 0
+	receipt.SFXVerified = 0
+	for i := range receipt.Cuts {
+		cut := &receipt.Cuts[i]
+		cut.SFXAudible = false
+		cut.SFXWindowRMSDB = 0
+		cut.SFXBaselineRMSDB = 0
+		cut.SFXBaselineStartUS = 0
+		cut.SFXBaselineEndUS = 0
+		cut.SFXRMSDeltaDB = 0
+		cut.SFXBaselineCompared = false
+		if cut.SFXState == contract.ClipEffectVerified {
+			cut.SFXState = contract.ClipEffectRendered
+		}
+		if strings.Contains(cut.Reason, "decoded final audio does not show") {
+			cut.Reason = ""
+		}
+	}
 	path := strings.TrimSpace(result.FinalAudio.Path)
 	if path == "" {
 		return nil
@@ -57,19 +77,33 @@ func CertifyClipEffectsAudio(ctx context.Context, result *contract.GenerateResul
 		cut.SFXWindowRMSDB = inside
 		cut.SFXBaselineRMSDB = inside
 		// The first cut has no pre-cut bed: prove audibility against the
-		// absolute floor only instead of inventing a baseline.
+		// absolute floor only instead of inventing a baseline. Near the head,
+		// clamp the baseline window to the samples that exist instead of asking
+		// the decoder for a negative start.
 		cut.SFXAudible = inside > -55
-		if cut.SFXAtUS > 0 {
-			baselineStart := cut.SFXAtUS - 150_000
-			baseline, err := probe(ctx, path, baselineStart, 100_000)
+		left := cut.SFXAtUS - 150_000
+		if left < 0 {
+			left = 0
+		}
+		right := left + 100_000
+		if right > cut.SFXAtUS {
+			right = cut.SFXAtUS
+		}
+		if right > left {
+			baseline, err := probe(ctx, path, left, right-left)
 			if err != nil {
 				return fmt.Errorf("clip-effects audio evidence: baseline for cut %s: %w", cut.SceneID, err)
 			}
 			cut.SFXBaselineRMSDB = baseline
+			cut.SFXBaselineStartUS = left
+			cut.SFXBaselineEndUS = right
+			cut.SFXRMSDeltaDB = inside - baseline
+			cut.SFXBaselineCompared = true
 			cut.SFXAudible = inside > -55 && inside >= baseline+2
 		}
 		if cut.SFXAudible {
 			receipt.SFXAudibleVerified++
+			receipt.SFXVerified = receipt.SFXAudibleVerified
 			cut.SFXState = contract.ClipEffectVerified
 		} else {
 			cut.Reason = "decoded final audio does not show the requested SFX above the pre-cut bed"

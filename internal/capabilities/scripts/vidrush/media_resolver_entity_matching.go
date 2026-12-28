@@ -215,7 +215,7 @@ func findEntityImageCandidateFrom(entity scriptpkg.AnnotatedEntity, seg scriptpk
 	start := entityVariantOffset(seed, len(matches))
 	for step := 0; step < len(matches); step++ {
 		candidate := matches[(start+step)%len(matches)]
-		key := vidRushCandidateIdentity(candidate)
+		key := entityImageDiversityKey(candidate)
 		if excluded != nil && key != "" {
 			if _, taken := excluded[key]; taken {
 				continue

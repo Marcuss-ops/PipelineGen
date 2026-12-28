@@ -2,6 +2,7 @@ package vidrush
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
@@ -22,6 +23,30 @@ func TestEntityImageCatalogPoolTargetRespectsMaxPerEntity(t *testing.T) {
 		if got := entityImageCatalogPoolTarget(tc.limit, tc.maxPerEntity); got != tc.want {
 			t.Fatalf("entityImageCatalogPoolTarget(%d, %d) = %d, want %d", tc.limit, tc.maxPerEntity, got, tc.want)
 		}
+	}
+}
+
+func TestFindEntityImageCandidateExcludesDuplicateContentHashes(t *testing.T) {
+	first := readyEntityImageCandidate("catalog-row-a", "Belén Rodríguez", "Belén Rodríguez")
+	duplicate := readyEntityImageCandidate("catalog-row-b", "Belén Rodríguez", "Belén Rodríguez")
+	second := readyEntityImageCandidate("catalog-row-c", "Belén Rodríguez", "Belén Rodríguez")
+	first.ContentSHA256 = strings.Repeat("a", 64)
+	duplicate.ContentSHA256 = strings.Repeat("a", 64)
+	second.ContentSHA256 = strings.Repeat("b", 64)
+	entity := scriptpkg.AnnotatedEntity{CanonicalName: "Belén Rodríguez", Type: "PERSON"}
+	segment := scriptpkg.VidRushSegmentResult{}
+	segment.Assets.Candidates = []scriptpkg.SegmentAssetCandidate{first, duplicate, second}
+	selected, ok := findEntityImageCandidateFrom(entity, segment, "scene-a", nil)
+	if !ok {
+		t.Fatal("first candidate selection failed")
+	}
+	used := map[string]struct{}{entityImageDiversityKey(selected): {}}
+	alternate, ok := findEntityImageCandidateFrom(entity, segment, "scene-b", used)
+	if !ok {
+		t.Fatal("no distinct-content candidate selected")
+	}
+	if entityImageDiversityKey(selected) == entityImageDiversityKey(alternate) {
+		t.Fatalf("candidate IDs hid a duplicate content hash: %q then %q", selected.ContentSHA256, alternate.ContentSHA256)
 	}
 }
 

@@ -72,16 +72,21 @@ func buildEditorialManifest(req contract.GenerateRequest, inputs []scriptpkg.Sce
 	}
 	scenes := make([]scriptpkg.EditorialScene, 0, len(res.SceneHighlights))
 	for _, h := range res.SceneHighlights {
-		bullets := make([]scriptpkg.EditorialSceneBullet, len(h.Bullets))
-		for i, b := range h.Bullets {
-			bullets[i] = scriptpkg.EditorialSceneBullet(b)
+		var bullets []scriptpkg.EditorialSceneBullet
+		var title *string
+		if !req.DisableEditorialOverlays {
+			bullets = make([]scriptpkg.EditorialSceneBullet, len(h.Bullets))
+			for i, b := range h.Bullets {
+				bullets[i] = scriptpkg.EditorialSceneBullet(b)
+			}
+			title = h.Title
 		}
 		hl := make([]scriptpkg.EditorialHighlight, len(h.Highlights))
 		for i, s := range h.Highlights {
 			hl[i] = scriptpkg.EditorialHighlight(s)
 		}
 		scenes = append(scenes, scriptpkg.EditorialScene{
-			SceneID: h.SceneID, Title: h.Title, TitleStatus: h.TitleStatus,
+			SceneID: h.SceneID, Title: title, TitleStatus: h.TitleStatus,
 			TitleSource: h.TitleSource, Bullets: bullets, Highlights: hl,
 			ChartValues: append([]string(nil), h.ChartValues...), GloballyIndexed: h.GloballyIndexed,
 		})

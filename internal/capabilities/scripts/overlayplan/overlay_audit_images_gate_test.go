@@ -108,6 +108,33 @@ func TestEnforceEntityImageGateKeepsStrictDefaultWithoutCoverage(t *testing.T) {
 	}
 }
 
+func TestEntityImageOutcomeDoesNotInventSearchAttempt(t *testing.T) {
+	entity := contract.OverlayAuditEntity{ID: "date-1", Type: "DATE", ImageStatus: "missing"}
+	if got := EntityImageOutcome(entity, map[string]bool{}); got != EntityImageReasonSearchNotExecuted {
+		t.Fatalf("untraced missing image reason = %q, want %q", got, EntityImageReasonSearchNotExecuted)
+	}
+	entity.ImageFailureReason = EntityImageReasonSearchEmpty
+	if got := EntityImageOutcome(entity, map[string]bool{}); got != EntityImageReasonSearchEmpty {
+		t.Fatalf("explicit empty-search reason = %q, want %q", got, EntityImageReasonSearchEmpty)
+	}
+}
+
+func TestBuildOverlayAuditSceneImageTracesSeparateNotApplicableEntities(t *testing.T) {
+	audit := &contract.OverlayAudit{DetectedEntities: []contract.OverlayAuditEntity{
+		{ID: "maria", Type: "PERSON", SceneID: "scene-1", ImageRequired: true, SelectedForVideo: true, ImageStatus: "planned", HasVerifiedImage: true},
+		{ID: "date", Type: "DATE", SceneID: "scene-1", ImageStatus: "missing"},
+		{ID: "number", Type: "NUMBER", SceneID: "scene-1", ImageStatus: "missing"},
+	}}
+	traces := buildOverlayAuditSceneImageTraces(audit)
+	if len(traces) != 1 {
+		t.Fatalf("trace count = %d, want 1", len(traces))
+	}
+	trace := traces[0]
+	if trace.Detected != 3 || trace.NotApplicable != 2 || trace.Reasons[EntityImageReasonBound] != 1 || len(trace.Reasons) != 1 {
+		t.Fatalf("trace misclassified non-image entities: %+v", trace)
+	}
+}
+
 func TestBuildOverlayAuditClassifiesPrimaryAndOptionalAndCountsPipeline(t *testing.T) {
 	audit := &contract.OverlayAudit{
 		DetectedEntities: []contract.OverlayAuditEntity{

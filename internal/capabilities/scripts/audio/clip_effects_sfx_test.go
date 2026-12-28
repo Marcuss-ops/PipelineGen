@@ -3,6 +3,7 @@ package audio
 import (
 	"testing"
 
+	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -125,5 +126,64 @@ func TestCF04ClampsWindowWhenCatalogLeadInIsSkipped(t *testing.T) {
 	}
 	if intents[0].SourceInMS != 40 || intents[0].DurationMS != 343 {
 		t.Fatalf("window = source_in %dms duration %dms, want 40/343 for the 383ms impact", intents[0].SourceInMS, intents[0].DurationMS)
+	}
+}
+
+// RJ-07: the single pure intersection rejects an offset at the segment end,
+// rounds a start that reaches the end, and clamps a clip crossing its segment.
+func TestRJ07ClipStartIntersectionIsSingleAndBounded(t *testing.T) {
+	clip := func(offset, dur int64) capabilityaudio.VideoSegment {
+		return capabilityaudio.VideoSegment{AssetID: "clip-a", TimelineOffsetUS: offset, TimelineDurationUS: dur}
+	}
+	if _, reason := buildClipStartWindow("s", 0, 0, 0, 1_000_000, 5_000_000, clip(1_000_000, 200_000)); reason == "" {
+		t.Fatal("offset equal to segment duration was admitted")
+	}
+	if _, reason := buildClipStartWindow("s", 0, 0, 0, 1_000_000, 5_000_000, clip(999_600, 400)); reason == "" {
+		t.Fatal("start rounded to the end was admitted")
+	}
+	w, reason := buildClipStartWindow("s", 0, 0, 0, 1_000_000, 5_000_000, clip(0, 3_000_000))
+	if reason != "" || w.EndUS != 1_000_000 {
+		t.Fatalf("crossing clip window = %+v reason=%q, want end clamped to segment", w, reason)
+	}
+	w, reason = buildClipStartWindow("s", 0, 0, 0, 10_000_000, 2_000_000, clip(0, 4_000_000))
+	if reason != "" || w.EndUS != 2_000_000 {
+		t.Fatalf("timeline end not clamped: %+v reason=%q", w, reason)
+	}
+}
+
+// RJ-08: source bounds come from metadata, so a new ID with the same verified
+// duration is clamped identically and a fully silent source is excluded.
+func TestRJ08SourceMetadataControlsTrim(t *testing.T) {
+	const newID = "test-new-short-impact"
+	clipEffectSourceMetadata[newID] = clipEffectSourceMeta{SourceDurationMS: 383, AttackSkipMS: 40}
+	defer delete(clipEffectSourceMetadata, newID)
+	for _, id := range []string{"1RS6CdQxuSnsSZZW8dbkqHSEvlAcN-WZe", newID} {
+		cfg := &scriptpkg.ClipEffectsConfig{
+			Seed: "rj08",
+			SFX:  &scriptpkg.ClipEffectPolicy{Enabled: true, Mode: "fixed", AssetIDs: []string{id}, DurationMS: func() *int64 { v := int64(477); return &v }()},
+		}
+		cfg.SFX.FadeOutMS = func() *int64 { v := int64(80); return &v }()
+		intents, err := ClipEffectsSFXIntents([]ClipStartWindow{{SceneID: "s", AssetID: "clip", StartUS: 0, EndUS: 10_000_000}}, cfg, []string{id}, nil)
+		if err != nil || len(intents) != 1 {
+			t.Fatalf("%s: intents=%+v err=%v", id, intents, err)
+		}
+		in := intents[0]
+		if in.SourceInMS != 40 || in.DurationMS != 343 {
+			t.Fatalf("%s: trim = %d/%d, want 40/343", id, in.SourceInMS, in.DurationMS)
+		}
+		if in.SourceInMS+in.DurationMS > 383 {
+			t.Fatalf("%s: window overruns 383ms source", id)
+		}
+		if in.FadeOutMS > in.DurationMS {
+			t.Fatalf("%s: fade %d exceeds duration %d", id, in.FadeOutMS, in.DurationMS)
+		}
+	}
+	// A window at or below the attack skip leaves no audible material.
+	clipEffectSourceMetadata["test-silent"] = clipEffectSourceMeta{SourceDurationMS: 100, AttackSkipMS: 100}
+	defer delete(clipEffectSourceMetadata, "test-silent")
+	cfg := &scriptpkg.ClipEffectsConfig{Seed: "rj08", SFX: &scriptpkg.ClipEffectPolicy{Enabled: true, Mode: "fixed", AssetIDs: []string{"test-silent"}, DurationMS: func() *int64 { v := int64(100); return &v }()}}
+	intents, err := ClipEffectsSFXIntents([]ClipStartWindow{{SceneID: "s", AssetID: "clip", StartUS: 0, EndUS: 10_000_000}}, cfg, []string{"test-silent"}, nil)
+	if err != nil || len(intents) != 0 {
+		t.Fatalf("silent source was not excluded: intents=%+v err=%v", intents, err)
 	}
 }

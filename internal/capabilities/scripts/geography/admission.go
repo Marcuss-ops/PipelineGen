@@ -159,6 +159,10 @@ func (r enrichRequest) policy(state *enrichState, annotation *scriptpkg.SceneAnn
 // lookup. Clearing coordinates is the decision's job, not the loop's.
 func (r enrichRequest) enrichEntities(ctx context.Context, state *enrichState, policy sceneAdmission, entities []scriptpkg.AnnotatedEntity, sceneIndex int, geoContext *capabilitygeocoding.Context) error {
 	for index := range entities {
+		if isPlaceEntityType(entities[index].Type) && entityOccursOnlyWithinKnownNonGeographicTitle(policy.sceneText, entities[index].CanonicalName, r.language) {
+			entities[index].Geo = nil
+			continue
+		}
 		decision := policy.decide(entities[index], false)
 		if decision.ClearGeo {
 			entities[index].Geo = nil
@@ -177,6 +181,10 @@ func (r enrichRequest) enrichEntities(ctx context.Context, state *enrichState, p
 // candidates only, through the scene's grounded frames.
 func (r enrichRequest) retryEntities(ctx context.Context, state *enrichState, policy sceneAdmission, entities []scriptpkg.AnnotatedEntity, sceneIndex int, frames []capabilitygeocoding.Context, geoContext *capabilitygeocoding.Context) error {
 	for index := range entities {
+		if isPlaceEntityType(entities[index].Type) && entityOccursOnlyWithinKnownNonGeographicTitle(policy.sceneText, entities[index].CanonicalName, r.language) {
+			entities[index].Geo = nil
+			continue
+		}
 		decision := policy.decide(entities[index], true)
 		if !decision.Eligible || !decision.Retry {
 			continue

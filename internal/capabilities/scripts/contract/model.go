@@ -130,6 +130,11 @@ type GenerateRequest struct {
 	// balanced, dynamic). It derives unset per-kind caps; explicit caps win.
 	EditorialDensity string         `json:"editorial_density,omitempty"`
 	AnimationCounts  map[string]int `json:"animation_counts,omitempty"`
+	// AnimationDirectives is the canonical v2 motion-selection contract. Keep
+	// it on the request through overlay compilation; dropping it here turns a
+	// valid date/entity directive into an unobservable no-op.
+	AnimationContractVersion int                            `json:"animation_contract_version,omitempty"`
+	AnimationDirectives      []scriptpkg.AnimationDirective `json:"animation_directives,omitempty"`
 	// OverlayGroupLimits caps overlays per group (maps, numbers, short_phrases,
 	// long_phrases, entities_with_text, images). Present 0 disables a group.
 	OverlayGroupLimits map[string]int `json:"overlay_group_limits,omitempty"`
@@ -159,6 +164,10 @@ type GenerateRequest struct {
 	// highlights and no semantic production plan, so the semantic search batch
 	// is skipped as well. False by default.
 	DisableEditorialEnrichment bool `json:"disable_editorial_enrichment,omitempty"`
+	// GenerateMetadata controls the public summary, bullets and chapter
+	// manifest projection while semantic enrichment remains available to the
+	// phrase planner.
+	GenerateMetadata scriptpkg.Toggle `json:"generate_metadata,omitempty"`
 	// EnableCharts is the explicit opt-in for chart overlays. Charts render
 	// only when this is true and DisableChartOverlays is false.
 	EnableCharts bool `json:"enable_charts,omitempty"`

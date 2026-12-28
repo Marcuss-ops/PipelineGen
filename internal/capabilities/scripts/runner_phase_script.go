@@ -638,10 +638,16 @@ func (r *Runner) applySceneEditorialEnrichment(ctx context.Context, runID string
 	if out == nil {
 		return
 	}
-	result.Summary = out.summary
-	result.BulletPoints = out.bullets
+	if req.GenerateMetadata.AsBool() {
+		result.Summary = out.summary
+		result.BulletPoints = out.bullets
+		result.ChapterManifest = out.chapterManifest
+	} else {
+		result.Summary = ""
+		result.BulletPoints = nil
+		result.ChapterManifest = nil
+	}
 	result.HeavySentences = out.heavy
-	result.ChapterManifest = out.chapterManifest
 	result.SceneHighlights = out.highlights
 	result.Editorial = out.editorial
 	result.SemanticConsolidation = out.consolidation

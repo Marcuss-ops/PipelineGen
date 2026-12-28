@@ -17,6 +17,7 @@ package overlayplan
 import (
 	"strconv"
 	"strings"
+	"time"
 	"unicode"
 
 	capabilityentities "github.com/Marcuss-ops/PipelineGen/internal/capabilities/entities"
@@ -283,7 +284,7 @@ func parseDateSurface(value string) (parsedDateSurface, bool) {
 	case 2:
 		if day, ok := number(fields[0]); ok {
 			month, ok := dateMonthNumbers[fields[1]]
-			if !ok || day < 1 || day > 31 {
+			if !ok || day < 1 || day > maxCalendarMonthDay(month) {
 				return parsedDateSurface{}, false
 			}
 			parsed.Day, parsed.Month = day, month
@@ -307,7 +308,7 @@ func parseDateSurface(value string) (parsedDateSurface, bool) {
 			return parsedDateSurface{}, false
 		}
 		year, ok := number(fields[2])
-		if !ok || day < 1 || day > 31 || year < 1000 || year > 2100 {
+		if !ok || day < 1 || year < 1000 || year > 2100 || !validCalendarDate(year, month, day) {
 			return parsedDateSurface{}, false
 		}
 		parsed.Day, parsed.Month, parsed.Year = day, month, year
@@ -316,46 +317,117 @@ func parseDateSurface(value string) (parsedDateSurface, bool) {
 	return parsedDateSurface{}, false
 }
 
+func maxCalendarMonthDay(month int) int {
+	if month == 2 {
+		return 29
+	}
+	if month == 4 || month == 6 || month == 9 || month == 11 {
+		return 30
+	}
+	return 31
+}
+
+func validCalendarDate(year, month, day int) bool {
+	if month < 1 || month > 12 || day < 1 || day > 31 {
+		return false
+	}
+	value := time.Date(year, time.Month(month), day, 0, 0, 0, 0, time.UTC)
+	return value.Year() == year && int(value.Month()) == month && value.Day() == day
+}
+
+// longestValidDateSurface strips adjacent verbs or conjunctions accidentally
+// included by entity extraction while preserving the longest contiguous date
+// value. It never supplies missing precision: “26 settembre serve” becomes
+// “26 settembre”, not a guessed year.
+func longestValidDateSurface(value string) (string, bool) {
+	fields := strings.Fields(strings.TrimSpace(value))
+	if len(fields) == 0 {
+		return "", false
+	}
+	// A full date with an explicit but impossible calendar day is rejected as
+	// one fact; do not silently downgrade “29 febbraio 2023” to a partial date.
+	for start := 0; start+2 < len(fields); start++ {
+		candidate := strings.Join(fields[start:start+3], " ")
+		parts := strings.Fields(strings.ToLower(strings.Trim(candidate, ".,;:")))
+		if len(parts) == 3 {
+			day, dayErr := strconv.Atoi(parts[0])
+			month, monthOK := dateMonthNumbers[parts[1]]
+			year, yearErr := strconv.Atoi(parts[2])
+			if dayErr == nil && monthOK && yearErr == nil && year >= 1000 && year <= 2100 && !validCalendarDate(year, month, day) {
+				return "", false
+			}
+		}
+	}
+	var best parsedDateSurface
+	bestWidth := 0
+	for width := 1; width <= 3 && width <= len(fields); width++ {
+		for start := 0; start+width <= len(fields); start++ {
+			candidate := strings.Join(fields[start:start+width], " ")
+			parsed, ok := parseDateSurface(candidate)
+			if ok && width > bestWidth {
+				best, bestWidth = parsed, width
+			}
+		}
+	}
+	if bestWidth == 0 {
+		return "", false
+	}
+	return best.Surface, true
+}
+
 // canonicalizeDateConcepts maps partial DATE surfaces onto the unique full
 // date that contains them and drops a partial when the match is ambiguous or
 // absent. A bare year remains a distinct display unit. This is the aggregate
 // cleanup for the 22-row DATE list: six full dates plus five years, instead of
 // the same facts repeated as day/month fragments.
 func canonicalizeDateConcepts(concepts []scriptpkg.Entity) []scriptpkg.Entity {
+	type normalizedDate struct {
+		concept scriptpkg.Entity
+		parsed  parsedDateSurface
+		isDate  bool
+		valid   bool
+	}
+	normalized := make([]normalizedDate, 0, len(concepts))
 	fullDates := make([]parsedDateSurface, 0, len(concepts))
 	for _, concept := range concepts {
 		if !strings.EqualFold(concept.Type, "DATE") {
+			normalized = append(normalized, normalizedDate{concept: concept})
 			continue
 		}
-		if parsed, ok := parseDateSurface(concept.Value); ok && parsed.Day > 0 && parsed.Month > 0 && parsed.Year > 0 {
+		canonical, valid := longestValidDateSurface(concept.Value)
+		if !valid {
+			normalized = append(normalized, normalizedDate{isDate: true, valid: false})
+			continue
+		}
+		concept.Value = canonical
+		parsed, ok := parseDateSurface(canonical)
+		normalized = append(normalized, normalizedDate{concept: concept, parsed: parsed, isDate: true, valid: ok})
+		if ok && parsed.Day > 0 && parsed.Month > 0 && parsed.Year > 0 {
 			fullDates = append(fullDates, parsed)
 		}
 	}
+
 	out := make([]scriptpkg.Entity, 0, len(concepts))
 	seen := make(map[string]int, len(concepts))
-	for _, concept := range concepts {
-		if strings.EqualFold(concept.Type, "DATE") {
-			parsed, ok := parseDateSurface(concept.Value)
-			if ok {
-				switch {
-				case parsed.Day > 0 && parsed.Month > 0 && parsed.Year > 0:
-					// canonical full date: keep
-				case parsed.Day > 0 && parsed.Month > 0:
-					canonical, found := uniqueFullDate(fullDates, parsed.Day, parsed.Month, 0)
-					if !found {
-						continue
-					}
-					concept.Value = canonical
-				case parsed.Month > 0 && parsed.Year > 0:
-					canonical, found := uniqueFullDate(fullDates, 0, parsed.Month, parsed.Year)
-					if !found {
-						continue
-					}
-					concept.Value = canonical
-				case parsed.Year > 0:
-					// A year is a distinct display unit; keep it.
-				default:
+	for _, item := range normalized {
+		concept := item.concept
+		if item.isDate {
+			if !item.valid {
+				continue
+			}
+			parsed := item.parsed
+			switch {
+			case parsed.Day > 0 && parsed.Month > 0 && parsed.Year == 0:
+				if canonical, found, ambiguous := matchingFullDate(fullDates, parsed.Day, parsed.Month, 0); ambiguous {
 					continue
+				} else if found {
+					concept.Value = canonical
+				}
+			case parsed.Day == 0 && parsed.Month > 0 && parsed.Year > 0:
+				if canonical, found, ambiguous := matchingFullDate(fullDates, 0, parsed.Month, parsed.Year); ambiguous {
+					continue
+				} else if found {
+					concept.Value = canonical
 				}
 			}
 		}
@@ -372,27 +444,16 @@ func canonicalizeDateConcepts(concepts []scriptpkg.Entity) []scriptpkg.Entity {
 	return out
 }
 
-func uniqueFullDate(dates []parsedDateSurface, day, month, year int) (string, bool) {
-	matches := make(map[string]struct{})
+func matchingFullDate(dates []parsedDateSurface, day, month, year int) (surface string, found, ambiguous bool) {
 	for _, date := range dates {
-		if day > 0 && date.Day != day {
-			continue
+		if (day == 0 || date.Day == day) && (month == 0 || date.Month == month) && (year == 0 || date.Year == year) {
+			if found && surface != date.Surface {
+				return "", false, true
+			}
+			surface, found = date.Surface, true
 		}
-		if month > 0 && date.Month != month {
-			continue
-		}
-		if year > 0 && date.Year != year {
-			continue
-		}
-		matches[date.Surface] = struct{}{}
 	}
-	if len(matches) != 1 {
-		return "", false
-	}
-	for surface := range matches {
-		return surface, true
-	}
-	return "", false
+	return surface, found, false
 }
 
 // normalizeImportantPhrase repairs the two selector artefacts that reached the

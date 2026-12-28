@@ -78,6 +78,9 @@ func candidateSpanName(match, language string, annotation *scriptpkg.SceneAnnota
 // a generic label, a known non-geographic homonym, an already refused name, a
 // fixed non-place fragment, or a curated map-candidate exclusion.
 func candidateNameExcluded(req groundedCandidateRequest, exclusions *MapCandidateExclusions, state *enrichState, name, key string, start, end int) bool {
+	if spanInsideKnownNonGeographicTitle(req.text, start, end, req.language) {
+		return true
+	}
 	if isGenericPlaceLabel(name, req.language) || isKnownNonGeographicName(name, req.language) {
 		return true
 	}

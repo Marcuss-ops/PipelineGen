@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log"
+	"net"
 	"sort"
 	"strings"
 	"time"
@@ -449,12 +451,24 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		prepared, err = a.client.PrepareJob(ctx, pre)
 		if err != nil {
 			// A terminal PREPARE identity (e.g. a job that expired while the
-			// producer was restarting) can never be FINALIZEd. Rotate the
-			// idempotency key once so the retry asks the Master for a fresh
-			// job instead of replaying the dead one forever.
-			if errors.Is(err, remotejob.ErrRemoteStaleJob) && attemptIdx == 0 && rotateTerminalPrepareKeys(pre, finalize) {
-				log.Printf("final_job terminal stale prepare; retrying with a fresh idempotency key")
-				continue
+			// producer was restarting) can never be FINALIZEd. Before rotating,
+			// reconcile against the authoritative Master state: an active job is
+			// attached, an already-succeeded job is materialized, and an
+			// uncertain network failure defers without rotating (RJ-11).
+			if errors.Is(err, remotejob.ErrRemoteStaleJob) && attemptIdx == 0 {
+				disposition, reconciled, reconcileErr := a.reconcileStalePrepare(ctx, prepared.JobID)
+				switch disposition {
+				case prepareReconcileSucceeded, prepareReconcilePending, prepareReconcileAttach:
+					return scriptgen.RemoteFinalJobResult{JobID: reconciled.JobID, Status: reconciled.Status, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()},
+						fmt.Errorf("remote preparation %s reconciled as %s: %w", reconciled.JobID, reconciled.Status, scriptgen.ErrFinalJobPending)
+				case prepareReconcileUncertain:
+					return scriptgen.RemoteFinalJobResult{JobID: strings.TrimSpace(prepared.JobID), Status: staleReceiptStatus(prepared.Status), ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()},
+						fmt.Errorf("remote preparation %s state is uncertain, deferring same identity: %w", prepared.JobID, reconcileErr)
+				}
+				if rotateTerminalPrepareKeys(pre, finalize) {
+					log.Printf("final_job terminal stale prepare confirmed; retrying with a fresh idempotency key")
+					continue
+				}
 			}
 			break
 		}
@@ -525,11 +539,44 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 			receipt.Status = staleReceiptStatus("")
 			return receipt, fmt.Errorf("remote finalize of %s is stale and must be replaced: %w: %w", prepared.JobID, scriptgen.ErrFinalJobStaleReceipt, err)
 		}
+		// Before retransmitting the same FINALIZE envelope, re-read the
+		// authoritative state, but only for a lost ACK / transient transport
+		// failure. A deterministic rejection must be surfaced, and a still
+		// PREPARED/QUEUED job means the FINALIZE was not accepted (RJ-12).
+		if isTransientFinalizeError(err) {
+			if fresh, pollErr := a.client.Poll(ctx, prepared.JobID); pollErr == nil || errors.Is(pollErr, remotejob.ErrRemotePending) {
+				status := strings.ToUpper(strings.TrimSpace(fresh.Status))
+				if status == "SUCCEEDED" || status == "RUNNING" || status == "FINALIZING" {
+					clearRemotePrepareReceipt(runID, prepared.JobID)
+					return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: status, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, nil
+				}
+			}
+		}
 		return receipt, err
 	}
 	finalizeMS = time.Since(finalizeStarted).Milliseconds()
 	clearRemotePrepareReceipt(runID, prepared.JobID)
 	return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: "RUNNING", ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, nil
+}
+
+func isTransientFinalizeError(err error) bool {
+	if err == nil {
+		return false
+	}
+	if errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) || errors.Is(err, io.ErrUnexpectedEOF) {
+		return true
+	}
+	var netErr net.Error
+	if errors.As(err, &netErr) && netErr.Timeout() {
+		return true
+	}
+	msg := strings.ToLower(err.Error())
+	for _, fragment := range []string{"timeout", "deadline exceeded", "connection reset", "broken pipe", "unexpected eof", "temporarily unavailable", "status code 502", "status code 503", "status code 504", " 502", " 503", " 504"} {
+		if strings.Contains(msg, fragment) {
+			return true
+		}
+	}
+	return false
 }
 
 // attachFinalJobDriveSourcesV1 applies the transport locator policy to typed
@@ -618,6 +665,50 @@ const (
 	remotePrepareSucceeded
 	remotePrepareTerminal
 )
+
+type prepareReconcileDisposition int
+
+const (
+	prepareReconcileTerminal prepareReconcileDisposition = iota
+	prepareReconcileAttach
+	prepareReconcileSucceeded
+	prepareReconcilePending
+	prepareReconcileUncertain
+)
+
+// reconcileStalePrepare reads the authoritative Master state before a stale
+// PREPARE identity is rotated. Only a confirmed terminal state permits rotation.
+func (a *RemoteFinalJobAdapter) reconcileStalePrepare(ctx context.Context, jobID string) (prepareReconcileDisposition, remotejob.Result, error) {
+	jobID = strings.TrimSpace(jobID)
+	if jobID == "" {
+		return prepareReconcileTerminal, remotejob.Result{}, nil
+	}
+	remote, err := a.client.Poll(ctx, jobID)
+	if err != nil {
+		if errors.Is(err, remotejob.ErrRemotePending) {
+			status := strings.ToUpper(strings.TrimSpace(remote.Status))
+			switch status {
+			case "RUNNING", "LEASED", "FINALIZING", "PREPARED", "PREPARING", "QUEUED":
+				return prepareReconcileAttach, remote, nil
+			case "SUCCEEDED":
+				return prepareReconcileSucceeded, remote, nil
+			}
+			return prepareReconcilePending, remote, nil
+		}
+		return prepareReconcileUncertain, remote, err
+	}
+	status := strings.ToUpper(strings.TrimSpace(remote.Status))
+	switch status {
+	case "SUCCEEDED":
+		return prepareReconcileSucceeded, remote, nil
+	case "RUNNING", "LEASED", "FINALIZING", "PREPARED", "PREPARING", "QUEUED":
+		return prepareReconcileAttach, remote, nil
+	case "FAILED", "CANCELED", "CANCELLED", "EXPIRED":
+		return prepareReconcileTerminal, remote, nil
+	default:
+		return prepareReconcileUncertain, remote, fmt.Errorf("unknown remote status %q", remote.Status)
+	}
+}
 
 // rotateTerminalPrepareKeys gives a PREPARE/FINALIZE pair a fresh idempotency
 // identity after the Master reported the prepared job as terminal. The plan
@@ -862,3 +953,5 @@ func optionalInt64(value int64, reported bool) *int64 {
 	}
 	return &value
 }
+
+func errorIsPending(err error) bool { return err != nil && errors.Is(err, remotejob.ErrRemotePending) }

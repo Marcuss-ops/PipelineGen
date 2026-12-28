@@ -67,13 +67,22 @@ func incompleteRunError(updated *scriptgen.GenerationRun) error {
 	}
 	stage := strings.TrimSpace(string(updated.FailedStage))
 	if stage == "" {
+		stage = strings.TrimSpace(string(updated.CurrentStage))
+	}
+	if stage == "" {
 		stage = "UNKNOWN_STAGE"
 	}
 	code := strings.TrimSpace(updated.ErrorCode)
+	if code == "" && status == "RUNNING" {
+		code = "RUN_INTERRUPTED"
+	}
 	if code == "" {
 		code = "NO_ERROR_CODE"
 	}
 	message := strings.TrimSpace(updated.ErrorMessage)
+	if message == "" && status == "RUNNING" {
+		message = "durable run interrupted while RUNNING in stage " + stage
+	}
 	if message == "" {
 		message = "no error message recorded"
 	}

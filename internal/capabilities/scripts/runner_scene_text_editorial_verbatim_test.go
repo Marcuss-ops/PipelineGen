@@ -4,6 +4,8 @@ import (
 	"context"
 	"strings"
 	"testing"
+
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // A verbatim script is never rewritten, but it still needs the semantic
@@ -13,14 +15,16 @@ import (
 // too large for the local embedder window.
 func TestShouldComputeEditorialEnrichmentForVerbatimScripts(t *testing.T) {
 	tests := []struct {
-		name       string
-		verbatim   bool
-		disabled   bool
-		transcript string
-		want       bool
+		name              string
+		verbatim          bool
+		disabled          bool
+		disableEnrichment bool
+		transcript        string
+		want              bool
 	}{
 		{name: "non-verbatim runs", verbatim: false, want: true},
-		{name: "verbatim with editorials disabled", verbatim: true, disabled: true, want: false},
+		{name: "verbatim with scene overlays disabled still computes phrases", verbatim: true, disabled: true, transcript: "Maria conduce due format.", want: true},
+		{name: "explicit enrichment opt-out", verbatim: true, disabled: true, disableEnrichment: true, transcript: "Testo breve.", want: false},
 		{name: "short verbatim with editorials enabled", verbatim: true, transcript: "Il pubblico urla. Tyson è tornato.", want: true},
 		{
 			name: "long verbatim keeps the historical skip", verbatim: true,
@@ -29,12 +33,30 @@ func TestShouldComputeEditorialEnrichmentForVerbatimScripts(t *testing.T) {
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			req := GenerateRequest{DisableEditorialOverlays: tc.disabled}
+			req := GenerateRequest{DisableEditorialOverlays: tc.disabled, DisableEditorialEnrichment: tc.disableEnrichment}
 			req.ScriptParams.SourceTextVerbatim = tc.verbatim
 			if got := shouldComputeEditorialEnrichment(req, tc.transcript); got != tc.want {
 				t.Fatalf("shouldComputeEditorialEnrichment = %v, want %v", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestEditorialManifestKeepsHighlightsWithoutTitlesOrBullets(t *testing.T) {
+	title := "Titolo editoriale"
+	manifest := buildEditorialManifest(GenerateRequest{DisableEditorialOverlays: true},
+		[]scriptpkg.SceneAnalysisInput{{SceneID: "scene-1", Text: "Maria conduce il programma."}},
+		scriptpkg.PhraseImpactResult{SceneHighlightsCertified: true, SceneHighlights: []scriptpkg.SceneHighlight{{
+			SceneID: "scene-1", Title: &title,
+			Bullets:    []scriptpkg.SceneBulletSpan{{Text: "Punto editoriale"}},
+			Highlights: []scriptpkg.ScenePhraseSpan{{Text: "Maria conduce"}},
+		}}})
+	if manifest == nil || len(manifest.Scenes) != 1 {
+		t.Fatalf("manifest = %+v, want one scene", manifest)
+	}
+	scene := manifest.Scenes[0]
+	if scene.Title != nil || len(scene.Bullets) != 0 || len(scene.Highlights) != 1 {
+		t.Fatalf("editorial scene = %+v, want highlights only", scene)
 	}
 }
 

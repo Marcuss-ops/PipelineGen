@@ -2,6 +2,7 @@ package script
 
 import (
 	"context"
+	"fmt"
 	"sort"
 	"strings"
 
@@ -41,6 +42,15 @@ func (h *HandlerGenerate) evaluateSubmissionGate(ctx context.Context, env *scrip
 		return gate.Report{Verified: true}
 	}
 	key := gateCacheKey(env)
+	// Validate the source contract before consulting the cache: a preflight
+	// verdict cached as green must never bypass the submit-side gate (RJ-17).
+	if sourceErrs := sourceContractErrors(env); len(sourceErrs) > 0 {
+		return gate.Report{
+			PayloadSHA256: scriptpkg.CanonicalPayloadSHA256(env),
+			Errors:        gateErrorsFromMessages(sourceErrs),
+			Verified:      true,
+		}
+	}
 	if key != "" {
 		if cached, ok := h.gateCache.Get(key); ok {
 			return cached
@@ -67,4 +77,30 @@ func (h *HandlerGenerate) evaluateSubmissionGate(ctx context.Context, env *scrip
 		h.gateCache.Put(key, report)
 	}
 	return report
+}
+
+// sourceContractErrors validates the source discriminator after normalization
+// and before the gate verdict is cached. An empty or unknown source type is a
+// contract error, never a silent lookup or invented text (RJ-17).
+func sourceContractErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
+	if env == nil {
+		return nil
+	}
+	var errs []string
+	for i := range env.Items {
+		item := env.Items[i]
+		typ := item.Source.Type
+		if strings.TrimSpace(string(typ)) == "" {
+			errs = append(errs, fmt.Sprintf("items[%d].source.type: required (source type is empty)", i))
+			continue
+		}
+		if !scriptpkg.IsKnownSourceType(typ) {
+			errs = append(errs, fmt.Sprintf("items[%d].source.type: unsupported source type %q", i, typ))
+			continue
+		}
+		if typ == scriptpkg.SourceSearch && strings.TrimSpace(item.Source.Query) == "" && strings.TrimSpace(item.Source.Topic) == "" {
+			errs = append(errs, fmt.Sprintf("items[%d].source.query: required for source type %q", i, typ))
+		}
+	}
+	return errs
 }

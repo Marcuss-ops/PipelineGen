@@ -43,43 +43,99 @@ func usToSFXMS(us int64) int64 {
 	return (us + 500) / 1000
 }
 
+// clipStartExclusion records why an automatic clip-start effect was not
+// emitted. It keeps automatic exclusions observable instead of silently
+// dropping windows.
+type clipStartExclusion struct {
+	SceneID        string
+	PlacementIndex int
+	AssetID        string
+	Reason         string
+}
+
+// buildClipStartWindow is the single pure intersection owner for both the
+// timeline projection and the resolved-scene projection. It returns the
+// window clamped to the clip, segment and timeline ends, or an exclusion
+// reason when no positive quantized window survives.
+func buildClipStartWindow(sceneID string, sceneIndex, placementIndex int, segmentStartUS, segmentDurationUS, timelineDurationUS int64, clip audio.VideoSegment) (ClipStartWindow, string) {
+	assetID := strings.TrimSpace(clip.AssetID)
+	if assetID == "" {
+		return ClipStartWindow{}, "empty_asset"
+	}
+	if clip.TimelineOffsetUS < 0 {
+		return ClipStartWindow{}, "negative_offset"
+	}
+	if segmentDurationUS > 0 && clip.TimelineOffsetUS >= segmentDurationUS {
+		return ClipStartWindow{}, "offset_past_segment"
+	}
+	startUS := segmentStartUS + clip.TimelineOffsetUS
+	durationUS := clip.TimelineDurationUS
+	if durationUS <= 0 {
+		durationUS = clip.SourceDurationUS
+	}
+	if durationUS <= 0 && segmentDurationUS > 0 {
+		durationUS = segmentDurationUS - clip.TimelineOffsetUS
+	}
+	if durationUS <= 0 {
+		return ClipStartWindow{}, "empty_duration"
+	}
+	endUS := startUS + durationUS
+	segmentEndUS := startUS + durationUS
+	if segmentDurationUS > 0 {
+		segmentEndUS = segmentStartUS + segmentDurationUS
+		if endUS > segmentEndUS {
+			endUS = segmentEndUS
+		}
+	}
+	if timelineDurationUS > 0 && endUS > timelineDurationUS {
+		endUS = timelineDurationUS
+	}
+	if endUS <= startUS {
+		return ClipStartWindow{}, "empty_intersection"
+	}
+	quantStartUS := usToSFXMS(startUS) * 1000
+	if quantStartUS < startUS && quantStartUS+1000 > endUS {
+		return ClipStartWindow{}, "rounded_start_reaches_end"
+	}
+	if quantStartUS >= endUS {
+		return ClipStartWindow{}, "rounded_start_at_end"
+	}
+	if timelineDurationUS > 0 && quantStartUS >= timelineDurationUS {
+		return ClipStartWindow{}, "timeline_end"
+	}
+	return ClipStartWindow{
+		SceneID:        sceneID,
+		SceneIndex:     sceneIndex,
+		PlacementIndex: placementIndex,
+		AssetID:        assetID,
+		StartUS:        startUS,
+		EndUS:          endUS,
+		Freeze:         clip.Freeze,
+	}, ""
+}
+
+// OccurrenceKey returns the stable identity of this visual placement across
+// plan, receipt and event matching.
+func (w ClipStartWindow) OccurrenceKey(language string) string {
+	return strings.Join([]string{
+		strings.TrimSpace(language),
+		strings.TrimSpace(w.SceneID),
+		strings.TrimSpace(w.AssetID),
+		fmt.Sprintf("%d", w.PlacementIndex),
+	}, ":")
+}
+
 // ClipStartWindowsFromTimeline builds the visual clip-start list from a
 // timeline that still carries its video segments.
 func ClipStartWindowsFromTimeline(timeline audio.CanonicalTimeline) []ClipStartWindow {
 	windows := make([]ClipStartWindow, 0)
 	for _, segment := range timeline.Segments {
 		for i, clip := range segment.EffectiveVideoSegments() {
-			assetID := strings.TrimSpace(clip.AssetID)
-			if assetID == "" {
+			w, reason := buildClipStartWindow(segment.ID, segment.Index, i, segment.TimelineStartUS, segment.DurationUS, timeline.DurationUS, clip)
+			if reason != "" {
 				continue
 			}
-			startUS := segment.TimelineStartUS + clip.TimelineOffsetUS
-			if segment.DurationUS > 0 && clip.TimelineOffsetUS >= segment.DurationUS {
-				continue
-			}
-			if timeline.DurationUS > 0 && usToSFXMS(startUS)*1000 >= timeline.DurationUS {
-				continue
-			}
-			durationUS := clip.TimelineDurationUS
-			if durationUS <= 0 {
-				durationUS = clip.SourceDurationUS
-			}
-			if durationUS <= 0 {
-				durationUS = segment.DurationUS - clip.TimelineOffsetUS
-			}
-			endUS := startUS + durationUS
-			if timeline.DurationUS > 0 && endUS > timeline.DurationUS {
-				endUS = timeline.DurationUS
-			}
-			windows = append(windows, ClipStartWindow{
-				SceneID:        segment.ID,
-				SceneIndex:     segment.Index,
-				PlacementIndex: i,
-				AssetID:        assetID,
-				StartUS:        startUS,
-				EndUS:          endUS,
-				Freeze:         clip.Freeze,
-			})
+			windows = append(windows, w)
 		}
 	}
 	return windows
@@ -130,37 +186,11 @@ func VisualClipStartsForTimeline(timeline audio.CanonicalTimeline, result contra
 			continue
 		}
 		for i, clip := range videos {
-			assetID := strings.TrimSpace(clip.AssetID)
-			if assetID == "" {
+			w, reason := buildClipStartWindow(visualID, segment.Index, i, segment.TimelineStartUS, segment.DurationUS, timeline.DurationUS, clip)
+			if reason != "" {
 				continue
 			}
-			startUS := segment.TimelineStartUS + clip.TimelineOffsetUS
-			if segment.DurationUS > 0 && clip.TimelineOffsetUS >= segment.DurationUS {
-				continue
-			}
-			if timeline.DurationUS > 0 && usToSFXMS(startUS)*1000 >= timeline.DurationUS {
-				continue
-			}
-			durationUS := clip.TimelineDurationUS
-			if durationUS <= 0 {
-				durationUS = clip.SourceDurationUS
-			}
-			if durationUS <= 0 {
-				durationUS = segment.DurationUS - clip.TimelineOffsetUS
-			}
-			endUS := startUS + durationUS
-			if timeline.DurationUS > 0 && endUS > timeline.DurationUS {
-				endUS = timeline.DurationUS
-			}
-			windows = append(windows, ClipStartWindow{
-				SceneID:        visualID,
-				SceneIndex:     segment.Index,
-				PlacementIndex: i,
-				AssetID:        assetID,
-				StartUS:        startUS,
-				EndUS:          endUS,
-				Freeze:         clip.Freeze,
-			})
+			windows = append(windows, w)
 		}
 	}
 	return windows, nil

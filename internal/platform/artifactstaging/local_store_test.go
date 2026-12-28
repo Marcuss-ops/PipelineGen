@@ -668,3 +668,38 @@ func TestLocalStore_EnsurePartialDirRejectsSymlinkAndMissingWorkspace(t *testing
 		t.Fatalf("missing workspace must not be recreated by ensurePartialDir (err=%v)", err)
 	}
 }
+
+// RJ-05: with an explicit TrustedRoot a structural Workspace removed by an
+// external cleanup is re-bootstrapped with the 0700 layout, while a symlinked
+// workspace is still rejected fail-closed.
+func TestLocalStore_TrustedRootRebootstrapsWorkspace(t *testing.T) {
+	root := newWorkspace(t)
+	workspace := filepath.Join(root, ".staging")
+	s, err := NewLocalStore(Config{Workspace: workspace, TrustedRoot: root, MinFreeBytes: 1})
+	if err != nil {
+		t.Fatalf("NewLocalStore: %v", err)
+	}
+	if err := os.RemoveAll(workspace); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.ensurePartialDir(); err != nil {
+		t.Fatalf("ensurePartialDir after workspace loss: %v", err)
+	}
+	if info, err := os.Stat(workspace); err != nil || !info.IsDir() || info.Mode().Perm() != 0o700 {
+		t.Fatalf("workspace not recreated 0700: %v %v", info, err)
+	}
+	// A symlink must never be replaced/repaired.
+	if err := os.RemoveAll(workspace); err != nil {
+		t.Fatal(err)
+	}
+	outside := filepath.Join(t.TempDir(), "outside")
+	if err := os.Mkdir(outside, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(outside, workspace); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.ensurePartialDir(); !errors.Is(err, staging.ErrStagerWorkspaceMissing) {
+		t.Fatalf("symlink workspace: got %v, want ErrStagerWorkspaceMissing", err)
+	}
+}

@@ -2,6 +2,8 @@ package finaljob
 
 import (
 	"context"
+
+	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -70,4 +72,42 @@ func TestFFmpegAudioRMSProbeOnGeneratedWAV(t *testing.T) {
 		t.Fatal("out-of-range window accepted")
 	}
 	_ = os.Remove
+}
+
+// RJ-10: a cut near the head clamps its baseline window to >= 0 and still
+// clears the counters idempotently on a second certification.
+func TestRJ10AudibilityClampsBaselineAndResetsCounters(t *testing.T) {
+	req, result := receiptFixture()
+	result.ResolvedScenes[0].VideoSegments = []capabilityaudio.VideoSegment{{AssetID: "clip-a", TimelineOffsetUS: 50_000, TimelineDurationUS: 500_000}}
+	result.AudioOutput.AudioPlan.Tracks[0].Events = []capabilityaudio.AudioEvent{{EventID: "e0", Type: capabilityaudio.EventSFX, AssetID: "sfx-a", TimelineStartUS: 50_000, DurationUS: 200_000}}
+	result.AudioOutput.AudioPlan.Automation = []capabilityaudio.AudioAutomation{{TargetTrackID: "sfx", StartUS: 50_000, EndUS: 250_000, ReleaseUS: 40_000}}
+	if err := BuildAndValidateClipEffectsReceipt(req, result); err != nil {
+		t.Fatal(err)
+	}
+	result.FinalAudio.Path = "/tmp/master.wav"
+	probe := func(_ context.Context, _ string, startUS, durationUS int64) (float64, error) {
+		if startUS < 0 {
+			t.Fatalf("negative baseline start %d", startUS)
+		}
+		if startUS == 50_000 {
+			return -12, nil
+		}
+		return -30, nil
+	}
+	if err := CertifyClipEffectsAudio(context.Background(), result, probe); err != nil {
+		t.Fatalf("near-head cut rejected: %v", err)
+	}
+	cut := result.ClipEffectsReceipt.Cuts[0]
+	if !cut.SFXBaselineCompared || cut.SFXBaselineStartUS != 0 || cut.SFXBaselineEndUS != 50_000 {
+		t.Fatalf("baseline window = %+v", cut)
+	}
+	if result.ClipEffectsReceipt.SFXVerified != result.ClipEffectsReceipt.SFXAudibleVerified || result.ClipEffectsReceipt.SFXVerified != 1 {
+		t.Fatalf("verified counts not separated/idempotent: %+v", result.ClipEffectsReceipt)
+	}
+	if err := CertifyClipEffectsAudio(context.Background(), result, probe); err != nil {
+		t.Fatalf("second certification failed: %v", err)
+	}
+	if result.ClipEffectsReceipt.SFXAudibleVerified != 1 || result.ClipEffectsReceipt.SFXVerified != 1 {
+		t.Fatalf("counters accumulated across certifications: %+v", result.ClipEffectsReceipt)
+	}
 }

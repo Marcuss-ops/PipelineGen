@@ -47,6 +47,12 @@ func deriveErrorCode(err error, stage Stage) string {
 	if errors.Is(err, ErrMediaPreflight) {
 		return "MEDIA_PREFLIGHT_FAILED"
 	}
+	if strings.Contains(errStr, "REQUIRED_ENTITY_IMAGES_ZERO_ENTITIES") {
+		return "REQUIRED_ENTITY_IMAGES_ZERO_ENTITIES"
+	}
+	if strings.Contains(errStr, "REQUIRED_ENTITY_IMAGES_MISSING_ASSET") {
+		return "REQUIRED_ENTITY_IMAGES_MISSING_ASSET"
+	}
 	// A transient capability-probe outage (timeout/DNS/5xx) is retryable and
 	// distinct from a deterministic missing capability.
 	var probeUnavailable interface{ Code() string }

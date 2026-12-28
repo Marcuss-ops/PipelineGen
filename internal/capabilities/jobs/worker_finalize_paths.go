@@ -32,6 +32,13 @@ import (
 // transaction makes that state unreachable: the archive exists if and only if
 // the transition that justifies it committed.
 func (w *Worker) finalizeJobFailure(ctx context.Context, j *job.Job, workerID, leaseID string, finalRevision int, errMsg string, archiveDLQ bool) {
+	// A job already cancelled in the ledger must not be overwritten with FAILED
+	// (RJ-18). This shared entry point covers classified failures too.
+	if w.repo != nil && w.jobLedgerCancelled(ctx, j.ID) {
+		w.log.Info("job already cancelled in ledger; suppressing terminal failure write",
+			zap.String("job_id", j.ID))
+		return
+	}
 	cmd := job.FinalizeAttemptCommand{
 		JobID:            j.ID,
 		Outcome:          job.OutcomeFailedPermanent,
@@ -82,6 +89,15 @@ func (w *Worker) finalizeJobFailure(ctx context.Context, j *job.Job, workerID, l
 }
 
 func (w *Worker) finalizeJobDispatchError(ctx context.Context, j *job.Job, workerID, leaseID string, finalRevision int, dispatchErr error) {
+	// A cancellation that is already terminal in the ledger is not a failure:
+	// writing a second outcome would overwrite job_cancelled with FAILED
+	// (RJ-18). Check with a detached bounded read because the job ctx may be the
+	// very context that was cancelled.
+	if errors.Is(dispatchErr, context.Canceled) && w.repo != nil && w.jobLedgerCancelled(ctx, j.ID) {
+		w.log.Info("job already cancelled in ledger; suppressing failure classification",
+			zap.String("job_id", j.ID))
+		return
+	}
 	// A DEFERRAL is checked FIRST, before any failure logging or retry
 	// classification: the handler is not reporting a failure, it is reporting a
 	// WAIT (job.DeferredAfter — a remote render still running, a provider
@@ -292,4 +308,19 @@ func (w *Worker) finalizeJobLegacyComplete(ctx context.Context, j *job.Job, work
 		// become eligible. Finalise it now instead of waiting for the sweep.
 		w.notifyParentCompletion(ctx, j)
 	}
+}
+
+// jobLedgerCancelled reads the job state safely even when the job context was
+// cancelled. A minimal test double may not implement Get; that is treated as
+// "not proven cancelled" so the historic failure path still runs.
+func (w *Worker) jobLedgerCancelled(ctx context.Context, jobID string) (cancelled bool) {
+	defer func() {
+		if recover() != nil {
+			cancelled = false
+		}
+	}()
+	readCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 2*time.Second)
+	defer cancel()
+	current, err := w.repo.Get(readCtx, jobID)
+	return err == nil && current != nil && current.Status == job.StatusCancelled
 }

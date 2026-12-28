@@ -451,6 +451,9 @@ func finalizeSealedOverlayPlan(plan capmodel.OverlayPlan, result *contract.Gener
 		capmodel.NormalizeChainSegmentOrder(&plan.Items[i])
 		normalizeLegacyChainSegmentTemplates(&plan.Items[i])
 	}
+	if err := ValidateExactAnimationDirectives(&plan, canvas.AnimationDirectives); err != nil {
+		return nil, fmt.Errorf("overlay plan exact animation contract: %w", err)
+	}
 	plan.RecapCards = countRecapItems(plan.Items)
 	plan.ChartCards = countChartItems(plan.Items)
 	// The canvas scale is part of the render document: a final job composites

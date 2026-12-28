@@ -66,6 +66,12 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 			return contract.RenderReference{}, fmt.Errorf("marshal semantic chronon plan: %w", err)
 		}
 	}
+	// Fail before fan-out when the wire carries a node the worker cannot decode
+	// (RJ-02): the error names schema version, node and key and issues zero
+	// renders.
+	if err := ValidateOverlayPlanWire(spec); err != nil {
+		return contract.RenderReference{}, err
+	}
 	assets, err := e.stageChrononPlanAssets(plan, semanticPlan, dynamicMapImportSpec, dynamicMapImportSHA)
 	if err != nil {
 		return contract.RenderReference{}, err
@@ -137,6 +143,14 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 		}
 	}
 	if !cacheHit {
+		// Project-level fair admission: one project cannot occupy every render
+		// slot while another waits (RJ-19). The slot is released on every exit
+		// path and is never held across a backoff because this scope is one
+		// submission + completion wait.
+		releaseSlot, slotErr := acquireProjectRenderSlot(ctx, plan.ProjectID)
+		if slotErr != nil {
+			return contract.RenderReference{}, fmt.Errorf("chronon queue render: acquire project slot: %w", slotErr)
+		}
 		submitErr := e.client.Submit(ctx, job)
 		if submitErr != nil && errors.Is(submitErr, ErrRenderRequestConflict) {
 			// A retried submit can address a job the queue already owns: the id
@@ -153,6 +167,7 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 			}
 		}
 		if submitErr != nil {
+			releaseSlot()
 			if e.freshRender || !errors.Is(submitErr, ErrJobExists) {
 				message := "chronon queue render submit failed"
 				if e.freshRender {
@@ -168,8 +183,14 @@ func (e *QueueRenderEnqueuer) enqueueChrononPlan(ctx context.Context, plan capmo
 				recordErr := e.recordQueueAttempt(ctx, jobID, plan, metadata, wait, submitStartedAt, time.Time{}, nil, time.Time{}, "failure")
 				return contract.RenderReference{}, errors.Join(fmt.Errorf("chronon queue render: %w", rearmErr), recordErr)
 			}
+			releaseSlot()
+			submitAcceptedAt = time.Now()
+		} else {
+			// The queue accepted the job: release the project slot before
+			// waiting, because waiting/backoff must not occupy admission (RJ-19).
+			releaseSlot()
+			submitAcceptedAt = time.Now()
 		}
-		submitAcceptedAt = time.Now()
 		var err error
 		done, wait, err = e.waitForCompletion(ctx, jobID)
 		applyOverlayRenderCacheTiming(&wait, cacheTiming)

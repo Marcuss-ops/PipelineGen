@@ -267,7 +267,11 @@ func buildOverlayAuditSceneImageTraces(audit *contract.OverlayAudit) []contract.
 		if planned && (entity.HasVerifiedImage || strings.TrimSpace(entity.ImageSHA256) != "") {
 			trace.Bound++
 		}
-		trace.Reasons[EntityImageOutcome(entity, verified)]++
+		if entityExpectsImage(entity) {
+			trace.Reasons[EntityImageOutcome(entity, verified)]++
+		} else {
+			trace.NotApplicable++
+		}
 	}
 	sort.Strings(order)
 	out := make([]contract.OverlayAuditSceneImageTrace, 0, len(order))
@@ -485,7 +489,10 @@ func EntityImageOutcome(entity contract.OverlayAuditEntity, verified map[string]
 	if verified[entity.ID] {
 		return EntityImageReasonBindingMissing
 	}
-	return EntityImageReasonSearchEmpty
+	// A missing acquisition trace does not prove that a search ran and
+	// returned no results. Reserve SEARCH_EMPTY for an explicit provider
+	// outcome and report legacy/absent evidence as not executed.
+	return EntityImageReasonSearchNotExecuted
 }
 
 // buildOverlayAuditOverlayTiming projects the intent lineage. A nil lineage

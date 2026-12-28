@@ -75,34 +75,42 @@ func CompileWithIntents(
 		if sfx.TimelineStartUS < 0 || sfx.TimelineStartUS >= timeline.DurationUS {
 			return fail(fmt.Errorf("sfx %s placement starts at %dus outside the %dus timeline", sfx.AssetID, sfx.TimelineStartUS, timeline.DurationUS))
 		}
-		if remaining := timeline.DurationUS - sfx.TimelineStartUS; duration > remaining {
-			// The source duration is only known here, after asset resolution.
-			// Keep a valid final-frame cue anchored and trim its inaudible tail
-			// past the video end; an out-of-timeline start still fails above.
-			duration = remaining
+		if sfx.SourceInUS < 0 {
+			return fail(fmt.Errorf("sfx %s source_in_ms must be >= 0, got %dus", sfx.AssetID, sfx.SourceInUS))
 		}
 		if sourceDuration := durationByID[sfx.AssetID]; sourceDuration > 0 {
-			// An explicit SourceInMS/DurationMS is a certified trim: an overrun
-			// is an error, never silently shortened. Only a policy-selected
-			// duration (DurationUS<=0, filled from the source) may be trimmed
-			// to the material that actually exists.
+			// Validate the source bounds BEFORE trimming to the timeline tail:
+			// an explicit trim that overruns the asset must stay an error.
+			if skip := sfx.SourceInUS; skip >= sourceDuration {
+				return fail(fmt.Errorf("sfx %s source_in %dus reaches the %dus source end", sfx.AssetID, skip, sourceDuration))
+			}
 			if available := sourceDuration - sfx.SourceInUS; duration > available {
-				// A cue starting at the head of a short catalog asset may be
-				// clamped to the material that exists. A non-zero source trim is
-				// an explicit editorial cut: an overrun is a hard error.
 				if sfx.SourceInUS > 0 && sfx.DurationUS > 0 {
 					return fail(fmt.Errorf("sfx %s source trim [%d,%d) overruns the %dus source", sfx.AssetID, sfx.SourceInUS, sfx.SourceInUS+duration, sourceDuration))
 				}
 				duration = available
 			}
-			if duration <= 0 || sfx.SourceInUS > sourceDuration-duration {
+			if duration <= 0 || sfx.SourceInUS > sourceDuration-duration || sfx.SourceInUS+duration > sourceDuration {
 				return fail(fmt.Errorf("sfx %s source trim [%d,%d) overruns the %dus source", sfx.AssetID, sfx.SourceInUS, sfx.SourceInUS+duration, sourceDuration))
 			}
+		}
+		if remaining := timeline.DurationUS - sfx.TimelineStartUS; duration > remaining {
+			duration = remaining
+		}
+		if duration <= 0 {
+			return fail(fmt.Errorf("sfx %s has no positive duration", sfx.AssetID))
+		}
+		fadeOutUS := sfx.FadeOutUS
+		if fadeOutUS < 0 {
+			fadeOutUS = 0
+		}
+		if fadeOutUS > duration {
+			fadeOutUS = duration
 		}
 		sfxLayers = append(sfxLayers, capabilityaudio.AudioLayer{
 			AssetID: sfx.AssetID, TimelineStartUS: sfx.TimelineStartUS,
 			DurationUS: duration, SourceInUS: sfx.SourceInUS, GainDB: sfx.GainDB,
-			FadeOutUS: sfx.FadeOutUS,
+			FadeOutUS: fadeOutUS,
 		})
 	}
 

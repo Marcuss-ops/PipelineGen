@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	domjob "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
@@ -81,7 +82,13 @@ func checkFinalizeAttemptFence(st *finalizeAttemptState) error {
 // retry-exhaustion downgrade lives in decideFinalizeAttempt; this phase only
 // stores its result on the transaction state.
 func decideFinalizeAttemptOutcome(st *finalizeAttemptState) error {
-	decision, err := decideFinalizeAttempt(st.cmd.Outcome, st.cmd.ErrorMessage, st.retryCount, st.maxRetries)
+	message := st.cmd.ErrorMessage
+	if strings.TrimSpace(message) == "" && st.cmd.EventData != nil {
+		if raw, ok := st.cmd.EventData["error"].(string); ok && strings.TrimSpace(raw) != "" {
+			message = raw
+		}
+	}
+	decision, err := decideFinalizeAttempt(st.cmd.Outcome, message, st.retryCount, st.maxRetries)
 	if err != nil {
 		return err
 	}
@@ -216,7 +223,26 @@ func recordFinalizeTimelineEvent(ctx context.Context, st *finalizeAttemptState) 
 	if st.cmd.EventType == "" {
 		return nil
 	}
-	if err := insertJobTimelineEvent(ctx, st.tx, st.cmd.JobID, st.cmd.EventType, st.decision.errorMessage, st.cmd.EventData, st.now); err != nil {
+	// One canonical message in jobs.error, the event body and the event data:
+	// a retry-exhaustion suffix or an EventData-only error must not diverge.
+	eventData := st.cmd.EventData
+	failureEvent := st.cmd.EventType == "job_failed" || strings.Contains(st.cmd.EventType, "failed") ||
+		strings.Contains(st.cmd.EventType, "rejected") || strings.Contains(st.cmd.EventType, "timed_out")
+	if failureEvent && st.decision.errorMessage != "" {
+		copied := make(map[string]any, len(eventData)+1)
+		for key, value := range eventData {
+			copied[key] = value
+		}
+		copied["error"] = st.decision.errorMessage
+		eventData = copied
+	} else if eventData != nil {
+		copied := make(map[string]any, len(eventData))
+		for key, value := range eventData {
+			copied[key] = value
+		}
+		eventData = copied
+	}
+	if err := insertJobTimelineEvent(ctx, st.tx, st.cmd.JobID, st.cmd.EventType, st.decision.errorMessage, eventData, st.now); err != nil {
 		return fmt.Errorf("finalizeAttempt: job_events insert (id=%s type=%s): %w", st.cmd.JobID, st.cmd.EventType, err)
 	}
 	return nil

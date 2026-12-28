@@ -58,6 +58,8 @@ type Request struct {
 	MaxImageOverlays            int                              `json:"max_image_overlays,omitempty"`
 	EditorialDensity            string                           `json:"editorial_density,omitempty"`
 	AnimationCounts             map[string]int                   `json:"animation_counts,omitempty"`
+	AnimationContractVersion    int                              `json:"animation_contract_version,omitempty"`
+	AnimationDirectives         []scriptpkg.AnimationDirective   `json:"animation_directives,omitempty"`
 	OverlayGroupLimits          map[string]int                   `json:"overlay_group_limits,omitempty"`
 	EntityStyleID               string                           `json:"entity_style_id,omitempty"`
 	EntityBadgeColor            string                           `json:"entity_badge_color,omitempty"`
@@ -65,6 +67,7 @@ type Request struct {
 	DisableRecapOverlays        bool                             `json:"disable_recap_overlays,omitempty"`
 	DisableChartOverlays        bool                             `json:"disable_chart_overlays,omitempty"`
 	DisableEditorialOverlays    bool                             `json:"disable_editorial_overlays,omitempty"`
+	GenerateMetadata            scriptpkg.Toggle                 `json:"generate_metadata,omitempty"`
 	EnableCharts                bool                             `json:"enable_charts,omitempty"`
 	EnableEditorialCompositions bool                             `json:"enable_editorial_compositions,omitempty"`
 	HeavyPhrasePriority         float64                          `json:"heavy_phrase_priority,omitempty"`

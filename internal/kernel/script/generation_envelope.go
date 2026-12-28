@@ -495,7 +495,10 @@ type AnimationDirective struct {
 	Mode     AnimationDirectiveMode   `json:"mode,omitempty"`
 	MotionID string                   `json:"motion_id,omitempty"`
 	Family   string                   `json:"family,omitempty"`
-	Params   map[string]any           `json:"params,omitempty"`
+	// Content pins an exact directive to a visible text value when the same
+	// scene contains several candidates for its target (for example, two dates).
+	Content string         `json:"content,omitempty"`
+	Params  map[string]any `json:"params,omitempty"`
 }
 
 // AnimationContractVersion versiona il contratto risolto (P2-6).

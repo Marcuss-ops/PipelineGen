@@ -81,6 +81,9 @@ type OverlayAuditSceneImageTrace struct {
 	Bound            int            `json:"bound"`
 	Planned          int            `json:"planned"`
 	Reasons          map[string]int `json:"reasons,omitempty"`
+	// NotApplicable counts detections outside the requested imageable entity
+	// types. They remain visible in Detected but never inflate image failures.
+	NotApplicable int `json:"not_applicable,omitempty"`
 }
 
 // OverlayAuditMissingImage names one selected entity whose image is absent and

@@ -154,7 +154,7 @@ func projectEntityImageBindingsForRun(spec scriptpkg.SpecSceneOutput, segments [
 			}
 			if ok {
 				candidate = withStableImageAssetID(candidate)
-				assetKey := vidRushCandidateIdentity(candidate)
+				assetKey := entityImageDiversityKey(candidate)
 				if assetKey == "" {
 					assetKey = strings.TrimSpace(candidate.AssetID)
 				}
@@ -240,6 +240,16 @@ func runScopedEntityImageCandidates(segments []scriptpkg.VidRushSegmentResult) [
 
 func entityImageDriveFileID(candidate scriptpkg.SegmentAssetCandidate) string {
 	return driveFileIDFromLink(candidate.DriveLink)
+}
+
+// entityImageDiversityKey identifies image bytes, not provider/catalog rows.
+// Separate candidate IDs can refer to the same portrait; counting those as
+// unused variants caused visually identical photos to repeat across a run.
+func entityImageDiversityKey(candidate scriptpkg.SegmentAssetCandidate) string {
+	if sha := asset.ResolveContentAddress(candidate.ContentSHA256); sha != "" {
+		return "sha256:" + sha
+	}
+	return vidRushCandidateIdentity(candidate)
 }
 
 // driveFileIDFromLink derives the stable Drive file id from a link. Empty or

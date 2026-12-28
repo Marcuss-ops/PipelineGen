@@ -3,6 +3,7 @@ package vidrush
 import (
 	"context"
 	"fmt"
+	"os"
 	"strings"
 	"time"
 
@@ -75,11 +76,17 @@ func (r *vidRushMaterializationRun) observeCatalogReuse(candidate scriptpkg.Segm
 		return
 	}
 	localPath := strings.TrimSpace(candidate.LocalPath)
+	localReadable := false
+	if localPath != "" {
+		if info, err := os.Stat(localPath); err == nil && info.Mode().IsRegular() {
+			localReadable = true
+		}
+	}
 	r.processor.log.Debug("vidrush materialization: durable catalog image reused",
 		zap.String("asset_id", candidate.AssetID),
 		zap.String("entity_id", candidate.EntityID),
 		zap.String("content_sha256", candidate.ContentSHA256),
-		zap.Bool("local_bytes", localPath != ""),
+		zap.Bool("local_bytes", localReadable),
 	)
 }
 
@@ -242,7 +249,8 @@ func (r *vidRushMaterializationRun) reuseMaterializationCandidate(ctx context.Co
 	// canonical DriveLink (and cached LocalPath when still present) is
 	// already a reusable artifact; only new images go through the
 	// run-specific finalization route below.
-	if !item.refreshMaterialized && readyVidRushCandidate(candidate) && (!candidate.IsLegacyCandidate() || legacyPersisted) && entityImageDriveSatisfied(r.plan, candidate, r.processor.finalizer) {
+	if !item.refreshMaterialized && readyVidRushCandidate(candidate) && (!candidate.IsLegacyCandidate() || legacyPersisted) && entityImageDriveSatisfied(r.plan, candidate, r.processor.finalizer) &&
+		(vidRushLocalBytesReadable(candidate) || !vidRushRequiresLocalBytes(candidate)) {
 		if item.catalogImage {
 			incEntityImageCatalogLifecycle(r.processor.metrics, scriptmetrics.EntityImageStageReuse, scriptmetrics.EntityImageOutcomeSuccess)
 			r.observeCatalogReuse(candidate)
@@ -549,4 +557,21 @@ func vidRushReadyImageGroupFor(candidate scriptpkg.SegmentAssetCandidate, perSce
 		return group
 	}
 	return vidRushImageGroup(candidate)
+}
+
+// vidRushRequiresLocalBytes reports whether the candidate is consumed locally
+// (no Drive locator) and therefore must have readable bytes on this host.
+func vidRushRequiresLocalBytes(candidate scriptpkg.SegmentAssetCandidate) bool {
+	return strings.TrimSpace(candidate.DriveLink) == ""
+}
+
+// vidRushLocalBytesReadable distinguishes a recorded local path from bytes
+// that are actually readable now.
+func vidRushLocalBytesReadable(candidate scriptpkg.SegmentAssetCandidate) bool {
+	path := strings.TrimSpace(candidate.LocalPath)
+	if path == "" {
+		return false
+	}
+	info, err := os.Stat(path)
+	return err == nil && info.Mode().IsRegular() && info.Size() > 0
 }
