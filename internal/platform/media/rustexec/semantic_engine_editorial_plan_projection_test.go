@@ -9,10 +9,13 @@ import (
 
 // cannedEditorialPlanRunner answers the full-plan compile with a fixed worker
 // response so the adapter projection can be exercised without the binary.
-type cannedEditorialPlanRunner struct{ response []byte }
+type cannedEditorialPlanRunner struct {
+	response []byte
+	stderr   []byte
+}
 
 func (r cannedEditorialPlanRunner) Run(context.Context, string, []byte, int64) ([]byte, []byte, error) {
-	return r.response, nil, nil
+	return r.response, r.stderr, nil
 }
 
 const editorialPlanEntityRefResponse = `{
@@ -124,5 +127,20 @@ func TestCompileOverlayPlanV2ProjectsPlannerEntityRef(t *testing.T) {
 	}
 	if strings.Contains(string(wire), "entity_ref") || strings.Contains(string(wire), "Ada Lovelace") || strings.Contains(string(wire), "editorial_compositions") {
 		t.Fatalf("overlay-plan.v1 item leaked the producer-only identity: %s", wire)
+	}
+}
+
+func TestCompileOverlayPlanV2IncludesStderrForWorkerPanics(t *testing.T) {
+	executor := &Executor{binaryPath: "stub", runner: cannedEditorialPlanRunner{
+		response: []byte(`{"ok":false,"error":"worker panicked"}`),
+		stderr:   []byte("panicked at planner/date.rs:42: index out of bounds"),
+	}}
+	adapter, err := NewSemanticEngineAdapter(executor)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = adapter.CompileOverlayPlanV2(context.Background(), []byte(`{"schema_version":"editorial_plan.v2"}`))
+	if err == nil || !strings.Contains(err.Error(), "planner/date.rs:42") {
+		t.Fatalf("panic error = %v, want Rust stderr detail", err)
 	}
 }

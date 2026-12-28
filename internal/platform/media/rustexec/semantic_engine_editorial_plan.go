@@ -95,7 +95,7 @@ func (a *SemanticEngineAdapter) CompileOverlayPlanV2(ctx context.Context, reques
 	if err := json.Compact(&compact, request); err != nil {
 		return nil, fmt.Errorf("%s compact request: %w", editorialPlanLabel, err)
 	}
-	stdout, _, err := a.executor.Run(ctx, compact.Bytes())
+	stdout, stderr, err := a.executor.Run(ctx, compact.Bytes())
 	if err != nil {
 		return nil, fmt.Errorf("%s execute: %w", editorialPlanLabel, err)
 	}
@@ -104,7 +104,11 @@ func (a *SemanticEngineAdapter) CompileOverlayPlanV2(ctx context.Context, reques
 		return nil, fmt.Errorf("%s decode: %w", editorialPlanLabel, err)
 	}
 	if !response.OK {
-		return nil, fmt.Errorf("%s worker: %s", editorialPlanLabel, strings.TrimSpace(response.Error))
+		workerErr := strings.TrimSpace(response.Error)
+		if workerErr == "worker panicked" && strings.TrimSpace(string(stderr)) != "" {
+			return nil, fmt.Errorf("%s worker: %s (stderr: %s)", editorialPlanLabel, workerErr, strings.TrimSpace(string(stderr)))
+		}
+		return nil, fmt.Errorf("%s worker: %s", editorialPlanLabel, workerErr)
 	}
 	if response.Plan == nil {
 		return nil, fmt.Errorf("%s returned no final plan", editorialPlanLabel)
