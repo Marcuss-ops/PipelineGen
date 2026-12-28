@@ -504,9 +504,11 @@ type AnimationDirective struct {
 	// ChainSequenceID and SequenceIndex declare an ordered, exact chain. Every
 	// member shares the ID and has a unique zero-based index. The planner must
 	// preserve this order and the final Go seal verifies it on visible leaves.
-	ChainSequenceID string         `json:"chain_sequence_id,omitempty"`
-	SequenceIndex   int            `json:"sequence_index,omitempty"`
-	Params          map[string]any `json:"params,omitempty"`
+	ChainSequenceID string `json:"chain_sequence_id,omitempty"`
+	// Zero is the required first member of an exact chain, so it must survive
+	// the Go → Rust JSON projection instead of being dropped by omitempty.
+	SequenceIndex int            `json:"sequence_index"`
+	Params        map[string]any `json:"params,omitempty"`
 }
 
 // AnimationContractVersion versiona il contratto risolto (P2-6).

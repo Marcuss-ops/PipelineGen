@@ -1,9 +1,11 @@
 package overlayplan
 
 import (
+	"encoding/json"
 	"testing"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // TestOverlayPlanCanvasCarriesBothOverlayLeakEdges pins the wire half of the
@@ -20,6 +22,30 @@ func TestOverlayPlanCanvasCarriesBothOverlayLeakEdges(t *testing.T) {
 	if !canvas.LightLeakOnOverlayStart || !canvas.LightLeakOnOverlayEnd {
 		t.Fatalf("light-leak edges = start:%v end:%v, want both true",
 			canvas.LightLeakOnOverlayStart, canvas.LightLeakOnOverlayEnd)
+	}
+}
+
+func TestOverlayPlanCanvasPreservesZeroExactChainSequenceIndex(t *testing.T) {
+	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{
+		AnimationDirectives: []scriptpkg.AnimationDirective{{
+			Scope: "element", SceneRef: "scene-06", Target: scriptpkg.AnimationTargetDate,
+			Mode: scriptpkg.AnimationDirectiveExact, MotionID: "date_typewriter_timeline_feed",
+			Content: "1989", ChainSequenceID: "timeline", SequenceIndex: 0,
+		}},
+	})
+	if err != nil {
+		t.Fatalf("OverlayPlanCanvas: %v", err)
+	}
+	if len(canvas.AnimationDirectives) != 1 {
+		t.Fatalf("animation directives = %d, want 1", len(canvas.AnimationDirectives))
+	}
+	var wire map[string]any
+	if err := json.Unmarshal(canvas.AnimationDirectives[0], &wire); err != nil {
+		t.Fatalf("decode projected directive: %v", err)
+	}
+	index, ok := wire["sequence_index"].(float64)
+	if !ok || index != 0 {
+		t.Fatalf("wire sequence_index = %#v, want explicit 0", wire["sequence_index"])
 	}
 }
 

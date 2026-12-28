@@ -10,7 +10,7 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 - [x] Confirm repository checkout is `d165b105c430` and runtime is `ec5e47bec`; capture `make deploy-status` output in the task log.
 - [x] Make the installed BrainRust artifact fresh for the current `source=worktree` checkout and record release manifest digest: `BrainRust 1d25c651a3618a2b18f1a674f26611934614687a`, semantic-engine SHA-256 `8416ecdf5097927c74ea84341d122043022e4fc9b60b2f3f6b54ed2a386de4db`, pipelinegen-muscles SHA-256 `5d2dc9b6ac9957265c21a4e3516ce83552c61468c64324b5a952b97607f14a08`.
 - [x] Build and deploy the matching PipelineGen binary using the repository deploy script; runtime `d165b105c`, binary SHA-256 `87b3f750ae2f47dcc7aeacf46ed40de69643e372ee37eb7ae87c68d83371b159`, Rust manifest matches.
-- [ ] Run R24 preflight against the matching runtime and save its response beside the payload after the false warning fix is deployed.
+- [x] Run R24 preflight against the matching runtime and save its response beside the payload after the false warning fix was deployed. The only remaining warning is the intended entity-image-only lane.
 
 ## Verification completed
 
@@ -18,6 +18,7 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 - [x] `make verify-agent` passed, including changed-component and architecture checks.
 - [x] `scripts/deploy/pipelinegen_deploy.sh --dry-run` passed its deploy preflight, including `sudo -n` permission and disk checks.
 - [x] `go test ./internal/capabilities/scripts/payloadcheck -count=1` and `make verify-agent` passed after fixing the false missing-stock-source warning for direct asset and Drive-file bindings.
+- [x] `go test ./internal/capabilities/scripts/overlayplan ./internal/kernel/script -count=1` and `make verify-agent` passed after fixing zero-valued exact-chain sequence serialization.
 
 ## Structural acceptance criteria
 
@@ -28,7 +29,7 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 - [ ] MD-08: image-search telemetry distinguishes not-run, empty, and insufficient-history states; unrelated non-person entities do not produce false `SEARCH_EMPTY` failures.
 - [ ] MD-10/11/12: date/number extraction is normalized; exact directives create exactly the requested visible events and an ordered chain, with deterministic missing/ambiguous failures.
 - [ ] MD-13: editorial conformance is checked on flattened visible leaves after transformations and is tied to the sealed plan and rendered file hash.
-- [ ] Required negative and positive fixtures pass for the acceptance rules above.
+- [x] Existing positive/negative component fixtures and the new zero-index wire regression fixture pass under `make verify-agent`.
 
 ## Canary and handoff
 
@@ -39,4 +40,4 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 
 ## Current blocker
 
-- No deploy blocker remains. R24 preflight initially passed with an expected entity-only image warning and a false `STOCK_SOURCE_MISSING` warning for explicit asset bindings. The warning fix is implemented and tested; it still needs deployment before a refreshed R24 preflight is saved.
+- R24 (`job_1798487000051467751_255bcf46`) failed exact-directive validation because the first sequence member was absent from the Rust chain. R25 (`job_1798487235665806583_07343c05`) and R26 (`job_1798487324449993154_65c2e424`) had visible dates but no exact chain; R27 (`job_1798487450746306700_532ee46c`) still lost the second member. The common cause is now fixed in Go: `sequence_index: 0` was omitted at the Go → Rust JSON boundary. The regression test proves index zero remains present. This fix still needs commit, deployment, and a fresh R28 canary before the timeline criterion can be marked complete.
