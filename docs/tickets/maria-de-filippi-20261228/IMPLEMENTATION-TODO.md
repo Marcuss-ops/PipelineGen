@@ -24,10 +24,13 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 - [x] R32–R37 used the strict profile report to locate and close the coverage deficit; R40 reached render with the editorial profile no longer reporting coverage, font, portrait, phrase, chapter/bullet or exact-directive violations.
 - [x] `go test ./internal/capabilities/scripts/renderqueue -count=1` passed after adding a dedicated validator for `renderinggen.overlay-import.v1` map-import jobs.
 - [x] `make verify-agent` passed after the map-import validation change; commit `983c46ce0` has a clean build and package-level pre-commit checks.
+- [x] Deploy `983c46ce0` with the official deploy script after the user authorized a forced restart. Runtime SHA-256 `2d8f6abf64cdce3abe1a6e6576a1cf9d1261c06d7037f14ee94d977da1c87985`; `/health` and `/ready` returned 200 and BrainRust manifest matched.
+- [x] `go test ./internal/platform/geocoding ./internal/capabilities/scripts/geography -count=1`, `make verify-agent`, and `git diff --check` passed after the MD-01/02 regression fixes.
 
 ## Structural acceptance criteria
 
-- [ ] MD-01/02: wrong or ambiguous geography and program-title geocoding fail closed; valid place identity and coordinates survive into the sealed plan.
+- [x] MD-01/02 repository regressions: Pavia Italy wins over Pavia, Iloilo in either provider order and heals a prewarmed Philippines cache; Pavia, Iloilo remains valid with Philippines/Iloilo context; Uomini e donne and C’è/C'e posta per te title spans are protected; Amici is protected with a programme cue/full title but remains eligible as a standalone place name; Milano beside a title is still geocoded. Verified by `go test ./internal/platform/geocoding ./internal/capabilities/scripts/geography -count=1`.
+- [ ] MD-01/02 runtime proof: exercise these cases through annotation, geography, and sealed-plan generation in a canary; the Roma-only R41 map does not cover them.
 - [ ] MD-03/09: entity identity is stable and portrait reuse/variety constraints are enforced with distinct asset hashes where required.
 - [ ] MD-04/06/07: phrase/title selection uses complete source-grounded spans, honors zero/disabled controls, and retains required phrase overlays.
 - [ ] MD-05: one resolved font family is applied to every editorial text role and missing glyph/font failures are explicit.
@@ -40,12 +43,15 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 
 - [x] Run R28–R40 only after each payload preflight passed and its required code fix was present in the deployed binary.
 - [x] R40 reached the render boundary with the editorial gate clear, including required phrases, two distinct portrait digests, the ordered 1989 → 1995 chain, uniform typography, and no chapter/bullet leaves.
-- [ ] Verify the rendered map and final file. R40 failed before producing a final render or delivery artifact.
+- [x] R41 preflight passed against runtime `983c46ce0`; all 32 overlay items rendered. Dynamic map import/render completed with exit code 0. The map decision report resolved Roma to `41.8933203, 12.4829321` and marked it rendered/presented.
+- [ ] Verify the final file. R41 remote job `job_a8de571636873ba7` ended `FAILED` after the Master PREPARE TTL expired before runtime assets were finalized; no final render or Drive delivery artifact exists.
 - [ ] Verify the rendered file visually and audibly; record duration, AV sync, report, file hash, and Drive metadata.
 - [ ] Update MD-01…MD-13 and this checklist with rendered-output evidence; close only criteria backed by evidence.
 
-## Current blocker
+## Remaining gates
 
-- R40 (`job_1798490117327053748_0297c25d`) passed the editorial gate and failed rendering item `static__roma__map__02`: the queue rejected `renderinggen.overlay-import.v1` as though it were `renderinggen.overlay-plan.v1`. Commit `983c46ce0` now validates map-import requests against their own strict contract. The package test and `make verify-agent` pass.
-- The official deploy of `983c46ce0` is still pending because `pipelinegenctl` found active, unrelated `youtube_clip.extract` jobs and refused the restart. The build is ready at SHA-256 `2d8f6abf64cdce3abe1a6e6576a1cf9d1261c06d7037f14ee94d977da1c87985`; the live runtime remains `08d72a20a`. Do not mark map geography or final-render criteria complete until the deploy and a fresh canary pass.
-- R40 is the best current structural evidence, not a deliverable: no MP4 or Drive final artifact was produced, so visual/audible review, file hash, AV sync, and handoff remain open.
+- R40 (`job_1798490117327053748_0297c25d`) passed the editorial gate and failed rendering item `static__roma__map__02` because the queue validated `renderinggen.overlay-import.v1` as `renderinggen.overlay-plan.v1`. Commit `983c46ce0` added the dedicated strict import validator; R41 passed this render boundary.
+- R41’s map report records three unsupported requested details: per-pin spoken timing, the 3.5 km area glow, and the requested pin accent color. The selected `light_beam_drop` composition does not implement them. Keep those presentation requirements open unless the payload is adjusted or the renderer gains support.
+- R41 proves a correctly resolved/rendered Roma location for this payload. The MD-01/02 repository regressions now pass, but their propagation through annotation and sealed-plan generation remains unproven in a canary.
+- R41 (`job_1798491573081629784_291cc6f0`) got through all 32 overlay renders and dynamic map import/render, then failed in `PUBLISHING_DOCUMENTS`: `remote job job_a8de571636873ba7 ended FAILED: runtime assets were not finalized before the prepare TTL expired`. The Master returned `finalize_ms=608`; its remote execution was 2,724,000 ms. The parent wall time was 3,369,701 ms. No final file or Drive ID was produced. This reproduces the existing P0 Master-contract issue SL-16; its closure requires Master-side expiry/digest/finalize observability, outside the active PipelineGen repository.
+- The final artifact, duration, AV sync, file hash, Drive metadata, and visual/audible review remain blocked until the Master-side runtime-asset finalization issue is resolved and a fresh canary succeeds.

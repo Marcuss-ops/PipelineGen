@@ -166,6 +166,43 @@ func TestNominatimRefusesLoneForeignNamesake(t *testing.T) {
 	}
 }
 
+func TestNominatimPaviaItalyWinsRegardlessOfProviderOrder(t *testing.T) {
+	italian := searchHit{
+		PlaceID: "pavia-it", Name: "Pavia", Latitude: "45.1847", Longitude: "9.1582",
+		DisplayName: "Pavia, Lombardia, Italia", Addresstype: "city", Importance: 0.7,
+		Address: map[string]string{"city": "Pavia", "state": "Lombardia", "country": "Italia", "country_code": "it"},
+	}
+	philippine := searchHit{
+		PlaceID: "pavia-ph", Name: "Pavia", Latitude: "10.7748057", Longitude: "122.5419293",
+		DisplayName: "Pavia, Iloilo, Filippine", Addresstype: "city", Importance: 0.9,
+		Address: map[string]string{"city": "Pavia", "state": "Iloilo", "country": "Filippine", "country_code": "ph"},
+	}
+	context := capgeocoding.Context{Country: "Italia", CountryCode: "it", Region: "Lombardia"}
+	for name, hits := range map[string][]searchHit{
+		"Italy first":       {italian, philippine},
+		"Philippines first": {philippine, italian},
+	} {
+		t.Run(name, func(t *testing.T) {
+			got, _, rationale, ok := selectCandidate("Pavia", context, hits)
+			if !ok || got.PlaceID != "pavia-it" {
+				t.Fatalf("candidate = %+v, rationale=%q, accepted=%v; want Italian city", got, rationale, ok)
+			}
+		})
+	}
+}
+
+func TestNominatimAcceptsPaviaIloiloWhenPhilippinesIsGrounded(t *testing.T) {
+	hit := searchHit{
+		PlaceID: "pavia-ph", Name: "Pavia", Latitude: "10.7748057", Longitude: "122.5419293",
+		DisplayName: "Pavia, Iloilo, Filippine", Addresstype: "city", Importance: 0.7,
+		Address: map[string]string{"city": "Pavia", "state": "Iloilo", "country": "Filippine", "country_code": "ph"},
+	}
+	got, _, rationale, ok := selectCandidate("Pavia", capgeocoding.Context{Country: "Filippine", CountryCode: "ph", Region: "Iloilo"}, []searchHit{hit})
+	if !ok || got.PlaceID != "pavia-ph" {
+		t.Fatalf("candidate = %+v, rationale=%q, accepted=%v; want Pavia, Iloilo", got, rationale, ok)
+	}
+}
+
 // TestNominatimNarrowsProviderByGroundedCountry proves the adapter sends the
 // grounded code to the provider (countrycodes=it) so foreign namesakes never
 // enter the candidate set, and that a contradicting cached answer is healed by
@@ -193,11 +230,12 @@ func TestNominatimNarrowsProviderByGroundedCountryAndHealsCache(t *testing.T) {
 		Query: "Pavia", Language: "it",
 		Context: capgeocoding.Context{Country: "Italia", CountryCode: "it", Region: "Lombardia"},
 	}
-	// Reproduce the poisoned cache: the same context key already holds the
-	// Swedish answer, so a naive cache read would keep it.
+	// Reproduce the poisoned, prewarmed cache from the incident: the same
+	// context key already holds Pavia, Iloilo, so a naive cache read would keep
+	// the Philippine coordinates for an Italian scene.
 	if err := writeCached(adapter.cachePath(request), capgeocoding.Result{
-		Latitude: 59.3477835, Longitude: 18.0308057, DisplayName: "Pavia, Stoccolma, Svezia",
-		Country: "Svezia", CountryCode: "se", Provider: "nominatim", Score: 0.5,
+		Latitude: 10.7748057, Longitude: 122.5419293, DisplayName: "Pavia, Iloilo, Filippine",
+		Country: "Filippine", CountryCode: "ph", Provider: "nominatim", Score: 0.5,
 	}, request.Context); err != nil {
 		t.Fatal(err)
 	}

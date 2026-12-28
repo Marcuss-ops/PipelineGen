@@ -10,6 +10,7 @@ import (
 // is occurrence based: it protects only the exact text span of the title, not
 // the constituent words elsewhere in the narration.
 var knownNonGeographicTitleRE = regexp.MustCompile(`(?i)\bUomini\s+e\s+donne\b|\bC['’]è\s+posta\s+per\s+te\b`)
+var knownAmiciTitleRE = regexp.MustCompile(`(?i)\b(?:programma|talent(?:\s+show)?|reality)\s+(Amici)\b|\b(Amici\s+di\s+Maria\s+De\s+Filippi)\b`)
 
 func knownNonGeographicTitleRanges(text, language string) [][2]int {
 	if !strings.EqualFold(languageSubtag(language), "it") || strings.TrimSpace(text) == "" {
@@ -19,6 +20,16 @@ func knownNonGeographicTitleRanges(text, language string) [][2]int {
 	ranges := make([][2]int, 0, len(indices))
 	for _, index := range indices {
 		ranges = append(ranges, [2]int{index[0], index[1]})
+	}
+	// “Amici” is also a plausible proper name. Protect it only when the source
+	// carries a programme cue or the full programme title, so an independent
+	// geographic use is still eligible for lookup.
+	for _, match := range knownAmiciTitleRE.FindAllStringSubmatchIndex(text, -1) {
+		for group := 2; group+1 < len(match); group += 2 {
+			if match[group] >= 0 && match[group+1] > match[group] {
+				ranges = append(ranges, [2]int{match[group], match[group+1]})
+			}
+		}
 	}
 	return ranges
 }
