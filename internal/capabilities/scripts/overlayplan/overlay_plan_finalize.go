@@ -379,7 +379,7 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 					changed = true
 					continue
 				}
-				if capabilityoverlay.IsTextOverlayKind(segment.Kind) || chainSegmentHasCaption(*segment) {
+				if capabilityoverlay.IsTextOverlayKind(segment.Kind) || chainSegmentHasCaption(*segment) || textOnlyEntityCardSegment(*segment) {
 					style := runStyle
 					// A phrase-family marker protects the planner preset only when
 					// the payload did not explicitly choose a run font. An explicit
@@ -418,6 +418,13 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 // phrase; image-caption handling below intentionally requires image assets.
 func textOnlyEntityCard(item capmodel.OverlayItem) bool {
 	return item.Kind == "entity_card" && len(item.AssetRefs) == 0 && strings.TrimSpace(item.Text) != ""
+}
+
+// textOnlyEntityCardSegment is the chain-segment counterpart of
+// textOnlyEntityCard. Entity cards without a resolved portrait still render
+// their name as editorial text and must receive the episode-wide font.
+func textOnlyEntityCardSegment(segment capmodel.ChainSegment) bool {
+	return segment.Kind == "entity_card" && len(segment.Assets) == 0 && strings.TrimSpace(segment.AssetID) == "" && strings.TrimSpace(segment.Text) != ""
 }
 
 // segmentIsImage reports whether a chain segment is an image segment, i.e.

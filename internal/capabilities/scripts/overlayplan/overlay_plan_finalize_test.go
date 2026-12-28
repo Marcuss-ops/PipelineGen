@@ -257,6 +257,23 @@ func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCard(t *testing.T) {
 	}
 }
 
+func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCardInChain(t *testing.T) {
+	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{FontFamily: "inter"}}
+	item := capmodel.OverlayItem{ID: "chain", Kind: capmodel.KindMixedChain, TemplateID: capmodel.TemplateMixedChain}
+	item.SetChainSegments([]capmodel.ChainSegment{{Kind: "entity_card", Text: "Maurizio Costanzo", EntityID: "person-1"}})
+	items := []capmodel.OverlayItem{item}
+
+	ApplyPayloadOverlayStyleToItems(items, canvas)
+
+	segments, ok := items[0].Segments()
+	if !ok || len(segments) != 1 {
+		t.Fatalf("chain segments = %#v, want one entity card", segments)
+	}
+	if got := segments[0].Params["font_family"]; got != "inter" {
+		t.Fatalf("text-only entity card chain font_family = %v, want inter", got)
+	}
+}
+
 // The caption family travels on its own wire field, so a run-level font that
 // only reached params would leave every name under a portrait on the planner
 // preset while the rest of the video followed the payload.
