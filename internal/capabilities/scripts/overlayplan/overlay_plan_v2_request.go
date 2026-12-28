@@ -16,6 +16,7 @@ import (
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	overlayplan "github.com/Marcuss-ops/PipelineGen/internal/kernel/overlayplan"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // BuildOverlayPlanV2Request maps the planner's scenes and the two extractive
@@ -302,6 +303,9 @@ func CompileOverlayPlanV2(
 	}
 	plan, err := compiler.CompileOverlayPlanV2(ctx, payload)
 	if err != nil {
+		if strings.Contains(err.Error(), "exact animation contract") {
+			return nil, fmt.Errorf("overlay plan: compile v2: %w; request_exact_date_timing=%s", err, exactDateTimingDiagnostics(request))
+		}
 		return nil, fmt.Errorf("overlay plan: compile v2: %w", err)
 	}
 	if plan == nil {
@@ -376,6 +380,53 @@ func CompileOverlayPlanV2(
 		return nil, err
 	}
 	return plan, nil
+}
+
+// exactDateTimingDiagnostics makes the Go→Rust boundary observable when an
+// exact date directive is absent from the returned plan. The planner can only
+// recover an authored year when both scene text and certified word timing
+// reach its request; report those facts from the serialized request itself.
+func exactDateTimingDiagnostics(request overlayplan.V2Request) string {
+	type sceneTiming struct {
+		Scene          string  `json:"scene"`
+		Content        string  `json:"content"`
+		TextContains   bool    `json:"text_contains"`
+		TimingPresent  bool    `json:"timing_present"`
+		WordCount      int     `json:"word_count"`
+		MatchingWords  int     `json:"matching_words"`
+		MatchingStarts []int64 `json:"matching_starts_us,omitempty"`
+	}
+	var diagnostics []sceneTiming
+	for _, raw := range request.Canvas.AnimationDirectives {
+		var directive scriptpkg.AnimationDirective
+		if err := json.Unmarshal(raw, &directive); err != nil || directive.Mode != scriptpkg.AnimationDirectiveExact || directive.Target != scriptpkg.AnimationTargetDate {
+			continue
+		}
+		content := strings.TrimSpace(directive.Content)
+		for _, scene := range request.Scenes {
+			if scene.ID != directive.SceneRef {
+				continue
+			}
+			row := sceneTiming{Scene: scene.ID, Content: content, TextContains: strings.Contains(scene.Text, content)}
+			if scene.Voiceover != nil && scene.Voiceover.Timing != nil {
+				row.TimingPresent = true
+				row.WordCount = len(scene.Voiceover.Timing.Words)
+				for _, word := range scene.Voiceover.Timing.Words {
+					wordYear := strings.TrimFunc(word.Text, func(ch rune) bool { return ch < '0' || ch > '9' })
+					if wordYear == content {
+						row.MatchingWords++
+						row.MatchingStarts = append(row.MatchingStarts, word.StartUS)
+					}
+				}
+			}
+			diagnostics = append(diagnostics, row)
+		}
+	}
+	encoded, err := json.Marshal(diagnostics)
+	if err != nil {
+		return "[]"
+	}
+	return string(encoded)
 }
 
 // attachMapAssetLocalPaths reattaches the runtime local path of every map
