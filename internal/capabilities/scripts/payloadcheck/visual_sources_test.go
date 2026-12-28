@@ -102,6 +102,24 @@ func TestStockOnlyWithoutPoolWarns(t *testing.T) {
 	}
 }
 
+func TestStockOnlyWithDirectAssetBindingDoesNotWarn(t *testing.T) {
+	item := visualTestItem(scriptpkg.ScriptSegment{ID: "s1", Kind: "narration", Topic: "topic"})
+	item.MediaMode = scriptpkg.MediaModeStockOnly
+	item.Output.StockBindings = []scriptpkg.StockBindingInput{{SegmentID: "s1", AssetID: "yt_asset_01"}}
+	if warnings := sceneVisualSourceWarnings(visualTestEnvelope(true, item)); len(warnings) != 0 {
+		t.Fatalf("warnings = %v, want none for an explicit asset binding", warnings)
+	}
+}
+
+func TestStockOnlyWithDriveFileBindingDoesNotWarn(t *testing.T) {
+	item := visualTestItem(scriptpkg.ScriptSegment{ID: "s1", Kind: "narration", Topic: "topic"})
+	item.MediaMode = scriptpkg.MediaModeStockOnly
+	item.Output.StockBindings = []scriptpkg.StockBindingInput{{SegmentID: "s1", DriveLink: "https://drive.google.com/file/d/file-1/view"}}
+	if warnings := sceneVisualSourceWarnings(visualTestEnvelope(true, item)); len(warnings) != 0 {
+		t.Fatalf("warnings = %v, want none for an explicit Drive file binding", warnings)
+	}
+}
+
 func TestNonNullFinalJobIsNotGated(t *testing.T) {
 	env := visualTestEnvelope(false, visualTestItem(scriptpkg.ScriptSegment{
 		ID: "s1", Kind: "narration", Topic: "topic",

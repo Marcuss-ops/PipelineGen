@@ -85,9 +85,10 @@ func sceneVisualSourceErrors(env *scriptpkg.GenerationEnvelopeV2) []string {
 	return out
 }
 
-// sceneVisualSourceWarnings reports a stock_only item that names no pool or
-// folder. It is a warning, not an error: the run may still pick assets from a
-// default pool, but an operator must see that the payload did not say where.
+// sceneVisualSourceWarnings reports a stock_only item that names no concrete
+// asset and no pool/folder. Direct asset and Drive-file bindings are complete
+// caller-selected sources too; warning on them would contradict the media-mode
+// validator, which explicitly accepts those bindings without a folder lookup.
 func sceneVisualSourceWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 	if env == nil || !env.FinalJob {
 		return nil
@@ -98,7 +99,7 @@ func sceneVisualSourceWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 		if item.MediaMode != scriptpkg.MediaModeStockOnly {
 			continue
 		}
-		if itemHasStockPoolOrFolder(item) {
+		if itemHasStockSource(item) {
 			continue
 		}
 		ref := strings.TrimSpace(item.ID)
@@ -110,12 +111,12 @@ func sceneVisualSourceWarnings(env *scriptpkg.GenerationEnvelopeV2) []string {
 	return out
 }
 
-func itemHasStockPoolOrFolder(item *scriptpkg.GenerationItemV2) bool {
+func itemHasStockSource(item *scriptpkg.GenerationItemV2) bool {
 	if item == nil {
 		return false
 	}
 	for _, binding := range item.Output.StockBindings {
-		if binding.IsPool() {
+		if binding.IsPool() || strings.TrimSpace(binding.AssetID) != "" || strings.TrimSpace(binding.DriveLink) != "" {
 			return true
 		}
 	}
