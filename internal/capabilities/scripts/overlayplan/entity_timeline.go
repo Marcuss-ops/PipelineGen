@@ -42,6 +42,11 @@ func CompileResultEntityTimeline(ctx context.Context, aligner PhraseAligner, res
 	if result == nil || result.CanonicalTimeline == nil {
 		return nil
 	}
+	// Canonicalize an unambiguous surname-only PERSON across the run before
+	// aligning spoken entity sources. The same cleaned annotation then feeds
+	// the timeline and the later Rust overlay request; the spoken text itself
+	// is preserved byte-for-byte.
+	DropSurnameOnlyAnnotationDuplicatesForLanguage(result.Scenes, language, result.SourceLanguage)
 	resolved, err := overlayResolvedScenesFor(*result, language)
 	if err != nil {
 		return err

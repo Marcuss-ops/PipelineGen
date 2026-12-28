@@ -85,6 +85,28 @@ func TestValidateExactAnimationDirectivesRejectsAmbiguousContent(t *testing.T) {
 	}
 }
 
+func TestValidateExactAnimationDirectivesRequiresRequestedChainOrder(t *testing.T) {
+	directives := []scriptpkg.AnimationDirective{
+		{SceneRef: "scene-04", Target: scriptpkg.AnimationTargetDate, Mode: scriptpkg.AnimationDirectiveExact, MotionID: "date_typewriter_timeline_feed", Content: "1992", ChainSequenceID: "timeline-recap", SequenceIndex: 0},
+		{SceneRef: "scene-04", Target: scriptpkg.AnimationTargetDate, Mode: scriptpkg.AnimationDirectiveExact, MotionID: "date_typewriter_timeline_feed", Content: "2000", ChainSequenceID: "timeline-recap", SequenceIndex: 1},
+	}
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{ID: "timeline", SceneID: "scene-04", Kind: "mixed_chain"}}}
+	plan.Items[0].SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "date", Text: "1992", MotionID: directives[0].MotionID},
+		{Kind: "date", Text: "2000", MotionID: directives[1].MotionID},
+	})
+	if err := ValidateExactAnimationDirectives(plan, directives); err != nil {
+		t.Fatalf("requested sequence rejected: %v", err)
+	}
+	plan.Items[0].SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "date", Text: "1992", MotionID: directives[0].MotionID},
+		{Kind: "date", Text: "1996", MotionID: directives[1].MotionID},
+	})
+	if err := validateExactChainSequences(plan, directives); err == nil || !strings.Contains(err.Error(), "1992 -> 2000") {
+		t.Fatalf("nearby replacement must fail the explicit sequence, got %v", err)
+	}
+}
+
 func TestEditorialGateConfigExcludesFixedMediaFromSceneDensityFloor(t *testing.T) {
 	result := &contract.GenerateResult{Scenes: []contract.Scene{
 		{ID: "scene-intro", ExecutionMode: scriptpkg.SceneExecutionFixedMedia},
@@ -158,7 +180,7 @@ func TestNormalizeLegacyChainSegmentTemplates(t *testing.T) {
 // (short = Oswald, long = Playfair) and marks the item with phrase_family.
 // The run-level overlay_style projection runs after the seal and must leave
 // those two families distinct instead of flattening both to the run font.
-func TestApplyPayloadOverlayStyleKeepsPlannerPhraseFamily(t *testing.T) {
+func TestApplyPayloadOverlayStyleExplicitFontOverridesPlannerPhraseFamily(t *testing.T) {
 	fontSize := 72.0
 	glowSize := 6.0
 	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{
@@ -189,11 +211,11 @@ func TestApplyPayloadOverlayStyleKeepsPlannerPhraseFamily(t *testing.T) {
 
 	ApplyPayloadOverlayStyleToItems(items, canvas)
 
-	if got := items[0].Params["font_family"]; got != "oswald" {
-		t.Fatalf("planner short-phrase family was flattened: font_family=%v", got)
+	if got := items[0].Params["font_family"]; got != "bricolage_grotesque" {
+		t.Fatalf("explicit run font did not reach short phrase: font_family=%v", got)
 	}
-	if got := items[0].Params["font_size_px"]; got != 96.0 {
-		t.Fatalf("planner short-phrase size was flattened: font_size_px=%v", got)
+	if got := items[0].Params["font_size_px"]; got != 72.0 {
+		t.Fatalf("explicit run font size did not reach short phrase: font_size_px=%v", got)
 	}
 	if got := items[0].Params["fill"]; got != "#FFFFFF" {
 		t.Fatalf("planner phrase discarded run-level fill: fill=%v", got)
@@ -206,6 +228,17 @@ func TestApplyPayloadOverlayStyleKeepsPlannerPhraseFamily(t *testing.T) {
 	}
 	if got := items[1].Params["font_family"]; got != "bricolage_grotesque" {
 		t.Fatalf("unlocked phrase must receive the run-level font: font_family=%v", got)
+	}
+}
+
+func TestApplyPayloadOverlayStyleWithoutRunFontKeepsPlannerPhraseFamily(t *testing.T) {
+	items := []capmodel.OverlayItem{{
+		ID: "short", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE",
+		Params: map[string]any{"phrase_family": "short_phrase", "font_family": "oswald", "font_size_px": 96.0},
+	}}
+	ApplyPayloadOverlayStyleToItems(items, OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{Color: []float64{1, 1, 1, 1}}})
+	if got := items[0].Params["font_family"]; got != "oswald" {
+		t.Fatalf("omitted run font must preserve planner phrase family: font_family=%v", got)
 	}
 }
 

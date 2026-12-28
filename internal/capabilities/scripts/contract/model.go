@@ -123,7 +123,8 @@ type GenerateRequest struct {
 	MaxImageOverlays int `json:"max_image_overlays,omitempty"`
 	// EditorialGatePolicy optionally selects warn or strict for this job.
 	// Empty leaves the process-level operator policy in force.
-	EditorialGatePolicy string `json:"editorial_gate_policy,omitempty"`
+	EditorialGatePolicy        string `json:"editorial_gate_policy,omitempty"`
+	EditorialAcceptanceProfile string `json:"editorial_acceptance_profile,omitempty"`
 	// MinVisualMomentsPerScene enables a per-scene density criterion when set.
 	MinVisualMomentsPerScene int `json:"min_visual_moments_per_scene,omitempty"`
 	// EditorialDensity is the single editorial budget preset (minimal,

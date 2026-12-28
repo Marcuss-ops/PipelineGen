@@ -6,15 +6,14 @@ package scriptgeneration
 
 import (
 	"context"
-	"time"
-	"unicode/utf8"
-
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	semantic "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/semantic"
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
 	"go.uber.org/zap"
+	"time"
+	"unicode/utf8"
 )
 
 // ── Scene-text generation path selection + dispatch ────────────────
@@ -58,7 +57,6 @@ func (r *Runner) generateSceneText(ctx context.Context, runID string, req contra
 		scenes, err := materializeVerbatimSourceTextScenes(req)
 		return scenes, scriptpkg.SourceTrace{}, false, err
 	}
-
 	streamEligible := !path.topologyNeedsMaterialization && (req.Source.Type != SourceClips || path.streamable)
 	if streamer, ok := r.textGen.(SceneTextTraceStreamer); ok && streamEligible {
 		scenes, trace, err := r.generateSceneTextStreamingWithTrace(ctx, runID, req, exec, streamer, path.ready)
@@ -170,10 +168,7 @@ func needsSemanticEmbeddings(req contract.GenerateRequest) bool {
 }
 
 func shouldComputeEditorialEnrichment(req contract.GenerateRequest, transcript string) bool {
-	// The payload's compute opt-out wins over every other condition: a run that
-	// declared it does not need the batch must not pay it, whether the source
-	// is verbatim or not. The skip path below still seals the certified empty
-	// editorial section the plan schema requires, so the run stays valid.
+	// The payload opt-out wins; a skipped batch still seals the required empty editorial section.
 	if req.DisableEditorialEnrichment {
 		return false
 	}

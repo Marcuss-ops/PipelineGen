@@ -381,7 +381,12 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 				}
 				if capabilityoverlay.IsTextOverlayKind(segment.Kind) || chainSegmentHasCaption(*segment) {
 					style := runStyle
-					if plannerPhraseFamilyLocked(segment.Params) {
+					// A phrase-family marker protects the planner preset only when
+					// the payload did not explicitly choose a run font. An explicit
+					// font is the episode-wide typography contract, including chain
+					// leaves; leaving the short/long preset here split one video into
+					// multiple families after coalescing.
+					if plannerPhraseFamilyLocked(segment.Params) && captionFontFamily(runStyle) == "" {
 						style = plannerPhraseStyleParams(runStyle)
 					}
 					applyTextStyleToChainSegment(segment, style)
@@ -400,7 +405,7 @@ func ApplyPayloadOverlayStyleToItems(items []capmodel.OverlayItem, canvas Overla
 		}
 		if capabilityoverlay.IsTextOverlayKind(item.Kind) || overlayItemHasCaption(*item) || textOnlyEntityCard(*item) {
 			style := runStyle
-			if plannerPhraseFamilyLocked(item.Params) {
+			if plannerPhraseFamilyLocked(item.Params) && captionFontFamily(runStyle) == "" {
 				style = plannerPhraseStyleParams(runStyle)
 			}
 			applyTextStyleToItem(item, style)

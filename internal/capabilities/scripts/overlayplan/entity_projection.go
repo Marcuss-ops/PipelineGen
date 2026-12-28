@@ -177,34 +177,31 @@ func AggregateEntityResult(segments []scriptpkg.VidRushSegmentResult) *scriptpkg
 }
 
 // unifySurnameOnlyPersons collapses a surname-only PERSON onto the unique
-// grounded full name that ends with that surname anywhere in the run. The
-// same-segment expansion cannot see scenes that mention only the surname
-// ("Stasi" in scene 03 and 10); this pass closes that gap without inventing an
-// identity: with zero or multiple full-name candidates the surname stays
-// untouched.
+// grounded full name that ends with that surname anywhere in the run. It
+// recognizes a two-token surname when the first token is a known surname
+// particle (for example "De Filippi"). With zero or multiple full-name
+// candidates the surface stays untouched.
 func unifySurnameOnlyPersons(persons []scriptpkg.Entity) []scriptpkg.Entity {
 	fullBySurname := make(map[string]map[string]string)
 	for _, person := range persons {
 		fields := strings.Fields(strings.TrimSpace(person.Value))
-		if len(fields) < 2 {
+		if len(fields) < 2 || surnameOnlyName(fields) {
 			continue
-		}
-		surname := normalizePersonToken(fields[len(fields)-1])
-		if surname == "" {
-			continue
-		}
-		if fullBySurname[surname] == nil {
-			fullBySurname[surname] = make(map[string]string)
 		}
 		full := strings.Join(fields, " ")
-		fullBySurname[surname][strings.ToLower(full)] = full
+		for _, surname := range personSurnameKeys(fields) {
+			if fullBySurname[surname] == nil {
+				fullBySurname[surname] = make(map[string]string)
+			}
+			fullBySurname[surname][strings.ToLower(full)] = full
+		}
 	}
 	out := make([]scriptpkg.Entity, 0, len(persons))
 	seen := make(map[string]int, len(persons))
 	for _, person := range persons {
 		fields := strings.Fields(strings.TrimSpace(person.Value))
-		if len(fields) == 1 {
-			if names := fullBySurname[normalizePersonToken(fields[0])]; len(names) == 1 {
+		if surnameOnlyName(fields) {
+			if names := fullBySurname[normalizedPersonSuffix(fields)]; len(names) == 1 {
 				for _, full := range names {
 					person.Value = full
 				}
@@ -221,6 +218,50 @@ func unifySurnameOnlyPersons(persons []scriptpkg.Entity) []scriptpkg.Entity {
 		out = append(out, person)
 	}
 	return out
+}
+
+var surnameParticles = map[string]struct{}{
+	"da": {}, "de": {}, "del": {}, "della": {}, "di": {}, "dos": {}, "du": {},
+	"la": {}, "le": {}, "van": {}, "von": {},
+}
+
+func surnameOnlyName(fields []string) bool {
+	if len(fields) == 1 {
+		return true
+	}
+	if len(fields) != 2 {
+		return false
+	}
+	_, ok := surnameParticles[normalizePersonToken(fields[0])]
+	return ok
+}
+
+func normalizedPersonSuffix(fields []string) string {
+	if len(fields) == 0 {
+		return ""
+	}
+	if len(fields) == 2 && surnameOnlyName(fields) {
+		return normalizePersonToken(fields[0]) + " " + normalizePersonToken(fields[1])
+	}
+	return normalizePersonToken(fields[len(fields)-1])
+}
+
+func personSurnameKeys(fields []string) []string {
+	if len(fields) < 2 {
+		return nil
+	}
+	last := normalizePersonToken(fields[len(fields)-1])
+	if last == "" {
+		return nil
+	}
+	keys := []string{last}
+	if len(fields) >= 2 {
+		particle := normalizePersonToken(fields[len(fields)-2])
+		if _, ok := surnameParticles[particle]; ok {
+			keys = append(keys, particle+" "+last)
+		}
+	}
+	return keys
 }
 
 // dateMonthNumbers is the calendar vocabulary of the projection: month names
@@ -499,11 +540,12 @@ func capitalizeFirstRune(value string) string {
 	return string(runes)
 }
 
-// DropSurnameOnlyAnnotationDuplicates removes a one-token PERSON annotation
+// DropSurnameOnlyAnnotationDuplicates removes a surname-only PERSON annotation
 // when exactly one grounded multi-token PERSON in the run ends with that
-// token. The full name is already spoken and annotated elsewhere; keeping the
-// surname-only copy would mint a second identity and an extra entity card.
-// With zero or multiple candidate full names the surname is preserved.
+// surname. Two-token surnames beginning with a recognized particle are also
+// treated as surname-only. The full name is already spoken and annotated
+// elsewhere; keeping the shorter copy would mint a second identity and an
+// extra entity card. With zero or multiple candidate full names it is kept.
 func DropSurnameOnlyAnnotationDuplicates(annotations map[int]*scriptpkg.SceneAnnotations) {
 	fullBySurname := make(map[string]map[string]struct{})
 	for _, ann := range annotations {
@@ -519,17 +561,15 @@ func DropSurnameOnlyAnnotationDuplicates(annotations map[int]*scriptpkg.SceneAnn
 				name = strings.TrimSpace(entity.Text)
 			}
 			fields := strings.Fields(name)
-			if len(fields) < 2 {
+			if len(fields) < 2 || surnameOnlyName(fields) {
 				continue
 			}
-			surname := normalizePersonToken(fields[len(fields)-1])
-			if surname == "" {
-				continue
+			for _, surname := range personSurnameKeys(fields) {
+				if fullBySurname[surname] == nil {
+					fullBySurname[surname] = make(map[string]struct{})
+				}
+				fullBySurname[surname][strings.ToLower(strings.Join(fields, " "))] = struct{}{}
 			}
-			if fullBySurname[surname] == nil {
-				fullBySurname[surname] = make(map[string]struct{})
-			}
-			fullBySurname[surname][strings.ToLower(strings.Join(fields, " "))] = struct{}{}
 		}
 	}
 	for _, ann := range annotations {
@@ -544,8 +584,8 @@ func DropSurnameOnlyAnnotationDuplicates(annotations map[int]*scriptpkg.SceneAnn
 					name = strings.TrimSpace(entity.Text)
 				}
 				fields := strings.Fields(name)
-				if len(fields) == 1 {
-					if names := fullBySurname[normalizePersonToken(fields[0])]; len(names) == 1 {
+				if surnameOnlyName(fields) {
+					if names := fullBySurname[normalizedPersonSuffix(fields)]; len(names) == 1 {
 						continue
 					}
 				}
@@ -557,6 +597,29 @@ func DropSurnameOnlyAnnotationDuplicates(annotations map[int]*scriptpkg.SceneAnn
 		// and must still be able to add a place from the same text.
 		ann.PrimaryEntities = kept
 	}
+}
+
+// DropSurnameOnlyAnnotationDuplicatesForLanguage applies the run-wide
+// unambiguous surname rule to one language's scene annotations. It changes
+// entity candidates only; the authored scene text and spoken timing remain
+// untouched. Keeping this at the annotation boundary makes the entity
+// timeline, portrait lookup and BrainRust request consume the same identity
+// set instead of letting a later surname-only card reappear in another lane.
+func DropSurnameOnlyAnnotationDuplicatesForLanguage(scenes []contract.Scene, language, sourceLanguage contract.Language) {
+	annotations := make(map[int]*scriptpkg.SceneAnnotations, len(scenes))
+	for index := range scenes {
+		scene := &scenes[index]
+		if language == sourceLanguage || (sourceLanguage == "" && language == "") {
+			if scene.Annotations != nil {
+				annotations[index] = scene.Annotations
+			}
+			continue
+		}
+		if localized := scene.LocalizedAnnotations[language]; localized != nil {
+			annotations[index] = localized
+		}
+	}
+	DropSurnameOnlyAnnotationDuplicates(annotations)
 }
 
 // ProjectEntityCompatibility restores the legacy wire surfaces consumed by

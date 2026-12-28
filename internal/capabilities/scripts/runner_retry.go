@@ -2,12 +2,11 @@ package scriptgeneration
 
 import (
 	"errors"
-	"strings"
-
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/mediapreflight"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"strings"
 )
 
 // ErrFinalAudioLocalArtifactMissing marks the one deterministic local-file

@@ -22,15 +22,14 @@ package scriptgeneration
 
 import (
 	"fmt"
-	"log"
-	"strings"
-
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/channelprofile"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaregistry"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlayplan"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"log"
+	"strings"
 )
 
 // BuildGenerateRequest is the sole canonical builder for
@@ -66,7 +65,6 @@ func BuildGenerateRequest(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 			return contract.GenerateRequest{}, fmt.Errorf("scriptgeneration: idempotency key is required when the item has no episode identity")
 		}
 	}
-
 	item, err := normalizeBuilderItem(env, idempotencyKey)
 	if err != nil {
 		return contract.GenerateRequest{}, err
@@ -92,22 +90,18 @@ func BuildGenerateRequest(env *scriptpkg.GenerationEnvelopeV2, idempotencyKey st
 	// schema boundary instead of silently merging two sources of truth.
 
 	source := buildBuilderSource(item)
-
 	languages, sourceLang, err := resolveBuilderTranslation(item)
 	if err != nil {
 		return contract.GenerateRequest{}, err
 	}
-
 	generateTimeline, audio, err := resolveBuilderAudio(item, languages, sourceLang)
 	if err != nil {
 		return contract.GenerateRequest{}, err
 	}
-
 	mapCfg, err := resolveBuilderMapConfig(item)
 	if err != nil {
 		return contract.GenerateRequest{}, err
 	}
-
 	req := buildGenerateRequestCore(item, env, idempotencyKey, source, languages, sourceLang, mapCfg)
 	req.IdempotencyKeySource = idempotencyKeySource
 	req.GenerationItemID = strings.TrimSpace(item.ID)
@@ -216,6 +210,7 @@ func buildGenerateRequestCore(item scriptpkg.GenerationItemV2, env *scriptpkg.Ge
 		MaxMapOverlays:                 item.MaxMapOverlays,
 		MaxImageOverlays:               item.MaxImageOverlays,
 		EditorialGatePolicy:            strings.ToLower(strings.TrimSpace(item.EditorialGatePolicy)),
+		EditorialAcceptanceProfile:     strings.ToLower(strings.TrimSpace(item.EditorialAcceptanceProfile)),
 		MinVisualMomentsPerScene:       item.MinVisualMomentsPerScene,
 		EditorialDensity:               strings.TrimSpace(item.EditorialDensity),
 		AnimationCounts:                cloneAnimationCounts(item.AnimationCounts),

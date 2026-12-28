@@ -35,15 +35,16 @@ const HeavyPhrasePriorityDefault = 0.85
 type OverlayCanvasSpec struct {
 	// EditorialGatePolicy is the optional per-job override; empty preserves
 	// the operator policy configured on the PipelineGen process.
-	EditorialGatePolicy      string
-	MinVisualMomentsPerScene int
-	Width                    int
-	Height                   int
-	FPSNum                   int
-	FPSDen                   int
-	ForegroundScalePercent   int
-	Background               *capmodel.OverlayBackground
-	Style                    *scriptpkg.OverlayStyleSpec
+	EditorialGatePolicy        string
+	EditorialAcceptanceProfile string
+	MinVisualMomentsPerScene   int
+	Width                      int
+	Height                     int
+	FPSNum                     int
+	FPSDen                     int
+	ForegroundScalePercent     int
+	Background                 *capmodel.OverlayBackground
+	Style                      *scriptpkg.OverlayStyleSpec
 	// OutputProfileID is the RenderingGen certification profile that will
 	// describe the rendered artifact, and therefore the ONE input the sealed
 	// plan derives its media contract from (OverlayPlan.StampOutputProfile).

@@ -351,6 +351,9 @@ type GenerationItemV2 struct {
 	// EditorialGatePolicy overrides the server default for this item's sealed
 	// plan. Supported values are warn and strict; empty uses the server policy.
 	EditorialGatePolicy string `json:"editorial_gate_policy,omitempty"`
+	// EditorialAcceptanceProfile opts into versioned constraints evaluated on
+	// visible plan leaves before render work can start.
+	EditorialAcceptanceProfile string `json:"editorial_acceptance_profile,omitempty"`
 	// MinVisualMomentsPerScene asks the editorial gate to enforce an expanded
 	// moment count for every scene. Zero leaves the general gate unchanged.
 	MinVisualMomentsPerScene int `json:"min_visual_moments_per_scene,omitempty"`
@@ -497,8 +500,13 @@ type AnimationDirective struct {
 	Family   string                   `json:"family,omitempty"`
 	// Content pins an exact directive to a visible text value when the same
 	// scene contains several candidates for its target (for example, two dates).
-	Content string         `json:"content,omitempty"`
-	Params  map[string]any `json:"params,omitempty"`
+	Content string `json:"content,omitempty"`
+	// ChainSequenceID and SequenceIndex declare an ordered, exact chain. Every
+	// member shares the ID and has a unique zero-based index. The planner must
+	// preserve this order and the final Go seal verifies it on visible leaves.
+	ChainSequenceID string         `json:"chain_sequence_id,omitempty"`
+	SequenceIndex   int            `json:"sequence_index,omitempty"`
+	Params          map[string]any `json:"params,omitempty"`
 }
 
 // AnimationContractVersion versiona il contratto risolto (P2-6).

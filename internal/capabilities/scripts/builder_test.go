@@ -99,7 +99,7 @@ func TestBuildGenerateRequest_PropagatesLLMIdentity(t *testing.T) {
 
 func TestBuildGenerateRequest_PropagatesEditorialGatePolicy(t *testing.T) {
 	var env scriptpkg.GenerationEnvelopeV2
-	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"test","language":"en","editorial_gate_policy":" STRICT ","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
+	if err := json.Unmarshal([]byte(`{"version":3,"items":[{"title":"test","language":"en","editorial_gate_policy":" STRICT ","editorial_acceptance_profile":" Documentary.V1 ","source":{"type":"text","topic":"topic"}}]}`), &env); err != nil {
 		t.Fatal(err)
 	}
 	got, err := BuildGenerateRequest(&env, "editorial-policy")
@@ -108,6 +108,9 @@ func TestBuildGenerateRequest_PropagatesEditorialGatePolicy(t *testing.T) {
 	}
 	if got.EditorialGatePolicy != "strict" {
 		t.Fatalf("editorial gate policy = %q, want normalized strict", got.EditorialGatePolicy)
+	}
+	if got.EditorialAcceptanceProfile != "documentary.v1" {
+		t.Fatalf("editorial acceptance profile = %q, want normalized documentary.v1", got.EditorialAcceptanceProfile)
 	}
 }
 

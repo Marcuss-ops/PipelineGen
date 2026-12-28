@@ -8,7 +8,6 @@ import (
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlayplan"
-
 	scriptrunner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
@@ -35,10 +34,11 @@ type (
 
 // Exported names that were already public in the root keep their surface.
 var (
-	ApplySemanticResolvedImages            = overlayplan.ApplySemanticResolvedImages
-	CompileOverlayPlanFromGenerationResult = overlayplan.CompileOverlayPlanFromGenerationResult
-	DiagnosePhraseAnchoring                = overlayplan.DiagnosePhraseAnchoring
-	ProjectSegmentAnnotations              = overlayplan.ProjectSegmentAnnotations
+	ApplySemanticResolvedImages                    = overlayplan.ApplySemanticResolvedImages
+	CompileOverlayPlanFromGenerationResult         = overlayplan.CompileOverlayPlanFromGenerationResult
+	DropSurnameOnlyAnnotationDuplicatesForLanguage = overlayplan.DropSurnameOnlyAnnotationDuplicatesForLanguage
+	DiagnosePhraseAnchoring                        = overlayplan.DiagnosePhraseAnchoring
+	ProjectSegmentAnnotations                      = overlayplan.ProjectSegmentAnnotations
 )
 
 // Internal seams keep the historical lower-case root names so no root call

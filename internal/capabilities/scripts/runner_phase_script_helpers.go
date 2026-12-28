@@ -3,13 +3,11 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
-	"strings"
-
-	"go.uber.org/zap"
-
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
+	"go.uber.org/zap"
+	"strings"
 )
 
 // buildSceneAnalysisInputs locates each body scene verbatim in the transcript
@@ -307,7 +305,6 @@ func (r *Runner) runNormalizePhase(ctx context.Context, runID string, exec Execu
 		r.failRunWithRetry(ctx, runID, StageNormalizing, err)
 		return false
 	}
-
 	return true
 }
 

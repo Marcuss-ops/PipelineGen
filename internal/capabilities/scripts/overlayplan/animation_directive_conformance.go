@@ -2,6 +2,7 @@ package overlayplan
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
@@ -40,6 +41,73 @@ func ValidateExactAnimationDirectives(plan *capmodel.OverlayPlan, directives []s
 		}
 		if matches != 1 {
 			return fmt.Errorf("exact animation directive %d (scene=%q target=%q content=%q motion=%q) matched %d visible plan leaves; want exactly one", index, directive.SceneRef, directive.Target, strings.TrimSpace(directive.Content), directive.MotionID, matches)
+		}
+	}
+	return validateExactChainSequences(plan, directives)
+}
+
+type exactChainMember struct {
+	index   int
+	content string
+	scene   string
+}
+
+// validateExactChainSequences checks declared ordered date/number members
+// against one visible chain. Proximity coalescing may add other chains, but it
+// cannot substitute a nearby event for a requested sequence member.
+func validateExactChainSequences(plan *capmodel.OverlayPlan, directives []scriptpkg.AnimationDirective) error {
+	groups := make(map[string][]exactChainMember)
+	for _, directive := range directives {
+		id := strings.TrimSpace(directive.ChainSequenceID)
+		if id == "" {
+			continue
+		}
+		if directive.Mode != scriptpkg.AnimationDirectiveExact || strings.TrimSpace(directive.SceneRef) == "" || strings.TrimSpace(directive.Content) == "" {
+			return fmt.Errorf("exact chain sequence %q requires exact members with scene_ref and content", id)
+		}
+		groups[id] = append(groups[id], exactChainMember{index: directive.SequenceIndex, content: strings.TrimSpace(directive.Content), scene: strings.TrimSpace(directive.SceneRef)})
+	}
+	for id, members := range groups {
+		sort.Slice(members, func(i, j int) bool { return members[i].index < members[j].index })
+		for index, member := range members {
+			if member.index != index {
+				return fmt.Errorf("exact chain sequence %q has duplicate or non-contiguous sequence_index values", id)
+			}
+			if member.scene != members[0].scene {
+				return fmt.Errorf("exact chain sequence %q crosses scenes (%q and %q)", id, members[0].scene, member.scene)
+			}
+		}
+		if len(members) < 2 {
+			return fmt.Errorf("exact chain sequence %q requires at least two members", id)
+		}
+		found := false
+		if plan != nil {
+			for _, item := range plan.Items {
+				if strings.TrimSpace(item.SceneID) != members[0].scene {
+					continue
+				}
+				segments, ok := item.Segments()
+				if !ok || len(segments) < len(members) {
+					continue
+				}
+				cursor := 0
+				for _, segment := range segments {
+					if cursor < len(members) && strings.EqualFold(strings.TrimSpace(segment.Text), members[cursor].content) {
+						cursor++
+					}
+				}
+				if cursor == len(members) {
+					found = true
+					break
+				}
+			}
+		}
+		if !found {
+			contents := make([]string, len(members))
+			for index, member := range members {
+				contents[index] = member.content
+			}
+			return fmt.Errorf("exact chain sequence %q is not present in order in one visible chain: %s", id, strings.Join(contents, " -> "))
 		}
 	}
 	return nil

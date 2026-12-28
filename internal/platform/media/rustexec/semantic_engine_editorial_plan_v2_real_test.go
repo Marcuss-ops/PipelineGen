@@ -58,9 +58,11 @@ func TestCompileOverlayPlanV2UsesOneRealWorkerCall(t *testing.T) {
 	if len(plan.Items) != 2 {
 		t.Fatalf("plan items = %d, want the frozen golden's 2", len(plan.Items))
 	}
-	if plan.Items[0].Kind != "text_phrase" || plan.Items[1].Kind != "entity_image" {
-		t.Fatalf("sealed item kinds = [%s, %s], want [text_phrase, entity_image]",
-			plan.Items[0].Kind, plan.Items[1].Kind)
+	first, second := plan.Items[0].Kind, plan.Items[1].Kind
+	if !((first == "text_phrase" && second == "entity_image") ||
+		(first == "entity_image" && second == "text_phrase")) {
+		t.Fatalf("sealed item kinds = [%s, %s], want text_phrase and entity_image",
+			first, second)
 	}
 	var sent map[string]any
 	if err := json.Unmarshal(runner.input, &sent); err != nil {

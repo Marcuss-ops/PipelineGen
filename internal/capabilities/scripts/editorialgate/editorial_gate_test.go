@@ -59,6 +59,43 @@ func TestGatePassesACompliantPlan(t *testing.T) {
 	}
 }
 
+func TestDocumentaryProfileChecksVisibleLeavesAndImageDigests(t *testing.T) {
+	items := []capmodel.OverlayItem{
+		{ID: "phrase-1", Kind: "text_phrase", Params: map[string]any{"font_family": "inter"}},
+		{ID: "phrase-2", Kind: "text_phrase", Params: map[string]any{"font_family": "inter"}},
+		{ID: "maria", Kind: "entity_image", EntityID: "maria-de-filippi", CaptionFontFamily: "inter", AssetRefs: []capmodel.OverlayAssetRef{{SHA256: strings.Repeat("a", 64)}}},
+		{ID: "maurizio", Kind: "entity_image", EntityID: "maurizio-costanzo", CaptionFontFamily: "inter", AssetRefs: []capmodel.OverlayAssetRef{{SHA256: strings.Repeat("b", 64)}}},
+	}
+	report := Evaluate(Config{Policy: PolicyStrict, AcceptanceProfile: ProfileDocumentaryV1, DurationMS: 100_000, Items: items})
+	if report.AcceptanceProfile != ProfileDocumentaryV1 || report.EvidenceStage != "sealed_plan" {
+		t.Fatalf("profile evidence metadata = %+v", report)
+	}
+	for _, rule := range []string{"important_phrase_leaves", "no_chapter_or_bullet_leaves", "uniform_text_font", "distinct_entity_image_digests"} {
+		for _, item := range report.Criteria {
+			if item.Name == rule && item.Status != StatusPass {
+				t.Fatalf("%s = %+v, want pass", rule, item)
+			}
+		}
+	}
+
+	items[3].AssetRefs[0].SHA256 = strings.Repeat("a", 64)
+	items[1].Params["font_family"] = "oswald"
+	title := card("title", "scene_title", "SCENE_TITLE", "scene-1", 0, 1000, map[string]any{"editorial_role": "chapter_title", "font_family": "inter"})
+	items = append(items, title)
+	failing := Evaluate(Config{AcceptanceProfile: ProfileDocumentaryV1, DurationMS: 100_000, Items: items})
+	failed := map[string]bool{}
+	for _, item := range failing.Criteria {
+		if item.Status == StatusFail {
+			failed[item.Name] = true
+		}
+	}
+	for _, rule := range []string{"no_chapter_or_bullet_leaves", "uniform_text_font", "distinct_entity_image_digests"} {
+		if !failed[rule] {
+			t.Fatalf("mutated documentary plan did not fail %s: %+v", rule, failing.Criteria)
+		}
+	}
+}
+
 // The r78 baseline: 14.64% coverage and a 59.64 s hole. The gate must report
 // both numbers instead of accepting the plan.
 func TestGateFailsCoverageAndGap(t *testing.T) {

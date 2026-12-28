@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"testing"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -33,6 +34,22 @@ func TestAggregateEntityResultClassifiesExactlyOnce(t *testing.T) {
 	assert.Equal(t, []scriptpkg.Entity{{Value: "Jackie Chan", Type: "PERSON", Score: 0.95}}, agg.Persons)
 	assert.Equal(t, []scriptpkg.Entity{{Value: "Hong Kong", Type: "LOCATION", Score: 0.9}, {Value: "London", Type: "CITY", Score: 0.8}}, agg.Places)
 	assert.Equal(t, []scriptpkg.Entity{{Value: "martial arts", Type: "CONCEPT", Score: 0.85}, {Value: "filmmaking", Type: "CONCEPT", Score: 0.7}}, agg.Concepts)
+}
+
+func TestDropSurnameOnlyAnnotationDuplicatesIsWiredPerLanguage(t *testing.T) {
+	scenes := []contract.Scene{
+		{Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{Type: "PERSON", CanonicalName: "Maria De Filippi"}}},
+			LocalizedAnnotations: map[contract.Language]*scriptpkg.SceneAnnotations{"en": {PrimaryEntities: []scriptpkg.AnnotatedEntity{{Type: "PERSON", CanonicalName: "Maria De Filippi"}}}}},
+		{Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{Type: "PERSON", CanonicalName: "De Filippi"}}},
+			LocalizedAnnotations: map[contract.Language]*scriptpkg.SceneAnnotations{"en": {PrimaryEntities: []scriptpkg.AnnotatedEntity{{Type: "PERSON", CanonicalName: "De Filippi"}}}}},
+	}
+
+	DropSurnameOnlyAnnotationDuplicatesForLanguage(scenes, contract.Language("it"), contract.Language("it"))
+	require.Empty(t, scenes[1].Annotations.PrimaryEntities, "source annotations should share one full-person identity across scenes")
+	require.Len(t, scenes[1].LocalizedAnnotations["en"].PrimaryEntities, 1, "another language must remain unchanged")
+
+	DropSurnameOnlyAnnotationDuplicatesForLanguage(scenes, contract.Language("en"), contract.Language("it"))
+	require.Empty(t, scenes[1].LocalizedAnnotations["en"].PrimaryEntities, "localized annotations should use the same run-wide identity rule")
 }
 
 // TestAggregateEntityResultNilWhenEmpty certifies the aggregate is nil (not an
@@ -103,6 +120,18 @@ func TestAggregateEntityResultUnifiesSurnameAcrossSegments(t *testing.T) {
 	agg := aggregateEntityResult(segments)
 	require.NotNil(t, agg)
 	assert.Equal(t, []scriptpkg.Entity{{Value: "Alberto Stasi", Type: "PERSON", Score: 0.95}}, agg.Persons)
+}
+
+func TestAggregateEntityResultUnifiesCompoundSurnameAcrossScenes(t *testing.T) {
+	segments := []scriptpkg.VidRushSegmentResult{
+		{SegmentID: "seg-0", Text: "Maria De Filippi ha iniziato in televisione.",
+			Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{Value: "Maria De Filippi", Type: "PERSON", Confidence: 0.95}}}},
+		{SegmentID: "seg-1", Text: "De Filippi ha poi condotto altri programmi.",
+			Insights: scriptpkg.SegmentInsights{Entities: []scriptpkg.ExtractedEntity{{Value: "De Filippi", Type: "PERSON", Confidence: 0.9}}}},
+	}
+	agg := aggregateEntityResult(segments)
+	require.NotNil(t, agg)
+	assert.Equal(t, []scriptpkg.Entity{{Value: "Maria De Filippi", Type: "PERSON", Score: 0.95}}, agg.Persons)
 }
 
 // TestAggregateEntityResultKeepsAmbiguousSurname certifies the fail-safe: two

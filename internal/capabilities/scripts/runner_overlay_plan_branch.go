@@ -34,10 +34,6 @@ package scriptgeneration
 import (
 	"context"
 	"fmt"
-	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
-	"strings"
-	"sync"
-
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
@@ -50,7 +46,10 @@ import (
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"go.uber.org/zap"
+	"strings"
+	"sync"
 )
 
 // overlayOutputProfileID is the ONE request-to-profile mapping for the overlay
@@ -213,6 +212,7 @@ func (r *Runner) computeOverlayPlanProjection(ctx context.Context, runID string,
 	canvas.MapsOnly = req.MapsOnly
 	canvas.MaxImageOverlays = req.MaxImageOverlays
 	canvas.EditorialGatePolicy = req.EditorialGatePolicy
+	canvas.EditorialAcceptanceProfile = req.EditorialAcceptanceProfile
 	canvas.MinVisualMomentsPerScene = req.MinVisualMomentsPerScene
 	canvas.AnimationCounts = cloneAnimationCounts(req.AnimationCounts)
 	canvas.AnimationContractVersion = req.AnimationContractVersion
@@ -517,14 +517,12 @@ func hasFixedMediaScene(scenes []contract.Scene) bool {
 // read-only pointer documents (plans, bundles, annotations) are shared because
 // nothing mutates them during the audio phase.
 type OverlayPlanningInput struct {
-	RunID   string
-	JobID   string
-	Project string
-
-	Scenes         []contract.Scene
-	ResolvedScenes []contract.ResolvedScene
-	Audio          contract.AudioOutput
-
+	RunID                    string
+	JobID                    string
+	Project                  string
+	Scenes                   []contract.Scene
+	ResolvedScenes           []contract.ResolvedScene
+	Audio                    contract.AudioOutput
 	Title                    string
 	SourceLanguage           contract.Language
 	Output                   contract.GenerateOutput
@@ -541,19 +539,17 @@ type OverlayPlanningInput struct {
 	OverlayImages            []scriptpkg.OverlayImageAsset
 	Artifacts                *contract.GenerateArtifacts
 	Entities                 *scriptpkg.EntityResult
-
-	SemanticConsolidation  *contract.SemanticVisualConsolidation
-	SemanticProductionPlan *contract.SemanticProductionPlan
-	SemanticRenderBundle   *capabilityoverlay.SemanticRenderBundleV1
-
-	OverlayPlan            *capmodel.OverlayPlan
-	LocalizedOverlayPlans  map[contract.Language]*capmodel.OverlayPlan
-	OverlayPlanIntake      *capmodel.OverlayPlanIntake
-	PhraseOverlayBudget    *capabilityoverlay.PhraseOverlayBudget
-	TimingProjectionSkips  []contract.TimingProjectionSkip
-	OverlayAudit           *contract.OverlayAudit
-	OverlayIntents         []capmodel.OverlayIntent
-	ResolvedOverlayIntents []capmodel.OverlayIntent
+	SemanticConsolidation    *contract.SemanticVisualConsolidation
+	SemanticProductionPlan   *contract.SemanticProductionPlan
+	SemanticRenderBundle     *capabilityoverlay.SemanticRenderBundleV1
+	OverlayPlan              *capmodel.OverlayPlan
+	LocalizedOverlayPlans    map[contract.Language]*capmodel.OverlayPlan
+	OverlayPlanIntake        *capmodel.OverlayPlanIntake
+	PhraseOverlayBudget      *capabilityoverlay.PhraseOverlayBudget
+	TimingProjectionSkips    []contract.TimingProjectionSkip
+	OverlayAudit             *contract.OverlayAudit
+	OverlayIntents           []capmodel.OverlayIntent
+	ResolvedOverlayIntents   []capmodel.OverlayIntent
 }
 
 // newOverlayPlanningInput copies the plan facts out of the durable result.

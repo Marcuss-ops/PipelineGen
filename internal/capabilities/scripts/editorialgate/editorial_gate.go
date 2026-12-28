@@ -28,6 +28,8 @@ const (
 	PolicyRepairThenWarn = "repair_then_warn"
 )
 
+const ProfileDocumentaryV1 = "documentary.v1"
+
 // SchemaVersion is the wire version of the persisted report.
 const SchemaVersion = "editorial-gate.v1"
 
@@ -52,7 +54,8 @@ var ErrEditorialQualityGate = errors.New("editorial quality gate failed")
 // Config is everything the gate needs, all of it already certified upstream.
 type Config struct {
 	// Policy is PolicyWarn (default) or PolicyStrict.
-	Policy string
+	Policy            string
+	AcceptanceProfile string
 	// DurationMS is the plan extent. Zero derives it from the items.
 	DurationMS int64
 	Items      []capmodel.OverlayItem
@@ -96,6 +99,8 @@ type Criterion struct {
 type Report struct {
 	SchemaVersion         string         `json:"schema_version"`
 	Policy                string         `json:"policy"`
+	AcceptanceProfile     string         `json:"acceptance_profile,omitempty"`
+	EvidenceStage         string         `json:"evidence_stage"`
 	Status                string         `json:"status"`
 	CoveragePercent       float64        `json:"coverage_percent"`
 	MaxGapMS              int64          `json:"max_gap_ms"`
@@ -161,7 +166,7 @@ func (cfg Config) normalized() Config {
 // Evaluate measures the sealed plan against the editorial contract.
 func Evaluate(cfg Config) Report {
 	cfg = cfg.normalized()
-	report := Report{SchemaVersion: SchemaVersion, Policy: cfg.Policy, Status: StatusPass, AutoRepairedGaps: cfg.AutoRepairedGaps}
+	report := Report{SchemaVersion: SchemaVersion, Policy: cfg.Policy, Status: StatusPass, AutoRepairedGaps: cfg.AutoRepairedGaps, AcceptanceProfile: strings.TrimSpace(cfg.AcceptanceProfile), EvidenceStage: "sealed_plan"}
 
 	intervals := coverageIntervals(cfg.Items)
 	planEndMS := cfg.DurationMS
@@ -262,6 +267,9 @@ func Evaluate(cfg Config) Report {
 			detail,
 		))
 	}
+	if cfg.AcceptanceProfile != "" {
+		report.Criteria = append(report.Criteria, acceptanceProfileCriteria(cfg.AcceptanceProfile, cfg.Items)...)
+	}
 
 	for _, entry := range report.Criteria {
 		if entry.Status != StatusFail {
@@ -283,6 +291,132 @@ func criterion(name string, value, threshold float64, ok bool, detail string) Cr
 		status = StatusFail
 	}
 	return Criterion{Name: name, Status: status, Value: round2(value), Threshold: threshold, Detail: detail}
+}
+
+type visibleEditorialLeaf struct {
+	kind       string
+	role       string
+	fontFamily string
+	entity     bool
+	digests    []string
+}
+
+func acceptanceProfileCriteria(profile string, items []capmodel.OverlayItem) []Criterion {
+	profile = strings.ToLower(strings.TrimSpace(profile))
+	if profile != ProfileDocumentaryV1 {
+		return []Criterion{criterion("acceptance_profile", 0, 1, false, "unsupported profile "+profile)}
+	}
+	leaves := visibleEditorialLeaves(items)
+	phrases := 0
+	forbidden := make([]string, 0)
+	fonts := make(map[string]struct{})
+	missingFont := 0
+	imageDigests := make(map[string]struct{})
+	for _, leaf := range leaves {
+		kind := strings.ToLower(leaf.kind)
+		role := strings.ToLower(leaf.role)
+		if strings.Contains(kind, "phrase") && !strings.Contains(role, "chapter") && !strings.Contains(role, "bullet") {
+			phrases++
+		}
+		if strings.Contains(kind, "chapter") || strings.Contains(kind, "scene_title") || strings.Contains(role, "chapter") || strings.Contains(role, "bullet") {
+			forbidden = append(forbidden, leaf.kind+"/"+leaf.role)
+		}
+		if editorialTextLeaf(leaf.kind, leaf.role) {
+			family := strings.ToLower(strings.TrimSpace(leaf.fontFamily))
+			if family == "" {
+				missingFont++
+			} else {
+				fonts[family] = struct{}{}
+			}
+		}
+		if leaf.entity {
+			for _, digest := range leaf.digests {
+				if digest = strings.ToLower(strings.TrimSpace(digest)); digest != "" {
+					imageDigests[digest] = struct{}{}
+				}
+			}
+		}
+	}
+	fontOK := len(fonts) == 1 && missingFont == 0
+	fontDetail := fmt.Sprintf("families=%v missing=%d", sortedSet(fonts), missingFont)
+	return []Criterion{
+		criterion("important_phrase_leaves", float64(phrases), 2, phrases >= 2, fmt.Sprintf("visible standalone phrases=%d", phrases)),
+		criterion("no_chapter_or_bullet_leaves", float64(len(forbidden)), 0, len(forbidden) == 0, strings.Join(forbidden, ", ")),
+		criterion("uniform_text_font", float64(len(fonts)), 1, fontOK, fontDetail),
+		criterion("distinct_entity_image_digests", float64(len(imageDigests)), 2, len(imageDigests) >= 2, fmt.Sprintf("unique entity image SHA-256 digests=%d", len(imageDigests))),
+	}
+}
+
+func visibleEditorialLeaves(items []capmodel.OverlayItem) []visibleEditorialLeaf {
+	leaves := make([]visibleEditorialLeaf, 0, len(items))
+	for _, item := range items {
+		if segments, ok := item.Segments(); ok && len(segments) > 0 {
+			for _, segment := range segments {
+				leaves = append(leaves, visibleEditorialLeaf{
+					kind: segment.Kind, role: editorialRole(segment.Params),
+					fontFamily: editorialFont(segment.CaptionFontFamily, segment.Style, segment.Params),
+					entity:     strings.Contains(strings.ToLower(segment.Kind), "entity") || strings.TrimSpace(segment.EntityID) != "",
+					digests:    editorialDigests(segment.Assets),
+				})
+			}
+			continue
+		}
+		leaves = append(leaves, visibleEditorialLeaf{
+			kind: item.Kind, role: editorialRole(item.Params),
+			fontFamily: editorialFont(item.CaptionFontFamily, item.Style, item.Params),
+			entity:     strings.Contains(strings.ToLower(item.Kind), "entity") || strings.TrimSpace(item.EntityID) != "" || item.EntityRef != nil,
+			digests:    editorialDigests(item.AssetRefs),
+		})
+	}
+	return leaves
+}
+
+func editorialRole(params map[string]any) string {
+	if params == nil {
+		return ""
+	}
+	role, _ := params["editorial_role"].(string)
+	return strings.TrimSpace(role)
+}
+
+func editorialFont(caption string, style, params map[string]any) string {
+	if strings.TrimSpace(caption) != "" {
+		return strings.TrimSpace(caption)
+	}
+	for _, source := range []map[string]any{style, params} {
+		if source == nil {
+			continue
+		}
+		if family, ok := source["font_family"].(string); ok && strings.TrimSpace(family) != "" {
+			return strings.TrimSpace(family)
+		}
+	}
+	return ""
+}
+
+func editorialTextLeaf(kind, role string) bool {
+	kind = strings.ToLower(strings.TrimSpace(kind))
+	role = strings.ToLower(strings.TrimSpace(role))
+	return strings.Contains(kind, "phrase") || kind == "number" || kind == "timeline_date" || kind == "entity_card" || kind == "lower_third" || strings.Contains(role, "bullet") || strings.Contains(role, "title")
+}
+
+func editorialDigests(refs []capmodel.OverlayAssetRef) []string {
+	out := make([]string, 0, len(refs))
+	for _, ref := range refs {
+		if digest := strings.TrimSpace(ref.SHA256); digest != "" {
+			out = append(out, digest)
+		}
+	}
+	return out
+}
+
+func sortedSet(values map[string]struct{}) []string {
+	out := make([]string, 0, len(values))
+	for value := range values {
+		out = append(out, value)
+	}
+	sort.Strings(out)
+	return out
 }
 
 func round2(value float64) float64 {

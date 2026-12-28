@@ -283,6 +283,7 @@ func editorialGateConfig(result *contract.GenerateResult, language contract.Lang
 	}
 	return editorialgate.Config{
 		Policy:                   editorialGatePolicy(canvas.EditorialGatePolicy),
+		AcceptanceProfile:        strings.TrimSpace(canvas.EditorialAcceptanceProfile),
 		DurationMS:               plan.DurationMS,
 		Items:                    plan.Items,
 		SceneIDs:                 sceneIDs,

@@ -1087,6 +1087,13 @@ non-empty value is rejected with an explicit error, so callers must migrate.
 Historical plans that already carry the legacy wire remain readable by
 RenderingGen.
 
+An exact timeline sequence uses `chain_sequence_id` plus a zero-based,
+contiguous `sequence_index` on each `mode: "exact"` member. All members must
+name one scene and unique visible content. The planner reserves those members
+before proximity coalescing; the final plan seal rejects a missing, reordered,
+or substituted member. This requests an ordered chain only for items already
+grounded in the plan; it does not invent an event or move a date between scenes.
+
 `random_light_leak_on_clip_start: true` adds a short certified light-leak
 overlay centred on each real video cut (synthetic freeze tails are skipped), so
 half of it plays over the outgoing clip's last frames and half over the
@@ -1318,6 +1325,13 @@ bridge word budgets: `warn` (the default) reports them in preflight/runtime
 warnings and continues, while `strict` blocks the payload or compiled plan.
 Technical media checks such as missing files, invalid windows, and failed
 certificates remain fail-closed under either policy.
+
+`editorial_acceptance_profile: "documentary.v1"` adds sealed-plan checks for
+at least two visible important-phrase leaves, no chapter or bullet leaves, one
+font family across visible text, and at least two distinct entity-image
+SHA-256 digests. Its report identifies `evidence_stage: "sealed_plan"`; this is
+pre-render evidence and does not certify the decoded final MP4 or its Drive
+copy. Unknown profile IDs fail closed.
 
 `max_overlays_per_scene` caps selected overlay items in each scene before
 composition. For example, `2` retains at most two items per scene. Nearby
