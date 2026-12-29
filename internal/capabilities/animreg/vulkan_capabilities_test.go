@@ -9,7 +9,7 @@ func TestQuarantinedMotionsAreNotAutomaticallySelectable(t *testing.T) {
 		"text_3d_camera_push", "text_3d_double_axis_reveal", "text_3d_orbit_lock",
 		"text_3d_perspective_drop", "text_3d_pitch_lift", "text_3d_roll_depth",
 		"text_3d_tilt_rise", "text_3d_word_cascade", "text_3d_yaw_flip_in",
-		"text_3d_yaw_sweep",
+		"text_3d_yaw_sweep", "typewriter3d_iso_slide_long",
 	} {
 		if reason, unsupported := VulkanUnsupported(motion); !unsupported {
 			t.Fatalf("%s is quarantined but reported supported (reason=%q)", motion, reason)
@@ -21,11 +21,11 @@ func TestQuarantinedMotionsAreNotAutomaticallySelectable(t *testing.T) {
 }
 
 func TestFilterVulkanSupportedKeepsOrderAndReasons(t *testing.T) {
-	kept, excluded := FilterVulkanSupported([]string{"image_focus_push", "image_corner_bloom", "apple_phrase_v2"})
+	kept, excluded := FilterVulkanSupported([]string{"image_focus_push", "image_corner_bloom", "typewriter3d_iso_slide_long", "apple_phrase_v2"})
 	if len(kept) != 2 || kept[0] != "image_focus_push" || kept[1] != "apple_phrase_v2" {
 		t.Fatalf("kept = %v", kept)
 	}
-	if excluded["image_corner_bloom"] == "" {
+	if excluded["image_corner_bloom"] == "" || excluded["typewriter3d_iso_slide_long"] == "" {
 		t.Fatalf("missing exclusion reason: %v", excluded)
 	}
 }
