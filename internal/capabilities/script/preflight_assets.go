@@ -75,6 +75,10 @@ func preflightAssetCheckWithFactErr(req scriptpkg.ClipRequirement, fact AssetPre
 		return check
 	}
 	if !found {
+		if fact.BindingOrphan {
+			check.Problems = []string{"binding media_bindings punta a un asset_id senza riga in media_assets [BRIDGE_ASSET_UNRESOLVED]"}
+			return check
+		}
 		check.Problems = []string{"asset non trovato nel catalogo: nessuna riga in media_assets per l'id (atteso local_path o drive_link) [ASSET_NOT_REGISTERED]"}
 		return check
 	}

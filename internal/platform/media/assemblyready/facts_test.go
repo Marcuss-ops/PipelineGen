@@ -48,6 +48,27 @@ func TestCanonicalFactsAreAssemblyReady(t *testing.T) {
 	}
 }
 
+// P2-01 #139: the copy-only choice is a pure function of the certified facts
+// plus their provenance, and an unmeasured row fails closed instead of being
+// silently accepted or repaired.
+func TestDecideCopyOnlyIsPureAndFailClosed(t *testing.T) {
+	copyOnly, problems := DecideCopyOnly(canonicalFacts(), true)
+	if !copyOnly || len(problems) != 0 {
+		t.Fatalf("canonical measured facts must be copy-only, got copy=%v problems=%v", copyOnly, problems)
+	}
+	if copyOnly, problems := DecideCopyOnly(canonicalFacts(), false); copyOnly || len(problems) == 0 {
+		t.Fatalf("unmeasured facts must fail closed, got copy=%v problems=%v", copyOnly, problems)
+	}
+	facts := canonicalFacts()
+	facts.HasBFrames = 2
+	if copyOnly, problems := DecideCopyOnly(facts, true); copyOnly || len(problems) == 0 {
+		t.Fatalf("B-frames must force re-encode, got copy=%v problems=%v", copyOnly, problems)
+	}
+	if !canonicalFacts().AssemblyReady() {
+		t.Fatal("DecideCopyOnly must not mutate the facts it inspects")
+	}
+}
+
 // The start timestamp is part of the contract: a row whose probe never read
 // the first packet PTS must be refused with the re-index remedy, and a
 // measured non-zero origin must name the value. Regression for d177b02c1.

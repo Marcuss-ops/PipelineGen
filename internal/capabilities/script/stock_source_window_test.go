@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/script/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -21,6 +22,38 @@ func TestStockWindowProblemRefusesWindowLongerThanCertifiedSource(t *testing.T) 
 	}
 	if unknown := stockWindowProblem("pool folder", 0, 4791, 0); unknown != "" {
 		t.Fatalf("an unmeasured pool must stay unverified, not falsely refused: %q", unknown)
+	}
+}
+
+// LEAN-02: negative, empty and out-of-bounds windows are three distinct
+// preflight verdicts, all mapped to a stable 422 code before enqueue.
+func TestStockWindowProblemUsesStableCodesForInvalidRanges(t *testing.T) {
+	cases := []struct {
+		name       string
+		start, end int64
+		want       string
+	}{
+		{"negative", -100, 1000, "SOURCE_RANGE_NEGATIVE"},
+		{"end not after start", 1000, 1000, "SOURCE_RANGE_EMPTY"},
+		{"end before start", 1000, 500, "SOURCE_RANGE_EMPTY"},
+		{"beyond certified", 0, 4791, "STOCK_SOURCE_RANGE_OUT_OF_BOUNDS"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			got := stockWindowProblem("items[0].source", c.start, c.end, 4_041_667)
+			if !strings.Contains(got, c.want) {
+				t.Fatalf("problem = %q, want %q", got, c.want)
+			}
+			if !strings.Contains(got, "items[0].source") {
+				t.Fatalf("problem must name the payload path: %q", got)
+			}
+			if code := contract.GateCodeForMessage(got); code != contract.CodeSourceRange {
+				t.Fatalf("gate code = %q, want %q", code, contract.CodeSourceRange)
+			}
+			if status := contract.Status(contract.GateCodeForMessage(got)); status != 422 {
+				t.Fatalf("status = %d, want 422", status)
+			}
+		})
 	}
 }
 

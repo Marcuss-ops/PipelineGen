@@ -12,6 +12,7 @@ import (
 // submission path.
 const (
 	CodeStockValidation            = "STOCK_VALIDATION_FAILED"
+	CodeSourceRange                = "SOURCE_RANGE_INVALID"
 	CodeDurationBudget             = "DURATION_BUDGET_FAILED"
 	CodeFinalJobCapability         = "FINAL_JOB_CAPABILITY_FAILED"
 	CodeFinalJobHandoffNotWired    = "FINAL_JOB_HANDOFF_NOT_WIRED"
@@ -54,6 +55,8 @@ var gateCodePrefixes = []struct {
 	prefix string
 	code   string
 }{
+	{"STOCK_SOURCE_RANGE_", CodeSourceRange},
+	{"SOURCE_RANGE_", CodeSourceRange},
 	{"DURATION_BUDGET_", CodeDurationBudget},
 	{"FINAL_JOB_CAPABILITY_", CodeFinalJobCapability},
 	{"FINAL_JOB_HANDOFF_", CodeFinalJobHandoffNotWired},
@@ -79,6 +82,7 @@ func GateCodeForMessage(message string) string {
 
 var specs = map[string]ErrorSpec{
 	CodeStockValidation:            {Code: CodeStockValidation, Status: http.StatusUnprocessableEntity},
+	CodeSourceRange:                {Code: CodeSourceRange, Status: http.StatusUnprocessableEntity},
 	CodeDurationBudget:             {Code: CodeDurationBudget, Status: http.StatusUnprocessableEntity},
 	CodeFinalJobCapability:         {Code: CodeFinalJobCapability, Status: http.StatusUnprocessableEntity},
 	CodeFinalJobHandoffNotWired:    {Code: CodeFinalJobHandoffNotWired, Status: http.StatusUnprocessableEntity},

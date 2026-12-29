@@ -349,16 +349,23 @@ func stockBindingKey(kind string) string {
 // Master itself rejects the compiled plan with source_range_out_of_bounds
 // when source_in + source_duration exceeds the asset duration.
 func stockWindowProblem(label string, startMS, endMS, durationUS int64) string {
+	// LEAN-02: reject structurally impossible ranges before the queue with a
+	// stable code and the payload path, independently of whether the catalog
+	// measured a duration. Otherwise a negative start reaches preflight_assets
+	// and comes back later as a misleading asset_not_registered.
+	if startMS < 0 {
+		return fmt.Sprintf("%s: SOURCE_RANGE_NEGATIVE: source_start_ms=%d must be >= 0", label, startMS)
+	}
+	if endMS <= startMS {
+		return fmt.Sprintf("%s: SOURCE_RANGE_EMPTY: source_end_ms=%d must be > source_start_ms=%d", label, endMS, startMS)
+	}
 	if endMS <= 0 || durationUS <= 0 {
-		// No window or no measured duration: the pool gate reports this as
-		// unverified elsewhere; it must not become a false refusal here.
+		// No measured duration: the pool gate reports this as unverified
+		// elsewhere; it must not become a false refusal here.
 		return ""
 	}
 	startUS := startMS * 1000
 	endUS := endMS * 1000
-	if startUS < 0 || endUS <= startUS {
-		return label + ": finestra sorgente non valida (start_ms=" + fmt.Sprint(startMS) + ", end_ms=" + fmt.Sprint(endMS) + ")"
-	}
 	windowUS := endUS - startUS
 	if windowUS <= durationUS+1000 {
 		return ""

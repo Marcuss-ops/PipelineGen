@@ -82,9 +82,11 @@ func (g *scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clip
 			return ""
 		})
 		if measured {
-			ready := facts.AssemblyReady()
+			// P2-01 #139: the copy-only verdict has one pure owner. The
+			// preflight must not re-derive it from a subset of the facts.
+			ready, problems := assemblyready.DecideCopyOnly(facts, measured)
 			videoReady = &ready
-			videoProblems = facts.Deficiencies()
+			videoProblems = problems
 		}
 	}
 	fact := scriptapi.AssetPreflightFact{

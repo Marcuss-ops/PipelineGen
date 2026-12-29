@@ -24,6 +24,7 @@ import (
 )
 
 type stubPreparation struct {
+	calls   int
 	gotPath string
 	gotID   string
 	result  finalization.PublishedArtifact
@@ -31,6 +32,7 @@ type stubPreparation struct {
 }
 
 func (s *stubPreparation) Prepare(_ context.Context, artifact finalization.VerifiedArtifact) (finalization.PublishedArtifact, error) {
+	s.calls++
 	s.gotPath = artifact.LocalPath
 	s.gotID = artifact.ArtifactID
 	if s.err != nil {
@@ -166,6 +168,40 @@ func TestFinalizeDriveDeliveryHandler_PublishesAndReconciles(t *testing.T) {
 // 06: the ephemeral staged copy is removed as soon as Drive confirmed the
 // upload, so <data>/finalize-staging returns to zero instead of accumulating
 // one 200–452 MB file per job.
+// SL-20: a lost outbox lease replays the same event. Recovery must not upload
+// the artifact twice, must not write a second Drive identity and must not
+// append a second copy of the audit sidecar.
+func TestDriveOutboxRecoveryIsIdempotent(t *testing.T) {
+	store, sha, content := stagedDeliveryFixture(t)
+	preparation := &stubPreparation{}
+	mutator := &stubAssetMutator{}
+	handler, err := newFinalizeDriveDeliveryHandler(preparation, mutator, store, nil, "", nil, nil, nil, zap.NewNop())
+	if err != nil {
+		t.Fatal(err)
+	}
+	req := finalization.NewFinalizeDriveDeliveryRequest(finalization.FinalizeDriveDeliveryRequest{
+		JobID: "job-1", AssetID: "job-1:script_json", ArtifactID: "job-1:script_json",
+		Kind: finalization.KindScript, Filename: "script.json", MIMEType: "application/json",
+		SHA256: sha, SizeBytes: int64(len(content)), IdempotencyKey: "job-1:script_json",
+		Requirement: finalization.ArtifactRequirementRequired, StorageKey: sha,
+	})
+	event := deliveryEvent(t, req)
+	for pass := 1; pass <= 2; pass++ {
+		if err := handler.Handle(context.Background(), event); err != nil {
+			t.Fatalf("recovery pass %d: %v", pass, err)
+		}
+	}
+	if preparation.calls != 1 {
+		t.Fatalf("Drive uploads = %d, want exactly 1 across two recovery passes", preparation.calls)
+	}
+	if len(mutator.reconciled) != 1 || mutator.reconciled[0].DriveFileID != "drive-file-9" {
+		t.Fatalf("reconciled Drive identities = %+v, want one drive-file-9", mutator.reconciled)
+	}
+	if len(mutator.patched) != 1 || mutator.patched[0].MetadataPatchJSON == nil {
+		t.Fatalf("audit sidecars = %+v, want exactly one identical patch", mutator.patched)
+	}
+}
+
 func TestFinalizeDriveDeliveryHandler_ReleasesStagedCopyOnceDelivered(t *testing.T) {
 	store, sha, content, root := stagedDeliveryFixtureUnder(t, "finalize-staging")
 	handler, err := newFinalizeDriveDeliveryHandler(&stubPreparation{}, &stubAssetMutator{}, store, nil, root, nil, nil, nil, zap.NewNop())

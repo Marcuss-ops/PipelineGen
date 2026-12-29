@@ -1,6 +1,8 @@
 package contract
 
 import (
+	"time"
+
 	segmentcontract "github.com/Marcuss-ops/PipelineGen/internal/kernel/media/finaljob"
 )
 
@@ -52,6 +54,11 @@ type RemoteFinalJobResult struct {
 	// budget. Only meaningful while the job is pending.
 	Yields int  `json:"yields,omitempty"`
 	Split  bool `json:"split,omitempty"`
+	// SL-05: the retry verdict must be observable in /full. A deferral is a
+	// budgeted wait, not a masked failure; these fields say how much run budget
+	// remained and when the next attempt was scheduled.
+	RetryBudgetRemaining int    `json:"retry_budget_remaining,omitempty"`
+	RetryAt              string `json:"retry_at,omitempty"`
 	// Split marks a receipt produced by the split handoff: PREPARE carried the
 	// base timeline only and FINALIZE still has to carry the certified overlay
 	// projection. A durable PREPARE_INTENT with Split=true may be replayed on a
@@ -74,6 +81,21 @@ type RemoteFinalJobResult struct {
 	// receipt. It exists so an artifact-first recovery is auditable instead of
 	// looking like the Master always succeeded.
 	RecoveredFrom string `json:"recovered_from,omitempty"`
+}
+
+// RetryBudgetFields derives the two SL-05 receipt fields without importing the
+// run package into the wire contract. A nil/zero schedule yields an empty
+// retry_at, never a fabricated timestamp; a negative remaining budget is
+// clamped to zero.
+func RetryBudgetFields(attempt, maxAttempts int, nextRetryAt *time.Time) (int, string) {
+	remaining := maxAttempts - attempt
+	if remaining < 0 {
+		remaining = 0
+	}
+	if nextRetryAt == nil || nextRetryAt.IsZero() {
+		return remaining, ""
+	}
+	return remaining, nextRetryAt.UTC().Format(time.RFC3339)
 }
 
 // RemoteFinalJobDelivery is one destination of a publication. RemoteURL is the

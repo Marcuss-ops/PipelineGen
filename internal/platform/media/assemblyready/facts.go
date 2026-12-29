@@ -265,6 +265,20 @@ func (f VideoFacts) Deficiencies() []string {
 // AssemblyReady reports whether the file satisfies the whole contract.
 func (f VideoFacts) AssemblyReady() bool { return len(f.Deficiencies()) == 0 }
 
+// DecideCopyOnly is the ONE pure decision behind P2-01 #139: a source may be
+// packet-copied only when its bitstream facts were actually measured and every
+// certified fact matches. A missing provenance marker is not a permissive
+// default — it is a fail-closed refusal with an actionable reason. Callers must
+// not keep a second local rule (preflight, reprocess, extraction) that can
+// disagree about the same facts.
+func DecideCopyOnly(facts VideoFacts, measured bool) (bool, []string) {
+	if !measured {
+		return false, []string{"bitstream facts non misurati: re-indicizzare il file prima di scegliere copy-only"}
+	}
+	problems := facts.Deficiencies()
+	return len(problems) == 0, problems
+}
+
 // Metadata renders the facts as Asset.Metadata key/value pairs. Written in the
 // same transaction as the row, so the preflight never sees a half-audited file.
 func (f VideoFacts) Metadata() map[string]string {

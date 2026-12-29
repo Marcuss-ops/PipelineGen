@@ -43,6 +43,10 @@ type AssetPreflightFact struct {
 	DriveLink    string `json:"-"`
 	HasLocalFile bool
 	HasDriveFile bool
+	// BindingOrphan marks a media_bindings row that names this asset id while
+	// the media_assets row is absent. LEAN-06: the bridge failed, which is a
+	// different operational verdict from a clip nobody ever bound.
+	BindingOrphan bool
 	// ObjectStoreSHA256 identifies a durable content-addressed copy. The
 	// final-job handoff performs a physical HEAD + size check before signing it.
 	ObjectStoreSHA256 string

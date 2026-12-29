@@ -16,6 +16,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	"go.uber.org/zap"
@@ -61,6 +62,14 @@ type finalizeDriveDeliveryHandler struct {
 	// block a publication.
 	observer *kernobs.RunObserver
 	log      *zap.Logger
+
+	// SL-20: an outbox lease can be lost after the upload but before the event
+	// is marked completed. A replay must not upload twice or write a second
+	// audit sidecar. The durable guard is the event key in the outbox and the
+	// idempotent job projection; this in-process set closes the narrow crash
+	// window in the same worker without adding a new flag.
+	mu        sync.Mutex
+	published map[string]struct{}
 }
 
 // ProcessingTimeout gives large staged artifacts enough time for Drive upload
@@ -98,6 +107,7 @@ func newFinalizeDriveDeliveryHandler(
 		preparation: preparation, mutator: mutator, objects: objects,
 		legacyObjects: legacyObjects, stagingRoot: stagingRoot,
 		deliveries: deliveries, pendingEvents: pendingEvents, observer: observer, log: log,
+		published: make(map[string]struct{}),
 	}, nil
 }
 
@@ -119,6 +129,22 @@ func (h *finalizeDriveDeliveryHandler) Handle(ctx context.Context, evt outboxeve
 	}
 	if err := req.Validate(); err != nil {
 		return err
+	}
+	eventKey := strings.TrimSpace(evt.EventKey)
+	if eventKey == "" {
+		eventKey = strings.TrimSpace(req.IdempotencyKey)
+	}
+	h.mu.Lock()
+	_, replay := h.published[eventKey]
+	h.mu.Unlock()
+	if replay {
+		// The first pass already reconciled the asset, projected the Drive
+		// identity and wrote the audit sidecar. Re-applying them would produce
+		// a second patch with the same bytes and a second upload.
+		h.log.Info("finalize artifact Drive delivery replay skipped",
+			zap.String("job_id", req.JobID),
+			zap.String("event_key", eventKey))
+		return nil
 	}
 	// The certified object-store copy is the artifact: the completion already
 	// hashed it against the manifest digest, and ArtifactPreparation re-verifies
@@ -249,6 +275,11 @@ func (h *finalizeDriveDeliveryHandler) Handle(ctx context.Context, evt outboxeve
 		zap.String("artifact_id", req.ArtifactID),
 		zap.String("drive_file_id", published.Location.FileID),
 		zap.Int64("size_bytes", req.SizeBytes))
+	if eventKey != "" {
+		h.mu.Lock()
+		h.published[eventKey] = struct{}{}
+		h.mu.Unlock()
+	}
 	return nil
 }
 
