@@ -84,6 +84,12 @@ type pipelinePrep struct {
 	finished  map[string]time.Time
 	firstCall time.Time
 	calls     []string
+	// aFinished makes the failed-group test deterministic: logical-b may fail
+	// only after logical-a has actually been committed, instead of relying on
+	// 5ms vs 60ms sleeps under a loaded gate.
+	aFinished         chan struct{}
+	aOnce             sync.Once
+	waitForAOnFailure bool
 }
 
 func (p *pipelinePrep) Prepare(ctx context.Context, artifact finalization.VerifiedArtifact) (finalization.PublishedArtifact, error) {
@@ -116,7 +122,19 @@ func (p *pipelinePrep) Prepare(ctx context.Context, artifact finalization.Verifi
 	p.calls = append(p.calls, artifact.ArtifactID)
 	p.mu.Unlock()
 
+	if artifact.ArtifactID == "logical-a" && p.aFinished != nil {
+		p.aOnce.Do(func() { close(p.aFinished) })
+	}
 	if shouldFail {
+		if p.waitForAOnFailure && p.aFinished != nil {
+			select {
+			case <-p.aFinished:
+			case <-ctx.Done():
+				return finalization.PublishedArtifact{}, ctx.Err()
+			case <-time.After(2 * time.Second):
+				return finalization.PublishedArtifact{}, errors.New("logical-a was never committed before the failing group")
+			}
+		}
 		return finalization.PublishedArtifact{}, errors.New("simulated upload failure for " + artifact.ArtifactID)
 	}
 	return finalization.PublishedArtifact{
@@ -267,7 +285,9 @@ func TestStockExtractClips_PipelineDoesNotCommitFailedGroup(t *testing.T) {
 			"logical-a": 5 * time.Millisecond,
 			"logical-b": 60 * time.Millisecond,
 		},
-		fail: map[string]bool{"logical-b": true},
+		fail:              map[string]bool{"logical-b": true},
+		aFinished:         make(chan struct{}),
+		waitForAOnFailure: true,
 	}
 	writer := &boundaryRecordingWriter{}
 	runner := newPipelineRunner(plans, staged, cutter, prep, writer)
