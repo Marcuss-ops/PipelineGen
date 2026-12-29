@@ -24,7 +24,7 @@ func TestGeoNameWordSetsComeFromTheRustLanguageSources(t *testing.T) {
 			t.Errorf("Italian admin_regions is missing %q", region)
 		}
 	}
-	for _, country := range []string{"italia", "francia", "paesi bassi", "regno unito", "stati uniti"} {
+	for _, country := range []string{"italia", "francia", "filippine", "paesi bassi", "regno unito", "stati uniti"} {
 		if _, ok := it.WordSets["country_names"][country]; !ok {
 			t.Errorf("Italian country_names is missing %q", country)
 		}

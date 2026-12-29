@@ -1,7 +1,7 @@
 {
   "schema": "go_lexicon_profiles.v1",
   "source": "BrainRust/lexicon/profiles",
-  "rust_schema_version": "language_profiles.v1-b90fd98426f0fde5",
+  "rust_schema_version": "language_profiles.v1-092a0d40635b206b",
   "profiles": [
     {
       "schema": "language_profile.v1",
@@ -2353,6 +2353,7 @@
           "croazia",
           "danimarca",
           "egitto",
+          "filippine",
           "finlandia",
           "francia",
           "germania",

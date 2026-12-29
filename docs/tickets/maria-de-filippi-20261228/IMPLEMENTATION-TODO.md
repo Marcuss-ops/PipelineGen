@@ -50,6 +50,15 @@ Status key: `[x]` complete with repository evidence; `[ ]` open; `[!]` blocked w
 
 ## Remaining gates
 
+## R42 · runtime follow-up 2026-12-29
+
+- [x] Deploy the existing PipelineGen checkout containing `507167d13`: runtime `64a1d776c`, binary SHA-256 `b59be76cec83b2734110a51006e7ac9abd1e3ba0fb33c77463aeaffa190597e1`; BrainRust manifest matched at deploy time.
+- [x] `go test ./internal/platform/geocoding ./internal/capabilities/scripts/geography -count=1` passed before the R42 run; `make verify-agent` passed. After the R42 finding, the Italian country-name data gained `filippine`; generated Go profile and the Pavia/Iloilo regression test pass targeted tests.
+- [x] R42 (`job_1798531354331173474_17970e4b`) passed preflight, the editorial quality gate, and two dynamic map renders. The payload requires place pins only; timing, area glow and pin accent are not acceptance requirements for this canary.
+- [ ] R42 geographical acceptance is **not** closed: the map report resolved `Filippine` to a locality in Noceto, Parma, Italy and excluded Pavia from that map window. `filippine` now exists in the worktree lexicon; this newer artifact has not yet been deployed or proved live.
+- [ ] R42 remote final job `job_eade1d450f4eab20` is still `PREPARED`; no FINALIZE timing or final artifact is available yet. Master PREPARE TTL issue remains open.
+- [ ] Verify actual overlay-plan entity traces for `Pavia`, `Iloilo`, program titles and `Milano`, then verify the final MP4 and update MD-01…MD-13 from rendered evidence.
+
 - R40 (`job_1798490117327053748_0297c25d`) passed the editorial gate and failed rendering item `static__roma__map__02` because the queue validated `renderinggen.overlay-import.v1` as `renderinggen.overlay-plan.v1`. Commit `983c46ce0` added the dedicated strict import validator; R41 passed this render boundary.
 - R41’s map report records three unsupported requested details: per-pin spoken timing, the 3.5 km area glow, and the requested pin accent color. The selected `light_beam_drop` composition does not implement them. Keep those presentation requirements open unless the payload is adjusted or the renderer gains support.
 - R41 proves a correctly resolved/rendered Roma location for this payload. The MD-01/02 repository regressions now pass, but their propagation through annotation and sealed-plan generation remains unproven in a canary.

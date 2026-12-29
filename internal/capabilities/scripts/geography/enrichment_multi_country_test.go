@@ -135,6 +135,63 @@ func TestEnrichRechecksCachedCityAgainstExplicitCountry(t *testing.T) {
 	}
 }
 
+type paviaIloiloGeocoder struct{ calls []capabilitygeocoding.Request }
+
+func (g *paviaIloiloGeocoder) Geocode(_ context.Context, req capabilitygeocoding.Request) (capabilitygeocoding.Result, error) {
+	g.calls = append(g.calls, req)
+	switch req.Query {
+	case "Iloilo":
+		if req.Context.CountryCode != "" {
+			return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
+		}
+		return capabilitygeocoding.Result{Latitude: 10.7202, Longitude: 122.5621, Scope: "region", Country: "Filippine", CountryCode: "ph", AdminRegion: "Iloilo"}, nil
+	case "Pavia":
+		if req.Context.CountryCode == "ph" && req.Context.Region == "Iloilo" {
+			return capabilitygeocoding.Result{Latitude: 10.7748, Longitude: 122.5419, Scope: "city", Country: "Filippine", CountryCode: "ph", AdminRegion: "Iloilo"}, nil
+		}
+		if req.Context.CountryCode == "it" {
+			return capabilitygeocoding.Result{Latitude: 45.1847, Longitude: 9.1582, Scope: "city", Country: "Italia", CountryCode: "it", AdminRegion: "Lombardia"}, nil
+		}
+	case "Italia":
+		if req.Context.IsZero() {
+			return capabilitygeocoding.Result{Latitude: 42.6384, Longitude: 12.6743, Scope: "country", Country: "Italia", CountryCode: "it"}, nil
+		}
+	case "Filippine":
+		if req.Context.IsZero() {
+			return capabilitygeocoding.Result{Latitude: 12.8797, Longitude: 121.774, Scope: "country", Country: "Filippine", CountryCode: "ph"}, nil
+		}
+	}
+	return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
+}
+
+// A country exonym in Italian must not inherit the preceding country's frame;
+// the nearby Iloilo context must resolve Pavia to the Philippine city.
+func TestEnrichPaviaIloiloWithItalianCountryExonym(t *testing.T) {
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{
+		place("Pavia"), place("Iloilo"), place("Italia"), place("Filippine"),
+	}}
+	geocoder := &paviaIloiloGeocoder{}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "it", Options{
+		SceneTexts: map[int]string{0: "Pavia in Italia è distinta da Pavia, Iloilo, nelle Filippine."},
+	}); err != nil {
+		t.Fatalf("Enrich: %v", err)
+	}
+	var paviaGeo *scriptpkg.GeoCoordinate
+	for _, entity := range annotation.PrimaryEntities {
+		if entity.CanonicalName == "Pavia" {
+			paviaGeo = entity.Geo
+		}
+	}
+	if paviaGeo == nil || paviaGeo.CountryCode != "ph" || paviaGeo.AdminRegion != "Iloilo" || paviaGeo.Latitude != 10.7748 {
+		t.Fatalf("Pavia resolved to %+v, want Pavia, Iloilo, Philippines", paviaGeo)
+	}
+	for _, call := range geocoder.calls {
+		if call.Query == "Filippine" && !call.Context.IsZero() {
+			t.Fatalf("country exonym inherited a scene frame: %+v", call)
+		}
+	}
+}
+
 func TestEnrichOmitsConflictingCachedCityPinsWithoutCountryEvidence(t *testing.T) {
 	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{
 		grounded("Pavia", 10.7748057, 122.5419293, "city", "Philippines", "ph"),
