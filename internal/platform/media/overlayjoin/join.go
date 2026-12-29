@@ -211,7 +211,14 @@ func Run(ctx context.Context, spec Spec, ffmpeg string) (Result, error) {
 		return Result{}, err
 	}
 	if strings.TrimSpace(ffmpeg) == "" {
-		ffmpeg = "ffmpeg"
+		// The final local join is pinned to the certified libx264 SPS/PPS
+		// identity. Hosts may use a newer system FFmpeg for the rest of the
+		// application, so allow this lane to select its certified binary without
+		// changing the global media toolchain.
+		ffmpeg = strings.TrimSpace(os.Getenv("OVERLAYJOIN_FFMPEG_PATH"))
+		if ffmpeg == "" {
+			ffmpeg = "ffmpeg"
+		}
 	}
 	if err := os.MkdirAll(filepath.Dir(spec.OutputPath), 0o755); err != nil {
 		return Result{}, fmt.Errorf("overlayjoin: mkdir output: %w", err)
