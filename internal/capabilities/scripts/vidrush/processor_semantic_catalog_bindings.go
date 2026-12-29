@@ -132,9 +132,6 @@ func (p *VidRushMaterializationProcessor) BindSemanticPersonImages(ctx context.C
 				if !strings.EqualFold(scriptpkg.NormalizeAnnotationType(existing.Type), "PERSON") {
 					continue
 				}
-				if existing.Image != nil && strings.TrimSpace(existing.Image.SHA256) != "" {
-					continue
-				}
 			}
 			used := usedByIdentity[occurrence.identity.CanonicalEntityID]
 			if used == nil {

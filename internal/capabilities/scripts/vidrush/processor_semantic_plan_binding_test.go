@@ -2,6 +2,7 @@ package vidrush
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -103,10 +104,10 @@ func TestProjectEntityImageBindingsKeepsPlanBindingWhenSegmentHasNoCandidate(t *
 	}
 }
 
-// TestProjectEntityImageBindingsMediaCandidateWinsOverPlan pins the precedence:
-// a durable candidate discovered by the media stage is the authority and must
-// replace the plan fallback.
-func TestProjectEntityImageBindingsMediaCandidateWinsOverPlan(t *testing.T) {
+// TestProjectEntityImageBindingsKeepsUnusedSemanticPlanVariant pins the
+// precedence for a unique, verified catalog assignment: it stays attached to
+// its occurrence even when media fan-out also returns a candidate.
+func TestProjectEntityImageBindingsKeepsUnusedSemanticPlanVariant(t *testing.T) {
 	planBinding := &scriptpkg.EntityImageBinding{
 		Status: "bound", AssetID: "asset-plan", SHA256: strings.Repeat("a", 64),
 		PreviewURL: "https://upload.wikimedia.org/plan.jpg",
@@ -119,8 +120,49 @@ func TestProjectEntityImageBindingsMediaCandidateWinsOverPlan(t *testing.T) {
 	}}
 	out := projectEntityImageBindings(semanticPlanSpec(planBinding), segments, entityImagePolicyForTest())
 	got := out.Scenes[0].Annotations.PrimaryEntities[0].Image
-	if got == nil || got.Status != "resolved" || got.AssetID != "asset-media" {
-		t.Fatalf("binding = %+v, want the media-stage candidate to win", got)
+	if got == nil || got.Status != "bound" || got.AssetID != "asset-plan" || got.SHA256 != planBinding.SHA256 {
+		t.Fatalf("binding = %+v, want the unused verified plan variant preserved", got)
+	}
+}
+
+// TestProjectEntityImageBindingsPreservesRotatedSemanticCatalogVariants makes
+// the per-scene contract explicit: the semantic catalog pass can rotate a
+// verified portrait per occurrence, while each media segment still carries
+// the same top-ranked provider candidate. Projection must retain all unique
+// catalog assignments instead of flattening them back to one photo.
+func TestProjectEntityImageBindingsPreservesRotatedSemanticCatalogVariants(t *testing.T) {
+	const person = "Maria De Filippi"
+	var spec scriptpkg.SpecSceneOutput
+	var segments []scriptpkg.VidRushSegmentResult
+	for i := 0; i < 4; i++ {
+		sceneID := fmt.Sprintf("scene-maria-%d", i+1)
+		sha := strings.Repeat(string(rune('a'+i)), 64)
+		binding := &scriptpkg.EntityImageBinding{Status: "bound", AssetID: fmt.Sprintf("catalog-%d", i+1), SHA256: sha}
+		spec.Scenes = append(spec.Scenes, scriptpkg.SpecScene{
+			ID: sceneID, SegmentID: sceneID, Index: i,
+			Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
+				Text: person, CanonicalName: person, Type: "PERSON", Image: binding,
+			}}},
+		})
+		segments = append(segments, scriptpkg.VidRushSegmentResult{
+			SegmentID: sceneID, SceneID: sceneID,
+			Assets: scriptpkg.SegmentAssetSelection{Candidates: []scriptpkg.SegmentAssetCandidate{
+				readyEntityImageCandidate("provider-top-ranked", person, person),
+			}},
+		})
+	}
+
+	out := projectEntityImageBindingsForRun(spec, segments, entityImagePolicyForTest(), "maria-rotation")
+	seen := make(map[string]struct{}, len(out.Scenes))
+	for _, scene := range out.Scenes {
+		got := scene.Annotations.PrimaryEntities[0].Image
+		if got == nil || got.Status != "bound" || !strings.HasPrefix(got.AssetID, "catalog-") {
+			t.Fatalf("scene %q binding = %+v, want its semantic catalog assignment", scene.ID, got)
+		}
+		if _, duplicate := seen[got.SHA256]; duplicate {
+			t.Fatalf("scene %q reused catalog digest %s", scene.ID, got.SHA256)
+		}
+		seen[got.SHA256] = struct{}{}
 	}
 }
 
