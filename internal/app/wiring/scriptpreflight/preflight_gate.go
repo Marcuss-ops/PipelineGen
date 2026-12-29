@@ -18,6 +18,7 @@ import (
 	"strings"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/operator"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediamemory"
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/framegate"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
@@ -29,7 +30,15 @@ import (
 // scriptAssetPreflightGate projects operator.AssetInspection onto the facts the
 // preflight needs.
 type scriptAssetPreflightGate struct {
-	reader operator.AssetInventoryReader
+	reader   operator.AssetInventoryReader
+	bindings assetBindingLookup
+}
+
+// assetBindingLookup is the narrow bridge read LEAN-06 needs. The full
+// mediamemory.BindingRepository satisfies it; keeping the port small lets the
+// verdict be tested without a database.
+type assetBindingLookup interface {
+	ListByAsset(ctx context.Context, assetID string) ([]mediamemory.MediaBinding, error)
 }
 
 type localProbeResult struct {
@@ -41,10 +50,18 @@ type localProbeResult struct {
 // the caller can leave the port unwired (the route then reports
 // unverified=true instead of pretending the catalog is clean).
 func NewScriptAssetPreflightGate(reader operator.AssetInventoryReader) scriptapi.AssetPreflightReader {
+	return NewScriptAssetPreflightGateWithBindings(reader, nil)
+}
+
+// NewScriptAssetPreflightGateWithBindings wires the optional media_bindings
+// reader. When the inventory has no media_assets row for an id but a binding
+// still points at it, the preflight must report BRIDGE_ASSET_UNRESOLVED rather
+// than the generic missing-catalog verdict.
+func NewScriptAssetPreflightGateWithBindings(reader operator.AssetInventoryReader, bindings assetBindingLookup) scriptapi.AssetPreflightReader {
 	if reader == nil {
 		return nil
 	}
-	return &scriptAssetPreflightGate{reader: reader}
+	return &scriptAssetPreflightGate{reader: reader, bindings: bindings}
 }
 
 func (g *scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clipID string) (scriptapi.AssetPreflightFact, bool, error) {
@@ -53,6 +70,14 @@ func (g *scriptAssetPreflightGate) PreflightAssetFacts(ctx context.Context, clip
 		return scriptapi.AssetPreflightFact{}, false, err
 	}
 	if inspection == nil {
+		if g.bindings != nil {
+			// Best effort: a deployment without the bindings table still gets
+			// the old ASSET_NOT_REGISTERED verdict instead of an infrastructure
+			// error on an unrelated catalog miss.
+			if rows, err := g.bindings.ListByAsset(ctx, clipID); err == nil && len(rows) > 0 {
+				return scriptapi.AssetPreflightFact{ClipID: clipID, BindingOrphan: true}, false, nil
+			}
+		}
 		return scriptapi.AssetPreflightFact{}, false, nil
 	}
 	localPath, driveLink, objectStoreSHA256 := resolveInspectionLocations(inspection)

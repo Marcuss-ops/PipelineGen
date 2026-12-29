@@ -79,6 +79,7 @@ func (h *GenerateJobHandler) executeFinalJobLanguageRuns(
 		}
 		if child == nil || child.Status != scriptgen.RunStatusCompleted || child.Result == nil {
 			if child != nil && (child.NextRetryAt != nil || child.Status == scriptgen.RunStatusRunning) {
+				stampRunRetryBudget(child.Result, child)
 				return nil, incompleteRunError(child)
 			}
 			err := fmt.Errorf("language %s run %s did not complete (status=%s, stage=%s, error=%s)",

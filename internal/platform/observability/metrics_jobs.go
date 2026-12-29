@@ -162,6 +162,14 @@ var RemoteAssetAdmissionRetriesTotal = promauto.NewCounterVec(prometheus.Counter
 	Help: "Retries waiting for asynchronous finalized-asset admission on the Master.",
 }, []string{"outcome"})
 
+// LeaseRenewTotal counts lease renewal attempts by worker and result.
+// LEAN-05: accepted/(accepted+lost) over 24h is the lease acceptance ratio.
+// result is "accepted" or "lost"; no job id label is added.
+var LeaseRenewTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+	Name: "lease_renew_total",
+	Help: "Lease renewal attempts by worker and result (accepted or lost).",
+}, []string{"worker", "result"})
+
 // ScriptLaneAcquiredTotal counts heavy-lane acquisitions by lane.
 var ScriptLaneAcquiredTotal = promauto.NewCounterVec(prometheus.CounterOpts{
 	Name: "script_lane_acquired_total",

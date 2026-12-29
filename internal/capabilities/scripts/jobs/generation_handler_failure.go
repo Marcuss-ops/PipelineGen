@@ -7,6 +7,7 @@ import (
 	"time"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	scriptcontract "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 )
 
@@ -57,6 +58,17 @@ func (h *GenerateJobHandler) readRunOutcomeDetached(ctx context.Context, runID s
 //
 // It is the ONE owner of that translation, so the handler body stays a straight
 // line and the decision is unit-testable without a Runner.
+func stampRunRetryBudget(result *scriptcontract.GenerateResult, run *scriptgen.GenerationRun) {
+	if result == nil || run == nil {
+		return
+	}
+	if result.RemoteFinalJob == nil {
+		result.RemoteFinalJob = &scriptcontract.RemoteFinalJobResult{ReportOwner: scriptgen.FinalJobReportOwner}
+	}
+	result.RemoteFinalJob.RetryBudgetRemaining, result.RemoteFinalJob.RetryAt =
+		scriptcontract.RetryBudgetFields(run.AttemptCount, scriptgen.MaxRetries, run.NextRetryAt)
+}
+
 func incompleteRunError(updated *scriptgen.GenerationRun) error {
 	if updated == nil {
 		return fmt.Errorf("generate job handler: durable run did not complete: run ledger row is missing")

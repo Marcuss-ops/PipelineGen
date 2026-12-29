@@ -146,3 +146,11 @@ func (s *SQLiteDB) Path() string { return s.path }
 
 // DBName returns the database filename component (e.g. "media.db.sqlite").
 func (s *SQLiteDB) DBName() string { return filepath.Base(s.path) }
+
+// DatabaseSizeBytes reports the main database file size after checkpoint and
+// VACUUM. LEAN-07 needs this in the cleanup report, not inferred from row
+// counts. The context is accepted for interface symmetry with other
+// maintenance probes; the measurement itself is a local stat.
+func (s *SQLiteDB) DatabaseSizeBytes(context.Context) (int64, error) {
+	return DBSizeBytes(s.path)
+}

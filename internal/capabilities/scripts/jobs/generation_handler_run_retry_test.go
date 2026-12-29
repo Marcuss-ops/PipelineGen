@@ -23,8 +23,28 @@ import (
 	"time"
 
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
+	scriptcontract "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 )
+
+// SL-05: when the handler defers a language run, the durable receipt must say
+// how much run budget remained and when the next attempt was scheduled.
+func TestStampRunRetryBudgetMakesDeferralObservable(t *testing.T) {
+	at := time.Date(2026, 12, 29, 12, 0, 0, 0, time.UTC)
+	run := &scriptgen.GenerationRun{AttemptCount: 1, NextRetryAt: &at}
+	result := &scriptcontract.GenerateResult{}
+	stampRunRetryBudget(result, run)
+	if result.RemoteFinalJob == nil {
+		t.Fatal("a deferred run must carry a durable final-job receipt")
+	}
+	if result.RemoteFinalJob.RetryBudgetRemaining != 2 || result.RemoteFinalJob.RetryAt != "2026-12-29T12:00:00Z" {
+		t.Fatalf("receipt budget=%d retry_at=%q, want 2 and the scheduled instant",
+			result.RemoteFinalJob.RetryBudgetRemaining, result.RemoteFinalJob.RetryAt)
+	}
+	if result.RemoteFinalJob.ReportOwner != scriptgen.FinalJobReportOwner {
+		t.Fatalf("report owner = %q, want the canonical owner", result.RemoteFinalJob.ReportOwner)
+	}
+}
 
 func TestPendingRunRetry_OnlyAWaitWithBudgetQualifies(t *testing.T) {
 	future := time.Now().UTC().Add(12 * time.Second)

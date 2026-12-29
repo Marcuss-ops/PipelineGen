@@ -17,6 +17,7 @@ import (
 	assetsearch "github.com/Marcuss-ops/PipelineGen/internal/capabilities/assets/search"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/channelprofile"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediaexec"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/mediamemory"
 	opsapp "github.com/Marcuss-ops/PipelineGen/internal/capabilities/operations"
 	scriptapi "github.com/Marcuss-ops/PipelineGen/internal/capabilities/script"
 	scriptgen "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts"
@@ -42,6 +43,7 @@ import (
 	pgmedia "github.com/Marcuss-ops/PipelineGen/internal/platform/postgres/media"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/renderinggen"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/runtimefacts"
+	sqlitemedia "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/mediamemory"
 	sqlitescripts "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/scripts"
 	topicsourcecache "github.com/Marcuss-ops/PipelineGen/internal/platform/sqlite/topicsourcecache"
 
@@ -292,7 +294,12 @@ func buildScriptFlowRuntime(cfg *config.Config, root *ComposeRoot, log *zap.Logg
 	// than a false green.
 	var preflightAssets scriptapi.AssetPreflightReader
 	if root.MediaPostgres != nil {
-		preflightAssets = scriptpreflight.NewScriptAssetPreflightGate(pgmedia.NewOperatorInventoryReader(root.MediaPostgres, log))
+		var bindings mediamemory.BindingRepository
+		if root.DB != nil && root.DB.DB != nil {
+			bindings = sqlitemedia.NewBindingsRepository(root.DB.DB)
+		}
+		preflightAssets = scriptpreflight.NewScriptAssetPreflightGateWithBindings(
+			pgmedia.NewOperatorInventoryReader(root.MediaPostgres, log), bindings)
 	}
 	// The subtitle gate is the SAME prober the media runner receives: counting
 	// text_tracks rows let a READY-but-brief transcript pass the endpoint and

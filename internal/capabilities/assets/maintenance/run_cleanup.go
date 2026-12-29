@@ -141,7 +141,35 @@ func (s *Service) runRetention(ctx context.Context, dryRun bool, results map[str
 
 // runDBOptimize runs retention + WAL checkpoint + VACUUM for a single repository.
 // Pulled out of RunCleanup to keep that function a phase-by-phase runbook.
+const maxCleanupDBBytes = int64(2 * 1024 * 1024 * 1024)
+
+func dbSizeOverLimit(sizeBytes int64) bool { return sizeBytes > maxCleanupDBBytes }
+
+// recordDBSizeAfter adds the post-checkpoint/VACUUM file size to the cleanup
+// report. The concrete SQLite repository owns the measurement; a repository
+// that cannot report its size is left unmeasured rather than guessed.
+func (s *Service) recordDBSizeAfter(ctx context.Context, i int, repo assets.MaintenanceRepository, results map[string]any) {
+	sizer, ok := repo.(interface {
+		DatabaseSizeBytes(context.Context) (int64, error)
+	})
+	if !ok {
+		return
+	}
+	size, err := sizer.DatabaseSizeBytes(ctx)
+	key := fmt.Sprintf("db_bytes_after_db_%d", i)
+	if err != nil {
+		results[key+"_error"] = err.Error()
+		return
+	}
+	results[key] = size
+	results[fmt.Sprintf("db_bytes_over_2gb_db_%d", i)] = dbSizeOverLimit(size)
+	if i == 0 {
+		results["db_bytes_after"] = size
+	}
+}
+
 func (s *Service) runDBOptimize(ctx context.Context, i int, repo assets.MaintenanceRepository, results map[string]any) {
+	defer s.recordDBSizeAfter(ctx, i, repo, results)
 	s.log.Info("Optimizing database", zap.Int("db_index", i))
 	// Ticket 09 (risoluzione-20261216): ApplyRetentionPlan already VACUUMs a
 	// database when it deleted rows. Running a second full VACUUM here doubled

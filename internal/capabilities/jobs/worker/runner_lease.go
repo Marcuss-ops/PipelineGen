@@ -14,6 +14,7 @@ import (
 	jobs "github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/jobs/shutdown"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
+	"github.com/Marcuss-ops/PipelineGen/internal/platform/observability"
 )
 
 // postRenewFailClosedCheckTimeout bounds the post-renewCancel
@@ -253,6 +254,13 @@ func (r *Runner) captureClaimSnapshot(ctx context.Context, lease *jobs.Lease) {
 // blocks on send. The runner's checkRenew helper drains it between
 // phases. The cap of 1 is sufficient because the goroutine returns
 // immediately after the first send.
+// recordLeaseRenew is the single instrumentation seam for LEAN-05. Keeping it
+// a named function lets the observability test prove both outcomes without
+// driving a 30-second renewal loop.
+func recordLeaseRenew(workerID, result string) {
+	observability.LeaseRenewTotal.WithLabelValues(workerID, result).Inc()
+}
+
 func (r *Runner) renewLoop(ctx context.Context, tools *Tools, jobID string, errs chan<- error, jobCancel context.CancelFunc) {
 	ticker := time.NewTicker(r.effectiveRenewInterval())
 	defer ticker.Stop()
@@ -262,6 +270,7 @@ func (r *Runner) renewLoop(ctx context.Context, tools *Tools, jobID string, errs
 			return
 		case <-ticker.C:
 			if err := tools.Renew(ctx, DefaultLeaseTTL); err != nil {
+				recordLeaseRenew(r.workerID, "lost")
 				r.log.Warn("lease renew failed",
 					zap.String("job_id", jobID),
 					zap.Error(err))
@@ -277,6 +286,7 @@ func (r *Runner) renewLoop(ctx context.Context, tools *Tools, jobID string, errs
 				}
 				return
 			}
+			recordLeaseRenew(r.workerID, "accepted")
 			r.log.Debug("lease renewed",
 				zap.String("job_id", jobID),
 				zap.Duration("ttl", DefaultLeaseTTL))
