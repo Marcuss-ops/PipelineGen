@@ -202,6 +202,12 @@ type RunnerConfig struct {
 	LeaseTTL  time.Duration
 	JobTypes  []string
 
+	// PoolID scopes generated worker IDs. Without it every pool starts at
+	// <host>_<pid>_1, so general/interactive/extract workers collide on the
+	// same broker identity and steal each other's lease/session state.
+	// Empty preserves the legacy single-pool ID shape for direct callers.
+	PoolID string
+
 	// PayloadMatch optionally scopes every worker in this runner to the jobs of
 	// JobTypes whose payload carries the listed key=value pairs
 	// (kernel/job.PayloadMatch). Empty = the historical unscoped runner. It is

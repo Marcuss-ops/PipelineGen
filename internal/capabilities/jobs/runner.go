@@ -117,8 +117,12 @@ func (r *Runner) WithParentCompletionNotifier(n ParentCompletionNotifier) *Runne
 // the attachment contract deterministically without goroutines.
 func (r *Runner) buildWorkers() []*Worker {
 	workers := make([]*Worker, 0, r.cfg.Workers)
+	idPrefix := workerIDPrefix
+	if r.cfg.PoolID != "" {
+		idPrefix = fmt.Sprintf("%s_%s", workerIDPrefix, r.cfg.PoolID)
+	}
 	for i := 0; i < r.cfg.Workers; i++ {
-		workerID := fmt.Sprintf("%s_%d", workerIDPrefix, i+1)
+		workerID := fmt.Sprintf("%s_%d", idPrefix, i+1)
 		w := NewWorker(WorkerDeps{
 			ID:               workerID,
 			Repo:             r.repo,

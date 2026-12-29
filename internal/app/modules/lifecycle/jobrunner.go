@@ -185,6 +185,7 @@ func buildJobRunnerResourceSampler(deps JobRunnerDeps) (kernobs.RunResourceSampl
 // value silently reproduces the defect this signature exists to prevent — a
 // spool that fills up forever while the calendar shows nothing.
 func newJobRunnerPool(deps JobRunnerDeps, name string, cfg appjobs.RunnerConfig) (*appjobs.Runner, *instaeditcalendar.Reporter) {
+	cfg.PoolID = name
 	runner := appjobs.NewRunner(deps.Execution.Repo, deps.Execution.Dispatcher, deps.Log, cfg)
 	var reporter *instaeditcalendar.Reporter
 	calendarURL, calendarKey := instaeditcalendar.LoadConfig()
