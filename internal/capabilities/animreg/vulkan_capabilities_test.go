@@ -24,11 +24,13 @@ func TestFilterVulkanSupportedKeepsOrderAndReasons(t *testing.T) {
 	}
 }
 
-func TestBrushSignatureSweepIsQuarantinedFromVulkanAutomaticSelection(t *testing.T) {
-	if reason, unsupported := VulkanUnsupported("brush_signature_sweep"); !unsupported || reason != "shape_repeater_0" {
-		t.Fatalf("brush_signature_sweep quarantine = (%q, %t), want (shape_repeater_0, true)", reason, unsupported)
-	}
-	if canonicalAnimationRegistry.AutomaticallySelectable("brush_signature_sweep") {
-		t.Fatal("brush_signature_sweep remains automatically selectable on Vulkan")
+func TestBrushStrokeMotionsAreQuarantinedFromVulkanAutomaticSelection(t *testing.T) {
+	for _, motion := range []string{"brush_signature_sweep", "brush_chalk_reveal"} {
+		if reason, unsupported := VulkanUnsupported(motion); !unsupported || reason != "shape_repeater_0" {
+			t.Fatalf("%s quarantine = (%q, %t), want (shape_repeater_0, true)", motion, reason, unsupported)
+		}
+		if canonicalAnimationRegistry.AutomaticallySelectable(motion) {
+			t.Fatalf("%s remains automatically selectable on Vulkan", motion)
+		}
 	}
 }

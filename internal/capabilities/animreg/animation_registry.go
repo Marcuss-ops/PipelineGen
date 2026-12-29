@@ -104,7 +104,10 @@ var retiredAutomaticMotions = map[string]struct{}{
 	"image_border_draw_in": {},
 	// brush_signature_sweep lowers its stroke repeater to the same unsupported
 	// Vulkan shape_repeater_0 node observed in R47.
-	"brush_signature_sweep":      {},
+	"brush_signature_sweep": {},
+	// brush_chalk_reveal uses the same unsupported shape repeater and failed
+	// at frame 0 in the Maria De Filippi R59 runtime canary.
+	"brush_chalk_reveal":         {},
 	"image_neon_trace":           {},
 	"entity_yaw_caption":         {},
 	"entity_parallax_caption":    {},
