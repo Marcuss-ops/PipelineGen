@@ -217,7 +217,14 @@ func Run(ctx context.Context, spec Spec, ffmpeg string) (Result, error) {
 		// changing the global media toolchain.
 		ffmpeg = strings.TrimSpace(os.Getenv("OVERLAYJOIN_FFMPEG_PATH"))
 		if ffmpeg == "" {
-			ffmpeg = "ffmpeg"
+			// Ubuntu's /usr/bin build is the measured libx264 lane for this
+			// contract. PATH may prefer a newer auxiliary build whose x264 emits
+			// a different SPS/PPS despite identical encoder flags.
+			if info, err := os.Stat("/usr/bin/ffmpeg"); err == nil && info.Mode().IsRegular() && info.Mode()&0o111 != 0 {
+				ffmpeg = "/usr/bin/ffmpeg"
+			} else {
+				ffmpeg = "ffmpeg"
+			}
 		}
 	}
 	if err := os.MkdirAll(filepath.Dir(spec.OutputPath), 0o755); err != nil {
