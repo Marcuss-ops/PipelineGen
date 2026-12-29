@@ -47,26 +47,27 @@ func finalJobPhraseOverlayClip(ctx context.Context, result *contract.GenerateRes
 	if phrase == nil {
 		return nil, 0, "", false, nil
 	}
-	// A fused text chain has its own certified child render rather than one
-	// manifest window. Reference those bytes directly through Objectstore; the
-	// item is marked consumed so it is not emitted again as an overlay row.
-	if strings.EqualFold(strings.TrimSpace(phrase.Kind), capmodel.KindPhraseChain) {
-		for _, rendered := range result.OverlayRender.Items {
-			if strings.TrimSpace(rendered.ItemID) != strings.TrimSpace(phrase.ID) || rendered.Artifact == nil {
-				continue
-			}
-			artifact := rendered.Artifact
-			asset, refErr := finalJobRenderArtifactRef(ctx, artifact)
-			if refErr != nil || !artifact.CopyEligible || !strings.HasPrefix(strings.ToLower(strings.TrimSpace(artifact.MimeType)), "video/") {
-				return nil, 0, "", false, fmt.Errorf("final_job phrase chain %q is not a certified downloadable video: %v", phrase.ID, refErr)
-			}
-			durationMS := (artifact.DurationUS + 999) / 1000
-			if durationMS <= 0 {
-				return nil, 0, "", false, fmt.Errorf("final_job phrase chain %q has no positive certified duration", phrase.ID)
-			}
-			asset["duration_ms"] = durationMS
-			return asset, durationMS, phrase.ID, true, nil
+	// Standalone phrases and fused phrase chains can each have their own
+	// certified per-item render. Prefer that artifact directly: the manifest
+	// path is only needed when the renderer produced one packed timeline. R82
+	// exposed the gap here: the standalone phrase had a copy-eligible MP4 in
+	// OverlayRender.Items, but no Manifest/Batch, so the builder rejected a
+	// valid visual after rendering it successfully.
+	for _, rendered := range result.OverlayRender.Items {
+		if strings.TrimSpace(rendered.ItemID) != strings.TrimSpace(phrase.ID) || rendered.Artifact == nil {
+			continue
 		}
+		artifact := rendered.Artifact
+		asset, refErr := finalJobRenderArtifactRef(ctx, artifact)
+		if refErr != nil || !artifact.CopyEligible || !strings.HasPrefix(strings.ToLower(strings.TrimSpace(artifact.MimeType)), "video/") {
+			return nil, 0, "", false, fmt.Errorf("final_job phrase %q is not a certified downloadable video: %v", phrase.ID, refErr)
+		}
+		durationMS := (artifact.DurationUS + 999) / 1000
+		if durationMS <= 0 {
+			return nil, 0, "", false, fmt.Errorf("final_job phrase %q has no positive certified duration", phrase.ID)
+		}
+		asset["duration_ms"] = durationMS
+		return asset, durationMS, phrase.ID, true, nil
 	}
 	manifest := result.OverlayRender.Manifest
 	artifact := result.OverlayRender.Artifact
