@@ -2,6 +2,7 @@ package scriptgeneration
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -61,5 +62,35 @@ func TestApplyPrepareProjectionsKeepsPhrasesOnDisabledScenes(t *testing.T) {
 	}
 	if result.Scenes[0].EntityOverlayRequired {
 		t.Fatal("EntityOverlayRequired must stay false on disabled scenes")
+	}
+}
+
+func TestApplyPrepareProjectionsPreservesVerifiedSemanticPersonBinding(t *testing.T) {
+	sha := strings.Repeat("a", 64)
+	person := scriptpkg.AnnotatedEntity{
+		ID: "entity-catalog-person-maria-de-filippi", Text: "Maria De Filippi", CanonicalName: "Maria De Filippi",
+		Type: "PERSON", CanonicalEntityID: "person:maria-de-filippi",
+		Image: &scriptpkg.EntityImageBinding{Status: "bound", AssetID: "entity-image-1216", SHA256: sha, DriveLink: "https://drive.example/image"},
+	}
+	result := &GenerateResult{Scenes: []Scene{{ID: "scene-1", Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{person}}}}}
+	prepared := vidRushPrepareResult{annotations: map[int]*scriptpkg.SceneAnnotations{0: {
+		Version: 1, Language: "it", Status: "completed",
+		PrimaryEntities: []scriptpkg.AnnotatedEntity{{ID: "entity-milano", Text: "Milano", CanonicalName: "Milano", Type: "GPE"}},
+	}}}
+
+	applyVidRushPrepareProjections(result, prepared)
+	annotations := result.Scenes[0].Annotations
+	if annotations == nil || len(annotations.PrimaryEntities) != 2 {
+		t.Fatalf("prepared primary entities = %+v, want Milano plus the catalog-bound person", annotations)
+	}
+	var got *scriptpkg.AnnotatedEntity
+	for i := range annotations.PrimaryEntities {
+		if annotations.PrimaryEntities[i].CanonicalEntityID == person.CanonicalEntityID {
+			got = &annotations.PrimaryEntities[i]
+			break
+		}
+	}
+	if got == nil || got.Image == nil || got.Image.AssetID != person.Image.AssetID || got.Image.SHA256 != sha {
+		t.Fatalf("semantic person image binding was lost during prepare projection: %+v", got)
 	}
 }

@@ -27,6 +27,7 @@ import (
 	geography "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/geography"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/overlayplan"
 	scriptrunner "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/runner"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	mediadomain "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
@@ -238,7 +239,7 @@ func applyVidRushPrepareProjections(result *contract.GenerateResult, prepared vi
 	// (phrase displacement, surname dedupe) is the entire projection.
 	for idx, ann := range prepared.annotations {
 		if idx >= 0 && idx < len(result.Scenes) {
-			result.Scenes[idx].Annotations = ann
+			result.Scenes[idx].Annotations = preserveVerifiedEntityImageBindings(result.Scenes[idx].Annotations, ann)
 		}
 	}
 	if len(prepared.segments) > 0 || len(prepared.disabledScenes) > 0 {
@@ -290,6 +291,62 @@ func applyVidRushPrepareProjections(result *contract.GenerateResult, prepared vi
 		}
 	}
 	result.OverlayIntents = prepared.intents
+}
+
+// preserveVerifiedEntityImageBindings carries verified image decisions made
+// after scene generation through the detached prepare projection. The prepare
+// branch rebuilds annotations from VidRush segments, which can omit a person
+// that was discovered by the later whole-script semantic plan. Without this
+// merge, the catalog binding is silently erased immediately before overlay
+// compilation.
+func preserveVerifiedEntityImageBindings(previous, prepared *scriptpkg.SceneAnnotations) *scriptpkg.SceneAnnotations {
+	if previous == nil {
+		return prepared
+	}
+	var out scriptpkg.SceneAnnotations
+	if prepared != nil {
+		out = *prepared
+		out.PrimaryEntities = append([]scriptpkg.AnnotatedEntity(nil), prepared.PrimaryEntities...)
+		out.SecondaryEntities = append([]scriptpkg.AnnotatedEntity(nil), prepared.SecondaryEntities...)
+	} else {
+		out = *previous
+		out.PrimaryEntities = nil
+		out.SecondaryEntities = nil
+	}
+	for _, prior := range append(append([]scriptpkg.AnnotatedEntity(nil), previous.PrimaryEntities...), previous.SecondaryEntities...) {
+		if prior.Image == nil || !strings.EqualFold(strings.TrimSpace(prior.Image.Status), "bound") ||
+			!digest.IsSHA256(strings.TrimSpace(prior.Image.SHA256)) || strings.TrimSpace(prior.Image.AssetID) == "" {
+			continue
+		}
+		list := &out.PrimaryEntities
+		if strings.EqualFold(strings.TrimSpace(prior.Type), "PERSON") == false {
+			list = &out.SecondaryEntities
+		}
+		matched := false
+		for i := range *list {
+			current := &(*list)[i]
+			if sameEntityIdentity(*current, prior) {
+				current.Image = prior.Image
+				matched = true
+				break
+			}
+		}
+		if !matched {
+			*list = append(*list, prior)
+		}
+	}
+	return &out
+}
+
+func sameEntityIdentity(a, b scriptpkg.AnnotatedEntity) bool {
+	if a.CanonicalEntityID != "" && b.CanonicalEntityID != "" && a.CanonicalEntityID == b.CanonicalEntityID {
+		return true
+	}
+	normalize := func(value string) string {
+		return strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(value)), " "))
+	}
+	return normalize(a.CanonicalName) != "" && normalize(a.CanonicalName) == normalize(b.CanonicalName) ||
+		normalize(a.Text) != "" && normalize(a.Text) == normalize(b.Text)
 }
 
 // cloneSceneAnnotations returns a detached copy of one scene's annotations so
