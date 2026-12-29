@@ -106,6 +106,27 @@ func TestOverlayPlanCanvasPreservesExplicitImageMotionPools(t *testing.T) {
 	}
 }
 
+func TestOverlayPlanCanvasFiltersVulkanUnsupportedImageMotions(t *testing.T) {
+	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{
+		ImageMotions:       []string{"image_fade_reveal", "image_one"},
+		EntityImageMotions: []string{"image_fade_reveal"},
+	})
+	if err != nil {
+		t.Fatalf("OverlayPlanCanvas: %v", err)
+	}
+	if len(canvas.ImageMotions) != 1 || canvas.ImageMotions[0] != "image_one" {
+		t.Fatalf("image motions = %v, want only supported explicit motion", canvas.ImageMotions)
+	}
+	if len(canvas.EntityImageMotions) == 0 {
+		t.Fatal("unsupported-only entity image pool should fall back to a non-empty certified pool")
+	}
+	for _, id := range append(canvas.ImageMotions, canvas.EntityImageMotions...) {
+		if reason, unsupported := animreg.VulkanUnsupported(id); unsupported {
+			t.Errorf("unsupported image motion %q reached the planner: %s", id, reason)
+		}
+	}
+}
+
 // TestOverlayPlanCanvasCarriesTheCanonicalPhraseFamilies is the wire half of
 // PHRASEMOT-06: the planner's family classifier must travel with every phrase
 // pool the canvas ships. A missing map is what silently pushed BrainRust back

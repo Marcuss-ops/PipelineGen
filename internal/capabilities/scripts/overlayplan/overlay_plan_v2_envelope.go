@@ -98,11 +98,23 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 	if len(imageMotions) == 0 {
 		imageMotions = capabilityoverlay.AutomaticSingleImageMotions()
 	}
+	imageMotions, _ = animreg.FilterVulkanSupported(imageMotions)
+	if len(imageMotions) == 0 {
+		imageMotions, _ = animreg.FilterVulkanSupported(capabilityoverlay.AutomaticSingleImageMotions())
+	}
 	// The entity lanes follow the same rule. A verified portrait admitted by
 	// the planner requires a non-empty pool; an omitted pool must inherit the
 	// certified catalog instead of failing the whole plan.
 	entityImageMotions := append([]string(nil), ResolveEntityImageMotionPool(canvas.EntityImageMotions)...)
 	entityCaptionMotions := append([]string(nil), ResolveEntityCaptionMotionPool(canvas.EntityCaptionMotions)...)
+	entityImageMotions, _ = animreg.FilterVulkanSupported(entityImageMotions)
+	entityCaptionMotions, _ = animreg.FilterVulkanSupported(entityCaptionMotions)
+	if len(entityImageMotions) == 0 {
+		entityImageMotions, _ = animreg.FilterVulkanSupported(capabilityoverlay.CertifiedEntityImageMotions())
+	}
+	if len(entityCaptionMotions) == 0 {
+		entityCaptionMotions, _ = animreg.FilterVulkanSupported(capabilityoverlay.CertifiedEntityCaptionMotions())
+	}
 	// The numeric and light-leak lanes are registry groups, not a second list
 	// copied into the planner. Rust selects from exactly what the catalog
 	// certifies (ANIMRAND-08); the earlier Rust copies had already drifted

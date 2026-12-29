@@ -5,7 +5,7 @@ import "testing"
 func TestQuarantinedMotionsAreNotAutomaticallySelectable(t *testing.T) {
 	registry := Canonical()
 	for _, motion := range []string{
-		"image_border_draw_in", "image_corner_bloom", "image_neon_trace",
+		"image_border_draw_in", "image_fade_reveal", "image_corner_bloom", "image_neon_trace",
 		"text_3d_camera_push", "text_3d_double_axis_reveal", "text_3d_orbit_lock",
 		"text_3d_perspective_drop", "text_3d_pitch_lift", "text_3d_roll_depth",
 		"text_3d_tilt_rise", "text_3d_word_cascade", "text_3d_yaw_flip_in",
