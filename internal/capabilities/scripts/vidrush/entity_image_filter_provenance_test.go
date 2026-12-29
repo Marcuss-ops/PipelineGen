@@ -15,6 +15,15 @@ func TestPersonImageSourceNameMismatchRejectsMultiNameFilename(t *testing.T) {
 	}
 }
 
+func TestPersonImageCandidateRejectsDocumentThumbnailWithRasterSuffix(t *testing.T) {
+	identity := entitycatalog.PersonIdentity{CanonicalName: "Maria De Filippi", CanonicalEntityID: "person:maria-de-filippi"}
+	candidate := scriptpkg.SegmentAssetCandidate{SourceURL: "https://thumb.wikimedia.org/file.pdf/page1-960px-file.pdf.jpg"}
+	accepted, _, _, reason := evaluatePersonImageCandidate(identity, candidate)
+	if accepted || !strings.Contains(reason, "document thumbnail") {
+		t.Fatalf("document thumbnail accepted=%v reason=%q", accepted, reason)
+	}
+}
+
 func TestPersonImageSourceNameMismatchAllowsCanonicalQualifiedFilename(t *testing.T) {
 	for _, source := range []string{
 		"https://images.example/john-gotti-photo-2020.jpg",

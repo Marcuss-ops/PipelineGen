@@ -3,6 +3,8 @@ package script
 import (
 	"context"
 	"fmt"
+	"net/url"
+	"path"
 	"slices"
 	"strings"
 	"time"
@@ -392,7 +394,7 @@ func (a *internetImageSearchAdapter) buildImageCandidates(req adapters.InternetI
 	metadataRejected := 0
 	for _, r := range results {
 		key := strings.TrimSpace(r.PreviewURL)
-		if key == "" {
+		if key == "" || documentThumbnailURL(key) {
 			continue
 		}
 		if _, duplicate := seen[key]; duplicate {
@@ -411,6 +413,27 @@ func (a *internetImageSearchAdapter) buildImageCandidates(req adapters.InternetI
 			zap.String("query", req.Query), zap.Int("rejected", metadataRejected))
 	}
 	return out
+}
+
+// documentThumbnailURL rejects raster-looking thumbnails generated from
+// document pages (for example Wikimedia's .pdf/page1-960px-...pdf.jpg).
+// Checking only the final extension mistakes those previews for photographs.
+func documentThumbnailURL(raw string) bool {
+	u, err := url.Parse(strings.TrimSpace(raw))
+	if err != nil {
+		return false
+	}
+	decoded, err := url.PathUnescape(u.EscapedPath())
+	if err != nil {
+		decoded = u.Path
+	}
+	clean := strings.ToLower(path.Clean(decoded))
+	for _, marker := range []string{".pdf/", ".pdf.", ".djvu/", ".djvu.", ".svg/", ".svg."} {
+		if strings.Contains(clean, marker) {
+			return true
+		}
+	}
+	return false
 }
 
 // internetImageCandidate preserves the provider that actually answered

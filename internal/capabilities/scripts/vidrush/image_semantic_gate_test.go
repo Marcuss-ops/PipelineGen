@@ -52,6 +52,31 @@ func TestFilterInternetImageCandidatesAppliesSemanticGate(t *testing.T) {
 	}
 }
 
+func TestFilterContextImageCandidatesUsesSceneAndSourceTextWithoutVLM(t *testing.T) {
+	good := semanticGateCandidate("good")
+	good.Query = "C'è posta per te"
+	good.SourceURL = "https://images.example/ce-posta-per-te-alessia-quarto.jpg"
+	noise := semanticGateCandidate("noise")
+	noise.Query = good.Query
+	noise.SourceURL = "https://images.example/panate-1200x800.jpg"
+	document := semanticGateCandidate("document")
+	document.Query = good.Query
+	document.SourceURL = "https://thumb.wikimedia.org/file.pdf/page1-960px-file.pdf.jpg"
+
+	got := filterContextImageCandidates([]scriptpkg.SegmentAssetCandidate{good, noise, document}, "La storia di C'è posta per te.")
+	if len(got) != 1 || got[0].AssetID != "good" {
+		t.Fatalf("context filter kept %+v; want only the source tied to the scene query", got)
+	}
+}
+
+func TestFilterInternetImageCandidatesRejectsDocumentThumbnailEverywhere(t *testing.T) {
+	candidate := semanticGateCandidate("document")
+	candidate.SourceURL = "https://thumb.wikimedia.org/file.pdf/page1-960px-file.pdf.jpg"
+	if got := filterInternetImageCandidates([]scriptpkg.SegmentAssetCandidate{candidate}); len(got) != 0 {
+		t.Fatalf("document thumbnail survived the shared image filter: %+v", got)
+	}
+}
+
 type erroringSemanticScorer struct{}
 
 func (erroringSemanticScorer) ScoreImageCandidates(context.Context, string, []scriptpkg.SegmentAssetCandidate) ([]scriptpkg.SegmentAssetCandidate, error) {

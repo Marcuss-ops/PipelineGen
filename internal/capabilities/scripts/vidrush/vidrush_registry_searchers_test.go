@@ -315,7 +315,7 @@ func (s *gatedImageSearcher) SearchImages(ctx context.Context, req InternetImage
 	case <-ctx.Done():
 		return nil, ctx.Err()
 	}
-	return []scriptpkg.SegmentAssetCandidate{{AssetID: "img-1", Provider: "internet_images", SourceURL: "https://cdn.example/img-1", Query: req.Query}}, nil
+	return []scriptpkg.SegmentAssetCandidate{{AssetID: "img-1", Provider: "internet_images", SourceURL: "https://cdn.example/image-query.jpg", Query: req.Query}}, nil
 }
 
 func TestVidRushProviderFanoutRunsProvidersInParallel(t *testing.T) {
@@ -338,7 +338,7 @@ func TestVidRushProviderFanoutRunsProvidersInParallel(t *testing.T) {
 		},
 	}
 	segment := scriptpkg.VidRushSegmentResult{
-		SegmentID: "seg-1", TextHash: "hash", Text: "scene text",
+		SegmentID: "seg-1", TextHash: "hash", Text: "image query",
 		Insights: scriptpkg.SegmentInsights{
 			SegmentID:    "seg-1",
 			ImageQueries: []string{"image query"},
@@ -487,12 +487,12 @@ func TestVidRushFanoutTransientRejectionStaysRetryable(t *testing.T) {
 func TestVidRushFanoutUsesPortraitGateOnlyForPersonQueries(t *testing.T) {
 	scorer := &rejectAllPersonImages{}
 	fanout := NewVidRushProviderFanout(nil).WithSemanticScorer(scorer)
-	segment := scriptpkg.VidRushSegmentResult{SegmentID: "ctx-01", Insights: scriptpkg.SegmentInsights{
+	segment := scriptpkg.VidRushSegmentResult{SegmentID: "ctx-01", Text: "aula tribunale Pavia", Insights: scriptpkg.SegmentInsights{
 		Entities: []scriptpkg.ExtractedEntity{{Value: "Alberto Stasi", Type: "PERSON"}},
 	}}
 	candidates := []scriptpkg.SegmentAssetCandidate{
 		{AssetID: "person", Provider: scriptpkg.VidRushProviderInternetImages, Query: "Alberto Stasi", Entity: "Alberto Stasi", SourceURL: "https://images.example/person.jpg"},
-		{AssetID: "courtroom", Provider: scriptpkg.VidRushProviderInternetImages, Query: "aula tribunale Pavia", Entity: "aula tribunale Pavia", SourceURL: "https://images.example/courtroom.jpg"},
+		{AssetID: "courtroom", Provider: scriptpkg.VidRushProviderInternetImages, Query: "aula tribunale Pavia", Entity: "aula tribunale Pavia", SourceURL: "https://images.example/aula-tribunale-pavia-courtroom.jpg"},
 	}
 
 	got, err := fanout.verifySegmentImageCandidates(context.Background(), segment, candidates)

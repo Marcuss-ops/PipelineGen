@@ -25,7 +25,6 @@ import (
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	capabilityentities "github.com/Marcuss-ops/PipelineGen/internal/capabilities/entities"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -75,12 +74,6 @@ func CompileResultEntityTimeline(ctx context.Context, aligner PhraseAligner, res
 			continue
 		}
 		sources := EntitySourcesFromAnnotations(annotations, text)
-		// BrainRust's selected entity-card candidates are the authoritative
-		// semantic identities for visual production. Some legacy annotation
-		// projections still split names such as "50 Cent" into a NUMBER span
-		// and omit the PERSON. Restore only source-grounded person candidates
-		// selected by BrainRust and scoped to this exact scene.
-		sources = appendSemanticPersonCandidates(sources, result.SemanticConsolidation, scene.ID, text)
 		sources = dropNumericFragmentsOverlappingEntities(sources)
 		// A translated annotation can outlive the exact surface that produced
 		// it (for example when the final translation is regenerated). Keep the
@@ -185,60 +178,6 @@ func dropNumericFragmentsOverlappingEntities(sources []capabilityentities.Entity
 		filtered = append(filtered, source)
 	}
 	return filtered
-}
-
-func appendSemanticPersonCandidates(sources []capabilityentities.EntitySource, consolidation *contract.SemanticVisualConsolidation, sceneID, sceneText string) []capabilityentities.EntitySource {
-	if consolidation == nil {
-		return sources
-	}
-	seen := make(map[string]struct{}, len(sources))
-	for _, source := range sources {
-		seen[normalizeEntityPhrase(source.Name)] = struct{}{}
-	}
-	for _, candidate := range consolidation.ProductionCandidates {
-		if candidate.Recipe != "entity_card" || !semanticCandidateInScene(candidate, sceneID) || !semanticCandidateHasPersonID(candidate.EntityIDs) {
-			continue
-		}
-		name := strings.TrimSpace(candidate.Title)
-		key := normalizeEntityPhrase(name)
-		if name == "" {
-			continue
-		}
-		if _, ok := seen[key]; ok {
-			continue
-		}
-		span, ok := findEntitySpan(sceneText, name)
-		if !ok {
-			continue
-		}
-		sources = append(sources, capabilityentities.EntitySource{
-			Name: name, SpokenName: span.Text, Type: "PERSON", Confidence: candidate.Priority,
-			TextStart: span.StartRune, TextEnd: span.EndRune,
-		})
-		seen[key] = struct{}{}
-	}
-	return sources
-}
-
-func semanticCandidateInScene(candidate contract.SemanticProductionCandidate, sceneID string) bool {
-	if candidate.SceneID == sceneID {
-		return true
-	}
-	for _, id := range candidate.SceneIDs {
-		if id == sceneID {
-			return true
-		}
-	}
-	return false
-}
-
-func semanticCandidateHasPersonID(ids []string) bool {
-	for _, id := range ids {
-		if strings.HasPrefix(strings.ToLower(strings.TrimSpace(id)), "person_") {
-			return true
-		}
-	}
-	return false
 }
 
 func normalizeEntityPhrase(value string) string {

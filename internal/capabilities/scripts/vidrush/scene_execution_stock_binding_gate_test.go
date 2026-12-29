@@ -42,7 +42,8 @@ type stockGateImageSearcher struct{ queries []string }
 
 func (s *stockGateImageSearcher) SearchImages(_ context.Context, req InternetImageSearchRequest) ([]scriptpkg.SegmentAssetCandidate, error) {
 	s.queries = append(s.queries, req.Query)
-	return []scriptpkg.SegmentAssetCandidate{{AssetID: "img-gate", Provider: "internet_images", Query: req.Query, SourceURL: "https://images.example/x.jpg"}}, nil
+	slug := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(req.Query), " ", "-"))
+	return []scriptpkg.SegmentAssetCandidate{{AssetID: "img-gate", Provider: "internet_images", Query: req.Query, SourceURL: "https://images.example/" + slug + ".jpg"}}, nil
 }
 
 func containsQuery(queries []string, want string) bool {

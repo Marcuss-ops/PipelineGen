@@ -284,7 +284,7 @@ func (f *VidRushProviderFanout) verifySegmentImageCandidates(ctx context.Context
 	if err != nil {
 		return nil, err
 	}
-	verifiedContext := filterInternetImageCandidates(deduplicateInternetImageCandidates(normalizeInternetImageCandidates(contextCandidates, "")))
+	verifiedContext := filterContextImageCandidates(contextCandidates, segment.Text)
 	return AppendProviderCandidatesUnique(append(verifiedPeople, verifiedEntities...), verifiedContext), nil
 }
 

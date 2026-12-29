@@ -2,7 +2,10 @@ package vidrush
 
 import (
 	"context"
+	"net/url"
+	"path"
 	"strings"
+	"unicode"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/images/entitycatalog"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/adapters/imagegate"
@@ -179,7 +182,7 @@ func filterInternetImageCandidates(in []scriptpkg.SegmentAssetCandidate) []scrip
 		if !isInternetImageSourceProvider(provider) || !validVidRushCandidate(candidate) {
 			continue
 		}
-		if isPlaceholderImageReference(candidate.SourceURL, candidate.MIMEType) ||
+		if candidateHasDocumentThumbnailURL(candidate) || isPlaceholderImageReference(candidate.SourceURL, candidate.MIMEType) ||
 			isPlaceholderImageReference(candidate.PreviewURL, candidate.MIMEType) {
 			continue
 		}
@@ -192,4 +195,91 @@ func filterInternetImageCandidates(in []scriptpkg.SegmentAssetCandidate) []scrip
 	// The semantic gate runs last: a candidate must first be a well-formed
 	// internet image before its (optional) relevance verdict is consulted.
 	return applyInternetImageSemanticGate(out)
+}
+
+// filterContextImageCandidates is a cheap, deterministic relevance check for
+// images discovered from phrases. It uses the query that came from the scene
+// and the provider's URL/page title; it never calls a visual model. If a noisy
+// provider result has no lexical evidence tying it to the query, leave the
+// visual beat empty instead of inserting an unrelated image.
+func filterContextImageCandidates(candidates []scriptpkg.SegmentAssetCandidate, sceneText string) []scriptpkg.SegmentAssetCandidate {
+	sceneTerms := imageRelevanceTerms(sceneText)
+	if len(sceneTerms) == 0 {
+		return filterInternetImageCandidates(deduplicateInternetImageCandidates(normalizeInternetImageCandidates(candidates, "scene context")))
+	}
+	out := make([]scriptpkg.SegmentAssetCandidate, 0, len(candidates))
+	for _, candidate := range candidates {
+		candidate.EntityContext = strings.TrimSpace(sceneText)
+		if candidateHasDocumentThumbnailURL(candidate) {
+			continue
+		}
+		queryTerms := imageRelevanceTerms(candidate.Query)
+		if len(queryTerms) == 0 || !termSetsOverlap(sceneTerms, queryTerms) {
+			continue
+		}
+		sourceTerms := imageRelevanceTerms(candidate.SourceURL + " " + candidate.PreviewURL + " " + candidate.SourcePageURL)
+		if !termSetsOverlap(sourceTerms, queryTerms) {
+			continue
+		}
+		out = append(out, candidate)
+	}
+	return filterInternetImageCandidates(deduplicateInternetImageCandidates(normalizeInternetImageCandidates(out, "scene context")))
+}
+
+func imageRelevanceTerms(value string) map[string]struct{} {
+	terms := make(map[string]struct{})
+	var word strings.Builder
+	flush := func() {
+		term := strings.ToLower(word.String())
+		word.Reset()
+		if len([]rune(term)) >= 4 && !contextImageStopWords[term] {
+			terms[term] = struct{}{}
+		}
+	}
+	for _, r := range strings.ToLower(value) {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			word.WriteRune(r)
+		} else {
+			flush()
+		}
+	}
+	flush()
+	return terms
+}
+
+var contextImageStopWords = map[string]bool{
+	"della": true, "delle": true, "dello": true, "dalla": true, "dalle": true,
+	"dallo": true, "nella": true, "nelle": true, "nello": true, "alla": true,
+	"alle": true, "allo": true, "dopo": true, "prima": true, "come": true,
+	"sulla": true, "sulle": true, "sono": true, "stato": true, "questa": true,
+	"questo": true, "quella": true, "quello": true, "anche": true,
+}
+
+func termSetsOverlap(left, right map[string]struct{}) bool {
+	for term := range left {
+		if _, ok := right[term]; ok {
+			return true
+		}
+	}
+	return false
+}
+
+func candidateHasDocumentThumbnailURL(candidate scriptpkg.SegmentAssetCandidate) bool {
+	for _, raw := range []string{candidate.SourceURL, candidate.PreviewURL, candidate.SourcePageURL} {
+		u, err := url.Parse(strings.TrimSpace(raw))
+		if err != nil {
+			continue
+		}
+		decoded, err := url.PathUnescape(u.EscapedPath())
+		if err != nil {
+			decoded = u.Path
+		}
+		clean := strings.ToLower(path.Clean(decoded))
+		for _, marker := range []string{".pdf/", ".pdf.", ".djvu/", ".djvu.", ".svg/", ".svg."} {
+			if strings.Contains(clean, marker) {
+				return true
+			}
+		}
+	}
+	return false
 }

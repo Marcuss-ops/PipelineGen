@@ -3,7 +3,6 @@ package overlayplan
 import (
 	"testing"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -28,13 +27,12 @@ func TestAppendGroundedNumberEntitiesIncludesItalianMetrics(t *testing.T) {
 	}
 }
 
-func TestEntitySourcesDropNumericFragmentsInsideDateAndPerson(t *testing.T) {
+func TestEntitySourcesDropNumericFragmentsInsideDateButDoNotInventPerson(t *testing.T) {
 	text := "On December 16, 2026, 50 Cent posted the clip."
 	date, _ := findEntitySpan(text, "December 16, 2026")
 	day, _ := findEntitySpan(text, "16")
 	year, _ := findEntitySpan(text, "2026")
 	number, _ := findEntitySpan(text, "50")
-	fullName, _ := findEntitySpan(text, "50 Cent")
 	ann := &scriptpkg.SceneAnnotations{SecondaryEntities: []scriptpkg.AnnotatedEntity{
 		{CanonicalName: "December 16, 2026", Type: "DATE", Mentions: []scriptpkg.AnnotationSpan{{Text: date.Text, StartRune: date.StartRune, EndRune: date.EndRune}}},
 		{CanonicalName: "16", Type: "NUMBER", Mentions: []scriptpkg.AnnotationSpan{{Text: day.Text, StartRune: day.StartRune, EndRune: day.EndRune}}},
@@ -45,12 +43,8 @@ func TestEntitySourcesDropNumericFragmentsInsideDateAndPerson(t *testing.T) {
 	if len(sources) != 2 || sources[0].Name != "December 16, 2026" || sources[1].Name != "50" {
 		t.Fatalf("date fragments must be removed while preserving unrelated number: %+v", sources)
 	}
-	consolidation := &contract.SemanticVisualConsolidation{ProductionCandidates: []contract.SemanticProductionCandidate{{
-		Recipe: "entity_card", SceneID: "s1", EntityIDs: []string{"person_03"}, Title: "50 Cent", Priority: .8,
-	}}}
-	sources = appendSemanticPersonCandidates(sources, consolidation, "s1", text)
 	sources = dropNumericFragmentsOverlappingEntities(sources)
-	if len(sources) != 2 || sources[1].Name != "50 Cent" || sources[1].Type != "PERSON" || sources[1].TextStart != fullName.StartRune {
-		t.Fatalf("grounded BrainRust person candidate was not restored: %+v", sources)
+	if len(sources) != 2 || sources[1].Name != "50" || sources[1].Type != "NUMBER" {
+		t.Fatalf("unconfirmed semantic identity must not become a PERSON timeline source: %+v", sources)
 	}
 }

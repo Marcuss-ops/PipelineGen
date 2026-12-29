@@ -13,6 +13,26 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 )
 
+func TestDocumentThumbnailURLRejectsNestedDocumentFormats(t *testing.T) {
+	for _, raw := range []string{
+		"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/file.pdf/page1-960px-file.pdf.jpg",
+		"https://images.example/archive%2Fscan.djvu%2Fpage1.png",
+		"https://images.example/logo.svg.png",
+	} {
+		if !documentThumbnailURL(raw) {
+			t.Errorf("document thumbnail was accepted: %s", raw)
+		}
+	}
+	for _, raw := range []string{
+		"https://images.example/maria-de-filippi.jpg",
+		"https://images.example/paper-plane.jpg",
+	} {
+		if documentThumbnailURL(raw) {
+			t.Errorf("raster image was rejected: %s", raw)
+		}
+	}
+}
+
 func TestImageSearchCacheSeparatesQueryClasses(t *testing.T) {
 	person := imageSearchCacheKey(adapters.InternetImageSearchRequest{Entity: "Jordan", Query: "Jordan", QueryClass: "person", Language: "en", Limit: 10})
 	brand := imageSearchCacheKey(adapters.InternetImageSearchRequest{Entity: "Jordan", Query: "Jordan", QueryClass: "brand", Language: "en", Limit: 10})

@@ -99,6 +99,9 @@ func formatPersonImageRejectionSummary(total int, rejected map[string]int) strin
 func evaluatePersonImageCandidate(identity entitycatalog.PersonIdentity, candidate scriptpkg.SegmentAssetCandidate) (bool, float64, float64, string) {
 	semanticScore := 0.0
 	filenamePenaltyReason := ""
+	if candidateHasDocumentThumbnailURL(candidate) {
+		return false, 0, 0, "source URL is a document thumbnail, not a photograph"
+	}
 	if personImageCandidateHasWatermarkSignal(candidate) {
 		return false, 0, 0, "candidate metadata identifies a watermarked preview"
 	}

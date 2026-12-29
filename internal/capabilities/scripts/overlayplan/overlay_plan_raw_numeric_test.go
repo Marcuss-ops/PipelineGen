@@ -3,7 +3,6 @@ package overlayplan
 import (
 	"testing"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -21,12 +20,9 @@ func TestFilterOverlayNumericFragmentsKeepsStandaloneValues(t *testing.T) {
 		{CanonicalName: "50", Type: "NUMBER", Mentions: []scriptpkg.AnnotationSpan{{StartRune: number.StartRune, EndRune: number.EndRune}}},
 		{CanonicalName: "15.7 million dollars", Type: "MONEY", Mentions: []scriptpkg.AnnotationSpan{{StartRune: amount.StartRune, EndRune: amount.EndRune}}},
 	}}
-	consolidation := &contract.SemanticVisualConsolidation{ProductionCandidates: []contract.SemanticProductionCandidate{{
-		Recipe: "entity_card", SceneID: "s1", EntityIDs: []string{"person_03"}, Title: "50 Cent",
-	}}}
-	got := filterOverlayNumericFragments(annotation, text, consolidation, "s1")
-	if len(got.SecondaryEntities) != 2 || got.SecondaryEntities[0].CanonicalName != "December 16, 2026" || got.SecondaryEntities[1].CanonicalName != "15.7 million dollars" {
-		t.Fatalf("filtered entities = %+v; want date and independent money value", got.SecondaryEntities)
+	got := filterOverlayNumericFragments(annotation, text)
+	if len(got.SecondaryEntities) != 3 || got.SecondaryEntities[0].CanonicalName != "December 16, 2026" || got.SecondaryEntities[1].CanonicalName != "50" || got.SecondaryEntities[2].CanonicalName != "15.7 million dollars" {
+		t.Fatalf("filtered entities = %+v; want date, unconfirmed 50 and independent money value", got.SecondaryEntities)
 	}
 	if len(annotation.SecondaryEntities) != 5 {
 		t.Fatalf("filter mutated source annotations: %+v", annotation.SecondaryEntities)
