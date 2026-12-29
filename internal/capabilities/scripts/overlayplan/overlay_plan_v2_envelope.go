@@ -354,6 +354,7 @@ func OverlayPlanMedia(result *contract.GenerateResult, language contract.Languag
 	if result != nil {
 		seen := map[string]struct{}{}
 		for i := range result.Scenes {
+			sceneID := strings.TrimSpace(result.Scenes[i].ID)
 			annotations := annotationsForLanguage(result.Scenes[i], language, result.SourceLanguage)
 			if annotations == nil {
 				continue
@@ -365,12 +366,13 @@ func OverlayPlanMedia(result *contract.GenerateResult, language contract.Languag
 				}
 				stable := annotationStableEntityID(entity)
 				canonical := AnnotationCanonicalEntityID(entity)
-				key := stable + "\x00" + canonical
+				key := sceneID + "\x00" + stable + "\x00" + canonical
 				if _, exists := seen[key]; exists {
 					continue
 				}
 				seen[key] = struct{}{}
 				media.VerifiedEntityAssets = append(media.VerifiedEntityAssets, overlayplan.VerifiedEntityAsset{
+					SceneID:  sceneID,
 					EntityID: stable, CanonicalEntityID: canonical,
 					Assets: []overlayplan.AssetRef{{
 						AssetID: entity.Image.AssetID, URL: EntityImageURL(entity.Image),
@@ -404,7 +406,7 @@ func OverlayPlanMedia(result *contract.GenerateResult, language contract.Languag
 // Only renderable, content-addressed bytes cross: a semantic placeholder URL or
 // a record without a 64-char digest is skipped here instead of failing the whole
 // request in the Rust validator. Entries already named by the annotation pass
-// are not duplicated: the first entry for an identity wins.
+// are not duplicated for the same scene occurrence.
 func ResolvedEntityAssets(result *contract.GenerateResult, existing []overlayplan.VerifiedEntityAsset) []overlayplan.VerifiedEntityAsset {
 	if result == nil || result.EntityTimeline == nil || len(result.EntityTimeline.Scenes) == 0 {
 		return nil
@@ -420,7 +422,7 @@ func ResolvedEntityAssets(result *contract.GenerateResult, existing []overlaypla
 	covered := make(map[string]struct{}, len(existing))
 	for _, entry := range existing {
 		if id := strings.TrimSpace(entry.EntityID); id != "" {
-			covered[id] = struct{}{}
+			covered[verifiedEntityAssetKey(entry.SceneID, id)] = struct{}{}
 		}
 	}
 	seen := make(map[string]struct{}, len(result.EntityTimeline.Scenes))
@@ -431,10 +433,12 @@ func ResolvedEntityAssets(result *contract.GenerateResult, existing []overlaypla
 			if entityID == "" {
 				continue
 			}
-			if _, exists := seen[entityID]; exists {
+			sceneID := strings.TrimSpace(scene.SceneID)
+			key := verifiedEntityAssetKey(sceneID, entityID)
+			if _, exists := seen[key]; exists {
 				continue
 			}
-			if _, exists := covered[entityID]; exists {
+			if _, exists := covered[key]; exists {
 				continue
 			}
 			for _, lookupID := range EntityAssetLookupIDs(occurrence, canonicalByStable) {
@@ -455,9 +459,10 @@ func ResolvedEntityAssets(result *contract.GenerateResult, existing []overlaypla
 				if separator := strings.Index(canonical, "::"); separator >= 0 {
 					canonical = canonical[separator+2:]
 				}
-				seen[entityID] = struct{}{}
-				covered[entityID] = struct{}{}
+				seen[key] = struct{}{}
+				covered[key] = struct{}{}
 				out = append(out, overlayplan.VerifiedEntityAsset{
+					SceneID:           sceneID,
 					EntityID:          entityID,
 					CanonicalEntityID: canonical,
 					Assets: []overlayplan.AssetRef{{
@@ -469,6 +474,10 @@ func ResolvedEntityAssets(result *contract.GenerateResult, existing []overlaypla
 		}
 	}
 	return out
+}
+
+func verifiedEntityAssetKey(sceneID, entityID string) string {
+	return strings.TrimSpace(sceneID) + "\x00" + strings.TrimSpace(entityID)
 }
 
 // EntityAssetLookupIDs tries the identity projections the resolver card can

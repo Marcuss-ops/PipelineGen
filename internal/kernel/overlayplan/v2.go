@@ -596,6 +596,7 @@ type Media struct {
 
 // VerifiedEntityAsset is the certified asset set for one entity identity.
 type VerifiedEntityAsset struct {
+	SceneID           string     `json:"scene_id,omitempty"`
 	EntityID          string     `json:"entity_id,omitempty"`
 	CanonicalEntityID string     `json:"canonical_entity_id,omitempty"`
 	Assets            []AssetRef `json:"assets,omitempty"`

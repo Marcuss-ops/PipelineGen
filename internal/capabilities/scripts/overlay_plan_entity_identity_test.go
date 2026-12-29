@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	capabilityentities "github.com/Marcuss-ops/PipelineGen/internal/capabilities/entities"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 // The plan joins every lane by the stable occurrence id. The canonical id is
@@ -79,11 +80,46 @@ func TestAugiasCrossSceneEntityKeepsOneStableIdentity(t *testing.T) {
 			t.Fatalf("occurrence scene = %q, want %q", occurrence.SceneID, scene.SceneID)
 		}
 	}
-	if len(media.VerifiedEntityAssets) != 1 {
-		t.Fatalf("verified assets = %d, want one entry for the shared occurrence identity", len(media.VerifiedEntityAssets))
+	if len(media.VerifiedEntityAssets) != 2 {
+		t.Fatalf("verified assets = %d, want one scene-scoped entry per occurrence", len(media.VerifiedEntityAssets))
 	}
-	if got := media.VerifiedEntityAssets[0].EntityID; got != "person-ada" {
-		t.Fatalf("media entity id = %q, want the stable occurrence identity", got)
+	for i, sceneID := range []string{"scene-1", "scene-2"} {
+		if got := media.VerifiedEntityAssets[i].EntityID; got != "person-ada" {
+			t.Fatalf("media entity id = %q, want the stable occurrence identity", got)
+		}
+		if got := media.VerifiedEntityAssets[i].SceneID; got != sceneID {
+			t.Fatalf("media scene id = %q, want %q", got, sceneID)
+		}
+	}
+}
+
+func TestOverlayPlanMediaKeepsDifferentPortraitsForSamePersonByScene(t *testing.T) {
+	const personID = "person-maria"
+	const canonicalID = "person:maria-de-filippi"
+	result := &GenerateResult{SourceLanguage: Language("it"), Scenes: []Scene{
+		{ID: "scene-1", Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
+			ID: personID, Text: "Maria De Filippi", CanonicalName: "Maria De Filippi", Type: "PERSON", CanonicalEntityID: canonicalID,
+			Image: &scriptpkg.EntityImageBinding{Status: "bound", AssetID: "portrait-a", SHA256: strings.Repeat("a", 64)},
+		}}}},
+		{ID: "scene-2", Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
+			ID: personID, Text: "Maria De Filippi", CanonicalName: "Maria De Filippi", Type: "PERSON", CanonicalEntityID: canonicalID,
+			Image: &scriptpkg.EntityImageBinding{Status: "bound", AssetID: "portrait-b", SHA256: strings.Repeat("b", 64)},
+		}}}},
+	}}
+
+	media := overlayPlanMedia(result, Language("it"), nil)
+	if len(media.VerifiedEntityAssets) != 2 {
+		t.Fatalf("verified assets = %d, want two scene-specific portraits", len(media.VerifiedEntityAssets))
+	}
+	stableID := media.VerifiedEntityAssets[0].EntityID
+	for i, want := range []struct{ scene, asset, sha string }{
+		{"scene-1", "portrait-a", strings.Repeat("a", 64)},
+		{"scene-2", "portrait-b", strings.Repeat("b", 64)},
+	} {
+		got := media.VerifiedEntityAssets[i]
+		if got.SceneID != want.scene || got.EntityID != stableID || stableID == "" || len(got.Assets) != 1 || got.Assets[0].AssetID != want.asset || got.Assets[0].SHA256 != want.sha {
+			t.Fatalf("verified asset %d = %#v, want scene=%s asset=%s", i, got, want.scene, want.asset)
+		}
 	}
 }
 
