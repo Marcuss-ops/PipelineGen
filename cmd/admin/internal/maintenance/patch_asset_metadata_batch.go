@@ -95,12 +95,10 @@ func RunPatchAssetMetadataBatch(args []string) error {
 
 	applied, skipped, conflicts := 0, 0, 0
 	for _, item := range manifest.Items {
-		patchJSON, _ := json.Marshal(item.MetadataPatch)
 		needsIndex := needsReindex(item.MetadataPatch)
-		patch := persistence.AssetPatch{
-			AssetID:           item.AssetID,
-			MetadataPatchJSON: ptrTo(string(patchJSON)),
-			ExpectedSHA256:    ptrTo(item.ExpectedSHA256),
+		patch, patchJSON, err := assetPatchFromManifest(item)
+		if err != nil {
+			return err
 		}
 		if item.FolderMove != nil {
 			patch.FolderID = ptrTo(item.FolderMove.FolderID)
@@ -133,6 +131,44 @@ func RunPatchAssetMetadataBatch(args []string) error {
 		return fmt.Errorf("patch manifest had %d SHA conflicts", conflicts)
 	}
 	return nil
+}
+
+func assetPatchFromManifest(item patchAssetManifestItem) (persistence.AssetPatch, []byte, error) {
+	patchJSON, err := json.Marshal(item.MetadataPatch)
+	if err != nil {
+		return persistence.AssetPatch{}, nil, fmt.Errorf("asset %s: encode metadata patch: %w", item.AssetID, err)
+	}
+	patch := persistence.AssetPatch{
+		AssetID:           item.AssetID,
+		MetadataPatchJSON: ptrTo(string(patchJSON)),
+		ExpectedSHA256:    ptrTo(item.ExpectedSHA256),
+	}
+	// Search metadata lives in both metadata_json (the descriptive projection)
+	// and the canonical columns the media index reads. Patching only
+	// metadata_json and emitting an index event leaves search_text empty, which
+	// terminally dead-letters embedding.
+	if raw, ok := item.MetadataPatch["search_text"]; ok {
+		value, ok := raw.(string)
+		if !ok || strings.TrimSpace(value) == "" {
+			return persistence.AssetPatch{}, nil, fmt.Errorf("asset %s: search_text must be a non-empty string", item.AssetID)
+		}
+		patch.SearchText = ptrTo(value)
+	}
+	if raw, ok := item.MetadataPatch["search_terms"]; ok {
+		encoded, err := json.Marshal(raw)
+		if err != nil {
+			return persistence.AssetPatch{}, nil, fmt.Errorf("asset %s: encode search_terms: %w", item.AssetID, err)
+		}
+		patch.SearchTerms = ptrTo(string(encoded))
+	}
+	if raw, ok := item.MetadataPatch["tags"]; ok {
+		encoded, err := json.Marshal(raw)
+		if err != nil {
+			return persistence.AssetPatch{}, nil, fmt.Errorf("asset %s: encode tags: %w", item.AssetID, err)
+		}
+		patch.Tags = ptrTo(string(encoded))
+	}
+	return patch, patchJSON, nil
 }
 
 func parsePatchArgs(args []string) (string, bool) {

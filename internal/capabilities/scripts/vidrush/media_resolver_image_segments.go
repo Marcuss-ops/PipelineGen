@@ -372,10 +372,28 @@ func (p *MediaResolverImageStage) resolveInternetImageQueryPhase(
 	}
 	catalogFallback = resolution.CatalogFallback
 	catalogRefreshRequired = resolution.CatalogRefreshRequired
-	if resolution.FromCache {
-		return internetImageQueryResult{candidates: resolution.Candidates, query: query, fromCache: true, fromCatalog: resolution.FromCatalog}, nil
+	if result, stop := cachedInternetImageResolution(resolution, query, cacheOnly); stop {
+		return result, nil
 	}
 	return p.searchAndCacheInternetImageQuery(ctx, plan, updated, query, queryCount, queryCandidateLimit, entityImagesEnabled, entityCacheKey, catalogIdentity, catalogEligible, catalogRefreshRequired, catalogFallback, catalogMetrics, personIdentityQuery)
+}
+
+// cachedInternetImageResolution makes cache_only a hard boundary for every
+// image discovery lane, including entity images and contextual searches. A
+// cache miss may leave an insufficient entity-catalog fallback; that fallback
+// is still usable and must be returned without contacting a provider.
+func cachedInternetImageResolution(resolution entityImageCatalogCacheResolution, query string, cacheOnly bool) (internetImageQueryResult, bool) {
+	if resolution.FromCache {
+		return internetImageQueryResult{candidates: resolution.Candidates, query: query, fromCache: true, fromCatalog: resolution.FromCatalog}, true
+	}
+	if !cacheOnly {
+		return internetImageQueryResult{}, false
+	}
+	candidates := append([]scriptpkg.SegmentAssetCandidate(nil), resolution.CatalogFallback...)
+	if len(candidates) == 0 {
+		candidates = append(candidates, resolution.Candidates...)
+	}
+	return internetImageQueryResult{candidates: candidates, query: query, fromCache: true, fromCatalog: len(candidates) > 0}, true
 }
 
 func (p *MediaResolverImageStage) searchAndCacheInternetImageQuery(ctx context.Context, plan *scriptpkg.ResolvedGenerationPlan, updated scriptpkg.VidRushSegmentResult, query string, queryCount, queryCandidateLimit int, entityImagesEnabled bool, entityCacheKey string, catalogIdentity entitycatalog.PersonIdentity, catalogEligible, catalogRefreshRequired bool, catalogFallback []scriptpkg.SegmentAssetCandidate, catalogMetrics scriptmetrics.EntityImageCatalogMetrics, personIdentityQuery bool) (internetImageQueryResult, error) {

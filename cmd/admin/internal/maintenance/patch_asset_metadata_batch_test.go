@@ -65,3 +65,35 @@ func TestPatchEventSuffixStable(t *testing.T) {
 		t.Fatalf("suffix drifted: %q vs %q", a, b)
 	}
 }
+
+func TestAssetPatchFromManifestWritesCanonicalSearchProjection(t *testing.T) {
+	item := patchAssetManifestItem{
+		AssetID:        "image:asset-1",
+		ExpectedSHA256: "sha256",
+		MetadataPatch: map[string]any{
+			"search_text":  "Maria De Filippi Sanremo 2009",
+			"search_terms": []any{"maria de filippi", "sanremo"},
+			"tags":         []any{"Maria De Filippi", "portrait"},
+		},
+	}
+	patch, _, err := assetPatchFromManifest(item)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if patch.SearchText == nil || *patch.SearchText != "Maria De Filippi Sanremo 2009" {
+		t.Fatalf("SearchText=%v", patch.SearchText)
+	}
+	if patch.SearchTerms == nil || *patch.SearchTerms != `["maria de filippi","sanremo"]` {
+		t.Fatalf("SearchTerms=%v", patch.SearchTerms)
+	}
+	if patch.Tags == nil || *patch.Tags != `["Maria De Filippi","portrait"]` {
+		t.Fatalf("Tags=%v", patch.Tags)
+	}
+}
+
+func TestAssetPatchFromManifestRejectsEmptySearchText(t *testing.T) {
+	item := patchAssetManifestItem{AssetID: "image:asset-1", MetadataPatch: map[string]any{"search_text": "  "}}
+	if _, _, err := assetPatchFromManifest(item); err == nil || !strings.Contains(err.Error(), "search_text") {
+		t.Fatalf("err=%v, want explicit search_text validation", err)
+	}
+}
