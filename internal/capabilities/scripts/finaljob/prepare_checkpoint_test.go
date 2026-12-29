@@ -48,6 +48,24 @@ func TestValidateDurablePrepareReceipt(t *testing.T) {
 	}
 }
 
+func TestDurableReceiptUsesMasterExpiry(t *testing.T) {
+	now := time.Date(2026, 12, 29, 10, 0, 0, 0, time.UTC)
+	receipt := &contract.RemoteFinalJobResult{
+		JobID:             "job-master",
+		PreparedJobID:     "job-master",
+		PreparedID:        "lease-master",
+		PreparedAt:        now.Add(-12 * time.Minute).Format(time.RFC3339Nano),
+		PreparedExpiresAt: now.Add(20 * time.Minute).Format(time.RFC3339Nano),
+	}
+	if err := ValidateDurablePrepareReceipt(receipt, now); err != nil {
+		t.Fatalf("Master expiry must outrank the local 10m fallback: %v", err)
+	}
+	receipt.PreparedExpiresAt = now.Add(-time.Minute).Format(time.RFC3339Nano)
+	if err := ValidateDurablePrepareReceipt(receipt, now); !errors.Is(err, ErrPrepareReceiptAged) {
+		t.Fatalf("expired Master receipt err = %v, want ErrPrepareReceiptAged", err)
+	}
+}
+
 func TestValidateDurablePrepareReceiptSeparatesMalformedAndAged(t *testing.T) {
 	now := time.Date(2026, 12, 27, 10, 0, 0, 0, time.UTC)
 	malformed := &contract.RemoteFinalJobResult{JobID: "job 1", PreparedAt: now.Format(time.RFC3339Nano)}

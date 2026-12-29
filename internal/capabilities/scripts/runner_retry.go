@@ -14,6 +14,15 @@ import (
 // checkpoint resume path clears the stale reference before compiling again.
 var ErrFinalAudioLocalArtifactMissing = errors.New("final audio local artifact missing")
 
+// SL-17: cleanup, lease expiry and a missing Drive confirmation are three
+// different terminal outcomes. Stable codes let /full and retry bots separate
+// them without parsing prose.
+const (
+	CodeOrphanCleanup      = "ORPHAN_CLEANUP"
+	CodeLeaseExpired       = "LEASE_EXPIRED"
+	CodeUploadNotConfirmed = "UPLOAD_NOT_CONFIRMED"
+)
+
 // deriveErrorCode extracts a stable machine-readable error code from
 // the error chain and the failing stage. Returns a canonical string
 // suitable for persisting as GenerationRun.ErrorCode.
@@ -51,6 +60,15 @@ func deriveErrorCode(err error, stage Stage) string {
 	}
 	if strings.Contains(errStr, "REQUIRED_ENTITY_IMAGES_MISSING_ASSET") {
 		return "REQUIRED_ENTITY_IMAGES_MISSING_ASSET"
+	}
+	if strings.Contains(errStr, "orphan cleanup") || strings.Contains(errStr, "ORPHAN_CLEANUP") {
+		return CodeOrphanCleanup
+	}
+	if strings.Contains(errStr, "lease expired") || strings.Contains(errStr, "LEASE_EXPIRED") {
+		return CodeLeaseExpired
+	}
+	if strings.Contains(errStr, "upload not confirmed") || strings.Contains(errStr, "UPLOAD_NOT_CONFIRMED") {
+		return CodeUploadNotConfirmed
 	}
 	// A transient capability-probe outage (timeout/DNS/5xx) is retryable and
 	// distinct from a deterministic missing capability.

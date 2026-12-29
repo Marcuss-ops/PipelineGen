@@ -70,6 +70,13 @@ type Result struct {
 	// what lets a caller retry the channel that failed instead of re-rendering
 	// and re-publishing the channels that already succeeded.
 	Deliveries []Delivery
+	// PrepareReceipt is the Master-authoritative PREPARE identity. A Master
+	// that predates these fields leaves them zero/empty; callers then fall back
+	// to their own conservative policy instead of inventing a deadline.
+	PrepareID      string
+	PreparedAt     time.Time
+	ExpiresAt      time.Time
+	EnvelopeSHA256 string
 	// Timing decomposes the wait on the Master clock. Zero fields mean the
 	// Master did not report that phase (or the job never reached it); they are
 	// never inferred from local wall time, because the render outlives any one
@@ -172,11 +179,17 @@ type jobEnvelope struct {
 	// preparation, and guessing from prose is how a job that can never succeed
 	// kept being polled. Absent on older Masters: classification then falls
 	// back to the diagnostic token in Error.
-	ErrorCode            string `json:"error_code"`
-	CancelReason         string `json:"cancel_reason"`
-	CancelSource         string `json:"cancel_source"`
-	CancelledBy          string `json:"cancelled_by"`
-	CancelledAt          string `json:"cancelled_at"`
+	ErrorCode    string `json:"error_code"`
+	CancelReason string `json:"cancel_reason"`
+	CancelSource string `json:"cancel_source"`
+	CancelledBy  string `json:"cancelled_by"`
+	CancelledAt  string `json:"cancelled_at"`
+	// PREPARE receipt fields. prepare_id is the authoritative lease identity;
+	// job_id remains the FINALIZE endpoint handle. They are not interchangeable.
+	PrepareID            string `json:"prepare_id"`
+	PreparedAt           string `json:"prepared_at"`
+	ExpiresAt            string `json:"expires_at"`
+	EnvelopeSHA256       string `json:"envelope_sha256"`
 	DispatchStatus       string `json:"dispatch_status"`
 	FinalizationStatus   string `json:"finalization_status"`
 	RuntimeAssetsPending bool   `json:"runtime_assets_pending"`
@@ -304,10 +317,27 @@ func (c *Client) PrepareJob(ctx context.Context, pre map[string]any) (Result, er
 	}
 	state := unwrap(prepared)
 	status := strings.ToUpper(strings.TrimSpace(state.Status))
-	if terminalJobStatus(status) {
-		return Result{JobID: jobID, Status: status}, &StaleJobError{JobID: jobID, Status: status}
+	result := Result{
+		JobID:          jobID,
+		Status:         state.Status,
+		PrepareID:      firstNonEmpty(strings.TrimSpace(state.PrepareID), jobID),
+		PreparedAt:     parseMasterTime(state.PreparedAt),
+		ExpiresAt:      parseMasterTime(state.ExpiresAt),
+		EnvelopeSHA256: strings.TrimSpace(state.EnvelopeSHA256),
 	}
-	return Result{JobID: jobID, Status: state.Status}, nil
+	if terminalJobStatus(status) {
+		return result, &StaleJobError{JobID: jobID, Status: status}
+	}
+	return result, nil
+}
+
+func firstNonEmpty(values ...string) string {
+	for _, value := range values {
+		if trimmed := strings.TrimSpace(value); trimmed != "" {
+			return trimmed
+		}
+	}
+	return ""
 }
 
 // Prepare performs the Master's PREPARE phase and returns the job it created.

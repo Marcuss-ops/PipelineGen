@@ -16,9 +16,12 @@ type RemoteFinalJobResult struct {
 	// PreparedJobID, PreparedDigest and PreparedAt are the durable PREPARE
 	// checkpoint. FINALIZE must only be sent when this receipt was persisted;
 	// an ID observed in memory but lost on disk is not a legitimate handle.
-	PreparedJobID  string `json:"prepared_job_id,omitempty"`
-	PreparedDigest string `json:"prepared_digest,omitempty"`
-	PreparedAt     string `json:"prepared_at,omitempty"`
+	PreparedJobID     string `json:"prepared_job_id,omitempty"`
+	PreparedID        string `json:"prepared_id,omitempty"`
+	PreparedDigest    string `json:"prepared_digest,omitempty"`
+	EnvelopeSHA256    string `json:"envelope_sha256,omitempty"`
+	PreparedAt        string `json:"prepared_at,omitempty"`
+	PreparedExpiresAt string `json:"prepared_expires_at,omitempty"`
 	// Phase names the last locally observed boundary of the handoff. It is
 	// diagnostic only and never decides terminal state.
 	Phase          string `json:"phase,omitempty"`

@@ -52,6 +52,29 @@ func TestCapabilityParserOnlyClaimsThe422Contract(t *testing.T) {
 	}
 }
 
+// The Producer's M2M module advertises video_source_certification.v1 as a
+// constant. That advertisement is NOT evidence about the Master: an empty
+// remote inventory must still fail closed and name the capability.
+func TestCapabilityGateReportsBothSources(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"capabilities":[]}`))
+	}))
+	defer server.Close()
+
+	err := New(server.URL, "test-token").CheckCapabilities(context.Background(), "video_source_certification.v1")
+	if err == nil {
+		t.Fatal("an empty Master inventory must reject the capability")
+	}
+	var unavailable *CapabilityUnavailableError
+	if !errors.As(err, &unavailable) {
+		t.Fatalf("err = %v, want CapabilityUnavailableError", err)
+	}
+	if !strings.Contains(unavailable.Message, "video_source_certification.v1") {
+		t.Fatalf("message = %q, must name the missing capability", unavailable.Message)
+	}
+}
+
 func TestCheckCapabilitiesAcceptsAdvertisedStockWindowPreparation(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet || r.URL.Path != "/api/v1/jobs/capabilities" {

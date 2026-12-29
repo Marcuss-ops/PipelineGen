@@ -45,6 +45,21 @@ func withOuterTiming(inner, outer jobEnvelope) jobEnvelope {
 	if len(inner.Deliveries) == 0 {
 		inner.Deliveries = outer.Deliveries
 	}
+	// The PREPARE receipt follows the same envelope rule: an older Master may
+	// wrap status in job/result while keeping the authoritative receipt at the
+	// top level. Do not lose it between the HTTP boundary and the Producer.
+	if inner.PrepareID == "" {
+		inner.PrepareID = outer.PrepareID
+	}
+	if inner.PreparedAt == "" {
+		inner.PreparedAt = outer.PreparedAt
+	}
+	if inner.ExpiresAt == "" {
+		inner.ExpiresAt = outer.ExpiresAt
+	}
+	if inner.EnvelopeSHA256 == "" {
+		inner.EnvelopeSHA256 = outer.EnvelopeSHA256
+	}
 	return inner
 }
 
@@ -167,7 +182,27 @@ func resultFrom(jobID string, state jobEnvelope) Result {
 	if artifact.SizeBytes == 0 {
 		artifact.SizeBytes = state.ArtifactSizeBytes
 	}
-	return Result{JobID: jobID, Status: state.Status, DispatchStatus: state.DispatchStatus, WorkerID: state.WorkerID, ArtifactURL: artifact.URL, SHA256: artifact.SHA256, DeliveryStatus: artifact.DeliveryStatus, DriveFileID: artifact.DriveFileID, ArtifactSizeBytes: artifact.SizeBytes, CancelReason: state.CancelReason, CancelSource: state.CancelSource, CancelledBy: state.CancelledBy, CancelledAt: state.CancelledAt, Deliveries: deliveriesFrom(state.Deliveries), Timing: timingFromState(state)}
+	return Result{
+		JobID:             jobID,
+		Status:            state.Status,
+		DispatchStatus:    state.DispatchStatus,
+		WorkerID:          state.WorkerID,
+		ArtifactURL:       artifact.URL,
+		SHA256:            artifact.SHA256,
+		DeliveryStatus:    artifact.DeliveryStatus,
+		DriveFileID:       artifact.DriveFileID,
+		ArtifactSizeBytes: artifact.SizeBytes,
+		CancelReason:      state.CancelReason,
+		CancelSource:      state.CancelSource,
+		CancelledBy:       state.CancelledBy,
+		CancelledAt:       state.CancelledAt,
+		Deliveries:        deliveriesFrom(state.Deliveries),
+		PrepareID:         firstNonEmpty(state.PrepareID, jobID),
+		PreparedAt:        parseMasterTime(state.PreparedAt),
+		ExpiresAt:         parseMasterTime(state.ExpiresAt),
+		EnvelopeSHA256:    strings.TrimSpace(state.EnvelopeSHA256),
+		Timing:            timingFromState(state),
+	}
 }
 
 // deliveriesFrom projects the Master's per-destination list. A Master that

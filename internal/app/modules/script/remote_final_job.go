@@ -219,8 +219,13 @@ func (a *RemoteFinalJobAdapter) CheckFinalJobCapabilities(ctx context.Context, r
 			err := a.client.CheckCapabilities(ctx, scriptgen.FinalJobStockSourceCertificationCapability)
 			if err == nil {
 				a.clearPrewarmPolicySuppressions()
+				return nil
 			}
-			return err
+			// The Producer's own M2M inventory may advertise the capability as a
+			// constant; that is NOT proof about the Master. Name the authoritative
+			// source in the durable error so /full cannot be misread.
+			return fmt.Errorf("REMOTE_CAPABILITY_MISSING capability=%s source=master_inventory: %w",
+				scriptgen.FinalJobStockSourceCertificationCapability, err)
 		}
 	}
 	a.clearPrewarmPolicySuppressions()
@@ -512,20 +517,26 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	if digestErr != nil {
 		return scriptgen.RemoteFinalJobResult{}, fmt.Errorf("hash final-job envelope: %w", digestErr)
 	}
-	if err := validateRemotePrepareReceipt(runID, prepared.JobID, finalizeDigest, time.Now()); err != nil {
+	if err := validateAuthoritativePrepareReceipt(runID, prepared, finalizeDigest, time.Now()); err != nil {
 		return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, err
 	}
-	preparedAt := time.Now()
-	recordRemotePrepareReceipt(runID, prepared.JobID, finalizeDigest, preparedAt)
+	recordAuthoritativePrepareReceipt(runID, prepared, finalizeDigest)
+	preparedAt := prepared.PreparedAt
+	if preparedAt.IsZero() {
+		preparedAt = time.Now()
+	}
 	durableReceipt := scriptgen.RemoteFinalJobResult{
-		JobID:          prepared.JobID,
-		Status:         "PREPARED",
-		PreparedJobID:  prepared.JobID,
-		PreparedDigest: finalizeDigest,
-		PreparedAt:     preparedAt.UTC().Format(time.RFC3339Nano),
-		Phase:          "finalize",
-		ReportOwner:    scriptgen.FinalJobReportOwner,
-		Timing:         handoffTiming(),
+		JobID:             prepared.JobID,
+		Status:            "PREPARED",
+		PreparedJobID:     prepared.JobID,
+		PreparedID:        prepared.PrepareID,
+		PreparedDigest:    finalizeDigest,
+		EnvelopeSHA256:    prepared.EnvelopeSHA256,
+		PreparedAt:        preparedAt.UTC().Format(time.RFC3339Nano),
+		PreparedExpiresAt: formatMasterTime(prepared.ExpiresAt),
+		Phase:             "finalize",
+		ReportOwner:       scriptgen.FinalJobReportOwner,
+		Timing:            handoffTiming(),
 	}
 	if err := a.checkpointPrepare(ctx, runID, result, durableReceipt); err != nil {
 		return durableReceipt, fmt.Errorf("%w: persist PREPARED receipt for %s: %v", scriptgen.ErrFinalJobReceiptCheckpoint, prepared.JobID, err)
@@ -559,6 +570,13 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	log.Printf("final_job finalize accepted job_id=%s elapsed_ms=%d status=RUNNING", prepared.JobID, finalizeMS)
 	clearRemotePrepareReceipt(runID, prepared.JobID)
 	return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: "RUNNING", ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, nil
+}
+
+func formatMasterTime(value time.Time) string {
+	if value.IsZero() {
+		return ""
+	}
+	return value.UTC().Format(time.RFC3339Nano)
 }
 
 func isTransientFinalizeError(err error) bool {

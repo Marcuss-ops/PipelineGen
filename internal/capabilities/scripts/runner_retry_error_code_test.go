@@ -1,6 +1,7 @@
 package scriptgeneration
 
 import (
+	"errors"
 	"fmt"
 	"testing"
 
@@ -20,6 +21,24 @@ func TestDeriveErrorCode_AssetContentMismatchIsStableAndNotGeneric(t *testing.T)
 		kernelasset.ErrContentAddressMismatch)
 	if got := deriveErrorCode(wrapped, stage); got != "ASSET_CONTENT_MISMATCH" {
 		t.Fatalf("deriveErrorCode = %q, want ASSET_CONTENT_MISMATCH", got)
+	}
+}
+
+// SL-17: cleanup, expiry and missing upload confirmation must not collapse
+// into one generic failure code.
+func TestDeriveErrorCodeSeparatesCleanupExpiryAndUpload(t *testing.T) {
+	cases := []struct {
+		err  error
+		want string
+	}{
+		{errors.New("orphan cleanup removed the staged asset"), CodeOrphanCleanup},
+		{errors.New("lease expired before finalize"), CodeLeaseExpired},
+		{errors.New("upload not confirmed for drive destination"), CodeUploadNotConfirmed},
+	}
+	for _, c := range cases {
+		if got := deriveErrorCode(c.err, StageGeneratingVoiceovers); got != c.want {
+			t.Errorf("deriveErrorCode(%q) = %q, want %q", c.err, got, c.want)
+		}
 	}
 }
 

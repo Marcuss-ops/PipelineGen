@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"sync"
 	"testing"
+	"time"
 )
 
 // Ticket 02: the PREPARE body already carries the stable attempt idempotency
@@ -124,5 +125,34 @@ func TestPrepareIdempotentRetryRecreatesNoJob(t *testing.T) {
 		if got != key {
 			t.Fatalf("request %d Idempotency-Key = %q, want %q on every attempt", i+1, got, key)
 		}
+	}
+}
+
+// The Master's PREPARE receipt is authoritative: prepare_id is a lease
+// identity distinct from job_id, and its expiry/digest must reach the caller.
+func TestPrepareJobKeepsAuthoritativeReceipt(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusAccepted)
+		_, _ = w.Write([]byte(`{"job_id":"job-9","prepare_id":"lease-9","status":"PREPARED","prepared_at":"2026-12-29T09:00:00Z","expires_at":"2026-12-29T09:45:00Z","envelope_sha256":"sha-master-9"}`))
+	}))
+	defer server.Close()
+
+	result, err := New(server.URL, "test-token").PrepareJob(context.Background(), map[string]any{
+		"job_type": "video.render.v2", "idempotency_key": "key-9",
+	})
+	if err != nil {
+		t.Fatalf("PrepareJob error = %v", err)
+	}
+	if result.JobID != "job-9" || result.PrepareID != "lease-9" {
+		t.Fatalf("identity = %q/%q, want job-9/lease-9", result.JobID, result.PrepareID)
+	}
+	if result.EnvelopeSHA256 != "sha-master-9" {
+		t.Fatalf("envelope_sha256 = %q", result.EnvelopeSHA256)
+	}
+	if want := time.Date(2026, 12, 29, 9, 45, 0, 0, time.UTC); !result.ExpiresAt.Equal(want) {
+		t.Fatalf("ExpiresAt = %s, want %s", result.ExpiresAt, want)
+	}
+	if result.PreparedAt.IsZero() {
+		t.Fatal("PreparedAt must be parsed from the Master receipt")
 	}
 }

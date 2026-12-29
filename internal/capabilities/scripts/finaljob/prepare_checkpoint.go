@@ -39,6 +39,7 @@ func ValidateDurablePrepareReceipt(receipt *contract.RemoteFinalJobResult, now t
 	if prepared := strings.TrimSpace(receipt.PreparedJobID); prepared != "" && prepared != jobID {
 		return fmt.Errorf("%w: durable PREPARE receipt identity %q does not match job %q", ErrPrepareReceiptMalformed, prepared, jobID)
 	}
+	deadline := time.Time{}
 	if stamp := strings.TrimSpace(receipt.PreparedAt); stamp != "" {
 		at, err := time.Parse(time.RFC3339Nano, stamp)
 		if err != nil {
@@ -48,9 +49,21 @@ func ValidateDurablePrepareReceipt(receipt *contract.RemoteFinalJobResult, now t
 		if age < -time.Minute {
 			return fmt.Errorf("%w: durable PREPARE receipt timestamp %q is in the future", ErrPrepareReceiptMalformed, stamp)
 		}
-		if age > 10*time.Minute {
-			return fmt.Errorf("%w: durable PREPARE receipt for %s is older than 10m (age=%s)", ErrPrepareReceiptAged, jobID, age.Truncate(time.Second))
+		deadline = at.Add(10 * time.Minute)
+	}
+	// The Master's explicit expiry wins over the local fallback whenever the
+	// deployed protocol provides it. A malformed expiry is never silently
+	// ignored: it must fail closed like any other malformed receipt fact.
+	if expiry := strings.TrimSpace(receipt.PreparedExpiresAt); expiry != "" {
+		at, err := time.Parse(time.RFC3339Nano, expiry)
+		if err != nil {
+			return fmt.Errorf("%w: durable PREPARE receipt has an invalid expiry %q", ErrPrepareReceiptMalformed, expiry)
 		}
+		deadline = at
+	}
+	if !deadline.IsZero() && now.After(deadline) {
+		return fmt.Errorf("%w: durable PREPARE receipt for %s expired at %s (now=%s)",
+			ErrPrepareReceiptAged, jobID, deadline.UTC().Format(time.RFC3339Nano), now.UTC().Format(time.RFC3339Nano))
 	}
 	return nil
 }

@@ -78,6 +78,15 @@ func preflightAssetCheckWithFactErr(req scriptpkg.ClipRequirement, fact AssetPre
 		check.Problems = []string{"asset non trovato nel catalogo: nessuna riga in media_assets per l'id (atteso local_path o drive_link) [ASSET_NOT_REGISTERED]"}
 		return check
 	}
+	// A registered row whose lifecycle explicitly says the bytes are gone is a
+	// different operational verdict from a missing catalog row. Do not infer it
+	// from an unset HasLocalFile: many legacy readers do not populate that fact.
+	state := strings.ToUpper(strings.TrimSpace(fact.LifecycleState))
+	if (state == "MISSING" || state == "UNREADABLE" || state == "EXPIRED") &&
+		!fact.HasLocalFile && !fact.HasDriveFile && !fact.HasObjectStore {
+		check.Problems = []string{"asset registrato ma senza contenuto leggibile: local_path, drive_link e object store assenti [ASSET_UNREADABLE]"}
+		return check
+	}
 	check.DurationMS = fact.DurationMS
 	check.ContentSHA256 = strings.ToLower(strings.TrimSpace(fact.ContentSHA256))
 	check.LocalFileSHA256 = strings.ToLower(strings.TrimSpace(fact.LocalFileSHA256))
