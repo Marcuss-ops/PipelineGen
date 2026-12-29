@@ -240,11 +240,24 @@ func enrichExplicitFollowingPlaceContext(ctx context.Context, geocoder capabilit
 			if !isPlaceEntityType(entity.Type) {
 				continue
 			}
-			// The source document is the geographic authority: generated
-			// narration can omit or misstate a qualifier. Fall back to the spoken
-			// scene only when the source gives no explicit following place.
-			contextName := explicitFollowingPlaceName(documentText, entity.CanonicalName)
-			if contextName == "" {
+			// The source document is authoritative when it has one explicit
+			// qualifier. If it names the same homonym with multiple qualifiers,
+			// use the qualifier that also appears in this scene; otherwise leave
+			// the document-wide ambiguity unresolved instead of leaking the first
+			// scene's context into every occurrence.
+			documentContexts := explicitFollowingPlaceNames(documentText, entity.CanonicalName)
+			contextName := ""
+			if len(documentContexts) == 1 {
+				contextName = documentContexts[0]
+			} else if len(documentContexts) > 1 {
+				sceneContext := explicitFollowingPlaceName(text, entity.CanonicalName)
+				for _, candidate := range documentContexts {
+					if strings.EqualFold(candidate, sceneContext) {
+						contextName = candidate
+						break
+					}
+				}
+			} else {
 				contextName = explicitFollowingPlaceName(text, entity.CanonicalName)
 			}
 			if contextName == "" {
@@ -332,16 +345,26 @@ func geoMatchesExplicitContext(geo, explicit *scriptpkg.GeoCoordinate) bool {
 // after "<ambiguous place>,". The phrase is only a provider query; its result
 // must still pass normal geocoder validation before it can affect a lookup.
 func explicitFollowingPlaceName(text, place string) string {
+	contexts := explicitFollowingPlaceNames(text, place)
+	if len(contexts) == 0 {
+		return ""
+	}
+	return contexts[0]
+}
+
+func explicitFollowingPlaceNames(text, place string) []string {
 	place = strings.TrimSpace(place)
 	if place == "" {
-		return ""
+		return nil
 	}
 	lowerText, lowerPlace := strings.ToLower(text), strings.ToLower(place)
 	searchFrom := 0
+	seen := make(map[string]struct{})
+	contexts := make([]string, 0, 2)
 	for searchFrom < len(lowerText) {
 		relative := strings.Index(lowerText[searchFrom:], lowerPlace)
 		if relative < 0 {
-			return ""
+			break
 		}
 		index := searchFrom + relative
 		searchFrom = index + len(lowerPlace)
@@ -355,10 +378,14 @@ func explicitFollowingPlaceName(text, place string) string {
 		}
 		match := strings.TrimSpace(capitalizedNameRE.FindString(suffix))
 		if match != "" && strings.HasPrefix(strings.ToLower(suffix), strings.ToLower(match)) {
-			return match
+			key := strings.ToLower(match)
+			if _, duplicate := seen[key]; !duplicate {
+				seen[key] = struct{}{}
+				contexts = append(contexts, match)
+			}
 		}
 	}
-	return ""
+	return contexts
 }
 
 // sceneLookupFrames lists the grounded lookup frames a retry may use, in order.

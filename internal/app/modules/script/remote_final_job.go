@@ -533,6 +533,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 	finalizeStarted := time.Now()
 	if err := a.client.Finalize(ctx, prepared.JobID, finalize); err != nil {
 		finalizeMS = time.Since(finalizeStarted).Milliseconds()
+		log.Printf("final_job finalize failed job_id=%s elapsed_ms=%d error=%v", prepared.JobID, finalizeMS, err)
 		err = finalJobCapabilityError(err)
 		receipt := scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}
 		if errors.Is(err, remotejob.ErrRemoteStaleJob) {
@@ -555,6 +556,7 @@ func (a *RemoteFinalJobAdapter) StartFinalJob(ctx context.Context, runID string,
 		return receipt, err
 	}
 	finalizeMS = time.Since(finalizeStarted).Milliseconds()
+	log.Printf("final_job finalize accepted job_id=%s elapsed_ms=%d status=RUNNING", prepared.JobID, finalizeMS)
 	clearRemotePrepareReceipt(runID, prepared.JobID)
 	return scriptgen.RemoteFinalJobResult{JobID: prepared.JobID, Status: "RUNNING", ReportOwner: scriptgen.FinalJobReportOwner, Timing: handoffTiming()}, nil
 }
