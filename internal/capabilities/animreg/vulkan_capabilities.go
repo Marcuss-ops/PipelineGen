@@ -20,6 +20,7 @@ package animreg
 // the deployed Vulkan backend.
 var VulkanMotionQuarantine = map[string]string{
 	"image_border_draw_in":       "shape_repeater_0",
+	"brush_signature_sweep":      "shape_repeater_0",
 	"image_corner_bloom":         "ellipse",
 	"image_neon_trace":           "VK_ERROR_DEVICE_LOST at frame 2",
 	"entity_yaw_caption":         "legacy entity caption node (non-native on Vulkan)",

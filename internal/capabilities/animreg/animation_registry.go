@@ -101,7 +101,10 @@ var retiredAutomaticMotions = map[string]struct{}{
 	// Vulkan renderer rejects with UnsupportedCapability. Keep the catalog
 	// entry available for explicit use, but never let an automatic image plan
 	// select it until that node exists on Vulkan.
-	"image_border_draw_in":       {},
+	"image_border_draw_in": {},
+	// brush_signature_sweep lowers its stroke repeater to the same unsupported
+	// Vulkan shape_repeater_0 node observed in R47.
+	"brush_signature_sweep":      {},
 	"image_neon_trace":           {},
 	"entity_yaw_caption":         {},
 	"entity_parallax_caption":    {},
