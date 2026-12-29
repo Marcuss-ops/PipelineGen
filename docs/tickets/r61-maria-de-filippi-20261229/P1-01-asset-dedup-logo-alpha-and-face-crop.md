@@ -4,6 +4,8 @@
 **Priorità:** P1  
 **Repository:** `refactored/`, `BrainRust/`, `RenderingGen/`
 
+**Aggiornamento 2026-12-29:** rotazione dei ritratti verificata e risolta in PipelineGen + BrainRust; crop face-aware e alpha del logo restano aperti.
+
 ---
 
 ## 1. Evidenza fattuale in R61 (`run_76b998ae-b865-52a8-972d-d62f7b6a65db`)
@@ -66,3 +68,14 @@
 - Nessun ritratto identico ripetuto a raffica se esistono varianti verificate nel pool.
 - Zero fronti o lati del viso tagliati sui ritratti di Costanzo e Maria.
 - Zero rettangoli bianchi visibili attorno al logo *Amici* (`07:10`).
+
+## 6. Evidenza implementazione e runtime R90
+
+La perdita delle varianti tra il binding Go e il planner Rust è stata corretta nei commit `c3c2c3812` (PipelineGen) e `f1185650` (BrainRust): `VerifiedEntityAsset` porta ora `scene_id`; Go non deduplica più asset di occorrenze in scene diverse; Rust sceglie prima l'asset con `scene_id` esatto e mantiene il fallback globale per i vecchi payload.
+
+- Test Go mirati: `TestAugiasCrossSceneEntityKeepsOneStableIdentity` e `TestOverlayPlanMediaKeepsDifferentPortraitsForSamePersonByScene` PASS.
+- Suite `cargo test -p overlay-compiler`: 323 unit test, 5 editorial contract test e 34 overlay contract test PASS.
+- R90 (`run_0e7723b2-e676-5414-b73c-732e215bdea7`): 6 digest distinti nel piano sigillato, 6 overlay immagine in 6 scene, `entity_concordance.mismatched=0`; gate editoriale PASS.
+- Il render locale di tutti i 14 item R90 è completato. Il job finale è poi fallito nella consegna remota per il problema di asset bridge descritto in [LF-03](../lean-audit-20261224/LF-03-publishing-final-fragment-not-found.md), quindi questo risultato verifica la rotazione nel piano e non costituisce prova del crop nel video consegnato.
+
+Restano da implementare e verificare i punti B e C sopra: il crop dei ritratti e la rimozione/gestione del matte bianco del logo *Amici*.
