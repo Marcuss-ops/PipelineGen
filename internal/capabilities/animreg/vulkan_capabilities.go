@@ -32,6 +32,7 @@ var VulkanMotionQuarantine = map[string]string{
 	"entity_glow_focus":          "legacy entity caption node (non-native on Vulkan)",
 	"entity_focus_frame":         "legacy entity caption node (non-native on Vulkan)",
 	"text_depth_in":              "legacy text node (non-native on Vulkan)",
+	"text_3d_camera_push":        "projected RoundedRect node rejected by Vulkan native-only lane (runtime R62, shape_type=2)",
 	"text_fade_up":               "legacy text node (non-native on Vulkan)",
 	"text_word_stagger":          "legacy text node (non-native on Vulkan)",
 	"text_yaw_in":                "legacy text node (non-native on Vulkan)",
