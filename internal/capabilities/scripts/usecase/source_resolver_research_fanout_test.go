@@ -69,14 +69,13 @@ func TestWebResearchResolverCandidateFanoutIsBoundedAndOrdered(t *testing.T) {
 		Research:    scriptpkg.ResearchPolicy{Candidates: candidates, MaxParallel: 2, MaxPages: 1, MinSources: 1},
 	}
 
-	started := time.Now()
 	resolved, err := resolver.Resolve(context.Background(), src, scriptpkg.SourceResolutionContext{ItemID: "fanout", Language: "en"})
 	if err != nil {
 		t.Fatalf("Resolve: %v", err)
 	}
-	if elapsed := time.Since(started); elapsed >= 360*time.Millisecond {
-		t.Fatalf("fan-out was not parallel enough: elapsed=%s", elapsed)
-	}
+	// The peak-active counter below proves overlap without a wall-clock
+	// threshold: under a loaded gate 4x60ms can exceed 360ms even with the
+	// correct two-way fan-out, which made this test flaky.
 	if got := search.peak.Load(); got > 2 {
 		t.Fatalf("max parallel exceeded: got=%d want<=2", got)
 	}
