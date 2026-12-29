@@ -52,6 +52,77 @@ func TestSegmentedAssemblyKeepsFrameCountAndDecodes(t *testing.T) {
 	}
 }
 
+// TestSegmentedAssemblyEmitsCanonicalAVCCAtDeliveryResolution exercises the
+// production branch used by long overlay timelines. The single-graph AVCC test
+// does not cover the continuous-background encode plus per-window segment
+// re-encode that runSegmented uses for a 1080p delivery.
+func TestSegmentedAssemblyEmitsCanonicalAVCCAtDeliveryResolution(t *testing.T) {
+	for _, binary := range []string{"ffmpeg", "ffprobe"} {
+		if _, err := exec.LookPath(binary); err != nil {
+			t.Skipf("%s is not available", binary)
+		}
+	}
+	dir := t.TempDir()
+	bg := filepath.Join(dir, "bg.mp4")
+	clip := filepath.Join(dir, "clip.mp4")
+	audio := filepath.Join(dir, "audio.m4a")
+	mustFFmpeg(t, "-f", "lavfi", "-i", "color=c=blue:s=1920x1080:r=24:d=3", "-pix_fmt", "yuv420p", bg)
+	mustFFmpeg(t, "-f", "lavfi", "-i", "color=c=red:s=1920x1080:r=24:d=1", "-pix_fmt", "yuv420p", clip)
+	mustFFmpeg(t, "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-c:a", "aac", audio)
+	out := filepath.Join(dir, "segmented-final.mp4")
+	spec := Spec{
+		BackgroundPath: bg, AudioPath: audio, OutputPath: out,
+		Width: 1920, Height: 1080, FPS: 24, DurationUS: 3_000_000,
+		Encoder: mediaexec.EncoderPolicy{Codec: kernelmedia.CanonicalVideoCodec, Preset: kernelmedia.CanonicalVideoPreset, CRF: kernelmedia.CanonicalVideoCRF},
+		Clips: []Clip{
+			{Path: clip, StartUS: 0, DurationUS: 500_000},
+			{Path: clip, StartUS: 1_000_000, DurationUS: 500_000},
+			{Path: clip, StartUS: 2_000_000, DurationUS: 500_000},
+		},
+	}
+	oldThreshold := segmentedInputThreshold
+	segmentedInputThreshold = 2
+	defer func() { segmentedInputThreshold = oldThreshold }()
+	if _, err := Run(context.Background(), spec, ""); err != nil {
+		t.Fatalf("segmented 1080p Run: %v", err)
+	}
+	if got := avccSHA256(t, out); got != kernelmedia.CanonicalVideoExtradataSHA256 {
+		t.Fatalf("segmented joined avcC = %s, want the canonical %s", got, kernelmedia.CanonicalVideoExtradataSHA256)
+	}
+}
+
+func TestNormalizeJoinPartRepairsNonCanonicalAVCC(t *testing.T) {
+	for _, binary := range []string{"ffmpeg", "ffprobe"} {
+		if _, err := exec.LookPath(binary); err != nil {
+			t.Skipf("%s is not available", binary)
+		}
+	}
+	dir := t.TempDir()
+	path := filepath.Join(dir, "noncanonical.mp4")
+	mustFFmpeg(t, "-f", "lavfi", "-i", "color=c=blue:s=1920x1080:r=24:d=2", "-pix_fmt", "yuv420p", path)
+	fact, err := probeJoinPart(context.Background(), path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fact.extradata == kernelmedia.CanonicalVideoExtradataSHA256 {
+		t.Skip("the installed ffmpeg default already matches the canonical avcC")
+	}
+	spec := Spec{Width: 1920, Height: 1080, FPS: 24}
+	if err := normalizeJoinPart(context.Background(), "ffmpeg", path, fact.frames, spec); err != nil {
+		t.Fatalf("normalizeJoinPart: %v", err)
+	}
+	got, err := probeJoinPart(context.Background(), path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.extradata != kernelmedia.CanonicalVideoExtradataSHA256 {
+		t.Fatalf("canonicalized avcC = %s, want %s", got.extradata, kernelmedia.CanonicalVideoExtradataSHA256)
+	}
+	if got.frames != fact.frames {
+		t.Fatalf("canonicalized frame count = %d, want %d", got.frames, fact.frames)
+	}
+}
+
 func TestEstimateIntermediateBytesLongformIsBounded(t *testing.T) {
 	clips := make([]Clip, 27)
 	for i := range clips {

@@ -150,7 +150,7 @@ func runSegmented(ctx context.Context, spec Spec, ffmpeg string) (Result, error)
 	for index := range parts {
 		partPaths[index] = parts[index].path
 	}
-	measured, err := certifyJoinParts(ctx, partPaths, expectedJoinIdentity(spec))
+	measured, err := certifyJoinParts(ctx, partPaths, expectedJoinIdentity(spec), ffmpeg, spec)
 	if err != nil {
 		return Result{}, fmt.Errorf("overlayjoin: certify intermediates: %w", err)
 	}
@@ -389,28 +389,30 @@ func expectedJoinIdentity(spec Spec) string {
 // `concat -c copy` applies the first part's SPS/PPS to every later part, so a
 // part that diverges is a decode defect with no local error. The frame count is
 // returned so the list declares the bytes that exist, not the window requested.
-func certifyJoinParts(ctx context.Context, paths []string, expected string) ([]int64, error) {
+func certifyJoinParts(ctx context.Context, paths []string, expected, ffmpeg string, spec Spec) ([]int64, error) {
 	frames := make([]int64, 0, len(paths))
 	shared := ""
 	for index, path := range paths {
-		probeCtx, cancel := context.WithTimeout(ctx, time.Minute)
-		out, err := exec.CommandContext(probeCtx, ffprobeBinary, "-v", "error", "-select_streams", "v:0",
-			"-count_packets", "-show_entries", "stream=extradata_hash,nb_read_packets",
-			"-show_data_hash", "sha256", "-of", "json", path).Output()
-		cancel()
+		fact, err := probeJoinPart(ctx, path)
 		if err != nil {
 			return nil, fmt.Errorf("part %d (%s): probe: %w", index, filepath.Base(path), err)
 		}
-		var report struct {
-			Streams []struct {
-				Extradata string `json:"extradata_hash"`
-				Packets   string `json:"nb_read_packets"`
-			} `json:"streams"`
+		got := fact.extradata
+		// Some renderer combinations produce a valid but non-canonical avcC
+		// even though the segment command requests the shared encoder recipe.
+		// Re-encode only those exceptional parts through that recipe before
+		// concat -c copy. This keeps the fail-closed identity contract while
+		// avoiding a whole-job failure for a repairable intermediate.
+		if expected != "" && got != expected {
+			if err := normalizeJoinPart(ctx, ffmpeg, path, fact.frames, spec); err != nil {
+				return nil, fmt.Errorf("part %d (%s): canonicalize avcC %s: %w", index, filepath.Base(path), got, err)
+			}
+			fact, err = probeJoinPart(ctx, path)
+			if err != nil {
+				return nil, fmt.Errorf("part %d (%s): probe after canonicalization: %w", index, filepath.Base(path), err)
+			}
+			got = fact.extradata
 		}
-		if err := json.Unmarshal(out, &report); err != nil || len(report.Streams) != 1 {
-			return nil, fmt.Errorf("part %d (%s): unreadable probe response", index, filepath.Base(path))
-		}
-		got := strings.ToLower(strings.TrimPrefix(strings.TrimSpace(report.Streams[0].Extradata), "SHA256:"))
 		if shared == "" {
 			shared = got
 		} else if got != shared {
@@ -421,13 +423,64 @@ func certifyJoinParts(ctx context.Context, paths []string, expected string) ([]i
 			return nil, fmt.Errorf("part %d (%s) carries avcC %s, want the canonical %s",
 				index, filepath.Base(path), got, expected)
 		}
-		count, parseErr := strconv.ParseInt(strings.TrimSpace(report.Streams[0].Packets), 10, 64)
-		if parseErr != nil || count <= 0 {
+		if fact.frames <= 0 {
 			return nil, fmt.Errorf("part %d (%s): no measurable video frames", index, filepath.Base(path))
 		}
-		frames = append(frames, count)
+		frames = append(frames, fact.frames)
 	}
 	return frames, nil
+}
+
+type joinPartFacts struct {
+	extradata string
+	frames    int64
+}
+
+func probeJoinPart(ctx context.Context, path string) (joinPartFacts, error) {
+	probeCtx, cancel := context.WithTimeout(ctx, time.Minute)
+	defer cancel()
+	out, err := exec.CommandContext(probeCtx, ffprobeBinary, "-v", "error", "-select_streams", "v:0",
+		"-count_packets", "-show_entries", "stream=extradata_hash,nb_read_packets",
+		"-show_data_hash", "sha256", "-of", "json", path).Output()
+	if err != nil {
+		return joinPartFacts{}, err
+	}
+	var report struct {
+		Streams []struct {
+			Extradata string `json:"extradata_hash"`
+			Packets   string `json:"nb_read_packets"`
+		} `json:"streams"`
+	}
+	if err := json.Unmarshal(out, &report); err != nil || len(report.Streams) != 1 {
+		return joinPartFacts{}, fmt.Errorf("unreadable probe response")
+	}
+	frames, err := strconv.ParseInt(strings.TrimSpace(report.Streams[0].Packets), 10, 64)
+	if err != nil || frames <= 0 {
+		return joinPartFacts{}, fmt.Errorf("no measurable video frames")
+	}
+	return joinPartFacts{
+		extradata: strings.ToLower(strings.TrimPrefix(strings.TrimSpace(report.Streams[0].Extradata), "SHA256:")),
+		frames:    frames,
+	}, nil
+}
+
+func normalizeJoinPart(ctx context.Context, ffmpeg, path string, frames int64, spec Spec) error {
+	tmp := path + ".canonicalizing.mp4"
+	_ = os.Remove(tmp)
+	args := []string{"-y", "-hide_banner", "-loglevel", "error", "-threads", "1", "-i", path,
+		"-map", "0:v:0", "-an", "-frames:v", strconv.FormatInt(frames, 10),
+		"-vf", fmt.Sprintf("scale=%d:%d,setsar=1,fps=%d", spec.Width, spec.Height, spec.fps())}
+	args = append(args, kernelmedia.CanonicalVideoEncoderArgs()...)
+	args = append(args, "-r", strconv.Itoa(spec.fps()), "-an", "-movflags", "+faststart", tmp)
+	if err := runFFmpeg(ctx, ffmpeg, 20*time.Minute, args); err != nil {
+		_ = os.Remove(tmp)
+		return err
+	}
+	if err := os.Rename(tmp, path); err != nil {
+		_ = os.Remove(tmp)
+		return fmt.Errorf("replace canonicalized part: %w", err)
+	}
+	return nil
 }
 
 func floorFrame(seconds float64, fps int) float64 {
