@@ -444,6 +444,35 @@ func applyImageStyleToChainSegment(segment *capmodel.ChainSegment, style *script
 	probe := capmodel.OverlayItem{Kind: "image", Params: segment.Params}
 	capabilityoverlay.ApplyImageStyle(&probe, style)
 	segment.Params = probe.Params
+	// ApplyImageStyle writes the typed frame onto the probe as well as the
+	// legacy image params. Chain segments lower directly into RenderingGen, so
+	// copying only Params drops the frame and makes otherwise styled image
+	// segments fail semantic-frame validation. Preserve planner-authored frame
+	// fields and let explicit run-level image treatment override matching fields.
+	segment.Frame = mergeOverlayItemFrame(segment.Frame, probe.Frame)
+}
+
+func mergeOverlayItemFrame(base, override *capmodel.OverlayItemFrame) *capmodel.OverlayItemFrame {
+	if override == nil {
+		return base
+	}
+	merged := capmodel.OverlayItemFrame{}
+	if base != nil {
+		merged = *base
+	}
+	if override.Border != nil {
+		merged.Border = override.Border
+	}
+	if override.Shadow != nil {
+		merged.Shadow = override.Shadow
+	}
+	if override.Stroke != nil {
+		merged.Stroke = override.Stroke
+	}
+	if override.ClipRadiusPX > 0 {
+		merged.ClipRadiusPX = override.ClipRadiusPX
+	}
+	return &merged
 }
 
 // countRecapItems counts final recap survivors, including cards preserved

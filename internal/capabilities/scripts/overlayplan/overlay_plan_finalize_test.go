@@ -279,6 +279,33 @@ func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCardInChain(t *testing.T) {
 	}
 }
 
+func TestApplyPayloadOverlayStyleProjectsImageFrameOntoChainSegment(t *testing.T) {
+	radius := 14.0
+	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{
+		Image: &scriptpkg.OverlayImageStyleSpec{Radius: &radius},
+	}}
+	item := capmodel.OverlayItem{ID: "image-chain", Kind: capmodel.KindMixedChain, TemplateID: capmodel.TemplateMixedChain}
+	item.SetChainSegments([]capmodel.ChainSegment{{
+		Kind: "image", AssetID: "asset-01",
+		Frame: &capmodel.OverlayItemFrame{Stroke: &capmodel.OverlayItemFrameStroke{WidthPX: 2, Color: "#222222"}},
+	}})
+	items := []capmodel.OverlayItem{item}
+
+	ApplyPayloadOverlayStyleToItems(items, canvas)
+
+	segments, ok := items[0].Segments()
+	if !ok || len(segments) != 1 {
+		t.Fatalf("chain segments = %#v, want one image segment", segments)
+	}
+	frame := segments[0].Frame
+	if frame == nil || frame.ClipRadiusPX != radius {
+		t.Fatalf("chain image frame = %#v, want clip radius %v", frame, radius)
+	}
+	if frame.Stroke == nil || frame.Stroke.WidthPX != 2 || frame.Stroke.Color != "#222222" {
+		t.Fatalf("planner stroke was not preserved while applying run style: %#v", frame)
+	}
+}
+
 // The caption family travels on its own wire field, so a run-level font that
 // only reached params would leave every name under a portrait on the planner
 // preset while the rest of the video followed the payload.
