@@ -142,6 +142,29 @@ func projectEntityImageBindingsForRun(spec scriptpkg.SpecSceneOutput, segments [
 				candidate, ok = findEntityImageCandidateFrom(*entity, poolSegment, variantSeed, usedCandidates)
 			}
 			if !ok {
+				// Semantic catalog binding runs before this media projection and
+				// may already have distributed distinct, verified catalog variants
+				// across scene occurrences. When the media pool cannot supply an
+				// unused candidate for this scene, keep that assignment instead of
+				// falling through to the first shared portrait again.
+				if previous := preservedPlanImageBinding(previousImage); previous != nil && previous.Status != "not_found" {
+					previousSHA := asset.ResolveContentAddress(previous.SHA256)
+					previousKey := ""
+					if previousSHA != "" {
+						previousKey = "sha256:" + previousSHA
+					}
+					_, alreadyUsed := usedCandidates[previousKey]
+					if previousKey != "" && !alreadyUsed {
+						if _, alreadyAdmitted := resolvedEntityAssets[previousKey]; !alreadyAdmitted && len(resolvedEntityAssets) >= imageLimit {
+							entity.Image = missingEntityImageBinding(previousImage, "BUDGET_EXHAUSTED", previous.Query, previous.AssetID, previous.SelectionReason)
+							return
+						}
+						usedCandidates[previousKey] = struct{}{}
+						resolvedEntityAssets[previousKey] = struct{}{}
+						entity.Image = previous
+						return
+					}
+				}
 				// The unused-variant pass is a preference, not a requirement.
 				// Reusing one verified portrait across scenes is correct when the
 				// entity pool has a single usable image.

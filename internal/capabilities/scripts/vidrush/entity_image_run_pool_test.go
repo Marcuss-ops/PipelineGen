@@ -97,3 +97,43 @@ func TestProjectEntityImageBindingsUsesRunScopedPoolAcrossThirteenScenes(t *test
 		t.Fatalf("distinct assets = %d, want the five verified variants", len(assets))
 	}
 }
+
+func TestProjectEntityImageBindingsKeepsDistinctSemanticCatalogVariants(t *testing.T) {
+	const entityID = "person:maria-de-filippi"
+	spec := scriptpkg.SpecSceneOutput{Version: 1}
+	segments := make([]scriptpkg.VidRushSegmentResult, 3)
+	for i := 0; i < 3; i++ {
+		sceneID := fmt.Sprintf("scene-%02d", i+1)
+		sha := fmt.Sprintf("%064x", i+10)
+		spec.Scenes = append(spec.Scenes, scriptpkg.SpecScene{
+			ID: sceneID, SegmentID: sceneID, Index: i,
+			Text: "Maria De Filippi conduce il programma.",
+			Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
+				Text: "Maria De Filippi", CanonicalName: "Maria De Filippi", Type: "PERSON",
+				CanonicalEntityID: entityID,
+				Image: &scriptpkg.EntityImageBinding{Status: "bound", AssetID: fmt.Sprintf("catalog-%d", i), SHA256: sha, Source: "wikimedia_commons"},
+			}}},
+		})
+		segments[i] = scriptpkg.VidRushSegmentResult{SegmentID: sceneID, SceneID: sceneID, Position: i}
+	}
+	// The media fan-out exposes only the top catalog row. Semantic binding has
+	// already selected three verified, distinct catalog variants for the scenes.
+	segments[0].Assets.Candidates = []scriptpkg.SegmentAssetCandidate{
+		readyEntityImageCandidate("catalog-0", "Maria De Filippi", "Maria De Filippi"),
+	}
+	segments[0].Assets.Candidates[0].ContentSHA256 = spec.Scenes[0].Annotations.PrimaryEntities[0].Image.SHA256
+
+	policy := mediadomain.EntityImagePolicy{Enabled: true, EntityTypes: []string{"PERSON"}, MaxPerEntity: 3, Scope: "per_scene", MaxImageOverlays: 20}
+	got := projectEntityImageBindingsForRun(spec, segments, policy, "maria-run")
+	seen := make(map[string]struct{})
+	for _, scene := range got.Scenes {
+		image := scene.Annotations.PrimaryEntities[0].Image
+		if image == nil || image.Status == "not_found" || image.SHA256 == "" {
+			t.Fatalf("scene %s lost its verified catalog image: %+v", scene.ID, image)
+		}
+		seen[image.SHA256] = struct{}{}
+	}
+	if len(seen) != 3 {
+		t.Fatalf("distinct catalog images = %d, want 3; bindings=%+v", len(seen), got.Scenes)
+	}
+}
