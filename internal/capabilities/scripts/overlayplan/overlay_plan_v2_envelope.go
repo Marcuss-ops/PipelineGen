@@ -77,10 +77,14 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 	shortPhraseMotions := cloneStringSliceMap(canvas.ShortPhraseMotionsByWord)
 	if len(shortPhraseMotions) == 0 {
 		shortPhraseMotions = capabilityoverlay.ShortPhraseMotionsByWord()
+		for words, pool := range shortPhraseMotions {
+			kept, _ := animreg.FilterVulkanSupported(pool)
+			shortPhraseMotions[words] = kept
+		}
 	}
 	longPhraseMotions := append([]string(nil), canvas.LongPhraseMotions...)
 	if len(longPhraseMotions) == 0 {
-		longPhraseMotions = capabilityoverlay.LongPhraseMotions()
+		longPhraseMotions, _ = animreg.FilterVulkanSupported(capabilityoverlay.LongPhraseMotions())
 	}
 	// Same rule for standalone images: the request may narrow the pool, but an
 	// omitted pool means "rotate the certified catalog", not "use one fallback

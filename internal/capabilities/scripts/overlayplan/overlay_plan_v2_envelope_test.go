@@ -120,6 +120,9 @@ func TestOverlayPlanCanvasCarriesTheCanonicalPhraseFamilies(t *testing.T) {
 	}
 	registry := animreg.PhraseMotionFamilies()
 	check := func(id string) {
+		if reason, unsupported := animreg.VulkanUnsupported(id); unsupported {
+			t.Errorf("Vulkan-quarantined phrase motion %q leaked into the automatic planner pool: %s", id, reason)
+		}
 		if canvas.PhraseMotionFamilies[id] == "" {
 			t.Errorf("shipped phrase motion %q has no family on the wire", id)
 		}
