@@ -38,6 +38,38 @@ func TestPreTTSImageGateAcceptsASelectedPerson(t *testing.T) {
 	if err := PreTTSImageGate(requiredEntityImagesRequest(), prepared); err != nil {
 		t.Fatalf("a selected PERSON must pass the gate: %v", err)
 	}
+
+	// RJ-14: a named person with no ready portrait is not the same failure as
+	// a plan with no people at all.
+	prepared.Segments = []scriptpkg.VidRushSegmentResult{{
+		SegmentID: "scene-0",
+		Assets: scriptpkg.SegmentAssetSelection{SecondaryImages: []scriptpkg.SegmentAssetCandidate{{
+			Purpose: scriptpkg.ImagePurposePortrait, Entity: "Mike Tyson",
+		}}},
+	}}
+	err := PreTTSImageGate(requiredEntityImagesRequest(), prepared)
+	if !errors.Is(err, ErrPreTTSImageGateMissingAsset) {
+		t.Fatalf("err = %v, want REQUIRED_ENTITY_IMAGES_MISSING_ASSET", err)
+	}
+	if errors.Is(err, ErrPreTTSImageGateZeroEligiblePeople) {
+		t.Fatalf("missing asset must not be reported as zero entities: %v", err)
+	}
+
+	prepared.Segments[0].Assets.SecondaryImages[0].ContentSHA256 = "abc123"
+	if err := PreTTSImageGate(requiredEntityImagesRequest(), prepared); err != nil {
+		t.Fatalf("a ready portrait must pass the gate: %v", err)
+	}
+}
+
+func TestPreTTSImageGateUsesTextWithoutCanonicalName(t *testing.T) {
+	prepared := PrepareResult{Annotations: map[int]*scriptpkg.SceneAnnotations{
+		0: {PrimaryEntities: []scriptpkg.AnnotatedEntity{{
+			Text: "Mike Tyson", Type: "PERSON",
+		}}},
+	}}
+	if err := PreTTSImageGate(requiredEntityImagesRequest(), prepared); err != nil {
+		t.Fatalf("Text must identify a PERSON when CanonicalName is empty: %v", err)
+	}
 }
 
 func TestPreTTSImageGateIgnoresOptionalPayloads(t *testing.T) {

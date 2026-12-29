@@ -66,8 +66,41 @@ func PreTTSImageGate(req contract.GenerateRequest, prepared PrepareResult) error
 		}
 	}
 	if len(names) > 0 {
+		// People exist, so this is no longer a deterministically empty image
+		// surface. Once the VidRush join has produced segments, a strict run
+		// with zero ready portraits is a DIFFERENT deterministic failure:
+		// retrying the same annotations with the same voice cannot conjure an
+		// asset (RJ-14).
+		if len(prepared.Segments) > 0 {
+			ready := 0
+			for _, segment := range prepared.Segments {
+				ready += readyPortraitCount(segment.Assets.SecondaryImages) + readyPortraitCount(segment.Assets.GeneratedImages)
+			}
+			if ready == 0 {
+				return fmt.Errorf("%w: %w (annotations=%d person_annotations=%d normalized_people=%d segments=%d ready_portraits=0): entity_images.required=true but no resolved PERSON has a ready portrait; refusing to pay TTS for a deterministically missing asset",
+					ErrPreTTSImageGate, ErrPreTTSImageGateMissingAsset, annotationsCount, personAnnotations, len(names), len(prepared.Segments))
+			}
+		}
 		return nil
 	}
 	return fmt.Errorf("%w: %w (annotations=%d person_annotations=%d normalized_people=%d eligible_occurrences=%d): entity_images.required=true but the resolved plan selected zero eligible PERSON occurrences; refusing to pay TTS for a deterministically empty image surface",
 		ErrPreTTSImageGate, ErrPreTTSImageGateZeroEligiblePeople, annotationsCount, personAnnotations, len(names), eligibleOccurrences)
+}
+
+// readyPortraitCount counts only candidates that already carry readable
+// content identity. A discovery hit with a query and no bytes is not a
+// portrait the final job can bind.
+func readyPortraitCount(candidates []scriptpkg.SegmentAssetCandidate) int {
+	ready := 0
+	for _, candidate := range candidates {
+		if candidate.Purpose != scriptpkg.ImagePurposePortrait {
+			continue
+		}
+		if strings.TrimSpace(candidate.ContentSHA256) != "" ||
+			strings.TrimSpace(candidate.LocalPath) != "" ||
+			strings.TrimSpace(candidate.DriveLink) != "" {
+			ready++
+		}
+	}
+	return ready
 }

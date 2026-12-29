@@ -357,6 +357,36 @@ func TestRetryableTTSProvider_ContentErrorsNeverOpenBreaker(t *testing.T) {
 	}
 }
 
+// TestRetryableTTSProvider_422StopsAfterOneCallAndCarriesContext pins RJ-15:
+// a permanent language mismatch must not consume the retry budget, and the
+// caller must be able to route on scene, language and voice without parsing
+// the provider's message.
+func TestRetryableTTSProvider_422StopsAfterOneCallAndCarriesContext(t *testing.T) {
+	recorder := &ttsCallRecorder{fallback: ttsCallResult{err: errors.New("synthesize returned 422: voice language mismatch")}}
+	provider := NewRetryableTTSProvider(recorder, config.VoiceoverConcurrencyConfig{
+		TTSMaxRetries: 3, TTSRetryBackoffMs: 1,
+		TTSCircuitBreakerThreshold: 2, TTSCircuitBreakerCooldownMs: 30_000,
+	}, zap.NewNop())
+
+	input := voiceover.TTSInput{
+		Filename: "scene-3-online-feud.mp3",
+		Language: voiceover.Language("it"),
+		Voice:    "it-IT-BennaNeural",
+	}
+	_, err := provider.Synthesize(context.Background(), input)
+	require.Error(t, err)
+
+	var mismatch *TTSPermanentLanguageMismatchError
+	require.ErrorAs(t, err, &mismatch)
+	require.Equal(t, 1, mismatch.Attempts, "a 422 must stop before the second provider call")
+	require.Equal(t, "it", mismatch.Language)
+	require.Equal(t, input.Voice, mismatch.Voice)
+	require.Equal(t, input.Filename, mismatch.Filename)
+	require.Equal(t, 1, recorder.Calls())
+	require.False(t, countsTowardTTSCircuitBreaker(err))
+	require.Equal(t, int64(0), provider.consecutiveFailures.Load())
+}
+
 // TestTTSCircuitBreakerOpenCarriesRemainingCooldown pins Ticket 04's retry
 // contract: the open breaker error must let the caller wait for the half-open
 // probe instead of burning all three attempts inside the 30s cooldown.

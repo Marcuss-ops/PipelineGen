@@ -107,6 +107,36 @@ func (e *ttsCircuitBreakerOpenError) RetryAfterDuration() time.Duration {
 	return e.remaining
 }
 
+// TTSPermanentLanguageMismatchError is the typed outcome of a provider 422
+// caused by a text/voice/language mismatch (RJ-15). It carries the actual
+// number of provider calls, the envelope language and the chosen voice so the
+// runner can refuse an identical restart instead of classifying one bad scene
+// as an infrastructure outage.
+type TTSPermanentLanguageMismatchError struct {
+	Filename string
+	Language string
+	Voice    string
+	Attempts int
+	Cause    error
+}
+
+func (e *TTSPermanentLanguageMismatchError) Error() string {
+	return fmt.Sprintf("TTS language/voice mismatch: filename=%s language=%s voice=%s attempts=%d: %v",
+		e.Filename, e.Language, e.Voice, e.Attempts, e.Cause)
+}
+
+func (e *TTSPermanentLanguageMismatchError) Unwrap() error { return e.Cause }
+
+// isPermanentTTSContentError recognizes a provider refusal that cannot change
+// on retry with the same text and voice. It is deliberately string-based at
+// this seam: the provider is an external port and does not export a typed 422.
+func isPermanentTTSContentError(err error) bool {
+	if err == nil {
+		return false
+	}
+	return strings.Contains(strings.ToLower(err.Error()), "synthesize returned 422:")
+}
+
 type retryableTTSProvider struct {
 	inner voiceover.TTSProvider
 
@@ -177,15 +207,12 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 		actualCalls++
 		var attemptErr error
 		out, attemptErr = r.inner.Synthesize(ctx, input)
-		if attemptErr != nil {
-			permanent422 := strings.Contains(strings.ToLower(attemptErr.Error()), "synthesize returned 422:")
-			if !permanent422 && retry.IsTransient(attemptErr) && actualCalls < r.maxRetries {
-				r.log.Warn("voiceover TTS synthesis attempt failed (will retry)",
-					zap.String("filename", input.Filename),
-					zap.Int("actual_attempt", actualCalls),
-					zap.Error(attemptErr),
-				)
-			}
+		if attemptErr != nil && !isPermanentTTSContentError(attemptErr) && retry.IsTransient(attemptErr) && actualCalls < r.maxRetries {
+			r.log.Warn("voiceover TTS synthesis attempt failed (will retry)",
+				zap.String("filename", input.Filename),
+				zap.Int("actual_attempt", actualCalls),
+				zap.Error(attemptErr),
+			)
 		}
 		return attemptErr
 	}, retry.Options{
@@ -193,17 +220,33 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 		InitialBackoff: r.initialWait,
 		MaxBackoff:     10 * time.Second,
 		BackoffFactor:  2.0,
-		IsRetryable:    retry.IsTransient,
+		IsRetryable: func(err error) bool {
+			// A 422 language/voice mismatch is permanent for this text: do not
+			// spend the remaining attempts on an identical request (RJ-15).
+			return !isPermanentTTSContentError(err) && retry.IsTransient(err)
+		},
 	})
 
 	if err != nil {
+		// Keep the typed failure available to the runner while preserving the
+		// historical error text that dashboards and existing tests match on.
+		wrapped := err
+		if isPermanentTTSContentError(err) {
+			wrapped = &TTSPermanentLanguageMismatchError{
+				Filename: input.Filename,
+				Language: string(input.Language),
+				Voice:    input.Voice,
+				Attempts: actualCalls,
+				Cause:    err,
+			}
+		}
 		if !countsTowardTTSCircuitBreaker(err) {
 			r.log.Warn("voiceover TTS failure excluded from circuit breaker",
 				zap.String("filename", input.Filename),
 				zap.Int("actual_attempts", actualCalls),
 				zap.Error(err),
 			)
-			return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed (configured max %d): %w", actualCalls, r.maxRetries, err)
+			return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed (configured max %d): %w", actualCalls, r.maxRetries, wrapped)
 		}
 		// All retries exhausted — increment circuit breaker counter.
 		failures := r.consecutiveFailures.Add(1)
@@ -234,7 +277,7 @@ func (r *retryableTTSProvider) Synthesize(ctx context.Context, input voiceover.T
 				)
 			}
 		}
-		return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed (configured max %d): %w", actualCalls, r.maxRetries, err)
+		return voiceover.TTSOutput{}, fmt.Errorf("retryableTTSProvider.Synthesize: all %d attempts failed (configured max %d): %w", actualCalls, r.maxRetries, wrapped)
 	}
 
 	// Success — reset circuit breaker state.
