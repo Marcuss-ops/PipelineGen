@@ -283,6 +283,24 @@ func (r *Runner) assembleSceneTextResult(ctx context.Context, runID string, req 
 // finishSceneTextPhase runs the retrieval/render work that depends on the
 // assembled result, then checkpoints it and emits the scene commits.
 func (r *Runner) finishSceneTextPhase(ctx context.Context, runID string, req contract.GenerateRequest, exec ExecutionContext, scriptStep ExecutionStep, result *contract.GenerateResult, scenes []contract.Scene, path sceneTextGenerationPath, streamed bool, hb *stageHeartbeat) bool {
+	// VidRush completes its per-scene image pass before whole-script semantic
+	// enrichment exists. Reconcile the latter's exact PERSON identities against
+	// the already verified local entity-image catalog before compiling overlays;
+	// this is a catalog-only read and does not start a second provider search.
+	if result != nil && result.EntityImageDecisionOwner == EntityImageDecisionMediaPipeline && r.vidRushPipeline != nil {
+		if binder, ok := r.vidRushPipeline.Materializer.(interface {
+			BindSemanticPersonImages(context.Context, *contract.GenerateResult) (int, error)
+		}); ok {
+			bound, bindErr := binder.BindSemanticPersonImages(ctx, result)
+			if bindErr != nil {
+				r.log.Warn("semantic person catalog binding unavailable; editorial gate will decide whether coverage is sufficient",
+					zap.String("run_id", runID), zap.Error(bindErr))
+			} else if bound > 0 {
+				r.log.Info("semantic person identities bound from verified entity-image catalog",
+					zap.String("run_id", runID), zap.Int("bindings", bound))
+			}
+		}
+	}
 	// IMG-002: one owner per retrieval decision. When the VidRush
 	// entity-image lane is active, it owns query generation, candidate
 	// discovery and selection for entity images. The semantic plan must

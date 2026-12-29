@@ -244,6 +244,10 @@ func loadEntityImageMaterializations(ctx context.Context, repo entitycatalog.Rep
 
 func projectEntityImageCatalogCandidate(ctx context.Context, repo entitycatalog.Repository, identity entitycatalog.PersonIdentity, row entitycatalog.Candidate, materializations map[int64]*entitycatalog.Materialization, canBatch bool, contentStore EntityImageContentStore) (scriptpkg.SegmentAssetCandidate, EntityImageCatalogDecision, bool, error) {
 	decision := EntityImageCatalogDecision{Query: identity.CanonicalName, CandidateID: row.ID, SourceURL: row.SourceURL, Verdict: row.SemanticStatus, Materialization: "missing"}
+	if personImageSourceIsCommercialStock(row.SourceURL) || personImageSourceIsCommercialStock(row.SourcePageURL) || personImageSourceIsCommercialStock(row.ThumbnailURL) {
+		decision.Gate, decision.Selection = "commercial_stock_source", "rejected"
+		return scriptpkg.SegmentAssetCandidate{}, decision, false, nil
+	}
 	if personImageSourceIdentityFailure(identity.CanonicalName, row.SourceURL, row.SourcePageURL) != "" {
 		decision.Gate, decision.Selection = "identity", "rejected"
 		return scriptpkg.SegmentAssetCandidate{}, decision, false, nil

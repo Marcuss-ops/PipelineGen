@@ -24,6 +24,18 @@ func TestPersonImageCandidateRejectsDocumentThumbnailWithRasterSuffix(t *testing
 	}
 }
 
+func TestPersonImageCandidateRejectsCommercialWatermarkedStockDomain(t *testing.T) {
+	identity := entitycatalog.PersonIdentity{CanonicalName: "Maurizio Costanzo", CanonicalEntityID: "person:maurizio-costanzo"}
+	candidate := scriptpkg.SegmentAssetCandidate{
+		SourceURL:     "https://c8.alamy.com/comp/2WM21D9/maurizio-costanzo-1990.jpg",
+		SourcePageURL: "https://www.alamy.com/stock-photo/italian-rai-presenter.html",
+	}
+	accepted, _, _, reason := evaluatePersonImageCandidate(identity, candidate)
+	if accepted || !strings.Contains(reason, "watermarked preview") {
+		t.Fatalf("Alamy candidate accepted=%v reason=%q", accepted, reason)
+	}
+}
+
 func TestPersonImageSourceNameMismatchAllowsCanonicalQualifiedFilename(t *testing.T) {
 	for _, source := range []string{
 		"https://images.example/john-gotti-photo-2020.jpg",

@@ -176,11 +176,36 @@ func evaluatePersonImageCandidate(identity entitycatalog.PersonIdentity, candida
 // verification, which belongs to the image verifier.
 func personImageCandidateHasWatermarkSignal(candidate scriptpkg.SegmentAssetCandidate) bool {
 	for _, value := range []string{candidate.SourceURL, candidate.SourcePageURL, candidate.PreviewURL, candidate.QualityReason} {
+		if personImageSourceIsCommercialStock(value) {
+			return true
+		}
 		value = strings.ToLower(strings.TrimSpace(value))
 		for _, clean := range []string{"no watermark", "without watermark", "watermark-free", "watermark free"} {
 			value = strings.ReplaceAll(value, clean, "")
 		}
 		if strings.Contains(value, "watermark") || strings.Contains(value, "watermarked") || strings.Contains(value, "agency-preview") {
+			return true
+		}
+	}
+	return false
+}
+
+// personImageSourceIsCommercialStock rejects stock-agency URLs whose public
+// previews commonly carry visible watermarks. A cached historical VLM-off
+// verdict must not make a watermarked stock preview eligible again.
+func personImageSourceIsCommercialStock(raw string) bool {
+	parsed, err := url.Parse(strings.TrimSpace(raw))
+	if err != nil {
+		return false
+	}
+	host := strings.ToLower(strings.TrimSpace(parsed.Hostname()))
+	for _, domain := range []string{
+		"alamy.com", "gettyimages.com", "shutterstock.com", "istockphoto.com", "dreamstime.com",
+		"123rf.com", "depositphotos.com", "corbis.com", "agefotostock.com", "bridgemanimages.com",
+		"rexfeatures.com", "splashnews.com", "backgrid.com", "imago-images.com", "panoramic-images.com",
+		"mauritius-images.com", "abacausa.com", "sipa.com", "akg-images.com",
+	} {
+		if host == domain || strings.HasSuffix(host, "."+domain) {
 			return true
 		}
 	}

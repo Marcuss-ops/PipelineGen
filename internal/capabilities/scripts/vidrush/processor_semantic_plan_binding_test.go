@@ -1,11 +1,57 @@
 package vidrush
 
 import (
+	"context"
 	"strings"
 	"testing"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
+	generationcontract "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contracts/generation"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
+
+func TestBindSemanticPersonImagesReconcilesExactPeopleFromCatalog(t *testing.T) {
+	repo := newIntegrationEntityImageCatalog()
+	seedVerifiedPortraitCatalog(t, repo, "Maria De Filippi", 2)
+	seedVerifiedPortraitCatalog(t, repo, "Maurizio Costanzo", 2)
+	seedVerifiedPortraitCatalog(t, repo, "Fascino PGT", 2)
+	result := &contract.GenerateResult{
+		SourceLanguage: "it",
+		Scenes: []contract.Scene{
+			{ID: "scene-maria", Text: map[contract.Language]string{"it": "Maria De Filippi nasce a Milano."}},
+			{ID: "scene-costanzo", Text: map[contract.Language]string{"it": "Maurizio Costanzo le propone una collaborazione."}},
+			{ID: "scene-fascino", Text: map[contract.Language]string{"it": "Fascino PGT, la società legata ai programmi."}},
+		},
+		SemanticProductionPlan: &contract.SemanticProductionPlan{
+			Identity: []generationcontract.SemanticPlannedIdentity{
+				{ID: "person-maria", Surface: "Maria De Filippi", Kind: "PERSON", Media: true},
+				{ID: "person-costanzo", Surface: "Maurizio Costanzo", Kind: "PERSON", Media: true},
+				{ID: "person-fascino", Surface: "Fascino PGT", Kind: "PERSON", Media: true},
+			},
+			Units: []generationcontract.SemanticProductionUnit{
+				{Recipe: "entity_card", SceneID: "scene-maria", SceneIDs: []string{"scene-maria"}, EntityIDs: []string{"person-maria"}},
+				{Recipe: "entity_card", SceneID: "scene-costanzo", SceneIDs: []string{"scene-costanzo"}, EntityIDs: []string{"person-costanzo"}},
+				{Recipe: "entity_card", SceneID: "scene-fascino", SceneIDs: []string{"scene-fascino"}, EntityIDs: []string{"person-fascino"}},
+			},
+		},
+	}
+	processor := NewVidRushMaterializationProcessorWithCatalog(nil, nil, nil, repo)
+	bound, err := processor.BindSemanticPersonImages(context.Background(), result)
+	if err != nil {
+		t.Fatalf("BindSemanticPersonImages: %v", err)
+	}
+	if bound != 2 {
+		t.Fatalf("bindings = %d, want Maria and Costanzo only", bound)
+	}
+	for i := 0; i < 2; i++ {
+		if len(result.Scenes[i].Annotations.PrimaryEntities) != 1 || result.Scenes[i].Annotations.PrimaryEntities[0].Image == nil || result.Scenes[i].Annotations.PrimaryEntities[0].Image.SHA256 == "" {
+			t.Fatalf("scene %q did not receive a verified catalog portrait: %+v", result.Scenes[i].ID, result.Scenes[i].Annotations)
+		}
+	}
+	if annotations := result.Scenes[2].Annotations; annotations != nil && len(annotations.PrimaryEntities) != 0 {
+		t.Fatalf("organization was promoted to a person: %+v", annotations.PrimaryEntities)
+	}
+}
 
 func semanticPlanSpec(binding *scriptpkg.EntityImageBinding) scriptpkg.SpecSceneOutput {
 	return scriptpkg.SpecSceneOutput{Version: 1, Scenes: []scriptpkg.SpecScene{{
