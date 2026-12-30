@@ -66,6 +66,7 @@ var editorialBackgroundAssets = []EditorialBackgroundAsset{
 	{ID: "drive-background-pop", DriveFileID: "1R5hfzGGcujLwaZUv1iwpftlUnNqlP2Ig", Filename: "background-pop.mp4", SHA256: "2baa0907522c9bb7248fc6616fd6d2cb8cfbb4a8bbc5e4cdea8bf4cfe928672f", MediaType: "video/mp4", Role: "channel-pop"},
 	{ID: "drive-background-rap-americano", DriveFileID: "1w0Q55n7l1RfsjWqZv8S8WSJSZjvKne7n", Filename: "background-rap-americano.mp4", SHA256: "021b9dbc68cd3dad78f2c6e3ee4160a24a8b784645888a7a198aa0a73815591a", MediaType: "video/mp4", Role: "channel-rap-americano"},
 	{ID: "drive-background-vecchie-celebrity", DriveFileID: "1a5LMQDo361AFuJBWUBTjMbf_NR9RvJZE", Filename: "background-vecchie-celebrity.mp4", SHA256: "79b93e03ef5abf106eb9831f872b4a6fed93f1228b4bdb9fd0116ece94affcbf", MediaType: "video/mp4", Role: "channel-vecchie-celebrity"},
+	{ID: "drive-background-gossip-totti", DriveFileID: "1rO3UujLrnRUIEF8JdjI8Xm4BRYYGvBl6", Filename: "gossip-background-normalized.mp4", SHA256: "4eab4e4f8036dc1097a95606ef77c608d811e3121c5c87f838e65d7528f27ebb", MediaType: "video/mp4", Role: "channel-gossip-totti"},
 }
 
 // EditorialBackgroundAssets returns a defensive copy so a caller cannot mutate
@@ -124,6 +125,7 @@ func ResolveEditorialBackgroundReference(reference string) (EditorialBackgroundA
 		"pop":               "drive-background-pop",
 		"rap-americano":     "drive-background-rap-americano",
 		"vecchie-celebrity": "drive-background-vecchie-celebrity",
+		"gossip-totti":      "drive-background-gossip-totti",
 		"crime-v2":          "drive-background-crime-v2",
 		"boxe-v2":           "drive-background-boxe-v2",
 		"discovery-v2":      "drive-background-discovery-v2",

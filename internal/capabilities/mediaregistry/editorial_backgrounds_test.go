@@ -12,7 +12,7 @@ func TestEditorialBackgroundCatalogIsCanonicalAndCollisionFree(t *testing.T) {
 	}
 	assets := EditorialBackgroundAssets()
 	if len(assets) != 16 {
-		t.Fatalf("editorial background assets = %d, want 16 canonical plates", len(assets))
+		t.Fatalf("editorial background assets = %d, want 17 canonical plates", len(assets))
 	}
 	want := []string{
 		"drive-background-01", "drive-background-02", "drive-background-03",
@@ -22,6 +22,7 @@ func TestEditorialBackgroundCatalogIsCanonicalAndCollisionFree(t *testing.T) {
 		"drive-background-boxe-v2", "drive-background-crime-v2",
 		"drive-background-discovery-v2", "drive-background-pop",
 		"drive-background-rap-americano", "drive-background-vecchie-celebrity",
+		"drive-background-gossip-totti",
 	}
 	if got := EditorialBackgroundIDs(); !reflect.DeepEqual(got, want) {
 		t.Fatalf("background ids = %v, want %v", got, want)
@@ -52,6 +53,7 @@ func TestResolveEditorialBackgroundReferenceAcceptsChannelLabels(t *testing.T) {
 		"Pop":                  "drive-background-pop",
 		"Rap-Americano":        "drive-background-rap-americano",
 		"Vecchie-Celebrity":    "drive-background-vecchie-celebrity",
+		"Gossip-Totti":         "drive-background-gossip-totti",
 		"Crime-v2":             "drive-background-crime-v2",
 		"Boxe-v2":              "drive-background-boxe-v2",
 		"Discovery-v2":         "drive-background-discovery-v2",
