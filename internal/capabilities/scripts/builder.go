@@ -278,6 +278,12 @@ func applyBuilderOutput(req *contract.GenerateRequest, item scriptpkg.Generation
 	req.RandomSFXOnClipStart = audio.randomSFXOnClipStart
 	req.RandomSFXOnImageOverlay = audio.randomSFXOnImageOverlay
 	req.RandomSFXOnPhraseOverlay = audio.randomSFXOnPhraseOverlay
+	req.OverlaySFXMode = audio.overlaySFXMode
+	req.TypingSoundMode = audio.typingSoundMode
+	req.TypingSoundAssetID = audio.typingSoundAssetID
+	req.TypingSoundGainDB = audio.typingSoundGainDB
+	req.TypingSoundMinGapMS = audio.typingSoundMinGapMS
+	req.TypingSoundMaxTicksSec = audio.typingSoundMaxTicksSec
 	req.OverlayGroupSFX = audio.overlayGroupSFX
 }
 

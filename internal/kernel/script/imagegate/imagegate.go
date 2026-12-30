@@ -111,6 +111,50 @@ func CandidateEligibleForSlot(candidate scriptpkg.SegmentAssetCandidate, require
 	return !requireVisualIdentity || ReusablePersonImageVerdict(candidate)
 }
 
+// OverlayPinCandidateEligible applies the same admission predicate to an
+// explicit overlay_images pin. A pin already carries verified bytes (the
+// caller probes the SHA and local path), but that says nothing about the
+// provenance of the source: an Alamy preview or a document thumbnail must not
+// bypass the gate just because it was named explicitly (R61-07).
+func OverlayPinCandidateEligible(pin scriptpkg.OverlayImageAsset) (bool, string) {
+	candidate := scriptpkg.SegmentAssetCandidate{
+		AssetID:        strings.TrimSpace(pin.AssetID),
+		LocalPath:      strings.TrimSpace(pin.LocalPath),
+		ContentSHA256:  strings.TrimSpace(pin.SHA256),
+		MIMEType:       strings.TrimSpace(pin.MIMEType),
+		SemanticStatus: scriptpkg.CandidateSemanticAccepted,
+	}
+	if CandidateHasWatermark(candidate) {
+		return false, "WATERMARK"
+	}
+	// Pins often carry only an asset id and a local file, with no source URL
+	// for the host precheck to inspect. Keep the same stock-preview veto on
+	// those identity strings instead of creating a pin-only exemption.
+	lower := strings.ToLower(strings.TrimSpace(pin.AssetID) + " " + strings.TrimSpace(pin.LocalPath))
+	for _, marker := range []string{"alamy", "shutterstock", "istockphoto", "gettyimages", "dreamstime", "123rf", "depositphotos"} {
+		if strings.Contains(lower, marker) {
+			return false, "WATERMARK"
+		}
+	}
+	if candidateHasDocumentSurface(candidate.LocalPath) {
+		return false, "DOCUMENT_THUMBNAIL"
+	}
+	if strings.TrimSpace(pin.SHA256) == "" || strings.TrimSpace(pin.LocalPath) == "" {
+		return false, "UNKNOWN_VERDICT"
+	}
+	return true, ""
+}
+
+func candidateHasDocumentSurface(raw string) bool {
+	lower := strings.ToLower(strings.TrimSpace(raw))
+	for _, marker := range []string{".pdf", ".djvu", ".svg"} {
+		if strings.Contains(lower, marker) {
+			return true
+		}
+	}
+	return false
+}
+
 // watermarkHosts are the stock-agency domains whose public URLs normally
 // serve comp/preview images with a visible watermark. The deterministic gate
 // rejects them before acquisition; the visual verifier's HasWatermark flag is

@@ -183,6 +183,11 @@ type GenerateRequest struct {
 	// it is transported into the sealed OverlayPlan at render time.
 	OverlayBackground *scriptpkg.OverlayBackgroundSpec `json:"overlay_background,omitempty"`
 	OverlayStyle      *scriptpkg.OverlayStyleSpec      `json:"overlay_style,omitempty"`
+	// RevealSchedules carries the renderer-measured grapheme/word reveal of
+	// typewriter motions. It is metadata from the prepared plan: the producer
+	// never recomputes the progression, it only places typing cues on the
+	// frames the renderer will actually reveal.
+	RevealSchedules []scriptpkg.OverlayRevealSchedule `json:"reveal_schedules,omitempty"`
 	// AudioConfig is the audio-phase request contract: mode, voiceover
 	// languages and timing, SFX/BGM intents, mix policy and publish target.
 	// It is embedded so the durable request keeps its flat wire keys while

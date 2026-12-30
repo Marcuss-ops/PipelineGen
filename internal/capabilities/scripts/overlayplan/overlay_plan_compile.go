@@ -398,7 +398,7 @@ func SealCompiledOverlayPlan(plan *capmodel.OverlayPlan, result *contract.Genera
 	}
 	plan.SchemaVersion = capmodel.SchemaVersionPlan
 	plan.Language = string(language)
-	classifyYearCards(plan)
+	classifyYearCards(plan, canvas.AnimationDirectives)
 	enforceNumericCardDurationFloor(plan, resolved)
 	keepFirstEntityImage(plan, perSceneImages...)
 	resolveImageEntityCardOverlaps(plan, resolved)
@@ -407,8 +407,11 @@ func SealCompiledOverlayPlan(plan *capmodel.OverlayPlan, result *contract.Genera
 	}
 	normalizePhraseMotionFamilies(plan)
 	dedupeReanchoredPhrasePlanItems(plan)
-	resolveReanchoredPhraseOverlapsWithinBounds(plan, overlaySceneEndBounds(resolved))
+	// Grow each phrase to its readable hold before the final overlap pass. The
+	// old order extended phrases after scheduling and could reintroduce a
+	// collision that the overlap pass had already removed (R61-05).
 	enforcePhraseDurationFloor(plan)
+	resolveReanchoredPhraseOverlapsWithinBounds(plan, overlaySceneEndBounds(resolved))
 	return finalizeSealedOverlayPlan(*plan, result, language, resolved, canvas)
 }
 
@@ -474,6 +477,11 @@ func finalizeSealedOverlayPlan(plan capmodel.OverlayPlan, result *contract.Gener
 	// that can disagree. The stamp runs BEFORE Validate because the plan
 	// fingerprint is computed from its contents.
 	plan.StampOutputProfile(canvas.OutputProfileID)
+	// Last read-only check: every transform above has already run, so a
+	// conflict here is a real scheduled conflict, not a provisional one.
+	if err := validateSealedOverlayInvariants(&plan, resolved); err != nil {
+		return nil, err
+	}
 	if err := plan.Validate(); err != nil {
 		return nil, fmt.Errorf("overlay plan: seal: %w", err)
 	}

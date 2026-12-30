@@ -33,6 +33,11 @@ type ImageCandidate struct {
 	StartUS    int64
 	DurationUS int64
 	Score      float64
+	// RequestedAnchorUS is the source-time evidence that motivated the still
+	// (the candidate's spoken window when available). It is carried to the
+	// planner so scheduling can keep the image near its event instead of
+	// redistributing every accepted candidate by retrieval order.
+	RequestedAnchorUS int64
 	// Pinned marks a still bound by overlay_images[]. It owns its centered
 	// geometry and per-pin style, so the planner must keep it standalone
 	// instead of folding it into an automatic image_chain.

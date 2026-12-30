@@ -12,6 +12,7 @@ import (
 	"log"
 	"net/url"
 	"os"
+	"sort"
 	"strings"
 
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
@@ -19,6 +20,7 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	cryptodigest "github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/imagegate"
 )
 
 // sceneEntityImageHashes returns content hashes already used by entity cards.
@@ -64,6 +66,12 @@ func SceneImageCandidate(result *contract.GenerateResult, sceneID string, startU
 // legacy behavior for callers that predate the field, except for an explicit
 // person/Wikidata entity id, which is never scene media.
 func sceneImageCandidateAllowed(candidate scriptpkg.SegmentAssetCandidate) bool {
+	// Apply the same watermark verdict to searched scene stills as to explicit
+	// pins. A technically verified download can still be a watermarked stock
+	// preview, and the scene lane must not skip the content admission gate.
+	if imagegate.CandidateHasWatermark(candidate) {
+		return false
+	}
 	switch candidate.Purpose {
 	case scriptpkg.ImagePurposePortrait:
 		return false
@@ -72,6 +80,29 @@ func sceneImageCandidateAllowed(candidate scriptpkg.SegmentAssetCandidate) bool 
 	}
 	id := strings.ToLower(strings.TrimSpace(candidate.EntityID))
 	return !strings.HasPrefix(id, "person:") && !strings.HasPrefix(id, "wd:")
+}
+
+// sceneImageCandidateScore keeps the calibrated relevance of a searched
+// still. Missing scores become a neutral 0.5, never a perfect 1: a neutral
+// candidate must not outrank one the retriever actually scored (R61-06).
+func sceneImageCandidateScore(candidate scriptpkg.SegmentAssetCandidate) float64 {
+	score := candidate.SemanticScore
+	if score <= 0 {
+		score = candidate.RelevanceScore
+	}
+	if score <= 0 {
+		score = candidate.Score
+	}
+	if candidate.TechnicalQualityScore > 0 {
+		score = 0.75*score + 0.25*candidate.TechnicalQualityScore
+	}
+	if score <= 0 {
+		return 0.5
+	}
+	if score > 1 {
+		return 1
+	}
+	return score
 }
 
 // SceneImageCandidates projects distinct contextual stills onto one scene.
@@ -94,7 +125,43 @@ func SceneImageCandidates(result *contract.GenerateResult, sceneID string, start
 	// re-run with ad-hoc instrumentation.
 	segmentCandidates, readyCandidates, excludedByHash := 0, 0, 0
 	logSelection := func() []capabilityoverlay.ImageCandidate {
-		spreadSceneImages(out, startUS, sceneEndUS)
+		// Ranking is stable: equal scores keep retrieval order, but a
+		// source-grounded relevance score must survive into the plan instead
+		// of being flattened to an artificial Score: 1.
+		sort.SliceStable(out, func(i, j int) bool { return out[i].Score > out[j].Score })
+		// These are scene-level candidates without a source event occurrence.
+		// Keep their order and place them sequentially in the bounded scene
+		// window; never spread them over later narration as if they had anchors.
+		cursorUS := ((startUS / 1000) * 1000) + capabilityoverlay.MaxImageOverlayDurationMS*1000
+		scheduled := make([]capabilityoverlay.ImageCandidate, 0, min(limit, len(out)))
+		for _, candidate := range out {
+			if len(scheduled) >= limit {
+				break
+			}
+			durationUS := candidate.DurationUS
+			if durationUS <= 0 || durationUS > int64(capabilityoverlay.MaxImageOverlayDurationMS*1000) {
+				durationUS = int64(capabilityoverlay.MaxImageOverlayDurationMS * 1000)
+			}
+			if sceneEndUS > 0 {
+				remainingUS := sceneEndUS - cursorUS
+				if remainingUS <= 0 {
+					break
+				}
+				if remainingUS < durationUS {
+					durationUS = remainingUS
+				}
+			}
+			candidate.StartUS = cursorUS
+			candidate.DurationUS = durationUS
+			candidate.StartMs = cursorUS / 1000
+			candidate.EndMs = (cursorUS + durationUS + 999) / 1000
+			scheduled = append(scheduled, candidate)
+			cursorUS += durationUS
+			if durationUS < int64(capabilityoverlay.MaxImageOverlayDurationMS*1000) {
+				break
+			}
+		}
+		out = scheduled
 		log.Printf("scene images: scene_id=%s segment_candidates=%d ready=%d excluded_by_hash=%d limit=%d emitted=%d",
 			strings.TrimSpace(sceneID), segmentCandidates, readyCandidates, excludedByHash, limit, len(out))
 		return out
@@ -107,6 +174,13 @@ func SceneImageCandidates(result *contract.GenerateResult, sceneID string, start
 		digest := strings.ToLower(strings.TrimSpace(pin.SHA256))
 		path := strings.TrimSpace(pin.LocalPath)
 		if strings.TrimSpace(pin.AssetID) == "" || len(digest) != 64 || path == "" {
+			continue
+		}
+		// A pin names which photo to use, not an exemption from admission.
+		// The same gate as the searched lane rejects watermark previews and
+		// document thumbnails before any image reaches the sealed plan.
+		if eligible, reason := imagegate.OverlayPinCandidateEligible(pin); !eligible {
+			log.Printf("scene images: rejected pinned image %s: %s", strings.TrimSpace(pin.AssetID), reason)
 			continue
 		}
 		if _, err := hex.DecodeString(digest); err != nil {
@@ -183,45 +257,22 @@ func SceneImageCandidates(result *contract.GenerateResult, sceneID string, start
 			if resourceURL == "" {
 				resourceURL = strings.TrimSpace(candidate.PreviewURL)
 			}
-			// Entity cards keep the opening beat. Context images start after the
-			// five-second card window, then run sequentially without overlap.
-			durationUS := int64(capabilityoverlay.MaxImageOverlayDurationMS * 1000)
-			// A scene image starts after the opening entity-card window. Short
-			// scenes may not have a full image interval left, so end it exactly
-			// at the owning scene boundary instead of failing timeline preflight.
-			if sceneEndUS > 0 {
-				if remainingUS := sceneEndUS - nextStartUS; remainingUS <= 0 {
-					break
-				} else if remainingUS < durationUS {
-					durationUS = remainingUS
-				}
-			}
 			out = append(out, capabilityoverlay.ImageCandidate{
 				AssetID: digest, URL: resourceURL, LocalPath: strings.TrimSpace(candidate.LocalPath),
 				SHA256: digest, MediaType: strings.TrimSpace(candidate.MIMEType),
-				StartMs: nextStartUS / 1000, EndMs: (nextStartUS + durationUS + 999) / 1000,
-				StartUS: nextStartUS, DurationUS: durationUS,
-				Score: 1,
+				Score: sceneImageCandidateScore(candidate),
 			})
 			localHashes[digest] = struct{}{}
-			if durationUS < int64(capabilityoverlay.MaxImageOverlayDurationMS*1000) {
-				break
-			}
-			if len(out) >= limit {
-				return logSelection()
-			}
-			nextStartUS += durationUS
 		}
 		return logSelection()
 	}
 	return logSelection()
 }
 
-// spreadSceneImages distributes a scene's ready stills over its certified
-// timeline. Retrieval order is still preserved, but a batch of images no
-// longer lands entirely in the opening seconds and leaves the rest of a long
-// scene uncovered. Keep the opening five-second entity-card beat and reserve
-// the final five seconds for the next scene transition.
+// spreadSceneImages is retained as a schedule utility for callers that have
+// explicit scene-wide coverage intent. SceneImageCandidates does not use it:
+// without a source event anchor, spreading retrieved images over a scene would
+// invent proximity to later narration.
 func spreadSceneImages(images []capabilityoverlay.ImageCandidate, sceneStartUS, sceneEndUS int64) {
 	if len(images) < 2 || sceneStartUS < 0 || sceneEndUS <= sceneStartUS {
 		return

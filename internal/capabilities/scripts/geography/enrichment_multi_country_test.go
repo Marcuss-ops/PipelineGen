@@ -52,10 +52,10 @@ func grounded(name string, lat, lon float64, scope, country, code string) script
 	return entity
 }
 
-// A scene that names two countries must not resolve a later city under the
-// country of an earlier one. Regression for the r14 job where the order
-// Roma, Torino, Parigi left Parigi without coordinates.
-func TestEnrichRetriesAmbiguousCountryCityWithoutTheStaleFrame(t *testing.T) {
+// A scene that names two countries must not resolve a city after dropping all
+// country constraints. When neither grounded frame resolves it, leave the pin
+// absent rather than turning the provider's unscoped ranking into evidence.
+func TestEnrichMultiCountrySceneDoesNotUseUnconstrainedFallback(t *testing.T) {
 	annotation := &scriptpkg.SceneAnnotations{
 		PrimaryEntities: []scriptpkg.AnnotatedEntity{
 			place("Roma"), place("Torino"), place("Parigi"),
@@ -68,11 +68,8 @@ func TestEnrichRetriesAmbiguousCountryCityWithoutTheStaleFrame(t *testing.T) {
 		t.Fatalf("Enrich: %v", err)
 	}
 	parigi := annotation.PrimaryEntities[2]
-	if parigi.Geo == nil {
-		t.Fatalf("Parigi still unresolved after the retry pass; calls=%v", geocoder.calls)
-	}
-	if parigi.Geo.CountryCode != "fr" {
-		t.Fatalf("Parigi resolved to %q, want fr", parigi.Geo.CountryCode)
+	if parigi.Geo != nil {
+		t.Fatalf("Parigi resolved without an evidence-backed frame: %+v", parigi.Geo)
 	}
 	// Rome needs the Italian frame: the multi-country retry must try the
 	// countries the scene grounded before falling back to no constraint.
@@ -82,6 +79,11 @@ func TestEnrichRetriesAmbiguousCountryCityWithoutTheStaleFrame(t *testing.T) {
 	}
 	if roma.Geo.CountryCode != "it" {
 		t.Fatalf("Roma resolved to %q, want it", roma.Geo.CountryCode)
+	}
+	for _, call := range geocoder.calls {
+		if call.Query == "Parigi" && call.Context.IsZero() {
+			t.Fatalf("Parigi used an unconstrained fallback: %+v", call)
+		}
 	}
 }
 
@@ -351,6 +353,41 @@ func TestExplicitFollowingPlaceNameSkipsEarlierPossessiveMention(t *testing.T) {
 	text := "Nevada’s commission revoked his license. On July 9, Nevada, United States, took action."
 	if got := explicitFollowingPlaceName(text, "Nevada"); got != "United States" {
 		t.Fatalf("explicitFollowingPlaceName = %q, want United States after skipping possessive mention", got)
+	}
+}
+
+type cairoContextGeocoder struct{ calls []capabilitygeocoding.Request }
+
+func (g *cairoContextGeocoder) Geocode(_ context.Context, req capabilitygeocoding.Request) (capabilitygeocoding.Result, error) {
+	g.calls = append(g.calls, req)
+	switch req.Query {
+	case "Egitto":
+		return capabilitygeocoding.Result{Latitude: 26.8206, Longitude: 30.8025, Scope: "country", Country: "Egypt", CountryCode: "eg"}, nil
+	case "Il Cairo":
+		if req.Context.CountryCode == "eg" {
+			return capabilitygeocoding.Result{Latitude: 30.0444, Longitude: 31.2357, Scope: "city", Country: "Egypt", CountryCode: "eg"}, nil
+		}
+		// Reproduce the provider's unconstrained homonym selection.
+		return capabilitygeocoding.Result{Latitude: 37.0058, Longitude: -89.1772, Scope: "city", Country: "United States", CountryCode: "us", AdminRegion: "Illinois"}, nil
+	default:
+		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
+	}
+}
+
+func TestEnrichUsesLocativeCountryPhraseToDisambiguateCairo(t *testing.T) {
+	annotation := &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{place("Il Cairo")}}
+	geocoder := &cairoContextGeocoder{}
+	if err := Enrich(context.Background(), geocoder, map[int]*scriptpkg.SceneAnnotations{0: annotation}, "it", Options{
+		SceneTexts: map[int]string{0: "Il Cairo, in Egitto, si trova nel nordest dell Africa."},
+	}); err != nil {
+		t.Fatalf("Enrich: %v", err)
+	}
+	geo := annotation.PrimaryEntities[0].Geo
+	if geo == nil || geo.CountryCode != "eg" || geo.Latitude != 30.0444 {
+		t.Fatalf("Cairo geocode = %+v, want Cairo, Egypt", geo)
+	}
+	if len(geocoder.calls) < 2 || geocoder.calls[0].Query != "Egitto" || geocoder.calls[1].Query != "Il Cairo" || geocoder.calls[1].Context.CountryCode != "eg" {
+		t.Fatalf("geocoder calls = %+v, want Egypt before a country-scoped Cairo lookup", geocoder.calls)
 	}
 }
 

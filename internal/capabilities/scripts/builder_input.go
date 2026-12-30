@@ -207,6 +207,12 @@ type builderAudioIntent struct {
 	backgroundMusic          []scriptpkg.BackgroundMusicIntent
 	soundEffects             []scriptpkg.SoundEffectIntent
 	clipStartSoundEffects    []scriptpkg.ClipStartSoundEffectIntent
+	overlaySFXMode           string
+	typingSoundMode          string
+	typingSoundAssetID       string
+	typingSoundGainDB        *float64
+	typingSoundMinGapMS      int64
+	typingSoundMaxTicksSec   int
 	randomSFXOnClipStart     bool
 	randomSFXOnImageOverlay  bool
 	randomSFXOnPhraseOverlay bool
@@ -223,6 +229,12 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 	soundEffects := item.Audio.SoundEffects
 	clipStartSoundEffects := item.Audio.ClipStartSoundEffects
 	overlayGroupSFX := item.Audio.OverlayGroupSFX
+	overlaySFXMode := strings.ToLower(strings.TrimSpace(item.Audio.OverlaySFX))
+	typingSoundMode := strings.ToLower(strings.TrimSpace(item.Audio.TypingSound))
+	typingSoundAssetID := strings.TrimSpace(item.Audio.TypingSoundAssetID)
+	typingSoundGainDB := item.Audio.TypingSoundGainDB
+	typingSoundMinGapMS := item.Audio.TypingSoundMinGapMS
+	typingSoundMaxTicksSec := item.Audio.TypingSoundMaxTicksSec
 	voiceoverLanguages := item.Audio.VoiceoverLanguages
 	randomSFXOnClipStart := item.Audio.RandomSFXOnClipStart
 	randomSFXOnImageOverlay := item.Audio.RandomSFXOnImageOverlay
@@ -272,6 +284,12 @@ func resolveBuilderAudio(item scriptpkg.GenerationItemV2, languages []contract.L
 		randomSFXOnClipStart:     randomSFXOnClipStart,
 		randomSFXOnImageOverlay:  randomSFXOnImageOverlay,
 		randomSFXOnPhraseOverlay: randomSFXOnPhraseOverlay,
+		overlaySFXMode:           overlaySFXMode,
+		typingSoundMode:          typingSoundMode,
+		typingSoundAssetID:       typingSoundAssetID,
+		typingSoundGainDB:        typingSoundGainDB,
+		typingSoundMinGapMS:      typingSoundMinGapMS,
+		typingSoundMaxTicksSec:   typingSoundMaxTicksSec,
 		overlayGroupSFX:          overlayGroupSFX,
 		voiceoverLanguages:       toLanguages(voiceoverLanguages),
 	}, nil

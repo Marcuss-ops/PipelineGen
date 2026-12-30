@@ -29,6 +29,31 @@ const (
 func validateAudioIntentBlock(item GenerationItemV2, ref string) []string {
 	cfg := item.Audio
 	var details []string
+	if mode := strings.ToLower(strings.TrimSpace(cfg.OverlaySFX)); mode != "" && mode != "on" && mode != "off" {
+		details = append(details, ref+": audio.overlay_sfx must be on or off")
+	}
+	details = append(details, validateTypingSound(cfg, OverlaySFXGloballyDisabled(cfg), ref)...)
+	if OverlaySFXGloballyDisabled(cfg) {
+		for group, policy := range cfg.OverlayGroupSFX {
+			if policy.Mode != "none" {
+				details = append(details, ref+": audio.overlay_group_sfx."+group+" cannot enable cues while audio.overlay_sfx is off")
+			}
+		}
+		if cfg.RandomSFXOnImageOverlay || cfg.RandomSFXOnPhraseOverlay {
+			details = append(details, ref+": random overlay SFX flags conflict with audio.overlay_sfx=off")
+		}
+		for _, pin := range item.OverlayImages {
+			if pin.SoundEffect != nil {
+				details = append(details, ref+": overlay_images sound_effect conflicts with audio.overlay_sfx=off")
+				break
+			}
+		}
+		if style := item.OverlayStyle; style != nil {
+			if (style.TransitionIn != nil && style.TransitionIn.SoundEffect != nil) || (style.TransitionOut != nil && style.TransitionOut.SoundEffect != nil) {
+				details = append(details, ref+": overlay_style transition sound_effect conflicts with audio.overlay_sfx=off")
+			}
+		}
+	}
 	details = append(details, validateOverlayGroupSFX(cfg.OverlayGroupSFX, ref)...)
 
 	if raw := strings.TrimSpace(string(cfg.MixPolicy)); raw != "" && cfg.MixPolicy.Normalize() == "" {
@@ -132,6 +157,47 @@ func validateAudioIntentBlock(item GenerationItemV2, ref string) []string {
 	}
 
 	return details
+}
+
+// OverlaySFXGloballyDisabled is the single YES/NO decision shared by ingress
+// validation and the audio projection. Omitted means on, so existing payloads
+// keep every cue they already produced.
+func OverlaySFXGloballyDisabled(cfg AudioOutputConfig) bool {
+	return strings.EqualFold(strings.TrimSpace(cfg.OverlaySFX), "off")
+}
+
+// validateTypingSound keeps the reveal-lane policy explicit: auto may skip
+// when the typing family is not indexed, fixed must fail before the job.
+func validateTypingSound(cfg AudioOutputConfig, overlayOff bool, ref string) []string {
+	mode := strings.ToLower(strings.TrimSpace(cfg.TypingSound))
+	if mode == "" {
+		if strings.TrimSpace(cfg.TypingSoundAssetID) != "" || cfg.TypingSoundGainDB != nil || cfg.TypingSoundMinGapMS != 0 || cfg.TypingSoundMaxTicksSec != 0 {
+			return []string{ref + ": typing_sound options require typing_sound off|auto|fixed"}
+		}
+		return nil
+	}
+	if mode != "off" && mode != "auto" && mode != "fixed" {
+		return []string{ref + ": typing_sound must be off, auto, or fixed"}
+	}
+	if mode == "off" && (strings.TrimSpace(cfg.TypingSoundAssetID) != "" || cfg.TypingSoundGainDB != nil || cfg.TypingSoundMinGapMS != 0 || cfg.TypingSoundMaxTicksSec != 0) {
+		return []string{ref + ": typing_sound=off does not accept typing options"}
+	}
+	if overlayOff && mode != "off" {
+		return []string{ref + ": typing_sound conflicts with audio.overlay_sfx=off"}
+	}
+	if mode == "fixed" && strings.TrimSpace(cfg.TypingSoundAssetID) == "" {
+		return []string{ref + ": typing_sound=fixed requires typing_sound_asset_id"}
+	}
+	if cfg.TypingSoundGainDB != nil && (*cfg.TypingSoundGainDB < AudioGainMinDB || *cfg.TypingSoundGainDB > AudioGainMaxDB) {
+		return []string{ref + ": typing_sound_gain_db is out of range"}
+	}
+	if cfg.TypingSoundMinGapMS < 0 || cfg.TypingSoundMinGapMS > 1_000 {
+		return []string{ref + ": typing_sound_min_gap_ms must be within [0,1000]"}
+	}
+	if cfg.TypingSoundMaxTicksSec < 0 || cfg.TypingSoundMaxTicksSec > 60 {
+		return []string{ref + ": typing_sound_max_ticks_per_second must be within [0,60]"}
+	}
+	return nil
 }
 
 func validateOverlayGroupSFX(policies map[string]GroupSFXPolicy, ref string) []string {

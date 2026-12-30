@@ -50,6 +50,13 @@ const (
 // ChartPlacement is one bar chart bound to a scene's numeric span.
 type ChartPlacement struct {
 	SceneID       string
+	SeriesID      string
+	SubjectID     string
+	SubjectLabel  string
+	UnitCode      string
+	UnitLabel     string
+	FactIDs       []string
+	SourceRefs    []string
 	WindowStartUS int64
 	WindowEndUS   int64
 	Values        []float64
@@ -123,17 +130,27 @@ func BuildChartItems(planID string, placements []ChartPlacement, canvasW, canvas
 	usedIDs := map[string]struct{}{}
 	for _, p := range placements {
 		sceneID := strings.TrimSpace(p.SceneID)
-		if sceneID == "" || p.WindowStartUS < 0 || p.WindowEndUS <= p.WindowStartUS ||
+		if sceneID == "" || strings.TrimSpace(p.SeriesID) == "" || strings.TrimSpace(p.SubjectID) == "" ||
+			strings.TrimSpace(p.SubjectLabel) == "" || strings.TrimSpace(p.UnitCode) == "" ||
+			len(p.FactIDs) != len(p.Values) || len(p.SourceRefs) != len(p.Values) ||
+			p.WindowStartUS < 0 || p.WindowEndUS <= p.WindowStartUS ||
 			len(p.Values) < ChartMinValues || len(p.Values) > ChartMaxValues || len(p.Labels) != len(p.Values) {
 			continue
 		}
 		valid := true
 		maxAbs := 0.0
+		seenFacts := make(map[string]struct{}, len(p.FactIDs))
 		for i, value := range p.Values {
-			if math.IsNaN(value) || math.IsInf(value, 0) || strings.TrimSpace(p.Labels[i]) == "" {
+			factID, sourceRef := strings.TrimSpace(p.FactIDs[i]), strings.TrimSpace(p.SourceRefs[i])
+			if math.IsNaN(value) || math.IsInf(value, 0) || strings.TrimSpace(p.Labels[i]) == "" || factID == "" || sourceRef == "" {
 				valid = false
 				break
 			}
+			if _, duplicate := seenFacts[factID]; duplicate {
+				valid = false
+				break
+			}
+			seenFacts[factID] = struct{}{}
 			if math.Abs(value) > maxAbs {
 				maxAbs = math.Abs(value)
 			}
@@ -145,7 +162,7 @@ func BuildChartItems(planID string, placements []ChartPlacement, canvasW, canvas
 		if endMS <= startMS {
 			continue
 		}
-		chartKey := itemID(sceneID, "chart", strings.Join(p.Labels, "-vs-"))
+		chartKey := itemID(sceneID, "chart", strings.Join([]string{strings.TrimSpace(p.SeriesID), strings.TrimSpace(p.SubjectID), strings.TrimSpace(p.UnitCode)}, "-"))
 		if _, dup := usedIDs[chartKey]; dup {
 			continue
 		}
@@ -159,6 +176,11 @@ func BuildChartItems(planID string, placements []ChartPlacement, canvasW, canvas
 		for i, label := range p.Labels {
 			labelTexts[i] = strings.TrimSpace(label)
 		}
+		heading := strings.TrimSpace(p.SubjectLabel)
+		if unitLabel := strings.TrimSpace(p.UnitLabel); unitLabel != "" {
+			heading += " (" + unitLabel + ")"
+		}
+		labelTexts = append([]string{heading}, labelTexts...)
 		labelItem := capmodel.OverlayItem{
 			ID: chartKey, SceneID: sceneID, Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE",
 			// IMPORTANT_PHRASE is a preset-driven template: RenderingGen rejects a
@@ -172,7 +194,9 @@ func BuildChartItems(planID string, placements []ChartPlacement, canvasW, canvas
 				"position_x": left + chartW*0.24, "position_y": top + chartH/2,
 				"width": chartW * 0.44, "height": chartH,
 				"font_size_px": math.Min(float64(canvasH)*0.042, 44), "fill": "#FFFFFF", "position": "center", "style": "headline",
-				"chart_card": true, "chart_group_id": chartKey,
+				"chart_card": true, "chart_group_id": chartKey, "series_id": p.SeriesID,
+				"subject_id": p.SubjectID, "unit_code": p.UnitCode,
+				"fact_ids": append([]string(nil), p.FactIDs...), "source_refs": append([]string(nil), p.SourceRefs...),
 			},
 		}
 		out = append(out, labelItem)
@@ -224,6 +248,21 @@ func BuildChartItems(planID string, placements []ChartPlacement, canvasW, canvas
 // It is deterministic and idempotent: a plan that already carries a chart
 // card is left untouched, and scenes without a readable comparison keep their
 // original cards. Returns the number of chart cards materialized.
+type chartMaterializeCandidate struct {
+	index        int
+	value        float64
+	start        int64
+	end          int64
+	label        string
+	factID       string
+	sourceRef    string
+	seriesID     string
+	subjectID    string
+	subjectLabel string
+	unitCode     string
+	unitLabel    string
+}
+
 func MaterializeChartItems(plan *capmodel.OverlayPlan) (int, error) {
 	if plan == nil || len(plan.Items) == 0 {
 		return 0, nil
@@ -233,21 +272,23 @@ func MaterializeChartItems(plan *capmodel.OverlayPlan) (int, error) {
 			return plan.ChartCards, nil
 		}
 	}
-	type candidate struct {
-		index int
-		item  capmodel.OverlayItem
-		value float64
-		start int64
-		end   int64
-		label string
-	}
-	byScene := map[string][]candidate{}
+	byScene := map[string][]chartMaterializeCandidate{}
 	for index, item := range plan.Items {
 		if item.Params == nil || item.Params["chart"] != true || capmodel.IsChainItemKind(item.Kind) {
 			continue
 		}
 		value, ok := ParseChartValue(item.Text)
 		if !ok {
+			continue
+		}
+		factID := chartStringParam(item.Params, "fact_id")
+		sourceRef := chartStringParam(item.Params, "source_ref")
+		seriesID := chartStringParam(item.Params, "series_id")
+		subjectID := chartStringParam(item.Params, "subject_id")
+		subjectLabel := chartStringParam(item.Params, "subject_label")
+		unitCode := chartStringParam(item.Params, "unit_code")
+		unitLabel := chartStringParam(item.Params, "unit_label")
+		if factID == "" || sourceRef == "" || seriesID == "" || subjectID == "" || subjectLabel == "" || unitCode == "" {
 			continue
 		}
 		startUS, endUS := item.StartUS, item.StartUS+item.DurationUS
@@ -257,8 +298,10 @@ func MaterializeChartItems(plan *capmodel.OverlayPlan) (int, error) {
 		if endUS <= startUS {
 			continue
 		}
-		byScene[item.SceneID] = append(byScene[item.SceneID], candidate{
-			index: index, item: item, value: value, start: startUS, end: endUS, label: strings.TrimSpace(item.Text),
+		byScene[item.SceneID] = append(byScene[item.SceneID], chartMaterializeCandidate{
+			index: index, value: value, start: startUS, end: endUS, label: strings.TrimSpace(item.Text),
+			factID: factID, sourceRef: sourceRef, seriesID: seriesID, subjectID: subjectID,
+			subjectLabel: subjectLabel, unitCode: unitCode, unitLabel: unitLabel,
 		})
 	}
 	if len(byScene) == 0 {
@@ -273,41 +316,61 @@ func MaterializeChartItems(plan *capmodel.OverlayPlan) (int, error) {
 	insertAt := map[int][]capmodel.OverlayItem{}
 	cards := 0
 	for _, scene := range scenes {
-		candidates := byScene[scene]
-		if len(candidates) < ChartMinValues || len(candidates) > ChartMaxValues {
-			continue
+		groups := make(map[string][]chartMaterializeCandidate)
+		for _, candidate := range byScene[scene] {
+			key := strings.Join([]string{candidate.seriesID, candidate.subjectID, candidate.unitCode, candidate.subjectLabel, candidate.unitLabel}, "\x00")
+			groups[key] = append(groups[key], candidate)
 		}
-		sort.Slice(candidates, func(i, j int) bool { return candidates[i].start < candidates[j].start })
-		start, end := candidates[0].start, candidates[0].end
-		values := make([]float64, 0, len(candidates))
-		labels := make([]string, 0, len(candidates))
-		for _, candidate := range candidates {
-			if candidate.start < start {
-				start = candidate.start
+		keys := make([]string, 0, len(groups))
+		for key := range groups {
+			keys = append(keys, key)
+		}
+		sort.Strings(keys)
+		for _, key := range keys {
+			candidates := groups[key]
+			if len(candidates) < ChartMinValues || len(candidates) > ChartMaxValues {
+				continue
 			}
-			if candidate.end > end {
-				end = candidate.end
+			sort.SliceStable(candidates, func(i, j int) bool { return candidates[i].start < candidates[j].start })
+			start, end := candidates[0].start, candidates[0].end
+			placement := ChartPlacement{
+				SceneID: scene, SeriesID: candidates[0].seriesID, SubjectID: candidates[0].subjectID,
+				SubjectLabel: candidates[0].subjectLabel, UnitCode: candidates[0].unitCode, UnitLabel: candidates[0].unitLabel,
+				WindowStartUS: start, WindowEndUS: end,
 			}
-			values = append(values, candidate.value)
-			labels = append(labels, candidate.label)
+			seenFacts := make(map[string]struct{}, len(candidates))
+			valid := true
+			for _, candidate := range candidates {
+				if _, duplicate := seenFacts[candidate.factID]; duplicate {
+					valid = false
+					break
+				}
+				seenFacts[candidate.factID] = struct{}{}
+				if candidate.start < placement.WindowStartUS {
+					placement.WindowStartUS = candidate.start
+				}
+				if candidate.end > placement.WindowEndUS {
+					placement.WindowEndUS = candidate.end
+				}
+				placement.Values = append(placement.Values, candidate.value)
+				placement.Labels = append(placement.Labels, candidate.label)
+				placement.FactIDs = append(placement.FactIDs, candidate.factID)
+				placement.SourceRefs = append(placement.SourceRefs, candidate.sourceRef)
+			}
+			if !valid || placement.WindowEndUS-placement.WindowStartUS < ChartMinWindowUS ||
+				chartWindowCrowded(plan.Items, placement.WindowStartUS, placement.WindowEndUS, DefaultOverlapBudget) {
+				continue
+			}
+			built := BuildChartItems(plan.PlanID, []ChartPlacement{placement}, plan.Width, plan.Height)
+			if len(built) == 0 {
+				continue
+			}
+			for _, candidate := range candidates {
+				remove[candidate.index] = struct{}{}
+			}
+			insertAt[candidates[0].index] = built
+			cards++
 		}
-		if end-start < ChartMinWindowUS {
-			continue
-		}
-		if chartWindowCrowded(plan.Items, start, end, DefaultOverlapBudget) {
-			continue
-		}
-		built := BuildChartItems(plan.PlanID, []ChartPlacement{{
-			SceneID: scene, WindowStartUS: start, WindowEndUS: end, Values: values, Labels: labels,
-		}}, plan.Width, plan.Height)
-		if len(built) == 0 {
-			continue
-		}
-		for _, candidate := range candidates {
-			remove[candidate.index] = struct{}{}
-		}
-		insertAt[candidates[0].index] = built
-		cards++
 	}
 	if cards == 0 {
 		return 0, nil
@@ -330,6 +393,14 @@ func MaterializeChartItems(plan *capmodel.OverlayPlan) (int, error) {
 		return 0, fmt.Errorf("materialize chart items: %w", err)
 	}
 	return cards, nil
+}
+
+func chartStringParam(params map[string]any, key string) string {
+	if params == nil {
+		return ""
+	}
+	value, _ := params[key].(string)
+	return strings.TrimSpace(value)
 }
 
 // chartWindowCrowded reports whether the chart window already has budget-or-

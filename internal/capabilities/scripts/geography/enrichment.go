@@ -373,6 +373,12 @@ func explicitFollowingPlaceNames(text, place string) []string {
 			continue
 		}
 		suffix = strings.TrimLeft(suffix[1:], " \t")
+		// Both editorial forms are common in Italian narration: "Cairo,
+		// Egitto" and "Cairo, in Egitto". The locative preposition belongs
+		// to the relationship, not to the geocoder query.
+		if len(suffix) >= 3 && strings.EqualFold(suffix[:3], "in ") {
+			suffix = strings.TrimLeft(suffix[3:], " \t")
+		}
 		if end := strings.IndexAny(suffix, ".;!?\n\r"); end >= 0 {
 			suffix = suffix[:end]
 		}
@@ -390,7 +396,9 @@ func explicitFollowingPlaceNames(text, place string) []string {
 
 // sceneLookupFrames lists the grounded lookup frames a retry may use, in order.
 // An empty result means "keep the historical single lookup": a scene with one
-// grounded country (or none) has nothing to choose between.
+// grounded country (or none) has nothing to choose between. Multi-country
+// scenes return only their grounded frames; dropping the country constraint
+// after those frames fail would turn an unresolved homonym into a guess.
 func sceneLookupFrames(annotation *scriptpkg.SceneAnnotations, current capabilitygeocoding.Context) []capabilitygeocoding.Context {
 	codes := sceneCountryCodes(annotation)
 	if len(codes) <= 1 {
@@ -409,14 +417,13 @@ func sceneLookupFrames(annotation *scriptpkg.SceneAnnotations, current capabilit
 		}
 		frames = append(frames, frame)
 	}
-	// Last resort: no frame at all, which is the only lookup that can resolve a
-	// place whose country the scene never grounded.
-	frames = append(frames, capabilitygeocoding.Context{})
 	return frames
 }
 
 // geocodeWithSceneFrames retries one unresolved place through the scene's
-// grounded frames and stops at the first resolution.
+// grounded frames and stops at the first resolution. A multi-country scene
+// never gets an unconstrained fallback: the selected frame must be supported
+// by the scene's geographic evidence.
 func geocodeWithSceneFrames(ctx context.Context, geocoder capabilitygeocoding.Geocoder, state *enrichState, entity *scriptpkg.AnnotatedEntity, sceneIndex int, language, level string, frames []capabilitygeocoding.Context, geoContext *capabilitygeocoding.Context) error {
 	if len(frames) == 0 {
 		return geocodeAnnotatedEntity(ctx, geocoder, state, entity, sceneIndex, language, level, geoContext)

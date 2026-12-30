@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/stretchr/testify/require"
 )
 
@@ -57,7 +58,8 @@ func TestSealBoundaryLeavesEveryItemAndChainSegmentUntouched(t *testing.T) {
 	before, err := json.Marshal(plan.Items)
 	require.NoError(t, err)
 
-	sealed, err := sealCompiledOverlayPlan(&plan, &GenerateResult{}, Language("it"), nil, OverlayCanvasSpec{})
+	resolved := []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 0, DurationUS: 12_000_000}}
+	sealed, err := sealCompiledOverlayPlan(&plan, &GenerateResult{}, Language("it"), resolved, OverlayCanvasSpec{})
 	require.NoError(t, err)
 
 	// `render_key` is the one derived field the seal stamps; every planner-owned

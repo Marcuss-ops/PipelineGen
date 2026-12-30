@@ -22,7 +22,11 @@ func chartValueItem(id, text string, startUS, durationUS int64) capmodel.Overlay
 		ID: id, SceneID: "scene-01", Kind: "number", TemplateID: "NUMBER",
 		Text: text, StartUS: startUS, DurationUS: durationUS,
 		StartMs: startUS / 1000, EndMs: (startUS + durationUS + 999) / 1000,
-		Params: map[string]any{"chart": true},
+		Params: map[string]any{
+			"chart": true, "fact_id": id, "source_ref": "scene-01:" + id,
+			"series_id": "audience", "subject_id": "show-audience", "subject_label": "Show audience",
+			"unit_code": "people", "unit_label": "people",
+		},
 	}
 }
 
@@ -58,8 +62,8 @@ func TestMaterializeChartItemsBuildsALabelAndNativeBars(t *testing.T) {
 	if label == nil {
 		t.Fatalf("chart label card missing: %+v", plan.Items)
 	}
-	if label.Text != "56\n70" {
-		t.Fatalf("chart label text = %q, want the two grounded values", label.Text)
+	if label.Text != "Show audience (people)\n56\n70" {
+		t.Fatalf("chart label text = %q, want subject, unit and grounded values", label.Text)
 	}
 	if label.StartUS != 1_000_000 || label.DurationUS != 4_000_000 {
 		t.Fatalf("chart window = %d..%d", label.StartUS, label.StartUS+label.DurationUS)
@@ -86,6 +90,28 @@ func TestMaterializeChartItemsLeavesUnreadableValuesAlone(t *testing.T) {
 	}
 	if len(plan.Items) != 2 {
 		t.Fatalf("unreadable values were rewritten: %+v", plan.Items)
+	}
+}
+
+func TestMaterializeChartItemsRequiresTypedComparableFacts(t *testing.T) {
+	missing := chartValueItem("missing", "56", 1_000_000, 2_000_000)
+	delete(missing.Params, "fact_id")
+	plan := chartMaterializePlan(missing, chartValueItem("other", "70", 3_000_000, 2_000_000))
+	if cards, err := MaterializeChartItems(plan); err != nil || cards != 0 {
+		t.Fatalf("facts without identity/source must remain metric cards: cards=%d err=%v", cards, err)
+	}
+	if len(plan.Items) != 2 {
+		t.Fatalf("unverified facts were rewritten: %+v", plan.Items)
+	}
+
+	first := chartValueItem("percent-12", "12%", 1_000_000, 2_000_000)
+	second := chartValueItem("people-20", "20", 3_000_000, 2_000_000)
+	second.Params["unit_code"] = "people"
+	second.Params["unit_label"] = "people"
+	second.Params["series_id"] = "audience-count"
+	plan = chartMaterializePlan(first, second)
+	if cards, err := MaterializeChartItems(plan); err != nil || cards != 0 {
+		t.Fatalf("incomparable units/series must not become one chart: cards=%d err=%v", cards, err)
 	}
 }
 

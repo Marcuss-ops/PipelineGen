@@ -94,6 +94,10 @@ const (
 	SFXFamilyPhoto SFXFamily = "photo"
 	// SFXFamilyUI is interface/whoosh vocabulary.
 	SFXFamilyUI SFXFamily = "ui"
+	// SFXFamilyTyping is the short key/carriage vocabulary used by the
+	// typewriter reveal lane (R61-09). It is a distinct family so an explicit
+	// typing policy can never fall back to a generic whoosh.
+	SFXFamilyTyping SFXFamily = "typing"
 )
 
 // sfxFamilyOrder is the accepted family vocabulary in its documented order:
@@ -103,7 +107,7 @@ const (
 // family the catalog carries is never rejected at ingress.
 var sfxFamilyOrder = []SFXFamily{
 	SFXFamilyWhoosh, SFXFamilyTransition, SFXFamilyImpact, SFXFamilyRiser,
-	SFXFamilyFoley, SFXFamilyPhoto, SFXFamilyUI,
+	SFXFamilyFoley, SFXFamilyPhoto, SFXFamilyUI, SFXFamilyTyping,
 }
 
 // SFXFamilyNames lists the accepted families in their documented order.

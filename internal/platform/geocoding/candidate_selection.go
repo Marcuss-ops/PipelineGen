@@ -32,6 +32,12 @@ func scoreCandidateHits(query string, ctx capgeocoding.Context, hits []searchHit
 	scoredHits := make([]scoredHit, 0, len(hits))
 	queryPlace := normalizePlaceToken(strings.Split(query, ",")[0])
 	for _, hit := range hits {
+		// A hard country constraint is useful only when the provider supplies
+		// the country identity to verify. Missing metadata is not evidence that
+		// a candidate belongs to the requested country.
+		if strings.TrimSpace(ctx.CountryCode) != "" && strings.TrimSpace(hit.Address["country_code"]) == "" {
+			continue
+		}
 		// The country code is grounded context, not a ranking hint: a single
 		// foreign namesake (Pavia, Sweden in an Italian scene) must be
 		// refused, never accepted just because it is the only provider hit.

@@ -170,8 +170,15 @@ func CompleteGroundedPhrase(text string, span scriptpkg.AnnotationSpan) (scriptp
 		}
 		start = i
 	}
-	for start < end && (unicode.IsSpace(runes[start]) || isSentenceOpeningPunctuation(runes[start])) {
+	for start < end && unicode.IsSpace(runes[start]) {
 		start++
+	}
+	// Preserve a sentence's opening quote so the purpose gate can distinguish
+	// quoted speech from an editorial instruction with the same wording.
+	if start < end && !isOpeningQuote(runes[start]) {
+		for start < end && isSentenceOpeningPunctuation(runes[start]) {
+			start++
+		}
 	}
 	if start >= end {
 		return scriptpkg.AnnotationSpan{}, false
@@ -216,6 +223,15 @@ func isGroundingSentenceBoundary(r rune) bool {
 func isSentenceOpeningPunctuation(r rune) bool {
 	switch r {
 	case '"', '\u201c', '\u201d', '\u2018', '\u2019', '\u00ab', '\u00bb', '(', '[', '\u2014', '\u2013':
+		return true
+	default:
+		return false
+	}
+}
+
+func isOpeningQuote(r rune) bool {
+	switch r {
+	case '"', '\'', '\u201c', '\u2018', '\u00ab', '\u2039':
 		return true
 	default:
 		return false

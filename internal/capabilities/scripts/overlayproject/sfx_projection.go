@@ -74,11 +74,20 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 	if plan == nil {
 		return nil, nil
 	}
+	// The run-level NO wins over every overlay lane, including explicit pins
+	// and transition cues. Clip-start audio is projected by a different path.
+	if strings.EqualFold(strings.TrimSpace(req.OverlaySFXMode), "off") {
+		return nil, nil
+	}
 	explicit, explicitEntranceClaimed, err := explicitImageSFXCues(req.OverlayImages, plan)
 	if err != nil {
 		return nil, err
 	}
 	transitionIntents, transitionInClaimed, err := transitionSFXCues(req.OverlayStyle, plan, explicitEntranceClaimed)
+	if err != nil {
+		return nil, err
+	}
+	typingIntents, err := overlayTypingSFXCues(req, plan, familyPools)
 	if err != nil {
 		return nil, err
 	}
@@ -193,7 +202,11 @@ func OverlayGroupSFXIntentsForPlan(req contract.GenerateRequest, plan *capmodel.
 	for _, intent := range transitionIntents {
 		candidates = append(candidates, overlaySFXCandidate{intent: intent})
 	}
-	intents := collapseSimultaneousOverlaySFXCues(candidates)
+	candidates = append(candidates, typingIntents...)
+	intents, err := collapseSimultaneousOverlaySFXCues(candidates, plan.FPSNum, plan.FPSDen)
+	if err != nil {
+		return nil, err
+	}
 	// Chronological order keeps the master plan readable and makes event ids
 	// (overlay-sfx-N) stable for a given plan.
 	sort.SliceStable(intents, func(i, j int) bool {
@@ -214,31 +227,98 @@ type overlaySFXCandidate struct {
 	generated bool
 }
 
-// collapseSimultaneousOverlaySFXCues keeps one generated cue per start frame.
-// Two overlays that become visible on the same frame (an image card and an
-// entity card at the same scene offset, for instance) used to fire two
-// effects at once; the more visible group wins, deterministically by asset id
-// on a tie. Explicit pins and transition cues are caller intent and are never
-// collapsed.
-func collapseSimultaneousOverlaySFXCues(candidates []overlaySFXCandidate) []scriptpkg.SoundEffectIntent {
-	winner := make(map[int64]int, len(candidates))
-	for index, candidate := range candidates {
-		if !candidate.generated {
-			continue
-		}
-		chosen, seen := winner[candidate.intent.AtMS]
-		if !seen || overlaySFXCandidateLess(candidate, candidates[chosen]) {
-			winner[candidate.intent.AtMS] = index
-		}
+// overlaySFXCooldownMS is the quiet gap after a generated cue. Two entrances
+// 10 ms apart are the same frame at 24 fps and must not stack whooshes.
+const overlaySFXCooldownMS int64 = 250
+
+// collapseSimultaneousOverlaySFXCues serialises cues on the canonical frame
+// clock. Caller intent (pins, transitions) always survives; generated cues
+// lose deterministically to an earlier reservation on the same frame or in
+// its tail. Comparing raw AtMS left 1000 ms and 1010 ms as two cues while the
+// renderer painted both on frame 24 (R61-10).
+func collapseSimultaneousOverlaySFXCues(candidates []overlaySFXCandidate, fpsNum, fpsDen int) ([]scriptpkg.SoundEffectIntent, error) {
+	if fpsNum <= 0 || fpsDen <= 0 {
+		fpsNum, fpsDen = 24, 1
 	}
-	intents := make([]scriptpkg.SoundEffectIntent, 0, len(candidates))
-	for index, candidate := range candidates {
-		if candidate.generated && winner[candidate.intent.AtMS] != index {
+	numerator := int64(fpsNum)
+	denominator := 1000 * int64(fpsDen)
+	frameOf := func(ms int64) int64 { return ms * numerator / denominator }
+	framesOf := func(ms int64) int64 { return (ms*numerator + denominator - 1) / denominator }
+	sorted := append([]overlaySFXCandidate(nil), candidates...)
+	sort.SliceStable(sorted, func(i, j int) bool {
+		iFrame, jFrame := frameOf(sorted[i].intent.AtMS), frameOf(sorted[j].intent.AtMS)
+		if iFrame != jFrame {
+			return iFrame < jFrame
+		}
+		if sorted[i].generated != sorted[j].generated {
+			return !sorted[i].generated
+		}
+		return overlaySFXCandidateLess(sorted[i], sorted[j])
+	})
+	type reservation struct {
+		start, end int64
+		guardEnd   int64
+		generated  bool
+		assetID    string
+	}
+	cooldown := framesOf(overlaySFXCooldownMS)
+	if cooldown < 1 {
+		cooldown = 1
+	}
+	var explicit []reservation
+	for _, candidate := range sorted {
+		if candidate.generated {
 			continue
 		}
+		start := frameOf(candidate.intent.AtMS)
+		length := framesOf(candidate.intent.DurationMS)
+		if length < 1 {
+			length = 1
+		}
+		end := start + length
+		for _, prior := range explicit {
+			if start < prior.end && prior.start < end {
+				return nil, fmt.Errorf("overlay SFX: explicit cues %q and %q overlap on the canonical frame timeline", prior.assetID, candidate.intent.AssetID)
+			}
+		}
+		explicit = append(explicit, reservation{start: start, end: end, guardEnd: end + cooldown, assetID: candidate.intent.AssetID})
+	}
+	var reserved []reservation
+	kept := make([]overlaySFXCandidate, 0, len(sorted))
+	for _, candidate := range sorted {
+		start := frameOf(candidate.intent.AtMS)
+		length := framesOf(candidate.intent.DurationMS)
+		if length < 1 {
+			length = 1
+		}
+		end := start + length
+		if candidate.generated {
+			conflict := false
+			guardedEnd := end + cooldown
+			for _, explicitCue := range explicit {
+				if start < explicitCue.guardEnd && explicitCue.start < guardedEnd {
+					conflict = true
+					break
+				}
+			}
+			for _, r := range reserved {
+				if r.generated && start < r.guardEnd && r.start < guardedEnd {
+					conflict = true
+					break
+				}
+			}
+			if conflict {
+				continue
+			}
+		}
+		reserved = append(reserved, reservation{start: start, end: end, guardEnd: end + cooldown, generated: candidate.generated, assetID: candidate.intent.AssetID})
+		kept = append(kept, candidate)
+	}
+	intents := make([]scriptpkg.SoundEffectIntent, 0, len(kept))
+	for _, candidate := range kept {
 		intents = append(intents, candidate.intent)
 	}
-	return intents
+	return intents, nil
 }
 
 func overlaySFXCandidateLess(a, b overlaySFXCandidate) bool {

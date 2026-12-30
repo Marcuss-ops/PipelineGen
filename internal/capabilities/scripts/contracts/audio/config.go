@@ -14,6 +14,12 @@ type Config struct {
 	Audio                    capabilityaudio.AudioMode              `json:"audio_mode,omitempty"`
 	VoiceoverLanguages       []scenecontract.Language               `json:"voiceover_languages,omitempty"`
 	Timing                   *capabilityaudio.TimingRequest         `json:"voiceover_timing,omitempty"`
+	OverlaySFXMode           string                                 `json:"overlay_sfx,omitempty"`
+	TypingSoundMode          string                                 `json:"typing_sound,omitempty"`
+	TypingSoundAssetID       string                                 `json:"typing_sound_asset_id,omitempty"`
+	TypingSoundGainDB        *float64                               `json:"typing_sound_gain_db,omitempty"`
+	TypingSoundMinGapMS      int64                                  `json:"typing_sound_min_gap_ms,omitempty"`
+	TypingSoundMaxTicksSec   int                                    `json:"typing_sound_max_ticks_per_second,omitempty"`
 	RandomSFXOnClipStart     bool                                   `json:"random_sfx_on_clip_start,omitempty"`
 	RandomSFXOnImageOverlay  bool                                   `json:"random_sfx_on_image_overlay,omitempty"`
 	RandomSFXOnPhraseOverlay bool                                   `json:"random_sfx_on_phrase_overlay,omitempty"`

@@ -5,11 +5,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
+	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
 const numericCardMinimumHoldUS int64 = 1_800_000
@@ -71,48 +71,52 @@ func longPhraseMotionForText(runSeed, itemID, text, current string, longMotions 
 	return longMotions[seedIndex(seed, len(longMotions))]
 }
 
-func classifyYearCards(plan *capmodel.OverlayPlan) {
+func classifyYearCards(plan *capmodel.OverlayPlan, directiveSets ...[]scriptpkg.AnimationDirective) {
 	if plan == nil {
 		return
+	}
+	var directives []scriptpkg.AnimationDirective
+	if len(directiveSets) > 0 {
+		directives = directiveSets[0]
 	}
 	for i := range plan.Items {
 		item := &plan.Items[i]
 		if strings.EqualFold(strings.TrimSpace(item.TemplateID), metricStatCardTemplate) {
 			year, err := strconv.Atoi(strings.TrimSpace(item.Text))
-			if err == nil && year >= 1000 && year <= 2099 {
+			if err == nil && year >= 1000 && year <= 2099 && (isTypedYearFact(item.Params) || hasExactDateDirective(item, directives)) {
 				item.TemplateID = timelineDateCardTemplate
 			}
-		}
-		if strings.EqualFold(strings.TrimSpace(item.TemplateID), timelineDateCardTemplate) &&
-			!animreg.AnimationSelectable(item.MotionID, "entity.date") {
-			item.MotionID = dateMotionForYearCard(plan.MotionSeed, item.ID, item.MotionID)
 		}
 	}
 }
 
-// dateMotionForYearCard repairs a semantic date card whose upstream planner
-// motion belongs to the metric lane. Keep its visual family when the registry
-// offers a date motion in that family, then rotate deterministically per run.
-func dateMotionForYearCard(runSeed, itemID, current string) string {
-	candidates := capabilityoverlay.AnimationCandidates("entity.date")
-	if len(candidates) == 0 {
-		return current
-	}
-	family := animreg.MotionFamilies()[strings.TrimSpace(current)]
-	if family != "" {
-		familyCandidates := make([]string, 0, len(candidates))
-		families := animreg.MotionFamilies()
-		for _, candidate := range candidates {
-			if families[candidate] == family {
-				familyCandidates = append(familyCandidates, candidate)
-			}
-		}
-		if len(familyCandidates) > 0 {
-			candidates = familyCandidates
+func isTypedYearFact(params map[string]any) bool {
+	for _, key := range []string{"fact_type", "numeric_kind", "date_precision"} {
+		value, _ := params[key].(string)
+		if strings.EqualFold(strings.TrimSpace(value), "year") {
+			return true
 		}
 	}
-	seed := strings.TrimSpace(runSeed) + "\x00" + strings.TrimSpace(itemID) + "\x00" + strings.TrimSpace(current)
-	return candidates[seedIndex(seed, len(candidates))]
+	return false
+}
+
+func hasExactDateDirective(item *capmodel.OverlayItem, directives []scriptpkg.AnimationDirective) bool {
+	if item == nil {
+		return false
+	}
+	for _, directive := range directives {
+		if directive.Target != scriptpkg.AnimationTargetDate || directive.Mode != scriptpkg.AnimationDirectiveExact {
+			continue
+		}
+		if scene := strings.TrimSpace(directive.SceneRef); scene != "" && !strings.EqualFold(scene, strings.TrimSpace(item.SceneID)) {
+			continue
+		}
+		content := strings.TrimSpace(directive.Content)
+		if content == "" || strings.EqualFold(content, strings.TrimSpace(item.Text)) {
+			return true
+		}
+	}
+	return false
 }
 
 func enforceNumericCardDurationFloor(plan *capmodel.OverlayPlan, resolved []contract.ResolvedScene) {

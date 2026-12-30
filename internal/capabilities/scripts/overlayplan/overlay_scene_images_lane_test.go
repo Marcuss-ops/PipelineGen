@@ -17,6 +17,8 @@ func TestSceneImageCandidateAllowedSeparatesPortraitFromContext(t *testing.T) {
 		{name: "manual pin", candidate: scriptpkg.SegmentAssetCandidate{Purpose: scriptpkg.ImagePurposeManual}, want: true},
 		{name: "legacy linked person id", candidate: scriptpkg.SegmentAssetCandidate{EntityID: "person:belen-rodriguez"}, want: false},
 		{name: "legacy scene entity", candidate: scriptpkg.SegmentAssetCandidate{EntityID: "entity:a-mountain"}, want: true},
+		{name: "watermark verdict", candidate: scriptpkg.SegmentAssetCandidate{Purpose: scriptpkg.ImagePurposeContextual, HasWatermark: true}, want: false},
+		{name: "stock preview URL", candidate: scriptpkg.SegmentAssetCandidate{Purpose: scriptpkg.ImagePurposeContextual, SourceURL: "https://images.alamy.com/comp/preview.jpg"}, want: false},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

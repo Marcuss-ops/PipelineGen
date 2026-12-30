@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/phrases"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
@@ -53,7 +54,12 @@ func SupplementSourceImportantPhrases(ctx context.Context, selector PhraseSelect
 		if !ok {
 			continue
 		}
+		if !phrases.AdmissibleVisiblePhrase(span.Text) {
+			continue
+		}
 		phrase.Text, phrase.StartRune, phrase.EndRune = span.Text, span.StartRune, span.EndRune
+		purpose, reason := phrases.ClassifyPhrasePurpose(span.Text)
+		phrase.Purpose, phrase.RejectionReason = string(purpose), reason
 		byText[phraseKey(phrase.Text)] = candidate{span: phrase, words: len(strings.Fields(phrase.Text))}
 	}
 	// Ask for a full selector window even when the NLP source already filled
@@ -81,10 +87,15 @@ func SupplementSourceImportantPhrases(ctx context.Context, selector PhraseSelect
 		if !ok {
 			continue
 		}
+		if !phrases.AdmissibleVisiblePhrase(span.Text) {
+			continue
+		}
+		purpose, reason := phrases.ClassifyPhrasePurpose(span.Text)
 		key := phraseKey(span.Text)
 		item := candidate{span: scriptpkg.AnnotationSpan{
 			Text: span.Text, StartRune: span.StartRune, EndRune: span.EndRune,
 			Score: max(0.95-float64(rank)*0.01, 0.05), Kind: "key_statement",
+			Purpose: string(purpose), RejectionReason: reason,
 		}, words: len(strings.Fields(span.Text))}
 		if prior, exists := byText[key]; !exists || item.span.Score > prior.span.Score {
 			byText[key] = item
@@ -108,13 +119,15 @@ func SupplementSourceImportantPhrases(ctx context.Context, selector PhraseSelect
 		}
 		phrase := span.Text
 		words := len(strings.Fields(phrase))
-		if words < 2 || words > 16 {
+		if words < 2 || words > 16 || !phrases.AdmissibleVisiblePhrase(phrase) {
 			continue
 		}
+		purpose, reason := phrases.ClassifyPhrasePurpose(phrase)
 		key := phraseKey(phrase)
 		item := candidate{span: scriptpkg.AnnotationSpan{
 			Text: phrase, StartRune: span.StartRune, EndRune: span.EndRune,
 			Score: max(0.90-float64(rank)*0.01, 0.05), Kind: "key_statement",
+			Purpose: string(purpose), RejectionReason: reason,
 		}, words: words}
 		if prior, exists := byText[key]; !exists || item.span.Score > prior.span.Score {
 			byText[key] = item

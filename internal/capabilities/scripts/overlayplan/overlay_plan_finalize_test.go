@@ -4,19 +4,17 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/animreg"
 	capabilityoverlay "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays"
 	capmodel "github.com/Marcuss-ops/PipelineGen/internal/capabilities/overlays/model"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 )
 
-func TestClassifyYearCardsUsesDateMotion(t *testing.T) {
+func TestClassifyYearCardsRequiresTypedYearAndPreservesMotion(t *testing.T) {
 	plan := &capmodel.OverlayPlan{
-		MotionSeed: "belen-canary-20261212",
 		Items: []capmodel.OverlayItem{{
 			ID: "metric-didone-column-rise__2023__date_number__01", Kind: "number",
-			TemplateID: metricStatCardTemplate, Text: "2023", MotionID: "metric_didone_column_rise",
+			TemplateID: metricStatCardTemplate, Text: "2023", MotionID: "metric_didone_column_rise", Params: map[string]any{"fact_type": "year"},
 		}},
 	}
 
@@ -25,17 +23,26 @@ func TestClassifyYearCardsUsesDateMotion(t *testing.T) {
 	if item.TemplateID != timelineDateCardTemplate {
 		t.Fatalf("year template = %q, want %q", item.TemplateID, timelineDateCardTemplate)
 	}
-	if item.MotionID == "metric_didone_column_rise" || !animreg.AnimationSelectable(item.MotionID, "entity.date") {
-		t.Fatalf("year motion = %q, want a selectable date motion", item.MotionID)
+	if item.MotionID != "metric_didone_column_rise" {
+		t.Fatalf("classification changed planner motion to %q", item.MotionID)
 	}
 
-	second := &capmodel.OverlayPlan{
-		MotionSeed: plan.MotionSeed,
-		Items:      []capmodel.OverlayItem{{ID: plan.Items[0].ID, Kind: "number", TemplateID: metricStatCardTemplate, Text: "2023", MotionID: "metric_didone_column_rise"}},
+	untyped := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		Kind: "number", TemplateID: metricStatCardTemplate, Text: "1995", MotionID: "metric_didone_column_rise",
+	}}}
+	classifyYearCards(untyped)
+	if got := untyped.Items[0].TemplateID; got != metricStatCardTemplate {
+		t.Fatalf("untyped number card promoted to %q", got)
 	}
-	classifyYearCards(second)
-	if got := second.Items[0].MotionID; got != item.MotionID {
-		t.Fatalf("same run produced date motions %q and %q", item.MotionID, got)
+
+	exact := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		SceneID: "scene-1", Kind: "number", TemplateID: metricStatCardTemplate, Text: "2001", MotionID: "planner_motion",
+	}}}
+	classifyYearCards(exact, []scriptpkg.AnimationDirective{{
+		SceneRef: "scene-1", Target: scriptpkg.AnimationTargetDate, Mode: scriptpkg.AnimationDirectiveExact, Content: "2001",
+	}})
+	if got := exact.Items[0].TemplateID; got != timelineDateCardTemplate || exact.Items[0].MotionID != "planner_motion" {
+		t.Fatalf("exact date directive classification = (%q, %q), want date template with preserved motion", got, exact.Items[0].MotionID)
 	}
 }
 
@@ -356,7 +363,7 @@ func TestApplyPayloadOverlayStyleProjectsRunFontOntoCaptions(t *testing.T) {
 	}
 }
 
-func TestDedupeReanchoredPhrasePlanItemsKeepsChapterBullet(t *testing.T) {
+func TestDedupeReanchoredPhrasePlanItemsKeepsChapterBulletAcrossScenes(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{
 		{
 			ID: "extracted-phrase", SceneID: "scene-02", Kind: "text_phrase",
@@ -371,7 +378,7 @@ func TestDedupeReanchoredPhrasePlanItemsKeepsChapterBullet(t *testing.T) {
 			Params: map[string]any{"editorial_role": "chapter_bullet", "priority": 0.98},
 		},
 		{
-			ID: "later-repeat", SceneID: "scene-02", Kind: "text_phrase",
+			ID: "later-repeat", SceneID: "scene-03", Kind: "text_phrase",
 			TemplateID: "IMPORTANT_PHRASE", StartUS: 140_000_000, DurationUS: 2_000_000,
 			Text:   "Una delle clip porta la conversazione fuori dal terreno delle accuse e dentro quello del calcio.",
 			Params: map[string]any{},
@@ -379,11 +386,11 @@ func TestDedupeReanchoredPhrasePlanItemsKeepsChapterBullet(t *testing.T) {
 	}}
 
 	dedupeReanchoredPhrasePlanItems(plan)
-	if len(plan.Items) != 2 {
-		t.Fatalf("expected overlapping duplicate removed while later repeat survives, got %d items", len(plan.Items))
+	if len(plan.Items) != 1 {
+		t.Fatalf("expected one global editorial occurrence, got %d items", len(plan.Items))
 	}
-	if plan.Items[0].ID != "chapter-bullet" || plan.Items[1].ID != "later-repeat" {
-		t.Fatalf("unexpected phrase survivors: %#v", []string{plan.Items[0].ID, plan.Items[1].ID})
+	if plan.Items[0].ID != "chapter-bullet" {
+		t.Fatalf("unexpected phrase survivor: %q", plan.Items[0].ID)
 	}
 }
 
@@ -425,7 +432,7 @@ func TestDedupeReanchoredPhrasePlanItemsDropsPhraseDuplicatedInsideChain(t *test
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{
 		chain,
 		{
-			ID: "standalone-duplicate", SceneID: "scene-02", Kind: "text_phrase",
+			ID: "standalone-duplicate", SceneID: "scene-03", Kind: "text_phrase",
 			TemplateID: "IMPORTANT_PHRASE", StartUS: 10_000_000, DurationUS: 2_500_000,
 			Text: "Prime Video Sport", Params: map[string]any{},
 		},

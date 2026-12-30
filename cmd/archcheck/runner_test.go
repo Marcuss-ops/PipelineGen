@@ -32,7 +32,11 @@ func TestReportContract(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		binPath += ".exe"
 	}
-	build := exec.Command("go", "build", "-o", binPath, ".")
+	// This test builds from a source checkout that may use a bare external
+	// gitdir (or a temp worktree). Archcheck reads repository identity itself;
+	// Go's automatic VCS stamping is redundant here and fails when the
+	// temporary build directory has no discoverable .git metadata.
+	build := exec.Command("go", "build", "-buildvcs=false", "-o", binPath, ".")
 	build.Dir = pkgDir
 	if out, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("go build failed: %v\n%s", err, out)

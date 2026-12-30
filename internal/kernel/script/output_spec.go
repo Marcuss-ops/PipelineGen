@@ -130,6 +130,20 @@ type OutputSpec struct {
 
 type AudioOutputConfig struct {
 	Mode string `json:"mode,omitempty"`
+	// OverlaySFX is the run-level YES/NO switch for EVERY overlay-bound cue
+	// (group policies, legacy random lanes, explicit image pins and overlay
+	// transitions). "off" means zero overlay cues; clip-start audio and the
+	// voiceover are independent. Omitted keeps the historical on behaviour.
+	OverlaySFX string `json:"overlay_sfx,omitempty"`
+	// TypingSound is the per-reveal lane for typewriter overlay motions:
+	// off (default), auto (indexed typing family, skip when absent), or fixed
+	// (typing_sound_asset_id is mandatory). Unlike a group entrance cue, a
+	// typing cue follows the renderer's grapheme/word reveal schedule.
+	TypingSound            string   `json:"typing_sound,omitempty"`
+	TypingSoundAssetID     string   `json:"typing_sound_asset_id,omitempty"`
+	TypingSoundGainDB      *float64 `json:"typing_sound_gain_db,omitempty"`
+	TypingSoundMinGapMS    int64    `json:"typing_sound_min_gap_ms,omitempty"`
+	TypingSoundMaxTicksSec int      `json:"typing_sound_max_ticks_per_second,omitempty"`
 	// OverlayGroupSFX selects the sound-effect policy independently for each
 	// visual group. Missing policies remain silent unless a legacy random flag
 	// explicitly enables that lane.

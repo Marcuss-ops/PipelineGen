@@ -194,6 +194,16 @@ func geocodeAnnotatedEntity(ctx context.Context, geocoder capabilitygeocoding.Ge
 		}
 		state.resolved[cacheKey] = result
 	}
+	// Country scope is a hard constraint at this boundary too. The Nominatim
+	// adapter filters candidates before ranking, but other Geocoder
+	// implementations and cached results must not be allowed to return a
+	// different or unidentified country for a grounded frame.
+	if requiredCountry := strings.ToLower(strings.TrimSpace(lookupContext.CountryCode)); requiredCountry != "" &&
+		strings.ToLower(strings.TrimSpace(result.CountryCode)) != requiredCountry {
+		delete(state.resolved, cacheKey)
+		state.refuse(cacheKey)
+		return nil
+	}
 	entity.Geo = &scriptpkg.GeoCoordinate{
 		Latitude: result.Latitude, Longitude: result.Longitude,
 		DisplayName: strings.TrimSpace(result.DisplayName),

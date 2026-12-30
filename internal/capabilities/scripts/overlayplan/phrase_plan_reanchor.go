@@ -408,9 +408,9 @@ func degradePhraseAnchor(item *capmodel.OverlayItem, cause error) {
 }
 
 // dedupeReanchoredPhrasePlanItems removes identical phrase surfaces that were
-// anchored to the same spoken words by the Go seal boundary. Rust deduplicates
-// before sealing, but chapter bullets and extracted phrases can be projected
-// onto the same certified word window after that pass.
+// anchored to the same spoken words by the Go seal boundary. The same
+// normalized phrase is an editorial occurrence globally: a second projection
+// in another scene must not restart the animation or repeat the copy.
 func dedupeReanchoredPhrasePlanItems(plan *capmodel.OverlayPlan) {
 	if plan == nil || len(plan.Items) < 2 {
 		return
@@ -459,7 +459,7 @@ func dedupeReanchoredPhrasePlanItems(plan *capmodel.OverlayPlan) {
 		duplicate := false
 		for chainIndex := range plan.Items {
 			chain := &plan.Items[chainIndex]
-			if chainIndex == index || chain.SceneID != item.SceneID || !isPhraseChain(*chain) {
+			if chainIndex == index || !isPhraseChain(*chain) {
 				continue
 			}
 			segments, ok := chain.Segments()
@@ -482,9 +482,7 @@ func dedupeReanchoredPhrasePlanItems(plan *capmodel.OverlayPlan) {
 		if !duplicate {
 			for _, keptIndex := range kept {
 				previous := plan.Items[keptIndex]
-				if previous.SceneID == item.SceneID &&
-					strings.Join(phraseTokens(previous.Text), " ") == normalized &&
-					start < previous.EndUSValue() && previous.StartUSValue() < end {
+				if strings.Join(phraseTokens(previous.Text), " ") == normalized {
 					duplicate = true
 					break
 				}

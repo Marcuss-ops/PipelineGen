@@ -166,6 +166,16 @@ func TestNominatimRefusesLoneForeignNamesake(t *testing.T) {
 	}
 }
 
+func TestNominatimRefusesCandidateWithoutCountryWhenCountryIsRequired(t *testing.T) {
+	hit := searchHit{
+		PlaceID: "pavia-unknown-country", Name: "Pavia", Latitude: "45.1847", Longitude: "9.1582",
+		DisplayName: "Pavia", Addresstype: "city", Address: map[string]string{"city": "Pavia"},
+	}
+	if _, _, _, ok := selectCandidate("Pavia", capgeocoding.Context{CountryCode: "it"}, []searchHit{hit}); ok {
+		t.Fatal("accepted a candidate with no country identity under a hard Italian country constraint")
+	}
+}
+
 func TestNominatimPaviaItalyWinsRegardlessOfProviderOrder(t *testing.T) {
 	italian := searchHit{
 		PlaceID: "pavia-it", Name: "Pavia", Latitude: "45.1847", Longitude: "9.1582",

@@ -153,6 +153,39 @@ func (g *nameRecoveryGeocoder) Geocode(_ context.Context, request capabilitygeoc
 	return capabilitygeocoding.Result{Latitude: 52.52, Longitude: 13.405, Scope: "city", Country: "Germany", CountryCode: "de"}, nil
 }
 
+type fixedResultGeocoder struct {
+	result capabilitygeocoding.Result
+	calls  []capabilitygeocoding.Request
+}
+
+func (g *fixedResultGeocoder) Geocode(_ context.Context, request capabilitygeocoding.Request) (capabilitygeocoding.Result, error) {
+	g.calls = append(g.calls, request)
+	return g.result, nil
+}
+
+func TestGeocodeAnnotatedEntityRejectsMissingOrMismatchedHardCountry(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		result capabilitygeocoding.Result
+	}{
+		{name: "missing country", result: capabilitygeocoding.Result{Latitude: 45.18, Longitude: 9.15, Scope: "city"}},
+		{name: "wrong country", result: capabilitygeocoding.Result{Latitude: 10.77, Longitude: 122.54, Scope: "city", Country: "Filippine", CountryCode: "ph"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			geocoder := &fixedResultGeocoder{result: tc.result}
+			entity := place("Pavia")
+			state := &enrichState{resolved: map[string]capabilitygeocoding.Result{}}
+			geoContext := capabilitygeocoding.Context{Country: "Italia", CountryCode: "it"}
+			if err := geocodeAnnotatedEntity(context.Background(), geocoder, state, &entity, 0, "it", "city", &geoContext); err != nil {
+				t.Fatalf("geocode Pavia: %v", err)
+			}
+			if entity.Geo != nil {
+				t.Fatalf("accepted unverified country result: %+v", entity.Geo)
+			}
+		})
+	}
+}
+
 func TestKnownEnglishAdminRegionRejectsHomonymousCityResult(t *testing.T) {
 	geocoder := &nameRecoveryGeocoder{}
 	entity := place("California")

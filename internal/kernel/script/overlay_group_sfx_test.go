@@ -5,6 +5,56 @@ import (
 	"testing"
 )
 
+func TestOverlaySFXOffRejectsEveryExplicitCueSource(t *testing.T) {
+	item := GenerationItemV2{
+		Audio: AudioOutputConfig{
+			OverlaySFX:              "off",
+			RandomSFXOnImageOverlay: true,
+			OverlayGroupSFX:         map[string]GroupSFXPolicy{"images": {Mode: "fixed", AssetID: "cue"}},
+		},
+		OverlayImages: []OverlayImageAsset{{AssetID: "pin", SoundEffect: &OverlayImageSoundEffect{AssetID: "cue"}}},
+		OverlayStyle:  &OverlayStyleSpec{TransitionIn: &OverlayTransitionSpec{SoundEffect: &OverlayImageSoundEffect{AssetID: "cue"}}},
+	}
+	details := validateAudioIntentBlock(item, "item")
+	joined := strings.Join(details, "\n")
+	for _, want := range []string{"overlay_sfx", "overlay_group_sfx.images", "random overlay SFX", "overlay_images sound_effect", "transition sound_effect"} {
+		if !strings.Contains(joined, want) {
+			t.Fatalf("missing %q in %s", want, joined)
+		}
+	}
+	item.Audio = AudioOutputConfig{OverlaySFX: "yes"}
+	if details := validateAudioIntentBlock(item, "item"); len(details) == 0 || !strings.Contains(strings.Join(details, " "), "must be on or off") {
+		t.Fatalf("invalid overlay_sfx mode must fail: %v", details)
+	}
+}
+
+func TestValidateTypingSoundPolicy(t *testing.T) {
+	cases := []struct {
+		name  string
+		audio AudioOutputConfig
+		want  string
+	}{
+		{"omitted is compatible", AudioOutputConfig{}, ""},
+		{"fixed needs an asset", AudioOutputConfig{TypingSound: "fixed"}, "requires typing_sound_asset_id"},
+		{"auto accepts no asset", AudioOutputConfig{TypingSound: "auto"}, ""},
+		{"off rejects options", AudioOutputConfig{TypingSound: "off", TypingSoundAssetID: "key"}, "does not accept"},
+		{"off conflicts with global off", AudioOutputConfig{OverlaySFX: "off", TypingSound: "auto"}, "conflicts"},
+		{"unknown mode", AudioOutputConfig{TypingSound: "random"}, "must be off, auto, or fixed"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			details := validateAudioIntentBlock(GenerationItemV2{Audio: tc.audio}, "item")
+			joined := strings.Join(details, "\n")
+			if tc.want == "" && len(details) != 0 {
+				t.Fatalf("unexpected errors: %s", joined)
+			}
+			if tc.want != "" && !strings.Contains(joined, tc.want) {
+				t.Fatalf("errors=%s, want %q", joined, tc.want)
+			}
+		})
+	}
+}
+
 func TestValidateOverlayGroupSFX(t *testing.T) {
 	tests := []struct {
 		name string

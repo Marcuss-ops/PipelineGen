@@ -264,6 +264,12 @@ type AnnotationSpan struct {
 	EndRune   int     `json:"end_rune"`
 	Score     float64 `json:"score,omitempty"`
 	Kind      string  `json:"kind,omitempty"`
+	// Purpose is the typed editorial admission verdict of a phrase overlay.
+	// Empty keeps legacy fixtures unchanged; the projection stamps it after
+	// classification so a rejected surface can never be reintroduced later.
+	Purpose string `json:"purpose,omitempty"`
+	// RejectionReason is the typed reason when Purpose is not admissible.
+	RejectionReason string `json:"rejection_reason,omitempty"`
 }
 
 type AnnotatedEntity struct {
