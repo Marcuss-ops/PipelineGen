@@ -466,7 +466,7 @@ func resolveMapRenderPresentation(plan capmodel.OverlayPlan, seed, slot string, 
 	countryFeature := ""
 	if configured, _ := item.Params["country_feature"].(string); strings.TrimSpace(configured) != "" {
 		countryFeature = strings.TrimSpace(configured)
-	} else if territoryFeature != "" {
+	} else if territoryFeature != "" && capoverlay.MapCountryFeatureScopeCompatible(territoryScope) {
 		// The shipped ADM3 source contains Italian municipalities only. A
 		// successful point-in-polygon match therefore grounds this country.
 		countryFeature = "Italy"

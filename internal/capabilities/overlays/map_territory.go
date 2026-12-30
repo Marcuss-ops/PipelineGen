@@ -40,6 +40,18 @@ func MapTerritoryFeatureScopeCompatible(scope string) bool {
 	}
 }
 
+// MapCountryFeatureScopeCompatible states when a grounded pin can authorize a
+// country-wide composition. A point-in-municipality match is not evidence for
+// the surrounding nation: city pins must keep the map at city scale.
+func MapCountryFeatureScopeCompatible(scope string) bool {
+	switch strings.ToLower(strings.TrimSpace(scope)) {
+	case "country", "nation", "sovereign_state":
+		return true
+	default:
+		return false
+	}
+}
+
 // MapTerritoryOverlayCompositions lists the compositions served by the
 // producer that require `territory_feature` on the wire. They all consume the
 // same exact ADM3 feature resolved from the first grounded pin.

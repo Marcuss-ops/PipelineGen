@@ -258,7 +258,7 @@ func ApplyRequestedMapAnimation(plan *capmodel.OverlayPlan, requested string) er
 				capabilityoverlay.MapTerritoryCatalogDir(), pin.Latitude, pin.Longitude,
 			); ok {
 				input.TerritoryFeature = feature
-				if input.CountryFeature == "" {
+				if input.CountryFeature == "" && capabilityoverlay.MapCountryFeatureScopeCompatible(pin.Scope) {
 					input.CountryFeature = "Italy"
 				}
 			}

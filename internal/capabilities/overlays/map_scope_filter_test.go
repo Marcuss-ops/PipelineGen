@@ -41,6 +41,17 @@ func TestScopeFitsMapLevel(t *testing.T) {
 	}
 }
 
+func TestMapCountryFeatureScopeCompatible(t *testing.T) {
+	for _, tc := range []struct {
+		scope string
+		want  bool
+	}{{"country", true}, {"nation", true}, {"city", false}, {"locality", false}, {"region", false}, {"", false}} {
+		if got := MapCountryFeatureScopeCompatible(tc.scope); got != tc.want {
+			t.Errorf("MapCountryFeatureScopeCompatible(%q) = %t, want %t", tc.scope, got, tc.want)
+		}
+	}
+}
+
 func TestFilterMapCandidatesByLevelKeepsOnlyTheLevelScope(t *testing.T) {
 	candidates := []MapCandidate{
 		mustCandidate(t, "jlm", "Gerusalemme", "city"),

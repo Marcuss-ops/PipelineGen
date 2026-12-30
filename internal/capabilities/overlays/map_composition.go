@@ -233,6 +233,10 @@ func mapCompositionWireDataCompatible(id string, input MapCompositionInput) erro
 	if (id == "continental_atlas" || id == "historic_location_timeline") && strings.TrimSpace(input.CountryFeature) == "" {
 		return fmt.Errorf("map_animation %q requires country_feature in map_presentation or a grounded Italian pin", id)
 	}
+	if (id == "continental_atlas" || id == "historic_location_timeline") &&
+		!MapCountryFeatureScopeCompatible(input.TerritoryScope) {
+		return fmt.Errorf("map_animation %q requires a country-level grounded pin, got scope %q", id, input.TerritoryScope)
+	}
 	if id == "historic_location_timeline" && strings.TrimSpace(input.TimelineLabel) == "" {
 		return fmt.Errorf("map_animation %q requires timeline_label", id)
 	}

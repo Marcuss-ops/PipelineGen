@@ -114,6 +114,22 @@ func TestExplicitMapRequestIsMandatory(t *testing.T) {
 	}
 }
 
+func TestCountryCompositionRejectsCityPinEvenWithCountryFeature(t *testing.T) {
+	for _, id := range []string{"continental_atlas", "historic_location_timeline"} {
+		err := AdmitMapComposition(id, MapCompositionInput{
+			PinCount: 1, CountryFeature: "Italy", TerritoryScope: "city",
+		}, MapCompositionCertified())
+		if err == nil || !contains(err.Error(), "country-level grounded pin") {
+			t.Fatalf("%s admitted a city pin as a country map: err=%v", id, err)
+		}
+	}
+	if err := AdmitMapComposition("continental_atlas", MapCompositionInput{
+		PinCount: 1, CountryFeature: "Italy", TerritoryScope: "country",
+	}, MapCompositionCertified()); err != nil {
+		t.Fatalf("grounded country pin should still admit the country composition: %v", err)
+	}
+}
+
 func contains(haystack, needle string) bool {
 	return len(needle) == 0 || (len(haystack) >= len(needle) && indexOf(haystack, needle) >= 0)
 }
