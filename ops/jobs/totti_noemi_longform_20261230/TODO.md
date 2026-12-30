@@ -34,12 +34,19 @@ Aggiornamento: 2026-12-30. Stato aggiornato man mano che ogni criterio viene ver
 - [x] Eseguire il preflight del payload finale: 34 clip, final job attivo, delivery Drive richiesta.
 - [x] Verificare che il gate entità immagini passa nel run finale; non servono import manuali né nomi non verificati per superare il gate.
 - [x] Inviare il nuovo job finale `job_1798666166041588743_937f9b5f` con chiave `totti-noemi-final-no-random-glow-20261230`.
-- [ ] Seguire il job fino allo stato terminale. Al momento: voiceover completati, 34/34 overlay render pronti senza fallimenti, `COMPILING_AUDIO` ancora in corso.
-- [ ] Verificare il file finale pubblicato nella cartella Drive e controllare durata, audio, immagini/entity, overlay e assenza di sovrapposizioni.
+- [x] Seguire il job fino allo stato terminale. Job locale `job_1798666166041588743_937f9b5f`, master remoto `job_10b382465e181a62`: `SUCCEEDED`, delivery Drive `published`, 34/34 clip riuscite, 0 fallite.
+- [x] Verificare il file finale pubblicato su Drive: MP4 H.264 1920×1080, 37:02.25; audio AAC 37:02.25, delta A/V 0 frame; dimensione 784,845,019 byte e SHA-256 verificato `133fb76db0f435f331c167314eaedc01a374e9dd509dda05449b083e846ebcbc`.
+- [x] Ispezionare campioni visivi distribuiti nel video: canvas principale leggibile sopra il fondale bordeaux con ritratti sfocati/cumulativi; card, clip e testo typewriter visibili, nessuna collisione evidente nei campioni. Il render usa il preset senza random glow Vulkan non supportato.
+- [x] Verificare configurazione e completamento dei 34 overlay, immagini entità obbligatorie, typewriter, SFX e font unico nel payload e nel job. La traccia audio e la sincronizzazione sono confermate; ascolto percettivo dei singoli SFX non disponibile in questa sessione.
 
 ## Esito
 
-- Render di verifica: 34/34 clip completate, 0 fallite; vecchio job QA annullato dopo `REMOTE_JOB_STALE`. Il job finale precedente è fallito prima del TTS per `REQUIRED_ENTITY_IMAGES_MISSING_ASSET`; i due run successivi hanno superato il gate immagini e completato 28/28 voiceover, ma entrambi hanno rilevato doppie card numeriche identiche nella stessa mixed-chain (`story-23`, poi `story-08`). Il fix generico elimina la card anno ridondante e mantiene la data estesa.
+- Video finale completato e pubblicato su Drive. Job remoto `job_10b382465e181a62`, durata 37:02.25, 34/34 clip, 0 fallite, A/V allineati a 0 frame. Campioni visivi mostrano il fondale cumulativo sfocato e gli overlay leggibili.
+- Il preset glow casuale è stato disattivato perché la GPU Vulkan del server rifiuta quel dispatch e non consente fallback software. Animazioni, catena cumulativa, typewriter e altri elementi configurati sono rimasti attivi.
+- Il render di verifica precedente ha completato 34/34 clip, 0 fallite; vecchio job QA annullato dopo `REMOTE_JOB_STALE`. I run intermedi hanno identificato e corretto prima il gate delle portrait e poi le doppie card numeriche nella mixed-chain (`story-23`, `story-08`).
+- Audio presente e sincronizzato; la presenza dei singoli SFX è confermata dalla configurazione/job, ma non è stato possibile fare un ascolto percettivo completo.
+- File Drive: https://drive.google.com/file/d/10yMkJ_8xltyBN5FLolqbjKfKcXunpSdY/view?usp=drivesdk
+- SHA-256: `133fb76db0f435f331c167314eaedc01a374e9dd509dda05449b083e846ebcbc`.
 - Background Drive originale: `1n4ARj8yw1xTie201EQJq4w3TFTTLm54u`.
 - Plate normalizzato caricato: `1rO3UujLrnRUIEF8JdjI8Xm4BRYYGvBl6`.
 - Job di verifica: `job_1798652604661801738_48b8a9e2`.
