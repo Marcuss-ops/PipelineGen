@@ -1,7 +1,7 @@
 {
   "schema": "go_lexicon_profiles.v1",
   "source": "BrainRust/lexicon/profiles",
-  "rust_schema_version": "language_profiles.v1-092a0d40635b206b",
+  "rust_schema_version": "language_profiles.v1-f80f637a6dbaeba8",
   "profiles": [
     {
       "schema": "language_profile.v1",
@@ -2391,7 +2391,8 @@
           "l'ergastolo",
           "l’ergastolo",
           "paese",
-          "paesi"
+          "paesi",
+          "vista"
         ]
       },
       "phrase_policy": {

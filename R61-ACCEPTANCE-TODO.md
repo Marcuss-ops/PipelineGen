@@ -15,6 +15,7 @@ Scope: tickets #49–#61 in `Marcuss-ops/VeloxEditiingg`. Check an item only whe
 - [x] Rebuild the R61 BrainRust semantic binary, verify its manifest/hash, and regenerate Rust-produced PipelineGen fixtures. Evidence: BrainRust source identity `f1185650da82ec6e753eeb1f943a0a4b3a3bbe59` (dirty R61 tree), semantic-engine SHA-256 `557f52b740f3f8389b13478218a6785a83a7829411a618554f1a51784f48d08d`; `make verify-rust-binary` and fixture regeneration passed.
 - [x] Run full Go tests: `go test ./...` exits 0. Evidence: `/tmp/pipelinegen-r61-go-test-final.log` contains no failing packages; archcheck and cross-repo semantic fixtures pass.
 - [x] Run PipelineGen static gate: `GIT_DIR=$PWD/.git GIT_WORK_TREE=$PWD make verify-fast` passed (foundation, `go vet ./...`, `go build ./...`).
+- [x] Run PipelineGen agent gate with `BRAINRUST_ROOT` set: `make verify-agent` passed; changed-component matrix final PASS and lexicon parity reports 0 drift across 11 shared languages.
 - [x] Run BrainRust workspace gate: `cargo test --workspace --locked` exited 0 across all crates; optional GLiNER/manual probes remain ignored by their documented requirements.
 - [ ] Prepare a clean release candidate and update ticket evidence.
 

@@ -93,6 +93,16 @@ func TestPolishMapCandidateBlocklistExcludesCommonWords(t *testing.T) {
 	}
 }
 
+func TestItalianGenericViewWordIsNotAMapCandidate(t *testing.T) {
+	installMapLevelLexicon(t)
+	if !isGenericPlaceLabel("Vista", "it") {
+		t.Fatal("generic Italian noun Vista was admitted as a place")
+	}
+	if isGenericPlaceLabel("Londra", "it") {
+		t.Fatal("real Italian place name Londra was excluded")
+	}
+}
+
 func TestSpanishAndPortugueseMapBlocklistsExcludeFalseCandidates(t *testing.T) {
 	installMapLevelLexicon(t)
 	cases := []struct {
