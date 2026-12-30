@@ -381,6 +381,35 @@ func TestGroundedNameRecoveryAllowsGeocoderToClassifyMultiwordPlace(t *testing.T
 	}
 }
 
+func TestGroundedNameRecoveryKeepsLowercaseConnectorsInCityNames(t *testing.T) {
+	installMapLevelLexicon(t)
+	text := "La storia arriva a Rio de Janeiro, in Brasile."
+	if got := capitalizedNameRE.FindString(text); got != "La storia" {
+		// The first span is unrelated prose; inspect every match below for the
+		// complete city name rather than accepting the first capitalized phrase.
+		found := false
+		for _, match := range capitalizedNameRE.FindAllString(text, -1) {
+			if match == "Rio de Janeiro" {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("capitalized spans = %q; missing complete Rio de Janeiro", got)
+		}
+	}
+	annotation := &scriptpkg.SceneAnnotations{}
+	geocoder := &levelRecordingGeocoder{}
+	if err := geocodeGroundedPlaceNames(context.Background(), geocoder, &enrichState{resolved: map[string]capabilitygeocoding.Result{}}, annotation, text, text, "it", "municipality", 0, nil, nil, false); err != nil {
+		t.Fatalf("grounded-name recovery: %v", err)
+	}
+	for _, call := range geocoder.calls {
+		if call.Query == "Rio de Janeiro" {
+			return
+		}
+	}
+	t.Fatalf("Rio de Janeiro did not reach the geocoder: %+v", geocoder.calls)
+}
+
 func TestSentenceInitialSingleWordNeedsRecognizedPlaceEntity(t *testing.T) {
 	installMapLevelLexicon(t)
 	text := "Pavia apre il racconto."

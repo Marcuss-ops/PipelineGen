@@ -200,7 +200,10 @@ func containsGroundedPlaceName(sceneText, candidate string) bool {
 	return true
 }
 
-var capitalizedNameRE = regexp.MustCompile(`(?:\p{Lu}[\p{L}\p{M}'’’-]*)(?:[ \t]+\p{Lu}[\p{L}\p{M}'’’-]*){0,3}`)
+// Keep common lowercase geographic connectors inside a proper-name span.
+// Without this, names such as "Rio de Janeiro" are split into "Rio" and
+// "Janeiro"; neither fragment has enough grounding to resolve as the city.
+var capitalizedNameRE = regexp.MustCompile(`\p{Lu}[\p{L}\p{M}'’’-]*(?:(?:[ \t]+\p{Lu}[\p{L}\p{M}'’’-]*)|(?:[ \t]+(?:de|del|da|do|dos|das|van|von|la|el|of|the)[ \t]+\p{Lu}[\p{L}\p{M}'’’-]*)){0,3}`)
 
 // geocodeGroundedPlaceNames recovers exact proper-name spans that the semantic
 // extractor can mislabel as people or omit (for example, a town named in a
