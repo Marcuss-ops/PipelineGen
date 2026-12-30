@@ -13,7 +13,7 @@
   "media_contract": "overlay-v1",
   "items": [
     {
-      "id": "classic-playfair-hero-settle__we-drove-into-new-orleans-today__phrase__01",
+      "id": "classic-playfair-baseline-rise__we-drove-into-new-orleans-today__phrase__01",
       "scene_id": "scene-0",
       "kind": "text_phrase",
       "start_ms": 0,
@@ -21,7 +21,7 @@
       "duration_us": 900000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
-      "motion_id": "classic_playfair_hero_settle",
+      "motion_id": "classic_playfair_baseline_rise",
       "motion_params": {
         "enter_frames": 8
       },
@@ -52,9 +52,9 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "0e2995b79183e6a53e71c1cdde39ff052e166e8a38713c0b9878d5f08de3ea60",
+      "render_key": "ea4fdeb8748c3294186dce29cee540e0effa4b2797717e59de6a227afb88dfd2",
       "duration_ms": 900
     }
   ],
-  "fingerprint": "787e1f4f32fb95dc5e0cd6f4ff67a28e8a374956a2524ced10fc14a043f2a6a0"
+  "fingerprint": "542ede0acd01076180212c06f26288618e0a6dd2b091a6aafed0b1c073e0257a"
 }

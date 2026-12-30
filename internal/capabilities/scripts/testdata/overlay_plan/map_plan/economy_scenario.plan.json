@@ -188,7 +188,7 @@
       "duration_ms": 1800
     },
     {
-      "id": "doc-01-yellow-marker-sweep__le-decisioni-dei-consumatori-reagiscono-ai-prezz__phrase__01",
+      "id": "short-phrase-web-count-to-twelve__le-decisioni-dei-consumatori-reagiscono-ai-prezz__phrase__01",
       "scene_id": "scene-4",
       "kind": "text_phrase",
       "start_ms": 7200,
@@ -197,11 +197,143 @@
       "duration_us": 3150000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
-      "motion_id": "doc_01_yellow_marker_sweep",
+      "motion_id": "short_phrase_web_count_to_twelve",
       "motion_params": {
         "enter_frames": 8
       },
       "text": "Le decisioni dei consumatori reagiscono ai prezzi",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "web",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "ed04b3e7d9f2a4fd28192166b6396588be04244bc4431677d4d1ca98c4d5a961",
+      "duration_ms": 3150
+    },
+    {
+      "id": "phrase-apple-clean-16-scale-line-build__una-politica-monetaria-prudente-influenza-il-cre__phrase__01",
+      "scene_id": "scene-5",
+      "kind": "text_phrase",
+      "start_ms": 10350,
+      "end_ms": 13500,
+      "start_us": 10350000,
+      "duration_us": 3150000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "phrase_apple_clean_16_scale_line_build",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Una politica monetaria prudente influenza il credito",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "apple_clean",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "3837405ba860751e6f80d84ec0a62cab2083a91fc2df6462ddd43f6f4cf6dc71",
+      "duration_ms": 3150
+    },
+    {
+      "id": "classic-playfair-baseline-rise__i-ricavi-crescono-quando-i-prodotti-raggiungono__phrase__01",
+      "scene_id": "scene-6",
+      "kind": "text_phrase",
+      "start_ms": 13500,
+      "end_ms": 17550,
+      "start_us": 13500000,
+      "duration_us": 4050000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "classic_playfair_baseline_rise",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "I ricavi crescono quando i prodotti raggiungono il mercato",
+      "style": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size": 72,
+        "glow": {
+          "color": "#FFFFFF"
+        }
+      },
+      "params": {
+        "fill": "#000000",
+        "font_family": "playfair_display_italic",
+        "font_size_px": 72,
+        "glow_color": "#FFFFFF",
+        "glow_size": 10,
+        "height": 600,
+        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
+        "motion_family": "classic_apple",
+        "motion_family_policy": "strict",
+        "motion_origin": "auto",
+        "motion_selection_policy": "phrase_selection_policy.v2",
+        "phrase_family": "long_phrase",
+        "position": "center",
+        "priority": 1,
+        "timing_anchor": "word_timing",
+        "width": 1700
+      },
+      "render_key": "e7ff96e088e4521735fb0b506b93bf20dded84f8025c7042a1f978039d801979",
+      "duration_ms": 4050
+    },
+    {
+      "id": "doc-06-red-keyword-punch__le-banche-valutano-i-rischi-prima-di-concedere-f__phrase__01",
+      "scene_id": "scene-7",
+      "kind": "text_phrase",
+      "start_ms": 17550,
+      "end_ms": 21600,
+      "start_us": 17550000,
+      "duration_us": 4050000,
+      "template_id": "IMPORTANT_PHRASE",
+      "preset_id": "phrase_default",
+      "motion_id": "doc_06_red_keyword_punch",
+      "motion_params": {
+        "enter_frames": 8
+      },
+      "text": "Le banche valutano i rischi prima di concedere fiducia",
       "style": {
         "fill": "#000000",
         "font_family": "playfair_display_italic",
@@ -228,141 +360,9 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "2a473d8d961e87cc4b52ffbb63b8456569024284ca3ed098cefb34c42e845347",
-      "duration_ms": 3150
-    },
-    {
-      "id": "apple-scale-settle__una-politica-monetaria-prudente-influenza-il-cre__phrase__01",
-      "scene_id": "scene-5",
-      "kind": "text_phrase",
-      "start_ms": 10350,
-      "end_ms": 13500,
-      "start_us": 10350000,
-      "duration_us": 3150000,
-      "template_id": "IMPORTANT_PHRASE",
-      "preset_id": "phrase_default",
-      "motion_id": "apple_scale_settle",
-      "motion_params": {
-        "enter_frames": 8
-      },
-      "text": "Una politica monetaria prudente influenza il credito",
-      "style": {
-        "fill": "#000000",
-        "font_family": "playfair_display_italic",
-        "font_size": 72,
-        "glow": {
-          "color": "#FFFFFF"
-        }
-      },
-      "params": {
-        "fill": "#000000",
-        "font_family": "playfair_display_italic",
-        "font_size_px": 72,
-        "glow_color": "#FFFFFF",
-        "glow_size": 10,
-        "height": 600,
-        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
-        "motion_family": "modern_apple",
-        "motion_family_policy": "strict",
-        "motion_origin": "auto",
-        "motion_selection_policy": "phrase_selection_policy.v2",
-        "phrase_family": "long_phrase",
-        "position": "center",
-        "priority": 1,
-        "timing_anchor": "word_timing",
-        "width": 1700
-      },
-      "render_key": "306e553acf5576752248a1f5217e142ddbb0c935fdb3b64a6ab44c482d7d30db",
-      "duration_ms": 3150
-    },
-    {
-      "id": "text-3d-pitch-lift__i-ricavi-crescono-quando-i-prodotti-raggiungono__phrase__01",
-      "scene_id": "scene-6",
-      "kind": "text_phrase",
-      "start_ms": 13500,
-      "end_ms": 17550,
-      "start_us": 13500000,
-      "duration_us": 4050000,
-      "template_id": "IMPORTANT_PHRASE",
-      "preset_id": "phrase_default",
-      "motion_id": "text_3d_pitch_lift",
-      "motion_params": {
-        "enter_frames": 8
-      },
-      "text": "I ricavi crescono quando i prodotti raggiungono il mercato",
-      "style": {
-        "fill": "#000000",
-        "font_family": "playfair_display_italic",
-        "font_size": 72,
-        "glow": {
-          "color": "#FFFFFF"
-        }
-      },
-      "params": {
-        "fill": "#000000",
-        "font_family": "playfair_display_italic",
-        "font_size_px": 72,
-        "glow_color": "#FFFFFF",
-        "glow_size": 10,
-        "height": 600,
-        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
-        "motion_family": "text_3d",
-        "motion_family_policy": "strict",
-        "motion_origin": "auto",
-        "motion_selection_policy": "phrase_selection_policy.v2",
-        "phrase_family": "long_phrase",
-        "position": "center",
-        "priority": 1,
-        "timing_anchor": "word_timing",
-        "width": 1700
-      },
-      "render_key": "157fa15322cc0ec5a92419dacb4c45f62be276c6288b97cd442319a21d4c3a98",
-      "duration_ms": 4050
-    },
-    {
-      "id": "typewriter3d-spin-in-long__le-banche-valutano-i-rischi-prima-di-concedere-f__phrase__01",
-      "scene_id": "scene-7",
-      "kind": "text_phrase",
-      "start_ms": 17550,
-      "end_ms": 21600,
-      "start_us": 17550000,
-      "duration_us": 4050000,
-      "template_id": "IMPORTANT_PHRASE",
-      "preset_id": "phrase_default",
-      "motion_id": "typewriter3d_spin_in_long",
-      "motion_params": {
-        "enter_frames": 8
-      },
-      "text": "Le banche valutano i rischi prima di concedere fiducia",
-      "style": {
-        "fill": "#000000",
-        "font_family": "playfair_display_italic",
-        "font_size": 72,
-        "glow": {
-          "color": "#FFFFFF"
-        }
-      },
-      "params": {
-        "fill": "#000000",
-        "font_family": "playfair_display_italic",
-        "font_size_px": 72,
-        "glow_color": "#FFFFFF",
-        "glow_size": 10,
-        "height": 600,
-        "motion_catalog_digest": "sha256:3416bda7213955965980b3ad9b6bbb36c45f11b2eb2dd3539cdc8847650f1fe5:v1",
-        "motion_family": "typewriter",
-        "motion_family_policy": "strict",
-        "motion_origin": "auto",
-        "motion_selection_policy": "phrase_selection_policy.v2",
-        "phrase_family": "long_phrase",
-        "position": "center",
-        "priority": 1,
-        "timing_anchor": "word_timing",
-        "width": 1700
-      },
-      "render_key": "b31d771051370a844921ccd1f6e2bfed7a01eb564b008909fb6be68568fe88f0",
+      "render_key": "82739ba3710adde9fd749244baa5cea197df42558f3f1837554f59c8a36096eb",
       "duration_ms": 4050
     }
   ],
-  "fingerprint": "b13966307c9054429d38cc682d05e50cd615aad175f0047c2f3d3ac7f738a960"
+  "fingerprint": "b701e78f69958e8fa7604339d73f598a93cae530d3cbc2ad1f8bc73a5c90ca86"
 }

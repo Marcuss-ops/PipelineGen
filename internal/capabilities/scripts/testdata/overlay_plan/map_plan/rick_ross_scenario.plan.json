@@ -100,7 +100,7 @@
       "duration_ms": 1800
     },
     {
-      "id": "phrase-apple-clean-16-scale-line-build__nel-2015-rick-ross-ha-venduto-1500-dischi__phrase__01",
+      "id": "phrase-apple-clean-03-blur-scale-clean__nel-2015-rick-ross-ha-venduto-1500-dischi__phrase__01",
       "scene_id": "scene-2",
       "kind": "text_phrase",
       "start_ms": 2700,
@@ -109,7 +109,7 @@
       "duration_us": 3600000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
-      "motion_id": "phrase_apple_clean_16_scale_line_build",
+      "motion_id": "phrase_apple_clean_03_blur_scale_clean",
       "motion_params": {
         "enter_frames": 8
       },
@@ -140,11 +140,11 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "39a84c02b89069098ca1797c12cd8736bf33fa4202a0a3ed9d70e7e1677ab889",
+      "render_key": "0ad54f5efc7671f4874d14dd95407a09d3bdd021525acca70e08034c82b7efc6",
       "duration_ms": 3600
     },
     {
-      "id": "classic-playfair-quiet-zoom__nel-2016-ne-ha-venduti-1200__phrase__01",
+      "id": "classic-playfair-glyph-curtain__nel-2016-ne-ha-venduti-1200__phrase__01",
       "scene_id": "scene-3",
       "kind": "text_phrase",
       "start_ms": 6300,
@@ -153,7 +153,7 @@
       "duration_us": 2700000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
-      "motion_id": "classic_playfair_quiet_zoom",
+      "motion_id": "classic_playfair_glyph_curtain",
       "motion_params": {
         "enter_frames": 8
       },
@@ -184,7 +184,7 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "220899340c5a3af7b85e13bc0a52039b44b1ea39404a10fa25d71b066ba0b40e",
+      "render_key": "29dfd373088cf7c6f0bad5f19c9efbc6a469c0b9c2984f5f36c73c85e90e869f",
       "duration_ms": 2700
     },
     {
@@ -276,7 +276,7 @@
       "duration_ms": 2250
     },
     {
-      "id": "doc-08-mixed-font-emphasis__nel-2018-ne-ha-venduti-1800__phrase__01",
+      "id": "doc-15-documentary-source-focus__nel-2018-ne-ha-venduti-1800__phrase__01",
       "scene_id": "scene-6",
       "kind": "text_phrase",
       "start_ms": 12600,
@@ -285,7 +285,7 @@
       "duration_us": 2700000,
       "template_id": "IMPORTANT_PHRASE",
       "preset_id": "phrase_default",
-      "motion_id": "doc_08_mixed_font_emphasis",
+      "motion_id": "doc_15_documentary_source_focus",
       "motion_params": {
         "enter_frames": 8
       },
@@ -316,7 +316,7 @@
         "timing_anchor": "word_timing",
         "width": 1700
       },
-      "render_key": "2f520ec4a6d19ecd2869af46f829288d6694018713b9e75afb14e30e01bd2840",
+      "render_key": "6ec60b4910d4a9412133acb652d438f64ba288f22148b253e42ca41305e6ad18",
       "duration_ms": 2700
     },
     {
@@ -364,5 +364,5 @@
       "duration_ms": 1800
     }
   ],
-  "fingerprint": "41fe8eb3e88d4eacce0ca59df49051b0d30c54a2ae56b72ac8f67122fe930d16"
+  "fingerprint": "2545a6c2d18badf9f131c39a440cd5f983b16ac93227b0641dba4408ea81f35e"
 }
