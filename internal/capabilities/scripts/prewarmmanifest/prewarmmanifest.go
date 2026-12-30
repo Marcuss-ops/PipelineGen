@@ -48,7 +48,7 @@ func Build(runtimeAssets []finaljob.RuntimeAssetV1, _ string) Manifest {
 		}
 		switch role {
 		case "bgm", "bed", "silence":
-		case "foreground", "overlay", "intro", "outro":
+		case "clip", "foreground", "overlay", "intro", "outro":
 		default:
 			continue
 		}
@@ -116,7 +116,7 @@ func compareAsset(a, b Asset) int {
 
 func assetPriority(role string) int {
 	switch strings.ToLower(strings.TrimSpace(role)) {
-	case "foreground":
+	case "clip", "foreground":
 		return 0
 	case "overlay":
 		return 0

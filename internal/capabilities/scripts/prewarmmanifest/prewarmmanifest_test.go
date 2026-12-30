@@ -28,6 +28,28 @@ func TestBuildDeduplicatesBySHAAndFiltersEmpty(t *testing.T) {
 	}
 }
 
+func TestBuildIncludesPreparedClipFragmentsForVideoCertification(t *testing.T) {
+	const sha = "230c7607be097acfcc84a1e29a5bcfdea402e2870fe06e3ef2d237bceacd7ba6"
+	const source = "https://objects.example/final-fragment.mp4?sig=redacted"
+	manifest := Build([]finaljob.RuntimeAssetV1{{
+		AssetID: "final-fragment", Kind: "video", Role: "clip",
+		SHA256: sha, SizeBytes: 134662, SourceURI: source,
+	}}, "")
+	if len(manifest) != 1 {
+		t.Fatalf("manifest = %d assets, want prepared clip fragment", len(manifest))
+	}
+	got := manifest[0]
+	if got.SHA256 != sha || got.SizeBytes != 134662 {
+		t.Fatalf("identity = (%s, %d), want (%s, 134662)", got.SHA256, got.SizeBytes, sha)
+	}
+	if got.SourceURI != source || got.DriveFileID != "" {
+		t.Fatalf("locator = (source_uri %q, drive_file_id %q), want HTTPS source only", got.SourceURI, got.DriveFileID)
+	}
+	if got.Kind != "video" || !got.CertifyVideo || got.Priority != 0 {
+		t.Fatalf("video prewarm policy = kind %q certify %t priority %d, want video/true/0", got.Kind, got.CertifyVideo, got.Priority)
+	}
+}
+
 func TestToPrewarmItemsChunksAndPreservesOrder(t *testing.T) {
 	input := make([]finaljob.RuntimeAssetV1, 7)
 	for i := range input {
