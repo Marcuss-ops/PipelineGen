@@ -59,7 +59,7 @@ func TestApplyRequestedMapPresentationCarriesPreset(t *testing.T) {
 	// A materialized plate carries its pin; the composition admission gate
 	// (rightly) refuses a map with no place to draw.
 	item.Map.Pins = []capmodel.MapOverlayPin{{
-		ID: "place:firenze", Label: "Firenze", Latitude: 43.7697955, Longitude: 11.2556404, Scope: "city",
+		ID: "place:italy", Label: "Italy", Latitude: 41.8719, Longitude: 12.5674, Scope: "country",
 	}}
 	plan := capmodel.OverlayPlan{Items: []capmodel.OverlayItem{item}}
 	require.NoError(t, applyRequestedMapPresentation(&plan, &scriptpkg.MapPresentation{
