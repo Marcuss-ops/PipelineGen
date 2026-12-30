@@ -1,0 +1,996 @@
+{
+  "version": 3,
+  "preset": "custom",
+  "correlation_id": "totti-noemi-longform-overlay-20261230",
+  "force_refresh": true,
+  "final_job": true,
+  "items": [
+    {
+      "id": "totti_noemi_documentario_overlay_20261230",
+      "project": "totti_noemi_documentario_overlay_20261230",
+      "title": "Totti e Noemi: dopo il rumore, una nuova vita sotto i riflettori",
+      "language": "it",
+      "model": "gemma4:e4b",
+      "tone": "Documentaristico, empatico e preciso; attribuisci le dichiarazioni e distingui i fatti dalle interpretazioni.",
+      "style": "Documentario longform italiano di circa 38-43 minuti. Testo narrato già scritto e verbatim. Alterna narrazione e clip pertinenti, con tre inserti di archivio sportivo di Totti. Proteggi la privacy dei figli. Verifica immagini e nomi delle entità; mantieni un unico font DejaVu Sans in tutte le animazioni. Usa date, numeri e frasi animate con suoni discreti. Nessun bullet point o grafico.",
+      "source": {
+        "type": "clips",
+        "topic": "La relazione pubblica tra Francesco Totti e Noemi Bocchi, dalla separazione del 2022 alla loro vita raccontata in televisione nel 2026.",
+        "source_text": "Testo narrato originale, già scritto e verbatim. Distinguere dichiarazioni pubbliche, ricordi personali e interpretazioni dei media. Riferimenti: ANSA 11 luglio 2022; intervista al Corriere nel settembre 2022; documentario Unica e libro Che stupida di Ilary Blasi; libro Oltre di Totti e servizi Rai 2026; partecipazione di Noemi a Ballando con le stelle nel 2026. Non trasformare indiscrezioni in fatti accertati e non includere dettagli privati sui figli.",
+        "clip_ids": [
+          "yt_0V5zWwNjOd0_974_1012_v1",
+          "yt_J7GpwFrGsiU_99_138_v1",
+          "yt_J7GpwFrGsiU_1275_1315_v1",
+          "yt_J7GpwFrGsiU_4406_4443_v1",
+          "yt_X2i_b_gQYLg_2570_2605_v1",
+          "yt_KngK1EkVVhA_20_58_v1",
+          "yt_t5m6hgzVInU_2321_2374_v1",
+          "yt_J7GpwFrGsiU_3782_3820_v1",
+          "yt_rLccejx00HA_0_59_v1",
+          "yt_cwE2vWLwLlo_202_242_v1",
+          "yt_oq9ibO9G370_54_92_v1",
+          "yt_oq9ibO9G370_121_144_v1",
+          "yt_oq9ibO9G370_134_144_v1",
+          "yt_J7GpwFrGsiU_3907_3946_v1",
+          "yt_ZmlaMktxfws_91_104_v1",
+          "yt_ZmlaMktxfws_104_118_v1",
+          "yt_cwE2vWLwLlo_722_762_v1",
+          "yt_qtF0BOGwjc4_5_41_v1",
+          "yt_cwE2vWLwLlo_590_630_v1",
+          "yt_VP0PNnmaYJ8_118_132_v1",
+          "yt_dKt-CfRqahk_41_53_v1",
+          "yt_oq9ibO9G370_85_92_v1",
+          "yt_l3ns4yQE6zQ_3_43_v1",
+          "yt_s-0n66ZVsII_220_226_v1",
+          "yt_VP0PNnmaYJ8_36_44_v1",
+          "yt_Z7UmtQerlKI_78_91_v1",
+          "yt_9qn7DIFG9EY_63_102_v1",
+          "yt_J7GpwFrGsiU_4010_4069_v1",
+          "yt_JP6BrYSa_yw_3_36_v1",
+          "yt_oq9ibO9G370_100_121_v1",
+          "yt_cwE2vWLwLlo_602_641_v1",
+          "yt_J7GpwFrGsiU_105_157_v1",
+          "yt_dKt-CfRqahk_10_24_v1",
+          "yt_JP6BrYSa_yw_36_70_v1"
+        ],
+        "num_clips": 34,
+        "ordering_strategy": "input_order",
+        "grounding_policy": "clips_primary",
+        "fallback_policy": "strict"
+      },
+      "script_params": {
+        "target_words": 2275,
+        "segment_words": 1297,
+        "concurrency": 3,
+        "min_total_words": 2275,
+        "max_total_words": 2275,
+        "min_duration_ms": 2100000,
+        "max_duration_ms": 2700000,
+        "source_text_verbatim": true,
+        "segments": [
+          {
+            "id": "story-01",
+            "kind": "narration",
+            "topic": "Raccordo: Il bacio e la frase che riaprono tutta la storia",
+            "source_text": "Il 7 dicembre 2026 Francesco Totti raggiunge Noemi Bocchi in uno studio televisivo. C'è un bacio, una sorpresa e una frase breve: «Sono innamorato». Quel bacio raccoglie anni di fotografie, titoli e domande.",
+            "target_words": 33
+          },
+          {
+            "id": "clip-01",
+            "kind": "clip",
+            "topic": "Il bacio e la frase che riaprono tutta la storia",
+            "source_text": "clip d'archivio 01",
+            "clip_ids": [
+              "yt_0V5zWwNjOd0_974_1012_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-02",
+            "kind": "narration",
+            "topic": "Raccordo: Prima di ogni titolo, Roma",
+            "source_text": "Francesco Totti esordisce in Serie A nel 1993, quando ha sedici anni, e la sua carriera si svolge quasi tutta con la Roma.",
+            "target_words": 23
+          },
+          {
+            "id": "clip-02",
+            "kind": "clip",
+            "topic": "Prima di ogni titolo, Roma",
+            "source_text": "clip d'archivio 02",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_99_138_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-extra-02-1",
+            "kind": "clip",
+            "topic": "Totti ripercorre la decisione presa da ragazzo",
+            "source_text": "clip di approfondimento 02",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4010_4069_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-03",
+            "kind": "narration",
+            "topic": "Raccordo: La fedeltà alla maglia come identità",
+            "source_text": "La carriera di Totti non offre soltanto immagini di gol. Offre una trama già pronta: un ragazzo romano, una maglia, una città, la scelta di restare.",
+            "target_words": 26
+          },
+          {
+            "id": "clip-03",
+            "kind": "clip",
+            "topic": "La fedeltà alla maglia come identità",
+            "source_text": "clip d'archivio 03",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_1275_1315_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-04",
+            "kind": "narration",
+            "topic": "Raccordo: Il giorno in cui finisce la carriera",
+            "source_text": "Nel 2017 Totti gioca la sua ultima partita e saluta il calcio davanti allo stadio.",
+            "target_words": 15
+          },
+          {
+            "id": "clip-04",
+            "kind": "clip",
+            "topic": "Il giorno in cui finisce la carriera",
+            "source_text": "clip d'archivio 04",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_4406_4443_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 37000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-05",
+            "kind": "narration",
+            "topic": "Raccordo: Una coppia che il pubblico crede di conoscere",
+            "source_text": "Nel giugno del 2005 Francesco Totti sposa Ilary Blasi, conduttrice televisiva. La loro coppia unisce due mondi molto riconoscibili: il calcio e lo spettacolo. Hanno tre figli e per anni condividono con il pubblico alcuni momenti di famiglia, feste e interviste.",
+            "target_words": 41
+          },
+          {
+            "id": "clip-05",
+            "kind": "clip",
+            "topic": "Una coppia che il pubblico crede di conoscere",
+            "source_text": "clip d'archivio 05",
+            "clip_ids": [
+              "yt_X2i_b_gQYLg_2570_2605_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 35000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-extra-05-1",
+            "kind": "clip",
+            "topic": "Ilary racconta la vita accanto a Totti",
+            "source_text": "clip di approfondimento 05",
+            "clip_ids": [
+              "yt_JP6BrYSa_yw_3_36_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 33000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-06",
+            "kind": "narration",
+            "topic": "Raccordo: All'inizio del 2022 arrivano le voci",
+            "source_text": "Nei primi mesi del 2022 le notizie sulla crisi matrimoniale si moltiplicano. Alcuni articoli parlano di una nuova relazione di Totti con Noemi Bocchi; fotografie e indiscrezioni diventano materiale per trasmissioni e siti. In quella fase una voce ripetuta non equivale a un fatto dimostrato.",
+            "target_words": 45
+          },
+          {
+            "id": "clip-06",
+            "kind": "clip",
+            "topic": "All'inizio del 2022 arrivano le voci",
+            "source_text": "clip d'archivio 06",
+            "clip_ids": [
+              "yt_KngK1EkVVhA_20_58_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-07",
+            "kind": "narration",
+            "topic": "Raccordo: L'11 luglio la separazione viene annunciata",
+            "source_text": "L'11 luglio 2022 Francesco Totti annuncia all'ANSA la separazione da Ilary Blasi. Dice di avere tentato di superare la crisi e definisce la scelta «dolorosa» e «non evitabile». Nella stessa dichiarazione chiede rispetto per la privacy e richiama la serenità dei tre figli.",
+            "target_words": 43
+          },
+          {
+            "id": "clip-07",
+            "kind": "clip",
+            "topic": "L'11 luglio la separazione viene annunciata",
+            "source_text": "clip d'archivio 07",
+            "clip_ids": [
+              "yt_t5m6hgzVInU_2321_2374_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 53000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-08",
+            "kind": "narration",
+            "topic": "Raccordo: Totti racconta la propria versione",
+            "source_text": "Nel settembre 2022 Totti rilascia una lunga intervista al Corriere della Sera. Racconta il momento della crisi, respinge l'idea di essere stato lui a tradire per primo e spiega che conosceva Noemi come amica nel gruppo del padel.",
+            "target_words": 38
+          },
+          {
+            "id": "clip-08",
+            "kind": "clip",
+            "topic": "Totti racconta la propria versione",
+            "source_text": "clip d'archivio 08",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_3782_3820_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-09",
+            "kind": "narration",
+            "topic": "Raccordo: Ilary racconta una prospettiva diversa",
+            "source_text": "Anche Ilary Blasi, in seguito, racconta la propria prospettiva nel documentario Unica e nel libro Che stupida. Le sue parole non coincidono con quelle di Totti. Due persone che hanno condiviso molti anni descrivono una crisi attraverso ricordi, sospetti e ferite differenti.",
+            "target_words": 42
+          },
+          {
+            "id": "clip-09",
+            "kind": "clip",
+            "topic": "Ilary racconta una prospettiva diversa",
+            "source_text": "clip d'archivio 09",
+            "clip_ids": [
+              "yt_rLccejx00HA_0_59_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 59000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-10",
+            "kind": "narration",
+            "topic": "Raccordo: Noemi, da nome nei titoli a persona in scena",
+            "source_text": "Per mesi Noemi Bocchi compare nelle cronache soprattutto attraverso la relazione attribuita a Totti. La formula «la nuova compagna» è rapida, riconoscibile e utile per un titolo; è anche una descrizione incompleta.",
+            "target_words": 32
+          },
+          {
+            "id": "clip-10",
+            "kind": "clip",
+            "topic": "Noemi, da nome nei titoli a persona in scena",
+            "source_text": "clip d'archivio 10",
+            "clip_ids": [
+              "yt_cwE2vWLwLlo_202_242_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-extra-10-1",
+            "kind": "clip",
+            "topic": "Noemi racconta il percorso a Ballando",
+            "source_text": "clip di approfondimento 10",
+            "clip_ids": [
+              "yt_oq9ibO9G370_100_121_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 21000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-11",
+            "kind": "narration",
+            "topic": "Raccordo: Una relazione mostrata, non soltanto fotografata",
+            "source_text": "Nell'autunno del 2022 Totti pubblica sui propri canali un video in cui compare con Noemi. La relazione, fino ad allora raccontata soprattutto da osservatori esterni, viene mostrata con una scelta diretta. Non significa che la coppia decida di rendere pubblica tutta la propria vita.",
+            "target_words": 44
+          },
+          {
+            "id": "clip-11",
+            "kind": "clip",
+            "topic": "Una relazione mostrata, non soltanto fotografata",
+            "source_text": "clip d'archivio 11",
+            "clip_ids": [
+              "yt_oq9ibO9G370_54_92_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 38000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-12",
+            "kind": "narration",
+            "topic": "Raccordo: Noemi racconta l'inizio con parole proprie",
+            "source_text": "In una trasmissione del dicembre 2026 Noemi racconta come ha vissuto l'inizio del rapporto. Dice che non pensava di incontrare una persona come Francesco e descrive l'incontro come un dono dopo un periodo difficile.",
+            "target_words": 34
+          },
+          {
+            "id": "clip-12",
+            "kind": "clip",
+            "topic": "Noemi racconta l'inizio con parole proprie",
+            "source_text": "clip d'archivio 12",
+            "clip_ids": [
+              "yt_oq9ibO9G370_121_144_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 23000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-13",
+            "kind": "narration",
+            "topic": "Raccordo: Il primo bacio secondo il libro Oltre",
+            "source_text": "Nel settembre 2026 Rai parla del libro Oltre, in cui Totti racconta la relazione con Noemi e ricorda il loro primo bacio vicino a Piazza del Popolo.",
+            "target_words": 27
+          },
+          {
+            "id": "clip-13",
+            "kind": "clip",
+            "topic": "Il primo bacio secondo il libro Oltre",
+            "source_text": "clip d'archivio 13",
+            "clip_ids": [
+              "yt_oq9ibO9G370_134_144_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 10000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-14",
+            "kind": "narration",
+            "topic": "Raccordo: Il dopo-calcio e una vita che cambia",
+            "source_text": "Nell'intervista del 2026 con Walter Veltroni, ripresa anche da Rai, Totti parla di più svolte della propria vita: il ritiro, la morte del padre durante la pandemia, un periodo di sofferenza e la separazione. Racconta anche la nuova vita con Noemi e una famiglia allargata.",
+            "target_words": 45
+          },
+          {
+            "id": "clip-14",
+            "kind": "clip",
+            "topic": "Il dopo-calcio e una vita che cambia",
+            "source_text": "clip d'archivio 14",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_3907_3946_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-15",
+            "kind": "narration",
+            "topic": "Raccordo: La nuova vita diventa una sequenza di immagini",
+            "source_text": "Negli anni successivi i media pubblicano immagini di Totti e Noemi insieme in vacanza, a eventi e in momenti di vita quotidiana. Una clip televisiva può mostrare una passeggiata o un gesto; un titolo aggiunge spesso una spiegazione.",
+            "target_words": 38
+          },
+          {
+            "id": "clip-15",
+            "kind": "clip",
+            "topic": "La nuova vita diventa una sequenza di immagini",
+            "source_text": "clip d'archivio 15",
+            "clip_ids": [
+              "yt_ZmlaMktxfws_91_104_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-16",
+            "kind": "narration",
+            "topic": "Raccordo: Nel 2026 Noemi sale sul palco di Ballando",
+            "source_text": "Nell'autunno del 2026 Noemi partecipa a Ballando con le stelle. Noemi passa dai titoli sul rapporto con Totti a una gara in cui deve allenarsi, ballare e rispondere ai giudici. Il debutto porta l'emozione di una prova nuova davanti alle telecamere.",
+            "target_words": 41
+          },
+          {
+            "id": "clip-16",
+            "kind": "clip",
+            "topic": "Nel 2026 Noemi sale sul palco di Ballando",
+            "source_text": "clip d'archivio 16",
+            "clip_ids": [
+              "yt_ZmlaMktxfws_104_118_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-extra-16-1",
+            "kind": "clip",
+            "topic": "Il confronto in studio durante Ballando",
+            "source_text": "clip di approfondimento 16",
+            "clip_ids": [
+              "yt_cwE2vWLwLlo_602_641_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-17",
+            "kind": "narration",
+            "topic": "Raccordo: Una prova dopo l'altra cambia l'immagine",
+            "source_text": "Il cambiamento arriva prova dopo prova: passi imparati, errori, miglioramenti e giudizi pronunciati in diretta. I servizi Rai seguono l'impegno di Noemi e mostrano come il pubblico reagisce a una persona che molti conoscevano solo attraverso la cronaca sentimentale.",
+            "target_words": 39
+          },
+          {
+            "id": "clip-17",
+            "kind": "clip",
+            "topic": "Una prova dopo l'altra cambia l'immagine",
+            "source_text": "clip d'archivio 17",
+            "clip_ids": [
+              "yt_cwE2vWLwLlo_722_762_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-18",
+            "kind": "narration",
+            "topic": "Raccordo: «Non sono più solo la fidanzata di Totti»",
+            "source_text": "A novembre 2026 Noemi dice in televisione di non essere più soltanto la fidanzata di Totti. La frase non annuncia una rottura e non sminuisce la relazione. Chiede spazio per un'identità che non venga definita da un'altra persona.",
+            "target_words": 38
+          },
+          {
+            "id": "clip-18",
+            "kind": "clip",
+            "topic": "«Non sono più solo la fidanzata di Totti»",
+            "source_text": "clip d'archivio 18",
+            "clip_ids": [
+              "yt_qtF0BOGwjc4_5_41_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 36000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-19",
+            "kind": "narration",
+            "topic": "Raccordo: Il confronto con i giudici fa parte del percorso",
+            "source_text": "In alcune puntate il confronto con i giudici diventa acceso. Noemi risponde a commenti sul modo di ballare e sul ruolo del suo partner; la televisione monta lo scambio in una scena che si presta a diventare titolo.",
+            "target_words": 38
+          },
+          {
+            "id": "clip-19",
+            "kind": "clip",
+            "topic": "Il confronto con i giudici fa parte del percorso",
+            "source_text": "clip d'archivio 19",
+            "clip_ids": [
+              "yt_cwE2vWLwLlo_590_630_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-20",
+            "kind": "narration",
+            "topic": "Raccordo: Il sostegno di Totti senza rubarle la scena",
+            "source_text": "Durante il percorso televisivo di Noemi, Totti compare tra gli spettatori e la sostiene con gesti e messaggi raccontati dai programmi. È una presenza affettuosa e riconoscibile, ma il risultato della gara resta il lavoro della concorrente e del suo partner.",
+            "target_words": 41
+          },
+          {
+            "id": "clip-20",
+            "kind": "clip",
+            "topic": "Il sostegno di Totti senza rubarle la scena",
+            "source_text": "clip d'archivio 20",
+            "clip_ids": [
+              "yt_VP0PNnmaYJ8_118_132_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-21",
+            "kind": "narration",
+            "topic": "Raccordo: L'anello e la differenza tra regalo e promessa",
+            "source_text": "A fine novembre Noemi racconta di avere ricevuto un anello da Francesco. I programmi si chiedono subito se sia una proposta di matrimonio, ma lei spiega di non averlo interpretato così. Un regalo è un fatto; il significato attribuito a quel regalo è un'altra cosa.",
+            "target_words": 45
+          },
+          {
+            "id": "clip-21",
+            "kind": "clip",
+            "topic": "L'anello e la differenza tra regalo e promessa",
+            "source_text": "clip d'archivio 21",
+            "clip_ids": [
+              "yt_dKt-CfRqahk_41_53_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 12000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-22",
+            "kind": "narration",
+            "topic": "Raccordo: Il bacio di dicembre diventa un momento condiviso",
+            "source_text": "A dicembre il gesto di Totti in studio riporta la coppia al centro del programma. Lui sorprende Noemi, la bacia e dice di essere innamorato. Tra luci, conduttrice e spettatori, Totti sorprende Noemi durante una puntata già dedicata al suo percorso.",
+            "target_words": 41
+          },
+          {
+            "id": "clip-22",
+            "kind": "clip",
+            "topic": "Il bacio di dicembre diventa un momento condiviso",
+            "source_text": "clip d'archivio 22",
+            "clip_ids": [
+              "yt_oq9ibO9G370_85_92_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 7000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-23",
+            "kind": "narration",
+            "topic": "Raccordo: Il post dei cinque anni riapre la cronologia",
+            "source_text": "Nel settembre 2026 un post della coppia celebra «Cinque anni di noi». Repubblica nota che quella formula riapre la discussione sulla data d'inizio della relazione.",
+            "target_words": 25,
+            "overlay_categories": {
+              "numbers": "disabled"
+            }
+          },
+          {
+            "id": "clip-23",
+            "kind": "clip",
+            "topic": "Il post dei cinque anni riapre la cronologia",
+            "source_text": "clip d'archivio 23",
+            "clip_ids": [
+              "yt_l3ns4yQE6zQ_3_43_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 40000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-extra-23-1",
+            "kind": "clip",
+            "topic": "Totti ricorda le origini alla Roma",
+            "source_text": "clip di approfondimento 23",
+            "clip_ids": [
+              "yt_J7GpwFrGsiU_105_157_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 52000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-24",
+            "kind": "narration",
+            "topic": "Raccordo: La famiglia allargata resta fuori dal campo stretto",
+            "source_text": "Nel racconto pubblico del 2026 Totti parla di una nuova vita con Noemi e di una famiglia allargata. È un tema delicato perché coinvolge figli che non hanno scelto di diventare personaggi di una storia mediatica.",
+            "target_words": 36
+          },
+          {
+            "id": "clip-24",
+            "kind": "clip",
+            "topic": "La famiglia allargata resta fuori dal campo stretto",
+            "source_text": "clip d'archivio 24",
+            "clip_ids": [
+              "yt_s-0n66ZVsII_220_226_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 6000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-extra-24-1",
+            "kind": "clip",
+            "topic": "Noemi dedica il percorso della gara alla famiglia",
+            "source_text": "clip di approfondimento 24",
+            "clip_ids": [
+              "yt_dKt-CfRqahk_10_24_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 14000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "clip-extra-24-2",
+            "kind": "clip",
+            "topic": "Ilary e la vita accanto a Totti",
+            "source_text": "clip di approfondimento 24",
+            "clip_ids": [
+              "yt_JP6BrYSa_yw_36_70_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 34000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-25",
+            "kind": "narration",
+            "topic": "Raccordo: Una nuova identità non cancella il passato",
+            "source_text": "Quando Noemi dice di volere essere conosciuta anche per sé, non chiede al pubblico di dimenticare la storia con Totti. Chiede che la relazione non sia l'unico filtro attraverso cui guardare tutto il resto.",
+            "target_words": 34
+          },
+          {
+            "id": "clip-25",
+            "kind": "clip",
+            "topic": "Una nuova identità non cancella il passato",
+            "source_text": "clip d'archivio 25",
+            "clip_ids": [
+              "yt_VP0PNnmaYJ8_36_44_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 8000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-26",
+            "kind": "narration",
+            "topic": "Raccordo: Quello che le immagini non possono dirci",
+            "source_text": "Un gesto, una frase o una coreografia mostrano un momento preciso; non rivelano tutto ciò che è accaduto prima o dopo. Per anni la storia di Totti, Ilary e Noemi è stata raccontata con immagini brevi e interpretazioni sicure.",
+            "target_words": 39
+          },
+          {
+            "id": "clip-26",
+            "kind": "clip",
+            "topic": "Quello che le immagini non possono dirci",
+            "source_text": "clip d'archivio 26",
+            "clip_ids": [
+              "yt_Z7UmtQerlKI_78_91_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 13000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "story-27",
+            "kind": "narration",
+            "topic": "Raccordo: Una relazione pubblica può conservare uno spazio privato?",
+            "source_text": "Il bacio di dicembre ci riporta all'inizio. Nel 2022 Totti annunciava una separazione dolorosa e chiedeva rispetto per i figli; nel 2026 lui e Noemi hanno scelto alcuni momenti televisivi per raccontare la loro relazione.",
+            "target_words": 35
+          },
+          {
+            "id": "clip-27",
+            "kind": "clip",
+            "topic": "Una relazione pubblica può conservare uno spazio privato?",
+            "source_text": "clip d'archivio 27",
+            "clip_ids": [
+              "yt_9qn7DIFG9EY_63_102_v1"
+            ],
+            "target_words": 0,
+            "no_voiceover": true,
+            "duration_ms": 39000,
+            "overlay_categories": {
+              "phrases": "disabled"
+            }
+          },
+          {
+            "id": "epilogo-finale",
+            "kind": "narration",
+            "topic": "Epilogo completo finale",
+            "source_text": "Chi guarda riconosce Totti prima ancora di sentire le parole: il capitano della Roma, l'uomo che per molto tempo sembrava appartenere alla città intera. Accanto a lui c'è Noemi, impegnata a costruire una presenza televisiva anche attraverso il proprio lavoro. Per capire la forza di quel momento bisogna tornare agli anni in cui la vita privata di due persone famose è diventata materia quotidiana per giornali e programmi. Arrivano il ruolo di capitano, lo scudetto del 2001, i record e una lunga relazione con una città che lo considera uno dei suoi simboli. Quando Totti racconta la propria vita, il calcio torna spesso come misura del tempo: l'inizio, gli anni migliori, il giorno in cui smettere. È una figura che il pubblico pensa di conoscere perché l'ha vista crescere in campo. Ma la visibilità sportiva non consegna automaticamente la chiave della sua casa. Questa differenza diventerà importante quando anche la famiglia e le relazioni entreranno nella stessa vetrina. Nel 2001 arriva lo scudetto, e negli anni successivi il capitano diventa per molti tifosi una parte della memoria personale. Il pubblico vede il campione crescere, vincere e invecchiare in campo; da questa familiarità nasce l'impressione di conoscerlo anche fuori. Ma il volto pubblico e la vita privata non sono la stessa cosa. Quando Totti appare con Noemi, l'attenzione nasce anche dalla figura pubblica che lui ha costruito in campo. Quello che accade lontano dalle telecamere resta loro. La fine della carriera segna una soglia: per milioni di persone si chiude un'abitudine costruita partita dopo partita, mentre per lui comincia una vita diversa da quella del giocatore che era stato. Anni dopo, Totti ricorderà il ritiro insieme ad altri cambiamenti profondi: la morte del padre, la separazione e la necessità di immaginare un futuro lontano dal campo. Da quelle immagini nasce una familiarità particolare: gli spettatori vedono abbastanza da sentirsi vicini, ma non abbastanza da conoscere la vita quotidiana. La differenza conta. Una fotografia racconta un istante scelto o catturato; non è una finestra su ogni giornata. Ricordare questo evita di trasformare i figli in personaggi e aiuta a parlare del matrimonio come di una storia reale, lunga e molto visibile, senza pretendere di sapere che cosa succedeva dietro le porte chiuse. I protagonisti non raccontano ancora la stessa storia e il pubblico riceve frammenti senza accesso alle conversazioni private. Il gossip lavora proprio su questo spazio: suggerisce un disegno completo partendo da indizi parziali. In quei mesi i protagonisti non offrono una ricostruzione comune; i giornali riempiono le pause con fotografie e ipotesi. La domanda non è soltanto chi fosse accanto a chi in una determinata sera; è come una crisi diventa spettacolo prima che le persone coinvolte abbiano scelto di parlare. Ilary pubblica una comunicazione distinta. È un passaggio netto: per la prima volta la fine del matrimonio è un fatto dichiarato dai diretti interessati, non soltanto una voce di corridoio. Eppure l'annuncio non spiega ogni causa né stabilisce una versione unica. Rende pubblico il cambiamento, ma lascia privato il percorso che lo ha prodotto. Da quel giorno ogni uscita, intervista o gesto verrà letto dentro una domanda che nessuna nota stampa può chiudere da sola. Sono parole di Totti, pronunciate in una fase dolorosa e molto esposta. Totti presenta la sua versione; Ilary ne racconterà una diversa. Dopo settimane di titoli, il protagonista parla direttamente della crisi. La stampa confronta le date, mentre ciascuno dei due conserva una memoria diversa di quegli anni. I titoli mettono spesso le due versioni una contro l'altra, come se una separazione avesse bisogno di un vincitore. Totti parla nel 2022; Ilary risponde con Unica e con Che stupida. Le loro versioni restano distinte e non descrivono la rottura nello stesso modo. Prima di diventare un volto televisivo, Noemi ha una vita propria, una famiglia e un lavoro. Le biografie pubblicate la descrivono come romana e professionista nel settore floreale. La relazione domina i titoli, mentre le informazioni sul suo lavoro e sulla sua vita restano sullo sfondo. Con il passare del tempo Noemi comincia a parlare direttamente, e il pubblico può ascoltare non solo il modo in cui viene presentata, ma il modo in cui sceglie di presentarsi. Significa che almeno quel momento non è più una fotografia rubata o un'indiscrezione da confermare: è una scena condivisa da chi vi appare. Da quel momento almeno una parte della relazione viene mostrata per scelta dei protagonisti. Da qui in avanti i due possono comparire insieme in occasioni pubbliche, ma il pubblico continua a cercare spiegazioni sul passato. Il presente della coppia convive così con una cronaca che torna sempre alla separazione e alla domanda su quando sia cominciata la nuova relazione. È una memoria personale, pronunciata anni dopo i primi titoli e dentro un contesto televisivo. Non cancella le date discusse dai giornali, né pretende di risolvere le versioni diverse sulla fine del matrimonio. Offre però un elemento che prima mancava: Noemi racconta il significato che attribuisce alla relazione. Quando una persona è stata nominata a lungo dagli altri, ascoltarla in prima persona cambia la prospettiva anche senza produrre una cronologia definitiva. Il suo racconto riguarda un'esperienza affettiva, non un verdetto sulla storia precedente. Un luogo preciso entra così nella storia pubblica: Roma non è soltanto la città della carriera calcistica, ma anche lo spazio in cui Totti colloca un ricordo intimo. Nel libro Totti ricostruisce il momento attraverso la propria memoria. Quel ricordo si aggiunge alle interviste e alle apparizioni degli anni precedenti; la data d'inizio della relazione resta raccontata in modi diversi. Nelle parole di Totti la nuova relazione arriva dopo lutti e cambiamenti: il ritiro, la morte del padre durante la pandemia e la separazione. Le parole sul dolore appartengono a lui e vanno attribuite con precisione. Non servono diagnosi né interpretazioni aggiunte. Totti cerca parole per descrivere ciò che succede quando finiscono una carriera e una vita costruita per molti anni cambia forma. Le due cose non sono la stessa cosa. La coppia sceglie alcune apparizioni e ne lascia altre fuori dalla vista. Il pubblico, intanto, usa ogni frammento per capire se il rapporto è stabile, se ci sono nozze o se è cambiato qualcosa. Nessuna singola fotografia può rispondere a tutte queste domande. Per una coppia famosa ogni immagine può diventare un indizio agli occhi di chi guarda; il privato resta oltre il bordo dell'inquadratura. Le immagini offrono frammenti, mentre il significato completo della loro vita resta fuori dall’inquadratura. Il programma misura ogni esibizione con voti e commenti, trasformando il lavoro in un appuntamento settimanale. Noemi entra in un formato che non le concede di restare sullo sfondo. La curiosità sulla coppia rimane, ma ora viene intrecciata a una domanda diversa: che cosa sa fare lei, come reagisce alle critiche e che tipo di presenza televisiva può costruire quando l'attenzione è rivolta a lei? Alcuni commenti sono favorevoli, altri la confrontano con il suo partner di ballo o con le aspettative che circondano il programma. La danza porta un risultato visibile: una coreografia si può rivedere e confrontare da una settimana all'altra. Non cancella la storia con Totti, ma le affianca un racconto fatto di lavoro e prestazione, con Noemi responsabile di ciò che porta sul palco. È una richiesta semplice, ma in una storia famosa ha un peso particolare: il nome di Totti è conosciuto da decenni, mentre quello di Noemi è arrivato al pubblico attraverso la coppia. Ballando diventa il luogo in cui può mostrare una parte di sé e rispondere direttamente a chi la guarda. Il pubblico può continuare a essere curioso della relazione; allo stesso tempo può riconoscere che una persona non coincide con il titolo che l'ha introdotta. La risposta non è soltanto un momento di polemica: è un'occasione in cui una concorrente decide come parlare di sé davanti a tutti.",
+            "target_words": 1297
+          }
+        ]
+      },
+      "overlay_background": {
+        "kind": "color",
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "output": {
+        "languages": [
+          "it"
+        ],
+        "tts_rate": "-20%",
+        "save_to_db": true,
+        "generate_timeline": true,
+        "generate_metadata": true,
+        "extract_entities": "enabled",
+        "voiceover_enabled": "enabled",
+        "voiceover_group": "Velox Max",
+        "voiceover_folder_id": "1wFhLmyyIH5rKSbtQuCuua9a2LKQymA8A",
+        "render": {
+          "enabled": true,
+          "drive_folder_id": "1J_xUGo_bchzXDIGqSX04CU44c_Dm3SxS",
+          "drive_subfolder_name": "Totti e Noemi - Final background e overlay QA - 2026-12-30",
+          "render_concurrency": 2,
+          "background": {
+            "mode": "asset",
+            "asset_id": "drive-background-gossip-totti"
+          },
+          "subtitles": {
+            "enabled": true,
+            "mode": "burn",
+            "style": {
+              "font": "inter_bold",
+              "color": "#FFFFFF",
+              "position": "bottom_center",
+              "stroke": {
+                "color": "#C3132B",
+                "width": 2
+              },
+              "shadow": {
+                "color": "#000000",
+                "opacity": 0.85,
+                "blur_px": 5,
+                "offset_x": 0,
+                "offset_y": 3
+              },
+              "background": {
+                "color": "#C3132B",
+                "opacity": 0.58,
+                "radius": 12,
+                "padding": [
+                  14,
+                  8
+                ]
+              }
+            }
+          },
+          "foreground_scale_percent": 75,
+          "grid": {
+            "scope": "full_canvas",
+            "style": "lines",
+            "color": "#7FA8C8",
+            "spacing_px": 96,
+            "line_width_px": 1,
+            "opacity": 0.08
+          },
+          "effects": [
+            {
+              "type": "chromatic_aberration",
+              "amount": 4
+            }
+          ]
+        },
+        "publish_final_video_to_drive": true,
+        "delivery": {
+          "drive": "required"
+        },
+        "stock_enabled": "enabled",
+        "stock_bindings": [
+          {
+            "scene_id": "epilogo-finale",
+            "segment_id": "epilogo-finale",
+            "source": "drive",
+            "folder_id": "1j-sGpuUsLBkXYdT1_IlYSfLxdFR2-oOV",
+            "folder_link": "https://drive.google.com/drive/folders/1j-sGpuUsLBkXYdT1_IlYSfLxdFR2-oOV",
+            "start_ms": 0,
+            "end_ms": 4000,
+            "fallback": false
+          }
+        ]
+      },
+      "audio": {
+        "mode": "COMBINED_TIMELINE",
+        "voiceover_languages": [
+          "it"
+        ],
+        "timing": {
+          "mode": "required",
+          "boundary": "word",
+          "formats": [
+            "json",
+            "srt",
+            "vtt"
+          ]
+        },
+        "mix_policy": "voiceover_only",
+        "random_sfx_on_clip_start": true,
+        "background_music": [],
+        "random_sfx_on_image_overlay": true,
+        "random_sfx_on_phrase_overlay": true,
+        "overlay_group_sfx": {
+          "default": {
+            "mode": "none"
+          },
+          "images": {
+            "mode": "random",
+            "family": "photo"
+          },
+          "phrases": {
+            "mode": "random",
+            "family": "ui"
+          },
+          "dates": {
+            "mode": "random",
+            "family": "ui"
+          },
+          "numbers": {
+            "mode": "random",
+            "family": "ui"
+          },
+          "entities": {
+            "mode": "random",
+            "family": "photo"
+          },
+          "clips": {
+            "mode": "random",
+            "family": "transition"
+          }
+        }
+      },
+      "media_plan": {
+        "mode": "hybrid",
+        "provider_policy": {
+          "youtube": "disabled",
+          "internet_images": "enabled",
+          "image_generation": "disabled",
+          "artlist": "disabled",
+          "geocoding": "enabled"
+        },
+        "cache": {
+          "read": true,
+          "write": true
+        },
+        "materialization": {
+          "mode": "selected",
+          "upload_to_drive": true,
+          "wait_for_ready": true
+        },
+        "planner": {
+          "candidate_limit": 24,
+          "max_images_per_scene": 2
+        },
+        "include_trace": true,
+        "extraction": {
+          "enabled": true,
+          "include": [
+            "entities",
+            "important_phrases"
+          ],
+          "max_entities_per_segment": 20,
+          "max_important_phrases_per_segment": 6,
+          "image_search_mode": "automatic",
+          "entity_images": {
+            "enabled": true,
+            "required": true,
+            "entity_types": [
+              "PERSON"
+            ],
+            "max_per_entity": 1,
+            "scope": "per_scene",
+            "upload_to_drive": true
+          }
+        }
+      },
+      "overlay_categories": {
+        "images": "enabled",
+        "maps": "enabled",
+        "phrases": "enabled",
+        "numbers": "enabled",
+        "quotes": "disabled",
+        "brand_text": "enabled",
+        "charts": "disabled",
+        "recaps": "enabled",
+        "titles": "enabled",
+        "bullets": "disabled",
+        "entities": "enabled"
+      },
+      "media_mode": "mixed",
+      "overlay_style": {
+        "font_family": "dejavu_sans"
+      },
+      "date_motion_family": "typewriter",
+      "metric_motion_family": "typewriter",
+      "animation_counts": {
+        "chain_mode_cumulative": 1,
+        "chain_gap_ms": 5000,
+        "chain_handoff_ms": 400,
+        "chain_max_segments": 6
+      },
+      "random_image_effects": true
+    }
+  ]
+}
