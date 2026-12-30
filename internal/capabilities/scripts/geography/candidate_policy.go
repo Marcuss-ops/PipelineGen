@@ -158,7 +158,9 @@ func geocodeAnnotatedEntity(ctx context.Context, geocoder capabilitygeocoding.Ge
 	result, ok := state.resolved[cacheKey]
 	if !ok {
 		var err error
-		result, err = geocoder.Geocode(ctx, capabilitygeocoding.Request{Query: name, Language: language, Context: lookupContext, Level: lookupLevel})
+		result, err = geocodeWithCountryQualifiedFallback(ctx, geocoder, capabilitygeocoding.Request{
+			Query: name, Language: language, Context: lookupContext, Level: lookupLevel,
+		})
 		if err != nil {
 			if errors.Is(err, capabilitygeocoding.ErrNoResult) {
 				// Unresolvable, ambiguous-without-context, or malformed generated
@@ -219,6 +221,26 @@ func geocodeAnnotatedEntity(ctx context.Context, geocoder capabilitygeocoding.Ge
 	// scene names after it (never the reverse: context is only ever grounded).
 	AdoptGeoContext(geoContext, entity)
 	return nil
+}
+
+// geocodeWithCountryQualifiedFallback retries a country-constrained miss with
+// the already-grounded country included in the query. Some providers treat
+// countrycodes as a filter but fail to resolve city exonyms under that filter
+// (for example "Cairo" with countrycodes=eg). The qualified query still carries
+// the same country constraint, so it cannot fall back to a homonymous place in
+// another country.
+func geocodeWithCountryQualifiedFallback(ctx context.Context, geocoder capabilitygeocoding.Geocoder, request capabilitygeocoding.Request) (capabilitygeocoding.Result, error) {
+	result, err := geocoder.Geocode(ctx, request)
+	country := strings.TrimSpace(request.Context.Country)
+	if !errors.Is(err, capabilitygeocoding.ErrNoResult) || country == "" {
+		return result, err
+	}
+	qualified := strings.TrimSpace(request.Query) + ", " + country
+	if strings.EqualFold(strings.TrimSpace(request.Query), qualified) {
+		return result, err
+	}
+	request.Query = qualified
+	return geocoder.Geocode(ctx, request)
 }
 
 // placeLookupLevel preserves the requested map scale while making a known

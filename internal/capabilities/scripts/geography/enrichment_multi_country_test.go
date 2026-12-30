@@ -363,12 +363,17 @@ func (g *cairoContextGeocoder) Geocode(_ context.Context, req capabilitygeocodin
 	switch req.Query {
 	case "Egitto":
 		return capabilitygeocoding.Result{Latitude: 26.8206, Longitude: 30.8025, Scope: "country", Country: "Egypt", CountryCode: "eg"}, nil
-	case "Il Cairo":
+	case "Il Cairo", "Cairo":
 		if req.Context.CountryCode == "eg" {
-			return capabilitygeocoding.Result{Latitude: 30.0444, Longitude: 31.2357, Scope: "city", Country: "Egypt", CountryCode: "eg"}, nil
+			return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
 		}
 		// Reproduce the provider's unconstrained homonym selection.
 		return capabilitygeocoding.Result{Latitude: 37.0058, Longitude: -89.1772, Scope: "city", Country: "United States", CountryCode: "us", AdminRegion: "Illinois"}, nil
+	case "Il Cairo, Egypt", "Cairo, Egypt", "Cairo, Egitto":
+		if req.Context.CountryCode == "eg" {
+			return capabilitygeocoding.Result{Latitude: 30.0444, Longitude: 31.2357, Scope: "city", Country: "Egypt", CountryCode: "eg"}, nil
+		}
+		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
 	default:
 		return capabilitygeocoding.Result{}, capabilitygeocoding.ErrNoResult
 	}
@@ -386,8 +391,10 @@ func TestEnrichUsesLocativeCountryPhraseToDisambiguateCairo(t *testing.T) {
 	if geo == nil || geo.CountryCode != "eg" || geo.Latitude != 30.0444 {
 		t.Fatalf("Cairo geocode = %+v, want Cairo, Egypt", geo)
 	}
-	if len(geocoder.calls) < 2 || geocoder.calls[0].Query != "Egitto" || geocoder.calls[1].Query != "Il Cairo" || geocoder.calls[1].Context.CountryCode != "eg" {
-		t.Fatalf("geocoder calls = %+v, want Egypt before a country-scoped Cairo lookup", geocoder.calls)
+	if len(geocoder.calls) < 3 || geocoder.calls[0].Query != "Egitto" || geocoder.calls[1].Query != "Il Cairo" ||
+		geocoder.calls[1].Context.CountryCode != "eg" || geocoder.calls[2].Query != "Il Cairo, Egypt" ||
+		geocoder.calls[2].Context.CountryCode != "eg" {
+		t.Fatalf("geocoder calls = %+v, want Egypt context then country-constrained qualified Cairo fallback", geocoder.calls)
 	}
 }
 
