@@ -137,6 +137,49 @@ func clipNumericCardsToScene(items []capmodel.OverlayItem, sceneEnds map[string]
 // visible in an overlapping date card (for example "28" under "June 28"): it
 // adds no information.
 func dropDuplicatedNumericFacts(items []capmodel.OverlayItem) []capmodel.OverlayItem {
+	for itemIndex := range items {
+		item := &items[itemIndex]
+		segments, ok := item.Segments()
+		if !ok || len(segments) < 2 {
+			continue
+		}
+		drop := make([]bool, len(segments))
+		for dateIndex, date := range segments {
+			if !isNumericDateSegment(date) {
+				continue
+			}
+			dateTokens := cardTokens(date.Text)
+			for metricIndex, metric := range segments {
+				if metricIndex == dateIndex || drop[metricIndex] || !isNumericMetricSegment(metric) {
+					continue
+				}
+				if !chainSegmentsOverlap(date, metric) {
+					continue
+				}
+				if token, ok := singleToken(metric.Text); ok {
+					if _, contained := dateTokens[token]; contained {
+						drop[metricIndex] = true
+					}
+				}
+			}
+		}
+		filteredSegments := make([]capmodel.ChainSegment, 0, len(segments))
+		for index, segment := range segments {
+			if !drop[index] {
+				filteredSegments = append(filteredSegments, segment)
+			}
+		}
+		if len(filteredSegments) == len(segments) {
+			continue
+		}
+		if len(filteredSegments) >= 2 {
+			item.SetChainSegments(filteredSegments)
+			continue
+		}
+		if len(filteredSegments) == 1 {
+			*item = standaloneChainSegment(*item, filteredSegments[0])
+		}
+	}
 	drop := make([]bool, len(items))
 	for dateIndex, date := range items {
 		if date.TemplateID != timelineDateCardTemplate {
@@ -164,6 +207,36 @@ func dropDuplicatedNumericFacts(items []capmodel.OverlayItem) []capmodel.Overlay
 		}
 	}
 	return filtered
+}
+
+func standaloneChainSegment(parent capmodel.OverlayItem, segment capmodel.ChainSegment) capmodel.OverlayItem {
+	parent.Kind = segment.Kind
+	parent.TemplateID = segment.TemplateID
+	parent.PresetID = segment.PresetID
+	parent.MotionID = segment.MotionID
+	parent.MotionParams = segment.MotionParams
+	parent.Text = segment.Text
+	parent.StartUS = segment.StartUS
+	parent.DurationUS = segment.DurationUS
+	parent.StartMs = segment.StartUS / 1000
+	parent.EndMs = (segment.StartUS + segment.DurationUS + 999) / 1000
+	parent.Style = segment.Style
+	parent.Params = segment.Params
+	parent.ChainSegments = nil
+	parent.RenderKey = ""
+	return parent
+}
+
+func isNumericDateSegment(segment capmodel.ChainSegment) bool {
+	return strings.EqualFold(strings.TrimSpace(segment.TemplateID), timelineDateCardTemplate)
+}
+
+func isNumericMetricSegment(segment capmodel.ChainSegment) bool {
+	return strings.EqualFold(strings.TrimSpace(segment.TemplateID), metricStatCardTemplate)
+}
+
+func chainSegmentsOverlap(a, b capmodel.ChainSegment) bool {
+	return a.StartUS < b.StartUS+b.DurationUS && b.StartUS < a.StartUS+a.DurationUS
 }
 
 // serializeMetricsAfterDates serializes an overlapping metric card after its

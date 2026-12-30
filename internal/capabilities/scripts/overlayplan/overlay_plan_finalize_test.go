@@ -444,6 +444,22 @@ func TestDedupeReanchoredPhrasePlanItemsDropsPhraseDuplicatedInsideChain(t *test
 	}
 }
 
+func TestDropDuplicatedNumericFactsRemovesYearRepeatedInDateChain(t *testing.T) {
+	chain := capmodel.OverlayItem{
+		ID: "date-chain", SceneID: "scene-08", Kind: capmodel.KindMixedChain,
+		TemplateID: capmodel.TemplateMixedChain, StartUS: 498_444_000, DurationUS: 5_001_000,
+	}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "number", TemplateID: timelineDateCardTemplate, Text: "September 2022", StartUS: 498_444_000, DurationUS: 5_001_000},
+		{Kind: "number", TemplateID: metricStatCardTemplate, Text: "2022", StartUS: 498_444_000, DurationUS: 5_001_000},
+	})
+
+	items := dropDuplicatedNumericFacts([]capmodel.OverlayItem{chain})
+	if len(items) != 1 || items[0].Kind != "number" || items[0].Text != "September 2022" {
+		t.Fatalf("items = %+v, want one standalone date card after removing its duplicate year", items)
+	}
+}
+
 func TestResolveReanchoredPhraseOverlapsKeepsEditorialWinnersAndFitsDateTail(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Intake: &capmodel.OverlayPlanIntake{}, Items: []capmodel.OverlayItem{
 		{ID: "title", SceneID: "scene-01", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 0, DurationUS: 1_300_000, Text: "Una distinzione", Params: map[string]any{"editorial_role": "scene_title", "priority": 1.0}},
