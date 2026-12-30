@@ -74,7 +74,13 @@ func PreTTSImageGate(req contract.GenerateRequest, prepared PrepareResult) error
 		if len(prepared.Segments) > 0 {
 			ready := 0
 			for _, segment := range prepared.Segments {
-				ready += readyPortraitCount(segment.Assets.SecondaryImages) + readyPortraitCount(segment.Assets.GeneratedImages)
+				// Durable entity-catalog and in-run verified candidates are kept
+				// in Candidates until the materializer projects the selected
+				// portraits into SecondaryImages. They already carry the bytes
+				// identity needed by downstream binding and must count here.
+				ready += readyPortraitCount(segment.Assets.Candidates)
+				ready += readyPortraitCount(segment.Assets.SecondaryImages)
+				ready += readyPortraitCount(segment.Assets.GeneratedImages)
 			}
 			if ready == 0 {
 				return fmt.Errorf("%w: %w (annotations=%d person_annotations=%d normalized_people=%d segments=%d ready_portraits=0): entity_images.required=true but no resolved PERSON has a ready portrait; refusing to pay TTS for a deterministically missing asset",

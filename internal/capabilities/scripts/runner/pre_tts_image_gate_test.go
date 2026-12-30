@@ -61,6 +61,20 @@ func TestPreTTSImageGateAcceptsASelectedPerson(t *testing.T) {
 	}
 }
 
+func TestPreTTSImageGateAcceptsReadyPortraitInCandidatePool(t *testing.T) {
+	prepared := PrepareResult{
+		Annotations: map[int]*scriptpkg.SceneAnnotations{0: {PrimaryEntities: []scriptpkg.AnnotatedEntity{{
+			Text: "Mike Tyson", CanonicalName: "Mike Tyson", Type: "PERSON",
+		}}}},
+		Segments: []scriptpkg.VidRushSegmentResult{{Assets: scriptpkg.SegmentAssetSelection{Candidates: []scriptpkg.SegmentAssetCandidate{{
+			Purpose: scriptpkg.ImagePurposePortrait, Entity: "Mike Tyson", ContentSHA256: "abc123",
+		}}}}},
+	}
+	if err := PreTTSImageGate(requiredEntityImagesRequest(), prepared); err != nil {
+		t.Fatalf("a ready portrait in the candidate pool must pass the gate: %v", err)
+	}
+}
+
 func TestPreTTSImageGateUsesTextWithoutCanonicalName(t *testing.T) {
 	prepared := PrepareResult{Annotations: map[int]*scriptpkg.SceneAnnotations{
 		0: {PrimaryEntities: []scriptpkg.AnnotatedEntity{{

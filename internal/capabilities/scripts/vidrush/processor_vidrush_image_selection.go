@@ -417,6 +417,9 @@ func filterEntityImageSelectionCandidates(candidates []scriptpkg.SegmentAssetCan
 			// that the image shows the MGM Grand Garden Arena).
 			continue
 		}
+		if kind == "PERSON" {
+			candidate.Purpose = scriptpkg.ImagePurposePortrait
+		}
 		out = append(out, candidate)
 	}
 	return out

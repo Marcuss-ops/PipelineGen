@@ -28,3 +28,21 @@ func TestFilterEntityImageSelectionCandidatesFailsClosedForOrg(t *testing.T) {
 		t.Fatalf("accepted ORG candidate was dropped: %+v", got)
 	}
 }
+
+func TestFilterEntityImageSelectionCandidatesTagsPersonPortrait(t *testing.T) {
+	segment := scriptpkg.VidRushSegmentResult{
+		SegmentID: "person-scene",
+		Insights: scriptpkg.SegmentInsights{
+			Entities: []scriptpkg.ExtractedEntity{{Value: "Francesco Totti", Type: "PERSON", Confidence: 0.9}},
+		},
+	}
+	candidate := scriptpkg.SegmentAssetCandidate{
+		AssetID: "totti", Provider: scriptpkg.VidRushProviderInternetImages,
+		Entity: "Francesco Totti", SourceURL: "https://images.example/totti.jpg",
+		SemanticStatus: "accepted", SemanticScore: 0.95,
+	}
+	got := filterEntityImageSelectionCandidates([]scriptpkg.SegmentAssetCandidate{candidate}, segment, []string{"PERSON"})
+	if len(got) != 1 || got[0].Purpose != scriptpkg.ImagePurposePortrait {
+		t.Fatalf("person candidate = %+v, want one portrait candidate", got)
+	}
+}

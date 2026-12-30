@@ -307,6 +307,7 @@ func catalogRowCandidate(identity entitycatalog.PersonIdentity, row entitycatalo
 		qualityReason = "pending visual recheck under dominant-subject policy"
 	}
 	return scriptpkg.SegmentAssetCandidate{
+		Purpose: scriptpkg.ImagePurposePortrait,
 		AssetID: fmt.Sprintf("entity-image-%d", row.ID), Provider: scriptpkg.VidRushProviderInternetImages,
 		RetrievalProvider: row.Provider, Query: identity.CanonicalName, Entity: identity.CanonicalName,
 		EntityID: identity.CanonicalEntityID, Score: 1.0 / float64(max(1, row.Rank)),
