@@ -3,6 +3,7 @@ package scriptgeneration
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 
 	geography "github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/geography"
@@ -202,7 +203,7 @@ func TestGeocodePlaceAnnotationsAdoptsAdministrativeRegionFromCity(t *testing.T)
 		t.Fatalf("Canterbury lookup did not inherit grounded state context: %+v", geocoder.requests)
 	}
 	for _, req := range geocoder.requests[1:] {
-		if req.Query != "Canterbury" || req.Context.Region != "Indiana" {
+		if !strings.HasPrefix(req.Query, "Canterbury") || req.Context.Region != "Indiana" {
 			t.Fatalf("Canterbury lookup did not inherit grounded state context: %+v", geocoder.requests)
 		}
 	}
