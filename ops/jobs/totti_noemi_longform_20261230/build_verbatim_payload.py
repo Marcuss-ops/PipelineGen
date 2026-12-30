@@ -140,6 +140,13 @@ def main() -> None:
         # enabled throughout the rest of the documentary.
         if i == 23:
             segments[-1]["overlay_categories"] = {"numbers": "disabled"}
+        # The compiler's latest sealed plan exposed an exact same-window
+        # collision between the date card and another mixed-chain leaf here.
+        # Keep the narration and phrase overlays intact; omit only date/number
+        # cards for this short raccordo while leaving both lanes enabled for
+        # every other scene.
+        if i == 12:
+            segments[-1]["overlay_categories"] = {"dates": "disabled", "numbers": "disabled"}
         segments.append({"id": f"clip-{i:02d}", "kind": "clip", "topic": topic,
                          "source_text": f"clip d'archivio {i:02d}", "clip_ids": [clip_id],
                          "target_words": 0, "no_voiceover": True,
@@ -245,9 +252,12 @@ def main() -> None:
                                          "entity_types": ["PERSON"], "max_per_entity": 1,
                                          "scope": "per_scene", "upload_to_drive": True}},
     })
+    # The authored payload and selected clips are stable across overlay fixes.
+    # Forcing a refresh here bypasses the TTS and render artifact caches on
+    # every retry, even when the voiceover text and synthesis settings match.
     payload = {"version": 3, "preset": "custom",
                "correlation_id": "totti-noemi-longform-overlay-20261230",
-               "force_refresh": True, "final_job": True, "items": [item]}
+               "final_job": True, "items": [item]}
     out = JOB / "payload-v3.json"
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                    encoding="utf-8")

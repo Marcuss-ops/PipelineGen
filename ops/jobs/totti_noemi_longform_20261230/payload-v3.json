@@ -2,7 +2,6 @@
   "version": 3,
   "preset": "custom",
   "correlation_id": "totti-noemi-longform-overlay-20261230",
-  "force_refresh": true,
   "final_job": true,
   "items": [
     {
@@ -360,7 +359,11 @@
             "kind": "narration",
             "topic": "Raccordo: Noemi racconta l'inizio con parole proprie",
             "source_text": "In una trasmissione del dicembre 2026 Noemi racconta come ha vissuto l'inizio del rapporto. Dice che non pensava di incontrare una persona come Francesco e descrive l'incontro come un dono dopo un periodo difficile.",
-            "target_words": 34
+            "target_words": 34,
+            "overlay_categories": {
+              "dates": "disabled",
+              "numbers": "disabled"
+            }
           },
           {
             "id": "clip-12",
