@@ -129,16 +129,20 @@ func serializeExactWindowMixedChainSegments(items []capmodel.OverlayItem) {
 				end++
 			}
 			count := end - start
-			if count > 1 && first.DurationUS > 0 && first.DurationUS/int64(count) >= minimumPhraseHoldUS {
+			const chainLeafGuardUS = int64(1_000) // seal rounds starts down and ends up to milliseconds
+			available := first.DurationUS - int64(count-1)*chainLeafGuardUS
+			if count > 1 && available > 0 && available/int64(count) >= minimumPhraseHoldUS {
 				cursor := first.StartUS
-				remaining := first.DurationUS
+				baseSpan := available / int64(count)
+				extraUS := available % int64(count)
 				for index := start; index < end; index++ {
-					left := int64(end - index)
-					span := remaining / left
+					span := baseSpan
+					if int64(index-start) < extraUS {
+						span++
+					}
 					segments[index].StartUS = cursor
 					segments[index].DurationUS = span
-					cursor += span
-					remaining -= span
+					cursor += span + chainLeafGuardUS
 				}
 				changed = true
 			}

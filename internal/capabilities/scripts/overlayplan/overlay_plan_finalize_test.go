@@ -475,8 +475,8 @@ func TestSerializeExactWindowMixedChainSegmentsKeepsBothLeavesSequential(t *test
 	if !ok || len(segments) != 2 {
 		t.Fatalf("segments = %#v, want both leaves preserved", segments)
 	}
-	if segments[0].StartUS != 1_071_416_000 || segments[0].DurationUS != 2_500_500 ||
-		segments[1].StartUS != segments[0].StartUS+segments[0].DurationUS || segments[1].DurationUS != 2_500_500 {
+	if segments[0].StartUS != 1_071_416_000 || segments[0].DurationUS != 2_500_000 ||
+		segments[1].StartUS != segments[0].StartUS+segments[0].DurationUS+1_000 || segments[1].DurationUS != 2_500_000 {
 		t.Fatalf("segments = %#v, want adjacent half-windows preserving the original 5.001s extent", segments)
 	}
 }
