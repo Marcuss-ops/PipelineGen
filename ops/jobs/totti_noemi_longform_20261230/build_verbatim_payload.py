@@ -133,20 +133,10 @@ def main() -> None:
                          "topic": f"Raccordo: {topic}", "source_text": raccordo,
                          "target_words": words(raccordo)})
         # The short September 2026 recap carries both an explicit date and
-        # the quoted "five years" phrase. The planner currently anchors both
-        # leaves of its mixed chain to the same spoken window, which the seal
-        # correctly rejects as a same-lane overlap. Preserve the verbatim
-        # narration and phrase overlays there; the date/number lane remains
-        # enabled throughout the rest of the documentary.
+        # the quoted "five years" phrase. Keep its local numbers override;
+        # exact-window mixed-chain leaves are serialized by the compiler.
         if i == 23:
             segments[-1]["overlay_categories"] = {"numbers": "disabled"}
-        # The compiler's latest sealed plan exposed an exact same-window
-        # collision between the date card and another mixed-chain leaf here.
-        # Keep the narration and phrase overlays intact; omit only date/number
-        # cards for this short raccordo while leaving both lanes enabled for
-        # every other scene.
-        if i == 12:
-            segments[-1]["overlay_categories"] = {"dates": "disabled", "numbers": "disabled"}
         segments.append({"id": f"clip-{i:02d}", "kind": "clip", "topic": topic,
                          "source_text": f"clip d'archivio {i:02d}", "clip_ids": [clip_id],
                          "target_words": 0, "no_voiceover": True,

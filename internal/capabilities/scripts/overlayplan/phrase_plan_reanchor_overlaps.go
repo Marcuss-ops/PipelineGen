@@ -91,6 +91,7 @@ func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sce
 	if plan == nil || len(plan.Items) < 2 {
 		return
 	}
+	serializeExactWindowMixedChainSegments(plan.Items)
 	items := dropDuplicatedNumericFacts(plan.Items)
 	serializeMetricsAfterDates(items)
 	items = clipNumericCardsToScene(items, sceneEnds)
@@ -102,6 +103,52 @@ func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sce
 	}
 	plan.Items = kept
 	plan.Intake.RecordStage("reanchored_overlap", len(items), len(kept))
+}
+
+// serializeExactWindowMixedChainSegments preserves every leaf when the Rust
+// planner emits multiple mixed-chain segments on the exact same window. A
+// shared 5s anchor is not a sequence, so the sealed renderer correctly rejects
+// it as an overlap. Keep the planner's order and divide the original window
+// evenly; phrase leaves still receive the normal readable-hold validation.
+func serializeExactWindowMixedChainSegments(items []capmodel.OverlayItem) {
+	for itemIndex := range items {
+		item := &items[itemIndex]
+		if !strings.EqualFold(strings.TrimSpace(item.Kind), capmodel.KindMixedChain) &&
+			!strings.EqualFold(strings.TrimSpace(item.TemplateID), capmodel.TemplateMixedChain) {
+			continue
+		}
+		segments, ok := item.Segments()
+		if !ok || len(segments) < 2 {
+			continue
+		}
+		changed := false
+		for start := 0; start < len(segments); {
+			end := start + 1
+			first := segments[start]
+			for end < len(segments) && segments[end].StartUS == first.StartUS && segments[end].DurationUS == first.DurationUS {
+				end++
+			}
+			count := end - start
+			if count > 1 && first.DurationUS > 0 && first.DurationUS/int64(count) >= minimumPhraseHoldUS {
+				cursor := first.StartUS
+				remaining := first.DurationUS
+				for index := start; index < end; index++ {
+					left := int64(end - index)
+					span := remaining / left
+					segments[index].StartUS = cursor
+					segments[index].DurationUS = span
+					cursor += span
+					remaining -= span
+				}
+				changed = true
+			}
+			start = end
+		}
+		if changed {
+			item.SetChainSegments(segments)
+			item.RenderKey = ""
+		}
+	}
 }
 
 // clipNumericCardsToScene keeps a safety-extended date or metric inside its

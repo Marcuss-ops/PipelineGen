@@ -460,6 +460,27 @@ func TestDropDuplicatedNumericFactsRemovesYearRepeatedInDateChain(t *testing.T) 
 	}
 }
 
+func TestSerializeExactWindowMixedChainSegmentsKeepsBothLeavesSequential(t *testing.T) {
+	chain := capmodel.OverlayItem{
+		ID: "date-chain", SceneID: "story-18", Kind: capmodel.KindMixedChain,
+		TemplateID: capmodel.TemplateMixedChain, StartUS: 1_071_416_000, DurationUS: 5_001_000,
+	}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "static", Text: "novembre 2026", StartUS: 1_071_416_000, DurationUS: 5_001_000},
+		{Kind: "static", Text: "Non sono più soltanto la fidanzata", StartUS: 1_071_416_000, DurationUS: 5_001_000},
+	})
+
+	serializeExactWindowMixedChainSegments([]capmodel.OverlayItem{chain})
+	segments, ok := chain.Segments()
+	if !ok || len(segments) != 2 {
+		t.Fatalf("segments = %#v, want both leaves preserved", segments)
+	}
+	if segments[0].StartUS != 1_071_416_000 || segments[0].DurationUS != 2_500_500 ||
+		segments[1].StartUS != segments[0].StartUS+segments[0].DurationUS || segments[1].DurationUS != 2_500_500 {
+		t.Fatalf("segments = %#v, want adjacent half-windows preserving the original 5.001s extent", segments)
+	}
+}
+
 func TestResolveReanchoredPhraseOverlapsKeepsEditorialWinnersAndFitsDateTail(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Intake: &capmodel.OverlayPlanIntake{}, Items: []capmodel.OverlayItem{
 		{ID: "title", SceneID: "scene-01", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 0, DurationUS: 1_300_000, Text: "Una distinzione", Params: map[string]any{"editorial_role": "scene_title", "priority": 1.0}},
