@@ -111,7 +111,7 @@ func TestProjectEntityImageBindingsKeepsDistinctSemanticCatalogVariants(t *testi
 			Annotations: &scriptpkg.SceneAnnotations{PrimaryEntities: []scriptpkg.AnnotatedEntity{{
 				Text: "Maria De Filippi", CanonicalName: "Maria De Filippi", Type: "PERSON",
 				CanonicalEntityID: entityID,
-				Image: &scriptpkg.EntityImageBinding{Status: "bound", AssetID: fmt.Sprintf("catalog-%d", i), SHA256: sha, Source: "wikimedia_commons"},
+				Image:             &scriptpkg.EntityImageBinding{Status: "bound", AssetID: fmt.Sprintf("catalog-%d", i), SHA256: sha, Source: "wikimedia_commons"},
 			}}},
 		})
 		segments[i] = scriptpkg.VidRushSegmentResult{SegmentID: sceneID, SceneID: sceneID, Position: i}
