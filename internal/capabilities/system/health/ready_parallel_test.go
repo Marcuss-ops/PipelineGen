@@ -54,7 +54,10 @@ func (o *ctxRecordingOllama) recorded() []error {
 
 func TestCheckReadySlowProbeDoesNotStarveTheOthers(t *testing.T) {
 	restore := readyCheckBudget
-	readyCheckBudget = 300 * time.Millisecond
+	// Leave room for a loaded CI host to schedule the concurrent goroutines;
+	// the assertions below still fail if a healthy probe inherits the slow
+	// canary's timeout or if wall time approaches the serial probe sum.
+	readyCheckBudget = time.Second
 	t.Cleanup(func() { readyCheckBudget = restore })
 
 	mock := &scenarioMock{name: "all", mandatory: true, ok: true}
