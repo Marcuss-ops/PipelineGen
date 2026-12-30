@@ -1,9 +1,20 @@
 # LF-03 · `PUBLISHING_DOCUMENTS_FAILED`: `final-fragment` non trovato dal Master e spool CAS
 
-**Stato:** IN CORSO (fix + test verdi, manca evidenza live)
+**Stato:** IN CORSO (retry di ammissione verificato; handoff URL non consumato dal Master, prova R90)
 **Priorità:** P0
 **Area:** pubblicazione artefatti, handoff Producer→Master, upload worker
 **Impatto:** 15 job falliti dal 23/12 (più 3 `ENQUEUE_FAILED` con spool CAS).
+
+## Checklist esecuzione Producer (2026-12-30)
+
+- [x] Confermare il filtro ruoli e il percorso effettivo dei frammenti preparati fino al prewarm precedente a PREPARE.
+- [x] Includere il ruolo `clip` nel prewarm manifest e assegnargli priorità video alta.
+- [x] Aggiungere una regressione che verifica SHA, dimensione, URL HTTPS, `certify_video` e priorità del frammento.
+- [x] Eseguire i test mirati del manifest e il pacchetto di handoff remoto (`prewarmmanifest`, `remotejob`, `app/modules/script`).
+- [ ] Costruire e distribuire una release Producer attribuibile, aspettando il drain dei job attivi.
+- [ ] Eseguire il canary R90 con una nuova chiave idempotente e Drive richiesto.
+- [ ] Verificare sul Master `prepared_assets` con SHA `230c7607...`, stato finale SUCCEEDED e MP4 nella cartella R90.
+- [ ] Se il canary fallisce ancora sul bridge, acquisire telemetria prewarm e correggere il punto residuo nel Producer prima di considerare modifiche a 51/57.
 
 ## Evidenza misurata
 
@@ -114,3 +125,32 @@ Nel worker/RenderingGen (dove nasce `spool: lifecycle CAS conflict`):
 ## Implementazione
 
 Implementazione 2026-12-24: `remoteAdmissionNotVisible` ora riconosce anche `asset not found ... master_asset_bridge`; retry a backoff esponenziale fino a `VELOX_REMOTE_ADMISSION_WAIT` (default 60s) con errore tipizzato `ASSET_ADMISSION_TIMEOUT`; test ammissione verdi. Spool CAS resta lato worker esterno.
+
+## Nuova evidenza R90 (2026-12-29)
+
+- PipelineGen `c3c2c3812` + BrainRust `f1185650` ha sigillato il piano `run_0e7723b2-e676-5414-b73c-732e215bdea7`:
+  gate PASS, 6 SHA-256 immagine distinti, 6 `entity_image` distribuite su 6 scene, `entity_concordance.mismatched=0`.
+- Tutti i 14 overlay locali sono stati renderizzati. Il final job ha preparato 51 segmenti (45 clip, 6 overlay) con `handoff_avcc=7201ce80...`.
+- Il frammento rifiutato esiste sul Producer in
+  `data/final-job-fragments/0f/0fa4158bdd530711f17b928e9dca35049b50d25953910e82163d7d8ae5cc965f.mp4`:
+  SHA-256 `230c7607be097acfcc84a1e29a5bcfdea402e2870fe06e3ef2d237bceacd7ba6`, 134.662 byte, 120 frame, 5.000.000 us, profilo `VELOX_ASSEMBLY_READY_V1`.
+- Master job `job_4389cdf855a7d24e` è FALLITO durante la preparation task `video.source.certify.v1`, prima di `FINALIZE`:
+  `assets[0].uri: failed to download velox asset 230c7607...: asset not found (source=master_asset_bridge)`.
+- Telemetria Master: un asset video, `assets_bytes=134662`, `network_bytes_downloaded=0`, `assets_ready=0`, `prefetch_completed_at=null`, `prepared_assets=[]`; il resolver ha quindi usato il bridge e non ha consumato una sorgente HTTPS valida per questo oggetto.
+- Il Producer ha poi terminato il polling con `ASSET_ADMISSION_TIMEOUT` e PipelineGen `job_1798586587435824222_3d4e8675` è FAILED in `PUBLISHING_DOCUMENTS`. Nessun MP4 finale è stato consegnato a Drive.
+- Analisi del codice Producer: `prewarmmanifest.Build` viene eseguito prima di PREPARE sugli asset runtime già preparati, ma filtrava i ruoli ammessi senza includere `clip`. I frammenti preparati conservano proprio il ruolo `clip` (`prepareFinalJobVideoSegments`), quindi non entravano nel prewarm manifest; `network_bytes_downloaded=0` e `prefetch_completed_at=null` sono coerenti con questa omissione. Il locator HTTPS era invece presente nell'asset runtime del FINALIZE, che il Master non ha raggiunto.
+
+### Cosa dimostra e cosa resta da correggere
+
+Il retry Producer copre il 404 e produce un esito deterministico, ma non può rendere disponibile un oggetto che il Master continua a risolvere solo tramite `master_asset_bridge`. In R90 i byte certificati sono presenti localmente e il frammento è stato creato. La causa locale individuata è che il prewarm selettivo escludeva il ruolo `clip`; il Master riceveva dunque PREPARE senza locator nel piano e senza un prewarm del frammento già accodato. La correzione Producer include ora `clip` nel manifest e lo tratta come asset video prioritario.
+
+1. Il Producer include ora i runtime asset col ruolo `clip` nel prewarm selettivo prima di PREPARE, con locator HTTPS, SHA, size e `certify_video=true`.
+2. Ripetere un canary con lo stesso controllo: il Master deve riportare `assets_ready=1`, `prepared_assets` con SHA `230c7607...`, poi il job deve completare `FINALIZE` e consegnare l’MP4 nella sottocartella Drive R90. Solo questo chiude il ticket.
+
+### Stato di chiusura aggiornato
+
+- [x] Il Producer riconosce il 404 `master_asset_bridge` e restituisce `ASSET_ADMISSION_TIMEOUT` dopo il limite configurato.
+- [x] Esiste una prova runtime con frammento Producer verificato e errore Master riproducibile (R90).
+- [x] Il prewarm selettivo include il ruolo `clip` usato dai frammenti assembly-ready.
+- [ ] Il Master usa la sorgente HTTPS firmata per il frammento invece del bridge legacy.
+- [ ] Canary final job `SUCCEEDED` e MP4 finale verificato nella cartella Drive.

@@ -170,7 +170,14 @@ if [ -f "$CACHE_FILE" ]; then
     exit 0
 fi
 
-if make -j"${VERIFY_MAIN_JOBS:-4}" verify-main; then
+# `git push` exports GIT_DIR/GIT_WORK_TREE into this hook. `verify-main`
+# includes self-tests that create temporary repositories; those tests must use
+# their own repo paths rather than accidentally inheriting the pushed repo's
+# gitdir and committing fixtures into the real branch. The hook's own checks
+# above still run with Git's hook environment; only the child verification is
+# isolated so nested Git commands discover their repository from each cwd.
+if env -u GIT_DIR -u GIT_WORK_TREE -u GIT_COMMON_DIR -u GIT_INDEX_FILE -u GIT_PREFIX \
+    make -j"${VERIFY_MAIN_JOBS:-4}" verify-main; then
     mkdir -p "$CACHE_DIR"
     # Prune old verification cache results
     rm -rf "$CACHE_DIR"/*

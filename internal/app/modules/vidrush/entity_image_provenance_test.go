@@ -20,6 +20,10 @@ func newContentReuseDB(t *testing.T) *sql.DB {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// SQLite :memory: databases belong to one connection. Keep every test
+	// operation on that connection so concurrent query/update calls cannot land
+	// on a separate empty database.
+	db.SetMaxOpenConns(1)
 	t.Cleanup(func() { _ = db.Close() })
 	if _, err := db.Exec(`CREATE TABLE media_assets (
 		id TEXT PRIMARY KEY,

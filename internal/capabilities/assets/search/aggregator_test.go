@@ -349,7 +349,7 @@ func TestAggregatorCtxCancel(t *testing.T) {
 		items: []Candidate{{AssetID: "fast", Score: 0.6}},
 	}
 	b := &stubBackend{
-		name: "b-slow", delay: 200 * time.Millisecond, // slower than cancel
+		name: "b-slow", delay: 2 * time.Second, // slower than cancel, even under loaded CI
 	}
 	if err := registry.Register(a); err != nil {
 		t.Fatal(err)
@@ -361,7 +361,7 @@ func TestAggregatorCtxCancel(t *testing.T) {
 
 	agg := NewAggregator(registry, nil)
 
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Millisecond)
+	ctx, cancel := context.WithTimeout(context.Background(), 250*time.Millisecond)
 	defer cancel()
 	res, err := agg.Search(ctx, Query{Limit: 5})
 	if err != nil {

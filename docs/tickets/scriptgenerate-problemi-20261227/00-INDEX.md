@@ -1,6 +1,6 @@
 # SG · Problemi script.generate
 
-27 dicembre 2026 · 15 ticket chiusi · Audit di [script-generate-problemi-20261227](../../../../ops/reports/script-generate-problems-20261227.md)
+27 dicembre 2026 · 15 ticket chiusi.
 
 ## Ordine di intervento
 
