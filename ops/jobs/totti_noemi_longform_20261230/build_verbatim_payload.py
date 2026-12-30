@@ -137,6 +137,10 @@ def main() -> None:
         # exact-window mixed-chain leaves are serialized by the compiler.
         if i == 23:
             segments[-1]["overlay_categories"] = {"numbers": "disabled"}
+        # "Quando Noemi" is a clause, not a distinct person/entity. Do not
+        # promise a portrait for that false-positive extraction in this scene.
+        if i == 25:
+            segments[-1]["overlay_categories"] = {"entities": "disabled"}
         segments.append({"id": f"clip-{i:02d}", "kind": "clip", "topic": topic,
                          "source_text": f"clip d'archivio {i:02d}", "clip_ids": [clip_id],
                          "target_words": 0, "no_voiceover": True,
@@ -246,7 +250,7 @@ def main() -> None:
     # Forcing a refresh here bypasses the TTS and render artifact caches on
     # every retry, even when the voiceover text and synthesis settings match.
     payload = {"version": 3, "preset": "custom",
-               "correlation_id": "totti-noemi-longform-overlay-20261230",
+               "correlation_id": "totti-noemi-longform-overlay-20261230-chain-frame-entity-scope-6a46e70a9",
                "final_job": True, "items": [item]}
     out = JOB / "payload-v3.json"
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",

@@ -1,7 +1,7 @@
 {
   "version": 3,
   "preset": "custom",
-  "correlation_id": "totti-noemi-longform-overlay-20261230",
+  "correlation_id": "totti-noemi-longform-overlay-20261230-chain-frame-entity-scope-6a46e70a9",
   "final_job": true,
   "items": [
     {
@@ -708,7 +708,10 @@
             "kind": "narration",
             "topic": "Raccordo: Una nuova identità non cancella il passato",
             "source_text": "Quando Noemi dice di volere essere conosciuta anche per sé, non chiede al pubblico di dimenticare la storia con Totti. Chiede che la relazione non sia l'unico filtro attraverso cui guardare tutto il resto.",
-            "target_words": 34
+            "target_words": 34,
+            "overlay_categories": {
+              "entities": "disabled"
+            }
           },
           {
             "id": "clip-25",
