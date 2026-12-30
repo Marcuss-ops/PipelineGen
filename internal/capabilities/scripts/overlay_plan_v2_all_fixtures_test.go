@@ -10,7 +10,12 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const overlayPlanContractFixtureDir = "../../../../BrainRust/overlay-compiler/tests/fixtures/overlay_plan"
+var overlayPlanContractFixtureDir = func() string {
+	if root := os.Getenv("BRAINRUST_ROOT"); root != "" {
+		return filepath.Join(root, "overlay-compiler", "tests", "fixtures", "overlay_plan")
+	}
+	return "../../../../BrainRust/overlay-compiler/tests/fixtures/overlay_plan"
+}()
 
 // TestOverlayPlanV2AllFixturesMatchFrozenGoldens is the post-cutover WP5 gate.
 // The deleted Go planner can no longer serve as an independent oracle, so the
