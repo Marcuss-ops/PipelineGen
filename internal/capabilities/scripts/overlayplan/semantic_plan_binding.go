@@ -28,10 +28,14 @@ func ApplySemanticResolvedImages(result *contract.GenerateResult) int {
 		return 0
 	}
 	// The media pipeline owns every entity-image decision whenever the run
-	// requests that surface. The semantic plan may still produce diagnostics,
-	// but it must never write a second binding or replace the media selection.
+	// requests that surface. It can only bind entities present in the scene's
+	// primary annotations, though. A verified semantic identity can therefore
+	// be lost when the local NER emits it as a SPECIAL_NAME span but omits the
+	// typed entity (the R72 Costanzo case). In that owner mode, allow only the
+	// narrow repair below: one verified PERSON identity, one exact scene-local
+	// special-name span, and no existing entity annotation to overwrite.
 	if result.EntityImageDecisionOwner == EntityImageDecisionMediaPipeline {
-		return 0
+		return bindMissingVerifiedPersonAnnotations(result)
 	}
 	plan := result.SemanticProductionPlan
 	result.SemanticBindingIssues = nil
@@ -88,6 +92,99 @@ func ApplySemanticResolvedImages(result *contract.GenerateResult) int {
 		}
 	}
 	return applied
+}
+
+func bindMissingVerifiedPersonAnnotations(result *contract.GenerateResult) int {
+	if result == nil || result.SemanticProductionPlan == nil {
+		return 0
+	}
+	plan := result.SemanticProductionPlan
+	identities := make(map[string]generationcontract.SemanticPlannedIdentity, len(plan.Identity))
+	for _, identity := range plan.Identity {
+		if id := strings.TrimSpace(identity.ID); id != "" {
+			identities[id] = identity
+		}
+	}
+	scenes := make(map[string]int, len(result.Scenes))
+	for i := range result.Scenes {
+		if id := strings.TrimSpace(result.Scenes[i].ID); id != "" {
+			scenes[id] = i
+		}
+	}
+	bound := 0
+	for _, unit := range plan.Units {
+		if len(unit.EntityIDs) != 1 || unit.SearchStatus != contract.ProductionSearchSatisfied || unit.ResolvedImage == nil {
+			continue
+		}
+		hit := unit.ResolvedImage
+		if strings.TrimSpace(hit.SHA256) == "" {
+			continue
+		}
+		identityID := strings.TrimSpace(unit.EntityIDs[0])
+		identity, ok := identities[identityID]
+		if !ok || !strings.EqualFold(strings.TrimSpace(identity.Kind), "person") || !identity.Media {
+			continue
+		}
+		surface := strings.TrimSpace(identity.Surface)
+		if surface == "" || (strings.TrimSpace(hit.Entity) != "" && normalizeEntitySurface(hit.Entity) != normalizeEntitySurface(surface)) {
+			continue
+		}
+		sceneIndex, ok := scenes[strings.TrimSpace(unit.SceneID)]
+		if !ok || result.Scenes[sceneIndex].Annotations == nil {
+			continue
+		}
+		scene := &result.Scenes[sceneIndex]
+		span, ok := exactSpecialNameSpan(scene.Annotations.SpecialNames, surface)
+		if !ok {
+			continue
+		}
+		if hasPersonAnnotation(scene.Annotations, surface) {
+			continue
+		}
+		scene.Annotations.PrimaryEntities = append(scene.Annotations.PrimaryEntities, scriptpkg.AnnotatedEntity{
+			ID:   "entity-semantic-" + strings.ToLower(strings.ReplaceAll(surface, " ", "-")),
+			Text: span.Text, CanonicalName: surface, Type: "PERSON", Role: "named_entity",
+			Confidence: 0.95, LinkStatus: "linked", CanonicalEntityID: identityID,
+			Mentions: []scriptpkg.AnnotationSpan{span}, EditorialDecision: true,
+			EditorialSurface: span.Text, EditorialType: "PERSON", VisualAdmission: true,
+			Image: &scriptpkg.EntityImageBinding{
+				Status: "bound", AssetID: firstNonEmpty(hit.AssetID, hit.SHA256),
+				DriveLink: strings.TrimSpace(hit.DriveLink), PreviewURL: strings.TrimSpace(hit.URL),
+				SHA256:    strings.TrimSpace(hit.SHA256),
+				MediaType: firstNonEmpty(strings.TrimSpace(hit.MediaType), mediaTypeFromImageURL(hit.URL)),
+				Source:    strings.TrimSpace(hit.Provider),
+			},
+		})
+		bound++
+	}
+	return bound
+}
+
+func exactSpecialNameSpan(spans []scriptpkg.AnnotationSpan, surface string) (scriptpkg.AnnotationSpan, bool) {
+	want := normalizeEntitySurface(surface)
+	for _, span := range spans {
+		if span.StartRune < 0 || span.EndRune <= span.StartRune || normalizeEntitySurface(span.Text) != want {
+			continue
+		}
+		return span, true
+	}
+	return scriptpkg.AnnotationSpan{}, false
+}
+
+func hasPersonAnnotation(annotations *scriptpkg.SceneAnnotations, surface string) bool {
+	if annotations == nil {
+		return false
+	}
+	want := normalizeEntitySurface(surface)
+	for _, entity := range append(append([]scriptpkg.AnnotatedEntity(nil), annotations.PrimaryEntities...), annotations.SecondaryEntities...) {
+		if !strings.EqualFold(scriptpkg.NormalizeAnnotationType(entity.Type), "PERSON") {
+			continue
+		}
+		if normalizeEntitySurface(entity.CanonicalName) == want || normalizeEntitySurface(entity.Text) == want {
+			return true
+		}
+	}
+	return false
 }
 
 // bindSemanticImageToScene writes the binding on the one annotation that names

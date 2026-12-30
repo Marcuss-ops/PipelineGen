@@ -114,3 +114,46 @@ func TestApplySemanticResolvedImagesMatchesAnnotatedTextAlias(t *testing.T) {
 		t.Fatalf("applied = %d, want 1 for a normalized surface match", applied)
 	}
 }
+
+func TestApplySemanticResolvedImagesRestoresMissingPersonFromExactSpecialName(t *testing.T) {
+	result := semanticBindingResult(nil)
+	result.EntityImageDecisionOwner = EntityImageDecisionMediaPipeline
+	result.Scenes[0].Annotations.PrimaryEntities = nil
+	result.Scenes[0].Annotations.SpecialNames = []scriptpkg.AnnotationSpan{{
+		Text: "Alberto Garlasco", StartRune: 7, EndRune: 23, Kind: "SPECIAL_NAME",
+	}}
+
+	if applied := ApplySemanticResolvedImages(result); applied != 1 {
+		t.Fatalf("applied = %d, want the verified identity plan to restore the missing typed entity", applied)
+	}
+	if got := result.Scenes[0].Annotations.PrimaryEntities; len(got) != 1 {
+		t.Fatalf("primary entities = %+v, want one restored person", got)
+	} else if got[0].CanonicalName != "Alberto Garlasco" || got[0].Image == nil || got[0].Image.SHA256 != strings.Repeat("a", 64) {
+		t.Fatalf("restored entity = %+v, want the exact person and verified image binding", got[0])
+	}
+}
+
+func TestApplySemanticResolvedImagesDoesNotPromoteUnmatchedOrAmbiguousNames(t *testing.T) {
+	result := semanticBindingResult(nil)
+	result.EntityImageDecisionOwner = EntityImageDecisionMediaPipeline
+	result.Scenes[0].Annotations.PrimaryEntities = nil
+	result.Scenes[0].Annotations.SpecialNames = []scriptpkg.AnnotationSpan{{
+		Text: "Amici", StartRune: 7, EndRune: 12, Kind: "SPECIAL_NAME",
+	}}
+	if applied := ApplySemanticResolvedImages(result); applied != 0 {
+		t.Fatalf("applied = %d, a show title must not receive a person image", applied)
+	}
+	if len(result.Scenes[0].Annotations.PrimaryEntities) != 0 {
+		t.Fatalf("unexpected promoted entities: %+v", result.Scenes[0].Annotations.PrimaryEntities)
+	}
+	result = semanticBindingResult(nil)
+	result.EntityImageDecisionOwner = EntityImageDecisionMediaPipeline
+	result.Scenes[0].Annotations.PrimaryEntities = nil
+	result.Scenes[0].Annotations.SpecialNames = []scriptpkg.AnnotationSpan{{
+		Text: "Alberto Garlasco", StartRune: 7, EndRune: 23, Kind: "SPECIAL_NAME",
+	}}
+	result.SemanticProductionPlan.Units[0].EntityIDs = []string{"person:a", "person:b"}
+	if applied := ApplySemanticResolvedImages(result); applied != 0 {
+		t.Fatalf("applied = %d, multi-identity units cannot prove which person the image depicts", applied)
+	}
+}
