@@ -30,10 +30,11 @@ Aggiornamento: 2026-12-30. Stato aggiornato man mano che ogni criterio viene ver
 - [x] Aggiungere la deduplicazione dei numeri ripetuti in una data card dentro mixed-chain; quando rimane una sola card, convertirla in overlay standalone valido. Test `go test ./internal/capabilities/scripts/overlayplan` verde.
 - [x] Mantenere il testo verbatim e le categorie attive. L’override locale `story-23/numbers=disabled` resta una protezione circoscritta; la deduplicazione generale copre il caso osservato in `story-08`.
 - [x] Rigenerare il payload: 27 scene narrative, 34 clip uniche, 2275 parole; verificato il solo override locale per `story-23`.
-- [ ] Commit, build e deploy della deduplicazione numerica.
-- [ ] Eseguire preflight del payload aggiornato e inviare un nuovo job finale.
-- [ ] Recuperare i nomi delle sei persone normalizzate dal run fallito. L’API e il record persistito espongono i conteggi (15 annotazioni PERSON, 6 nomi normalizzati), ma non serializzano la mappa delle annotazioni; i log conservati mostrano solo Totti, Ilary Blasi e Noemi Bocchi. Non aggiungere nomi non verificati alla review.
-- [ ] Seguire il nuovo job fino allo stato terminale.
+- [x] Completare commit/build/deploy dei fix di catena cumulativa e deduplicazione numerica; il runtime finale risponde con health OK sul commit `5088efddd`.
+- [x] Eseguire il preflight del payload finale: 34 clip, final job attivo, delivery Drive richiesta.
+- [x] Verificare che il gate entità immagini passa nel run finale; non servono import manuali né nomi non verificati per superare il gate.
+- [x] Inviare il nuovo job finale `job_1798666166041588743_937f9b5f` con chiave `totti-noemi-final-no-random-glow-20261230`.
+- [ ] Seguire il job fino allo stato terminale. Al momento: voiceover completati, 34/34 overlay render pronti senza fallimenti, `COMPILING_AUDIO` ancora in corso.
 - [ ] Verificare il file finale pubblicato nella cartella Drive e controllare durata, audio, immagini/entity, overlay e assenza di sovrapposizioni.
 
 ## Esito

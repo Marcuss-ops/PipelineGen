@@ -992,7 +992,7 @@
         "chain_handoff_ms": 400,
         "chain_max_segments": 6
       },
-      "random_image_effects": true
+      "random_image_effects": false
     }
   ]
 }

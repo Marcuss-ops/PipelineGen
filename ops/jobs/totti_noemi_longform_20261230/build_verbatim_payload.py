@@ -213,7 +213,7 @@ def main() -> None:
     item["metric_motion_family"] = "typewriter"
     item["animation_counts"] = {"chain_mode_cumulative": 1, "chain_gap_ms": 5000,
                                 "chain_handoff_ms": 400, "chain_max_segments": 6}
-    item["random_image_effects"] = True
+    item["random_image_effects"] = False
     item["audio"].update({
         "background_music": [],
         "random_sfx_on_clip_start": True,
