@@ -91,7 +91,7 @@ func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sce
 	if plan == nil || len(plan.Items) < 2 {
 		return
 	}
-	serializeExactWindowMixedChainSegments(plan.Items)
+	serializeExactWindowMixedChainSegments(plan.Items, plan.FPSNum, plan.FPSDen)
 	items := dropDuplicatedNumericFacts(plan.Items)
 	serializeMetricsAfterDates(items)
 	items = clipNumericCardsToScene(items, sceneEnds)
@@ -110,7 +110,11 @@ func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sce
 // shared 5s anchor is not a sequence, so the sealed renderer correctly rejects
 // it as an overlap. Keep the planner's order and divide the original window
 // evenly; phrase leaves still receive the normal readable-hold validation.
-func serializeExactWindowMixedChainSegments(items []capmodel.OverlayItem) {
+func serializeExactWindowMixedChainSegments(items []capmodel.OverlayItem, fpsNum, fpsDen int) {
+	guardUS := int64(1_000) // millisecond seal resolution when FPS is unspecified
+	if fpsNum > 0 && fpsDen > 0 {
+		guardUS = (1_000_000*int64(fpsDen) + int64(fpsNum) - 1) / int64(fpsNum)
+	}
 	for itemIndex := range items {
 		item := &items[itemIndex]
 		if !strings.EqualFold(strings.TrimSpace(item.Kind), capmodel.KindMixedChain) &&
@@ -129,8 +133,7 @@ func serializeExactWindowMixedChainSegments(items []capmodel.OverlayItem) {
 				end++
 			}
 			count := end - start
-			const chainLeafGuardUS = int64(1_000) // seal rounds starts down and ends up to milliseconds
-			available := first.DurationUS - int64(count-1)*chainLeafGuardUS
+			available := first.DurationUS - int64(count-1)*guardUS
 			if count > 1 && available > 0 && available/int64(count) >= minimumPhraseHoldUS {
 				cursor := first.StartUS
 				baseSpan := available / int64(count)
@@ -142,7 +145,7 @@ func serializeExactWindowMixedChainSegments(items []capmodel.OverlayItem) {
 					}
 					segments[index].StartUS = cursor
 					segments[index].DurationUS = span
-					cursor += span + chainLeafGuardUS
+					cursor += span + guardUS
 				}
 				changed = true
 			}
