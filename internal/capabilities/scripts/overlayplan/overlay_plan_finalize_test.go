@@ -548,6 +548,32 @@ func TestSerializeExactWindowMixedChainSegmentsKeepsBothLeavesSequential(t *test
 	}
 }
 
+func TestResolveReanchoredPhraseOverlapsSerializesSinglePhraseChain(t *testing.T) {
+	chain := capmodel.OverlayItem{
+		ID: "phrase-chain", SceneID: "story-03", Kind: capmodel.KindPhraseChain,
+		TemplateID: capmodel.TemplatePhraseChain, StartUS: 0, DurationUS: 5_001_000,
+	}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "La carriera non offre soltanto immagini di gol", StartUS: 0, DurationUS: 5_001_000},
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "Offre una trama già pronta", StartUS: 0, DurationUS: 5_001_000},
+	})
+	plan := &capmodel.OverlayPlan{FPSNum: 24, FPSDen: 1, Items: []capmodel.OverlayItem{chain}}
+
+	resolveReanchoredPhraseOverlaps(plan)
+
+	if len(plan.Items) != 1 {
+		t.Fatalf("items = %d, want the single phrase chain preserved", len(plan.Items))
+	}
+	segments, ok := plan.Items[0].Segments()
+	if !ok || len(segments) != 2 {
+		t.Fatalf("segments = %#v, want both phrase leaves", segments)
+	}
+	if segments[0].StartUS != 0 || segments[0].DurationUS != 2_479_667 ||
+		segments[1].StartUS != segments[0].StartUS+segments[0].DurationUS+41_667 || segments[1].DurationUS != 2_479_666 {
+		t.Fatalf("segments = %#v, want disjoint frame-aligned windows in the original extent", segments)
+	}
+}
+
 func TestResolveReanchoredPhraseOverlapsKeepsEditorialWinnersAndFitsDateTail(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Intake: &capmodel.OverlayPlanIntake{}, Items: []capmodel.OverlayItem{
 		{ID: "title", SceneID: "scene-01", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 0, DurationUS: 1_300_000, Text: "Una distinzione", Params: map[string]any{"editorial_role": "scene_title", "priority": 1.0}},

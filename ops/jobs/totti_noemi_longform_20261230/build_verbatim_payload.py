@@ -132,15 +132,6 @@ def main() -> None:
         segments.append({"id": f"story-{i:02d}", "kind": "narration",
                          "topic": f"Raccordo: {topic}", "source_text": raccordo,
                          "target_words": words(raccordo)})
-        # The short September 2026 recap carries both an explicit date and
-        # the quoted "five years" phrase. Keep its local numbers override;
-        # exact-window mixed-chain leaves are serialized by the compiler.
-        if i == 23:
-            segments[-1]["overlay_categories"] = {"numbers": "disabled"}
-        # "Quando Noemi" is a clause, not a distinct person/entity. Do not
-        # promise a portrait for that false-positive extraction in this scene.
-        if i == 25:
-            segments[-1]["overlay_categories"] = {"entities": "disabled"}
         segments.append({"id": f"clip-{i:02d}", "kind": "clip", "topic": topic,
                          "source_text": f"clip d'archivio {i:02d}", "clip_ids": [clip_id],
                          "target_words": 0, "no_voiceover": True,
@@ -174,7 +165,7 @@ def main() -> None:
         "title": "Totti e Noemi: dopo il rumore, una nuova vita sotto i riflettori",
         "language": "it", "model": "gemma4:e4b",
         "tone": "Documentaristico, empatico e preciso; attribuisci le dichiarazioni e distingui i fatti dalle interpretazioni.",
-        "style": "Documentario longform italiano di circa 38-43 minuti. Testo narrato già scritto e verbatim. Alterna narrazione e clip pertinenti, con tre inserti di archivio sportivo di Totti. Proteggi la privacy dei figli. Verifica immagini e nomi delle entità; mantieni un unico font DejaVu Sans in tutte le animazioni. Usa date, numeri e frasi animate con suoni discreti. Nessun bullet point o grafico.",
+        "style": "Documentario longform italiano. Testo narrato già scritto e verbatim. Alterna narrazione e clip pertinenti. Proteggi la privacy dei figli. Verifica immagini e nomi delle entità; mantieni un unico font DejaVu Sans in tutte le animazioni. Usa date, numeri, frasi, grafici e bullet animati con suoni discreti.",
         "source": {"type": "clips",
                    "topic": "La relazione pubblica tra Francesco Totti e Noemi Bocchi, dalla separazione del 2022 alla loro vita raccontata in televisione nel 2026.",
                    "source_text": "Testo narrato originale, già scritto e verbatim. Distinguere dichiarazioni pubbliche, ricordi personali e interpretazioni dei media. Riferimenti: ANSA 11 luglio 2022; intervista al Corriere nel settembre 2022; documentario Unica e libro Che stupida di Ilary Blasi; libro Oltre di Totti e servizi Rai 2026; partecipazione di Noemi a Ballando con le stelle nel 2026. Non trasformare indiscrezioni in fatti accertati e non includere dettagli privati sui figli.",
@@ -183,9 +174,9 @@ def main() -> None:
                    "fallback_policy": "strict"},
         "media_mode": "mixed",
         "overlay_categories": {"images": "enabled", "maps": "enabled", "phrases": "enabled",
-                               "numbers": "enabled", "quotes": "disabled", "brand_text": "enabled",
-                               "charts": "disabled", "recaps": "enabled", "titles": "enabled",
-                               "bullets": "disabled", "entities": "enabled"},
+                               "numbers": "enabled", "quotes": "enabled", "brand_text": "enabled",
+                               "charts": "enabled", "recaps": "enabled", "titles": "enabled",
+                               "bullets": "enabled", "entities": "enabled"},
     })
     item["script_params"].update({
         "target_words": total, "segment_words": max(s["target_words"] for s in segments),
@@ -215,6 +206,7 @@ def main() -> None:
     item["date_motion_family"] = "typewriter"
     item["metric_motion_family"] = "typewriter"
     item["phrase_motion_family"] = "documentary_highlighting_v1"
+    item["phrase_motion_family_policy"] = "fallback"
     item["animation_counts"] = {"chain_mode_cumulative": 1, "chain_gap_ms": 5000,
                                 "chain_handoff_ms": 400, "chain_max_segments": 6}
     item["random_image_effects"] = False

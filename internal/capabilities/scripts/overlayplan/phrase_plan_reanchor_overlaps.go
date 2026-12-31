@@ -88,7 +88,7 @@ func resolveReanchoredPhraseOverlaps(plan *capmodel.OverlayPlan) {
 }
 
 func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sceneEnds map[string]int64) {
-	if plan == nil || len(plan.Items) < 2 {
+	if plan == nil || len(plan.Items) == 0 {
 		return
 	}
 	// Deduplicate facts while the original semantic windows are still intact.
@@ -115,10 +115,11 @@ func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sce
 }
 
 // serializeExactWindowMixedChainSegments preserves every leaf when the Rust
-// planner emits multiple mixed-chain segments on the exact same window. A
-// shared 5s anchor is not a sequence, so the sealed renderer correctly rejects
-// it as an overlap. Keep the planner's order and divide the original window
-// evenly; phrase leaves still receive the normal readable-hold validation.
+// planner emits multiple phrase or mixed-chain segments on the exact same
+// window. A shared anchor is not a sequence: cumulative snapshot renderers
+// need a settled frame before the next segment starts. Keep planner order and
+// divide the original window evenly on the frame grid; phrase leaves still
+// receive the normal readable-hold validation.
 func serializeExactWindowMixedChainSegments(items []capmodel.OverlayItem, fpsNum, fpsDen int) {
 	guardUS := int64(1_000) // millisecond seal resolution when FPS is unspecified
 	if fpsNum > 0 && fpsDen > 0 {
@@ -126,8 +127,7 @@ func serializeExactWindowMixedChainSegments(items []capmodel.OverlayItem, fpsNum
 	}
 	for itemIndex := range items {
 		item := &items[itemIndex]
-		if !strings.EqualFold(strings.TrimSpace(item.Kind), capmodel.KindMixedChain) &&
-			!strings.EqualFold(strings.TrimSpace(item.TemplateID), capmodel.TemplateMixedChain) {
+		if !isPhraseChain(*item) {
 			continue
 		}
 		segments, ok := item.Segments()
