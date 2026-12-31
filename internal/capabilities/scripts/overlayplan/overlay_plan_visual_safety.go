@@ -222,6 +222,7 @@ func keepFirstEntityImage(plan *capmodel.OverlayPlan, imageOptions ...overlayPla
 		return plan.Items[indices[i]].StartUSValue() < plan.Items[indices[j]].StartUSValue()
 	})
 	seen := make(map[string]struct{})
+	seenAssetHashes := make(map[string]struct{})
 	keep := make([]bool, len(plan.Items))
 	for i := range keep {
 		keep[i] = true
@@ -231,10 +232,13 @@ func keepFirstEntityImage(plan *capmodel.OverlayPlan, imageOptions ...overlayPla
 		if !strings.EqualFold(strings.TrimSpace(item.Kind), string(capmodel.KindEntityImage)) {
 			continue
 		}
-		name := firstNonEmpty(item.EntityCaption, item.Text)
-		key := strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(name)), " "))
+		// Prefer the planner's canonical identity over a display name. Aliases
+		// and localized captions for one person must not create a second
+		// portrait occurrence in entity scope.
+		key := strings.ToLower(strings.TrimSpace(item.EntityID))
 		if key == "" {
-			key = strings.ToLower(strings.TrimSpace(item.EntityID))
+			name := firstNonEmpty(item.EntityCaption, item.Text)
+			key = strings.ToLower(strings.Join(strings.Fields(strings.TrimSpace(name)), " "))
 		}
 		if key == "" {
 			continue
@@ -246,7 +250,27 @@ func keepFirstEntityImage(plan *capmodel.OverlayPlan, imageOptions ...overlayPla
 			keep[index] = false
 			continue
 		}
+		duplicateAsset := false
+		for _, ref := range item.AssetRefs {
+			digest := strings.ToLower(strings.TrimSpace(ref.SHA256))
+			if digest == "" {
+				continue
+			}
+			if _, exists := seenAssetHashes[digest]; exists {
+				duplicateAsset = true
+				break
+			}
+		}
+		if duplicateAsset {
+			keep[index] = false
+			continue
+		}
 		seen[key] = struct{}{}
+		for _, ref := range item.AssetRefs {
+			if digest := strings.ToLower(strings.TrimSpace(ref.SHA256)); digest != "" {
+				seenAssetHashes[digest] = struct{}{}
+			}
+		}
 	}
 	items := plan.Items[:0]
 	for i, item := range plan.Items {

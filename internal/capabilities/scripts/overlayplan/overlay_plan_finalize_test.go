@@ -474,6 +474,19 @@ func TestKeepFirstEntityImageHonorsPerSceneScope(t *testing.T) {
 	}
 }
 
+func TestKeepFirstEntityImageUsesCanonicalIdentityAndDropsRepeatedAsset(t *testing.T) {
+	items := []capmodel.OverlayItem{
+		{ID: "totti-first", SceneID: "scene-a", Kind: string(capmodel.KindEntityImage), EntityID: "person:francesco-totti", EntityCaption: "Francesco Totti", AssetRefs: []capmodel.OverlayAssetRef{{AssetID: "portrait-a", SHA256: "aaa"}}, StartMs: 100},
+		{ID: "totti-alias", SceneID: "scene-b", Kind: string(capmodel.KindEntityImage), EntityID: "person:francesco-totti", EntityCaption: "Totti", AssetRefs: []capmodel.OverlayAssetRef{{AssetID: "portrait-b", SHA256: "bbb"}}, StartMs: 200},
+		{ID: "other-same-photo", SceneID: "scene-c", Kind: string(capmodel.KindEntityImage), EntityID: "person:other", EntityCaption: "Another person", AssetRefs: []capmodel.OverlayAssetRef{{AssetID: "portrait-copy", SHA256: "aaa"}}, StartMs: 300},
+	}
+	plan := &capmodel.OverlayPlan{Items: items}
+	keepFirstEntityImage(plan)
+	if len(plan.Items) != 1 || plan.Items[0].ID != "totti-first" {
+		t.Fatalf("entity images = %+v, want the first canonical person/image occurrence only", plan.Items)
+	}
+}
+
 func TestDedupeReanchoredPhrasePlanItemsDropsPhraseDuplicatedInsideChain(t *testing.T) {
 	chain := capmodel.OverlayItem{
 		ID: "phrase-chain", SceneID: "scene-02", Kind: capmodel.KindMixedChain,
