@@ -100,3 +100,30 @@ func TestTypingSoundRejectsNonTypewriterAndMotionMismatch(t *testing.T) {
 		t.Fatalf("schedule/plan motion mismatch must fail closed: %v", err)
 	}
 }
+
+func TestTypingSoundFollowsTypewriterLeafInsideChain(t *testing.T) {
+	req := typingRequest("fixed", "key-click")
+	req.RevealSchedules[0].VisualID = "chain-1:seg1"
+	for i := range req.RevealSchedules[0].Clusters {
+		req.RevealSchedules[0].Clusters[i].VisualID = "chain-1:seg1"
+	}
+	plan := typingPlan("fade")
+	plan.Items = []capmodel.OverlayItem{{
+		ID: "chain-1", Kind: string(capmodel.KindPhraseChain), TemplateID: string(capmodel.TemplatePhraseChain),
+		StartMs: 0, EndMs: 6_000, StartUS: 0, DurationUS: 6_000_000,
+		ChainSegments: []capmodel.ChainSegment{
+			{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", MotionID: "fade", StartUS: 0, DurationUS: 2_000_000},
+			{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", MotionID: "date_typewriter_month_strike", StartUS: 2_000_000, DurationUS: 4_000_000},
+		},
+	}}
+	intents, err := OverlaySFXIntentsForPlan(req, plan, []string{"key-click"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(intents) != 3 {
+		t.Fatalf("chain leaf reveal clusters should produce three cues, got %+v", intents)
+	}
+	if intents[0].AtMS != 2_000 || intents[2].AtMS != 5_500 {
+		t.Fatalf("chain leaf cues must use the leaf's absolute window: %+v", intents)
+	}
+}

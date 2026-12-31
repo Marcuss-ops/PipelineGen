@@ -54,25 +54,47 @@ func overlayTypingSFXCues(req contract.GenerateRequest, plan *capmodel.OverlayPl
 	if gapFromRateMS > minGapMS {
 		minGapMS = gapFromRateMS
 	}
-	visible := make(map[string]*capmodel.OverlayItem, len(plan.Items))
+	type visibleTypewriter struct {
+		motionID string
+		startMS  int64
+		endMS    int64
+	}
+	visible := make(map[string]visibleTypewriter, len(plan.Items))
 	for i := range plan.Items {
-		visible[plan.Items[i].ID] = &plan.Items[i]
+		item := &plan.Items[i]
+		visible[item.ID] = visibleTypewriter{motionID: item.MotionID, startMS: item.StartMs, endMS: item.EndMs}
+		segments, ok := item.Segments()
+		if !ok {
+			continue
+		}
+		for index := range segments {
+			segment := segments[index]
+			// RenderingGen exposes chain leaves as <chain-id>:seg<index>.
+			// Match that stable renderer identity so measured reveal schedules
+			// can target the actual typewriter leaf instead of the container.
+			visualID := fmt.Sprintf("%s:seg%d", item.ID, index)
+			visible[visualID] = visibleTypewriter{
+				motionID: segment.MotionID,
+				startMS:  segment.StartUS / 1000,
+				endMS:    (segment.StartUS + segment.DurationUS + 999) / 1000,
+			}
+		}
 	}
 	cues := make([]overlaySFXCandidate, 0, len(req.RevealSchedules))
 	for _, schedule := range req.RevealSchedules {
-		item := visible[schedule.VisualID]
-		if item == nil {
+		item, found := visible[schedule.VisualID]
+		if !found {
 			continue
 		}
 		if strings.TrimSpace(schedule.PlanFingerprint) == "" || schedule.PlanFingerprint != plan.Fingerprint {
 			return nil, fmt.Errorf("overlay typing SFX: visual %q reveal schedule fingerprint does not match the sealed plan", schedule.VisualID)
 		}
-		motion := strings.ToLower(strings.TrimSpace(item.MotionID))
+		motion := strings.ToLower(strings.TrimSpace(item.motionID))
 		if !strings.Contains(motion, "typewriter") {
 			continue
 		}
 		if schedule.MotionID != "" && strings.ToLower(strings.TrimSpace(schedule.MotionID)) != motion {
-			return nil, fmt.Errorf("overlay typing SFX: visual %q reveal motion %q does not match sealed motion %q", schedule.VisualID, schedule.MotionID, item.MotionID)
+			return nil, fmt.Errorf("overlay typing SFX: visual %q reveal motion %q does not match sealed motion %q", schedule.VisualID, schedule.MotionID, item.motionID)
 		}
 		fpsNum, fpsDen := schedule.FPSNum, schedule.FPSDen
 		if fpsNum <= 0 || fpsDen <= 0 || plan.FPSNum <= 0 || plan.FPSDen <= 0 {
@@ -92,7 +114,7 @@ func overlayTypingSFXCues(req contract.GenerateRequest, plan *capmodel.OverlayPl
 			}
 			lastFrame = cluster.Frame
 			atMS := cluster.Frame * 1000 * int64(fpsDen) / int64(fpsNum)
-			if atMS < item.StartMs || atMS >= item.EndMs || atMS-lastMS < minGapMS {
+			if atMS < item.startMS || atMS >= item.endMS || atMS-lastMS < minGapMS {
 				continue
 			}
 			lastMS = atMS
