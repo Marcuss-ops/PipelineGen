@@ -214,6 +214,7 @@ def main() -> None:
                                    "fit": "cover", "opacity": 1.0, "loop": True}
     item["date_motion_family"] = "typewriter"
     item["metric_motion_family"] = "typewriter"
+    item["phrase_motion_family"] = "documentary_highlighting_v1"
     item["animation_counts"] = {"chain_mode_cumulative": 1, "chain_gap_ms": 5000,
                                 "chain_handoff_ms": 400, "chain_max_segments": 6}
     item["random_image_effects"] = False
