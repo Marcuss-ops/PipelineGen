@@ -412,8 +412,77 @@ func degradePhraseAnchor(item *capmodel.OverlayItem, cause error) {
 // normalized phrase is an editorial occurrence globally: a second projection
 // in another scene must not restart the animation or repeat the copy.
 func dedupeReanchoredPhrasePlanItems(plan *capmodel.OverlayPlan) {
-	if plan == nil || len(plan.Items) < 2 {
+	if plan == nil || len(plan.Items) == 0 {
 		return
+	}
+	// A cumulative mixed chain can contain the same extracted phrase more than
+	// once even when there is no standalone phrase item to compare against.
+	// Keep its first occurrence so later chain leaves cannot replay the same
+	// text and animation within one editorial scene.
+	preferredStandalone := make(map[string]struct{})
+	for i := range plan.Items {
+		item := plan.Items[i]
+		if !isPhraseItem(item) {
+			continue
+		}
+		role, _ := item.Params["editorial_role"].(string)
+		if role != "chapter_bullet" && role != "scene_bullet" {
+			continue
+		}
+		if normalized := strings.Join(phraseTokens(item.Text), " "); normalized != "" {
+			preferredStandalone[normalized] = struct{}{}
+		}
+	}
+	seenChainPhrases := make(map[string]struct{})
+	droppedChains := make(map[int]struct{})
+	for i := range plan.Items {
+		chain := &plan.Items[i]
+		if !isPhraseChain(*chain) {
+			continue
+		}
+		segments, ok := chain.Segments()
+		if !ok {
+			continue
+		}
+		filtered := make([]capmodel.ChainSegment, 0, len(segments))
+		changed := false
+		for _, segment := range segments {
+			if !isPhraseSegment(segment) {
+				filtered = append(filtered, segment)
+				continue
+			}
+			normalized := strings.Join(phraseTokens(segment.Text), " ")
+			if normalized == "" {
+				filtered = append(filtered, segment)
+				continue
+			}
+			if _, preferred := preferredStandalone[normalized]; preferred {
+				changed = true
+				continue
+			}
+			if _, duplicate := seenChainPhrases[normalized]; duplicate {
+				changed = true
+				continue
+			}
+			seenChainPhrases[normalized] = struct{}{}
+			filtered = append(filtered, segment)
+		}
+		if changed {
+			if len(filtered) == 0 {
+				droppedChains[i] = struct{}{}
+			} else {
+				chain.SetChainSegments(filtered)
+			}
+		}
+	}
+	if len(droppedChains) > 0 {
+		items := make([]capmodel.OverlayItem, 0, len(plan.Items)-len(droppedChains))
+		for i, item := range plan.Items {
+			if _, drop := droppedChains[i]; !drop {
+				items = append(items, item)
+			}
+		}
+		plan.Items = items
 	}
 	indices := make([]int, 0, len(plan.Items))
 	for i := range plan.Items {
@@ -455,7 +524,6 @@ func dedupeReanchoredPhrasePlanItems(plan *capmodel.OverlayPlan) {
 			kept = append(kept, index)
 			continue
 		}
-		start, end := item.StartUSValue(), item.EndUSValue()
 		duplicate := false
 		for chainIndex := range plan.Items {
 			chain := &plan.Items[chainIndex]
@@ -470,10 +538,8 @@ func dedupeReanchoredPhrasePlanItems(plan *capmodel.OverlayPlan) {
 				if !isPhraseSegment(segment) || strings.Join(phraseTokens(segment.Text), " ") != normalized {
 					continue
 				}
-				if start < segment.StartUS+segment.DurationUS && segment.StartUS < end {
-					duplicate = true
-					break
-				}
+				duplicate = true
+				break
 			}
 			if duplicate {
 				break

@@ -511,6 +511,57 @@ func TestDedupeReanchoredPhrasePlanItemsDropsPhraseDuplicatedInsideChain(t *test
 	}
 }
 
+func TestDedupeReanchoredPhrasePlanItemsDropsRepeatedPhraseLeavesInsideChain(t *testing.T) {
+	chain := capmodel.OverlayItem{
+		ID: "phrase-chain", SceneID: "scene-02", Kind: capmodel.KindMixedChain,
+		TemplateID: capmodel.TemplateMixedChain, StartUS: 10_000_000, DurationUS: 8_000_000,
+	}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "Una nuova vita", StartUS: 10_000_000, DurationUS: 2_000_000},
+		{Kind: "image", TemplateID: "IMAGE_OVERLAY", AssetID: "noemi", StartUS: 12_000_000, DurationUS: 2_000_000},
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "Una nuova vita", StartUS: 14_000_000, DurationUS: 2_000_000},
+	})
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{chain}}
+
+	dedupeReanchoredPhrasePlanItems(plan)
+	segments, ok := plan.Items[0].Segments()
+	if !ok {
+		t.Fatal("expected chain segments to remain readable")
+	}
+	if len(segments) != 2 || segments[0].Text != "Una nuova vita" || segments[1].AssetID != "noemi" {
+		t.Fatalf("chain segments = %+v, want first phrase and intervening image only", segments)
+	}
+}
+
+func TestDedupeReanchoredPhrasePlanItemsDropsRepeatedPhraseAcrossChains(t *testing.T) {
+	first := capmodel.OverlayItem{
+		ID: "first-chain", SceneID: "scene-01", Kind: capmodel.KindMixedChain,
+		TemplateID: capmodel.TemplateMixedChain, StartUS: 1_000_000, DurationUS: 4_000_000,
+	}
+	first.SetChainSegments([]capmodel.ChainSegment{{
+		Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "La storia continua",
+		StartUS: 1_000_000, DurationUS: 2_000_000,
+	}})
+	second := capmodel.OverlayItem{
+		ID: "second-chain", SceneID: "scene-02", Kind: capmodel.KindMixedChain,
+		TemplateID: capmodel.TemplateMixedChain, StartUS: 8_000_000, DurationUS: 4_000_000,
+	}
+	second.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "image", TemplateID: "IMAGE_OVERLAY", AssetID: "totti", StartUS: 8_000_000, DurationUS: 2_000_000},
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "La storia continua", StartUS: 10_000_000, DurationUS: 2_000_000},
+	})
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{first, second}}
+
+	dedupeReanchoredPhrasePlanItems(plan)
+	if len(plan.Items) != 2 {
+		t.Fatalf("items = %+v, want both chains because the second still contains its image", plan.Items)
+	}
+	segments, ok := plan.Items[1].Segments()
+	if !ok || len(segments) != 1 || segments[0].AssetID != "totti" {
+		t.Fatalf("second chain segments = %+v, want image only", segments)
+	}
+}
+
 func TestDropDuplicatedNumericFactsRemovesYearRepeatedInDateChain(t *testing.T) {
 	chain := capmodel.OverlayItem{
 		ID: "date-chain", SceneID: "scene-08", Kind: capmodel.KindMixedChain,
