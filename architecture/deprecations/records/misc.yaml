@@ -180,7 +180,7 @@ deprecations:
       file_line: ~95 (DB() method declaration)
       replacement: Use typed repository methods (Enqueue, Complete, Fail, RenewLease, etc.) instead of raw SQL access. Test fixtures and admin one-shot commands may continue using DB() until removal.
       introduction_date: "2026-07-06"
-      removal_date: 2026-Q4
+      removal_date: 2027-Q1
       tracking_issue: PR-DB-AUDIT-ACTION-5 (commit 5f06d328, July 2026). Zero production callers confirmed via rg audit.
       compatibility_test: rg '\.DB\(\)' internal/platform/sqlite/jobs/ --include='*.go' returns 1 hit (the declaration itself). Zero production callers.
       usage_metric: 'Zero production callers. Test fixtures: 2 sites. Admin one-shot commands: 2 sites. Will trend to 0 before CONTRACT.'

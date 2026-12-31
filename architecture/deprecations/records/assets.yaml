@@ -17,7 +17,7 @@ deprecations:
         Companion aliases declared in internal/application/images/retrieved/
         spec_aliases.go + internal/application/images/generated/spec_aliases.go.
       introduction_date: 2026-07
-      removal_date: 2026-Q4
+      removal_date: 2027-Q1
       tracking_issue: FASE 5 Step 8 (1eaafd81) + FASE 6 ImageSearchResolver; the field is marked DEPRECATED in the EXPAND-phase and physically renamed/removed at the Wave 14 mega-package split gate once icon/avatar callers are eligible to migrate.
       compatibility_test: |
         Triple-defence mirroring DRIVE-005-FIELDS:
