@@ -93,6 +93,12 @@ func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sce
 	}
 	serializeExactWindowMixedChainSegments(plan.Items, plan.FPSNum, plan.FPSDen)
 	items := dropDuplicatedNumericFacts(plan.Items)
+	plan.Items = items
+	// Word-boundary reanchoring runs after the initial numeric safety pass and
+	// can move adjacent date cards onto the same millisecond. Re-serialize the
+	// final date windows here, after those moves, before the seal sees them.
+	serializeDateCards(plan)
+	items = plan.Items
 	serializeMetricsAfterDates(items)
 	items = clipNumericCardsToScene(items, sceneEnds)
 	trimNumericTailsAtPhraseEntrances(items)
@@ -260,7 +266,77 @@ func dropDuplicatedNumericFacts(items []capmodel.OverlayItem) []capmodel.Overlay
 			filtered = append(filtered, item)
 		}
 	}
+	return dropDateCardsContainedByVisibleText(filtered)
+}
+
+// dropDateCardsContainedByVisibleText removes a date card when an overlapping
+// phrase already displays every token from that date, or when a richer date
+// card already contains the same date. It prevents a standalone “2022” card
+// from being layered over “autunno del 2022” and removes a bare year card
+// when the same interval already has “dicembre 2026”.
+func dropDateCardsContainedByVisibleText(items []capmodel.OverlayItem) []capmodel.OverlayItem {
+	if len(items) < 2 {
+		return items
+	}
+	drop := make([]bool, len(items))
+	for dateIndex, date := range items {
+		if !strings.EqualFold(strings.TrimSpace(date.TemplateID), timelineDateCardTemplate) {
+			continue
+		}
+		tokens := cardTokens(date.Text)
+		if len(tokens) == 0 {
+			continue
+		}
+		for otherIndex, other := range items {
+			if otherIndex == dateIndex || drop[dateIndex] || date.SceneID != other.SceneID || !windowsOverlap(date, other) {
+				continue
+			}
+			if strings.EqualFold(strings.TrimSpace(other.TemplateID), timelineDateCardTemplate) {
+				otherTokens := cardTokens(other.Text)
+				if len(otherTokens) < len(tokens) || (len(otherTokens) == len(tokens) && otherIndex > dateIndex) || !containsCardTokens(otherTokens, tokens) {
+					continue
+				}
+				drop[dateIndex] = true
+				continue
+			}
+			if isPhraseItem(other) && containsCardTokens(cardTokens(other.Text), tokens) {
+				drop[dateIndex] = true
+				continue
+			}
+			segments, ok := other.Segments()
+			if !ok {
+				continue
+			}
+			for _, segment := range segments {
+				if !isPhraseSegment(segment) || segment.StartUS >= date.EndUSValue() || date.StartUSValue() >= segment.StartUS+segment.DurationUS {
+					continue
+				}
+				if containsCardTokens(cardTokens(segment.Text), tokens) {
+					drop[dateIndex] = true
+					break
+				}
+			}
+		}
+	}
+	filtered := make([]capmodel.OverlayItem, 0, len(items))
+	for index, item := range items {
+		if !drop[index] {
+			filtered = append(filtered, item)
+		}
+	}
 	return filtered
+}
+
+func containsCardTokens(container, contained map[string]struct{}) bool {
+	if len(container) == 0 || len(contained) == 0 {
+		return false
+	}
+	for token := range contained {
+		if _, ok := container[token]; !ok {
+			return false
+		}
+	}
+	return true
 }
 
 func standaloneChainSegment(parent capmodel.OverlayItem, segment capmodel.ChainSegment) capmodel.OverlayItem {

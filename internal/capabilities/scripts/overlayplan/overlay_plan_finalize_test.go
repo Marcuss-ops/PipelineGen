@@ -249,6 +249,42 @@ func TestApplyPayloadOverlayStyleWithoutRunFontKeepsPlannerPhraseFamily(t *testi
 	}
 }
 
+func TestApplyPayloadOverlayStylePinsStrokeColorAcrossPhraseMotion(t *testing.T) {
+	stroke := 3.0
+	items := []capmodel.OverlayItem{{
+		ID: "phrase", SceneID: "scene-1", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE",
+		Params: map[string]any{"stroke_color": "#FFFFFF", "stroke_size": 2.0},
+	}}
+	ApplyPayloadOverlayStyleToItems(items, OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{
+		Color: []float64{1, 1, 1, 1}, StrokeColor: "#000000", StrokeSize: &stroke,
+	}})
+	if got := items[0].Params["stroke_color"]; got != "#000000" {
+		t.Fatalf("stroke_color = %v, want payload-pinned #000000", got)
+	}
+}
+
+func TestDropDateCardAlreadyPresentInPhrase(t *testing.T) {
+	items := []capmodel.OverlayItem{
+		{ID: "date-2022", SceneID: "scene-1", Kind: "number", TemplateID: timelineDateCardTemplate, Text: "2022", StartUS: 1_000_000, DurationUS: 5_000_000},
+		{ID: "phrase-autumn", SceneID: "scene-1", Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "nell'autunno del 2022", StartUS: 1_000_000, DurationUS: 5_000_000},
+	}
+	got := dropDuplicatedNumericFacts(items)
+	if len(got) != 1 || got[0].ID != "phrase-autumn" {
+		t.Fatalf("overlays = %+v, want the phrase that already contains the date and no duplicate date card", got)
+	}
+}
+
+func TestDropShortDateWhenRicherDateAlreadyVisible(t *testing.T) {
+	items := []capmodel.OverlayItem{
+		{ID: "year-2026", SceneID: "scene-1", Kind: "number", TemplateID: timelineDateCardTemplate, Text: "2026", StartUS: 1_000_000, DurationUS: 5_000_000},
+		{ID: "month-2026", SceneID: "scene-1", Kind: "number", TemplateID: timelineDateCardTemplate, Text: "dicembre 2026", StartUS: 1_000_000, DurationUS: 5_000_000},
+	}
+	got := dropDuplicatedNumericFacts(items)
+	if len(got) != 1 || got[0].ID != "month-2026" {
+		t.Fatalf("overlays = %+v, want the richer date card without its duplicate year", got)
+	}
+}
+
 func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCard(t *testing.T) {
 	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{Color: []float64{1, 1, 1, 1}}}
 	items := []capmodel.OverlayItem{{

@@ -161,6 +161,15 @@ func validateSealedOverlayInvariants(plan *capmodel.OverlayPlan, resolved []cont
 				if groupID == "" {
 					groupID = strings.TrimSpace(item.GroupID)
 				}
+				// A chain is itself the owner of its ordered/cumulative leaves.
+				// When neither the segment nor the container declares a wider
+				// editorial group, use the container identity so intentional
+				// overlap between its own children is not mistaken for two
+				// independent overlays. Collisions with leaves outside this chain
+				// still fail the seal.
+				if groupID == "" {
+					groupID = strings.TrimSpace(item.ID)
+				}
 				byScene[sceneID] = append(byScene[sceneID], sealedLeaf{
 					id: fmt.Sprintf("%s/segment-%d", item.ID, index), sceneID: sceneID,
 					groupID: groupID, class: sealedCollisionClass(&child), startMS: startMS, endMS: endMS,

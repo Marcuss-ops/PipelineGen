@@ -84,8 +84,9 @@ type OverlayStyleSpec struct {
 	LetterSpacing *float64 `json:"letter_spacing,omitempty" yaml:"letter_spacing,omitempty"`
 	// GlowColor explicitly replaces a motion preset's glow color; radius and
 	// intensity remain authored unless glow_size/glow_intensity override them.
-	GlowColor  string   `json:"glow_color,omitempty" yaml:"glow_color,omitempty"`
-	StrokeSize *float64 `json:"stroke_size,omitempty" yaml:"stroke_size,omitempty"`
+	GlowColor   string   `json:"glow_color,omitempty" yaml:"glow_color,omitempty"`
+	StrokeSize  *float64 `json:"stroke_size,omitempty" yaml:"stroke_size,omitempty"`
+	StrokeColor string   `json:"stroke_color,omitempty" yaml:"stroke_color,omitempty"`
 	// Cursor overrides the typewriter caret rendered alongside phrase
 	// overlays: its chosen color, its pixel geometry (width = thickness,
 	// height = pixel size) and its blink behaviour. Nil preserves the
@@ -332,6 +333,9 @@ func (s *OverlayStyleSpec) Validate() error {
 	}
 	if s.StrokeSize != nil && (math.IsNaN(*s.StrokeSize) || math.IsInf(*s.StrokeSize, 0) || *s.StrokeSize < 0 || *s.StrokeSize > 64) {
 		return fmt.Errorf("overlay_style.stroke_size must be between 0 and 64 pixels")
+	}
+	if s.StrokeColor != "" && !color.IsHexRGB(s.StrokeColor) {
+		return fmt.Errorf("overlay_style.stroke_color must be #RRGGBB")
 	}
 	if s.Size != nil && s.Size.FontSize != nil && (math.IsNaN(*s.Size.FontSize) || math.IsInf(*s.Size.FontSize, 0) || *s.Size.FontSize <= 0 || *s.Size.FontSize > 512) {
 		return fmt.Errorf("overlay_style.size.font_size must be greater than 0 and at most 512 pixels")

@@ -89,6 +89,21 @@ func TestValidateSealedOverlayInvariantsChecksChainLeaves(t *testing.T) {
 	}
 }
 
+func TestValidateSealedOverlayInvariantsAllowsIntentionalOverlapWithinOneChain(t *testing.T) {
+	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
+		ID: "cumulative-phrases", SceneID: "scene-1", Kind: capmodel.KindPhraseChain,
+		StartMs: 1_000, EndMs: 5_000, StartUS: 1_000_000, DurationUS: 4_000_000,
+		ChainSegments: []capmodel.ChainSegment{
+			{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 1_000_000, DurationUS: 3_000_000},
+			{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 2_000_000, DurationUS: 2_000_000},
+		},
+	}}}
+	resolved := []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 0, DurationUS: 6_000_000}}
+	if err := validateSealedOverlayInvariants(plan, resolved); err != nil {
+		t.Fatalf("overlap owned by one cumulative chain must pass: %v", err)
+	}
+}
+
 func TestValidateSealedOverlayInvariantsRejectsShortChainPhrase(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
 		ID: "phrase-chain", SceneID: "scene-1", Kind: capmodel.KindPhraseChain,

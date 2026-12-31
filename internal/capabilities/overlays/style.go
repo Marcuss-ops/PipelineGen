@@ -46,6 +46,9 @@ func StyleParams(style *scriptpkg.OverlayStyleSpec) map[string]any {
 	if style.FontFamily != "" {
 		params["font_family"] = style.FontFamily
 	}
+	if style.StrokeColor != "" {
+		params["stroke_color"] = style.StrokeColor
+	}
 	applyCardBackground(params, style.CardBackground)
 	applyGlowParams(params, style)
 	applyCursorParams(params, style.Cursor)
@@ -712,7 +715,7 @@ func IsAssetImageOverlayItem(item capmodel.OverlayItem) bool {
 // IsRuntimeTextStyleParam reports flat renderer keys for text styling.
 func IsRuntimeTextStyleParam(key string) bool {
 	switch key {
-	case "font_family", "font_size_px", "fill", "glow_size", "glow_intensity", "letter_spacing_percent", "glow_color", "stroke_size", "shadow_blur_px", "shadow_opacity", "shadow_offset_x_px", "shadow_offset_y_px",
+	case "font_family", "font_size_px", "fill", "glow_size", "glow_intensity", "letter_spacing_percent", "glow_color", "stroke_size", "stroke_color", "shadow_blur_px", "shadow_opacity", "shadow_offset_x_px", "shadow_offset_y_px",
 		"cursor_color", "cursor_width_px", "cursor_height_px", "cursor_blink":
 		return true
 	default:

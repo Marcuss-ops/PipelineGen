@@ -335,7 +335,8 @@ unbundled selection. `size.font_size` sets text size in pixels; `glow_size`
 accepts `0..256`; `glow_intensity` accepts `0..1` (65% is `0.65`);
 `letter_spacing` accepts `-25..25` as a percentage of resolved font size
 (`-3` means tracking at `-3%`); `glow_color` accepts `#RRGGBB`;
-`stroke_size` accepts `0..64`. Omit a field to retain the
+`stroke_size` accepts `0..64`; `stroke_color` accepts `#RRGGBB` and overrides
+the motion preset's outline color for every text overlay. Omit a field to retain the
 preset/role default; explicit zero disables the relevant effect. Run typography
 applies to phrase, word, number, quote, entity captions, and captioned image
 layers, without changing image geometry or image styles. Precedence for a
