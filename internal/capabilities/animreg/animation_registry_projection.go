@@ -215,19 +215,36 @@ func phraseFamilyTag(entry AnimationEntry) (string, bool) {
 	return "", false
 }
 
-// AnimationCandidatesForFamily returns the selectable ids of one group that
-// carry the requested ChrononTemplate presentation family. The empty result is
-// the precise drift signal TR-12 needs: a family requested by a payload has no
-// renderable motion in the certified registry.
+// CanonicalPhraseMotionFamily translates public selector aliases to the exact
+// family labels consumed by BrainRust. Registry presentation families and
+// planner selector labels are separate vocabularies; forwarding the former
+// directly made preflight pass while the planner silently fell back to its
+// unfiltered pool.
+func CanonicalPhraseMotionFamily(family string) string {
+	switch strings.ToLower(strings.TrimSpace(family)) {
+	case "documentary_highlighting_v1", "doc":
+		return "documentary"
+	case "documentary", "apple", "classic_apple", "modern_apple", "apple_clean", "text_3d", "web", "product", "editorial", "typewriter":
+		return strings.ToLower(strings.TrimSpace(family))
+	default:
+		return ""
+	}
+}
+
+// AnimationCandidatesForFamily returns the selectable phrase ids in one group
+// that match the canonical selector BrainRust consumes. The empty result is
+// the preflight drift signal: the same family passed to the planner would
+// produce no candidate.
 func AnimationCandidatesForFamily(group, family string) []string {
-	family = strings.TrimSpace(family)
+	family = CanonicalPhraseMotionFamily(family)
 	if family == "" {
 		return nil
 	}
 	out := make([]string, 0)
 	for _, id := range AnimationCandidates(group) {
 		for _, entry := range canonicalAnimationRegistry.Entries() {
-			if entry.ID == id && strings.EqualFold(entry.ChrononTemplateFamily, family) {
+			entryFamily, ok := phraseFamilyTag(entry)
+			if entry.ID == id && ok && strings.EqualFold(entryFamily, family) {
 				out = append(out, id)
 				break
 			}

@@ -184,9 +184,11 @@ func validateSealedOverlayInvariants(plan *capmodel.OverlayPlan, resolved []cont
 			})
 		}
 	}
-	// Compare on the canonical frame grid, not on raw milliseconds: at 24 fps
-	// 1000 ms and 1010 ms are the same frame, so an ms-only check would let a
-	// conflict through even though both leaves paint together (R61-10).
+	// Compare both edges with the same ceil mapping on the canonical frame grid.
+	// Using floor for starts and ceil for ends expands two adjacent millisecond
+	// windows across a shared frame boundary and reports a false collision even
+	// after the final scheduler has made them adjacent (for example 1000–3001
+	// followed by 3001–5001 at 24 fps).
 	frameOf := func(ms int64, ceil bool) int64 {
 		if plan.FPSNum <= 0 || plan.FPSDen <= 0 {
 			return ms
@@ -210,10 +212,10 @@ func validateSealedOverlayInvariants(plan *capmodel.OverlayPlan, resolved []cont
 		})
 		active := make([]sealedLeaf, 0, len(items))
 		for _, current := range items {
-			currentStart, currentEnd := frameOf(current.startMS, false), frameOf(current.endMS, true)
+			currentStart, currentEnd := frameOf(current.startMS, true), frameOf(current.endMS, true)
 			kept := active[:0]
 			for _, previous := range active {
-				previousStart, previousEnd := frameOf(previous.startMS, false), frameOf(previous.endMS, true)
+				previousStart, previousEnd := frameOf(previous.startMS, true), frameOf(previous.endMS, true)
 				if previousEnd <= currentStart {
 					continue
 				}

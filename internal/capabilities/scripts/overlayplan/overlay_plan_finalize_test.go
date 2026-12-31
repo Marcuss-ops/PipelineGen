@@ -285,6 +285,24 @@ func TestDropShortDateWhenRicherDateAlreadyVisible(t *testing.T) {
 	}
 }
 
+func TestReanchoredDateCardsAreSerializedAndFrameSafe(t *testing.T) {
+	plan := &capmodel.OverlayPlan{FPSNum: 24, FPSDen: 1, Items: []capmodel.OverlayItem{
+		{ID: "july-date", SceneID: "scene-1", Kind: "number", TemplateID: timelineDateCardTemplate, Text: "11 luglio", StartMs: 1_000, EndMs: 6_001, StartUS: 1_000_000, DurationUS: 5_001_000},
+		{ID: "december-date", SceneID: "scene-1", Kind: "number", TemplateID: timelineDateCardTemplate, Text: "dicembre 2026", StartMs: 6_000, EndMs: 11_001, StartUS: 6_000_000, DurationUS: 5_001_000},
+	}}
+	resolveReanchoredPhraseOverlapsWithinBounds(plan, nil)
+	if len(plan.Items) != 2 {
+		t.Fatalf("date cards = %+v, want both distinct facts retained", plan.Items)
+	}
+	if plan.Items[1].StartUSValue() < plan.Items[0].EndUSValue() {
+		t.Fatalf("date windows still overlap after frame scheduling: first=[%d,%d) second=[%d,%d)",
+			plan.Items[0].StartUSValue(), plan.Items[0].EndUSValue(), plan.Items[1].StartUSValue(), plan.Items[1].EndUSValue())
+	}
+	if err := validateSealedOverlayInvariants(plan, []contract.ResolvedScene{{ID: "scene-1", DurationUS: 20_000_000}}); err != nil {
+		t.Fatalf("frame-aligned date schedule failed the final seal: %v", err)
+	}
+}
+
 func TestApplyPayloadOverlayStyleStylesTextOnlyEntityCard(t *testing.T) {
 	canvas := OverlayCanvasSpec{Style: &scriptpkg.OverlayStyleSpec{Color: []float64{1, 1, 1, 1}}}
 	items := []capmodel.OverlayItem{{

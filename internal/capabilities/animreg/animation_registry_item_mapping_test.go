@@ -317,3 +317,22 @@ func TestPhraseMotionFamiliesCoversEveryActivePhrase(t *testing.T) {
 		t.Error("PhraseMotionFamilies handed out the registry map itself")
 	}
 }
+
+func TestPhraseFamilySelectorAliasMatchesPlannerMetadata(t *testing.T) {
+	if got := CanonicalPhraseMotionFamily("documentary_highlighting_v1"); got != "documentary" {
+		t.Fatalf("canonical documentary selector = %q, want the BrainRust family label", got)
+	}
+	ids := AnimationCandidatesForFamily("phrase.documentary", "documentary_highlighting_v1")
+	if len(ids) == 0 {
+		t.Fatal("preflight found no documentary candidates for the same alias sent to BrainRust")
+	}
+	families := PhraseMotionFamilies()
+	for _, id := range ids {
+		if families[id] != "documentary" {
+			t.Errorf("candidate %q has planner family %q, want documentary", id, families[id])
+		}
+	}
+	if got := CanonicalPhraseMotionFamily("modern_product_v1"); got != "" {
+		t.Fatalf("unknown historical selector must fail closed, got %q", got)
+	}
+}

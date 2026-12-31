@@ -190,16 +190,16 @@ def main() -> None:
     item["script_params"].update({
         "target_words": total, "segment_words": max(s["target_words"] for s in segments),
         "min_total_words": total, "max_total_words": total,
-        "min_duration_ms": 2_100_000, "max_duration_ms": 2_700_000,
+        "min_duration_ms": 1_800_000, "max_duration_ms": 2_700_000,
         "source_text_verbatim": True, "segments": segments,
     })
-    item["output"].update({"languages": ["it"], "tts_rate": "-20%",
+    item["output"].update({"languages": ["it"], "tts_rate": "1.1x",
                            "extract_entities": "enabled",
                            "stock_enabled": "enabled",
                            "stock_bindings": [{"scene_id": "epilogo-finale", "segment_id": "epilogo-finale",
                                                "source": "drive",
-                                               "folder_id": "1j-sGpuUsLBkXYdT1_IlYSfLxdFR2-oOV",
-                                               "folder_link": "https://drive.google.com/drive/folders/1j-sGpuUsLBkXYdT1_IlYSfLxdFR2-oOV",
+                                               "folder_id": "1lL4FIwwL5wfCp6huTpByJUEYzPqBXy4h",
+                                               "folder_link": "https://drive.google.com/drive/folders/1lL4FIwwL5wfCp6huTpByJUEYzPqBXy4h",
                                                "start_ms": 0, "end_ms": 4000, "fallback": False}],
                            "publish_final_video_to_drive": True,
                            "delivery": {"drive": "required"}})
@@ -208,14 +208,20 @@ def main() -> None:
         "drive_subfolder_name": "Totti e Noemi - Final background e overlay QA - 2026-12-30",
         "background": {"mode": "asset", "asset_id": "drive-background-gossip-totti"},
     })
-    item["overlay_style"] = {"font_family": "dejavu_sans"}
+    item["overlay_style"] = {"font_family": "dejavu_sans", "color": [1, 1, 1, 1],
+                             "stroke_color": "#000000", "stroke_size": 3, "glow_size": 0}
+    item["overlay_background"] = {"kind": "video", "asset_id": "drive-background-gossip-totti",
+                                   "fit": "cover", "opacity": 1.0, "loop": True}
     item["date_motion_family"] = "typewriter"
     item["metric_motion_family"] = "typewriter"
     item["animation_counts"] = {"chain_mode_cumulative": 1, "chain_gap_ms": 5000,
                                 "chain_handoff_ms": 400, "chain_max_segments": 6}
     item["random_image_effects"] = False
     item["audio"].update({
-        "background_music": [],
+        "background_music": [{"asset_id": "bgm6", "end": "video_end", "loop": True,
+                               "gain_db": -28, "fade_in_ms": 800, "fade_out_ms": 1200,
+                               "duck_under_voiceover": True, "duck_gain_db": -30,
+                               "duck_attack_ms": 120, "duck_release_ms": 500}],
         "random_sfx_on_clip_start": True,
         "random_sfx_on_image_overlay": True,
         "random_sfx_on_phrase_overlay": True,
@@ -244,7 +250,7 @@ def main() -> None:
                        "image_search_mode": "automatic",
                        "entity_images": {"enabled": True, "required": True,
                                          "entity_types": ["PERSON"], "max_per_entity": 1,
-                                         "scope": "per_scene", "upload_to_drive": True}},
+                                         "scope": "entity", "upload_to_drive": True}},
     })
     # The authored payload and selected clips are stable across overlay fixes.
     # Forcing a refresh here bypasses the TTS and render artifact caches on

@@ -159,7 +159,7 @@ func OverlayPlanCanvas(canvas OverlayCanvasSpec) (overlayplan.Canvas, error) {
 		ShortPhraseMotion:          canvas.ShortPhraseMotion,
 		ShortPhraseMotionsByWord:   shortPhraseMotions,
 		LongPhraseMotions:          longPhraseMotions,
-		PhraseMotionFamily:         strings.TrimSpace(canvas.PhraseMotionFamily),
+		PhraseMotionFamily:         animreg.CanonicalPhraseMotionFamily(canvas.PhraseMotionFamily),
 		PhraseMotionFamilyPolicy:   strings.TrimSpace(canvas.PhraseMotionFamilyPolicy),
 		PhraseMotionFamilies:       animreg.PhraseMotionFamilies(),
 		PhraseMotionDurationBounds: phraseDurationBounds,

@@ -73,6 +73,17 @@ func TestValidateSealedOverlayInvariantsUsesCanonicalFrameGrid(t *testing.T) {
 	}
 }
 
+func TestValidateSealedOverlayInvariantsAcceptsAdjacentRoundedFrameWindows(t *testing.T) {
+	plan := &capmodel.OverlayPlan{FPSNum: 24, FPSDen: 1, Items: []capmodel.OverlayItem{
+		{ID: "first-date", SceneID: "scene-1", Kind: "number", TemplateID: "TIMELINE_DATE_CARD", StartMs: 1_000, EndMs: 3_001},
+		{ID: "second-date", SceneID: "scene-1", Kind: "number", TemplateID: "TIMELINE_DATE_CARD", StartMs: 3_001, EndMs: 5_001},
+	}}
+	resolved := []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 0, DurationUS: 6_000_000}}
+	if err := validateSealedOverlayInvariants(plan, resolved); err != nil {
+		t.Fatalf("adjacent exclusive windows sharing only their rounded millisecond edge must pass: %v", err)
+	}
+}
+
 func TestValidateSealedOverlayInvariantsChecksChainLeaves(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{
 		{
@@ -92,13 +103,13 @@ func TestValidateSealedOverlayInvariantsChecksChainLeaves(t *testing.T) {
 func TestValidateSealedOverlayInvariantsAllowsIntentionalOverlapWithinOneChain(t *testing.T) {
 	plan := &capmodel.OverlayPlan{Items: []capmodel.OverlayItem{{
 		ID: "cumulative-phrases", SceneID: "scene-1", Kind: capmodel.KindPhraseChain,
-		StartMs: 1_000, EndMs: 5_000, StartUS: 1_000_000, DurationUS: 4_000_000,
+		StartMs: 159_335, EndMs: 162_507, StartUS: 159_335_000, DurationUS: 3_172_000,
 		ChainSegments: []capmodel.ChainSegment{
-			{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 1_000_000, DurationUS: 3_000_000},
-			{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 2_000_000, DurationUS: 2_000_000},
+			{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 159_335_000, DurationUS: 3_172_000},
+			{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", StartUS: 160_688_000, DurationUS: 1_353_000},
 		},
 	}}}
-	resolved := []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 0, DurationUS: 6_000_000}}
+	resolved := []contract.ResolvedScene{{ID: "scene-1", TimelineStartUS: 0, DurationUS: 200_000_000}}
 	if err := validateSealedOverlayInvariants(plan, resolved); err != nil {
 		t.Fatalf("overlap owned by one cumulative chain must pass: %v", err)
 	}

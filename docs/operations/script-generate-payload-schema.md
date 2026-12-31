@@ -712,9 +712,11 @@ to borrow.
   `video_metadata`, `intro`, `outro`) is optional unless its own
   validator says otherwise (`source` is required).
 
-For the full current phrase palette, set `phrase_motion_family` to
-`modern_product_v1`. It includes the callable Apple, spatial 3D, and
-documentary phrase catalogs. The 15 `doc_01`…`doc_15` IDs each keep their
+For documentary phrase highlights, set `phrase_motion_family` to
+`documentary_highlighting_v1` (the planner receives its canonical
+`documentary` selector). Preflight and the planner use the same registry family
+membership, so a family with no compatible candidates is rejected before
+generation. The 15 `doc_01`…`doc_15` IDs each keep their
 own runtime treatment, including selective marker sweeps, red keyword impact,
 mixed-font emphasis, underline, contrast focus, line reveal, scanner and dual
 highlight. `documentary_highlighting_v1` selects only that documentary family.
@@ -1366,7 +1368,7 @@ contract.
   "version": 3,
   "items": [{
     "source": { "type": "clips", "clip_ids": ["clip-1"] },
-    "phrase_motion_family": "modern_product_v1"
+    "phrase_motion_family": "documentary_highlighting_v1"
   }]
 }
 ```

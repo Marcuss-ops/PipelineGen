@@ -25,6 +25,16 @@ func TestOverlayPlanCanvasCarriesBothOverlayLeakEdges(t *testing.T) {
 	}
 }
 
+func TestOverlayPlanCanvasCanonicalizesDocumentaryFamilyForPlanner(t *testing.T) {
+	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{PhraseMotionFamily: "documentary_highlighting_v1"})
+	if err != nil {
+		t.Fatalf("OverlayPlanCanvas: %v", err)
+	}
+	if canvas.PhraseMotionFamily != "documentary" {
+		t.Fatalf("planner phrase family = %q, want documentary", canvas.PhraseMotionFamily)
+	}
+}
+
 func TestOverlayPlanCanvasPreservesZeroExactChainSequenceIndex(t *testing.T) {
 	canvas, err := OverlayPlanCanvas(OverlayCanvasSpec{
 		AnimationDirectives: []scriptpkg.AnimationDirective{{
