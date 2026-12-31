@@ -11,7 +11,7 @@ func TestEditorialBackgroundCatalogIsCanonicalAndCollisionFree(t *testing.T) {
 		t.Fatal(err)
 	}
 	assets := EditorialBackgroundAssets()
-	if len(assets) != 16 {
+	if len(assets) != 17 {
 		t.Fatalf("editorial background assets = %d, want 17 canonical plates", len(assets))
 	}
 	want := []string{
