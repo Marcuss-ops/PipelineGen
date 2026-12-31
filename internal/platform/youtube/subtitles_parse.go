@@ -142,7 +142,7 @@ func stripTranscriptArtifacts(text string) string {
 		}
 		annotation := strings.Trim(strings.ToLower(field), ".,!?;:")
 		switch annotation {
-		case "[music]", "[applause]", "[laughter]", "[laughing]", "[cheering]", "[silence]", "[inaudible]":
+		case "[music]", "[musica]", "[applause]", "[laughter]", "[laughing]", "[cheering]", "[silence]", "[inaudible]":
 			continue
 		}
 		kept = append(kept, field)

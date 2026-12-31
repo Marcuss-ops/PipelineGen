@@ -105,3 +105,14 @@ func texts(entries []TimedEntry) []string {
 	}
 	return out
 }
+
+func TestStripTranscriptArtifactsRemovesLocalizedMusicCue(t *testing.T) {
+	for _, input := range []string{"[musica]", "Testo [musica] parlato", "[MUSICA]"} {
+		if got := stripTranscriptArtifacts(input); got == input || got == "[musica]" {
+			t.Errorf("stripTranscriptArtifacts(%q) = %q, want the annotation removed", input, got)
+		}
+	}
+	if got := stripTranscriptArtifacts("Testo [musica] parlato"); got != "Testo parlato" {
+		t.Fatalf("inline annotation result = %q, want %q", got, "Testo parlato")
+	}
+}
