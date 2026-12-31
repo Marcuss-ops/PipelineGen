@@ -91,8 +91,11 @@ func resolveReanchoredPhraseOverlapsWithinBounds(plan *capmodel.OverlayPlan, sce
 	if plan == nil || len(plan.Items) < 2 {
 		return
 	}
-	serializeExactWindowMixedChainSegments(plan.Items, plan.FPSNum, plan.FPSDen)
+	// Deduplicate facts while the original semantic windows are still intact.
+	// Serializing a cumulative chain first can move its leaves apart and hide
+	// the overlap that proves a date is already present in a phrase/card.
 	items := dropDuplicatedNumericFacts(plan.Items)
+	serializeExactWindowMixedChainSegments(items, plan.FPSNum, plan.FPSDen)
 	plan.Items = items
 	// Word-boundary reanchoring runs after the initial numeric safety pass and
 	// can move adjacent date cards onto the same millisecond. Re-serialize the
