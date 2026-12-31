@@ -506,8 +506,8 @@ func TestDedupeReanchoredPhrasePlanItemsDropsPhraseDuplicatedInsideChain(t *test
 	}}
 
 	dedupeReanchoredPhrasePlanItems(plan)
-	if len(plan.Items) != 1 || plan.Items[0].ID != "phrase-chain" {
-		t.Fatalf("expected only the chain to survive, got %#v", plan.Items)
+	if len(plan.Items) != 1 || plan.Items[0].ID != "phrase-chain__text_phrase" || plan.Items[0].Kind != "text_phrase" || plan.Items[0].Text != "Prime Video Sport" {
+		t.Fatalf("expected the surviving phrase to be promoted from its chain, got %#v", plan.Items)
 	}
 }
 
@@ -556,9 +556,9 @@ func TestDedupeReanchoredPhrasePlanItemsDropsRepeatedPhraseAcrossChains(t *testi
 	if len(plan.Items) != 2 {
 		t.Fatalf("items = %+v, want both chains because the second still contains its image", plan.Items)
 	}
-	segments, ok := plan.Items[1].Segments()
-	if !ok || len(segments) != 1 || segments[0].AssetID != "totti" {
-		t.Fatalf("second chain segments = %+v, want image only", segments)
+	_, ok := plan.Items[1].Segments()
+	if ok || plan.Items[1].Kind != "image" || len(plan.Items[1].AssetRefs) != 1 || plan.Items[1].AssetRefs[0].AssetID != "totti" {
+		t.Fatalf("second chain survivor = %+v, want the image promoted to standalone", plan.Items[1])
 	}
 }
 

@@ -467,9 +467,14 @@ func dedupeReanchoredPhrasePlanItems(plan *capmodel.OverlayPlan) {
 			seenChainPhrases[normalized] = struct{}{}
 			filtered = append(filtered, segment)
 		}
-		if changed {
+		if changed || len(filtered) == 1 {
 			if len(filtered) == 0 {
 				droppedChains[i] = struct{}{}
+			} else if len(filtered) == 1 {
+				// A chain with one surviving leaf is invalid at the seal boundary.
+				// Promote that leaf to a standalone overlay instead of preserving a
+				// malformed chain or dropping the only non-duplicate content.
+				plan.Items[i] = promoteChainSingleton(*chain, filtered[0])
 			} else {
 				chain.SetChainSegments(filtered)
 			}
@@ -570,6 +575,56 @@ func dedupeReanchoredPhrasePlanItems(plan *capmodel.OverlayPlan) {
 		}
 	}
 	plan.Items = items
+}
+
+func promoteChainSingleton(chain capmodel.OverlayItem, segment capmodel.ChainSegment) capmodel.OverlayItem {
+	item := chain
+	item.ID = chain.ID + "__" + strings.TrimSpace(segment.Kind)
+	item.Kind = segment.Kind
+	item.GroupID = segment.GroupID
+	item.SubgroupID = segment.SubgroupID
+	item.Text = segment.Text
+	item.TemplateID = segment.TemplateID
+	item.PresetID = segment.PresetID
+	item.ImagePresetID = segment.ImagePresetID
+	item.MotionID = segment.MotionID
+	item.MotionParams = segment.MotionParams
+	item.EntityID = segment.EntityID
+	item.EntityCaption = segment.EntityCaption
+	item.CaptionMotionID = segment.CaptionMotionID
+	item.CaptionMotionParams = segment.CaptionMotionParams
+	item.CaptionFontFamily = segment.CaptionFontFamily
+	item.CaptionLayout = segment.CaptionLayout
+	item.CaptionColor = segment.CaptionColor
+	item.EntityStyleID = segment.EntityStyleID
+	item.Style = segment.Style
+	item.ImageLayers = segment.ImageLayers
+	item.Frame = segment.Frame
+	item.Map = segment.Map
+	item.StartUS = segment.StartUS
+	item.DurationUS = segment.DurationUS
+	item.StartMs = segment.StartUS / 1000
+	item.EndMs = (segment.StartUS + segment.DurationUS + 999) / 1000
+	item.AssetRefs = append([]capmodel.OverlayAssetRef(nil), segment.Assets...)
+	if segment.AssetID != "" && len(item.AssetRefs) == 0 {
+		item.AssetRefs = []capmodel.OverlayAssetRef{{AssetID: segment.AssetID}}
+	}
+	params := make(map[string]any, len(chain.Params)+len(segment.Params))
+	for name, value := range chain.Params {
+		if name != "chain_segments" {
+			params[name] = value
+		}
+	}
+	for name, value := range segment.Params {
+		params[name] = value
+	}
+	if len(params) == 0 {
+		item.Params = nil
+	} else {
+		item.Params = params
+	}
+	item.ChainSegments = nil
+	return item
 }
 
 func isPhraseSegment(segment capmodel.ChainSegment) bool {
