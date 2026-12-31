@@ -212,6 +212,23 @@ func dropDuplicatedNumericFacts(items []capmodel.OverlayItem) []capmodel.Overlay
 				continue
 			}
 			dateTokens := cardTokens(date.Text)
+			for otherIndex, other := range segments {
+				if otherIndex == dateIndex || drop[dateIndex] || !chainSegmentsOverlap(date, other) {
+					continue
+				}
+				if isPhraseSegment(other) && containsCardTokens(cardTokens(other.Text), dateTokens) {
+					drop[dateIndex] = true
+					continue
+				}
+				if isNumericDateSegment(other) {
+					otherTokens := cardTokens(other.Text)
+					if len(otherTokens) > len(dateTokens) || (len(otherTokens) == len(dateTokens) && otherIndex < dateIndex) {
+						if containsCardTokens(otherTokens, dateTokens) {
+							drop[dateIndex] = true
+						}
+					}
+				}
+			}
 			for metricIndex, metric := range segments {
 				if metricIndex == dateIndex || drop[metricIndex] || !isNumericMetricSegment(metric) {
 					continue

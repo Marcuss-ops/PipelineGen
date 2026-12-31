@@ -723,3 +723,20 @@ func TestAppendFixedIntroHookUsesOpeningDisplayTextAndThreeSecondWindow(t *testi
 		t.Fatalf("hook window start=%d duration=%d end_ms=%d, want [0, 3s]", hook.StartUS, hook.DurationUS, hook.EndMs)
 	}
 }
+
+func TestDropDateCardsCoveredByPhraseInsideSameChain(t *testing.T) {
+	chain := capmodel.OverlayItem{
+		ID: "date-phrase-chain", SceneID: "scene-2026", Kind: capmodel.KindMixedChain,
+		TemplateID: capmodel.TemplateMixedChain, StartUS: 10_000_000, DurationUS: 9_000_000,
+	}
+	chain.SetChainSegments([]capmodel.ChainSegment{
+		{Kind: "text_phrase", TemplateID: "IMPORTANT_PHRASE", Text: "Nel settembre 2026 Rai parla del libro Oltre", StartUS: 10_000_000, DurationUS: 9_000_000},
+		{Kind: "number", TemplateID: timelineDateCardTemplate, Text: "2026", StartUS: 10_200_000, DurationUS: 2_500_000},
+		{Kind: "number", TemplateID: timelineDateCardTemplate, Text: "settembre 2026", StartUS: 12_800_000, DurationUS: 2_500_000},
+	})
+
+	items := dropDuplicatedNumericFacts([]capmodel.OverlayItem{chain})
+	if len(items) != 1 || items[0].Kind != "text_phrase" || items[0].Text != "Nel settembre 2026 Rai parla del libro Oltre" {
+		t.Fatalf("items = %+v, want the phrase that already carries the event date", items)
+	}
+}
