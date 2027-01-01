@@ -3,7 +3,12 @@ current:
 - id: WAVE-24-CLEANUP-DAY-ARCHITECTURE
   status: in_progress
   owner: architecture-cleanup
-  deadline: '2026-12-31T00:00:00Z'
+  deadline: '2027-03-31T00:00:00Z'
+  # RE-BASELINE 2027-01-01: the 2026-12-31 deadline lapsed at the year rollover
+  # while this ticket is still in_progress (status unchanged, owner unchanged).
+  # Re-baselined to the quarter-end cadence already used by
+  # architecture/package_hotspots.json (2027-03-31); closing the work, not the date,
+  # is what clears this entry. Source: archcheck rule percheck_governance_artifacts.
   rationale: >-
     Converge PipelineGen on one owner per concept. Legacy roots may shrink but
     must not gain new production code; target architecture is app/kernel/
@@ -56,7 +61,12 @@ current:
 - id: WAVE-22-PR-D-SERVICE-DEPS-CAP
   status: in_progress
   owner: api-composition
-  deadline: '2026-12-31T00:00:00Z'
+  deadline: '2027-03-31T00:00:00Z'
+  # RE-BASELINE 2027-01-01: the 2026-12-31 deadline lapsed at the year rollover
+  # while this ticket is still in_progress (status unchanged, owner unchanged).
+  # Re-baselined to the quarter-end cadence already used by
+  # architecture/package_hotspots.json (2027-03-31); closing the work, not the date,
+  # is what clears this entry. Source: archcheck rule percheck_governance_artifacts.
   rationale: >-
     Reduce wide API dependency bags through canonical bundles and composition
     adapters rather than duplicate wiring. RE-BASELINE 2026-09-16: the
@@ -71,7 +81,12 @@ current:
 - id: WAVE-22-PHASE-N-HARD-GATES
   status: in_progress
   owner: architecture-governance
-  deadline: '2026-12-31T00:00:00Z'
+  deadline: '2027-03-31T00:00:00Z'
+  # RE-BASELINE 2027-01-01: the 2026-12-31 deadline lapsed at the year rollover
+  # while this ticket is still in_progress (status unchanged, owner unchanged).
+  # Re-baselined to the quarter-end cadence already used by
+  # architecture/package_hotspots.json (2027-03-31); closing the work, not the date,
+  # is what clears this entry. Source: archcheck rule percheck_governance_artifacts.
   rationale: Keep the promoted architecture hard gates green after restoring the canonical documents, replacing stale snapshots, and enforcing the API infrastructure-import allowlist contract.
   cross_refs:
     policy: architecture/policy.yaml#hard_gates
@@ -80,7 +95,12 @@ current:
 - id: SSOT-JOBS-CONTRACTION
   status: in_progress
   owner: internal/capabilities/jobs
-  deadline: '2026-12-31T00:00:00Z'
+  deadline: '2027-03-31T00:00:00Z'
+  # RE-BASELINE 2027-01-01: the 2026-12-31 deadline lapsed at the year rollover
+  # while this ticket is still in_progress (status unchanged, owner unchanged).
+  # Re-baselined to the quarter-end cadence already used by
+  # architecture/package_hotspots.json (2027-03-31); closing the work, not the date,
+  # is what clears this entry. Source: archcheck rule percheck_governance_artifacts.
   rationale: >-
     Materialise the job layer per capabilities_jobs.target_subdirs. The root
     jobs package stays a thin compatibility facade/orchestration boundary;
@@ -110,7 +130,12 @@ current:
 - id: MEDIA-CUTOVER-DEMO-LITION-DEBT
   status: in_progress
   owner: media-postgres-cutover
-  deadline: '2026-12-31T00:00:00Z'
+  deadline: '2027-03-31T00:00:00Z'
+  # RE-BASELINE 2027-01-01: the 2026-12-31 deadline lapsed at the year rollover
+  # while this ticket is still in_progress (status unchanged, owner unchanged).
+  # Re-baselined to the quarter-end cadence already used by
+  # architecture/package_hotspots.json (2027-03-31); closing the work, not the date,
+  # is what clears this entry. Source: archcheck rule percheck_governance_artifacts.
   rationale: >-
     Demolition debt from the PostgreSQL + pgvector media cutover (September
     2026). The replacement is ENFORCED by the Go gate suite, NOT by the

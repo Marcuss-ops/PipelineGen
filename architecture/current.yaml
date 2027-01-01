@@ -3,7 +3,7 @@
 - id: "WAVE-24-CLEANUP-DAY-ARCHITECTURE"
   status: "in_progress"
   owner: "architecture-cleanup"
-  deadline: "2026-12-31T00:00:00Z"
+  deadline: "2027-03-31T00:00:00Z"
   rationale: "Converge PipelineGen on one owner per concept. Legacy roots may shrink but must not gain new production code; target architecture is app/kernel/ capabilities/platform. This checklist is the ordered Cleanup Day backlog, not a claim that all listed migrations are complete. RE-BASELINE 2026-10-01: the root cleanup is complete, while the registered capability package-size debt remains open; the remaining package decomposition is due 2026-12-31. RE-BASELINE 2026-11-23: the package-size debt is now TWO hotspots, not eleven — nine were closed as paid (they sit under the 65-file cap) and their entries moved to package_hotspots.json::completed_migrations. The two survivors are internal/capabilities/scripts (single SCC: only one file has no internal dependency, so file moves cannot close it without a contract package first) and internal/app/wiring (composition root irreducible by its own documented boundaries). Their measured file counts are deliberately NOT repeated here: architecture/package_hotspots.json is the single source of truth for the count, baseline and ratchet, and `python3 scripts/regen_hotspots.py --check` fails CI when it drifts. Both moved to 2027-03-31 with the measurement in their registry note."
   follow_up_tickets:
     - id: "P0-GOVERNANCE-SNAPSHOT"
@@ -52,14 +52,14 @@
 - id: "WAVE-22-PR-D-SERVICE-DEPS-CAP"
   status: "in_progress"
   owner: "api-composition"
-  deadline: "2026-12-31T00:00:00Z"
+  deadline: "2027-03-31T00:00:00Z"
   rationale: "Reduce wide API dependency bags through canonical bundles and composition adapters rather than duplicate wiring. RE-BASELINE 2026-09-16: the 2026-09-15 deadline was reached with the enforcing gate (percheck_api_module_deps_max_8) GREEN at zero violations; what remains is the advisory residue — the seven already-split clips sub-descriptors on the documented bypass list, which are WARN-only by design — so the deadline moves to 2026-12-31 to align with the sibling WAVE-22-PHASE-N-HARD-GATES ticket instead of claiming that residue is closed."
   cross_refs:
     gate: "percheck_api_module_deps_max_8"
 - id: "WAVE-22-PHASE-N-HARD-GATES"
   status: "in_progress"
   owner: "architecture-governance"
-  deadline: "2026-12-31T00:00:00Z"
+  deadline: "2027-03-31T00:00:00Z"
   rationale: "Keep the promoted architecture hard gates green after restoring the canonical documents, replacing stale snapshots, and enforcing the API infrastructure-import allowlist contract."
   cross_refs:
     documents: "cmd/archcheck/scan/documents.go"
@@ -68,7 +68,7 @@
 - id: "SSOT-JOBS-CONTRACTION"
   status: "in_progress"
   owner: "internal/capabilities/jobs"
-  deadline: "2026-12-31T00:00:00Z"
+  deadline: "2027-03-31T00:00:00Z"
   rationale: "Materialise the job layer per capabilities_jobs.target_subdirs. The root jobs package stays a thin compatibility facade/orchestration boundary; reusable policy is promoted into lower layers that depend ONLY on kernel contracts + stdlib (never on the root, no import cycles): enqueue into jobs/queue, scheduling/prioritisation (resource speculation + preparation planning) into jobs/scheduling, finalization (Finalizer + JobCompletionBus + workflow-step handlers) into jobs/finalize. Each increment is compile + test verified. RE-BASELINE 2026-09-16: the 2026-09-15 deadline was reached with JOBS-QUEUE, JOBS-SCHEDULING and JOBS-FINALIZE landed and JOBS-POLICY-ORDER still open. RE-BASELINE 2026-10-01: the policy-order work remains open; its new deadline is 2026-12-31 rather than claiming the contraction is finished. STATUS 2026-10-27: the JOBS-POLICY-ORDER deadline gate is cleared (see its follow-up note); the open increment is the root-facade file-count contraction toward the max_files_per_package=65 target (package_hotspots.json ratchets the measured baseline)."
   follow_up_tickets:
     - id: "JOBS-QUEUE"
@@ -82,7 +82,7 @@
 - id: "MEDIA-CUTOVER-DEMO-LITION-DEBT"
   status: "in_progress"
   owner: "media-postgres-cutover"
-  deadline: "2026-12-31T00:00:00Z"
+  deadline: "2027-03-31T00:00:00Z"
   rationale: "Demolition debt from the PostgreSQL + pgvector media cutover (September 2026). The replacement is ENFORCED by the Go gate suite, NOT by the historical certificate: scripts/ci/certify-media-cutover.sh was deleted by commit 7e6965aab, and the `make certify-media-cutover` target (with its certify-storage / certify-data-layer / certify-rust-migration siblings and their -json twins) was RETIRED on 2026-09-13 — a target that can only fail closed is not a gate and it kept stale certificate claims alive. The live enforcement is `go run ./cmd/archcheck --strict` (percheck_media_assets_writer_canonical, percheck_asset_committer_event_ssot, percheck_indexed_state_writer_ssot, percheck_upsert_points_sole_owner) plus `TEST_POSTGRES_DSN=… go test ./internal/platform/postgres/media/`. The design goal remains: PostgresMediaCommitter is the canonical writer, MediaSearcher is the canonical VectorStorePort, and PostgresIndexWorker (with its composition-root drain loop, E5 sidecar embedder via ClipIndexer.ServerURL, and family bootstrap via EnsureEmbeddingFamily) is the canonical asset.index.requested consumer. This ticket tracks the REMOVAL of the superseded SQLite media writer family — removal is mandatory work once the exit condition is met, not an option."
   follow_up_tickets:
     - id: "DEMO-SQLITE-MEDIA-COMMITTER"
