@@ -658,3 +658,46 @@ func BenchmarkClientGet(b *testing.B) {
 		}
 	}
 }
+
+func TestRetryCoalescesFailedJobAndRechecksState(t *testing.T) {
+	var mu sync.Mutex
+	posts := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		switch {
+		case r.Method == http.MethodGet && r.URL.Path == "/jobs/shared":
+			state := "failed"
+			if posts > 0 {
+				state = "pending"
+			}
+			_ = json.NewEncoder(w).Encode(map[string]string{"id": "shared", "state": state})
+		case r.Method == http.MethodPost && r.URL.Path == "/jobs/shared/retry":
+			posts++
+			w.WriteHeader(http.StatusOK)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+	client := New(srv.URL)
+	var wg sync.WaitGroup
+	for i := 0; i < 16; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if err := client.Retry(context.Background(), "shared"); err != nil {
+				t.Error(err)
+			}
+		}()
+	}
+	wg.Wait()
+	if err := client.Retry(context.Background(), "shared"); err != nil {
+		t.Fatal(err)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if posts != 1 {
+		t.Fatalf("retry POSTs=%d", posts)
+	}
+}

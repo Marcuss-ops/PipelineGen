@@ -12,6 +12,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/asset/detail"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/internal/platform/delivery"
 )
@@ -138,6 +139,18 @@ func CompileASSContentWithStyleAndCanvas(cues []detail.TimedCue, styleID string,
 	sb.WriteString("[Events]\n")
 	sb.WriteString("Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
 
+	// Reserve enough centiseconds for one delivery frame after splitting.
+	// Walk backwards first so a clipped tail borrows available space on
+	// its left, rather than escaping the requested source window.
+	minMS := int64((100*media.CanonicalFPSDen+media.CanonicalFPSNum-1)/media.CanonicalFPSNum) * 10
+	for i := len(expanded) - 1; i >= 0; i-- {
+		start, end := normalizeASSWindow(expanded[i].StartMs, expanded[i].EndMs)
+		if i+1 < len(expanded) {
+			end = min(end, expanded[i+1].StartMs)
+		}
+		expanded[i].StartMs = max(int64(0), min(start, end-minMS))
+		expanded[i].EndMs = end
+	}
 	var lastEndMs int64
 	for _, c := range expanded {
 		startMs, endMs := normalizeASSWindow(c.StartMs, c.EndMs)
@@ -147,9 +160,7 @@ func CompileASSContentWithStyleAndCanvas(cues []detail.TimedCue, styleID string,
 		if startMs < lastEndMs {
 			startMs = lastEndMs
 		}
-		if endMs <= startMs {
-			endMs = startMs + 10
-		}
+		endMs = max(endMs, startMs+minMS)
 		startStr := formatASSTime(startMs)
 		endStr := formatASSTime(endMs)
 		// Clean dialogue text from line breaks/returns to keep ASS format valid
@@ -553,6 +564,12 @@ func scanASS(content []byte) (assSectionReport, error) {
 			}
 			if startMs >= endMs {
 				return report, fmt.Errorf("start time >= end time at line %d", lineNum)
+			}
+			fps := media.DefaultAssemblyMediaContract().FPS
+			startFrame, _, _ := media.FrameCoverageMS(startMs, fps)
+			endFrame, _, valid := media.FrameCoverageMS(endMs, fps)
+			if !valid || endFrame <= startFrame {
+				return report, fmt.Errorf("ASS cue %d..%d has a zero/negative frame duration at line %d", startFrame, endFrame, lineNum)
 			}
 			if startMs < report.lastEndMs {
 				return report, fmt.Errorf("cues not sorted or overlap at line %d", lineNum)

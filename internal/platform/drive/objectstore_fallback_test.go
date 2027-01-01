@@ -251,3 +251,37 @@ func TestHTTPObjectStoreSource_RejectsNonContentAddress(t *testing.T) {
 		t.Fatal("a non sha256 address must be rejected before any HTTP call")
 	}
 }
+
+func TestDriveMismatchOnlyAcceptsVerifiedReplacement(t *testing.T) {
+	for _, valid := range []bool{true, false} {
+		content := []byte("canonical")
+		objects := &fakeObjectSource{content: content}
+		if !valid {
+			objects.content = []byte("also wrong")
+		}
+		m, err := NewCanonicalAssetMaterializer(&materializerReader{content: []byte("wrong revision")}, t.TempDir(), nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		m.WithObjectStore(objects)
+		req := MaterializeRequest{AssetID: "clip", DriveFileID: "drive", ExpectedSHA256: materializerHash(content), Extension: ".mp4"}
+		got, err := m.Materialize(context.Background(), req)
+		if objects.calls != 1 || objects.lastSHA != req.ExpectedSHA256 {
+			t.Fatal("wrong alternate address")
+		}
+		if !valid {
+			var mismatch *HashMismatch
+			if got != nil || !errors.As(err, &mismatch) {
+				t.Fatal("accepted bad replacement")
+			}
+			continue
+		}
+		if err != nil || got.SHA256 != req.ExpectedSHA256 {
+			t.Fatalf("bad recovery: %v", err)
+		}
+		cached, err := m.Materialize(context.Background(), req)
+		if err != nil || !cached.FromCache || objects.calls != 1 {
+			t.Fatal("verified replacement not reused")
+		}
+	}
+}

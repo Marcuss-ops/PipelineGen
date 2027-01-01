@@ -70,6 +70,17 @@ func (r *Runner) launchFixedMediaRenders(
 				if sink.OnDispatched != nil {
 					sink.OnDispatched()
 				}
+				// The renderer may report a failure and then return it. Share one
+				// sink per placement with the fallback for pre-dispatch errors.
+				onFailed := sink.OnFailed
+				if sink.OnFailed != nil {
+					var once sync.Once
+					var sinkErr error
+					onFailed = func(f contract.LocalizedRenderFailure) error {
+						once.Do(func() { sinkErr = sink.OnFailed(f) })
+						return sinkErr
+					}
+				}
 				if err := r.enqueueLocalizedRender(ctx, LocalizedRenderInput{
 					RunID: runID, InvalidateCache: req.Invalidates("render"), ParentJobID: exec.JobID, FinalJob: req.FinalJob, RequiredExtradataSHA256: finalJobRequiredExtradataSHA256(req),
 					JobID:   exec.JobID,
@@ -87,7 +98,7 @@ func (r *Runner) launchFixedMediaRenders(
 					SourceInMS:    sourceInMS, SourceOutMS: sourceOutMS, PlacementIndex: unit.ClipIndex,
 					FixedMedia: true,
 					OnRendered: sink.OnRendered,
-					OnFailed:   sink.OnFailed,
+					OnFailed:   onFailed,
 				}); err != nil {
 					// A fixed-media unit that cannot even be enqueued is a failed
 					// unit, never a silently missing render: report it through the
@@ -97,8 +108,8 @@ func (r *Runner) launchFixedMediaRenders(
 						zap.String("run_id", runID), zap.String("scene_id", scene.ID),
 						zap.String("clip_id", clipID), zap.String("language", string(lang)),
 						zap.Error(err))
-					if sink.OnFailed != nil {
-						_ = sink.OnFailed(contract.LocalizedRenderFailure{
+					if onFailed != nil {
+						_ = onFailed(contract.LocalizedRenderFailure{
 							SceneID: scene.ID, Language: lang, ClipID: clipID,
 							PlacementIndex: unit.ClipIndex, SourceInUS: sourceInMS * 1000, SourceOutUS: sourceOutMS * 1000,
 							ErrorCode: "LOCALIZED_RENDER_ENQUEUE_FAILED", Error: err.Error(),

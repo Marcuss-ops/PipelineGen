@@ -47,6 +47,10 @@ func NewSQLiteRunRepository(db *sql.DB, log *zap.Logger) (*SQLiteRunRepository, 
 }
 
 func (r *SQLiteRunRepository) Create(ctx context.Context, run *runport.GenerationRun) error {
+	return r.create(ctx, run, false)
+}
+
+func (r *SQLiteRunRepository) create(ctx context.Context, run *runport.GenerationRun, placeholder bool) error {
 	if run == nil || run.ID == "" {
 		return errors.New("scriptgeneration: Create requires a run with ID")
 	}
@@ -77,7 +81,7 @@ func (r *SQLiteRunRepository) Create(ctx context.Context, run *runport.Generatio
 	if err != nil {
 		return fmt.Errorf("scriptgeneration: create attempt: %w", err)
 	}
-	_, err = tx.ExecContext(ctx, `INSERT INTO run_observability (run_id,job_id,job_type,attempt_id,status,created_at,started_at,report_json,workflow_payload_json,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(run_id) DO UPDATE SET workflow_payload_json=excluded.workflow_payload_json,updated_at=excluded.updated_at`, run.ID, jobID, "script.generate", attemptID, status, formatTime(created), formatTime(created), "{}", string(body), formatTime(updated))
+	_, err = tx.ExecContext(ctx, `INSERT INTO run_observability (run_id,job_id,job_type,attempt_id,status,created_at,started_at,report_json,workflow_payload_json,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(run_id) DO UPDATE SET workflow_payload_json=excluded.workflow_payload_json,updated_at=excluded.updated_at WHERE ?=0`, run.ID, jobID, "script.generate", attemptID, status, formatTime(created), formatTime(created), "{}", string(body), formatTime(updated), placeholder)
 	if err != nil {
 		return fmt.Errorf("scriptgeneration: create run: %w", err)
 	}
@@ -100,12 +104,16 @@ func (r *SQLiteRunRepository) EnsureSubmissionRun(ctx context.Context, runID, jo
 	}
 	if run != nil {
 		if run.JobID != jobID {
+			if run.JobID == run.ID || run.JobID == "" || run.Request.Source.Type != "" {
+				return r.BindSubmissionJobID(ctx, runID, jobID)
+			}
+			// Only an incomplete legacy placeholder may be relinked.
 			return r.SetJobID(ctx, runID, jobID)
 		}
 		return nil
 	}
 	now := time.Now().UTC()
-	return r.Create(ctx, &runport.GenerationRun{
+	if err := r.create(ctx, &runport.GenerationRun{
 		ID:           runID,
 		JobID:        jobID,
 		Status:       runport.RunStatusPending,
@@ -113,7 +121,10 @@ func (r *SQLiteRunRepository) EnsureSubmissionRun(ctx context.Context, runID, jo
 		Request:      runport.GenerateRequest{IdempotencyKey: strings.TrimSpace(idempotencyKey)},
 		CreatedAt:    now,
 		UpdatedAt:    now,
-	})
+	}, true); err != nil {
+		return err
+	}
+	return r.BindSubmissionJobID(ctx, runID, jobID)
 }
 
 func (r *SQLiteRunRepository) SetJobID(ctx context.Context, runID, jobID string) error {
@@ -185,7 +196,7 @@ func (r *SQLiteRunRepository) GetByIdempotencyKey(ctx context.Context, key strin
 	if key == "" {
 		return nil, nil
 	}
-	return r.scan(ctx, `WHERE json_extract(workflow_payload_json,'$.request.idempotency_key')=? ORDER BY created_at DESC LIMIT 1`, key)
+	return r.scan(ctx, `WHERE attempt_id=run_id||':script' AND json_extract(workflow_payload_json,'$.request.idempotency_key')=? ORDER BY created_at DESC LIMIT 1`, key)
 }
 
 func (r *SQLiteRunRepository) UpdateStage(ctx context.Context, runID string, status runport.RunStatus, stage runport.Stage) error {
@@ -372,3 +383,41 @@ func parseTime(v string) (time.Time, error) {
 }
 
 var _ runport.RunRepository = (*SQLiteRunRepository)(nil)
+
+// GetSubmissionByJobID is the execution lookup. A worker's observation row
+// must never substitute for a not-yet-linked submission.
+func (r *SQLiteRunRepository) GetSubmissionByJobID(ctx context.Context, jobID string) (*runport.GenerationRun, error) {
+	if jobID == "" {
+		return nil, errors.New("scriptgeneration: submission job ID is required")
+	}
+	return r.scan(ctx, submissionRunPredicate+" ORDER BY created_at DESC LIMIT 1", jobID)
+}
+
+// BindSubmissionJobID closes the claim-before-link race without allowing
+// another job to take over an already bound run.
+func (r *SQLiteRunRepository) BindSubmissionJobID(ctx context.Context, runID, jobID string) error {
+	if runID == "" || jobID == "" {
+		return errors.New("scriptgeneration: missing binding identity")
+	}
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	now := formatTime(time.Now().UTC())
+	res, err := tx.ExecContext(ctx, `UPDATE run_observability SET job_id=?,updated_at=? WHERE run_id=? AND attempt_id=run_id||':script' AND job_id IN ('',run_id,?)`, jobID, now, runID, jobID)
+	if err != nil {
+		return err
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if n != 1 {
+		return fmt.Errorf("scriptgeneration: submission %s unavailable or already bound", runID)
+	}
+	if _, err = tx.ExecContext(ctx, `UPDATE job_attempts SET job_id=?,updated_at=? WHERE attempt_id=?`, jobID, now, runID+":script"); err != nil {
+		return err
+	}
+	return tx.Commit()
+}

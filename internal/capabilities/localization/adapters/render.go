@@ -16,7 +16,6 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/kernel/digest"
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
 	"go.uber.org/zap"
-	"go.uber.org/zap/zapcore"
 )
 
 // resolveOverlays seals a plan's REUSED overlay lineages into the compile
@@ -190,27 +189,12 @@ func (a *RenderPlanExecutor) logPhase(phase, planID string, fields ...zap.Field)
 // instead of scattering the failure across Info-level progress lines that an
 // operator had to join by hand.
 func (a *RenderPlanExecutor) logPhaseFailure(phase, planID string, fields ...zap.Field) {
-	if a != nil && !hasEndpointIncidentField(fields) {
-		a.breaker.Record(planID, phase)
-	}
 	all := append([]zap.Field{
 		zap.String("subsystem", "localization_render"),
 		zap.String("phase", phase),
 		zap.String("plan_revision", planID),
 	}, fields...)
 	a.log.Warn("clip.render.localization.failed", all...)
-}
-
-func hasEndpointIncidentField(fields []zap.Field) bool {
-	for _, field := range fields {
-		if field.Type != zapcore.ErrorType {
-			continue
-		}
-		if err, ok := field.Interface.(error); ok && IsEndpointIncident(err) {
-			return true
-		}
-	}
-	return false
 }
 
 // Execute maps the sealed render.RenderPlan + subtitle ASS into a concrete
@@ -272,7 +256,7 @@ func (a *RenderPlanExecutor) ExecuteExtended(ctx context.Context, plan render.Re
 	return a.execute(ctx, plan, subtitle, opts)
 }
 
-func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan, subtitle *localization.SubtitleAsset, opts localization.RenderOptions) (localization.RenderFacts, error) {
+func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan, subtitle *localization.SubtitleAsset, opts localization.RenderOptions) (facts localization.RenderFacts, executionErr error) {
 	if a == nil || a.renderer == nil {
 		return localization.RenderFacts{}, fmt.Errorf("localization: render plan executor not wired")
 	}
@@ -285,10 +269,28 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 		return localization.RenderFacts{}, fmt.Errorf("localization: render plan has no source manifest entry")
 	}
 	src := plan.Manifest[0]
-	if err := a.breaker.Allow(plan.Revision); err != nil {
+	runID := localization.RenderJobID(plan.Revision, subtitleSHA256(subtitle))
+	durationMS := plan.Timeline.DurationUS / 1000
+	if opts.VideoOnly || opts.RequiredExtradataSHA256 != "" {
+		if plan.Timeline.DurationUS%1000 != 0 {
+			durationMS++
+		}
+		fps := kernelmedia.DefaultAssemblyMediaContract().FPS
+		frames, wireMS, ok := kernelmedia.FrameCoverageMS(durationMS, fps)
+		if !ok {
+			return localization.RenderFacts{}, fmt.Errorf("%w: unrepresentable frame coverage", cliprender.ErrInvalidClipPlan)
+		}
+		// A different wire request must never collide with a completed short render.
+		if wireMS != durationMS || !fps.Equal(kernelmedia.FrameRate{Num: int(plan.FPSNumerator), Den: int(plan.FPSDenominator)}) {
+			runID += fmt.Sprintf(":coverage-v1:%d", frames)
+		}
+		durationMS = wireMS
+	}
+	if err := a.breaker.Allow(runID); err != nil {
 		a.logPhaseFailure("repeated_stall_skipped", plan.Revision, zap.Error(err))
 		return localization.RenderFacts{}, err
 	}
+	defer func() { a.breaker.recordPlanError(runID, executionErr) }()
 	if src.Path == "" || src.SHA256 == "" {
 		a.logPhaseFailure("validate_failed", plan.Revision, zap.String("reason", "incomplete_source"))
 		return localization.RenderFacts{}, fmt.Errorf("localization: render plan source is incomplete")
@@ -327,7 +329,11 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 	}
 	delivery.Width = a.profile.Width
 	delivery.Height = a.profile.Height
-	delivery.FPS = kernelmedia.FrameRate{Num: int(plan.FPSNumerator), Den: int(plan.FPSDenominator)}
+	// Variant certificates are validated on the assembly grid, even for
+	// source material recorded at a different cadence.
+	if !opts.VideoOnly && opts.RequiredExtradataSHA256 == "" {
+		delivery.FPS = kernelmedia.FrameRate{Num: int(plan.FPSNumerator), Den: int(plan.FPSDenominator)}
+	}
 	delivery.AudioCodec = a.profile.AudioCodec
 	delivery.AudioSampleRate = a.profile.SampleRate
 	delivery.AudioChannels = a.profile.Channels
@@ -372,11 +378,10 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 	// revision fingerprints the plan inputs (track + style), not the ASS bytes
 	// generated from them. A changed ASS must address a different remote job
 	// and a different cached artifact, never collide with a completed render.
-	runID := localization.RenderJobID(plan.Revision, subtitleSHA256(subtitle))
 	compileStart := time.Now()
 	clipPlan, err := cliprender.Compile(cliprender.CompileInput{
 		RunID:                   runID,
-		DurationMS:              plan.Timeline.DurationUS / 1000,
+		DurationMS:              durationMS,
 		Source:                  &cliprender.MaterializedAsset{AssetID: src.AssetID, LocalPath: src.Path, SHA256: src.SHA256},
 		Watermark:               opts.Watermark,
 		WatermarkSpec:           opts.WatermarkSpec,
@@ -511,7 +516,7 @@ func (a *RenderPlanExecutor) execute(ctx context.Context, plan render.RenderPlan
 		zap.Bool("certified_digest_reused", certifiedDigest),
 	)
 	totalMS := compileMS + renderMS + hashMS
-	a.breaker.Reset(plan.Revision)
+	a.breaker.Reset(runID)
 	a.log.Info("clip.render.localization.completed",
 		zap.String("subsystem", "localization_render"),
 		zap.String("plan_revision", plan.Revision),

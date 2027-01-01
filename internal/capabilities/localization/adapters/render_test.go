@@ -84,7 +84,10 @@ func (f *fakeLocatorOnlyExecutor) Settle(context.Context, cliprender.ClipRenderP
 // render: 10s of source at 30fps with a burn (re-encode) execution policy.
 func appTestRenderPlan(t *testing.T, srcPath, srcSHA, outPath string) render.RenderPlan {
 	t.Helper()
-	durationUS := int64(10 * 1000 * 1000) // 10s
+	return appTestRenderWindow(t, srcPath, srcSHA, outPath, 10_000_000)
+}
+func appTestRenderWindow(t *testing.T, srcPath, srcSHA, outPath string, durationUS int64) render.RenderPlan {
+	t.Helper()
 	timeline := audio.CanonicalTimeline{
 		Version:    audio.TimelineVersion,
 		DurationUS: durationUS,
@@ -751,5 +754,53 @@ func TestLocalizationRenderPlanExecutor_IncompleteOverlayLineageFailsClosed(t *t
 	}
 	if exec.submits != 0 {
 		t.Fatalf("no render may be submitted, got %d submits", exec.submits)
+	}
+}
+
+func TestVideoOnlyCoverageAndBreakerIdentity(t *testing.T) {
+	dir := t.TempDir()
+	src := filepath.Join(dir, "src.mp4")
+	if err := os.WriteFile(src, []byte("test-source"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	hash, _, err := digest.SHA256File(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plan := appTestRenderWindow(t, src, hash, filepath.Join(dir, "out.mp4"), 25967000)
+	exec := &fakeLocalizationRenderExecutor{err: cliprender.ErrInvalidClipPlan}
+	adapter := NewRenderPlanExecutor(exec, mediaexec.VideoProfile{}, zap.NewNop())
+	sub := appTestSubtitle(t)
+	run := func() error {
+		_, err := adapter.ExecuteExtended(context.Background(), plan, sub, localization.RenderOptions{VideoOnly: true})
+		return err
+	}
+	for i := 0; i < 2; i++ {
+		if err := run(); !errors.Is(err, cliprender.ErrInvalidClipPlan) {
+			t.Fatal(err)
+		}
+	}
+	got := exec.gotPlan
+	n, err := cliprender.PlanFrameCount(got)
+	if err != nil || n != 624 || got.DurationMS != 26000 || got.Output.FPSNum != 24 || !strings.Contains(got.RunID, ":coverage-v1:624") {
+		t.Fatalf("count=%d duration=%d id=%s err=%v", n, got.DurationMS, got.RunID, err)
+	}
+	for i := 0; i < 5; i++ {
+		if !errors.Is(run(), ErrRepeatedRenderStall) {
+			t.Fatal("expected blocked render")
+		}
+	}
+	if exec.submits != 2 {
+		t.Fatal(exec.submits)
+	}
+	sub.SHA256 = strings.Repeat("a", 64)
+	exec.err = errors.New("ipc render prepared stall")
+	for i := 0; i < 3; i++ {
+		if !errors.Is(run(), exec.err) {
+			t.Fatal("endpoint incident blocked new variant")
+		}
+	}
+	if exec.submits != 5 || got.RunID == exec.gotPlan.RunID {
+		t.Fatal("different subtitle identity lost")
 	}
 }

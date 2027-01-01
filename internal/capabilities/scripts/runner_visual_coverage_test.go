@@ -124,3 +124,32 @@ func TestValidateNarrationVisualCoverageExemptsStockAndFixedMedia(t *testing.T) 
 		t.Fatalf("stock-marked clip scene rejected: %v", err)
 	}
 }
+
+func TestMeasuredNarrationCoverageRegression(t *testing.T) {
+	for _, r := range [][2]int64{
+		{49944, 45000},
+		{54888, 45000},
+		{49944, 45000},
+		{15192, 14000},
+		{24480, 24000},
+		{8616, 8000},
+		{13056, 13000},
+		{24480, 24000},
+		{23616, 23000},
+		{11712, 11000},
+		{13200, 12000},
+		{12552, 12000},
+	} {
+		scene := clipBoundNarrationScene()
+		scene.Clip.DurationUS = r[1] * 1000
+		if err := validateNarrationVisualCoverage(scene, r[0]); err == nil || !strings.Contains(err.Error(), "TTS_DURATION_EXCEEDS_CLIP_SOURCE") {
+			t.Fatal(r, err)
+		} else if deriveErrorCode(err, StageGeneratingVoiceovers) != "TTS_DURATION_EXCEEDS_CLIP_SOURCE" {
+			t.Fatal("lost coverage code")
+		}
+		scene.Clip.DurationUS = r[0] * 1000
+		if err := validateNarrationVisualCoverage(scene, r[0]); err != nil {
+			t.Fatal(r, err)
+		}
+	}
+}

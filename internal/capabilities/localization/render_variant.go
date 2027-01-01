@@ -2,6 +2,7 @@ package localization
 
 import (
 	"fmt"
+	"math"
 	"strings"
 
 	kernelmedia "github.com/Marcuss-ops/PipelineGen/internal/kernel/media"
@@ -27,19 +28,11 @@ func expectedVideoProfileID(plan LocalizedClipPlan) string {
 // requiredFrameCount is the minimum frame count a byte variant must contain for
 // the plan's render window at the certified assembly cadence.
 func requiredFrameCount(plan LocalizedClipPlan) int64 {
-	if plan.DurationMS <= 0 {
-		return 0
+	frames, _, ok := kernelmedia.FrameCoverageMS(plan.DurationMS, kernelmedia.DefaultAssemblyMediaContract().FPS)
+	if !ok && plan.DurationMS > 0 {
+		return math.MaxInt64
 	}
-	fps := kernelmedia.DefaultAssemblyMediaContract().FPS
-	if fps.Num <= 0 || fps.Den <= 0 {
-		return 0
-	}
-	num := plan.DurationMS * int64(fps.Num)
-	den := int64(1000) * int64(fps.Den)
-	if num <= 0 || den <= 0 {
-		return 0
-	}
-	return (num + den - 1) / den
+	return frames
 }
 
 func normalizeRequiredExtradata(value string) string {

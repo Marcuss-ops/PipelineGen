@@ -289,63 +289,68 @@ func checkPipelineCtx(ctx context.Context, logger *zap.Logger, phase string) err
 	return nil
 }
 
-// loadRunForJob resolves the canonical run for this job through the run
-// ledger, repairs the job_id correlation when a fast worker claimed the job
-// before the submission transaction persisted it, and advances a fresh run to
-// the running stage. A nil repo returns nil: the ledger is optional here.
-func (h *GenerateJobHandler) loadRunForJob(ctx context.Context, j *job.Job) *scriptgen.GenerationRun {
+// loadRunForJob distinguishes a missing linkage from an unavailable store.
+// Only the canonical submission owns an executable request.
+func (h *GenerateJobHandler) loadRunForJob(ctx context.Context, j *job.Job) (*scriptgen.GenerationRun, error) {
 	if h.runRepo == nil {
-		return nil
+		return nil, nil
 	}
-	run, lookupErr := h.runRepo.GetByJobID(ctx, j.ID)
-	noteRunLedgerFailure(h.log, "get_by_job_id", j.ID, lookupErr)
-	if run == nil && j != nil && j.CorrelationID != "" {
-		run = h.recoverRunByIdempotencyKey(ctx, j)
+	lookup := h.runRepo.GetByJobID
+	if strict, ok := h.runRepo.(interface {
+		GetSubmissionByJobID(context.Context, string) (*scriptgen.GenerationRun, error)
+	}); ok {
+		lookup = strict.GetSubmissionByJobID
 	}
-	// The HTTP starter creates the run before the job is committed; the
-	// worker is the owner of the execution lifecycle thereafter. Only a fresh
-	// run starts at scene generation. On retries, preserve the durable stage:
-	// replacing CORE_READY (or a failed-stage checkpoint) here makes
-	// ExecuteWithContext replay completed work, including voiceover and overlay
-	// rendering.
-	if run != nil && run.Status == scriptgen.RunStatusPending && h.runRepo != nil {
-		noteRunLedgerFailure(h.log, "stage_running", run.ID,
-			h.runRepo.UpdateStage(ctx, run.ID, scriptgen.RunStatusRunning, scriptgen.StageGeneratingSceneText))
+	run, err := lookup(ctx, j.ID)
+	if err != nil {
+		return nil, fmt.Errorf("lookup submission: %w", err)
 	}
-	return run
+	if run == nil && j.CorrelationID != "" {
+		finder, ok := h.runRepo.(interface {
+			GetByIdempotencyKey(context.Context, string) (*scriptgen.GenerationRun, error)
+		})
+		if !ok {
+			return nil, nil
+		}
+		run, err = finder.GetByIdempotencyKey(ctx, j.CorrelationID)
+		if err != nil {
+			return nil, fmt.Errorf("lookup correlated submission: %w", err)
+		}
+		if run == nil {
+			return nil, nil
+		}
+		if run.JobID != "" && run.JobID != run.ID && run.JobID != j.ID {
+			return nil, fmt.Errorf("submission %s belongs to another job", run.ID)
+		}
+		if run.JobID != j.ID {
+			switch setter := h.runRepo.(type) {
+			case interface {
+				BindSubmissionJobID(context.Context, string, string) error
+			}:
+				err = setter.BindSubmissionJobID(ctx, run.ID, j.ID)
+			case interface {
+				SetJobID(context.Context, string, string) error
+			}:
+				err = setter.SetJobID(ctx, run.ID, j.ID)
+			default:
+				return nil, fmt.Errorf("cannot bind submission %s", run.ID)
+			}
+			if err != nil {
+				return nil, fmt.Errorf("bind submission: %w", err)
+			}
+			run.JobID = j.ID
+		}
+	}
+	if h.durableRunner == nil {
+		h.startPendingRun(ctx, run)
+	}
+	return run, nil
 }
 
-// recoverRunByIdempotencyKey resolves the run by the durable Idempotency-Key
-// correlation. The submission transaction commits the job before the HTTP
-// handler can persist the canonical run job_id, so a fast worker may claim
-// this job in the small correlation window; the submission service mirrors
-// Idempotency-Key into job.CorrelationID, which is the deterministic
-// fallback instead of bypassing the canonical run ledger.
-func (h *GenerateJobHandler) recoverRunByIdempotencyKey(ctx context.Context, j *job.Job) *scriptgen.GenerationRun {
-	finder, ok := h.runRepo.(interface {
-		GetByIdempotencyKey(context.Context, string) (*scriptgen.GenerationRun, error)
-	})
-	if !ok {
-		return nil
+func (h *GenerateJobHandler) startPendingRun(ctx context.Context, run *scriptgen.GenerationRun) {
+	if run != nil && run.Status == scriptgen.RunStatusPending {
+		noteRunLedgerFailure(h.log, "stage_running", run.ID, h.runRepo.UpdateStage(ctx, run.ID, scriptgen.RunStatusRunning, scriptgen.StageGeneratingSceneText))
 	}
-	run, idemErr := finder.GetByIdempotencyKey(ctx, j.CorrelationID)
-	noteRunLedgerFailure(h.log, "get_by_idempotency_key", j.CorrelationID, idemErr)
-	if run == nil || run.JobID != "" {
-		return run
-	}
-	setter, ok := h.runRepo.(interface {
-		SetJobID(context.Context, string, string) error
-	})
-	if !ok {
-		return run
-	}
-	// Best-effort self-healing: the worker already has the authoritative job
-	// ID, so close the race for retries and GET /full without changing
-	// execution semantics. The write is still surfaced when it fails: a lost
-	// correlation is a searchable defect, not an unknown one.
-	noteRunLedgerFailure(h.log, "set_job_id", run.ID, setter.SetJobID(ctx, run.ID, j.ID))
-	run.JobID = j.ID
-	return run
 }
 
 // Handle is the queue-worker entry point. It decodes the envelope
@@ -363,7 +368,10 @@ func (h *GenerateJobHandler) Handle(
 	if err := checkPipelineCtx(ctx, h.log, "handler-entry"); err != nil {
 		return nil, err
 	}
-	run := h.loadRunForJob(ctx, j)
+	run, lookupErr := h.loadRunForJob(ctx, j)
+	if lookupErr != nil {
+		return nil, lookupErr
+	}
 
 	env, err := domainScript.DecodeEnvelopeV2(j.Payload)
 	if err != nil {
@@ -406,6 +414,14 @@ func (h *GenerateJobHandler) Handle(
 			zap.String("preset", string(env.Preset)),
 			zap.Int("items", len(env.Items)))
 	}
+	if h.durableRunner != nil && run != nil {
+		if len(env.Items) == 1 && run.Request.Source.Type == "" && run.Status == scriptgen.RunStatusPending && run.CurrentStage == scriptgen.StageNormalizing && time.Since(run.CreatedAt) < time.Minute {
+			return nil, job.DeferredAfter(2*time.Second, "waiting for canonical submission request")
+		}
+		if len(env.Items) != 1 {
+			h.startPendingRun(ctx, run)
+		}
+	}
 	// A single final-job request with several output languages is one API/job
 	// submission, but its videos are separate durable runs. Keep the run and
 	// render lifecycle independent per target, and execute them in the caller's
@@ -413,6 +429,12 @@ func (h *GenerateJobHandler) Handle(
 	if len(env.Items) == 1 && env.FinalJob && len(env.Items[0].Output.Languages) > 1 {
 		if run == nil {
 			return nil, fmt.Errorf("multilingual final job requires its durable parent run")
+		}
+		if h.durableRunner != nil {
+			if _, err := buildDurableRunRequest(env, run); err != nil {
+				return nil, err
+			}
+			h.startPendingRun(ctx, run)
 		}
 		return h.executeFinalJobLanguageRuns(ctx, j, run, tools)
 	}
@@ -437,9 +459,10 @@ func (h *GenerateJobHandler) Handle(
 	if h.durableRunner != nil && len(env.Items) == 1 && run != nil {
 		runRequest, buildErr := buildDurableRunRequest(env, run)
 		if buildErr != nil {
-			noteRunLedgerFailure(h.log, "fail_run", run.ID, h.runRepo.FailRun(ctx, scriptgen.FailRunInput{RunID: run.ID, FailedStage: scriptgen.StageCompilingAudio, ErrorCode: "INVALID_GENERATION_REQUEST", ErrorMessage: buildErr.Error()}))
+			noteRunLedgerFailure(h.log, "fail_run", run.ID, h.runRepo.FailRun(ctx, scriptgen.FailRunInput{RunID: run.ID, FailedStage: scriptgen.StageNormalizing, ErrorCode: "INVALID_GENERATION_REQUEST", ErrorMessage: buildErr.Error()}))
 			return nil, fmt.Errorf("generate job handler: build durable request: %w", buildErr)
 		}
+		h.startPendingRun(ctx, run)
 		parentLink := job.ParentLinkFromPayload(j.Payload)
 		execution := scriptgen.ExecutionContext{
 			RootJobID:     run.ID,

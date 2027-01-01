@@ -430,3 +430,19 @@ func TestClassifyRunFailure_VSPreflightCodesAreDeterministic(t *testing.T) {
 		}
 	}
 }
+
+func TestFailureClassSeparatesCoverageAndInfrastructure(t *testing.T) {
+	for _, code := range []string{"RENDER_PROGRESS_STALLED", "RENDER_PREPARED_STALL", "RENDER_IPC_STALLED", "GPU_DRIVER_MISMATCH", "RENDER_DETAIL_MISSING", "RENDER_ENDPOINT_UNAVAILABLE", "RENDER_NATIVE_TIMING_MISSING"} {
+		if got := classifyRunFailure("RENDERING_VIDEO", code, "failed (parallel render failures: LOCALIZED_RENDER_REPEATED_STALL)"); got != job.FailureInfrastructure {
+			t.Errorf("%s=%v", code, got)
+		}
+	}
+	for _, code := range []string{"SUBTITLE_EMPTY_FRAME_RANGE", "MEDIA_LOCATION_HASH_MISMATCH", "RENDER_FRAME_SHORTFALL", "TTS_DURATION_EXCEEDS_CLIP_SOURCE"} {
+		if got := classifyRunFailure("", code, ""); got != job.FailureDeterministic {
+			t.Errorf("%s=%v", code, got)
+		}
+	}
+	if got := classifyRunFailure("GENERATING_VOICEOVERS", "VOICEOVER_FAILED", "tts provider failed"); got != job.FailureProvider {
+		t.Fatal(got)
+	}
+}

@@ -267,3 +267,24 @@ func TestCompileASSContent_CustomShadowOpacityEncodesAlpha(t *testing.T) {
 		t.Fatalf("expected opacity 1.0 -> alpha 00 BackColour, got:\n%s", content)
 	}
 }
+
+func TestASSTailSurvivesFrameQuantization(t *testing.T) {
+	cues := []detail.TimedCue{{StartMs: 10940, EndMs: 13780, Text: "primo"}, {StartMs: 13960, EndMs: 14000, Text: "secondo"}}
+	content, err := CompileASSContent(cues, "shorts-v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(content, "0:00:13.95,0:00:14.00") || strings.Count(content, "Dialogue:") != 2 {
+		t.Fatal(content)
+	}
+	if err := ValidateASSContent([]byte(content), 14000); err != nil {
+		t.Fatal(err)
+	}
+	old := strings.Replace(content, "0:00:13.95", "0:00:13.96", 1)
+	if err := ValidateASSContent([]byte(old), 14000); err == nil || !strings.Contains(err.Error(), "336..336") {
+		t.Fatalf("uncaught cue: %v", err)
+	}
+	if cues[1].StartMs != 13960 {
+		t.Fatal("modified original cue")
+	}
+}

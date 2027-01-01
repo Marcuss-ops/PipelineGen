@@ -132,20 +132,26 @@ func TestSubtitleArtifactMatches(t *testing.T) {
 		ClipContentHash: "clip",
 	}
 	current := &detail.SubtitleArtifact{
-		Status:          detail.SubtitleStatusReady,
-		IsCurrent:       true,
-		TextHash:        "text",
-		CuesHash:        "cues",
-		StyleVersion:    "style",
-		ClipDurationMs:  1000,
-		ClipContentHash: "clip",
-		DriveFileID:     "drive-id",
-		DriveURL:        "https://drive.example/x",
+		Status:           detail.SubtitleStatusReady,
+		IsCurrent:        true,
+		TextHash:         "text",
+		CuesHash:         "cues",
+		GeneratorVersion: ASSCompilerVersion,
+		StyleVersion:     "style",
+		ClipDurationMs:   1000,
+		ClipContentHash:  "clip",
+		DriveFileID:      "drive-id",
+		DriveURL:         "https://drive.example/x",
 	}
 
 	if !subtitleArtifactMatches(current, in, "text", "cues") {
 		t.Fatal("matching artifact was rejected")
 	}
+	current.GeneratorVersion = "ass-compiler-v3"
+	if subtitleArtifactMatches(current, in, "text", "cues") {
+		t.Fatal("stale compiler accepted")
+	}
+	current.GeneratorVersion = ASSCompilerVersion
 	if subtitleArtifactMatches(nil, in, "text", "cues") {
 		t.Fatal("nil artifact matched")
 	}
@@ -252,7 +258,7 @@ func TestBuildSubtitleArtifact(t *testing.T) {
 	if art.Format != detail.SubtitleFormatASS || art.Status != detail.SubtitleStatusReady || !art.IsCurrent {
 		t.Fatalf("artifact format/status = %+v", art)
 	}
-	if art.GeneratorVersion != "vidrush-ass-v2" || art.CuesHash != "cues-hash" || art.ContentSHA256 != "file-hash" {
+	if art.GeneratorVersion != ASSCompilerVersion || art.CuesHash != "cues-hash" || art.ContentSHA256 != "file-hash" {
 		t.Fatalf("artifact provenance = %+v", art)
 	}
 }

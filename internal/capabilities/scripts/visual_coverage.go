@@ -86,9 +86,21 @@ func validateNarrationVisualCoverage(scene contract.Scene, audioDurationMS int64
 	if clip := renderunits.PrimaryVisualClip(scene); clip != nil {
 		clipID = clip.ID
 	}
-	return fmt.Errorf(
+	return &NarrationCoverageError{scene.ID, clipID, audioDurationMS, availableMS}
+}
+
+type NarrationCoverageError struct {
+	SceneID, ClipID      string
+	AudioMS, AvailableMS int64
+}
+
+func (e *NarrationCoverageError) StableFailureCode() string {
+	return "TTS_DURATION_EXCEEDS_CLIP_SOURCE"
+}
+func (e *NarrationCoverageError) Error() string {
+	return fmt.Sprintf(
 		"TTS_DURATION_EXCEEDS_CLIP_SOURCE: scene %q clip %q narration is %dms but bound source window covers only %dms (single-frame tolerance %dms); bind a certified stock_pool/stock_binding, add more clips, or split the scene",
-		scene.ID, clipID, audioDurationMS, availableMS, visualCoverageToleranceMS)
+		e.SceneID, e.ClipID, e.AudioMS, e.AvailableMS, visualCoverageToleranceMS)
 }
 
 // resolveEstimatedNarrationWindow replaces a speech-derived placeholder

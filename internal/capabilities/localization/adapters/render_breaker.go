@@ -3,8 +3,10 @@ package adapters
 import (
 	"errors"
 	"fmt"
-	"strings"
 	"sync"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
 )
 
 // ErrRepeatedRenderStall is returned when the same sealed plan has already
@@ -22,18 +24,7 @@ func IsEndpointIncident(err error) bool {
 	if err == nil {
 		return false
 	}
-	msg := strings.ToLower(err.Error())
-	for _, marker := range []string{
-		"ipc render prepared stall",
-		"remained prepared",
-		"no healthy lane",
-		"daemon lane unavailable",
-	} {
-		if strings.Contains(msg, marker) {
-			return true
-		}
-	}
-	return false
+	return renderqueue.IncidentCode(err.Error()) != ""
 }
 
 type renderFailureBreaker struct {
@@ -74,9 +65,14 @@ func (b *renderFailureBreaker) Record(planID, phase string) {
 			b.fails = make(map[string]int)
 			b.last = make(map[string]string)
 			b.entries = 0
-		} else {
-			b.entries++
 		}
+		b.entries++
+	}
+	if b.fails[planID] >= maxRenderFailuresPerPlan {
+		return
+	}
+	if b.last[planID] != phase {
+		b.fails[planID] = 0
 	}
 	b.fails[planID]++
 	b.last[planID] = phase
@@ -94,5 +90,20 @@ func (b *renderFailureBreaker) Reset(planID string) {
 		delete(b.fails, planID)
 		delete(b.last, planID)
 		b.entries--
+	}
+}
+
+// Only typed, reproducible input errors consume the sealed plan budget.
+// A backend fault, cancelled admission or lack of telemetry says nothing
+// about whether the same plan can succeed on a healthy worker.
+func (b *renderFailureBreaker) recordPlanError(id string, err error) {
+	if err == nil {
+		return
+	}
+	for _, cause := range []error{cliprender.ErrInvalidClipPlan, cliprender.ErrClipPlanDrift, cliprender.ErrUnsupportedContract} {
+		if errors.Is(err, cause) {
+			b.Record(id, cause.Error())
+			return
+		}
 	}
 }

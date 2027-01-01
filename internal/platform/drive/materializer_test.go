@@ -3,6 +3,7 @@ package drive
 import (
 	"context"
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -371,6 +372,10 @@ func TestCanonicalAssetMaterializer_HashMismatchDoesNotPublishArtifact(t *testin
 	})
 	if err == nil {
 		t.Fatal("hash mismatch should fail")
+	}
+	var mismatch *HashMismatch
+	if !errors.As(err, &mismatch) || mismatch.Expected != wrongExpected || mismatch.Actual != materializerHash(content) || mismatch.StableFailureCode() != "MEDIA_LOCATION_HASH_MISMATCH" {
+		t.Fatalf("lost hash evidence: %v", err)
 	}
 	final := filepath.Join(scratch, "assets", wrongExpected, "source.png")
 	if _, statErr := os.Stat(final); !os.IsNotExist(statErr) {

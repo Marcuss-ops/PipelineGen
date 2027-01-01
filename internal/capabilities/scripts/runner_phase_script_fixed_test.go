@@ -512,3 +512,44 @@ func TestGeneratedSceneStillRendersWhenSubtitlesDisabled(t *testing.T) {
 		t.Fatalf("expected render units = %d, want 1 when subtitles are enabled", got)
 	}
 }
+
+type fixedFailureEnqueuer struct{}
+
+func (fixedFailureEnqueuer) EnqueueLocalizedRender(_ context.Context, in LocalizedRenderInput) error {
+	if in.ClipID == "first" {
+		if err := in.OnFailed(LocalizedRenderFailure{ClipID: in.ClipID, ErrorCode: "LOCALIZED_RENDER_FAILED", Error: "renderer failed"}); err != nil {
+			return err
+		}
+	}
+	return context.DeadlineExceeded
+}
+
+func TestFixedMediaFailureRecordedOncePerPlacement(t *testing.T) {
+	r := NewRunner(newInMemRunRepository(), newStubTextGenerator(nil), newStubTranslator(), &entityTimelineVoiceoverGenerator{})
+	r.SetLogger(zap.NewNop())
+	r.SetLocalizedRenderEnqueuer(fixedFailureEnqueuer{})
+	req := defaultTestRequest()
+	req.Source.Type = SourceText
+	req.SourceLanguage = "it"
+	req.Languages = nil
+	req.Render.Enabled = true
+	req.Render.Subtitles = &scriptpkg.VideoSubtitlesSpec{Enabled: true}
+	scene := Scene{ID: "intro", Role: scriptpkg.SceneRoleOpening, ExecutionMode: scriptpkg.SceneExecutionFixedMedia, Text: map[Language]string{"it": "Test"}, Clips: []*ClipReference{{ID: "first", DurationUS: 5000000}, {ID: "second", DurationUS: 5000000}}}
+	scene.Clip = scene.Clips[0]
+	var wg sync.WaitGroup
+	failures := make(chan LocalizedRenderFailure, 4)
+	phase := make(chan error, 4)
+	r.launchFixedMediaRenders(context.Background(), "run", req, scriptpkg.ArtifactRoutingContext{}, ExecutionContext{JobID: "job"}, scene, &wg, phase, fixedMediaRenderSink{OnFailed: func(f LocalizedRenderFailure) error { failures <- f; return nil }})
+	wg.Wait()
+	close(failures)
+	if len(failures) != 2 || len(phase) != 2 {
+		t.Fatalf("reports=%d phase errors=%d", len(failures), len(phase))
+	}
+	codes := map[string]string{}
+	for f := range failures {
+		codes[f.ClipID] = f.ErrorCode
+	}
+	if codes["first"] != "LOCALIZED_RENDER_FAILED" || codes["second"] != "LOCALIZED_RENDER_ENQUEUE_FAILED" {
+		t.Fatal(codes)
+	}
+}

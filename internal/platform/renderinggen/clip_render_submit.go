@@ -105,7 +105,7 @@ func (e *ClipRenderExecutor) submit(ctx context.Context, plan cliprender.ClipRen
 		observability.RenderSubmitIdentityTotal.WithLabelValues(reason).Inc()
 		existing, getErr := e.queue.Get(ctx, renderJobID)
 		if getErr != nil {
-			return "", fmt.Errorf("renderinggen clip executor: submit: %w", submitErr)
+			return "", fmt.Errorf("renderinggen clip executor: reconcile %s after %v: %w", renderJobID, submitErr, getErr)
 		}
 		if existing.State == renderqueue.RenderQueueStateCancelled {
 			// A cancelled row is a terminal tombstone: resubmitting it replays a

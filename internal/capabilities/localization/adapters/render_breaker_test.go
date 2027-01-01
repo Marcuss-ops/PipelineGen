@@ -2,7 +2,11 @@ package adapters
 
 import (
 	"errors"
+	"sync"
 	"testing"
+
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/cliprender"
+	"go.uber.org/zap"
 )
 
 func TestRenderFailureBreakerStopsThirdIdenticalAttempt(t *testing.T) {
@@ -11,7 +15,7 @@ func TestRenderFailureBreakerStopsThirdIdenticalAttempt(t *testing.T) {
 	if err := breaker.Allow(plan); err != nil {
 		t.Fatalf("first attempt blocked: %v", err)
 	}
-	breaker.Record(plan, "render_start")
+	breaker.Record(plan, "encoder_open")
 	if err := breaker.Allow(plan); err != nil {
 		t.Fatalf("second attempt blocked: %v", err)
 	}
@@ -56,5 +60,46 @@ func TestEndpointIncidentDoesNotPoisonDeterministicBreaker(t *testing.T) {
 	b.Record("plan-1", "compile_failed")
 	if err := b.Allow("plan-1"); !errors.Is(err, ErrRepeatedRenderStall) {
 		t.Fatalf("second identical failure must trip breaker, got %v", err)
+	}
+}
+
+func TestSkippedAttemptsPreserveRootFailure(t *testing.T) {
+	b := newRenderFailureBreaker()
+	a := &RenderPlanExecutor{breaker: b, log: zap.NewNop()}
+	b.Record("plan", "render_failed")
+	b.Record("plan", "render_failed")
+	for i := 0; i < 5; i++ {
+		err := b.Allow("plan")
+		if err == nil {
+			t.Fatal("expected blocked attempt")
+		}
+		a.logPhaseFailure("repeated_stall_skipped", "plan", zap.Error(err))
+	}
+	if b.fails["plan"] != 2 || b.last["plan"] != "render_failed" {
+		t.Fatalf("unexpected breaker state: %v", b.Allow("plan"))
+	}
+}
+
+func TestBreakerOnlyCountsMatchingPlanFaults(t *testing.T) {
+	b := newRenderFailureBreaker()
+	for _, e := range []error{errors.New("ipc render stalled"), errors.New("gpu_admission_failed"), cliprender.ErrBackendUnavailable, cliprender.ErrRenderStalled} {
+		b.recordPlanError("p", e)
+	}
+	if b.entries != 0 {
+		t.Fatal("infrastructure poisoned breaker")
+	}
+	b.recordPlanError("p", cliprender.ErrInvalidClipPlan)
+	b.recordPlanError("p", cliprender.ErrClipPlanDrift)
+	if b.Allow("p") != nil {
+		t.Fatal("different failures counted together")
+	}
+	var wg sync.WaitGroup
+	for i := 0; i < 20; i++ {
+		wg.Add(1)
+		go func() { defer wg.Done(); b.recordPlanError("p", cliprender.ErrClipPlanDrift) }()
+	}
+	wg.Wait()
+	if b.fails["p"] != 2 || b.Allow("p") == nil || b.Allow("p:ass:other") != nil {
+		t.Fatal("incorrect failure budget")
 	}
 }

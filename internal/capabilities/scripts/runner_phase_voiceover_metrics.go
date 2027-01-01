@@ -4,13 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"sort"
 	"strings"
 	"sync"
 	"time"
-
-	"go.uber.org/zap"
 
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
@@ -18,7 +15,9 @@ import (
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
+	concurrent "github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
 	"github.com/Marcuss-ops/PipelineGen/pkg/retry"
+	"go.uber.org/zap"
 )
 
 func (r *Runner) projectVoiceoverMetrics(ctx context.Context, renderCtx context.Context, renderCancel context.CancelFunc, runID string, req contract.GenerateRequest, routing kernelscript.ArtifactRoutingContext, exec ExecutionContext, mode capabilityaudio.AudioMode, result *contract.GenerateResult, work []voiceoverWork, dbCacheHits int, renderWg *sync.WaitGroup, renderErrors chan error, voiceoverStep ExecutionStep, renderClock *localizedRenderClock, deferred *bool) bool {
@@ -368,22 +367,21 @@ func (r *Runner) finishLocalizedRenderJoin(ctx context.Context, join *localizedR
 		// in the diagnostic, but select one stable primary cause and persist one
 		// step/run transition. Otherwise N parallel callbacks spend N run retries.
 		sort.SliceStable(renderFailures, func(i, j int) bool {
+			iCancelled, jCancelled := errors.Is(renderFailures[i], context.Canceled), errors.Is(renderFailures[j], context.Canceled)
+			if iCancelled != jCancelled {
+				return !iCancelled
+			}
 			iTransient, jTransient := retry.IsTransient(renderFailures[i]), retry.IsTransient(renderFailures[j])
 			if iTransient != jTransient {
 				return !iTransient // deterministic causes take precedence over retryable siblings
 			}
 			return renderFailures[i].Error() < renderFailures[j].Error()
 		})
-		primary := renderFailures[0]
-		if len(renderFailures) > 1 {
-			var details strings.Builder
-			for i, failure := range renderFailures {
-				if i > 0 {
-					details.WriteString("; ")
-				}
-				details.WriteString(failure.Error())
+		primary := summarizeRenderFailures(renderFailures)
+		for _, failure := range renderFailures {
+			if r.log != nil {
+				r.log.Warn("localized render unit failed", zap.String("run_id", join.runID), zap.Error(failure))
 			}
-			primary = fmt.Errorf("%w (parallel render failures: %s)", primary, details.String())
 		}
 		joinErr = errors.Join(ErrLocalizedRenderFailure, primary)
 		r.failExecutionStepBestEffort(ctx, join.exec, join.voiceoverStep, joinErr)
@@ -459,4 +457,49 @@ func stageOverlapMilliseconds(report *kernobs.RunReport, firstName, secondName s
 		return 0
 	}
 	return end.Sub(start).Milliseconds()
+}
+
+const parallelFailureDelimiter = " (parallel render failures: "
+
+type renderFailureSummary struct {
+	primary error
+	text    string
+}
+
+func (e *renderFailureSummary) Error() string { return e.text }
+func (e *renderFailureSummary) Unwrap() error { return e.primary }
+
+// Keep the original error chain for policy decisions and cap the durable
+// display string. The full per-unit diagnoses are logged before persistence.
+func summarizeRenderFailures(failures []error) error {
+	const limit = 4096
+	primary := failures[0]
+	text := primary.Error()
+	if len(failures) == 1 && len(text) <= limit {
+		return primary
+	}
+	suffix := fmt.Sprintf("… (%d additional failures)", len(failures)-1)
+	if len(text) > limit-len(suffix) {
+		end := limit - len(suffix)
+		for end > 0 && text[end]&0xc0 == 0x80 {
+			end--
+		}
+		return &renderFailureSummary{primary, text[:end] + suffix}
+	}
+	var details strings.Builder
+	for i, err := range failures[1:] {
+		msg := err.Error()
+		if len(text)+len(parallelFailureDelimiter)+details.Len()+len(msg)+40 > limit {
+			if details.Len() == 0 {
+				return &renderFailureSummary{primary, text + suffix}
+			}
+			fmt.Fprintf(&details, "; … %d omitted", len(failures)-1-i)
+			break
+		}
+		if i > 0 {
+			details.WriteString("; ")
+		}
+		details.WriteString(msg)
+	}
+	return &renderFailureSummary{primary, text + parallelFailureDelimiter + details.String() + ")"}
 }

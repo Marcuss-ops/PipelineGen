@@ -145,9 +145,16 @@ func (r *Runner) runVoiceoverPhase(ctx context.Context, runID string, req contra
 		// buildVoiceoverWork will correctly skip synthesis for them.
 		existingOrdinal := 0
 		for _, scene := range result.Scenes {
-			for _, ref := range scene.Voiceover {
+			for lang, ref := range scene.Voiceover {
 				if ref.ID == "" {
 					continue
+				}
+				// The checkpoint can predate a change in the scene's visual binding.
+				if coverageErr := validateNarrationVisualCoverage(scene, ttsDurationMS(ref.Duration)); coverageErr != nil {
+					cause := fmt.Errorf("checkpoint scene %s lang %s: %w", scene.ID, lang, coverageErr)
+					r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, cause)
+					r.failRunWithRetry(ctx, runID, StageGeneratingVoiceovers, cause)
+					return false
 				}
 				if err := r.attachOutputAsset(ctx, exec, voiceoverStep.StepID, ref.ID, existingOrdinal); err != nil {
 					r.failExecutionStepBestEffort(ctx, exec, voiceoverStep, err)

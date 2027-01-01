@@ -1,6 +1,10 @@
 # Indice unico dei ticket — `refactored`
 
-**Aggiornato:** 2026-12-28
+**Aggiornato** 2027-01-01
+
+## Garlasco · invii del 31 dicembre e 1 gennaio
+
+[12 ticket GAR aperti](garlasco/00-INDEX.md) · 32 job, 26 fallimenti e prove per scena su durata della voce e copertura dei frame.
 
 ## Maria De Filippi · 28 dicembre 2026
 

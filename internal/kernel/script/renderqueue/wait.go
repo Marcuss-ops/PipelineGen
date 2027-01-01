@@ -67,6 +67,11 @@ func terminalRenderResult(job RenderQueueJob, id string, metrics RenderCompletio
 	case RenderQueueStateFailed, RenderQueueStateCancelled:
 		reason := strings.TrimSpace(job.FailReason)
 		code := "RENDER_TERMINAL_REASON_PRESENT"
+		if job.State == RenderQueueStateFailed {
+			if incident := IncidentCode(reason); incident != "" {
+				code = incident
+			}
+		}
 		if reason == "" {
 			if job.State == RenderQueueStateCancelled {
 				reason, code = "unknown reason", "RENDER_CANCELLED_REASON_MISSING"
@@ -462,9 +467,8 @@ func WaitRenderQueueTerminalBounded(ctx context.Context, client RenderQueueClien
 // one used an anonymous interface — so the same fact had three answers.
 //
 // Semantics:
-//   - the job is not in FAILED state, or cannot be read: no-op, nil. Waiting on
-//     an existing job stays the right move here; the recovery is deliberately
-//     best-effort and must not turn a transient read error into a submit failure.
+//   - a known non-failed state needs no rearm. If the read fails, return
+//     the cause so the caller reconciles the same ID before resubmitting.
 //   - the job is FAILED and the client exposes RenderQueueRetrier: the retry
 //     error is returned, never swallowed.
 //   - the job is FAILED and the client has no retrier capability: fail closed
@@ -475,7 +479,10 @@ func RearmFailedRenderJob(ctx context.Context, client RenderQueueClient, id stri
 		return fmt.Errorf("render queue re-arm: client is not configured")
 	}
 	existing, getErr := client.Get(ctx, id)
-	if getErr != nil || existing.State != RenderQueueStateFailed {
+	if getErr != nil {
+		return fmt.Errorf("render queue re-arm: read %s: %w", id, getErr)
+	}
+	if existing.State != RenderQueueStateFailed {
 		return nil
 	}
 	retrier, ok := client.(RenderQueueRetrier)

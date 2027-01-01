@@ -66,3 +66,12 @@ func TestSceneVisualCoverageExemptsStockBoundSegment(t *testing.T) {
 		t.Fatalf("stock-bound segment was rejected: %v", report.Errors)
 	}
 }
+
+func TestFinalPreflightWarnsOnTightNarrationWithoutRejecting(t *testing.T) {
+	env := &scriptpkg.GenerationEnvelopeV2{FinalJob: true, Items: []scriptpkg.GenerationItemV2{{ID: "it", ScriptParams: scriptpkg.ScriptSpec{Segments: []scriptpkg.ScriptSegment{{ID: "epilogo", TargetWords: 118, ClipIDs: []string{"clip"}}}}}}}
+	report := preflightReport{Assets: []assetPreflightCheck{{ClipID: "clip", DurationMS: 45000, OK: true}}}
+	collectSceneVisualCoverage(env, &report)
+	if len(report.Errors) != 0 || len(report.Warnings) != 1 || !strings.Contains(report.Warnings[0], "47200ms") {
+		t.Fatalf("%v / %v", report.Errors, report.Warnings)
+	}
+}

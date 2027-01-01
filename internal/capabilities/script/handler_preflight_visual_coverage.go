@@ -110,6 +110,12 @@ func collectSceneVisualCoverage(env *scriptpkg.GenerationEnvelopeV2, report *pre
 			}
 			minMS := (int64(words)*60_000 + minVisualCoverageWordsPerMinute - 1) / minVisualCoverageWordsPerMinute
 			if minMS <= windowMS+visualCoverageToleranceMS {
+				// A feasible lower bound is not a measured fit. Surface the ordinary
+				// speech budget without rejecting text that a faster voice can fit.
+				estimate := int64(words) * 60_000 / scriptpkg.DefaultSpeechWordsPerMinute
+				if estimate >= windowMS {
+					report.Warnings = append(report.Warnings, fmt.Sprintf("%s: TTS_WINDOW_AT_RISK: segment %q clip %q has %dms available, estimate %dms at %d wpm. Verify measured narration or bind a longer source.", label, segmentID, clipID, windowMS, estimate, scriptpkg.DefaultSpeechWordsPerMinute))
+				}
 				continue
 			}
 			report.Errors = append(report.Errors, fmt.Sprintf(

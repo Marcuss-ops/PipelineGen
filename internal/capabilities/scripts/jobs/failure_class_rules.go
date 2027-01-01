@@ -33,6 +33,18 @@ type failureRule struct {
 }
 
 var failureRules = []failureRule{
+	{
+		Name:    "media_coverage",
+		Or:      true,
+		Codes:   []string{"ASSET_CONTENT_MISMATCH", "MEDIA_LOCATION_HASH_MISMATCH", "TTS_DURATION_EXCEEDS_CLIP_SOURCE", "RENDER_FRAME_SHORTFALL", "SUBTITLE_EMPTY_FRAME_RANGE"},
+		Anchors: []string{"tts_duration_exceeds_clip_source", "localized render variant covers"},
+		Class:   job.FailureDeterministic,
+	},
+	{
+		Name:  "worker_incident",
+		Codes: []string{"RENDER_PROGRESS_STALLED", "RENDER_ENDPOINT_UNAVAILABLE", "RENDER_NATIVE_TIMING_MISSING", "RENDER_DETAIL_MISSING", "RENDER_IPC_STALLED", "RENDER_PREPARED_STALL", "GPU_DRIVER_MISMATCH"},
+		Class: job.FailureInfrastructure,
+	},
 	// Probe failures are HOST verdicts, not artifact verdicts. A killed or
 	// timed-out ffprobe measured nothing about the bytes it was reading, so the
 	// same artifact can certify on a host with more memory or a shorter scan.
@@ -332,6 +344,7 @@ var failureRules = []failureRule{
 func classifyRunFailure(stage, code, message string) job.FailureClass {
 	stage = strings.ToUpper(strings.TrimSpace(stage))
 	code = strings.ToUpper(strings.TrimSpace(code))
+	message, _, _ = strings.Cut(message, " (parallel render failures: ")
 	msg := strings.ToLower(strings.TrimSpace(message))
 
 	for _, r := range failureRules {

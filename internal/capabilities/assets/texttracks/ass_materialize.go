@@ -125,6 +125,7 @@ func subtitleArtifactMatches(current *detail.SubtitleArtifact, in SubtitleMateri
 	return current != nil &&
 		current.Status == detail.SubtitleStatusReady &&
 		current.IsCurrent &&
+		current.GeneratorVersion == ASSCompilerVersion &&
 		current.TextHash == textHash &&
 		current.CuesHash == cuesHashBytes &&
 		current.StyleVersion == in.SubtitleStyleID &&
@@ -139,7 +140,7 @@ func (m *SubtitleArtifactMaterializer) writeSubtitleFile(in SubtitleMaterializer
 	if err := os.MkdirAll(localDir, 0755); err != nil {
 		return "", "", fmt.Errorf("ass_materializer: mkdir: %w", err)
 	}
-	localPath := filepath.Join(localDir, fmt.Sprintf("%s.ass", cuesHash))
+	localPath := filepath.Join(localDir, fmt.Sprintf("%s-%s.ass", ASSCompilerVersion, cuesHash))
 	assContent, err := CompileASSContent(in.TimedCues, in.SubtitleStyleID)
 	if err != nil {
 		return "", "", fmt.Errorf("ass_materializer: compile ASS: %w", err)
@@ -192,7 +193,7 @@ func buildSubtitleArtifact(in SubtitleMaterializerInput, output *SubtitleMateria
 		ClipDurationMs:   in.ClipDurationMs,
 		LastCueEndMs:     output.LastCueEndMs,
 		StyleVersion:     in.SubtitleStyleID,
-		GeneratorVersion: "vidrush-ass-v2",
+		GeneratorVersion: ASSCompilerVersion,
 		Status:           status,
 		IsCurrent:        true,
 		ValidationError:  validationError,

@@ -37,6 +37,17 @@ import (
 	"golang.org/x/sync/singleflight"
 )
 
+// HashMismatch identifies the rejected copy without publishing its bytes.
+type HashMismatch struct{ AssetID, Origin, Expected, Actual string }
+
+func (e *HashMismatch) StableFailureCode() string { return "MEDIA_LOCATION_HASH_MISMATCH" }
+func (e *HashMismatch) Error() string {
+	if e.Origin == "downloaded" || e.Origin == "object store" {
+		return fmt.Sprintf("asset %q: %s hash %s does not match expected %s", e.AssetID, e.Origin, e.Actual, e.Expected)
+	}
+	return fmt.Sprintf("asset %q: %s hash mismatch: expected %s, got %s", e.AssetID, e.Origin, e.Expected, e.Actual)
+}
+
 // MaterializeRequest is the input for a single asset materialization.
 //
 // The bytes are resolved from the registered local copy, the content-addressed
@@ -286,7 +297,18 @@ func (m *CanonicalAssetMaterializer) Materialize(ctx context.Context, req Materi
 		)
 		return nil, fmt.Errorf("asset %q has neither a local copy, a Drive source, nor a content-addressed object-store fallback", req.AssetID)
 	}
-	return m.downloadAndVerify(ctx, req, expected, t0)
+	result, err := m.downloadAndVerify(ctx, req, expected, t0)
+	var mismatch *HashMismatch
+	if expected != "" && m.objects != nil && errors.As(err, &mismatch) && ctx.Err() == nil {
+		// Only an independently verified copy of the same content address can
+		// replace a mismatched Drive revision. Preserve both causes on failure.
+		fallback, fallbackErr := m.downloadFromObjectStore(ctx, req, expected, t0)
+		if fallbackErr != nil {
+			return nil, errors.Join(err, fallbackErr)
+		}
+		return fallback, nil
+	}
+	return result, err
 }
 
 // verifyAndReturn hashes the file at path, optionally validates against
@@ -310,7 +332,7 @@ func (m *CanonicalAssetMaterializer) verifyAndReturn(path, branch string, req Ma
 			zap.String("expected_sha256", expected),
 			zap.String("computed_sha256", computed),
 		)
-		return nil, fmt.Errorf("asset %q: %s hash mismatch: expected %s, got %s", req.AssetID, branch, expected, computed)
+		return nil, &HashMismatch{AssetID: req.AssetID, Origin: branch, Expected: expected, Actual: computed}
 	}
 	m.log.Info("canonical_materializer.materialize.done",
 		zap.String("asset_id", req.AssetID),
@@ -344,7 +366,8 @@ func (m *CanonicalAssetMaterializer) downloadAndVerify(ctx context.Context, req 
 	if key == "" {
 		key = req.AssetID
 	}
-	key += "\x00" + req.Extension
+	// Different digest expectations cannot share a verification verdict.
+	key += "\x00" + req.Extension + "\x00" + expected
 	value, err, _ := m.downloads.Do(key, func() (any, error) {
 		return m.downloadAndVerifyLeader(ctx, req, expected, t0)
 	})
@@ -508,7 +531,7 @@ func (m *CanonicalAssetMaterializer) downloadAndVerifyLeader(ctx context.Context
 			zap.String("expected_sha256", expected),
 			zap.String("computed_sha256", computed),
 		)
-		return nil, fmt.Errorf("asset %q: downloaded hash %s does not match expected %s", req.AssetID, computed, expected)
+		return nil, &HashMismatch{AssetID: req.AssetID, Origin: "downloaded", Expected: expected, Actual: computed}
 	}
 
 	// The verified digest is now the address of the bytes. For an unverified
@@ -669,7 +692,7 @@ func (m *CanonicalAssetMaterializer) downloadFromObjectStoreLeader(ctx context.C
 			zap.String("expected_sha256", expected),
 			zap.String("computed_sha256", computed),
 		)
-		return nil, fmt.Errorf("asset %q: object store hash %s does not match expected %s", req.AssetID, computed, expected)
+		return nil, &HashMismatch{AssetID: req.AssetID, Origin: "object store", Expected: expected, Actual: computed}
 	}
 
 	if err := os.Link(partPath, finalPath); err != nil {

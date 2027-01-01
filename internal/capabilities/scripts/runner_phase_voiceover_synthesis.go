@@ -2,22 +2,22 @@ package scriptgeneration
 
 import (
 	"context"
+	"errors"
 	"fmt"
-	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
 
-	"go.uber.org/zap"
-
 	capabilityaudio "github.com/Marcuss-ops/PipelineGen/internal/capabilities/audio"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/contract"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/renderunits"
+	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/timeline"
 	job "github.com/Marcuss-ops/PipelineGen/internal/kernel/job"
 	kernobs "github.com/Marcuss-ops/PipelineGen/internal/kernel/observability"
 	kernelscript "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
 	"github.com/Marcuss-ops/PipelineGen/pkg/concurrent"
+	"go.uber.org/zap"
 )
 
 // attachSceneVoiceoverIntent seals synthesized narration into the scene's
@@ -87,6 +87,7 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, renderCtx context.
 	// entry carries the dispatch→start interval as its real queue wait.
 	enqueuedAt := time.Now().UTC()
 	var completed atomic.Int64
+	coverageErrors := make([]error, len(work))
 	results, err := concurrent.Map(ctx, work, r.ttsConcurrency, func(opCtx context.Context, idx int, item voiceoverWork) (voiceoverResult, error) {
 		// ── Pipeline KPI: first TTS dispatch ───────────────
 		ttsStartedOnce.Do(func() {
@@ -164,11 +165,17 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, renderCtx context.
 		observeCheckpointWait(waitStarted)
 		// Reject a narration longer than its fixed visual source BEFORE sealing
 		// it into the scene or enqueueing its localized render (postmortem 04).
-		// The worker returns an error, so concurrent.Map cancels the remaining
-		// TTS work and the runner fails in the voiceover phase.
+		// Final jobs report all insufficient windows in stable work order.
+		// Each goroutine owns one slot and the wave is gated below.
 		if err := validateNarrationVisualCoverage(*item.scene, ttsDurationMS(audioRef.Duration)); err != nil {
 			applyMu.Unlock()
-			return voiceoverResult{}, fmt.Errorf("scene %s lang %s: %w", item.sceneID, item.lang, err)
+			cause := fmt.Errorf("scene %s lang %s: %w", item.sceneID, item.lang, err)
+			var short *NarrationCoverageError
+			if req.FinalJob && errors.As(err, &short) {
+				coverageErrors[idx] = cause
+				return voiceoverResult{}, nil
+			}
+			return voiceoverResult{}, cause
 		}
 		if item.lang == req.SourceLanguage {
 			resolveEstimatedNarrationWindow(item.scene, ttsDurationMS(audioRef.Duration))
@@ -315,6 +322,9 @@ func (r *Runner) synthesizeVoiceoverWork(ctx context.Context, renderCtx context.
 		// A late invalid scene must not allow earlier scenes to consume render
 		// capacity while concurrent TTS workers are still resolving.
 		return results, err
+	}
+	if short := errors.Join(coverageErrors...); short != nil {
+		return results, short
 	}
 	pendingMu.Lock()
 	readyRenders := append([]LocalizedRenderInput(nil), pendingRenders...)

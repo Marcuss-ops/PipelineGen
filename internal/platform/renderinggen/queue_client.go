@@ -13,6 +13,8 @@ import (
 	"net/http"
 	"strings"
 
+	"golang.org/x/sync/singleflight"
+
 	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	renderqueue "github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
 	queueclient "github.com/Marcuss-ops/RenderingGen/queue/client"
@@ -20,6 +22,7 @@ import (
 
 // Client adapts the queue's public client to renderqueue.RenderQueueClient.
 type Client struct {
+	rearms   singleflight.Group
 	q        *queueclient.Client
 	baseURL  string
 	prefetch *AssetPrefetcher
@@ -281,7 +284,24 @@ func (c *Client) Retry(ctx context.Context, id string) error {
 	if c == nil || c.q == nil {
 		return fmt.Errorf("renderinggen retry: client is not configured")
 	}
-	return c.q.Retry(ctx, id)
+	// Two localized consumers may observe the same failed queue job.
+	// Coalesce the POST per queue client and recheck inside the flight to
+	// catch a late caller arriving after a successful rearm.
+	_, err, _ := c.rearms.Do(id, func() (any, error) {
+		current, err := c.q.Get(ctx, id)
+		if err != nil {
+			return nil, fmt.Errorf("renderinggen retry: reconcile %s: %w", id, err)
+		}
+		switch current.State {
+		case queueclient.StateFailed:
+			return nil, c.q.Retry(ctx, id)
+		case queueclient.StatePending, queueclient.StateRunning, queueclient.StateCompleted:
+			return nil, nil
+		default:
+			return nil, fmt.Errorf("renderinggen retry: job %s in state %q cannot be rearmed", id, current.State)
+		}
+	})
+	return err
 }
 
 func toQueueAssets(in []renderqueue.RenderQueueAsset) []queueclient.AssetRef {

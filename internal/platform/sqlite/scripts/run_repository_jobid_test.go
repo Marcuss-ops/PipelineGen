@@ -182,3 +182,25 @@ func TestListStaleSubmissionRunsFindsOnlyOldNonterminalIntents(t *testing.T) {
 	require.Len(t, candidates, 1, "recently checked linked runs wait another grace period")
 	require.Equal(t, runningRun, candidates[0].RunID)
 }
+
+func TestExecutionLookupRejectsWorkerAndConflictingLink(t *testing.T) {
+	ctx := context.Background()
+	repo, db := newRunRepositoryTestRepo(t)
+	_, err := db.ExecContext(ctx, `INSERT INTO run_observability(run_id,job_id,job_type,attempt_id,status,created_at,started_at,report_json,workflow_payload_json,updated_at) VALUES ('worker','j','script.generate','attempt','RUNNING','2026-10-10T12:00:00Z','2026-10-10T12:00:00Z','{}','{}','2026-10-10T12:00:00Z')`)
+	require.NoError(t, err)
+	got, err := repo.GetSubmissionByJobID(ctx, "j")
+	require.NoError(t, err)
+	require.Nil(t, got)
+	run := &scriptgen.GenerationRun{ID: "canonical", Status: scriptgen.RunStatusPending}
+	run.Request.IdempotencyKey = "key"
+	run.Request.Source.Type = "clips"
+	require.NoError(t, repo.Create(ctx, run))
+	require.NoError(t, repo.BindSubmissionJobID(ctx, run.ID, "j"))
+	require.NoError(t, repo.BindSubmissionJobID(ctx, run.ID, "j"))
+	require.Error(t, repo.BindSubmissionJobID(ctx, run.ID, "another"))
+	require.NoError(t, repo.create(ctx, &scriptgen.GenerationRun{ID: run.ID, JobID: "j"}, true))
+	got, err = repo.GetSubmissionByJobID(ctx, "j")
+	require.NoError(t, err)
+	require.NotNil(t, got)
+	require.Equal(t, "clips", string(got.Request.Source.Type))
+}

@@ -1,5 +1,7 @@
 package media
 
+import "math"
+
 // frame_time.go owns the ONE frame↔microsecond conversion for the assembly
 // grid. The same formula existed in three places (final-job source range,
 // final-job prepare and the wiring placement) with the FPS as a literal in one
@@ -51,4 +53,31 @@ func FrameAlignedDurationMSFloor(durationMS, fpsNum, fpsDen int64) int64 {
 		return 0
 	}
 	return FrameAlignedDurationUSFloor(durationMS*1_000, fpsNum, fpsDen) / 1_000
+}
+
+// FrameCoverageMS returns the minimum number of frames covering [0, ms)
+// and the corresponding wire duration. RenderingGen takes integer ms and
+// rounds to the nearest frame. Round the frame end up once so even a worker
+// truncating fractional frames produces the requested count. Never feed the
+// wire value back into the editorial timeline or the coverage calculation.
+func FrameCoverageMS(ms int64, fps FrameRate) (frames, wireMS int64, ok bool) {
+	n, d := int64(fps.Num), int64(fps.Den)
+	if ms <= 0 || n <= 0 || d <= 0 || d > math.MaxInt64/1000 || !fps.Valid() || ms > math.MaxInt64/n {
+		return 0, 0, false
+	}
+	scale := 1000 * d
+	product := ms * n
+	frames = product / scale
+	if product%scale != 0 {
+		frames++
+	}
+	if frames > math.MaxInt64/scale {
+		return 0, 0, false
+	}
+	ticks := frames * scale
+	wireMS = ticks / n
+	if ticks%n != 0 {
+		wireMS++
+	}
+	return frames, wireMS, true
 }

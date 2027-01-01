@@ -2,11 +2,13 @@ package scriptgeneration
 
 import (
 	"errors"
+	"strings"
+
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/mediapreflight"
 	"github.com/Marcuss-ops/PipelineGen/internal/capabilities/scripts/semanticplan"
 	kernelasset "github.com/Marcuss-ops/PipelineGen/internal/kernel/asset"
 	scriptpkg "github.com/Marcuss-ops/PipelineGen/internal/kernel/script"
-	"strings"
+	"github.com/Marcuss-ops/PipelineGen/internal/kernel/script/renderqueue"
 )
 
 // ErrFinalAudioLocalArtifactMissing marks the one deterministic local-file
@@ -24,7 +26,26 @@ func deriveErrorCode(err error, stage Stage) string {
 	if err == nil {
 		return string(stage) + "_FAILED"
 	}
-	errStr := err.Error()
+	var summary *renderFailureSummary
+	if errors.As(err, &summary) {
+		err = errors.Join(ErrLocalizedRenderFailure, summary.primary)
+	}
+	errStr, _, _ := strings.Cut(err.Error(), parallelFailureDelimiter)
+	if errors.Is(err, renderqueue.ErrRenderQueueStalled) || strings.Contains(errStr, " stalled in frames ") {
+		return "RENDER_PROGRESS_STALLED"
+	}
+	if strings.Contains(errStr, "ASS cue ") && strings.Contains(errStr, "zero/negative frame duration") {
+		return "SUBTITLE_EMPTY_FRAME_RANGE"
+	}
+	if code := renderqueue.IncidentCode(errStr); code != "" {
+		return code
+	}
+	if strings.Contains(errStr, "TTS_DURATION_EXCEEDS_CLIP_SOURCE") {
+		return "TTS_DURATION_EXCEEDS_CLIP_SOURCE"
+	}
+	if strings.Contains(errStr, "localized render variant covers") {
+		return "RENDER_FRAME_SHORTFALL"
+	}
 
 	// The four 2026-12-22 wave failures carry explicit stable identities.
 	// errors.As follows wrapping, so a cancellation raised in the remotejob
@@ -32,7 +53,7 @@ func deriveErrorCode(err error, stage Stage) string {
 	var stable stableFailureCoder
 	if errors.As(err, &stable) {
 		switch code := stable.StableFailureCode(); code {
-		case "VISUAL_SOURCE_DURATION_UNVERIFIED", "FROZEN_PLAN_CHANGED",
+		case "MEDIA_LOCATION_HASH_MISMATCH", "TTS_DURATION_EXCEEDS_CLIP_SOURCE", "VISUAL_SOURCE_DURATION_UNVERIFIED", "FROZEN_PLAN_CHANGED",
 			"REMOTE_JOB_CANCELLED", "SOURCE_FRAME_GRID_MISMATCH",
 			"LOCALIZED_RENDER_ENQUEUE_FAILED", "SCRIPT_SCENE_TEXT_INVALID":
 			return code
