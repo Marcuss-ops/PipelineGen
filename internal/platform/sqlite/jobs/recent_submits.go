@@ -93,6 +93,7 @@ func isInfrastructureSubmissionFailure(message string) bool {
 		"ipc dial ",
 		"connection refused",
 		"workspace: already owned by another worker",
+		"already holds different bytes",
 	} {
 		if strings.Contains(message, marker) {
 			return true

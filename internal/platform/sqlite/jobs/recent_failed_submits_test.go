@@ -112,6 +112,7 @@ func TestRecentSubmitsMarksRenderInfrastructureFailures(t *testing.T) {
 		{"endpoint", "run attempt 1/3 code=RENDER_ENDPOINT_UNAVAILABLE message=ipc dial /run/chronon.sock: connection refused", true},
 		{"stall", "code=RENDER_PREPARED_STALL message=ipc render prepared stall: remained prepared", true},
 		{"ownership", `LOCALIZED_RENDER_ENQUEUE_FAILED: workspace: already owned by another worker`, true},
+		{"stale_variant", `publish staged file: destination /var/tmp/pipelinegen/localization/variants/v2/x.mp4 already holds different bytes`, true},
 		{"content", "SCRIPT_SCENE_TEXT_INVALID: missing narration", false},
 	} {
 		seedFailedSubmit(t, store, tc.id, "whack100", "FAILED", now, `{"version":3,"items":[{"project":"whack100"}]}`)
@@ -123,7 +124,7 @@ func TestRecentSubmitsMarksRenderInfrastructureFailures(t *testing.T) {
 	if err != nil {
 		t.Fatalf("RecentSubmits: %v", err)
 	}
-	want := map[string]bool{"endpoint": true, "stall": true, "ownership": true, "content": false}
+	want := map[string]bool{"endpoint": true, "stall": true, "ownership": true, "stale_variant": true, "content": false}
 	for _, row := range rows {
 		if row.InfrastructureFailure != want[row.JobID] {
 			t.Errorf("job %s infrastructure=%t, want %t", row.JobID, row.InfrastructureFailure, want[row.JobID])
