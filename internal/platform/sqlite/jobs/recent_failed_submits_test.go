@@ -21,7 +21,7 @@ func setupRecentFailedSubmitsDB(t *testing.T) *SQLiteStore {
 		`CREATE TABLE jobs (
 			id TEXT PRIMARY KEY, type TEXT NOT NULL, payload_json TEXT NOT NULL DEFAULT '',
 			status TEXT NOT NULL, project TEXT NOT NULL DEFAULT '', correlation_id TEXT NOT NULL DEFAULT '',
-			created_at TEXT NOT NULL)`,
+			created_at TEXT NOT NULL, error TEXT NOT NULL DEFAULT '')`,
 		`CREATE TABLE job_payloads (
 			job_id TEXT PRIMARY KEY, codec_id TEXT NOT NULL DEFAULT 'json',
 			payload TEXT NOT NULL, payload_hash TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)`,
@@ -98,5 +98,35 @@ func TestRecentFailedSubmitsFailsClosedWithoutStore(t *testing.T) {
 	var store *SQLiteStore
 	if _, err := store.RecentFailedSubmits(context.Background(), "p", time.Now(), 5); err == nil {
 		t.Fatal("nil store must return an error, not an empty success")
+	}
+}
+
+func TestRecentSubmitsMarksRenderInfrastructureFailures(t *testing.T) {
+	store := setupRecentFailedSubmitsDB(t)
+	ctx := context.Background()
+	now := time.Now().UTC()
+	for _, tc := range []struct {
+		id, message string
+		want        bool
+	}{
+		{"endpoint", "run attempt 1/3 code=RENDER_ENDPOINT_UNAVAILABLE message=ipc dial /run/chronon.sock: connection refused", true},
+		{"stall", "code=RENDER_PREPARED_STALL message=ipc render prepared stall: remained prepared", true},
+		{"ownership", `LOCALIZED_RENDER_ENQUEUE_FAILED: workspace: already owned by another worker`, true},
+		{"content", "SCRIPT_SCENE_TEXT_INVALID: missing narration", false},
+	} {
+		seedFailedSubmit(t, store, tc.id, "whack100", "FAILED", now, `{"version":3,"items":[{"project":"whack100"}]}`)
+		if _, err := store.db.ExecContext(ctx, `UPDATE jobs SET error=? WHERE id=?`, tc.message, tc.id); err != nil {
+			t.Fatalf("update error: %v", err)
+		}
+	}
+	rows, err := store.RecentSubmits(ctx, "whack100", now.Add(-time.Hour), 16)
+	if err != nil {
+		t.Fatalf("RecentSubmits: %v", err)
+	}
+	want := map[string]bool{"endpoint": true, "stall": true, "ownership": true, "content": false}
+	for _, row := range rows {
+		if row.InfrastructureFailure != want[row.JobID] {
+			t.Errorf("job %s infrastructure=%t, want %t", row.JobID, row.InfrastructureFailure, want[row.JobID])
+		}
 	}
 }

@@ -32,6 +32,7 @@ func (a *recentFailedSubmitsAdapter) RecentSubmits(ctx context.Context, project 
 		out = append(out, scriptapi.SubmissionRecord{
 			JobID: row.JobID, Status: row.Status,
 			PayloadSHA256: row.PayloadSHA256, CreatedAt: row.CreatedAt,
+			InfrastructureFailure: row.InfrastructureFailure,
 		})
 	}
 	return out, nil

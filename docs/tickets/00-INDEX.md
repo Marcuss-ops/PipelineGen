@@ -179,6 +179,7 @@ quando includono residui fuori da queste chiusure.
 
 | Wave / ticket | Stato verificato | Residuo |
 |---|---|---|
+| [Garlasco latest longform 2026-12-31 — retry infrastrutturali](garlasco-latest-longform-20261231/14-infrastructure-failures-do-not-spend-payload-retry-budget.md) | Fix in source, test mirati verdi | Deploy e rilancio Stasi/Sempio dopo la chiusura dei job attivi |
 | [Ritiro contratto V2](waste-audit-2026-12-09/08-legacy-v2-contract-retirement.md) | **COMPLETATO** in `d12c782d1`; convertitore offline, rifiuto runtime V2 e test pubblicati su `main` | Nessuno per questo ticket. Il ticket umbrella #8 resta aperto per sicurezza/history e altri workstream. |
 | [Risoluzione 2026-12-16](risoluzione-20261216/00-INDEX.md) | **#09 e #13 CHIUSI; #08 guardrail chiuso**; #02 infrastruttura 3/3 attiva, #14 implementato/testato su `main` | Restano #01, misure sotto carico #02, #03–07, residui follow-up #08, #10–12, deploy #14, #15 e certificazioni/live acceptance #16–21. |
 | [Rossella Izzo clips](rossella-izzo-clips-20261212/00-INDEX.md) | #01 **PARZIALE**: dal 19/12 la retention salta i file tracciati e mette gli altri in quarantena | Le due perdite del 12/12 non hanno ancora causa; #02, #03, #06, #07 e #09 restano aperti. |

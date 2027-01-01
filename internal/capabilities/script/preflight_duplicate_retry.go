@@ -44,6 +44,10 @@ type SubmissionRecord struct {
 	Status        string
 	PayloadSHA256 string
 	CreatedAt     time.Time
+	// InfrastructureFailure marks failures caused by unavailable or contended
+	// render infrastructure. Those attempts do not consume the deterministic
+	// same-payload retry budget: changing editorial input cannot repair them.
+	InfrastructureFailure bool
 }
 
 // SubmissionLedger reads failed, active and succeeded submissions for a
@@ -76,6 +80,12 @@ type DuplicatePayloadReader interface {
 func (h *HandlerGenerate) duplicateRetryProblems(ctx context.Context, env *scriptpkg.GenerationEnvelopeV2) []string {
 	if h == nil || env == nil || h.preflightRecentFailures == nil {
 		return nil
+	}
+	// Prefer the unified ledger when available so both preflight and submit
+	// apply the same failure classification. The legacy reader has no failure
+	// metadata and remains a conservative fallback for older adapters.
+	if _, ok := h.preflightRecentFailures.(SubmissionLedger); ok {
+		return h.duplicateProblems(ctx, env, "")
 	}
 	sha := scriptpkg.CanonicalPayloadSHA256(env)
 	if sha == "" {
@@ -127,14 +137,13 @@ func (h *HandlerGenerate) collectDuplicateRetryGuard(ctx context.Context, env *s
 		return
 	}
 	report.DuplicateRetry = "verified"
-	problems := h.duplicateRetryProblems(ctx, env)
+	problems := h.duplicateProblems(ctx, env, "")
 	for _, problem := range problems {
 		if strings.HasPrefix(problem, "DUPLICATE_RETRY_LIMIT:") {
 			observability.ScriptSubmitBlockedDuplicateTotal.Inc()
 		}
 	}
 	report.Errors = append(report.Errors, problems...)
-	report.Errors = append(report.Errors, h.activeDuplicatePayloadProblems(ctx, env)...)
 }
 
 // activeDuplicatePayloadProblems blocks a submit whose canonical payload is
@@ -246,7 +255,9 @@ func duplicateProblemsFromRecords(project, sha string, records []SubmissionRecor
 		status := strings.ToUpper(strings.TrimSpace(record.Status))
 		switch status {
 		case "FAILED", "CANCELLED":
-			failed++
+			if !record.InfrastructureFailure {
+				failed++
+			}
 		case "QUEUED", "RUNNING", "SCHEDULED", "LEASED", "FINALIZING":
 			problems = append(problems, fmt.Sprintf("DUPLICATE_PAYLOAD_ACTIVE: %s ha già il job %s in stato %s con payload_sha256=%s", project, record.JobID, status, sha[:16]))
 		case "SUCCEEDED":
